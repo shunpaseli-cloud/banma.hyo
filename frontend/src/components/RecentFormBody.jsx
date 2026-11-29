@@ -1,4 +1,4 @@
-import { officialRecentForm, formatRun } from '../recentFormDisplay.js'
+import { officialRecentForm, formatRun, DETAIL_FORM_COUNT } from '../recentFormDisplay.js'
 
 export default function RecentFormBody({ raceId, raceDate, entries = [], boxUmaban = [] }) {
   const box = new Set((boxUmaban || []).map(Number))
@@ -6,7 +6,7 @@ export default function RecentFormBody({ raceId, raceDate, entries = [], boxUmab
     <div className="kinso-panel" data-recent-form="official">
       <ul className="kinso-list">
         {entries.map(entry => {
-          const runs = officialRecentForm(entry.name, raceId, 5).map(run => formatRun(run, raceDate || entry.race_date))
+          const runs = officialRecentForm(entry.name, raceId, DETAIL_FORM_COUNT).map(run => formatRun(run, raceDate || entry.race_date))
           const isBox = box.has(Number(entry.umaban))
           return (
             <li key={entry.umaban} className={'kinso-horse' + (isBox ? ' is-box' : '')}>
@@ -25,13 +25,13 @@ export default function RecentFormBody({ raceId, raceDate, entries = [], boxUmab
                   ))}
                 </ol>
               ) : (
-                <p className="kinso-empty">未確定</p>
+                <p className="kinso-empty">—</p>
               )}
             </li>
           )
         })}
       </ul>
-      <p className="kinso-note">公式成績に基づく。記録がない項目は未確定または —。予想の計算には使っていません。</p>
+      <p className="kinso-note">公式成績に基づく直近走。記録がない項目は —。予想の計算には使っていません。</p>
     </div>
   )
 }

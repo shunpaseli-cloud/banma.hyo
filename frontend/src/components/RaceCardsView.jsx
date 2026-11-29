@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { RACECARD_DATES } from '../racecards.js'
 import { racecardDay } from '../racecardData.js'
 import RecentForm from './RecentForm.jsx'
+import RecentFormInline from './RecentFormInline.jsx'
 const WD = '日月火水木金土'
 const label = d => `${Number(d.slice(5, 7))}/${Number(d.slice(8))}(${WD[new Date(d + 'T00:00:00Z').getUTCDay()]})`
 const sexAge = e => e.sex && e.age != null ? `${e.sex}${e.age}` : '—'
@@ -19,7 +20,7 @@ function Race({ race, open }) {
       <thead><tr><th>馬番</th><th>馬名・性齢</th><th>重量</th><th>騎手／調教師</th></tr></thead>
       <tbody>{race.entries.map(e => <tr key={e.umaban} className={e.status ? 'rc-scratched' : ''}>
         <td><span className={`rc-gate g${e.gate}`} aria-label={`${e.gate}枠`}>{e.gate}</span><b>{e.umaban}</b></td>
-        <td><span className="rc-name">{e.name}</span><small>{sexAge(e)}{e.status ? ` · ${e.status}` : ''}</small></td>
+        <td><span className="rc-name">{e.name}</span><small>{sexAge(e)}{e.status ? ` · ${e.status}` : ''}</small><RecentFormInline name={e.name} raceId={race.race_id} raceDate={race.race_date} /></td>
         <td>{e.sled_weight ?? '—'}{e.weight_reduction && <small>{e.weight_reduction}減量</small>}</td>
         <td><span>{e.jockey || '—'}</span><small>{e.trainer || '—'}</small></td>
       </tr>)}</tbody>

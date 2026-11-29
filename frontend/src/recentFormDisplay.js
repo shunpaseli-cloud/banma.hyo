@@ -8,6 +8,9 @@ export const STATUS_LABEL = {
   disqualified: '失格',
 }
 
+export const INLINE_FORM_COUNT = 4
+export const DETAIL_FORM_COUNT = 8
+
 export function normalizeRaceId(id) {
   const m = String(id || '').match(/(\d{4})-?(\d{2})-?(\d{2})[-_]?R(\d{1,2})/i)
   if (!m) return id || ''
@@ -37,7 +40,7 @@ for (const [rid, rec] of Object.entries(DATA.races || {})) {
 }
 for (const name of Object.keys(idx)) idx[name].sort((a, b) => (a.rid < b.rid ? 1 : -1))
 
-export function officialRecentForm(name, raceId, n = 5) {
+export function officialRecentForm(name, raceId, n = INLINE_FORM_COUNT) {
   const list = idx[name]
   if (!list) return []
   const rid = normalizeRaceId(raceId)
@@ -53,15 +56,22 @@ export function formatRunDate(date, refDate) {
 
 export function formatRunResult(run) {
   if (run.status && run.status !== 'finished' && STATUS_LABEL[run.status] && run.finish == null) {
-    return STATUS_LABEL[run.status]
+    const label = STATUS_LABEL[run.status]
+    // 取消・除外は出走していないので頭数は付けない。中止・失格は出走している。
+    if ((run.status === 'dnf' || run.status === 'disqualified') && run.field >= 1) return `${label}/${run.field}`
+    return label
   }
-  if (run.finish >= 1 && run.field >= 1) return `${run.finish}/${run.field}`
+  if (run.finish >= 1 && run.field >= 1) return `${run.finish}着/${run.field}`
   if (run.finish >= 1) return `${run.finish}着`
-  return '未確定'
+  return '—'
 }
 
 export function formatRunClass(run) {
   return run?.class || '—'
+}
+
+export function formatCompactRun(run) {
+  return `${formatRunResult(run)} ${formatRunClass(run)}`
 }
 
 export function formatRun(run, refDate) {
@@ -69,6 +79,7 @@ export function formatRun(run, refDate) {
     date: formatRunDate(run.date, refDate),
     class: formatRunClass(run),
     result: formatRunResult(run),
+    compact: formatCompactRun(run),
     isWin: run.status === 'finished' && run.finish === 1,
   }
 }
