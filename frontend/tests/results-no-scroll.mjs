@@ -6,7 +6,7 @@ import {createServer} from 'vite'
 const memory=new Map();globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,String(v)),removeItem:k=>memory.delete(k)}
 const server=await createServer({optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false}})
 try{
- const {default:Results,visiblePayouts}=await server.ssrLoadModule('/src/components/ConfidenceResults.jsx'),{canonicalResultsUrl}=await server.ssrLoadModule('/src/App.jsx'),snapshot=JSON.parse(await fs.readFile('src/data/prediction_snapshot.json')),verified=JSON.parse(await fs.readFile('src/data/verified_results.json')),css=await fs.readFile('src/styles/theme.css','utf8'),resultsCss=css.slice(css.indexOf('/* Compact Results:'))
+ const {default:Results,visiblePayouts}=await server.ssrLoadModule('/src/components/ConfidenceResults.jsx'),{canonicalResultsUrl}=await server.ssrLoadModule('/src/App.jsx'),snapshot=JSON.parse(await fs.readFile('src/data/prediction_snapshot.json')),verified=JSON.parse(await fs.readFile('src/data/verified_results.json')),css=await fs.readFile('src/styles/theme.css','utf8'),compactStart=css.indexOf('/* Compact Results:'),compactEnd=css.indexOf('/* Race cards (view=racecard):', compactStart),resultsCss=css.slice(compactStart, compactEnd===-1?undefined:compactEnd)
  for(const date of ['2026-11-06','2026-11-07','2026-11-08']){
   const html=renderToStaticMarkup(createElement(Results,{date})),expanded=renderToStaticMarkup(createElement(Results,{date,detailsOpen:true})),rows=[...html.matchAll(/<tr[^>]*data-race-id="([^"]+)"[^>]*>([\s\S]*?)<\/tr>/g)]
   assert.equal(rows.length,12);assert.ok(html.includes('3頭BOX')&&html.includes('BOXは順不同'));assert.ok(!html.includes('results-box-tickets')&&!html.includes('results-table-scroll')&&!html.includes('左右にスクロール'))
@@ -44,7 +44,13 @@ try{
  }
  assert.ok(renderToStaticMarkup(createElement(Results,{date:'2026-11-15'})).includes('三連複 1-7-9 720円 / 三連単 9-1-7 5,870円'))
  assert.ok(renderToStaticMarkup(createElement(Results,{date:'2026-11-08'})).includes('三連複 3-4-7 4,290円 / 三連単 7-3-4 17,990円'))
- assert.ok(renderToStaticMarkup(createElement(Results,{date:'2026-11-28'})).includes('配当 未確定'))
+ assert.ok(renderToStaticMarkup(createElement(Results,{date:'2026-11-28'})).includes('三連複 8-9-10 540円 / 三連単 9-8-10 3,350円'))
+ assert.ok(renderToStaticMarkup(createElement(Results,{date:'2026-11-29'})).includes('三連複 5-6-10 14,860円 / 三連単 5-6-10 96,880円'))
+ assert.ok(renderToStaticMarkup(createElement(Results,{date:'2026-11-29'})).includes('三連複 1-2-3 4,090円 / 三連単 1-2-3 32,230円'))
+ assert.ok(!renderToStaticMarkup(createElement(Results,{date:'2026-11-29'})).includes('配当 未確定'))
+ assert.ok(renderToStaticMarkup(createElement(Results,{date:'2026-11-30'})).includes('三連複 1-2-10 2,460円 / 三連単 10-1-2 8,210円'))
+ assert.ok(renderToStaticMarkup(createElement(Results,{date:'2026-11-30'})).includes('三連複 4-5-9 860円 / 三連単 4-9-5 3,720円'))
+ assert.ok(renderToStaticMarkup(createElement(Results,{date:'2026-11-30'})).includes('配当 未確定'))
  assert.ok(resultsCss.includes('.results-payout-row>td')&&resultsCss.includes('overflow-wrap:anywhere'))
  assert.ok(!/overflow(?:-x)?\s*:\s*(?:auto|scroll|hidden)|position\s*:\s*sticky|min-width\s*:\s*(?:900|960)px/.test(resultsCss),'no scroll/clip/sticky workaround')
  assert.ok(resultsCss.includes('table-layout:fixed')&&resultsCss.includes('min-width:0')&&resultsCss.includes('grid-template-columns:repeat(3,minmax(0,1fr))'))
