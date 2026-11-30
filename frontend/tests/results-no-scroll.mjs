@@ -49,6 +49,7 @@ try{
  assert.ok(renderToStaticMarkup(createElement(Results,{date:'2026-11-29'})).includes('三連複 1-2-3 4,090円 / 三連単 1-2-3 32,230円'))
  assert.ok(!renderToStaticMarkup(createElement(Results,{date:'2026-11-29'})).includes('配当 未確定'))
  assert.ok(renderToStaticMarkup(createElement(Results,{date:'2026-11-30'})).includes('三連複 1-2-10 2,460円 / 三連単 10-1-2 8,210円'))
+ assert.ok(renderToStaticMarkup(createElement(Results,{date:'2026-11-30'})).includes('三連複 4-5-9 860円 / 三連単 4-9-5 3,720円'))
  assert.ok(renderToStaticMarkup(createElement(Results,{date:'2026-11-30'})).includes('配当 未確定'))
  assert.ok(resultsCss.includes('.results-payout-row>td')&&resultsCss.includes('overflow-wrap:anywhere'))
  assert.ok(!/overflow(?:-x)?\s*:\s*(?:auto|scroll|hidden)|position\s*:\s*sticky|min-width\s*:\s*(?:900|960)px/.test(resultsCss),'no scroll/clip/sticky workaround')
