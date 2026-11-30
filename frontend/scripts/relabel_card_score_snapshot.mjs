@@ -24,7 +24,7 @@ try{
   }
  }finally{await server.close()}
  const models={};for(const n of ['learned_model.json','learned_model_rain.json','learned_weights.json','card_history_age4.json'])models[n]=sha(await read(n))
- const engineFiles=['feedback.js','learnScore.js','learnCore.js','moisture.js','memrobo.js','trio.js','selectionReason.js','calculateSnapshot.js','snapshotPolicy.js','confidenceTable.js','boxSelection.js','cardScoreAge4.js'],engine=sha(Buffer.concat(await Promise.all(engineFiles.map(n=>fs.readFile(path.join(ROOT,'src',n))))))
+ const engineFiles=['feedback.js','learnScore.js','learnCore.js','moisture.js','memrobo.js','trio.js','selectionReason.js','calculateSnapshot.js','snapshotPolicy.js','confidenceTable.js','boxSelection.js','cardScoreAge4.js','ySignalsScore.js','ySignalsGate.js'],engine=sha(Buffer.concat(await Promise.all(engineFiles.map(n=>fs.readFile(path.join(ROOT,'src',n))))))
  const version='card4-'+generated.replace(/[-:]/g,'').replace('+0900','JST')+'-'+sha(bytes({models,engine,rows:old.races.map(({snapshot_version,...r})=>r)})).slice(0,12)
  const meta={...old.meta,version,generated_at_asia_tokyo:generated,models,engine,model_label_updated_at:generated,previous_model_label_archive:'prediction-history/'+archiveName+'/',
   card_score_age4:{version:card.version,effective_from_race_date:card.applies_to.effective_from_race_date,history_through:card.history_file.history_through,scope:'4歳以上だけのレースの3頭BOX候補のみ。3歳以下・混合・発効日前は29特徴BOXのまま。点数・見送り・自信度は不変。',saved_rows:'既存保存行は再生成せず不変（snapshot_versionのみ更新）。'}}

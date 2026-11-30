@@ -1,11 +1,12 @@
 // BOX 3頭の選定だけを切り替える層（t269u / t279u）。
 // - 重賞かつ4歳以上のみ（effective_from 以降）: card-score と graded5 を等重み合成
 // - 非重賞の4歳以上のみ: card-score-age4
-// - 3歳以下のみ・混合・欠測・発効日前: 29特徴の現行選定
+// - 3歳以下を含むレース（2026-12-04以降）: y_signals（29+信号）。それ以前・年齢欠測は29特徴
 // 点数(6点)・購入/見送りゲート・自信度は常に29特徴の軸（confidence_axis）で従来どおり。
 import { buildRaceRecommendation } from './selectionReason.js'
 import { cardBoxAge4, CARD } from './cardScoreAge4.js'
 import { gradedCombineBox, isGradedRace, GRADED } from './gradedScoreAge4.js'
+import { ySignalsEligible, YMODEL } from './ySignalsGate.js'
 
 const r4 = v => (v == null || !Number.isFinite(+v) ? null : +(+v).toFixed(4))
 
@@ -66,12 +67,13 @@ export function buildSelection(race, preds, { laterCards = [] } = {}) {
   if (card.reason === 'before_effective_date') return rec
   const meta = rec.selection_meta
   if (!card.eligible) {
+    const y = ySignalsEligible(race, YMODEL, race.race_date)
     return {
       ...rec,
       selection_meta: {
         ...meta,
-        box_method: 'model29',
-        box_method_reason: card.reason,
+        box_method: y ? 'y_signals' : 'model29',
+        box_method_reason: y ? 'y_layer_signals' : card.reason,
         card_score_version: CARD?.version ?? null,
         graded5_version: GRADED?.version ?? null,
         is_graded_race: gradedFlag,

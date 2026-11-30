@@ -27,7 +27,7 @@ try{
  const {calculateRows}=await server.ssrLoadModule('/src/calculateSnapshot.js')
  rows=calculateRows(races,raw,generated)
 }finally{await server.close()}
-const engineFiles=['feedback.js','learnScore.js','learnCore.js','moisture.js','memrobo.js','trio.js','selectionReason.js','calculateSnapshot.js','snapshotPolicy.js','confidenceTable.js','boxSelection.js','cardScoreAge4.js','gradedScoreAge4.js','prevFinish.js']
+const engineFiles=['feedback.js','learnScore.js','learnCore.js','moisture.js','memrobo.js','trio.js','selectionReason.js','calculateSnapshot.js','snapshotPolicy.js','confidenceTable.js','boxSelection.js','cardScoreAge4.js','gradedScoreAge4.js','prevFinish.js','ySignalsScore.js','ySignalsGate.js']
 const engine=sha(Buffer.concat(await Promise.all(engineFiles.map(n=>fs.readFile(`${ROOT}/src/${n}`)))))
 const version='posthoc-20261114-'+sha(JSON.stringify(rows.map(r=>({id:r.race_id,top3:r.selection_meta?.top3,c:r.confidence,rec:r.recommended})))).slice(0,12)
 const out={schema:'banma-posthoc-prediction-v1',meta:{date:'2026-11-14',kind:'posthoc',label:'事後生成',version,generated_at_asia_tokyo:generated,

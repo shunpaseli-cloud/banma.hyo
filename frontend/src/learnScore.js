@@ -9,6 +9,8 @@ import GRADE from './data/grade_races.json' with { type: 'json' }
 import { estimateMoisture } from './moisture.js'
 import { featureVec, applyModel, featureContribs, dateOf, finScore, histEntry, isGradeRace, winStreak, winRate } from './learnCore.js'
 import { prevFinish, priorFinishes } from './prevFinish.js'
+import { ySignalsEligible, applyYSignals } from './ySignalsScore.js'
+import YMODEL from './data/learned_model_y_signals.json' with { type: 'json' }
 const cards = Object.values(import.meta.glob ? import.meta.glob('./data/past/*.json', { eager: true, import: 'default' }) : {}).flatMap(d => d.races || d)
 export { MODEL, RAIN, GRADE }
 export const RAIN_TH = RAIN.moisture_threshold
@@ -42,15 +44,21 @@ export function learnedPredict(race) {
   const date = race.race_date || dateOf(race.race_id), mm = modelFor(date, race.track_moisture != null ? +race.track_moisture : race.track_moisture_v2 != null ? +race.track_moisture_v2 : undefined); if (!mm) return null
   const n = race.entries.length, out = {}
   const g = isGradeRace(race.race_id, race.name || nameOf[race.race_id], GRADE)
+  const yOk = ySignalsEligible(race, YMODEL, date)
   for (const e of race.entries) {
     const hist = priorFinishes(e.name, race.race_id, 1e9).map(x => histEntry(finScore(x.finish, x.field), JK[`${x.rid}|${e.name}`], x.rid, x.sled_weight)).reverse()
     const ee = { ...e, body_weight: e.body_weight ?? prevFinish(e.name, race.race_id)?.body_weight }
     const jw = jockeyWinsBefore(e.jockey, race.race_id)
     const x = featureVec(ee, race.race_id, n, { jockeyCount: jockeyCount(e.jockey, race.race_id), jockey: e.jockey, hist, jockeyWins: jw, isGrade: g })
     const hw = hist.map(q => q.y === 1)
-    const finish = applyModel(mm.m.finish, x)
-    const top = featureContribs(mm.m.finish, x).filter(c => c.contrib > 0).slice(0, 5)
+    let finish = applyModel(mm.m.finish, x)
+    let top = featureContribs(mm.m.finish, x).filter(c => c.contrib > 0).slice(0, 5)
       .map(c => ({ name: c.name, contrib: +c.contrib.toFixed(4), value: +(+c.value).toFixed(4) }))
+    let scoreModel = null
+    if (yOk) {
+      const ys = applyYSignals(x, e, race, { date, moist: mm.moist })
+      if (ys) { finish = ys.finish_score; top = ys.top_contribs; scoreModel = ys.kind }
+    }
     out[e.horse_id] = {
       finish_score: finish,
       pred_time_sec: applyModel(mm.m.time, x),
@@ -61,8 +69,9 @@ export function learnedPredict(race) {
       jockey_win_rate_100: winRate(jw, 100),
       is_grade: g,
       top_contribs: top,
+      score_model: scoreModel,
     }
   }
-  return { byHorse: out, asOf: mm.asOf, kind: mm.kind, model: mm.model, moist: mm.moist, is_grade: g }
+  return { byHorse: out, asOf: mm.asOf, kind: mm.kind, model: mm.model, moist: mm.moist, is_grade: g, y_signals: yOk }
 }
 export const fmtTime = s => s == null || !isFinite(s) ? '—' : `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`
