@@ -2,6 +2,7 @@
 // 発効日より前、全頭4歳以上、年齢欠測は適用しない。単勝人気・オッズは使わない。
 // 履歴はカレンダー日単位（同日の先行レースは見ない）。係数の学習期間は 2026-11-07 まで。
 import HIST from './data/y_signals_history.json' with { type: 'json' }
+import P9 from './data/learned_model_y_signals_p9.json' with { type: 'json' }
 import { applyModel, featureContribs, dateOf } from './learnCore.js'
 import { parseClass } from './cardScoreAge4.js'
 import { YMODEL, Y_EFFECTIVE_FROM, Y_RAIN_TH, starters, isYRace, ySignalsEligible } from './ySignalsGate.js'
@@ -9,6 +10,18 @@ import { YMODEL, Y_EFFECTIVE_FROM, Y_RAIN_TH, starters, isYRace, ySignalsEligibl
 export { YMODEL, HIST, Y_EFFECTIVE_FROM, Y_RAIN_TH, starters, isYRace, ySignalsEligible }
 export const Y_SIGNAL_EXTRAS = YMODEL.extra_features
 export const Y_FEATURES = YMODEL.features
+export { P9 as YMODEL_P9 }
+
+/** +9案（y-signals-p9-v1, 2026-12-04〜, t399u）: 発走前の水分ゲート ≥3.0% で重馬場交互作用モデル([x,x])、
+ *  ≥1.8% で自レース公式水分ラベルの雨モデル、それ以外は通常モデル（係数は本番 y_signals final と同一）。
+ *  ゲートの水分は本番と同じ値（公式実測 > v2保存値 > v1推定）。並行保存 +9 の採点フックと同じ分岐。 */
+export function ySignalsP9Pack(moist, model = P9) {
+  const g = moist == null ? NaN : +moist
+  if (Number.isFinite(g) && g >= model.heavy_threshold && model.heavy_int?.finish) return { m: model.heavy_int.finish, kind: 'y_signals_p9_heavy', rain: true, heavy: true, names: model.heavy_int_features }
+  if (Number.isFinite(g) && g >= model.moisture_threshold && model.rain_final?.finish) return { m: model.rain_final.finish, kind: 'y_signals_p9_rain', rain: true, heavy: false, names: model.features }
+  if (model.final?.finish) return { m: model.final.finish, kind: 'y_signals_p9', rain: false, heavy: false, names: model.features }
+  return null
+}
 
 export function ySignalsPack(moist, model = YMODEL) {
   const rain = moist != null && Number.isFinite(+moist) && +moist >= (model.moisture_threshold ?? Y_RAIN_TH)
@@ -85,15 +98,18 @@ export function sledBandMeans(race) {
 
 /** 29特徴ベクトル x に信号7列を足してスコア化する。past_form は触らない。 */
 export function applyYSignals(x29, entry, race, { date, moist } = {}) {
-  const pack = ySignalsPack(moist)
+  const d = date || race.race_date || dateOf(race.race_id)
+  const p9 = d && d >= (P9.effective_from_race_date || '9999') ? ySignalsP9Pack(moist) : null
+  const pack = p9 || ySignalsPack(moist)
   if (!pack) return null
   const curClass = classOfRace(race)
   const bandMeans = sledBandMeans(race)
   const last5 = x29?.[17]
   const ex = yExtraVec(entry, race, { date, moist, last5, curClass, bandMeans })
   const x = [...x29, ...ex]
-  const finish = applyModel(pack.m, x)
-  const top = featureContribs(pack.m, x, Y_FEATURES).filter(c => c.contrib > 0).slice(0, 5)
+  const xx = pack.heavy ? [...x, ...x] : x
+  const finish = applyModel(pack.m, xx)
+  const top = featureContribs(pack.m, xx, pack.names || Y_FEATURES).filter(c => c.contrib > 0).slice(0, 5)
     .map(c => ({ name: c.name, contrib: +c.contrib.toFixed(4), value: +(+c.value).toFixed(4) }))
   return { finish_score: finish, extras: ex, kind: pack.kind, rain: pack.rain, top_contribs: top }
 }

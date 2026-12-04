@@ -1,12 +1,14 @@
 // BOX 3頭の選定だけを切り替える層（t269u / t279u）。
 // - 重賞かつ4歳以上のみ（effective_from 以降）: card-score と graded5 を等重み合成
-// - 非重賞の4歳以上のみ: card-score-age4
+// - 非重賞の4歳以上のみ（2026-12-04以降）: age4-elo-r5（出走表17特徴＋Elo相対）。履歴ギャップ等で使えなければ card-score-age4 → 29特徴
+// - 非重賞の4歳以上のみ（2026-12-03以前）: card-score-age4
 // - 3歳以下を含むレース（2026-12-04以降）: y_signals（29+信号）。それ以前・年齢欠測は29特徴
 // 点数(6点)・購入/見送りゲート・自信度は常に29特徴の軸（confidence_axis）で従来どおり。
 import { buildRaceRecommendation } from './selectionReason.js'
 import { cardBoxAge4, CARD } from './cardScoreAge4.js'
 import { gradedCombineBox, isGradedRace, GRADED } from './gradedScoreAge4.js'
 import { ySignalsEligible, YMODEL } from './ySignalsGate.js'
+import { eloBoxAge4, AGE4_ELO } from './age4Elo.js'
 
 const r4 = v => (v == null || !Number.isFinite(+v) ? null : +(+v).toFixed(4))
 
@@ -21,7 +23,9 @@ function applyBox(rec, race, preds, boxHorsesMeta, method, extra = {}) {
   const ax = meta.axis
   const label = method === 'graded5_card_combined'
     ? `重賞×4歳以上の出走表スコアと直近5走モデルの合成（${GRADED?.version || 'graded5'}）`
-    : `4歳以上限定の出走表評価（${CARD.version}）`
+    : method === 'age4_elo'
+      ? `4歳以上平場の出走表評価＋Elo相対（${AGE4_ELO.version}）`
+      : `4歳以上限定の出走表評価（${CARD.version}）`
   const comment = rec.selection_comment.replace(/主買い目は三連単三頭ボックス6点（[^）]*）。/, `主買い目は三連単三頭ボックス6点（${boxHorses.join('−')}の全順列）。`) +
     ` 買い目の3頭は${label}で選定。自信度と推奨/見送りは29特徴の軸${ax ? ` ${ax.umaban}番${ax.name}` : ''}で従来どおり判定。`
   return {
@@ -32,6 +36,7 @@ function applyBox(rec, race, preds, boxHorsesMeta, method, extra = {}) {
       card_score_version: CARD?.version ?? null,
       card_history_through: extra.card_history_through ?? null,
       graded5_version: GRADED?.version ?? null,
+      ...(method === 'age4_elo' ? { age4_elo_version: AGE4_ELO.version } : {}),
       graded_history_through: extra.graded_history_through ?? null,
       is_graded_race: !!extra.is_graded_race,
       card_box: extra.meta?.card_box || { ranks: boxHorsesMeta.map(h => h.umaban), model29_top3: meta.top3.map(h => h.umaban), ...(extra.card_box || {}) },
@@ -63,9 +68,28 @@ export function buildSelection(race, preds, { laterCards = [] } = {}) {
     // 重賞でも合成不可なら card / 29特徴へフォールバック
   }
 
+  // 非重賞×pure_O（2026-12-04以降）: Elo相対モデルを優先。使えないときは理由を残して従来の card-score-age4 / 29特徴へ
+  let eloFallback = null
+  if (!gradedFlag) {
+    const el = eloBoxAge4(race, { laterCards })
+    if (el.eligible) {
+      return applyBox(rec, race, preds, el.box, 'age4_elo', {
+        is_graded_race: false,
+        card_history_through: el.history_through,
+        meta: {
+          box_method_reason: el.memrobo_forced ? 'pure_O_memrobo_forced' : 'pure_O',
+          card_box: { mass: +el.box_mass.toFixed(6), ranks: el.box.map(h => h.card_rank), model29_top3: rec.selection_meta.top3.map(h => h.umaban) },
+          age4_elo_box: { scores: el.scores.map(s => ({ umaban: s.umaban, u: +s.u.toFixed(6), elo: s.elo, elo_found: s.elo_found })) },
+        },
+      })
+    }
+    if (el.reason !== 'before_effective_date' && !['pure_Y', 'mixed', 'age_or_sled_missing'].includes(el.reason)) eloFallback = { reason: el.reason, history_gap_horses: el.history_gap_horses ?? null, history_through: el.history_through ?? null }
+  }
+
   const card = cardBoxAge4(race, { laterCards })
   if (card.reason === 'before_effective_date') return rec
   const meta = rec.selection_meta
+  const fb = eloFallback ? { age4_elo_fallback: eloFallback, age4_elo_version: AGE4_ELO.version } : {}
   if (!card.eligible) {
     const y = ySignalsEligible(race, YMODEL, race.race_date)
     return {
@@ -77,6 +101,7 @@ export function buildSelection(race, preds, { laterCards = [] } = {}) {
         card_score_version: CARD?.version ?? null,
         graded5_version: GRADED?.version ?? null,
         is_graded_race: gradedFlag,
+        ...fb,
       },
     }
   }
@@ -84,6 +109,7 @@ export function buildSelection(race, preds, { laterCards = [] } = {}) {
     is_graded_race: gradedFlag,
     card_history_through: card.history_through,
     meta: {
+      ...fb,
       box_method_reason: card.memrobo_forced ? 'pure_O_memrobo_forced' : 'pure_O',
       card_box: { mass: +card.box_mass.toFixed(6), ranks: card.box.map(h => h.card_rank), model29_top3: meta.top3.map(h => h.umaban) },
     },

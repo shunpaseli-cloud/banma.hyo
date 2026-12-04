@@ -138,7 +138,7 @@ try {
   const one = Object.values(lp.byHorse)[0]
   assert.equal(typeof one.finish_score, 'number')
   assert.ok('past_form' in one)
-  assert.ok(one.score_model === 'y_signals' || one.score_model === 'y_signals_rain')
+  assert.ok(['y_signals', 'y_signals_rain', 'y_signals_p9', 'y_signals_p9_rain', 'y_signals_p9_heavy'].includes(one.score_model), one.score_model)
 
   // 4歳以上のみのカードを 12/4 にずらしても y_signals は付かない
   const oCard = cards.races.find(r => {

@@ -1,0 +1,72 @@
+// 4歳以上平場（非重賞・全頭4歳以上）の三連単3頭BOX: 出走表17特徴 + Elo相対(R5) の PL モデル（age4-elo-r5-v1, t399u, 2026-12-04〜）。
+// 並行保存 AGE4_ELO（/workspace/banma_shadow）と同じ凍結モデル（2026-11 月次、学習は 2026-11-01 より前の pure_O）。
+// 履歴は同梱の公式確定成績（history_through 以前の開催日のみ）。当日・同日先行レースの結果、人気・オッズ、馬体重は使わない。
+// 点数(6点)・購入/見送り・自信度は従来どおり29特徴の軸（呼び出し側 boxSelection.js が BOX の3頭だけ差し替える）。
+import MODEL from './data/learned_model_age4_elo.json' with { type: 'json' }
+import HISTORY from './data/card_history_age4_elo.json' with { type: 'json' }
+import ELO from './data/elo_age4.json' with { type: 'json' }
+import { ageType, parseClass, cardFeatures, plBox, isScratched } from './cardScoreAge4.js'
+import { isMemrobo } from './memrobo.js'
+
+export const AGE4_ELO = MODEL
+const nk = s => String(s ?? '').normalize('NFKC')
+const ek = s => nk(s).replace(/[\s\u3000]/g, '')
+
+/** 発走日 D 時点の Elo（history_through 以前の開催日だけで更新済み）。同名は生年=D年-年齢で照合、複数なら生年の早い方、該当なし→初期値。 */
+export function eloOf(name, age, date, elo = ELO) {
+  const c = elo.horses[ek(name)]
+  if (!c || age == null || !Number.isFinite(+age)) return { r: elo.r0, found: false }
+  const y = +date.slice(0, 4) - +age
+  const m = c.filter(([b]) => b && b !== 'None' && +b.slice(0, 4) === y).sort((a, b) => (a[0] < b[0] ? -1 : 1))
+  return m.length ? { r: m[0][1], found: true } : { r: elo.r0, found: false }
+}
+
+/** R5_elo: [(自馬 − 他馬平均)/100, (自馬 − 他馬上位3頭平均)/100]（出走予定馬のみ）。 */
+export function eloRelative(ratings) {
+  return ratings.map((v, i) => {
+    const o = ratings.filter((_, j) => j !== i)
+    if (!o.length) return [0, 0]
+    const top = [...o].sort((a, b) => b - a).slice(0, 3)
+    return [(v - o.reduce((s, x) => s + x, 0) / o.length) / 100, (v - top.reduce((s, x) => s + x, 0) / top.length) / 100]
+  })
+}
+
+export function eloUtilities(rows, model = MODEL) {
+  return rows.map(r => model.features.reduce((s, k, i) => s + ((r.f[k] - model.mu[i]) / model.sd[i]) * model.beta[i], 0))
+}
+
+/** レース単位の判定と BOX。eligible=false のときは理由のみ返す（呼び出し側は従来の card_score_age4 / 29特徴へ戻す）。 */
+export function eloBoxAge4(race, { model = MODEL, hist = HISTORY, elo = ELO, laterCards = [] } = {}) {
+  if (!model) return { eligible: false, reason: 'age4_elo_model_missing' }
+  const date = race.race_date
+  if (!date || date < model.effective_from_race_date) return { eligible: false, reason: 'before_effective_date' }
+  if (date <= hist.history_through || date <= elo.history_through) return { eligible: false, reason: 'age4_elo_history_not_prior' }
+  const type = ageType(race)
+  if (type !== 'pure_O') return { eligible: false, reason: type === 'unknown' ? 'age_or_sled_missing' : type, age_type: type }
+  let cls = parseClass(race.name)
+  if (!cls.ctype && race.race_class_raw) cls = parseClass(race.race_class_raw)
+  if (!cls.ctype) return { eligible: false, reason: 'age4_elo_class_missing', age_type: type }
+  const rows = cardFeatures(race, cls, hist)
+  if (rows.length < 3) return { eligible: false, reason: 'age4_elo_fewer_than_3', age_type: type }
+  // 同梱履歴の後〜前日の開催に出走した候補馬がいれば、その成績・Elo更新が未反映なので適用しない（当日結果は使わない）
+  const through = hist.history_through < elo.history_through ? hist.history_through : elo.history_through
+  const gap = laterCards.filter(r => r.race_date > through && r.race_date < date)
+  const gapHorses = new Set(gap.flatMap(r => (r.entries || []).filter(e => !isScratched(e)).map(e => nk(e.name))))
+  const gapNames = rows.filter(r => gapHorses.has(nk(r.name))).map(r => r.name)
+  if (gapNames.length) return { eligible: false, reason: 'age4_elo_history_gap', age_type: type, history_gap_horses: gapNames, history_through: through }
+  const st = (race.entries || []).filter(e => !isScratched(e))
+  const ent = new Map(st.map(e => [+e.umaban, e]))
+  const er = rows.map(r => { const e = ent.get(r.umaban); return eloOf(e.name, e.age, date, elo) })
+  const rel = eloRelative(er.map(x => x.r))
+  rows.forEach((r, i) => { model.elo_cols.forEach((k, j) => { r.f[k] = rel[i][j] }) })
+  const u = eloUtilities(rows, model)
+  const mi = rows.findIndex(r => isMemrobo(r.name)), { set, mass, p } = plBox(u, mi >= 0 ? mi : null)
+  const order = [...set].sort((a, b) => (mi >= 0 && a === mi ? -1 : mi >= 0 && b === mi ? 1 : u[b] - u[a] || a - b))
+  const sorted = [...u].sort((a, b) => b - a)
+  return {
+    eligible: true, age_type: type, model_version: model.version, history_through: through, memrobo_forced: mi >= 0,
+    box: order.map(i => ({ umaban: rows[i].umaban, name: rows[i].name, horse_id: rows[i].horse_id, card_rank: sorted.indexOf(u[i]) + 1 })),
+    box_mass: mass,
+    scores: rows.map((r, i) => ({ umaban: r.umaban, u: u[i], p: p[i], elo: +er[i].r.toFixed(3), elo_found: er[i].found, history: r.history })),
+  }
+}

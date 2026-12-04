@@ -14,7 +14,7 @@ try{
  const original=store.getSnapshotState().snapshot,rawRaces=JSON.parse(await readFile('src/data/races_from_pdf.json')),rawSnapshot=await readFile('public/prediction-snapshot.json','utf8')
  const {lookupConfidence}=await server.ssrLoadModule('/src/selectionReason.js')
  const preserved=original.races.filter(r=>r.race_date<='2026-11-08'),mid=original.races.filter(r=>r.race_date>='2026-11-15'&&r.race_date<='2026-11-16'),added=original.races.filter(r=>r.race_date>='2026-11-21'&&r.race_date<='2026-11-22'),nov23=original.races.filter(r=>r.race_date==='2026-11-23'),nov28=original.races.filter(r=>r.race_date==='2026-11-28'),nov29=original.races.filter(r=>r.race_date==='2026-11-29'),nov30=original.races.filter(r=>r.race_date==='2026-11-30')
- assert.equal(original.races.length,132);assert.equal(preserved.length,36);assert.equal(mid.length,24);assert.equal(added.length,24);assert.equal(nov23.length,12);assert.equal(nov28.length,12);assert.equal(nov29.length,12);assert.equal(nov30.length,12)
+ const dec4=original.races.filter(r=>r.race_date==='2026-12-04');assert.equal(original.races.length,144);assert.equal(dec4.length,12);assert.equal(dec4.filter(r=>r.snapshot_timing==='prestart').length,12);assert.equal(preserved.length,36);assert.equal(mid.length,24);assert.equal(added.length,24);assert.equal(nov23.length,12);assert.equal(nov28.length,12);assert.equal(nov29.length,12);assert.equal(nov30.length,12)
  assert.equal(preserved.filter(r=>r.snapshot_timing==='postrace').length,24);assert.equal(preserved.filter(r=>r.snapshot_timing==='prestart').length,12)
  assert.equal(mid.filter(r=>r.snapshot_timing==='prestart').length,24);assert.equal(added.filter(r=>r.snapshot_timing==='prestart').length,24);assert.equal(nov23.filter(r=>r.snapshot_timing==='prestart').length,12);assert.equal(nov28.filter(r=>r.snapshot_timing==='prestart').length,12);assert.equal(nov29.filter(r=>r.snapshot_timing==='prestart').length,12);assert.equal(nov30.filter(r=>r.snapshot_timing==='prestart').length,12)
  const archived=JSON.parse(await readFile('public/prediction-history/card4-20261109T195011JST-f488b7eea55e/prediction-snapshot.json'))
@@ -38,6 +38,11 @@ try{
  const v2=effectiveV2Map(log,new Set(rawRaces.map(r=>r.race_id)))
  const replay29=calculateRows(rawRaces,original.meta.weather.raw,nov29[0].snapshot_saved_at,{moistureV2:v2})
  for(const row of [...nov29,...nov30]){const r=replay29.find(r=>r.race_id===row.race_id);for(const key of ['selection_meta','predictions','confidence','tickets','recommended'])assert.deepEqual(r[key],row[key],'nov29-30 calculator replay '+row.race_id+' '+key)}
+ // 12/4: +9案・Elo相対（2026-12-04〜）を同じ入力で再計算して保存行と一致
+ // v2 は保存行に記録された発走前 stage1 値（gh-pages 664e267 の水分ログ由来）をそのまま渡す
+ const v2dec4={...v2};for(const row of dec4){const v=row.moisture?.v2;if(v&&v.value!=null)v2dec4[row.race_id]={value:+v.value,stage:v.stage,saved_at:v.saved_at,model_version:v.model_version,fallback:!!v.fallback}}
+ const replay124=calculateRows(rawRaces,original.meta.weather.raw,dec4[0].snapshot_saved_at,{moistureV2:v2dec4})
+ for(const row of dec4){const r=replay124.find(r=>r.race_id===row.race_id);for(const key of ['selection_meta','predictions','confidence','tickets','recommended'])assert.deepEqual(r[key],row[key],'dec4 calculator replay '+row.race_id+' '+key)}
  assert.equal(nov29.find(r=>r.race_id==='20261129-R11').selection_meta.is_graded_race,true)
  assert.equal(nov29.find(r=>r.race_id==='20261129-R11').selection_meta.box_method,'model29')
  assert.equal(nov30.find(r=>r.race_id==='20261130-R11').selection_meta.box_method,'card_score_age4')
@@ -87,5 +92,5 @@ try{
  assert.ok(render(Info,{date:'2026-11-08',view:'races'}).includes('精度検証用記録としては扱えません'))
  assert.equal(memory.has('banma.feedback'),false,'no automatic learning')
  store.acceptSnapshot(original,{status:'current'})
- console.log('PASS shared snapshot: 132R (36 preserved + 24 Nov15-16 + 24 Nov21-22 + 12 Nov23 + 12 Nov28 + 12 Nov29 + 12 Nov30) exact CLI replay; normal/confidence/results/detail same version/top3/score/confidence/6 tickets; Nov8 R4 4-10-8/.744 original table; one concurrent calculation; stable load order; latest-input refresh; immutable history; stale/version mismatch/missing weather; strict prestart boundary; no auto learning.')
+ console.log('PASS shared snapshot: 144R (36 preserved + 24 Nov15-16 + 24 Nov21-22 + 12 Nov23 + 12 Nov28 + 12 Nov29 + 12 Nov30 + 12 Dec4 new models) exact CLI replay; normal/confidence/results/detail same version/top3/score/confidence/6 tickets; Nov8 R4 4-10-8/.744 original table; one concurrent calculation; stable load order; latest-input refresh; immutable history; stale/version mismatch/missing weather; strict prestart boundary; no auto learning.')
 }finally{await server.close()}
