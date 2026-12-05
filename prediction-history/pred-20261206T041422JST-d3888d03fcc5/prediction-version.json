@@ -1,0 +1,71 @@
+{
+ "version": "pred-20261206T041422JST-d3888d03fcc5",
+ "generated_at_asia_tokyo": "2026-12-06T04:14:22+09:00",
+ "models": {
+  "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
+  "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b",
+  "learned_weights.json": "8a2a3030cf474bd9f48ec62fd4492a611547fca72e2b9a3ca60e5f1d94b59de7",
+  "card_history_age4.json": "76f8c4ffd10074e040edd1d079607879fef633d2cc159cd4d07d5a4e5f030ef9",
+  "learned_model_y_signals.json": "c153233fa0a04901db7a43a9bf3c5124502c961c30734524c817be2407cef3b9",
+  "learned_model_y_signals_p9.json": "5194e13b06009d7527f4bde7bffa3ec7765c66ada4b689f324290566e0851ca3",
+  "learned_model_age4_elo.json": "6892d15b12fffa890e0cc639b1542646433de2c1abf2c3cff425e9916e534571",
+  "card_history_age4_elo.json": "fb40277302d0ae584ed90e5bc35a12c9b953fc7b8bddb9212da2cb27b6021774",
+  "elo_age4.json": "7763ce4fa623799886b41606aa93e6a281b853512a61596b5cb030f3f5157f4b"
+ },
+ "engine": "d89be610d6c47fd56e0bad7ffb1c07be9994f504424ee797aba34d3c57034a25",
+ "weather_status": "retrieved",
+ "weather_retrieved_at": "2026-12-06T04:14:18+09:00",
+ "legacy": {
+  "path": "prediction-history/legacy-20261106T190648/",
+  "prestart_summary": {
+   "races": 7,
+   "hits": 0,
+   "stake_yen": 4200,
+   "return_yen": 0
+  }
+ },
+ "confidence_method": "condition-table-v1",
+ "confidence_table": {
+  "version": "condition-table-v1",
+  "source_commit": "6d887900e859109b415d04ecb585fa4bc160ee2f",
+  "table_sha256": "1406e81faaf37601bca1fc93734c1d9b9d796165ea7753a21bf3924f7dfab254",
+  "fallback": [
+   "joint",
+   "coarse",
+   "pf_only",
+   "baseline"
+  ],
+  "note": "元の保存条件別テーブルと元の見送り・メムロ補正。29特徴の馬スコア・順位・BOX・推奨ゲートは不変。"
+ },
+ "card_score_age4": {
+  "version": "card-score-age4-v1",
+  "effective_from_race_date": "2026-11-09",
+  "history_through": "2026-11-08",
+  "scope": "4歳以上だけのレースの3頭BOX候補のみ。3歳以下・混合・発効日前は29特徴BOXのまま。点数・見送り・自信度は不変。",
+  "saved_rows": "既存保存行は再生成せず不変（snapshot_versionのみ更新）。"
+ },
+ "previous_snapshot_version": "pred-20261204T101041JST-21e2dbab6164",
+ "snapshot_sha256": "d4300ff0502f98248e28f190099ea45d92ab127d4be749cb29077ff4989def0d",
+ "graded5_age4": {
+  "version": "graded5-age4-v1",
+  "scope": "重賞(BG1-3)×4歳以上だけのレース: 出走表スコアと重賞5走モデルの等重み合成で3頭BOX、1位を軸。history_gapで29特徴へ戻さない。自信度・推奨/見送りは29特徴の軸で従来どおり。",
+  "history_files": {
+   "graded_form_history_age4_r20261116.json": "1560fe0ba715ce64492ead3bfedf2cf00894870f9aa6492e4409d971b679d333",
+   "card_history_age4_graded_r20261116.json": "ccc14792d1aeff6667975d8118fdf41eb42b0f1c22e3f059f2cd5973fb82c7a1"
+  },
+  "history_through": "2026-11-16",
+  "applied_rows": [
+   "20261122-R11"
+  ],
+  "applied_at": "2026-11-20T21:22:25+09:00"
+ },
+ "plus9_age4_elo": {
+  "effective_from_race_date": "2026-12-04",
+  "instruction": "user t399u/t400u 2026-12-04",
+  "y_layer": "y-signals-p9-v1 (+9案 T2_int_s2_trown): pre-race moisture gate >=3.0% -> heavy interaction model, >=1.8% -> rain model trained on own-official-moisture labels, else normal (= production y_signals final). Same frozen coefficients as the shadow +9 variant.",
+  "age4_flat": "age4-elo-r5-v1: non-graded all->=4yo races, card17 + Elo-relative R5, frozen 2026-11 monthly PL model; bundled history through 2026-11-30; candidate horse that ran after that -> age4_elo_history_gap -> previous card_score_age4 / model29 path",
+  "unchanged": "graded5 (BG races), confidence table, recommended gate, 6 tickets, learned_model.json",
+  "validation": "within noise in pre-registered validation (+9: 220 vs 218 hits 2025-26; Elo: overall 3-layer CI included 0, >=4yo flat 122 vs 100 single-layer). Adopted by user instruction, not by the pre-registered rule.",
+  "switched_before_post": "なし（12/6は発走前の新規保存）"
+ }
+}
