@@ -1,6 +1,6 @@
 {
- "version": "pred-20261204T101041JST-21e2dbab6164",
- "generated_at_asia_tokyo": "2026-12-04T10:10:41+09:00",
+ "version": "pred-20261206T041422JST-d3888d03fcc5",
+ "generated_at_asia_tokyo": "2026-12-06T04:14:22+09:00",
  "models": {
   "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
   "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b",
@@ -14,7 +14,7 @@
  },
  "engine": "d89be610d6c47fd56e0bad7ffb1c07be9994f504424ee797aba34d3c57034a25",
  "weather_status": "retrieved",
- "weather_retrieved_at": "2026-12-04T09:49:39+09:00",
+ "weather_retrieved_at": "2026-12-06T04:14:18+09:00",
  "legacy": {
   "path": "prediction-history/legacy-20261106T190648/",
   "prestart_summary": {
@@ -44,8 +44,8 @@
   "scope": "4歳以上だけのレースの3頭BOX候補のみ。3歳以下・混合・発効日前は29特徴BOXのまま。点数・見送り・自信度は不変。",
   "saved_rows": "既存保存行は再生成せず不変（snapshot_versionのみ更新）。"
  },
- "previous_snapshot_version": "pred-20261204T100353JST-348b9665ce8a",
- "snapshot_sha256": "f3ab1c05f5e371949ee474a678b80c3b6b203558615ea808fa57c219c9b6ef27",
+ "previous_snapshot_version": "pred-20261204T101041JST-21e2dbab6164",
+ "snapshot_sha256": "d4300ff0502f98248e28f190099ea45d92ab127d4be749cb29077ff4989def0d",
  "graded5_age4": {
   "version": "graded5-age4-v1",
   "scope": "重賞(BG1-3)×4歳以上だけのレース: 出走表スコアと重賞5走モデルの等重み合成で3頭BOX、1位を軸。history_gapで29特徴へ戻さない。自信度・推奨/見送りは29特徴の軸で従来どおり。",
@@ -66,6 +66,6 @@
   "age4_flat": "age4-elo-r5-v1: non-graded all->=4yo races, card17 + Elo-relative R5, frozen 2026-11 monthly PL model; bundled history through 2026-11-30; candidate horse that ran after that -> age4_elo_history_gap -> previous card_score_age4 / model29 path",
   "unchanged": "graded5 (BG races), confidence table, recommended gate, 6 tickets, learned_model.json",
   "validation": "within noise in pre-registered validation (+9: 220 vs 218 hits 2025-26; Elo: overall 3-layer CI included 0, >=4yo flat 122 vs 100 single-layer). Adopted by user instruction, not by the pre-registered rule.",
-  "switched_before_post": "2026-12-04の予想は旧本番方式では一度も公開されておらず、最初の公開から新モデル（+9案・Elo相対）。旧本番方式で計算した場合の買い目は /workspace/banma_pred_20261204_prechange/ に事後記録として保存（公開物ではない）。 2026-12-05分も最初の公開から新モデル。"
+  "switched_before_post": "なし（12/6は発走前の新規保存）"
  }
 }
