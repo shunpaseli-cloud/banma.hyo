@@ -8,25 +8,20 @@
     "additional_result_source": "umanity result-only import;24final crosschecked NAR,12pending; incoming predictions ignored",
     "last_result_update": {
       "date": "2026-12-06",
-      "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+      "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
       "confirmed_races": {
         "2026-11-28": 12,
         "2026-11-29": 12,
         "2026-11-30": 12,
         "2026-12-04": 12,
         "2026-12-05": 12,
-        "2026-12-06": 8
+        "2026-12-06": 12
       },
-      "pending_races": [
-        "20261206-R09",
-        "20261206-R10",
-        "20261206-R11",
-        "20261206-R12"
-      ],
+      "pending_races": [],
       "payout_missing_races": [],
       "crosscheck_disagreements": 0,
       "prediction_unchanged": true,
-      "note": "NAR公式 RaceMarkTable 2026-12-06 は作業時点（2026-12-06 18:23 JST）で 8R確定（1–8R）、残り4Rは未確定。確定分は着順全頭・三連複・三連単払戻をNAR RaceMarkTable・NAR当日払戻金（RefundMoneyList）・スポーツナビで照合（不一致0）。公式成績PDF（開催ID 0000001792）は当日未公開（302→404）のためPDF未照合。4R 2番オシマダイヤは出走取消（NAR当日メニュー変更情報・疾病）。採点は再予想版 pred-20261206T125026JST-788166be0d95（BOX 10-4-5）、元の予想 pred-20261206T041422JST-d3888d03fcc5（BOX 10-2-4）は別記録。umanityはAWS WAFチャレンジ（HTTP 202、本文0）で本文を取得できず未照合。同一開催の発走前本番予想および learned_model.json・水分ログは変更していない。未確定Rの着順・払戻は未確定のまま（推測しない）。"
+      "note": "NAR公式 RaceMarkTable 2026-12-06 の全12R確定を一次出典とし、ばんえい公式成績表PDF（開催ID 0000001792＝第18回3日目。2026-12-06 20:35 JST頃に公開を確認）およびスポーツナビ、NAR当日払戻金（RefundMoneyList）で照合。着順全頭・三連複・三連単の組合せと払戻金額はNAR RaceMarkTable・NAR当日払戻金・公式PDF・スポーツナビで一致（不一致0）。3R 3番アアモンドタイガーは競走中止（公式成績PDFは「第２障害上で競走を中止した」。RaceMarkTable・スポーツナビに返還の記載なし）。4R 2番オシマダイヤは出走取消（NAR当日メニューの変更理由は疾病。公式成績PDFは「熱発のため出走を取り消した」。スポーツナビは「返還があります」と記載。NAR RaceMarkTable本文に「返還」の語はなし）。採点は再予想版 pred-20261206T125026JST-788166be0d95（BOX 10-4-5）、元の予想 pred-20261206T041422JST-d3888d03fcc5（BOX 10-2-4）は別記録。umanityはAWS WAFチャレンジ（HTTP 202、本文0）で本文を取得できず未照合。同一開催の発走前本番予想および learned_model.json・水分ログは変更していない。"
     }
   },
   "dates": {
@@ -87,8 +82,8 @@
       "confirmed_races": 12
     },
     "2026-12-06": {
-      "status": "provisional",
-      "confirmed_races": 8
+      "status": "final",
+      "confirmed_races": 12
     }
   },
   "races": {
@@ -23701,6 +23696,8 @@
       "start_time_jst": "13:55",
       "source_urls": [
         "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=1",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf",
         "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030301"
       ],
       "finishes": [
@@ -23765,7 +23762,7 @@
           "status": "finished"
         }
       ],
-      "source_html_sha256": "6ba7608a0296c33f0cc4ec86e571ca82aa9eee321b5b10f04539204a380b6ea8",
+      "source_html_sha256": "177782f4adb9f98000479ecd5bc36a1791dc80ac239cb3e2f9a3a6b3fa8bb113",
       "payouts": {
         "trio": [
           {
@@ -23789,19 +23786,19 @@
         ]
       },
       "refunds": [],
-      "result_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_finalized_at": null,
       "retrieval_time_scope": "race",
       "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。",
       "umanity_race_id": "2026120603180301",
-      "result_source": "NAR公式 / スポーツナビ",
+      "result_source": "NAR公式 / ばんえい公式成績表PDF / スポーツナビ",
       "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=1",
-      "result_source_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_source_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_crosscheck": {
         "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=1",
-        "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+        "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
         "match": true,
-        "status": "sportsnavi_match_pdf_unpublished",
+        "status": "top3_and_trio_trifecta_match",
         "sources": [
           {
             "name": "ばんえい公式成績表PDF",
@@ -23809,14 +23806,14 @@
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf"
             ],
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
-            "match": null,
-            "status": "unpublished"
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
           },
           {
             "name": "スポーツナビ",
             "url": "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030301",
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
             "match": true,
             "status": "top3_and_trio_trifecta_match"
           }
@@ -23827,7 +23824,7 @@
           "header": "x-amzn-waf-action: challenge",
           "body_bytes": 0,
           "list_url": "https://nar.umanity.jp/racedata_top.php?date=20261206&place=3",
-          "note": "2026-12-06T18:23:17+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
+          "note": "2026-12-06T20:41:26+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
           "race_id": "2026120603180301",
           "url": "https://nar.umanity.jp/racecard_result.php?race_id=2026120603180301"
         }
@@ -23841,6 +23838,8 @@
       "start_time_jst": "14:30",
       "source_urls": [
         "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=2",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf",
         "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030302"
       ],
       "finishes": [
@@ -23893,7 +23892,7 @@
           "status": "finished"
         }
       ],
-      "source_html_sha256": "2aba7d4dce5546ad276175ae12c41a82427a984827b4c25512650e2219394adb",
+      "source_html_sha256": "3857d587ec437200b747cc601f29d92296f2746415a336b58e223016cb1da9c7",
       "payouts": {
         "trio": [
           {
@@ -23917,19 +23916,19 @@
         ]
       },
       "refunds": [],
-      "result_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_finalized_at": null,
       "retrieval_time_scope": "race",
       "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。",
       "umanity_race_id": "2026120603180302",
-      "result_source": "NAR公式 / スポーツナビ",
+      "result_source": "NAR公式 / ばんえい公式成績表PDF / スポーツナビ",
       "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=2",
-      "result_source_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_source_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_crosscheck": {
         "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=2",
-        "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+        "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
         "match": true,
-        "status": "sportsnavi_match_pdf_unpublished",
+        "status": "top3_and_trio_trifecta_match",
         "sources": [
           {
             "name": "ばんえい公式成績表PDF",
@@ -23937,14 +23936,14 @@
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf"
             ],
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
-            "match": null,
-            "status": "unpublished"
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
           },
           {
             "name": "スポーツナビ",
             "url": "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030302",
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
             "match": true,
             "status": "top3_and_trio_trifecta_match"
           }
@@ -23955,7 +23954,7 @@
           "header": "x-amzn-waf-action: challenge",
           "body_bytes": 0,
           "list_url": "https://nar.umanity.jp/racedata_top.php?date=20261206&place=3",
-          "note": "2026-12-06T18:23:17+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
+          "note": "2026-12-06T20:41:26+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
           "race_id": "2026120603180302",
           "url": "https://nar.umanity.jp/racecard_result.php?race_id=2026120603180302"
         }
@@ -23969,6 +23968,8 @@
       "start_time_jst": "15:05",
       "source_urls": [
         "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=3",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf",
         "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030303"
       ],
       "finishes": [
@@ -24028,7 +24029,7 @@
           "note": "競走中止（NAR公式は「中止」、スポーツナビは「競走中止」）"
         }
       ],
-      "source_html_sha256": "ebb3cc6f653746e5df35217422ad1dc551d3657ea94e41169938064495f4e654",
+      "source_html_sha256": "27da09b25ed44a4c738f90d25d7dc173f336bf33e383fb45c4ee034463f913a4",
       "payouts": {
         "trio": [
           {
@@ -24052,19 +24053,19 @@
         ]
       },
       "refunds": [],
-      "result_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_finalized_at": null,
       "retrieval_time_scope": "race",
-      "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。 3番アアモンドタイガーは競走中止（NAR公式は「中止」、スポーツナビは「競走中止」。RaceMarkTable・スポーツナビに返還の記載なし）。",
+      "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。 3番アアモンドタイガーは競走中止（NAR公式は「中止」、スポーツナビは「競走中止」。公式成績PDFは「３番アアモンドタイガー号は、第２障害上で競走を中止した」。RaceMarkTable・スポーツナビに返還の記載なし）。",
       "umanity_race_id": "2026120603180303",
-      "result_source": "NAR公式 / スポーツナビ",
+      "result_source": "NAR公式 / ばんえい公式成績表PDF / スポーツナビ",
       "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=3",
-      "result_source_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_source_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_crosscheck": {
         "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=3",
-        "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+        "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
         "match": true,
-        "status": "sportsnavi_match_pdf_unpublished",
+        "status": "top3_and_trio_trifecta_match",
         "sources": [
           {
             "name": "ばんえい公式成績表PDF",
@@ -24072,14 +24073,14 @@
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf"
             ],
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
-            "match": null,
-            "status": "unpublished"
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
           },
           {
             "name": "スポーツナビ",
             "url": "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030303",
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
             "match": true,
             "status": "top3_and_trio_trifecta_match"
           }
@@ -24090,7 +24091,7 @@
           "header": "x-amzn-waf-action: challenge",
           "body_bytes": 0,
           "list_url": "https://nar.umanity.jp/racedata_top.php?date=20261206&place=3",
-          "note": "2026-12-06T18:23:17+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
+          "note": "2026-12-06T20:41:26+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
           "race_id": "2026120603180303",
           "url": "https://nar.umanity.jp/racecard_result.php?race_id=2026120603180303"
         }
@@ -24104,6 +24105,8 @@
       "start_time_jst": "15:35",
       "source_urls": [
         "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=4",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf",
         "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030304"
       ],
       "finishes": [
@@ -24169,7 +24172,7 @@
           "note": "出走取消（NAR公式・スポーツナビとも「取消」）"
         }
       ],
-      "source_html_sha256": "28973747ad539727d3d816aa0824a6241edb68e4d17cef1ee568ec70ac077764",
+      "source_html_sha256": "cabd9fed64089ea511656b321e4f2c8718d6001dc5434c9324ac7975dc050b29",
       "payouts": {
         "trio": [
           {
@@ -24193,19 +24196,19 @@
         ]
       },
       "refunds": [],
-      "result_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_finalized_at": null,
       "retrieval_time_scope": "race",
-      "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。 2番オシマダイヤは出走取消（当日メニューの変更理由は疾病。スポーツナビは「返還があります」と記載。NAR RaceMarkTable本文に「返還」の語はなし）。 採点は再予想版（pred-20261206T125026JST-788166be0d95、BOX 10-4-5）で行う。元の予想（pred-20261206T041422JST-d3888d03fcc5、BOX 10-2-4）は取消馬2番オシマダイヤを含むため別記録（prediction-history）。",
+      "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。 2番オシマダイヤは出走取消（当日メニューの変更理由は疾病。公式成績PDFは「２番オシマダイヤ号は、熱発のため出走を取り消した」。スポーツナビは「返還があります」と記載。NAR RaceMarkTable本文に「返還」の語はなし）。 採点は再予想版（pred-20261206T125026JST-788166be0d95、BOX 10-4-5）で行う。元の予想（pred-20261206T041422JST-d3888d03fcc5、BOX 10-2-4）は取消馬2番オシマダイヤを含むため別記録（prediction-history）。",
       "umanity_race_id": "2026120603180304",
-      "result_source": "NAR公式 / スポーツナビ",
+      "result_source": "NAR公式 / ばんえい公式成績表PDF / スポーツナビ",
       "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=4",
-      "result_source_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_source_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_crosscheck": {
         "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=4",
-        "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+        "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
         "match": true,
-        "status": "sportsnavi_match_pdf_unpublished",
+        "status": "top3_and_trio_trifecta_match",
         "sources": [
           {
             "name": "ばんえい公式成績表PDF",
@@ -24213,14 +24216,14 @@
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf"
             ],
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
-            "match": null,
-            "status": "unpublished"
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
           },
           {
             "name": "スポーツナビ",
             "url": "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030304",
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
             "match": true,
             "status": "top3_and_trio_trifecta_match"
           }
@@ -24231,7 +24234,7 @@
           "header": "x-amzn-waf-action: challenge",
           "body_bytes": 0,
           "list_url": "https://nar.umanity.jp/racedata_top.php?date=20261206&place=3",
-          "note": "2026-12-06T18:23:17+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
+          "note": "2026-12-06T20:41:26+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
           "race_id": "2026120603180304",
           "url": "https://nar.umanity.jp/racecard_result.php?race_id=2026120603180304"
         }
@@ -24245,6 +24248,8 @@
       "start_time_jst": "16:10",
       "source_urls": [
         "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=5",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf",
         "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030305"
       ],
       "finishes": [
@@ -24309,7 +24314,7 @@
           "status": "finished"
         }
       ],
-      "source_html_sha256": "0623a08aa9fa3804beb08fd5e5d666fce62d689a3ea9b885eab144e40e7ecbc9",
+      "source_html_sha256": "2cf87578d3a6419a1a9980df8c679601915cb9a1cc82d3ca5670b19be07f483f",
       "payouts": {
         "trio": [
           {
@@ -24333,19 +24338,19 @@
         ]
       },
       "refunds": [],
-      "result_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_finalized_at": null,
       "retrieval_time_scope": "race",
       "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。",
       "umanity_race_id": "2026120603180305",
-      "result_source": "NAR公式 / スポーツナビ",
+      "result_source": "NAR公式 / ばんえい公式成績表PDF / スポーツナビ",
       "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=5",
-      "result_source_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_source_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_crosscheck": {
         "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=5",
-        "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+        "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
         "match": true,
-        "status": "sportsnavi_match_pdf_unpublished",
+        "status": "top3_and_trio_trifecta_match",
         "sources": [
           {
             "name": "ばんえい公式成績表PDF",
@@ -24353,14 +24358,14 @@
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf"
             ],
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
-            "match": null,
-            "status": "unpublished"
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
           },
           {
             "name": "スポーツナビ",
             "url": "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030305",
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
             "match": true,
             "status": "top3_and_trio_trifecta_match"
           }
@@ -24371,7 +24376,7 @@
           "header": "x-amzn-waf-action: challenge",
           "body_bytes": 0,
           "list_url": "https://nar.umanity.jp/racedata_top.php?date=20261206&place=3",
-          "note": "2026-12-06T18:23:17+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
+          "note": "2026-12-06T20:41:26+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
           "race_id": "2026120603180305",
           "url": "https://nar.umanity.jp/racecard_result.php?race_id=2026120603180305"
         }
@@ -24385,6 +24390,8 @@
       "start_time_jst": "16:45",
       "source_urls": [
         "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=6",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf",
         "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030306"
       ],
       "finishes": [
@@ -24449,7 +24456,7 @@
           "status": "finished"
         }
       ],
-      "source_html_sha256": "6a6276a138ec77bd4a8d2c37caace2028f4f1b22e7f4af4197150993b7bd4bc6",
+      "source_html_sha256": "ea4370a4bf75dd677209ca4e67e61acf73c1356d3088abb87b2788a987aa9439",
       "payouts": {
         "trio": [
           {
@@ -24473,19 +24480,19 @@
         ]
       },
       "refunds": [],
-      "result_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_finalized_at": null,
       "retrieval_time_scope": "race",
       "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。",
       "umanity_race_id": "2026120603180306",
-      "result_source": "NAR公式 / スポーツナビ",
+      "result_source": "NAR公式 / ばんえい公式成績表PDF / スポーツナビ",
       "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=6",
-      "result_source_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_source_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_crosscheck": {
         "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=6",
-        "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+        "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
         "match": true,
-        "status": "sportsnavi_match_pdf_unpublished",
+        "status": "top3_and_trio_trifecta_match",
         "sources": [
           {
             "name": "ばんえい公式成績表PDF",
@@ -24493,14 +24500,14 @@
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf"
             ],
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
-            "match": null,
-            "status": "unpublished"
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
           },
           {
             "name": "スポーツナビ",
             "url": "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030306",
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
             "match": true,
             "status": "top3_and_trio_trifecta_match"
           }
@@ -24511,7 +24518,7 @@
           "header": "x-amzn-waf-action: challenge",
           "body_bytes": 0,
           "list_url": "https://nar.umanity.jp/racedata_top.php?date=20261206&place=3",
-          "note": "2026-12-06T18:23:17+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
+          "note": "2026-12-06T20:41:26+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
           "race_id": "2026120603180306",
           "url": "https://nar.umanity.jp/racecard_result.php?race_id=2026120603180306"
         }
@@ -24525,6 +24532,8 @@
       "start_time_jst": "17:20",
       "source_urls": [
         "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=7",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf",
         "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030307"
       ],
       "finishes": [
@@ -24589,7 +24598,7 @@
           "status": "finished"
         }
       ],
-      "source_html_sha256": "003e3243ea508672d225027faa975218a32e9d48d402a0aabb48d18b2b1d930b",
+      "source_html_sha256": "1c494a76c91499c74ed3219fc89d43deaed6ed9038f21924ec4b8d51cc61dcd9",
       "payouts": {
         "trio": [
           {
@@ -24613,19 +24622,19 @@
         ]
       },
       "refunds": [],
-      "result_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_finalized_at": null,
       "retrieval_time_scope": "race",
       "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。",
       "umanity_race_id": "2026120603180307",
-      "result_source": "NAR公式 / スポーツナビ",
+      "result_source": "NAR公式 / ばんえい公式成績表PDF / スポーツナビ",
       "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=7",
-      "result_source_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_source_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_crosscheck": {
         "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=7",
-        "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+        "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
         "match": true,
-        "status": "sportsnavi_match_pdf_unpublished",
+        "status": "top3_and_trio_trifecta_match",
         "sources": [
           {
             "name": "ばんえい公式成績表PDF",
@@ -24633,14 +24642,14 @@
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf"
             ],
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
-            "match": null,
-            "status": "unpublished"
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
           },
           {
             "name": "スポーツナビ",
             "url": "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030307",
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
             "match": true,
             "status": "top3_and_trio_trifecta_match"
           }
@@ -24651,7 +24660,7 @@
           "header": "x-amzn-waf-action: challenge",
           "body_bytes": 0,
           "list_url": "https://nar.umanity.jp/racedata_top.php?date=20261206&place=3",
-          "note": "2026-12-06T18:23:17+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
+          "note": "2026-12-06T20:41:26+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
           "race_id": "2026120603180307",
           "url": "https://nar.umanity.jp/racecard_result.php?race_id=2026120603180307"
         }
@@ -24665,6 +24674,8 @@
       "start_time_jst": "17:55",
       "source_urls": [
         "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=8",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf",
         "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030308"
       ],
       "finishes": [
@@ -24723,7 +24734,7 @@
           "status": "finished"
         }
       ],
-      "source_html_sha256": "5a3f7023869a0004726c92eb5508308c5148e26a969e0cdc5a1db754ea2f513a",
+      "source_html_sha256": "18c2d7df1d05475a0943a4e54738071cfa29d1d7f7007785d3d835b59e70fa66",
       "payouts": {
         "trio": [
           {
@@ -24747,19 +24758,19 @@
         ]
       },
       "refunds": [],
-      "result_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_finalized_at": null,
       "retrieval_time_scope": "race",
       "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。",
       "umanity_race_id": "2026120603180308",
-      "result_source": "NAR公式 / スポーツナビ",
+      "result_source": "NAR公式 / ばんえい公式成績表PDF / スポーツナビ",
       "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=8",
-      "result_source_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_source_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_crosscheck": {
         "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=8",
-        "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+        "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
         "match": true,
-        "status": "sportsnavi_match_pdf_unpublished",
+        "status": "top3_and_trio_trifecta_match",
         "sources": [
           {
             "name": "ばんえい公式成績表PDF",
@@ -24767,14 +24778,14 @@
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
               "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf"
             ],
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
-            "match": null,
-            "status": "unpublished"
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
           },
           {
             "name": "スポーツナビ",
             "url": "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030308",
-            "retrieved_at_jst": "2026-12-06T18:23:17+09:00",
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
             "match": true,
             "status": "top3_and_trio_trifecta_match"
           }
@@ -24785,7 +24796,7 @@
           "header": "x-amzn-waf-action: challenge",
           "body_bytes": 0,
           "list_url": "https://nar.umanity.jp/racedata_top.php?date=20261206&place=3",
-          "note": "2026-12-06T18:23:17+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
+          "note": "2026-12-06T20:41:26+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
           "race_id": "2026120603180308",
           "url": "https://nar.umanity.jp/racecard_result.php?race_id=2026120603180308"
         }
@@ -24794,98 +24805,564 @@
     "20261206-R09": {
       "race_date": "2026-12-06",
       "race_no": 9,
-      "status": "provisional",
+      "status": "final",
       "race_name": "ロマンあふれる女王決戦Ｂ３－６",
       "start_time_jst": "18:30",
       "source_urls": [
         "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=9",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf",
         "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030309"
       ],
-      "finishes": [],
+      "finishes": [
+        {
+          "finish": 1,
+          "umaban": 10,
+          "name": "ホクショウハヤテ",
+          "status": "finished"
+        },
+        {
+          "finish": 2,
+          "umaban": 6,
+          "name": "オレノトウコン",
+          "status": "finished"
+        },
+        {
+          "finish": 3,
+          "umaban": 9,
+          "name": "ミントエース",
+          "status": "finished"
+        },
+        {
+          "finish": 4,
+          "umaban": 3,
+          "name": "オーディン",
+          "status": "finished"
+        },
+        {
+          "finish": 5,
+          "umaban": 8,
+          "name": "ビール",
+          "status": "finished"
+        },
+        {
+          "finish": 6,
+          "umaban": 1,
+          "name": "アアモンドノサップ",
+          "status": "finished"
+        },
+        {
+          "finish": 7,
+          "umaban": 2,
+          "name": "イワキボブ",
+          "status": "finished"
+        },
+        {
+          "finish": 8,
+          "umaban": 7,
+          "name": "ホクセイシーマ",
+          "status": "finished"
+        },
+        {
+          "finish": 9,
+          "umaban": 4,
+          "name": "アソノリキ",
+          "status": "finished"
+        },
+        {
+          "finish": 10,
+          "umaban": 5,
+          "name": "ドウナンカツユウホ",
+          "status": "finished"
+        }
+      ],
+      "source_html_sha256": "121814a0d4d89d0644f3bf3bcfc26c847605b060e3c7179538ad093bc1a1053c",
       "payouts": {
-        "trio": null,
-        "trifecta": null
+        "trio": [
+          {
+            "combo": [
+              6,
+              9,
+              10
+            ],
+            "yen": 4920
+          }
+        ],
+        "trifecta": [
+          {
+            "combo": [
+              10,
+              6,
+              9
+            ],
+            "yen": 14710
+          }
+        ]
       },
       "refunds": [],
-      "result_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_finalized_at": null,
       "retrieval_time_scope": "race",
-      "note": "公式結果未確定・未公表。着順・払戻は未確定（推測しない）。NAR RaceMarkTableは成績未掲載（エラー）、スポーツナビも結果未掲載、公式成績PDF未公開。",
-      "result_source": "NAR公式（未確定）",
+      "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。",
+      "umanity_race_id": "2026120603180309",
+      "result_source": "NAR公式 / ばんえい公式成績表PDF / スポーツナビ",
       "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=9",
-      "result_source_retrieved_at": "2026-12-06T18:23:17+09:00"
+      "result_source_retrieved_at": "2026-12-06T20:41:26+09:00",
+      "official_crosscheck": {
+        "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=9",
+        "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+        "match": true,
+        "status": "top3_and_trio_trifecta_match",
+        "sources": [
+          {
+            "name": "ばんえい公式成績表PDF",
+            "urls": [
+              "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+              "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf"
+            ],
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
+          },
+          {
+            "name": "スポーツナビ",
+            "url": "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030309",
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
+          }
+        ],
+        "umanity": {
+          "attempted": true,
+          "http": 202,
+          "header": "x-amzn-waf-action: challenge",
+          "body_bytes": 0,
+          "list_url": "https://nar.umanity.jp/racedata_top.php?date=20261206&place=3",
+          "note": "2026-12-06T20:41:26+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
+          "race_id": "2026120603180309",
+          "url": "https://nar.umanity.jp/racecard_result.php?race_id=2026120603180309"
+        }
+      }
     },
     "20261206-R10": {
       "race_date": "2026-12-06",
       "race_no": 10,
-      "status": "provisional",
+      "status": "final",
       "race_name": "シンの王者決定大村ＧＰ！Ｂ３－１",
       "start_time_jst": "19:00",
       "source_urls": [
         "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=10",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf",
         "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030310"
       ],
-      "finishes": [],
+      "finishes": [
+        {
+          "finish": 1,
+          "umaban": 5,
+          "name": "ジェイセリーヌ",
+          "status": "finished"
+        },
+        {
+          "finish": 2,
+          "umaban": 4,
+          "name": "コウイッテン",
+          "status": "finished"
+        },
+        {
+          "finish": 3,
+          "umaban": 10,
+          "name": "サクラジェームス",
+          "status": "finished"
+        },
+        {
+          "finish": 4,
+          "umaban": 2,
+          "name": "クリスタルスペリオ",
+          "status": "finished"
+        },
+        {
+          "finish": 5,
+          "umaban": 7,
+          "name": "ヤマツネライン",
+          "status": "finished"
+        },
+        {
+          "finish": 6,
+          "umaban": 3,
+          "name": "フクノハレルヤ",
+          "status": "finished"
+        },
+        {
+          "finish": 7,
+          "umaban": 9,
+          "name": "ツルイミツサクラ",
+          "status": "finished"
+        },
+        {
+          "finish": 8,
+          "umaban": 8,
+          "name": "サトノプリンス",
+          "status": "finished"
+        },
+        {
+          "finish": 9,
+          "umaban": 1,
+          "name": "インカン",
+          "status": "finished"
+        },
+        {
+          "finish": 10,
+          "umaban": 6,
+          "name": "ツガルケッパレフジ",
+          "status": "finished"
+        }
+      ],
+      "source_html_sha256": "c19482fd2c17998182b03179feb686b58a2f91f9d79e627992c19b870c97fef1",
       "payouts": {
-        "trio": null,
-        "trifecta": null
+        "trio": [
+          {
+            "combo": [
+              4,
+              5,
+              10
+            ],
+            "yen": 2700
+          }
+        ],
+        "trifecta": [
+          {
+            "combo": [
+              5,
+              4,
+              10
+            ],
+            "yen": 21100
+          }
+        ]
       },
       "refunds": [],
-      "result_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_finalized_at": null,
       "retrieval_time_scope": "race",
-      "note": "公式結果未確定・未公表。着順・払戻は未確定（推測しない）。NAR RaceMarkTableは成績未掲載（エラー）、スポーツナビも結果未掲載、公式成績PDF未公開。",
-      "result_source": "NAR公式（未確定）",
+      "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。",
+      "umanity_race_id": "2026120603180310",
+      "result_source": "NAR公式 / ばんえい公式成績表PDF / スポーツナビ",
       "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=10",
-      "result_source_retrieved_at": "2026-12-06T18:23:17+09:00"
+      "result_source_retrieved_at": "2026-12-06T20:41:26+09:00",
+      "official_crosscheck": {
+        "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=10",
+        "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+        "match": true,
+        "status": "top3_and_trio_trifecta_match",
+        "sources": [
+          {
+            "name": "ばんえい公式成績表PDF",
+            "urls": [
+              "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+              "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf"
+            ],
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
+          },
+          {
+            "name": "スポーツナビ",
+            "url": "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030310",
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
+          }
+        ],
+        "umanity": {
+          "attempted": true,
+          "http": 202,
+          "header": "x-amzn-waf-action: challenge",
+          "body_bytes": 0,
+          "list_url": "https://nar.umanity.jp/racedata_top.php?date=20261206&place=3",
+          "note": "2026-12-06T20:41:26+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
+          "race_id": "2026120603180310",
+          "url": "https://nar.umanity.jp/racecard_result.php?race_id=2026120603180310"
+        }
+      }
     },
     "20261206-R11": {
       "race_date": "2026-12-06",
       "race_no": 11,
-      "status": "provisional",
+      "status": "final",
       "race_name": "クイーンズ住之江決戦オープン─２",
       "start_time_jst": "19:30",
       "source_urls": [
         "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=11",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf",
         "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030311"
       ],
-      "finishes": [],
+      "finishes": [
+        {
+          "finish": 1,
+          "umaban": 3,
+          "name": "ミチシオ",
+          "status": "finished"
+        },
+        {
+          "finish": 2,
+          "umaban": 10,
+          "name": "マルホンリョウユウ",
+          "status": "finished"
+        },
+        {
+          "finish": 3,
+          "umaban": 5,
+          "name": "オーシャンウイナー",
+          "status": "finished"
+        },
+        {
+          "finish": 4,
+          "umaban": 4,
+          "name": "キョウエイエース",
+          "status": "finished"
+        },
+        {
+          "finish": 5,
+          "umaban": 7,
+          "name": "コウテイ",
+          "status": "finished"
+        },
+        {
+          "finish": 6,
+          "umaban": 8,
+          "name": "ウンカイダイマオー",
+          "status": "finished"
+        },
+        {
+          "finish": 7,
+          "umaban": 9,
+          "name": "リュウセイウンカイ",
+          "status": "finished"
+        },
+        {
+          "finish": 8,
+          "umaban": 1,
+          "name": "ネオキングダム",
+          "status": "finished"
+        },
+        {
+          "finish": 9,
+          "umaban": 2,
+          "name": "ウルトラコタロウ",
+          "status": "finished"
+        },
+        {
+          "finish": 10,
+          "umaban": 6,
+          "name": "トウケイレーヴ",
+          "status": "finished"
+        }
+      ],
+      "source_html_sha256": "33f5b37468350c855110bf6035a3f65f6b2eb7c59bc248c1c86727455f2ab409",
       "payouts": {
-        "trio": null,
-        "trifecta": null
+        "trio": [
+          {
+            "combo": [
+              3,
+              5,
+              10
+            ],
+            "yen": 21820
+          }
+        ],
+        "trifecta": [
+          {
+            "combo": [
+              3,
+              10,
+              5
+            ],
+            "yen": 270280
+          }
+        ]
       },
       "refunds": [],
-      "result_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_finalized_at": null,
       "retrieval_time_scope": "race",
-      "note": "公式結果未確定・未公表。着順・払戻は未確定（推測しない）。NAR RaceMarkTableは成績未掲載（エラー）、スポーツナビも結果未掲載、公式成績PDF未公開。",
-      "result_source": "NAR公式（未確定）",
+      "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。",
+      "umanity_race_id": "2026120603180311",
+      "result_source": "NAR公式 / ばんえい公式成績表PDF / スポーツナビ",
       "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=11",
-      "result_source_retrieved_at": "2026-12-06T18:23:17+09:00"
+      "result_source_retrieved_at": "2026-12-06T20:41:26+09:00",
+      "official_crosscheck": {
+        "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=11",
+        "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+        "match": true,
+        "status": "top3_and_trio_trifecta_match",
+        "sources": [
+          {
+            "name": "ばんえい公式成績表PDF",
+            "urls": [
+              "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+              "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf"
+            ],
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
+          },
+          {
+            "name": "スポーツナビ",
+            "url": "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030311",
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
+          }
+        ],
+        "umanity": {
+          "attempted": true,
+          "http": 202,
+          "header": "x-amzn-waf-action: challenge",
+          "body_bytes": 0,
+          "list_url": "https://nar.umanity.jp/racedata_top.php?date=20261206&place=3",
+          "note": "2026-12-06T20:41:26+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
+          "race_id": "2026120603180311",
+          "url": "https://nar.umanity.jp/racecard_result.php?race_id=2026120603180311"
+        }
+      }
     },
     "20261206-R12": {
       "race_date": "2026-12-06",
       "race_no": 12,
-      "status": "provisional",
+      "status": "final",
       "race_name": "ネンマツは大村＆住之江Ｂ１－５",
       "start_time_jst": "20:00",
       "source_urls": [
         "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=12",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+        "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf",
         "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030312"
       ],
-      "finishes": [],
+      "finishes": [
+        {
+          "finish": 1,
+          "umaban": 8,
+          "name": "ゴールデンペガサス",
+          "status": "finished"
+        },
+        {
+          "finish": 2,
+          "umaban": 1,
+          "name": "ツカサマーチ",
+          "status": "finished"
+        },
+        {
+          "finish": 3,
+          "umaban": 3,
+          "name": "コマサンリキ",
+          "status": "finished"
+        },
+        {
+          "finish": 4,
+          "umaban": 2,
+          "name": "タイタス",
+          "status": "finished"
+        },
+        {
+          "finish": 5,
+          "umaban": 5,
+          "name": "キタノボブサップ",
+          "status": "finished"
+        },
+        {
+          "finish": 6,
+          "umaban": 6,
+          "name": "アソワールド",
+          "status": "finished"
+        },
+        {
+          "finish": 7,
+          "umaban": 7,
+          "name": "サクラジョージ",
+          "status": "finished"
+        },
+        {
+          "finish": 8,
+          "umaban": 4,
+          "name": "サダノブラボー",
+          "status": "finished"
+        },
+        {
+          "finish": 9,
+          "umaban": 9,
+          "name": "テッチャン",
+          "status": "finished"
+        }
+      ],
+      "source_html_sha256": "260989845addf0b92e7f4c6a0babf0129e0a63f4532a43153c941b51583385d4",
       "payouts": {
-        "trio": null,
-        "trifecta": null
+        "trio": [
+          {
+            "combo": [
+              1,
+              3,
+              8
+            ],
+            "yen": 6140
+          }
+        ],
+        "trifecta": [
+          {
+            "combo": [
+              8,
+              1,
+              3
+            ],
+            "yen": 26720
+          }
+        ]
       },
       "refunds": [],
-      "result_retrieved_at": "2026-12-06T18:23:17+09:00",
+      "result_retrieved_at": "2026-12-06T20:41:26+09:00",
       "official_finalized_at": null,
       "retrieval_time_scope": "race",
-      "note": "公式結果未確定・未公表。着順・払戻は未確定（推測しない）。NAR RaceMarkTableは成績未掲載（エラー）、スポーツナビも結果未掲載、公式成績PDF未公開。",
-      "result_source": "NAR公式（未確定）",
+      "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。",
+      "umanity_race_id": "2026120603180312",
+      "result_source": "NAR公式 / ばんえい公式成績表PDF / スポーツナビ",
       "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=12",
-      "result_source_retrieved_at": "2026-12-06T18:23:17+09:00"
+      "result_source_retrieved_at": "2026-12-06T20:41:26+09:00",
+      "official_crosscheck": {
+        "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=12",
+        "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+        "match": true,
+        "status": "top3_and_trio_trifecta_match",
+        "sources": [
+          {
+            "name": "ばんえい公式成績表PDF",
+            "urls": [
+              "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res1.pdf",
+              "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/res2.pdf"
+            ],
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
+          },
+          {
+            "name": "スポーツナビ",
+            "url": "https://sports.yahoo.co.jp/keiba_local/race/result/20261206030312",
+            "retrieved_at_jst": "2026-12-06T20:41:26+09:00",
+            "match": true,
+            "status": "top3_and_trio_trifecta_match"
+          }
+        ],
+        "umanity": {
+          "attempted": true,
+          "http": 202,
+          "header": "x-amzn-waf-action: challenge",
+          "body_bytes": 0,
+          "list_url": "https://nar.umanity.jp/racedata_top.php?date=20261206&place=3",
+          "note": "2026-12-06T20:41:26+09:00 に一覧ページ・導出race_idの結果ページへアクセスし、AWS WAFチャレンジ（HTTP 202、x-amzn-waf-action: challenge、本文0）。取得できず未照合。race_idは開催形式から導出（第18回 3日目のため 20261206031803xx）。",
+          "race_id": "2026120603180312",
+          "url": "https://nar.umanity.jp/racecard_result.php?race_id=2026120603180312"
+        }
+      }
     }
   }
 }
