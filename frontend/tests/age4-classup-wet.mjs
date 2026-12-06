@@ -25,8 +25,14 @@ try {
   assert.equal(C.classUp({ f: { class_unknown_or_switch: 0, class_change: -1 } }), 1)
   assert.equal(C.classUp({ f: { class_unknown_or_switch: 0, class_change: 0.05 } }), 0)
   assert.equal(C.classUp({ f: { class_unknown_or_switch: 1, class_change: 0 } }), null)
-  assert.equal(C.gateMoisture({ track_moisture: 2.1, track_moisture_v2: 1.0 }), 2.1)
-  assert.equal(C.gateMoisture({ track_moisture_v2: 1.9 }), 1.9)
+  // 帯ソース: S2 は常に不使用。official_pre_race は公式実測のみ、stage1_prevday は stage1 保存値のみ
+  assert.deepEqual(C.gateMoisture({ track_moisture: 2.1, track_moisture_v2: 1.0, track_moisture_v2_stage: 'stage1' }, 'official_pre_race'), { value: 2.1, source: 'official' })
+  assert.deepEqual(C.gateMoisture({ track_moisture_v2: 1.9, track_moisture_v2_stage: 'stage2' }, 'official_pre_race'), { value: null, source: null })
+  assert.deepEqual(C.gateMoisture({ track_moisture_v2: 1.9, track_moisture_v2_stage: 'stage2' }, 'stage1_prevday'), { value: null, source: null })
+  assert.deepEqual(C.gateMoisture({ track_moisture_v2: 1.9, track_moisture_v2_stage: 'stage1' }, 'stage1_prevday'), { value: 1.9, source: 'stage1' })
+  assert.deepEqual(C.gateMoisture({ track_moisture_v2: 1.9, track_moisture_v2_stage: 'stage1_v1_fallback' }, 'official_then_stage1'), { value: 1.9, source: 'stage1' })
+  assert.throws(() => C.gateMoisture({}, 'S2'))
+  assert.equal(C.applyClassUpWet([1, 2, 3], [1, 0, 0], { date: '2026-12-07', moisture: null }).reason, 'band_moisture_unavailable')
   // 本番経路（eloBoxAge4）: 12/4–12/6 は発効日前で不変、12/7扱いの水分≥1.8 でだけ補正が掛かる
   const E = await server.ssrLoadModule('/src/age4Elo.js')
   const races = JSON.parse(await fs.readFile('src/data/races_from_pdf.json'))
@@ -39,6 +45,8 @@ try {
     const f7 = { ...race, race_date: '2026-12-07', race_id: rid.replace(/^\d{8}/, '20261207') }
     const dry = E.eloBoxAge4({ ...f7, track_moisture: 1.7 }, { laterCards: [] })
     assert.equal(dry.classup_wet.applied, false)
+    const none = E.eloBoxAge4({ ...f7, track_moisture: null, track_moisture_v2: 3.3, track_moisture_v2_stage: 'stage2' }, { laterCards: [] })
+    assert.equal(none.classup_wet.applied, false, 'S2-only race must not be adjusted')
     const wet = E.eloBoxAge4({ ...f7, track_moisture: 2.4 }, { laterCards: [] })
     assert.equal(wet.classup_wet.applied, true)
     for (const s of wet.scores) assert.ok(Math.abs(s.u - (s.u_base - cfg.COEF * s.z_class_up)) < 1e-12)
