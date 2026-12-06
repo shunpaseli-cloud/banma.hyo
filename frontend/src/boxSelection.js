@@ -1,6 +1,6 @@
 // BOX 3頭の選定だけを切り替える層（t269u / t279u）。
 // - 重賞かつ4歳以上のみ（effective_from 以降）: card-score と graded5 を等重み合成
-// - 非重賞の4歳以上のみ（2026-12-04以降）: age4-elo-r5（出走表17特徴＋Elo相対）。履歴ギャップ等で使えなければ card-score-age4 → 29特徴
+// - 非重賞の4歳以上のみ（2026-12-04以降）: age4-elo-r5（出走表17特徴＋Elo相対）。2026-12-07以降は発走前水分≥1.8%で class_up 補正（age4-classup-wet-v1）。履歴ギャップ等で使えなければ card-score-age4 → 29特徴
 // - 非重賞の4歳以上のみ（2026-12-03以前）: card-score-age4
 // - 3歳以下を含むレース（2026-12-04以降）: y_signals（29+信号）。それ以前・年齢欠測は29特徴
 // 点数(6点)・購入/見送りゲート・自信度は常に29特徴の軸（confidence_axis）で従来どおり。
@@ -79,7 +79,8 @@ export function buildSelection(race, preds, { laterCards = [] } = {}) {
         meta: {
           box_method_reason: el.memrobo_forced ? 'pure_O_memrobo_forced' : 'pure_O',
           card_box: { mass: +el.box_mass.toFixed(6), ranks: el.box.map(h => h.card_rank), model29_top3: rec.selection_meta.top3.map(h => h.umaban) },
-          age4_elo_box: { scores: el.scores.map(s => ({ umaban: s.umaban, u: +s.u.toFixed(6), elo: s.elo, elo_found: s.elo_found })) },
+          age4_elo_box: { scores: el.scores.map(s => ({ umaban: s.umaban, u: +s.u.toFixed(6), elo: s.elo, elo_found: s.elo_found, ...(el.classup_wet?.applied ? { u_base: +s.u_base.toFixed(6), class_up: s.class_up, z_class_up: +s.z_class_up.toFixed(6) } : {}) })) },
+          ...(el.classup_wet && el.classup_wet.reason !== 'before_effective_date' ? { age4_classup_wet: el.classup_wet } : {}),
         },
       })
     }
