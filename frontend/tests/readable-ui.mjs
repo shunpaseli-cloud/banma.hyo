@@ -49,7 +49,9 @@ try {
     assert.ok(source.includes(row.snapshot_saved_at))
     if(row.result.status==='final'){
       assert.ok(source.includes('公式確定発表時刻'))
-      assert.ok(html.includes('1着')&&html.includes('2着')&&html.includes('3着'))
+      assert.ok(html.includes('1着')&&html.includes('2着'))
+      if(row.result.finishes.some(f=>f.finish===3))assert.ok(html.includes('3着'))
+      else assert.ok(row.result.finishes.filter(f=>f.finish===2).length>=2,'2着同着 has no numeric 3着')
       for(const kind of ['trifecta','trio'])for(const p of row.result.payouts[kind])assert.ok(html.includes(`¥${p.yen.toLocaleString('ja-JP')}`))
       if(row.snapshot_timing!=='prestart')assert.ok(html.includes('発走以後')&&html.includes('参考照合'))
       const rest=walk(OfficialFinishes({finishes:row.result.finishes}),Disclosure)[0]

@@ -41,7 +41,10 @@ export function validateResults(data) {
       const ps = race.payouts?.[kind]
       if (ps != null && (!Array.isArray(ps) || ps.some(p => !validCombo(p.combo) || !positiveInt(p.yen)))) throw new Error(`Invalid payout: ${id}/${kind}`)
     }
-    if (race.status === 'final' && ![1,2,3].every(n => race.finishes.some(f => f.finish === n))) throw new Error(`Final requires top three: ${id}`)
+    if (race.status === 'final') {
+      const top=(race.finishes||[]).filter(f => Number.isInteger(f.finish) && f.finish>=1 && f.finish<=3)
+      if (!top.some(f => f.finish===1) || top.length<3) throw new Error(`Final requires top three: ${id}`)
+    }
   }
   return data
 }
