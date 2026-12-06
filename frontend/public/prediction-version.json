@@ -1,6 +1,6 @@
 {
- "version": "pred-20261206T041422JST-d3888d03fcc5",
- "generated_at_asia_tokyo": "2026-12-06T04:14:22+09:00",
+ "version": "pred-20261206T125026JST-788166be0d95",
+ "generated_at_asia_tokyo": "2026-12-06T12:50:26+09:00",
  "models": {
   "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
   "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b",
@@ -44,8 +44,8 @@
   "scope": "4歳以上だけのレースの3頭BOX候補のみ。3歳以下・混合・発効日前は29特徴BOXのまま。点数・見送り・自信度は不変。",
   "saved_rows": "既存保存行は再生成せず不変（snapshot_versionのみ更新）。"
  },
- "previous_snapshot_version": "pred-20261204T101041JST-21e2dbab6164",
- "snapshot_sha256": "d4300ff0502f98248e28f190099ea45d92ab127d4be749cb29077ff4989def0d",
+ "previous_snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+ "snapshot_sha256": "88aca200bbe4fefb8e78c1ea4b180283f45c9837901fb441dead5375202f8880",
  "graded5_age4": {
   "version": "graded5-age4-v1",
   "scope": "重賞(BG1-3)×4歳以上だけのレース: 出走表スコアと重賞5走モデルの等重み合成で3頭BOX、1位を軸。history_gapで29特徴へ戻さない。自信度・推奨/見送りは29特徴の軸で従来どおり。",
@@ -67,5 +67,17 @@
   "unchanged": "graded5 (BG races), confidence table, recommended gate, 6 tickets, learned_model.json",
   "validation": "within noise in pre-registered validation (+9: 220 vs 218 hits 2025-26; Elo: overall 3-layer CI included 0, >=4yo flat 122 vs 100 single-layer). Adopted by user instruction, not by the pre-registered rule.",
   "switched_before_post": "なし（12/6は発走前の新規保存）"
- }
+ },
+ "revisions": [
+  {
+   "race_id": "20261206-R04",
+   "kind": "scratch_reprediction",
+   "saved_at": "2026-12-06T12:50:26+09:00",
+   "version": "pred-20261206T125026JST-788166be0d95",
+   "supersedes_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "scratched_umaban": [
+    2
+   ]
+  }
+ ]
 }

@@ -1,12 +1,12 @@
 {
  "schema_version": 2,
  "meta": {
-  "version": "pred-20261206T041422JST-d3888d03fcc5",
-  "generated_at_asia_tokyo": "2026-12-06T04:14:22+09:00",
-  "snapshot_saved_at": "2026-12-06T04:14:22+09:00",
+  "version": "pred-20261206T125026JST-788166be0d95",
+  "generated_at_asia_tokyo": "2026-12-06T12:50:26+09:00",
+  "snapshot_saved_at": "2026-12-06T12:50:26+09:00",
   "config": "plus_hjz BOX123 pf≥0.65 k=0.05",
   "timezone": "Asia/Tokyo",
-  "source_races_sha256": "8c59cb3469ad2653130a4bc377e2652591a6e4d45aeb0d61dac880d0b98246bd",
+  "source_races_sha256": "61329dc2da7b6091cf80d973b25abd6d453e91802c6bb6eea63aa2cccc0006be",
   "models": {
    "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
    "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b",
@@ -221,8 +221,8 @@
    "scope": "4歳以上だけのレースの3頭BOX候補のみ。3歳以下・混合・発効日前は29特徴BOXのまま。点数・見送り・自信度は不変。",
    "saved_rows": "既存保存行は再生成せず不変（snapshot_versionのみ更新）。"
   },
-  "previous_snapshot_version": "pred-20261204T101041JST-21e2dbab6164",
-  "append_note": "2026-11-21・2026-11-22の予想を現行本番方式で追加。2026-11-06〜08・11-15〜16の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/21 1R 9番ストロングモモは出走取消のため計算から除外。history_gap判定には11/14〜16の公式出走表を使用。 2026-11-20T21:22:25+09:00 重賞方式(graded5_age4)を 2026-11-22 11R ドリームエイジカップに適用（履歴は重賞パス専用に11/16まで更新）。他の行は不変。 2026-11-22T10:24:02+09:00 2026-11-23帯広12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜22の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/23 11R知床賞はオープン（非BG）のため graded5 不適用。取消なし。 2026-11-27T07:27:29+09:00 2026-11-28帯広12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜23の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/28 11R五稜郭特別はA2混合（非BG）のため graded5 不適用。9–11Rは history_gap で29特徴。取消なし。 2026-11-29T11:53:45+09:00 2026-11-29・11-30帯広各12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜23・11-28の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。水分は公式実測なし・v2 stage1（11/28 12R実測3.4%持ち越し）。11/29 11RばんえいオークスはBG1・全頭3歳牝のため graded5_age4 不適用（29特徴）。11/30 11Rは history_gap なしで card_score_age4。取消なし。 2026-12-04T10:03:53+09:00 2026-12-04帯広12R（第18回1日目）の予想を新モデル（3歳以下 +9案 y-signals-p9-v1、4歳以上平場 age4-elo-r5-v1）で追加。11/30以前の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11R レディースカップは準重賞（BG非該当）のため4歳以上平場扱い。9–11R Elo相対、他は3歳以下を含むため+9案。取消なし。 2026-12-04T10:10:41+09:00 2026-12-05 12R prestart (new models +9案/AGE4_ELO) appended; existing 144 rows unchanged (reproduced identically by the same code). 2026-12-06T04:14:22+09:00 12/6 12R prestart predictions appended with v2 stage1 moisture; existing 156 rows unchanged.",
+  "previous_snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+  "append_note": "2026-11-21・2026-11-22の予想を現行本番方式で追加。2026-11-06〜08・11-15〜16の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/21 1R 9番ストロングモモは出走取消のため計算から除外。history_gap判定には11/14〜16の公式出走表を使用。 2026-11-20T21:22:25+09:00 重賞方式(graded5_age4)を 2026-11-22 11R ドリームエイジカップに適用（履歴は重賞パス専用に11/16まで更新）。他の行は不変。 2026-11-22T10:24:02+09:00 2026-11-23帯広12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜22の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/23 11R知床賞はオープン（非BG）のため graded5 不適用。取消なし。 2026-11-27T07:27:29+09:00 2026-11-28帯広12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜23の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/28 11R五稜郭特別はA2混合（非BG）のため graded5 不適用。9–11Rは history_gap で29特徴。取消なし。 2026-11-29T11:53:45+09:00 2026-11-29・11-30帯広各12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜23・11-28の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。水分は公式実測なし・v2 stage1（11/28 12R実測3.4%持ち越し）。11/29 11RばんえいオークスはBG1・全頭3歳牝のため graded5_age4 不適用（29特徴）。11/30 11Rは history_gap なしで card_score_age4。取消なし。 2026-12-04T10:03:53+09:00 2026-12-04帯広12R（第18回1日目）の予想を新モデル（3歳以下 +9案 y-signals-p9-v1、4歳以上平場 age4-elo-r5-v1）で追加。11/30以前の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11R レディースカップは準重賞（BG非該当）のため4歳以上平場扱い。9–11R Elo相対、他は3歳以下を含むため+9案。取消なし。 2026-12-04T10:10:41+09:00 2026-12-05 12R prestart (new models +9案/AGE4_ELO) appended; existing 144 rows unchanged (reproduced identically by the same code). 2026-12-06T04:14:22+09:00 12/6 12R prestart predictions appended with v2 stage1 moisture; existing 156 rows unchanged. 2026-12-06T12:50:26+09:00 2026-12-06T12:50:23+09:00 帯広4R 2番オシマダイヤ出走取消（NAR変更情報）のため、2026-12-06 4Rのみ同一本番方式で再予想（BOX 10番ガッツデー-2番オシマダイヤ-4番スピードシンデレラ → 10番ガッツデー-4番スピードシンデレラ-5番ディーエフアレス）。他の167行は再生成せず不変（snapshot_versionのみ更新）。元の版 pred-20261206T041422JST-d3888d03fcc5 は prediction-history に保存済み。learned_model.json 不変。",
   "graded5_age4": {
    "version": "graded5-age4-v1",
    "scope": "重賞(BG1-3)×4歳以上だけのレース: 出走表スコアと重賞5走モデルの等重み合成で3頭BOX、1位を軸。history_gapで29特徴へ戻さない。自信度・推奨/見送りは29特徴の軸で従来どおり。",
@@ -245,7 +245,19 @@
    "unchanged": "graded5 (BG races), confidence table, recommended gate, 6 tickets, learned_model.json",
    "validation": "within noise in pre-registered validation (+9: 220 vs 218 hits 2025-26; Elo: overall 3-layer CI included 0, >=4yo flat 122 vs 100 single-layer). Adopted by user instruction, not by the pre-registered rule.",
    "switched_before_post": "なし（12/6は発走前の新規保存）"
-  }
+  },
+  "revisions": [
+   {
+    "race_id": "20261206-R04",
+    "kind": "scratch_reprediction",
+    "saved_at": "2026-12-06T12:50:26+09:00",
+    "version": "pred-20261206T125026JST-788166be0d95",
+    "supersedes_version": "pred-20261206T041422JST-d3888d03fcc5",
+    "scratched_umaban": [
+     2
+    ]
+   }
+  ]
  },
  "races": [
   {
@@ -1150,7 +1162,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -2056,7 +2068,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -2962,7 +2974,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -3868,7 +3880,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -4774,7 +4786,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -5680,7 +5692,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -6586,7 +6598,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -7492,7 +7504,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -8398,7 +8410,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -9234,7 +9246,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -10140,7 +10152,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -10976,7 +10988,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -11882,7 +11894,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -12718,7 +12730,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -13554,7 +13566,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -14460,7 +14472,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -15296,7 +15308,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -16132,7 +16144,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -17038,7 +17050,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -17944,7 +17956,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -18850,7 +18862,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -19756,7 +19768,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -20662,7 +20674,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -21568,7 +21580,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -22474,7 +22486,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -23380,7 +23392,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -24286,7 +24298,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -25192,7 +25204,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -26098,7 +26110,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -27004,7 +27016,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -27910,7 +27922,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -28816,7 +28828,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -29582,7 +29594,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -30488,7 +30500,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -31394,7 +31406,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -32230,7 +32242,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -33143,7 +33155,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261115-R02",
@@ -33984,7 +33996,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261115-R03",
@@ -34895,7 +34907,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261115-R04",
@@ -35806,7 +35818,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261115-R05",
@@ -36770,7 +36782,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261115-R06",
@@ -37681,7 +37693,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261115-R07",
@@ -38592,7 +38604,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261115-R08",
@@ -39556,7 +39568,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261115-R09",
@@ -40520,7 +40532,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261115-R10",
@@ -41484,7 +41496,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261115-R11",
@@ -42378,7 +42390,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261115-R12",
@@ -43219,7 +43231,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261116-R01",
@@ -43920,7 +43932,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261116-R02",
@@ -44761,7 +44773,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261116-R03",
@@ -45602,7 +45614,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261116-R04",
@@ -46443,7 +46455,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261116-R05",
@@ -47354,7 +47366,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261116-R06",
@@ -48195,7 +48207,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261116-R07",
@@ -49106,7 +49118,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261116-R08",
@@ -50017,7 +50029,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261116-R09",
@@ -50928,7 +50940,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261116-R10",
@@ -51892,7 +51904,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261116-R11",
@@ -52803,7 +52815,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261116-R12",
@@ -53697,7 +53709,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261121-R01",
@@ -54466,7 +54478,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261121-R02",
@@ -55375,7 +55387,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261121-R03",
@@ -56284,7 +56296,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261121-R04",
@@ -57193,7 +57205,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261121-R05",
@@ -58032,7 +58044,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261121-R06",
@@ -58871,7 +58883,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261121-R07",
@@ -59710,7 +59722,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261121-R08",
@@ -60619,7 +60631,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261121-R09",
@@ -61528,7 +61540,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261121-R10",
@@ -62367,7 +62379,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261121-R11",
@@ -63276,7 +63288,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261121-R12",
@@ -64185,7 +64197,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261122-R01",
@@ -65024,7 +65036,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261122-R02",
@@ -65933,7 +65945,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261122-R03",
@@ -66842,7 +66854,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261122-R04",
@@ -67681,7 +67693,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261122-R05",
@@ -68520,7 +68532,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261122-R06",
@@ -69429,7 +69441,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261122-R07",
@@ -70338,7 +70350,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261122-R08",
@@ -71177,7 +71189,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261122-R09",
@@ -72139,7 +72151,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261122-R10",
@@ -73048,7 +73060,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261122-R11",
@@ -74085,7 +74097,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261122-R12",
@@ -74924,7 +74936,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261123-R01",
@@ -75833,7 +75845,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261123-R02",
@@ -76672,7 +76684,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261123-R03",
@@ -77581,7 +77593,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261123-R04",
@@ -78490,7 +78502,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261123-R05",
@@ -79259,7 +79271,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261123-R06",
@@ -80168,7 +80180,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261123-R07",
@@ -81077,7 +81089,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261123-R08",
@@ -81986,7 +81998,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261123-R09",
@@ -82895,7 +82907,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261123-R10",
@@ -83734,7 +83746,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261123-R11",
@@ -84643,7 +84655,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261123-R12",
@@ -85605,7 +85617,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261128-R01",
@@ -86514,7 +86526,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261128-R02",
@@ -87353,7 +87365,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261128-R03",
@@ -88262,7 +88274,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261128-R04",
@@ -89031,7 +89043,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261128-R05",
@@ -89940,7 +89952,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261128-R06",
@@ -90849,7 +90861,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261128-R07",
@@ -91688,7 +91700,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261128-R08",
@@ -92527,7 +92539,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261128-R09",
@@ -93436,7 +93448,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261128-R10",
@@ -94345,7 +94357,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261128-R11",
@@ -95184,7 +95196,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261128-R12",
@@ -96093,7 +96105,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261129-R01",
@@ -97009,7 +97021,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261129-R02",
@@ -97925,7 +97937,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261129-R03",
@@ -98841,7 +98853,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261129-R04",
@@ -99757,7 +99769,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261129-R05",
@@ -100603,7 +100615,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261129-R06",
@@ -101449,7 +101461,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261129-R07",
@@ -102365,7 +102377,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261129-R08",
@@ -103141,7 +103153,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261129-R09",
@@ -104057,7 +104069,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261129-R10",
@@ -104903,7 +104915,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261129-R11",
@@ -105819,7 +105831,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261129-R12",
@@ -106735,7 +106747,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261130-R01",
@@ -107511,7 +107523,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261130-R02",
@@ -108357,7 +108369,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261130-R03",
@@ -109273,7 +109285,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261130-R04",
@@ -110189,7 +110201,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261130-R05",
@@ -111105,7 +111117,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261130-R06",
@@ -111951,7 +111963,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261130-R07",
@@ -112727,7 +112739,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261130-R08",
@@ -113643,7 +113655,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261130-R09",
@@ -114489,7 +114501,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261130-R10",
@@ -115405,7 +115417,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261130-R11",
@@ -116374,7 +116386,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261130-R12",
@@ -117220,7 +117232,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261204-R01",
@@ -118136,7 +118148,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261204-R02",
@@ -118982,7 +118994,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261204-R03",
@@ -119828,7 +119840,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261204-R04",
@@ -120744,7 +120756,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261204-R05",
@@ -121660,7 +121672,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261204-R06",
@@ -122576,7 +122588,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261204-R07",
@@ -123492,7 +123504,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261204-R08",
@@ -124408,7 +124420,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261204-R09",
@@ -125442,7 +125454,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261204-R10",
@@ -126476,7 +126488,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261204-R11",
@@ -127510,7 +127522,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261204-R12",
@@ -128426,7 +128438,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261205-R01",
@@ -129335,7 +129347,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261205-R02",
@@ -130174,7 +130186,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261205-R03",
@@ -131013,7 +131025,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261205-R04",
@@ -131922,7 +131934,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261205-R05",
@@ -132831,7 +132843,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261205-R06",
@@ -133740,7 +133752,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261205-R07",
@@ -134767,7 +134779,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261205-R08",
@@ -135676,7 +135688,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261205-R09",
@@ -136703,7 +136715,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261205-R10",
@@ -137730,7 +137742,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261205-R11",
@@ -138569,7 +138581,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261205-R12",
@@ -139596,7 +139608,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261206-R01",
@@ -140512,7 +140524,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261206-R02",
@@ -141288,7 +141300,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261206-R03",
@@ -142134,7 +142146,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261206-R04",
@@ -142142,13 +142154,13 @@
    "race_no": 4,
    "race_name": "帯広4R ボートレース大村ＧＰ！２歳Ｃ−２",
    "scheduled_start_at": "2026-12-06T15:35:00+09:00",
-   "snapshot_saved_at": "2026-12-06T04:14:22+09:00",
+   "snapshot_saved_at": "2026-12-06T12:50:26+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": false,
    "confidence": 0.25,
-   "selection_comment": "【見送り】軸の過去着順平均 0.463 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 10番ガッツデー（モデル1位・スコア 0.480・past_form 0.463<0.65）。 出走 10 頭・一般。レース名「帯広4R ボートレース大村ＧＰ！２歳Ｃ−２」。 馬場水分 3.2%（帯=heavy）。 上位3頭: 1位 10番ガッツデー（スコア0.480・past_form 0.463）、2位 2番オシマダイヤ（スコア0.474・past_form 0.533）、3位 4番スピードシンデレラ（スコア0.473・past_form 0.554）。 主買い目は三連単三頭ボックス6点（10番ガッツデー−2番オシマダイヤ−4番スピードシンデレラの全順列）。 軸スコアへの主な正寄与: gate*heavy+0.148、馬番+0.129、last5_fin_mean*heavy+0.105。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=ge10・水分帯=heavy・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【見送り】軸の過去着順平均 0.463 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 10番ガッツデー（モデル1位・スコア 0.506・past_form 0.463<0.65）。 出走 9 頭・一般。レース名「帯広4R ボートレース大村ＧＰ！２歳Ｃ−２」。 馬場水分 3.2%（帯=heavy）。 上位3頭: 1位 10番ガッツデー（スコア0.506・past_form 0.463）、2位 4番スピードシンデレラ（スコア0.499・past_form 0.554）、3位 5番ディーエフアレス（スコア0.393・past_form 0.585）。 主買い目は三連単三頭ボックス6点（10番ガッツデー−4番スピードシンデレラ−5番ディーエフアレスの全順列）。 軸スコアへの主な正寄与: gate*heavy+0.148、馬番+0.129、last5_fin_mean*heavy+0.105。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=eq9・水分帯=heavy・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
    "selection_meta": {
     "recommended": false,
     "confidence": 0.25,
@@ -142161,7 +142173,7 @@
     },
     "confidence_bands": {
      "pf": "lt065",
-     "field": "ge10",
+     "field": "eq9",
      "moist": "heavy",
      "grade": "normal"
     },
@@ -142169,7 +142181,7 @@
     "race_date": "2026-12-06",
     "race_no": 4,
     "race_name": "帯広4R ボートレース大村ＧＰ！２歳Ｃ−２",
-    "field_size": 10,
+    "field_size": 9,
     "track_moisture": 3.2,
     "is_grade": false,
     "memrobo_axis": false,
@@ -142188,8 +142200,8 @@
      "horse_id": "20261206-R04-10",
      "umaban": 10,
      "name": "ガッツデー",
-     "score": 0.4802,
-     "finish_score": 0.4802,
+     "score": 0.5061,
+     "finish_score": 0.5061,
      "past_form": 0.4634,
      "past_form_ok": false,
      "horse_streak": 0,
@@ -142226,26 +142238,26 @@
      {
       "umaban": 10,
       "name": "ガッツデー",
-      "score": 0.4802,
+      "score": 0.5061,
       "past_form": 0.4634
-     },
-     {
-      "umaban": 2,
-      "name": "オシマダイヤ",
-      "score": 0.4745,
-      "past_form": 0.5333
      },
      {
       "umaban": 4,
       "name": "スピードシンデレラ",
-      "score": 0.473,
+      "score": 0.4988,
       "past_form": 0.5543
+     },
+     {
+      "umaban": 5,
+      "name": "ディーエフアレス",
+      "score": 0.3925,
+      "past_form": 0.5849
      }
     ],
     "box_horses": [
      "10番ガッツデー",
-     "2番オシマダイヤ",
-     "4番スピードシンデレラ"
+     "4番スピードシンデレラ",
+     "5番ディーエフアレス"
     ],
     "feature_names": [
      "est_moist",
@@ -142289,13 +142301,13 @@
     {
      "horse_id": "20261206-R04-10",
      "name": "ガッツデー",
-     "score": 0.4802,
+     "score": 0.5061,
      "pred_rank": 1,
      "features": {
       "weight_pull": 0.9259259259259259,
       "recent_form_3": 0.29629629629629634,
       "recent_form_5": 0.5111111111111112,
-      "gate": 0.30000000000000004,
+      "gate": 0.2222222222222222,
       "jockey": 0.2,
       "time_index": 0.5475,
       "sled_light": 0,
@@ -142308,10 +142320,10 @@
       "track_moisture": 0.49090909090909096,
       "moisture_form": 0.5
      },
-     "legacy_score": 0.4682,
-     "finish_score": 0.4802,
-     "raw_finish_score": 0.4802,
-     "pred_time_sec": 121.9,
+     "legacy_score": 0.4669,
+     "finish_score": 0.5061,
+     "raw_finish_score": 0.5061,
+     "pred_time_sec": 122.8,
      "past_form": 0.4633838383838384,
      "horse_streak": 0,
      "jockey_streak": 0,
@@ -142357,85 +142369,15 @@
      "prediction_id": null
     },
     {
-     "horse_id": "20261206-R04-02",
-     "name": "オシマダイヤ",
-     "score": 0.4745,
-     "pred_rank": 2,
-     "features": {
-      "weight_pull": 0.9803921568627451,
-      "recent_form_3": 0.7037037037037037,
-      "recent_form_5": 0.5555555555555556,
-      "gate": 0.9,
-      "jockey": 0.2,
-      "time_index": null,
-      "sled_light": 1,
-      "age_prime": 0.3,
-      "body_mass": 0.9551282051282052,
-      "apprentice": 1,
-      "prev_field_strength": 1,
-      "prev_opp_quality": 0.5,
-      "peer_form_3": 0.7037037037037037,
-      "track_moisture": 0.49090909090909096,
-      "moisture_form": 0.11111111111111116
-     },
-     "legacy_score": 0.7422,
-     "finish_score": 0.4745,
-     "raw_finish_score": 0.4745,
-     "pred_time_sec": 116.4,
-     "past_form": 0.5333333333333334,
-     "horse_streak": 0,
-     "jockey_streak": 0,
-     "horse_win_rate_10": 0.2,
-     "jockey_win_rate_100": null,
-     "is_grade": 0,
-     "top_contribs": [
-      {
-       "name": "last5_fin_mean*heavy",
-       "contrib": 0.1149,
-       "value": 0.5556
-      },
-      {
-       "name": "gate",
-       "contrib": 0.0851,
-       "value": 2
-      },
-      {
-       "name": "body_x_sled*heavy",
-       "contrib": 0.0842,
-       "value": 468180
-      },
-      {
-       "name": "est_moist",
-       "contrib": 0.0683,
-       "value": 2.4
-      },
-      {
-       "name": "sled_weight",
-       "contrib": 0.0583,
-       "value": 510
-      }
-     ],
-     "model": {
-      "asOf": "2026-11-01",
-      "kind": "final",
-      "which": "rain",
-      "moist": 3.2,
-      "plus_hjz": true,
-      "k": 0.05,
-      "w": 0
-     },
-     "prediction_id": null
-    },
-    {
      "horse_id": "20261206-R04-04",
      "name": "スピードシンデレラ",
-     "score": 0.473,
-     "pred_rank": 3,
+     "score": 0.4988,
+     "pred_rank": 2,
      "features": {
       "weight_pull": 0.9803921568627451,
       "recent_form_3": 0.5555555555555555,
       "recent_form_5": 0.5555555555555556,
-      "gate": 0.7,
+      "gate": 0.6666666666666667,
       "jockey": 0.2,
       "time_index": 0.38249999999999995,
       "sled_light": 1,
@@ -142448,10 +142390,10 @@
       "track_moisture": 0.49090909090909096,
       "moisture_form": 0.5
      },
-     "legacy_score": 0.6731,
-     "finish_score": 0.473,
-     "raw_finish_score": 0.473,
-     "pred_time_sec": 115.6,
+     "legacy_score": 0.6725,
+     "finish_score": 0.4988,
+     "raw_finish_score": 0.4988,
+     "pred_time_sec": 116.5,
      "past_form": 0.5543345543345544,
      "horse_streak": 0,
      "jockey_streak": 0,
@@ -142499,13 +142441,13 @@
     {
      "horse_id": "20261206-R04-05",
      "name": "ディーエフアレス",
-     "score": 0.3667,
-     "pred_rank": 4,
+     "score": 0.3925,
+     "pred_rank": 3,
      "features": {
       "weight_pull": 0.9259259259259259,
       "recent_form_3": 0.6527777777777778,
       "recent_form_5": 0.7027777777777777,
-      "gate": 0.6,
+      "gate": 0.5555555555555556,
       "jockey": 0.2,
       "time_index": 0.6125,
       "sled_light": 0,
@@ -142518,10 +142460,10 @@
       "track_moisture": 0.49090909090909096,
       "moisture_form": 0.5347222222222222
      },
-     "legacy_score": 0.6568,
-     "finish_score": 0.3667,
-     "raw_finish_score": 0.3667,
-     "pred_time_sec": 123,
+     "legacy_score": 0.6561,
+     "finish_score": 0.3925,
+     "raw_finish_score": 0.3925,
+     "pred_time_sec": 123.8,
      "past_form": 0.5848765432098766,
      "horse_streak": 0,
      "jockey_streak": 0,
@@ -142569,13 +142511,13 @@
     {
      "horse_id": "20261206-R04-06",
      "name": "パリスエンジェル",
-     "score": 0.3587,
-     "pred_rank": 5,
+     "score": 0.3845,
+     "pred_rank": 4,
      "features": {
       "weight_pull": 0.9615384615384616,
       "recent_form_3": 0.4861111111111111,
       "recent_form_5": 0.3138888888888889,
-      "gate": 0.5,
+      "gate": 0.4444444444444444,
       "jockey": 0.2,
       "time_index": 0.8875,
       "sled_light": 0.6666666666666666,
@@ -142588,10 +142530,10 @@
       "track_moisture": 0.49090909090909096,
       "moisture_form": 0.5125661375661376
      },
-     "legacy_score": 0.6062,
-     "finish_score": 0.3587,
-     "raw_finish_score": 0.3587,
-     "pred_time_sec": 133.8,
+     "legacy_score": 0.6052,
+     "finish_score": 0.3845,
+     "raw_finish_score": 0.3845,
+     "pred_time_sec": 134.6,
      "past_form": 0.3541666666666667,
      "horse_streak": 0,
      "jockey_streak": 0,
@@ -142639,13 +142581,13 @@
     {
      "horse_id": "20261206-R04-09",
      "name": "キョウエイムサシ",
-     "score": 0.3535,
-     "pred_rank": 6,
+     "score": 0.3793,
+     "pred_rank": 5,
      "features": {
       "weight_pull": 0.9259259259259259,
       "recent_form_3": 0.5555555555555556,
       "recent_form_5": 0.5333333333333334,
-      "gate": 0.30000000000000004,
+      "gate": 0.2222222222222222,
       "jockey": 0.2,
       "time_index": null,
       "sled_light": 0,
@@ -142658,10 +142600,10 @@
       "track_moisture": 0.49090909090909096,
       "moisture_form": 0.11111111111111116
      },
-     "legacy_score": 0.5991,
-     "finish_score": 0.3535,
-     "raw_finish_score": 0.3535,
-     "pred_time_sec": 116.2,
+     "legacy_score": 0.5978,
+     "finish_score": 0.3793,
+     "raw_finish_score": 0.3793,
+     "pred_time_sec": 117.1,
      "past_form": 0.5719246031746031,
      "horse_streak": 0,
      "jockey_streak": 0,
@@ -142709,8 +142651,8 @@
     {
      "horse_id": "20261206-R04-01",
      "name": "ニューシノツワン",
-     "score": 0.3466,
-     "pred_rank": 7,
+     "score": 0.3724,
+     "pred_rank": 6,
      "features": {
       "weight_pull": 0.9433962264150944,
       "recent_form_3": 1,
@@ -142729,9 +142671,9 @@
       "moisture_form": 0.5
      },
      "legacy_score": 0.8144,
-     "finish_score": 0.3966,
-     "raw_finish_score": 0.3966,
-     "pred_time_sec": 108.9,
+     "finish_score": 0.4224,
+     "raw_finish_score": 0.4224,
+     "pred_time_sec": 109.8,
      "past_form": 1,
      "horse_streak": 1,
      "jockey_streak": 0,
@@ -142779,13 +142721,13 @@
     {
      "horse_id": "20261206-R04-08",
      "name": "イワキフィニティー",
-     "score": 0.3262,
-     "pred_rank": 8,
+     "score": 0.3521,
+     "pred_rank": 7,
      "features": {
       "weight_pull": 0.9433962264150944,
       "recent_form_3": 0.6157407407407408,
       "recent_form_5": 0.4805555555555555,
-      "gate": 0.4,
+      "gate": 0.33333333333333337,
       "jockey": 0.2,
       "time_index": 0.6699999999999999,
       "sled_light": 0.3333333333333333,
@@ -142798,10 +142740,10 @@
       "track_moisture": 0.49090909090909096,
       "moisture_form": 0.33333333333333337
      },
-     "legacy_score": 0.6273,
-     "finish_score": 0.3262,
-     "raw_finish_score": 0.3262,
-     "pred_time_sec": 125.4,
+     "legacy_score": 0.6262,
+     "finish_score": 0.3521,
+     "raw_finish_score": 0.3521,
+     "pred_time_sec": 126.2,
      "past_form": 0.4116161616161616,
      "horse_streak": 0,
      "jockey_streak": 0,
@@ -142849,13 +142791,13 @@
     {
      "horse_id": "20261206-R04-07",
      "name": "フクマルペガサス",
-     "score": 0.2387,
-     "pred_rank": 9,
+     "score": 0.2645,
+     "pred_rank": 8,
      "features": {
       "weight_pull": 0.9259259259259259,
       "recent_form_3": 0.9259259259259259,
       "recent_form_5": 0.9259259259259259,
-      "gate": 0.4,
+      "gate": 0.33333333333333337,
       "jockey": 0.2,
       "time_index": 0.9324999999999999,
       "sled_light": 0,
@@ -142868,10 +142810,10 @@
       "track_moisture": 0.49090909090909096,
       "moisture_form": 0.5
      },
-     "legacy_score": 0.8071,
-     "finish_score": 0.2887,
-     "raw_finish_score": 0.2887,
-     "pred_time_sec": 108.9,
+     "legacy_score": 0.806,
+     "finish_score": 0.3145,
+     "raw_finish_score": 0.3145,
+     "pred_time_sec": 109.8,
      "past_form": 0.9259259259259259,
      "horse_streak": 1,
      "jockey_streak": 0,
@@ -142919,13 +142861,13 @@
     {
      "horse_id": "20261206-R04-03",
      "name": "ホクセイゼット",
-     "score": 0.1431,
-     "pred_rank": 10,
+     "score": 0.169,
+     "pred_rank": 9,
      "features": {
       "weight_pull": 0.9259259259259259,
       "recent_form_3": 0.8148148148148149,
       "recent_form_5": 0.5777777777777778,
-      "gate": 0.8,
+      "gate": 0.7777777777777778,
       "jockey": 0.2,
       "time_index": null,
       "sled_light": 0,
@@ -142938,10 +142880,10 @@
       "track_moisture": 0.49090909090909096,
       "moisture_form": 0.5
      },
-     "legacy_score": 0.7331,
-     "finish_score": 0.1931,
-     "raw_finish_score": 0.1931,
-     "pred_time_sec": 124.5,
+     "legacy_score": 0.7327,
+     "finish_score": 0.219,
+     "raw_finish_score": 0.219,
+     "pred_time_sec": 125.4,
      "past_form": 0.4924242424242424,
      "horse_streak": 1,
      "jockey_streak": 0,
@@ -142990,32 +142932,32 @@
    "tickets": [
     [
      10,
-     2,
-     4
+     4,
+     5
     ],
     [
      10,
-     4,
-     2
-    ],
-    [
-     2,
-     10,
+     5,
      4
     ],
     [
-     2,
      4,
+     10,
+     5
+    ],
+    [
+     4,
+     5,
      10
     ],
     [
-     4,
+     5,
      10,
-     2
+     4
     ],
     [
+     5,
      4,
-     2,
      10
     ]
    ],
@@ -143050,7 +142992,70 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "revision": {
+    "kind": "scratch_reprediction",
+    "revision_no": 1,
+    "scratched": [
+     {
+      "umaban": 2,
+      "name": "オシマダイヤ",
+      "status": "出走取消",
+      "reason": "疾病"
+     }
+    ],
+    "source": "NAR RaceList 変更情報（keiba.go.jp）",
+    "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2F12%2F06&k_babaCode=3",
+    "source_retrieved_at": "2026-12-06T12:50:23+09:00",
+    "method": "同一本番パイプライン（y_signals＋9案・v2水分3.2%・重馬場モデル）。取消馬のみ計算から除外。他は不変。",
+    "supersedes": {
+     "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
+     "snapshot_saved_at": "2026-12-06T04:14:22+09:00",
+     "history_path": "prediction-history/pred-20261206T041422JST-d3888d03fcc5/",
+     "row_sha256": "72a62614cc01b9fb7c59534e7dca80955ea25581683e40cf8e514c49649da27b",
+     "box": [
+      "10番ガッツデー",
+      "2番オシマダイヤ",
+      "4番スピードシンデレラ"
+     ],
+     "tickets": [
+      [
+       10,
+       2,
+       4
+      ],
+      [
+       10,
+       4,
+       2
+      ],
+      [
+       2,
+       10,
+       4
+      ],
+      [
+       2,
+       4,
+       10
+      ],
+      [
+       4,
+       10,
+       2
+      ],
+      [
+       4,
+       2,
+       10
+      ]
+     ],
+     "recommended": false,
+     "confidence": 0.25,
+     "field_size": 10
+    },
+    "scoring_note": "採点では本行（再予想版）を本番の予想とし、元の予想（supersedes）は取消馬を含むため別記録。"
+   },
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261206-R05",
@@ -143966,7 +143971,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261206-R06",
@@ -144882,7 +144887,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261206-R07",
@@ -145916,7 +145921,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261206-R08",
@@ -146762,7 +146767,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261206-R09",
@@ -147796,7 +147801,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261206-R10",
@@ -148712,7 +148717,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261206-R11",
@@ -149746,7 +149751,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   },
   {
    "race_id": "20261206-R12",
@@ -150704,7 +150709,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261206T041422JST-d3888d03fcc5"
+   "snapshot_version": "pred-20261206T125026JST-788166be0d95"
   }
  ]
 }

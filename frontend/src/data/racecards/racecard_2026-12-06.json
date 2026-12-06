@@ -570,9 +570,12 @@
     "user_list_count": null,
     "horse_fields_agree": true,
     "sportsnavi_fields_agree": true,
-    "scratches": [],
+    "scratches": [
+     2
+    ],
     "notes": [
-     "性齢: PDFパーサが取りこぼしたため、公式PDFの本文（馬名の同一行）で補正（1番ニューシノツワン（セ2））。NAR・スポーツナビと一致"
+     "性齢: PDFパーサが取りこぼしたため、公式PDFの本文（馬名の同一行）で補正（1番ニューシノツワン（セ2））。NAR・スポーツナビと一致",
+     "2番オシマダイヤ 出走取消（疾病。NAR RaceList 変更情報、2026-12-06 12:47 JST 取得）。予想計算からは除外（再予想）"
     ]
    },
    "sources": {
@@ -581,7 +584,8 @@
      "https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/run2.pdf"
     ],
     "nar": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2026%2F12%2F06&k_raceNo=4&k_babaCode=3",
-    "sportsnavi": "https://sports.yahoo.co.jp/keiba_local/race/denma/20261206030304"
+    "sportsnavi": "https://sports.yahoo.co.jp/keiba_local/race/denma/20261206030304",
+    "nar_racelist": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2F12%2F06&k_babaCode=3"
    },
    "entries": [
     {
@@ -612,7 +616,7 @@
      "body_weight": null,
      "odds": null,
      "popularity": null,
-     "status": null
+     "status": "取消"
     },
     {
      "gate": 3,
