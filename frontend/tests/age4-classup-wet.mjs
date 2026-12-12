@@ -14,13 +14,13 @@ const server = await createServer({ root: process.cwd(), logLevel: 'error', opti
 try {
   const C = await server.ssrLoadModule('/src/age4ClassUpWet.js')
   const { plBox } = await server.ssrLoadModule('/src/cardScoreAge4.js')
-  const cfg = C.CLASSUP_WET
+  const cfg = C.CLASSUP_VARIANTS.official_pre_race   // v1（2026-12-07〜12-12, 公式実測帯 w0.5）。v2-prevday は tests/age4-classup-prevday.mjs
   assert.ok(Math.abs(cfg.COEF - 0.5 * cfg.scale_O_normal / cfg.sd_sel_z_class_up) < 1e-15)
   // gate paths
-  assert.equal(C.applyClassUpWet([1, 2, 3], [1, 0, 0], { date: '2026-12-06', moisture: 2.5 }).applied, false)
-  assert.equal(C.applyClassUpWet([1, 2, 3], [1, 0, 0], { date: '2026-12-07', moisture: 1.7 }).applied, false)
-  assert.equal(C.applyClassUpWet([1, 2, 3], [1, 0, 0], { date: '2026-12-07', moisture: 1.8 }).applied, true)
-  assert.equal(C.applyClassUpWet([1, 2, 3], [1, 0, 0], { date: '2026-12-07', moisture: 3.6 }).applied, true)
+  assert.equal(C.applyClassUpWet([1, 2, 3], [1, 0, 0], { date: '2026-12-06', moisture: 2.5, cfg }).applied, false)
+  assert.equal(C.applyClassUpWet([1, 2, 3], [1, 0, 0], { date: '2026-12-07', moisture: 1.7, cfg }).applied, false)
+  assert.equal(C.applyClassUpWet([1, 2, 3], [1, 0, 0], { date: '2026-12-07', moisture: 1.8, cfg }).applied, true)
+  assert.equal(C.applyClassUpWet([1, 2, 3], [1, 0, 0], { date: '2026-12-07', moisture: 3.6, cfg }).applied, true)
   assert.deepEqual(C.withinRaceZ([null, 1, null]), [0, 0, 0])
   assert.equal(C.classUp({ f: { class_unknown_or_switch: 0, class_change: -1 } }), 1)
   assert.equal(C.classUp({ f: { class_unknown_or_switch: 0, class_change: 0.05 } }), 0)
@@ -32,7 +32,7 @@ try {
   assert.deepEqual(C.gateMoisture({ track_moisture_v2: 1.9, track_moisture_v2_stage: 'stage1' }, 'stage1_prevday'), { value: 1.9, source: 'stage1' })
   assert.deepEqual(C.gateMoisture({ track_moisture_v2: 1.9, track_moisture_v2_stage: 'stage1_v1_fallback' }, 'official_then_stage1'), { value: 1.9, source: 'stage1' })
   assert.throws(() => C.gateMoisture({}, 'S2'))
-  assert.equal(C.applyClassUpWet([1, 2, 3], [1, 0, 0], { date: '2026-12-07', moisture: null }).reason, 'band_moisture_unavailable')
+  assert.equal(C.applyClassUpWet([1, 2, 3], [1, 0, 0], { date: '2026-12-07', moisture: null, cfg }).reason, 'band_moisture_unavailable')
   // 本番経路（eloBoxAge4）: 12/4–12/6 は発効日前で不変、12/7扱いの水分≥1.8 でだけ補正が掛かる
   const E = await server.ssrLoadModule('/src/age4Elo.js')
   const races = JSON.parse(await fs.readFile('src/data/races_from_pdf.json'))
@@ -58,7 +58,7 @@ try {
   const acc = { sel: [0, 0, 0, 0, 0], con: [0, 0, 0, 0, 0] }   // races, prodHits, newHits, prodPay, newPay
   let zmax = 0
   for (const r of fx) {
-    const a = C.applyClassUpWet(r.u, r.class_up, { date: '2026-12-07', moisture: 2.0 })
+    const a = C.applyClassUpWet(r.u, r.class_up, { date: '2026-12-07', moisture: 2.0, cfg })
     a.z.forEach((z, i) => { zmax = Math.max(zmax, Math.abs(z - r.z_kit[i])) })
     const { set } = plBox(a.u)
     const box = set.map(i => r.umaban[i]).sort((x, y) => x - y)

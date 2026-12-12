@@ -1,0 +1,78 @@
+{
+ "schema": "band_prevday/v1",
+ "model": {
+  "version": "band-prev-v2-20261206",
+  "coef": [
+   0.7770628077596384,
+   0.48529863341640816,
+   0.3223385080660951
+  ],
+  "names": [
+   "const",
+   "L_prev_meeting_last",
+   "log1p_P0_prevday"
+  ],
+  "threshold_wet": 1.8,
+  "threshold_heavy": 3.0,
+  "source": "/workspace/banma_band_winner_profiles/prevday_v2/kit/band_prev_model.json (OLS, selection 2024-01-20..2024-12-31 rows with point-in-time P0)"
+ },
+ "policy": "日付ごとに発走前に一度保存。上書きしない（差し替えは理由付きで history に旧値を残す）。S2・当日公式実測・発走後情報は不使用。",
+ "days": {
+  "2026-12-13": {
+   "race_date": "2026-12-13",
+   "band_source": "prevday",
+   "model_version": "band-prev-v2-20261206",
+   "L": 3.0,
+   "L_status": "ok",
+   "L_date": "2026-12-12",
+   "L_race_no": 12,
+   "L_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=12",
+   "expected_prev_meeting": "2026-12-12",
+   "P0_mm": 0.0,
+   "P0_status": "ok",
+   "P0": {
+    "status": "ok",
+    "P0_mm": 0.0,
+    "hourly": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "source_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.917397&longitude=143.1454&hourly=precipitation_previous_day1&timezone=Asia%2FTokyo&start_date=2026-12-13&end_date=2026-12-13",
+    "retrieved_at": "2026-12-13T06:09:09.168247+09:00",
+    "via": "live_fetch",
+    "response_sha256": "f3c68844f72c00e65a4eb77a9ef7fc390a5c1adfdce199fec2446533ff07dd6d",
+    "model": "Open-Meteo previous-runs best_match, precipitation_previous_day1 (issued the day before)"
+   },
+   "yhat": 2.232959,
+   "yhat_round1": 2.2,
+   "formula": "const + b*L + c*log1p(P0)",
+   "band": "rain",
+   "wet": true,
+   "fallback": null,
+   "computed_at": "2026-12-13T06:09:09.175500+09:00",
+   "moisture_log_sha256": "ab247d61a406fb72559d3cfdc3476c740d3cc2a0ef3fe285c6c139af9c6852de"
+  }
+ }
+}
