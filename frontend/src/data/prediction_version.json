@@ -1,6 +1,6 @@
 {
- "version": "pred-20261213T060803JST-95a423ef96f5",
- "generated_at_asia_tokyo": "2026-12-13T06:08:03+09:00",
+ "version": "pred-20261213T061630JST-5ecb44eab312",
+ "generated_at_asia_tokyo": "2026-12-13T06:16:30+09:00",
  "models": {
   "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
   "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b",
@@ -44,8 +44,8 @@
   "scope": "4歳以上だけのレースの3頭BOX候補のみ。3歳以下・混合・発効日前は29特徴BOXのまま。点数・見送り・自信度は不変。",
   "saved_rows": "既存保存行は再生成せず不変（snapshot_versionのみ更新）。"
  },
- "previous_snapshot_version": "pred-20261206T125026JST-788166be0d95",
- "snapshot_sha256": "7db140e84956bb0f66df9e48f0b8d0ee168504dc05545d341b7f8cea746f4cd5",
+ "previous_snapshot_version": "pred-20261213T060803JST-95a423ef96f5",
+ "snapshot_sha256": "2b75904d0734328818d635418097739c8222db7dcf65c81c19c9dc04cb9ec7a3",
  "graded5_age4": {
   "version": "graded5-age4-v1",
   "scope": "重賞(BG1-3)×4歳以上だけのレース: 出走表スコアと重賞5走モデルの等重み合成で3頭BOX、1位を軸。history_gapで29特徴へ戻さない。自信度・推奨/見送りは29特徴の軸で従来どおり。",
@@ -78,6 +78,55 @@
    "scratched_umaban": [
     2
    ]
+  },
+  {
+   "race_id": "20261213-R09",
+   "kind": "band_overlay_reprediction",
+   "saved_at": "2026-12-13T06:16:30+09:00",
+   "version": "pred-20261213T061630JST-5ecb44eab312",
+   "supersedes_version": "pred-20261213T060803JST-95a423ef96f5"
+  },
+  {
+   "race_id": "20261213-R10",
+   "kind": "band_overlay_reprediction",
+   "saved_at": "2026-12-13T06:16:30+09:00",
+   "version": "pred-20261213T061630JST-5ecb44eab312",
+   "supersedes_version": "pred-20261213T060803JST-95a423ef96f5"
+  },
+  {
+   "race_id": "20261213-R11",
+   "kind": "band_overlay_reprediction",
+   "saved_at": "2026-12-13T06:16:30+09:00",
+   "version": "pred-20261213T061630JST-5ecb44eab312",
+   "supersedes_version": "pred-20261213T060803JST-95a423ef96f5"
+  },
+  {
+   "race_id": "20261213-R12",
+   "kind": "band_overlay_reprediction",
+   "saved_at": "2026-12-13T06:16:30+09:00",
+   "version": "pred-20261213T061630JST-5ecb44eab312",
+   "supersedes_version": "pred-20261213T060803JST-95a423ef96f5"
+  },
+  {
+   "race_id": "20261214-R09",
+   "kind": "band_overlay_reprediction",
+   "saved_at": "2026-12-13T06:16:30+09:00",
+   "version": "pred-20261213T061630JST-5ecb44eab312",
+   "supersedes_version": "pred-20261213T060803JST-95a423ef96f5"
+  },
+  {
+   "race_id": "20261214-R11",
+   "kind": "band_overlay_reprediction",
+   "saved_at": "2026-12-13T06:16:30+09:00",
+   "version": "pred-20261213T061630JST-5ecb44eab312",
+   "supersedes_version": "pred-20261213T060803JST-95a423ef96f5"
+  },
+  {
+   "race_id": "20261214-R12",
+   "kind": "band_overlay_reprediction",
+   "saved_at": "2026-12-13T06:16:30+09:00",
+   "version": "pred-20261213T061630JST-5ecb44eab312",
+   "supersedes_version": "pred-20261213T060803JST-95a423ef96f5"
   }
  ]
 }
