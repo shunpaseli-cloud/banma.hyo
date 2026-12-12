@@ -1280,6 +1280,133 @@
       },
       "forecast_model": "Open-Meteo best_match seamless",
       "run_issued_at": null
+    },
+    "f1a3b0af3987d95b774aea9277e28f76a475a65a362ad34c300f52b5aa5e46dd": {
+      "source_url": "https://api.open-meteo.com/v1/forecast?latitude=42.92&longitude=143.20&daily=precipitation_sum,relative_humidity_2m_mean,et0_fao_evapotranspiration&past_days=2&forecast_days=3&timezone=Asia%2FTokyo",
+      "fetched_at": "2026-12-13T06:07:24.427861+09:00",
+      "http_headers": {
+        "Date": "Sat, 12 Dec 2026 21:07:24 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "X-RateLimit-Cost": "1.0",
+        "X-RateLimit-Limit": "600.0",
+        "X-RateLimit-Remaining": "599.0",
+        "X-RateLimit-Reset": "1797109678",
+        "X-RateLimit-Window": "60"
+      },
+      "response_sha256": "a6ae266dc3cce1948f891f13de47160a75563b19f233f7501cc9c2f8ae9bf580",
+      "response": {
+        "latitude": 42.917397,
+        "longitude": 143.1454,
+        "generationtime_ms": 0.10406970977783203,
+        "utc_offset_seconds": 32400,
+        "timezone": "Asia/Tokyo",
+        "timezone_abbreviation": "GMT+9",
+        "elevation": 43.0,
+        "daily_units": {
+          "time": "iso8601",
+          "precipitation_sum": "mm",
+          "relative_humidity_2m_mean": "%",
+          "et0_fao_evapotranspiration": "mm"
+        },
+        "daily": {
+          "time": [
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13",
+            "2026-12-14",
+            "2026-12-15"
+          ],
+          "precipitation_sum": [
+            1.9,
+            0.1,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "relative_humidity_2m_mean": [
+            88,
+            87,
+            75,
+            84,
+            83
+          ],
+          "et0_fao_evapotranspiration": [
+            0.36,
+            0.48,
+            0.49,
+            0.39,
+            0.37
+          ]
+        }
+      },
+      "forecast_model": "Open-Meteo best_match seamless",
+      "run_issued_at": null,
+      "run_metadata_status": "Individual run issuance not exposed by operational seamless endpoint; unknown, not inferred"
+    },
+    "09a4c1447bc9743c6823c16c2124dd47d45717a29e944a58838cc7fb57a7cc11": {
+      "source_url": "https://api.open-meteo.com/v1/forecast?latitude=42.92&longitude=143.20&daily=precipitation_sum,relative_humidity_2m_mean,et0_fao_evapotranspiration&past_days=2&forecast_days=3&timezone=Asia%2FTokyo",
+      "fetched_at": "2026-12-13T06:07:25.284755+09:00",
+      "http_headers": {
+        "Date": "Sat, 12 Dec 2026 21:07:25 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "X-RateLimit-Cost": "1.0",
+        "X-RateLimit-Limit": "600.0",
+        "X-RateLimit-Remaining": "598.0",
+        "X-RateLimit-Reset": "1797109678",
+        "X-RateLimit-Window": "60"
+      },
+      "response_sha256": "82280e25c4fcafa50fab4369037d43a06ae47e1e874223776af8507a08a2f59c",
+      "response": {
+        "latitude": 42.917397,
+        "longitude": 143.1454,
+        "generationtime_ms": 0.09894371032714844,
+        "utc_offset_seconds": 32400,
+        "timezone": "Asia/Tokyo",
+        "timezone_abbreviation": "GMT+9",
+        "elevation": 43.0,
+        "daily_units": {
+          "time": "iso8601",
+          "precipitation_sum": "mm",
+          "relative_humidity_2m_mean": "%",
+          "et0_fao_evapotranspiration": "mm"
+        },
+        "daily": {
+          "time": [
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13",
+            "2026-12-14",
+            "2026-12-15"
+          ],
+          "precipitation_sum": [
+            1.9,
+            0.1,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "relative_humidity_2m_mean": [
+            88,
+            87,
+            75,
+            84,
+            83
+          ],
+          "et0_fao_evapotranspiration": [
+            0.36,
+            0.48,
+            0.49,
+            0.39,
+            0.37
+          ]
+        }
+      },
+      "forecast_model": "Open-Meteo best_match seamless",
+      "run_issued_at": null
     }
   },
   "races": {
@@ -14632,6 +14759,1254 @@
       ],
       "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=12",
       "actual_source_retrieved_at": "2026-12-06T10:24:16+09:00"
+    },
+    "20261212-R01": {
+      "race_id": "20261212-R01",
+      "date": "2026-12-12",
+      "race_no": 1,
+      "scheduled_start_at": "2026-12-12T14:00:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": null,
+      "prediction_saved_at": null,
+      "prediction_status": "missed_prestart",
+      "attempts": [],
+      "actual_moisture": 3.2,
+      "actual_observed_at": null,
+      "actual_history": [
+        {
+          "actual_moisture": 3.2,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=1",
+          "source_retrieved_at": "2026-12-13T06:07:01+09:00",
+          "appended_at": "2026-12-13T06:07:23.656469+09:00",
+          "source_record_sha256": "87eb485d27ab07a4a7c11a0d0cbfbed3de6fd3cf314c752927fc11fa6e70cf0c",
+          "revision": 1
+        }
+      ],
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=1",
+      "actual_source_retrieved_at": "2026-12-13T06:07:01+09:00"
+    },
+    "20261212-R02": {
+      "race_id": "20261212-R02",
+      "date": "2026-12-12",
+      "race_no": 2,
+      "scheduled_start_at": "2026-12-12T14:35:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": null,
+      "prediction_saved_at": null,
+      "prediction_status": "missed_prestart",
+      "attempts": [],
+      "actual_moisture": 3.2,
+      "actual_observed_at": null,
+      "actual_history": [
+        {
+          "actual_moisture": 3.2,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=2",
+          "source_retrieved_at": "2026-12-13T06:07:02+09:00",
+          "appended_at": "2026-12-13T06:07:23.656469+09:00",
+          "source_record_sha256": "ba72ee7299d5fe47db3be9dc96801f0a6a6d4ca61650cf95f9b3f99eb6138c9c",
+          "revision": 1
+        }
+      ],
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=2",
+      "actual_source_retrieved_at": "2026-12-13T06:07:02+09:00"
+    },
+    "20261212-R03": {
+      "race_id": "20261212-R03",
+      "date": "2026-12-12",
+      "race_no": 3,
+      "scheduled_start_at": "2026-12-12T15:10:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": null,
+      "prediction_saved_at": null,
+      "prediction_status": "missed_prestart",
+      "attempts": [],
+      "actual_moisture": 3.2,
+      "actual_observed_at": null,
+      "actual_history": [
+        {
+          "actual_moisture": 3.2,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=3",
+          "source_retrieved_at": "2026-12-13T06:07:03+09:00",
+          "appended_at": "2026-12-13T06:07:23.656469+09:00",
+          "source_record_sha256": "5324e5969a432051439f6342d1a5e034b933b84d515aa9539398ec693d634606",
+          "revision": 1
+        }
+      ],
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=3",
+      "actual_source_retrieved_at": "2026-12-13T06:07:03+09:00"
+    },
+    "20261212-R04": {
+      "race_id": "20261212-R04",
+      "date": "2026-12-12",
+      "race_no": 4,
+      "scheduled_start_at": "2026-12-12T15:50:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": null,
+      "prediction_saved_at": null,
+      "prediction_status": "missed_prestart",
+      "attempts": [],
+      "actual_moisture": 3.2,
+      "actual_observed_at": null,
+      "actual_history": [
+        {
+          "actual_moisture": 3.2,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=4",
+          "source_retrieved_at": "2026-12-13T06:07:05+09:00",
+          "appended_at": "2026-12-13T06:07:23.656469+09:00",
+          "source_record_sha256": "b7d39bc584390a88d65de0d8f76fe916a3860b056a3b8a70792159da9bbc1cb7",
+          "revision": 1
+        }
+      ],
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=4",
+      "actual_source_retrieved_at": "2026-12-13T06:07:05+09:00"
+    },
+    "20261212-R05": {
+      "race_id": "20261212-R05",
+      "date": "2026-12-12",
+      "race_no": 5,
+      "scheduled_start_at": "2026-12-12T16:20:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": null,
+      "prediction_saved_at": null,
+      "prediction_status": "missed_prestart",
+      "attempts": [],
+      "actual_moisture": 3.1,
+      "actual_observed_at": null,
+      "actual_history": [
+        {
+          "actual_moisture": 3.1,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=5",
+          "source_retrieved_at": "2026-12-13T06:07:06+09:00",
+          "appended_at": "2026-12-13T06:07:23.656469+09:00",
+          "source_record_sha256": "279c041eb545009c77d1487cc3dc37b7c9912190082e593821ea57cd7d25f78b",
+          "revision": 1
+        }
+      ],
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=5",
+      "actual_source_retrieved_at": "2026-12-13T06:07:06+09:00"
+    },
+    "20261212-R06": {
+      "race_id": "20261212-R06",
+      "date": "2026-12-12",
+      "race_no": 6,
+      "scheduled_start_at": "2026-12-12T16:50:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": null,
+      "prediction_saved_at": null,
+      "prediction_status": "missed_prestart",
+      "attempts": [],
+      "actual_moisture": 3.1,
+      "actual_observed_at": null,
+      "actual_history": [
+        {
+          "actual_moisture": 3.1,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=6",
+          "source_retrieved_at": "2026-12-13T06:07:08+09:00",
+          "appended_at": "2026-12-13T06:07:23.656469+09:00",
+          "source_record_sha256": "a5bdf4650f3c7dfb3a15f9209548f30677085dfd1279e1baa90a15c9c0022fe4",
+          "revision": 1
+        }
+      ],
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=6",
+      "actual_source_retrieved_at": "2026-12-13T06:07:08+09:00"
+    },
+    "20261212-R07": {
+      "race_id": "20261212-R07",
+      "date": "2026-12-12",
+      "race_no": 7,
+      "scheduled_start_at": "2026-12-12T17:25:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": null,
+      "prediction_saved_at": null,
+      "prediction_status": "missed_prestart",
+      "attempts": [],
+      "actual_moisture": 3.1,
+      "actual_observed_at": null,
+      "actual_history": [
+        {
+          "actual_moisture": 3.1,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=7",
+          "source_retrieved_at": "2026-12-13T06:07:09+09:00",
+          "appended_at": "2026-12-13T06:07:23.656469+09:00",
+          "source_record_sha256": "fc73d2c97a8a849e4271e2f680007f805833162e4918efd5e2ebafb23c706e04",
+          "revision": 1
+        }
+      ],
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=7",
+      "actual_source_retrieved_at": "2026-12-13T06:07:09+09:00"
+    },
+    "20261212-R08": {
+      "race_id": "20261212-R08",
+      "date": "2026-12-12",
+      "race_no": 8,
+      "scheduled_start_at": "2026-12-12T17:55:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": null,
+      "prediction_saved_at": null,
+      "prediction_status": "missed_prestart",
+      "attempts": [],
+      "actual_moisture": 3.1,
+      "actual_observed_at": null,
+      "actual_history": [
+        {
+          "actual_moisture": 3.1,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=8",
+          "source_retrieved_at": "2026-12-13T06:07:10+09:00",
+          "appended_at": "2026-12-13T06:07:23.656469+09:00",
+          "source_record_sha256": "e90640cf6a6e1e727761921a330235405337bc80a6779e308c755014613bcc4c",
+          "revision": 1
+        }
+      ],
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=8",
+      "actual_source_retrieved_at": "2026-12-13T06:07:10+09:00"
+    },
+    "20261212-R09": {
+      "race_id": "20261212-R09",
+      "date": "2026-12-12",
+      "race_no": 9,
+      "scheduled_start_at": "2026-12-12T18:25:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": null,
+      "prediction_saved_at": null,
+      "prediction_status": "missed_prestart",
+      "attempts": [],
+      "actual_moisture": 3.0,
+      "actual_observed_at": null,
+      "actual_history": [
+        {
+          "actual_moisture": 3.0,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=9",
+          "source_retrieved_at": "2026-12-13T06:07:11+09:00",
+          "appended_at": "2026-12-13T06:07:23.656469+09:00",
+          "source_record_sha256": "1af6158b3cbb3c5a883ac9b29a2be65e25be840c3192f2f3669092a6e2c13701",
+          "revision": 1
+        }
+      ],
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=9",
+      "actual_source_retrieved_at": "2026-12-13T06:07:11+09:00"
+    },
+    "20261212-R10": {
+      "race_id": "20261212-R10",
+      "date": "2026-12-12",
+      "race_no": 10,
+      "scheduled_start_at": "2026-12-12T18:55:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": null,
+      "prediction_saved_at": null,
+      "prediction_status": "missed_prestart",
+      "attempts": [],
+      "actual_moisture": 3.0,
+      "actual_observed_at": null,
+      "actual_history": [
+        {
+          "actual_moisture": 3.0,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=10",
+          "source_retrieved_at": "2026-12-13T06:07:12+09:00",
+          "appended_at": "2026-12-13T06:07:23.656469+09:00",
+          "source_record_sha256": "fb01b56eb5dc7a304de9cc50d7ad37cb2e6809f40458791db1ff2f8083c6142b",
+          "revision": 1
+        }
+      ],
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=10",
+      "actual_source_retrieved_at": "2026-12-13T06:07:12+09:00"
+    },
+    "20261212-R11": {
+      "race_id": "20261212-R11",
+      "date": "2026-12-12",
+      "race_no": 11,
+      "scheduled_start_at": "2026-12-12T19:25:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": null,
+      "prediction_saved_at": null,
+      "prediction_status": "missed_prestart",
+      "attempts": [],
+      "actual_moisture": 3.0,
+      "actual_observed_at": null,
+      "actual_history": [
+        {
+          "actual_moisture": 3.0,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=11",
+          "source_retrieved_at": "2026-12-13T06:07:13+09:00",
+          "appended_at": "2026-12-13T06:07:23.656469+09:00",
+          "source_record_sha256": "1d99354887ee13e0f1658208dab8ceed2babd819de6b907e421faa722ec149ca",
+          "revision": 1
+        }
+      ],
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=11",
+      "actual_source_retrieved_at": "2026-12-13T06:07:13+09:00"
+    },
+    "20261212-R12": {
+      "race_id": "20261212-R12",
+      "date": "2026-12-12",
+      "race_no": 12,
+      "scheduled_start_at": "2026-12-12T20:00:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": null,
+      "prediction_saved_at": null,
+      "prediction_status": "missed_prestart",
+      "attempts": [],
+      "actual_moisture": 3.0,
+      "actual_observed_at": null,
+      "actual_history": [
+        {
+          "actual_moisture": 3.0,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=12",
+          "source_retrieved_at": "2026-12-13T06:07:14+09:00",
+          "appended_at": "2026-12-13T06:07:23.656469+09:00",
+          "source_record_sha256": "5c073141c35e03a2ac872cfbbda745e7c2aaa4666ee8396121ed1f5a944503ca",
+          "revision": 1
+        }
+      ],
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=12",
+      "actual_source_retrieved_at": "2026-12-13T06:07:14+09:00"
+    },
+    "20261213-R01": {
+      "race_id": "20261213-R01",
+      "date": "2026-12-13",
+      "race_no": 1,
+      "scheduled_start_at": "2026-12-13T13:45:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": 2.3,
+      "prediction_saved_at": "2026-12-13T06:07:24.427938+09:00",
+      "prediction_status": "saved",
+      "attempts": [],
+      "actual_moisture": null,
+      "actual_observed_at": null,
+      "actual_history": [],
+      "forecast_key": "f1a3b0af3987d95b774aea9277e28f76a475a65a362ad34c300f52b5aa5e46dd",
+      "forecast_retrieved_at": "2026-12-13T06:07:24.427861+09:00",
+      "forecast_run_issued_at": null,
+      "inputs": {
+        "2026-12-13": {
+          "precipitation_sum": 0.0,
+          "relative_humidity_2m_mean": 75,
+          "et0_fao_evapotranspiration": 0.49
+        },
+        "2026-12-12": {
+          "precipitation_sum": 0.1,
+          "relative_humidity_2m_mean": 87,
+          "et0_fao_evapotranspiration": 0.48
+        },
+        "2026-12-11": {
+          "precipitation_sum": 1.9,
+          "relative_humidity_2m_mean": 88,
+          "et0_fao_evapotranspiration": 0.36
+        }
+      },
+      "formula_version": "moisture-js-ols-frozen-v1-strict-inputs",
+      "formula_sha256": "781c06de82e521fc24f92190915ec52d3ee84485596a785e36190e59c5eadf2e",
+      "inputs_sha256": "4a2032cbe7d12f557dcdf1bc4d19c8cc76bb585daa16d3dd990a70f499007081",
+      "v2": {
+        "model_version": "moisture-v2-m7-20261117",
+        "stage1": {
+          "value": 2.7,
+          "raw": 2.743246,
+          "saved_at": "2026-12-13T06:07:25.284848+09:00",
+          "forecast_key": "09a4c1447bc9743c6823c16c2124dd47d45717a29e944a58838cc7fb57a7cc11",
+          "forecast_retrieved_at": "2026-12-13T06:07:25.284755+09:00",
+          "prev_meeting": {
+            "date": "2026-12-12",
+            "race_no": 12,
+            "actual": 3.0,
+            "source": "moisture_prediction_log.json actual (NAR RaceMarkTable)",
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=12"
+          },
+          "features": {
+            "E0": 0.49,
+            "Eb": 0,
+            "P0": 0.0,
+            "Pb": 0,
+            "Pprev": 0.1,
+            "RH0": 75,
+            "gap_days": 1,
+            "long_gap": 0.0,
+            "prev_last": 3.0
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "config_sha256": "5d5961d9a14c69d231f1c192d6a72bd73cbe03729ba13c8198c05903b0217b3b",
+          "fallback": null
+        },
+        "stage2": null,
+        "attempts": [],
+        "stage1_status": "saved",
+        "effective": {
+          "value": 2.7,
+          "stage": "stage1",
+          "fallback": false,
+          "fallback_reason": null
+        }
+      }
+    },
+    "20261213-R02": {
+      "race_id": "20261213-R02",
+      "date": "2026-12-13",
+      "race_no": 2,
+      "scheduled_start_at": "2026-12-13T14:25:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": 2.3,
+      "prediction_saved_at": "2026-12-13T06:07:24.427938+09:00",
+      "prediction_status": "saved",
+      "attempts": [],
+      "actual_moisture": null,
+      "actual_observed_at": null,
+      "actual_history": [],
+      "forecast_key": "f1a3b0af3987d95b774aea9277e28f76a475a65a362ad34c300f52b5aa5e46dd",
+      "forecast_retrieved_at": "2026-12-13T06:07:24.427861+09:00",
+      "forecast_run_issued_at": null,
+      "inputs": {
+        "2026-12-13": {
+          "precipitation_sum": 0.0,
+          "relative_humidity_2m_mean": 75,
+          "et0_fao_evapotranspiration": 0.49
+        },
+        "2026-12-12": {
+          "precipitation_sum": 0.1,
+          "relative_humidity_2m_mean": 87,
+          "et0_fao_evapotranspiration": 0.48
+        },
+        "2026-12-11": {
+          "precipitation_sum": 1.9,
+          "relative_humidity_2m_mean": 88,
+          "et0_fao_evapotranspiration": 0.36
+        }
+      },
+      "formula_version": "moisture-js-ols-frozen-v1-strict-inputs",
+      "formula_sha256": "781c06de82e521fc24f92190915ec52d3ee84485596a785e36190e59c5eadf2e",
+      "inputs_sha256": "4a2032cbe7d12f557dcdf1bc4d19c8cc76bb585daa16d3dd990a70f499007081",
+      "v2": {
+        "model_version": "moisture-v2-m7-20261117",
+        "stage1": {
+          "value": 2.7,
+          "raw": 2.728082,
+          "saved_at": "2026-12-13T06:07:25.284848+09:00",
+          "forecast_key": "09a4c1447bc9743c6823c16c2124dd47d45717a29e944a58838cc7fb57a7cc11",
+          "forecast_retrieved_at": "2026-12-13T06:07:25.284755+09:00",
+          "prev_meeting": {
+            "date": "2026-12-12",
+            "race_no": 12,
+            "actual": 3.0,
+            "source": "moisture_prediction_log.json actual (NAR RaceMarkTable)",
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=12"
+          },
+          "features": {
+            "E0": 0.49,
+            "Eb": 0,
+            "P0": 0.0,
+            "Pb": 0,
+            "Pprev": 0.1,
+            "RH0": 75,
+            "gap_days": 1,
+            "long_gap": 0.0,
+            "prev_last": 3.0
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "config_sha256": "5d5961d9a14c69d231f1c192d6a72bd73cbe03729ba13c8198c05903b0217b3b",
+          "fallback": null
+        },
+        "stage2": null,
+        "attempts": [],
+        "stage1_status": "saved",
+        "effective": {
+          "value": 2.7,
+          "stage": "stage1",
+          "fallback": false,
+          "fallback_reason": null
+        }
+      }
+    },
+    "20261213-R03": {
+      "race_id": "20261213-R03",
+      "date": "2026-12-13",
+      "race_no": 3,
+      "scheduled_start_at": "2026-12-13T15:00:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": 2.3,
+      "prediction_saved_at": "2026-12-13T06:07:24.427938+09:00",
+      "prediction_status": "saved",
+      "attempts": [],
+      "actual_moisture": null,
+      "actual_observed_at": null,
+      "actual_history": [],
+      "forecast_key": "f1a3b0af3987d95b774aea9277e28f76a475a65a362ad34c300f52b5aa5e46dd",
+      "forecast_retrieved_at": "2026-12-13T06:07:24.427861+09:00",
+      "forecast_run_issued_at": null,
+      "inputs": {
+        "2026-12-13": {
+          "precipitation_sum": 0.0,
+          "relative_humidity_2m_mean": 75,
+          "et0_fao_evapotranspiration": 0.49
+        },
+        "2026-12-12": {
+          "precipitation_sum": 0.1,
+          "relative_humidity_2m_mean": 87,
+          "et0_fao_evapotranspiration": 0.48
+        },
+        "2026-12-11": {
+          "precipitation_sum": 1.9,
+          "relative_humidity_2m_mean": 88,
+          "et0_fao_evapotranspiration": 0.36
+        }
+      },
+      "formula_version": "moisture-js-ols-frozen-v1-strict-inputs",
+      "formula_sha256": "781c06de82e521fc24f92190915ec52d3ee84485596a785e36190e59c5eadf2e",
+      "inputs_sha256": "4a2032cbe7d12f557dcdf1bc4d19c8cc76bb585daa16d3dd990a70f499007081",
+      "v2": {
+        "model_version": "moisture-v2-m7-20261117",
+        "stage1": {
+          "value": 2.7,
+          "raw": 2.712918,
+          "saved_at": "2026-12-13T06:07:25.284848+09:00",
+          "forecast_key": "09a4c1447bc9743c6823c16c2124dd47d45717a29e944a58838cc7fb57a7cc11",
+          "forecast_retrieved_at": "2026-12-13T06:07:25.284755+09:00",
+          "prev_meeting": {
+            "date": "2026-12-12",
+            "race_no": 12,
+            "actual": 3.0,
+            "source": "moisture_prediction_log.json actual (NAR RaceMarkTable)",
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=12"
+          },
+          "features": {
+            "E0": 0.49,
+            "Eb": 0,
+            "P0": 0.0,
+            "Pb": 0,
+            "Pprev": 0.1,
+            "RH0": 75,
+            "gap_days": 1,
+            "long_gap": 0.0,
+            "prev_last": 3.0
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "config_sha256": "5d5961d9a14c69d231f1c192d6a72bd73cbe03729ba13c8198c05903b0217b3b",
+          "fallback": null
+        },
+        "stage2": null,
+        "attempts": [],
+        "stage1_status": "saved",
+        "effective": {
+          "value": 2.7,
+          "stage": "stage1",
+          "fallback": false,
+          "fallback_reason": null
+        }
+      }
+    },
+    "20261213-R04": {
+      "race_id": "20261213-R04",
+      "date": "2026-12-13",
+      "race_no": 4,
+      "scheduled_start_at": "2026-12-13T15:35:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": 2.3,
+      "prediction_saved_at": "2026-12-13T06:07:24.427938+09:00",
+      "prediction_status": "saved",
+      "attempts": [],
+      "actual_moisture": null,
+      "actual_observed_at": null,
+      "actual_history": [],
+      "forecast_key": "f1a3b0af3987d95b774aea9277e28f76a475a65a362ad34c300f52b5aa5e46dd",
+      "forecast_retrieved_at": "2026-12-13T06:07:24.427861+09:00",
+      "forecast_run_issued_at": null,
+      "inputs": {
+        "2026-12-13": {
+          "precipitation_sum": 0.0,
+          "relative_humidity_2m_mean": 75,
+          "et0_fao_evapotranspiration": 0.49
+        },
+        "2026-12-12": {
+          "precipitation_sum": 0.1,
+          "relative_humidity_2m_mean": 87,
+          "et0_fao_evapotranspiration": 0.48
+        },
+        "2026-12-11": {
+          "precipitation_sum": 1.9,
+          "relative_humidity_2m_mean": 88,
+          "et0_fao_evapotranspiration": 0.36
+        }
+      },
+      "formula_version": "moisture-js-ols-frozen-v1-strict-inputs",
+      "formula_sha256": "781c06de82e521fc24f92190915ec52d3ee84485596a785e36190e59c5eadf2e",
+      "inputs_sha256": "4a2032cbe7d12f557dcdf1bc4d19c8cc76bb585daa16d3dd990a70f499007081",
+      "v2": {
+        "model_version": "moisture-v2-m7-20261117",
+        "stage1": {
+          "value": 2.7,
+          "raw": 2.697754,
+          "saved_at": "2026-12-13T06:07:25.284848+09:00",
+          "forecast_key": "09a4c1447bc9743c6823c16c2124dd47d45717a29e944a58838cc7fb57a7cc11",
+          "forecast_retrieved_at": "2026-12-13T06:07:25.284755+09:00",
+          "prev_meeting": {
+            "date": "2026-12-12",
+            "race_no": 12,
+            "actual": 3.0,
+            "source": "moisture_prediction_log.json actual (NAR RaceMarkTable)",
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=12"
+          },
+          "features": {
+            "E0": 0.49,
+            "Eb": 0,
+            "P0": 0.0,
+            "Pb": 0,
+            "Pprev": 0.1,
+            "RH0": 75,
+            "gap_days": 1,
+            "long_gap": 0.0,
+            "prev_last": 3.0
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "config_sha256": "5d5961d9a14c69d231f1c192d6a72bd73cbe03729ba13c8198c05903b0217b3b",
+          "fallback": null
+        },
+        "stage2": null,
+        "attempts": [],
+        "stage1_status": "saved",
+        "effective": {
+          "value": 2.7,
+          "stage": "stage1",
+          "fallback": false,
+          "fallback_reason": null
+        }
+      }
+    },
+    "20261213-R05": {
+      "race_id": "20261213-R05",
+      "date": "2026-12-13",
+      "race_no": 5,
+      "scheduled_start_at": "2026-12-13T16:10:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": 2.3,
+      "prediction_saved_at": "2026-12-13T06:07:24.427938+09:00",
+      "prediction_status": "saved",
+      "attempts": [],
+      "actual_moisture": null,
+      "actual_observed_at": null,
+      "actual_history": [],
+      "forecast_key": "f1a3b0af3987d95b774aea9277e28f76a475a65a362ad34c300f52b5aa5e46dd",
+      "forecast_retrieved_at": "2026-12-13T06:07:24.427861+09:00",
+      "forecast_run_issued_at": null,
+      "inputs": {
+        "2026-12-13": {
+          "precipitation_sum": 0.0,
+          "relative_humidity_2m_mean": 75,
+          "et0_fao_evapotranspiration": 0.49
+        },
+        "2026-12-12": {
+          "precipitation_sum": 0.1,
+          "relative_humidity_2m_mean": 87,
+          "et0_fao_evapotranspiration": 0.48
+        },
+        "2026-12-11": {
+          "precipitation_sum": 1.9,
+          "relative_humidity_2m_mean": 88,
+          "et0_fao_evapotranspiration": 0.36
+        }
+      },
+      "formula_version": "moisture-js-ols-frozen-v1-strict-inputs",
+      "formula_sha256": "781c06de82e521fc24f92190915ec52d3ee84485596a785e36190e59c5eadf2e",
+      "inputs_sha256": "4a2032cbe7d12f557dcdf1bc4d19c8cc76bb585daa16d3dd990a70f499007081",
+      "v2": {
+        "model_version": "moisture-v2-m7-20261117",
+        "stage1": {
+          "value": 2.7,
+          "raw": 2.682591,
+          "saved_at": "2026-12-13T06:07:25.284848+09:00",
+          "forecast_key": "09a4c1447bc9743c6823c16c2124dd47d45717a29e944a58838cc7fb57a7cc11",
+          "forecast_retrieved_at": "2026-12-13T06:07:25.284755+09:00",
+          "prev_meeting": {
+            "date": "2026-12-12",
+            "race_no": 12,
+            "actual": 3.0,
+            "source": "moisture_prediction_log.json actual (NAR RaceMarkTable)",
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=12"
+          },
+          "features": {
+            "E0": 0.49,
+            "Eb": 0,
+            "P0": 0.0,
+            "Pb": 0,
+            "Pprev": 0.1,
+            "RH0": 75,
+            "gap_days": 1,
+            "long_gap": 0.0,
+            "prev_last": 3.0
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "config_sha256": "5d5961d9a14c69d231f1c192d6a72bd73cbe03729ba13c8198c05903b0217b3b",
+          "fallback": null
+        },
+        "stage2": null,
+        "attempts": [],
+        "stage1_status": "saved",
+        "effective": {
+          "value": 2.7,
+          "stage": "stage1",
+          "fallback": false,
+          "fallback_reason": null
+        }
+      }
+    },
+    "20261213-R06": {
+      "race_id": "20261213-R06",
+      "date": "2026-12-13",
+      "race_no": 6,
+      "scheduled_start_at": "2026-12-13T16:45:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": 2.3,
+      "prediction_saved_at": "2026-12-13T06:07:24.427938+09:00",
+      "prediction_status": "saved",
+      "attempts": [],
+      "actual_moisture": null,
+      "actual_observed_at": null,
+      "actual_history": [],
+      "forecast_key": "f1a3b0af3987d95b774aea9277e28f76a475a65a362ad34c300f52b5aa5e46dd",
+      "forecast_retrieved_at": "2026-12-13T06:07:24.427861+09:00",
+      "forecast_run_issued_at": null,
+      "inputs": {
+        "2026-12-13": {
+          "precipitation_sum": 0.0,
+          "relative_humidity_2m_mean": 75,
+          "et0_fao_evapotranspiration": 0.49
+        },
+        "2026-12-12": {
+          "precipitation_sum": 0.1,
+          "relative_humidity_2m_mean": 87,
+          "et0_fao_evapotranspiration": 0.48
+        },
+        "2026-12-11": {
+          "precipitation_sum": 1.9,
+          "relative_humidity_2m_mean": 88,
+          "et0_fao_evapotranspiration": 0.36
+        }
+      },
+      "formula_version": "moisture-js-ols-frozen-v1-strict-inputs",
+      "formula_sha256": "781c06de82e521fc24f92190915ec52d3ee84485596a785e36190e59c5eadf2e",
+      "inputs_sha256": "4a2032cbe7d12f557dcdf1bc4d19c8cc76bb585daa16d3dd990a70f499007081",
+      "v2": {
+        "model_version": "moisture-v2-m7-20261117",
+        "stage1": {
+          "value": 2.7,
+          "raw": 2.667427,
+          "saved_at": "2026-12-13T06:07:25.284848+09:00",
+          "forecast_key": "09a4c1447bc9743c6823c16c2124dd47d45717a29e944a58838cc7fb57a7cc11",
+          "forecast_retrieved_at": "2026-12-13T06:07:25.284755+09:00",
+          "prev_meeting": {
+            "date": "2026-12-12",
+            "race_no": 12,
+            "actual": 3.0,
+            "source": "moisture_prediction_log.json actual (NAR RaceMarkTable)",
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=12"
+          },
+          "features": {
+            "E0": 0.49,
+            "Eb": 0,
+            "P0": 0.0,
+            "Pb": 0,
+            "Pprev": 0.1,
+            "RH0": 75,
+            "gap_days": 1,
+            "long_gap": 0.0,
+            "prev_last": 3.0
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "config_sha256": "5d5961d9a14c69d231f1c192d6a72bd73cbe03729ba13c8198c05903b0217b3b",
+          "fallback": null
+        },
+        "stage2": null,
+        "attempts": [],
+        "stage1_status": "saved",
+        "effective": {
+          "value": 2.7,
+          "stage": "stage1",
+          "fallback": false,
+          "fallback_reason": null
+        }
+      }
+    },
+    "20261213-R07": {
+      "race_id": "20261213-R07",
+      "date": "2026-12-13",
+      "race_no": 7,
+      "scheduled_start_at": "2026-12-13T17:20:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": 2.3,
+      "prediction_saved_at": "2026-12-13T06:07:24.427938+09:00",
+      "prediction_status": "saved",
+      "attempts": [],
+      "actual_moisture": null,
+      "actual_observed_at": null,
+      "actual_history": [],
+      "forecast_key": "f1a3b0af3987d95b774aea9277e28f76a475a65a362ad34c300f52b5aa5e46dd",
+      "forecast_retrieved_at": "2026-12-13T06:07:24.427861+09:00",
+      "forecast_run_issued_at": null,
+      "inputs": {
+        "2026-12-13": {
+          "precipitation_sum": 0.0,
+          "relative_humidity_2m_mean": 75,
+          "et0_fao_evapotranspiration": 0.49
+        },
+        "2026-12-12": {
+          "precipitation_sum": 0.1,
+          "relative_humidity_2m_mean": 87,
+          "et0_fao_evapotranspiration": 0.48
+        },
+        "2026-12-11": {
+          "precipitation_sum": 1.9,
+          "relative_humidity_2m_mean": 88,
+          "et0_fao_evapotranspiration": 0.36
+        }
+      },
+      "formula_version": "moisture-js-ols-frozen-v1-strict-inputs",
+      "formula_sha256": "781c06de82e521fc24f92190915ec52d3ee84485596a785e36190e59c5eadf2e",
+      "inputs_sha256": "4a2032cbe7d12f557dcdf1bc4d19c8cc76bb585daa16d3dd990a70f499007081",
+      "v2": {
+        "model_version": "moisture-v2-m7-20261117",
+        "stage1": {
+          "value": 2.7,
+          "raw": 2.652263,
+          "saved_at": "2026-12-13T06:07:25.284848+09:00",
+          "forecast_key": "09a4c1447bc9743c6823c16c2124dd47d45717a29e944a58838cc7fb57a7cc11",
+          "forecast_retrieved_at": "2026-12-13T06:07:25.284755+09:00",
+          "prev_meeting": {
+            "date": "2026-12-12",
+            "race_no": 12,
+            "actual": 3.0,
+            "source": "moisture_prediction_log.json actual (NAR RaceMarkTable)",
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=12"
+          },
+          "features": {
+            "E0": 0.49,
+            "Eb": 0,
+            "P0": 0.0,
+            "Pb": 0,
+            "Pprev": 0.1,
+            "RH0": 75,
+            "gap_days": 1,
+            "long_gap": 0.0,
+            "prev_last": 3.0
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "config_sha256": "5d5961d9a14c69d231f1c192d6a72bd73cbe03729ba13c8198c05903b0217b3b",
+          "fallback": null
+        },
+        "stage2": null,
+        "attempts": [],
+        "stage1_status": "saved",
+        "effective": {
+          "value": 2.7,
+          "stage": "stage1",
+          "fallback": false,
+          "fallback_reason": null
+        }
+      }
+    },
+    "20261213-R08": {
+      "race_id": "20261213-R08",
+      "date": "2026-12-13",
+      "race_no": 8,
+      "scheduled_start_at": "2026-12-13T17:55:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": 2.3,
+      "prediction_saved_at": "2026-12-13T06:07:24.427938+09:00",
+      "prediction_status": "saved",
+      "attempts": [],
+      "actual_moisture": null,
+      "actual_observed_at": null,
+      "actual_history": [],
+      "forecast_key": "f1a3b0af3987d95b774aea9277e28f76a475a65a362ad34c300f52b5aa5e46dd",
+      "forecast_retrieved_at": "2026-12-13T06:07:24.427861+09:00",
+      "forecast_run_issued_at": null,
+      "inputs": {
+        "2026-12-13": {
+          "precipitation_sum": 0.0,
+          "relative_humidity_2m_mean": 75,
+          "et0_fao_evapotranspiration": 0.49
+        },
+        "2026-12-12": {
+          "precipitation_sum": 0.1,
+          "relative_humidity_2m_mean": 87,
+          "et0_fao_evapotranspiration": 0.48
+        },
+        "2026-12-11": {
+          "precipitation_sum": 1.9,
+          "relative_humidity_2m_mean": 88,
+          "et0_fao_evapotranspiration": 0.36
+        }
+      },
+      "formula_version": "moisture-js-ols-frozen-v1-strict-inputs",
+      "formula_sha256": "781c06de82e521fc24f92190915ec52d3ee84485596a785e36190e59c5eadf2e",
+      "inputs_sha256": "4a2032cbe7d12f557dcdf1bc4d19c8cc76bb585daa16d3dd990a70f499007081",
+      "v2": {
+        "model_version": "moisture-v2-m7-20261117",
+        "stage1": {
+          "value": 2.6,
+          "raw": 2.6371,
+          "saved_at": "2026-12-13T06:07:25.284848+09:00",
+          "forecast_key": "09a4c1447bc9743c6823c16c2124dd47d45717a29e944a58838cc7fb57a7cc11",
+          "forecast_retrieved_at": "2026-12-13T06:07:25.284755+09:00",
+          "prev_meeting": {
+            "date": "2026-12-12",
+            "race_no": 12,
+            "actual": 3.0,
+            "source": "moisture_prediction_log.json actual (NAR RaceMarkTable)",
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=12"
+          },
+          "features": {
+            "E0": 0.49,
+            "Eb": 0,
+            "P0": 0.0,
+            "Pb": 0,
+            "Pprev": 0.1,
+            "RH0": 75,
+            "gap_days": 1,
+            "long_gap": 0.0,
+            "prev_last": 3.0
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "config_sha256": "5d5961d9a14c69d231f1c192d6a72bd73cbe03729ba13c8198c05903b0217b3b",
+          "fallback": null
+        },
+        "stage2": null,
+        "attempts": [],
+        "stage1_status": "saved",
+        "effective": {
+          "value": 2.6,
+          "stage": "stage1",
+          "fallback": false,
+          "fallback_reason": null
+        }
+      }
+    },
+    "20261213-R09": {
+      "race_id": "20261213-R09",
+      "date": "2026-12-13",
+      "race_no": 9,
+      "scheduled_start_at": "2026-12-13T18:30:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": 2.3,
+      "prediction_saved_at": "2026-12-13T06:07:24.427938+09:00",
+      "prediction_status": "saved",
+      "attempts": [],
+      "actual_moisture": null,
+      "actual_observed_at": null,
+      "actual_history": [],
+      "forecast_key": "f1a3b0af3987d95b774aea9277e28f76a475a65a362ad34c300f52b5aa5e46dd",
+      "forecast_retrieved_at": "2026-12-13T06:07:24.427861+09:00",
+      "forecast_run_issued_at": null,
+      "inputs": {
+        "2026-12-13": {
+          "precipitation_sum": 0.0,
+          "relative_humidity_2m_mean": 75,
+          "et0_fao_evapotranspiration": 0.49
+        },
+        "2026-12-12": {
+          "precipitation_sum": 0.1,
+          "relative_humidity_2m_mean": 87,
+          "et0_fao_evapotranspiration": 0.48
+        },
+        "2026-12-11": {
+          "precipitation_sum": 1.9,
+          "relative_humidity_2m_mean": 88,
+          "et0_fao_evapotranspiration": 0.36
+        }
+      },
+      "formula_version": "moisture-js-ols-frozen-v1-strict-inputs",
+      "formula_sha256": "781c06de82e521fc24f92190915ec52d3ee84485596a785e36190e59c5eadf2e",
+      "inputs_sha256": "4a2032cbe7d12f557dcdf1bc4d19c8cc76bb585daa16d3dd990a70f499007081",
+      "v2": {
+        "model_version": "moisture-v2-m7-20261117",
+        "stage1": {
+          "value": 2.6,
+          "raw": 2.621936,
+          "saved_at": "2026-12-13T06:07:25.284848+09:00",
+          "forecast_key": "09a4c1447bc9743c6823c16c2124dd47d45717a29e944a58838cc7fb57a7cc11",
+          "forecast_retrieved_at": "2026-12-13T06:07:25.284755+09:00",
+          "prev_meeting": {
+            "date": "2026-12-12",
+            "race_no": 12,
+            "actual": 3.0,
+            "source": "moisture_prediction_log.json actual (NAR RaceMarkTable)",
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=12"
+          },
+          "features": {
+            "E0": 0.49,
+            "Eb": 0,
+            "P0": 0.0,
+            "Pb": 0,
+            "Pprev": 0.1,
+            "RH0": 75,
+            "gap_days": 1,
+            "long_gap": 0.0,
+            "prev_last": 3.0
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "config_sha256": "5d5961d9a14c69d231f1c192d6a72bd73cbe03729ba13c8198c05903b0217b3b",
+          "fallback": null
+        },
+        "stage2": null,
+        "attempts": [],
+        "stage1_status": "saved",
+        "effective": {
+          "value": 2.6,
+          "stage": "stage1",
+          "fallback": false,
+          "fallback_reason": null
+        }
+      }
+    },
+    "20261213-R10": {
+      "race_id": "20261213-R10",
+      "date": "2026-12-13",
+      "race_no": 10,
+      "scheduled_start_at": "2026-12-13T19:00:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": 2.3,
+      "prediction_saved_at": "2026-12-13T06:07:24.427938+09:00",
+      "prediction_status": "saved",
+      "attempts": [],
+      "actual_moisture": null,
+      "actual_observed_at": null,
+      "actual_history": [],
+      "forecast_key": "f1a3b0af3987d95b774aea9277e28f76a475a65a362ad34c300f52b5aa5e46dd",
+      "forecast_retrieved_at": "2026-12-13T06:07:24.427861+09:00",
+      "forecast_run_issued_at": null,
+      "inputs": {
+        "2026-12-13": {
+          "precipitation_sum": 0.0,
+          "relative_humidity_2m_mean": 75,
+          "et0_fao_evapotranspiration": 0.49
+        },
+        "2026-12-12": {
+          "precipitation_sum": 0.1,
+          "relative_humidity_2m_mean": 87,
+          "et0_fao_evapotranspiration": 0.48
+        },
+        "2026-12-11": {
+          "precipitation_sum": 1.9,
+          "relative_humidity_2m_mean": 88,
+          "et0_fao_evapotranspiration": 0.36
+        }
+      },
+      "formula_version": "moisture-js-ols-frozen-v1-strict-inputs",
+      "formula_sha256": "781c06de82e521fc24f92190915ec52d3ee84485596a785e36190e59c5eadf2e",
+      "inputs_sha256": "4a2032cbe7d12f557dcdf1bc4d19c8cc76bb585daa16d3dd990a70f499007081",
+      "v2": {
+        "model_version": "moisture-v2-m7-20261117",
+        "stage1": {
+          "value": 2.6,
+          "raw": 2.606772,
+          "saved_at": "2026-12-13T06:07:25.284848+09:00",
+          "forecast_key": "09a4c1447bc9743c6823c16c2124dd47d45717a29e944a58838cc7fb57a7cc11",
+          "forecast_retrieved_at": "2026-12-13T06:07:25.284755+09:00",
+          "prev_meeting": {
+            "date": "2026-12-12",
+            "race_no": 12,
+            "actual": 3.0,
+            "source": "moisture_prediction_log.json actual (NAR RaceMarkTable)",
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=12"
+          },
+          "features": {
+            "E0": 0.49,
+            "Eb": 0,
+            "P0": 0.0,
+            "Pb": 0,
+            "Pprev": 0.1,
+            "RH0": 75,
+            "gap_days": 1,
+            "long_gap": 0.0,
+            "prev_last": 3.0
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "config_sha256": "5d5961d9a14c69d231f1c192d6a72bd73cbe03729ba13c8198c05903b0217b3b",
+          "fallback": null
+        },
+        "stage2": null,
+        "attempts": [],
+        "stage1_status": "saved",
+        "effective": {
+          "value": 2.6,
+          "stage": "stage1",
+          "fallback": false,
+          "fallback_reason": null
+        }
+      }
+    },
+    "20261213-R11": {
+      "race_id": "20261213-R11",
+      "date": "2026-12-13",
+      "race_no": 11,
+      "scheduled_start_at": "2026-12-13T19:30:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": 2.3,
+      "prediction_saved_at": "2026-12-13T06:07:24.427938+09:00",
+      "prediction_status": "saved",
+      "attempts": [],
+      "actual_moisture": null,
+      "actual_observed_at": null,
+      "actual_history": [],
+      "forecast_key": "f1a3b0af3987d95b774aea9277e28f76a475a65a362ad34c300f52b5aa5e46dd",
+      "forecast_retrieved_at": "2026-12-13T06:07:24.427861+09:00",
+      "forecast_run_issued_at": null,
+      "inputs": {
+        "2026-12-13": {
+          "precipitation_sum": 0.0,
+          "relative_humidity_2m_mean": 75,
+          "et0_fao_evapotranspiration": 0.49
+        },
+        "2026-12-12": {
+          "precipitation_sum": 0.1,
+          "relative_humidity_2m_mean": 87,
+          "et0_fao_evapotranspiration": 0.48
+        },
+        "2026-12-11": {
+          "precipitation_sum": 1.9,
+          "relative_humidity_2m_mean": 88,
+          "et0_fao_evapotranspiration": 0.36
+        }
+      },
+      "formula_version": "moisture-js-ols-frozen-v1-strict-inputs",
+      "formula_sha256": "781c06de82e521fc24f92190915ec52d3ee84485596a785e36190e59c5eadf2e",
+      "inputs_sha256": "4a2032cbe7d12f557dcdf1bc4d19c8cc76bb585daa16d3dd990a70f499007081",
+      "v2": {
+        "model_version": "moisture-v2-m7-20261117",
+        "stage1": {
+          "value": 2.6,
+          "raw": 2.591609,
+          "saved_at": "2026-12-13T06:07:25.284848+09:00",
+          "forecast_key": "09a4c1447bc9743c6823c16c2124dd47d45717a29e944a58838cc7fb57a7cc11",
+          "forecast_retrieved_at": "2026-12-13T06:07:25.284755+09:00",
+          "prev_meeting": {
+            "date": "2026-12-12",
+            "race_no": 12,
+            "actual": 3.0,
+            "source": "moisture_prediction_log.json actual (NAR RaceMarkTable)",
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=12"
+          },
+          "features": {
+            "E0": 0.49,
+            "Eb": 0,
+            "P0": 0.0,
+            "Pb": 0,
+            "Pprev": 0.1,
+            "RH0": 75,
+            "gap_days": 1,
+            "long_gap": 0.0,
+            "prev_last": 3.0
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "config_sha256": "5d5961d9a14c69d231f1c192d6a72bd73cbe03729ba13c8198c05903b0217b3b",
+          "fallback": null
+        },
+        "stage2": null,
+        "attempts": [],
+        "stage1_status": "saved",
+        "effective": {
+          "value": 2.6,
+          "stage": "stage1",
+          "fallback": false,
+          "fallback_reason": null
+        }
+      }
+    },
+    "20261213-R12": {
+      "race_id": "20261213-R12",
+      "date": "2026-12-13",
+      "race_no": 12,
+      "scheduled_start_at": "2026-12-13T20:00:00+09:00",
+      "schedule_source_url": null,
+      "predicted_moisture": 2.3,
+      "prediction_saved_at": "2026-12-13T06:07:24.427938+09:00",
+      "prediction_status": "saved",
+      "attempts": [],
+      "actual_moisture": null,
+      "actual_observed_at": null,
+      "actual_history": [],
+      "forecast_key": "f1a3b0af3987d95b774aea9277e28f76a475a65a362ad34c300f52b5aa5e46dd",
+      "forecast_retrieved_at": "2026-12-13T06:07:24.427861+09:00",
+      "forecast_run_issued_at": null,
+      "inputs": {
+        "2026-12-13": {
+          "precipitation_sum": 0.0,
+          "relative_humidity_2m_mean": 75,
+          "et0_fao_evapotranspiration": 0.49
+        },
+        "2026-12-12": {
+          "precipitation_sum": 0.1,
+          "relative_humidity_2m_mean": 87,
+          "et0_fao_evapotranspiration": 0.48
+        },
+        "2026-12-11": {
+          "precipitation_sum": 1.9,
+          "relative_humidity_2m_mean": 88,
+          "et0_fao_evapotranspiration": 0.36
+        }
+      },
+      "formula_version": "moisture-js-ols-frozen-v1-strict-inputs",
+      "formula_sha256": "781c06de82e521fc24f92190915ec52d3ee84485596a785e36190e59c5eadf2e",
+      "inputs_sha256": "4a2032cbe7d12f557dcdf1bc4d19c8cc76bb585daa16d3dd990a70f499007081",
+      "v2": {
+        "model_version": "moisture-v2-m7-20261117",
+        "stage1": {
+          "value": 2.6,
+          "raw": 2.576445,
+          "saved_at": "2026-12-13T06:07:25.284848+09:00",
+          "forecast_key": "09a4c1447bc9743c6823c16c2124dd47d45717a29e944a58838cc7fb57a7cc11",
+          "forecast_retrieved_at": "2026-12-13T06:07:25.284755+09:00",
+          "prev_meeting": {
+            "date": "2026-12-12",
+            "race_no": 12,
+            "actual": 3.0,
+            "source": "moisture_prediction_log.json actual (NAR RaceMarkTable)",
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f12&k_babaCode=3&k_raceNo=12"
+          },
+          "features": {
+            "E0": 0.49,
+            "Eb": 0,
+            "P0": 0.0,
+            "Pb": 0,
+            "Pprev": 0.1,
+            "RH0": 75,
+            "gap_days": 1,
+            "long_gap": 0.0,
+            "prev_last": 3.0
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "config_sha256": "5d5961d9a14c69d231f1c192d6a72bd73cbe03729ba13c8198c05903b0217b3b",
+          "fallback": null
+        },
+        "stage2": null,
+        "attempts": [],
+        "stage1_status": "saved",
+        "effective": {
+          "value": 2.6,
+          "stage": "stage1",
+          "fallback": false,
+          "fallback_reason": null
+        }
+      }
     }
   },
   "metrics": {
