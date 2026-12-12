@@ -9,6 +9,7 @@ import { cardBoxAge4, CARD } from './cardScoreAge4.js'
 import { gradedCombineBox, isGradedRace, GRADED } from './gradedScoreAge4.js'
 import { ySignalsEligible, YMODEL } from './ySignalsGate.js'
 import { eloBoxAge4, AGE4_ELO } from './age4Elo.js'
+import { AGE3_CLASSUP_HEAVY } from './age3ClassUpHeavy.js'
 
 const r4 = v => (v == null || !Number.isFinite(+v) ? null : +(+v).toFixed(4))
 
@@ -99,6 +100,7 @@ export function buildSelection(race, preds, { laterCards = [] } = {}) {
         ...meta,
         box_method: y ? 'y_signals' : 'model29',
         box_method_reason: y ? 'y_layer_signals' : card.reason,
+        ...(y && preds?.some(p => p.age3_classup_heavy) ? { age3_classup_heavy: { version: AGE3_CLASSUP_HEAVY.version, applied: true, yhat: preds.find(p => p.age3_classup_heavy).age3_classup_heavy.yhat, w: AGE3_CLASSUP_HEAVY.w, coef: AGE3_CLASSUP_HEAVY.COEF, threshold: AGE3_CLASSUP_HEAVY.moisture_threshold } } : {}),
         card_score_version: CARD?.version ?? null,
         graded5_version: GRADED?.version ?? null,
         is_graded_race: gradedFlag,

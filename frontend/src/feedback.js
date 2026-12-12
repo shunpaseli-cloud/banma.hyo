@@ -1,6 +1,8 @@
 import { learnedPredict } from './learnScore.js'
 import rules from './data/skip_rules.json' with { type: 'json' }
 import { adjustedScore, forceAxisOrder, isMemrobo } from './memrobo.js'
+import { age3ClassUpAdj } from './age3ClassUpHeavy.js'
+import { isScratched } from './cardScoreAge4.js'
 // ban_ei_feedback.py の JS 移植。永続化は localStorage。
 export const FEATURES = ['weight_pull', 'recent_form_3', 'recent_form_5', 'gate', 'jockey', 'time_index', 'sled_light', 'age_prime', 'body_mass', 'apprentice', 'prev_field_strength', 'prev_opp_quality', 'peer_form_3', 'track_moisture', 'moisture_form']
 export const DEFAULT_WEIGHTS = { weight_pull: 0.4, recent_form_3: 0.22, recent_form_5: 0.13, gate: 0.05, jockey: 0.2, time_index: 0.1, sled_light: 0.08, age_prime: 0.05, body_mass: 0.06, apprentice: 0.03, prev_field_strength: 0.03, prev_opp_quality: 0.05, peer_form_3: 0.05, track_moisture: 0.02, moisture_form: 0.05 }
@@ -84,10 +86,17 @@ export function predict(race, save = false) {
     const adj = adjustedScore(row, { k, w: pw, scoreKey: 'score' })
     return { hid, f, legacy, lp, base, adj, hs, pf, name: names[hid] ?? null }
   })
+  // age3-heavy-classup-v1-prevday（2026-12-13〜）: ≤3歳を含むレース × 前日帯 yhat≥2.7 のとき class_up のレース内 z を足す（連勝ペナルティ後のスコアへ）。
+  let a3 = null
+  if (L?.y_signals) {
+    const entryOf = Object.fromEntries((race.entries || []).map(e => [e.horse_id, e]))
+    a3 = age3ClassUpAdj(race, raw.map(q => (isScratched(entryOf[q.hid] || {}) ? null : q.lp?.class_up_y ?? null)))
+    if (a3.applied) raw.forEach((q, i) => { q.adj = q.adj + a3.adj[i]; q.age3 = { version: 'age3-heavy-classup-v1-prevday', yhat: +a3.yhat.toFixed(4), z: +a3.z[i].toFixed(4), adj: +a3.adj[i].toFixed(5) } })
+  }
   // 調整スコア降順。メムロがいれば軸固定
   const ordered = forceAxisOrder(raw.map(q => ({ ...q, score: q.adj, horse_id: q.hid, name: q.name, horse_streak: q.hs, past_form: q.pf })), 'score')
   return ordered.map((q, i) => {
-    const { hid, f, legacy, lp, base, adj, hs, pf, name } = raw.find(r => r.hid === q.hid)
+    const { hid, f, legacy, lp, base, adj, hs, pf, name, age3 } = raw.find(r => r.hid === q.hid)
     const score = +adj.toFixed(4)
     return {
       horse_id: hid, name, score, pred_rank: i + 1, features: f,
@@ -103,6 +112,7 @@ export function predict(race, save = false) {
       is_grade: lp?.is_grade ?? L?.is_grade ?? null,
       top_contribs: lp?.top_contribs ?? null,
       model: L ? { asOf: L.asOf, kind: L.kind, which: L.model, moist: L.moist, plus_hjz: !!rules.features?.plus_hjz, k, w: pw } : null,
+      ...(age3 ? { age3_classup_heavy: age3 } : {}),
       prediction_id: save ? savePrediction(race.race_id, hid, score, i + 1, f) : null,
     }
   })

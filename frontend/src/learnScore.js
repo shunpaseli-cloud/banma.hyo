@@ -54,10 +54,10 @@ export function learnedPredict(race) {
     let finish = applyModel(mm.m.finish, x)
     let top = featureContribs(mm.m.finish, x).filter(c => c.contrib > 0).slice(0, 5)
       .map(c => ({ name: c.name, contrib: +c.contrib.toFixed(4), value: +(+c.value).toFixed(4) }))
-    let scoreModel = null
+    let scoreModel = null, classUpY = null
     if (yOk) {
       const ys = applyYSignals(x, e, race, { date, moist: mm.moist })
-      if (ys) { finish = ys.finish_score; top = ys.top_contribs; scoreModel = ys.kind }
+      if (ys) { finish = ys.finish_score; top = ys.top_contribs; scoreModel = ys.kind; classUpY = Number.isFinite(ys.extras?.[3]) ? ys.extras[3] : null }
     }
     out[e.horse_id] = {
       finish_score: finish,
@@ -70,6 +70,7 @@ export function learnedPredict(race) {
       is_grade: g,
       top_contribs: top,
       score_model: scoreModel,
+      class_up_y: classUpY,
     }
   }
   return { byHorse: out, asOf: mm.asOf, kind: mm.kind, model: mm.model, moist: mm.moist, is_grade: g, y_signals: yOk }
