@@ -1,6 +1,6 @@
 {
- "version": "pred-20261206T125026JST-788166be0d95",
- "generated_at_asia_tokyo": "2026-12-06T12:50:26+09:00",
+ "version": "pred-20261213T060803JST-95a423ef96f5",
+ "generated_at_asia_tokyo": "2026-12-13T06:08:03+09:00",
  "models": {
   "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
   "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b",
@@ -12,9 +12,9 @@
   "card_history_age4_elo.json": "fb40277302d0ae584ed90e5bc35a12c9b953fc7b8bddb9212da2cb27b6021774",
   "elo_age4.json": "7763ce4fa623799886b41606aa93e6a281b853512a61596b5cb030f3f5157f4b"
  },
- "engine": "d89be610d6c47fd56e0bad7ffb1c07be9994f504424ee797aba34d3c57034a25",
+ "engine": "4c91efc0731f4af94ae7dae4d484dd3345e367ddeca46cd90890e8d20c311439",
  "weather_status": "retrieved",
- "weather_retrieved_at": "2026-12-06T04:14:18+09:00",
+ "weather_retrieved_at": "2026-12-13T06:07:45+09:00",
  "legacy": {
   "path": "prediction-history/legacy-20261106T190648/",
   "prestart_summary": {
@@ -44,8 +44,8 @@
   "scope": "4歳以上だけのレースの3頭BOX候補のみ。3歳以下・混合・発効日前は29特徴BOXのまま。点数・見送り・自信度は不変。",
   "saved_rows": "既存保存行は再生成せず不変（snapshot_versionのみ更新）。"
  },
- "previous_snapshot_version": "pred-20261206T041422JST-d3888d03fcc5",
- "snapshot_sha256": "88aca200bbe4fefb8e78c1ea4b180283f45c9837901fb441dead5375202f8880",
+ "previous_snapshot_version": "pred-20261206T125026JST-788166be0d95",
+ "snapshot_sha256": "7db140e84956bb0f66df9e48f0b8d0ee168504dc05545d341b7f8cea746f4cd5",
  "graded5_age4": {
   "version": "graded5-age4-v1",
   "scope": "重賞(BG1-3)×4歳以上だけのレース: 出走表スコアと重賞5走モデルの等重み合成で3頭BOX、1位を軸。history_gapで29特徴へ戻さない。自信度・推奨/見送りは29特徴の軸で従来どおり。",
@@ -66,7 +66,7 @@
   "age4_flat": "age4-elo-r5-v1: non-graded all->=4yo races, card17 + Elo-relative R5, frozen 2026-11 monthly PL model; bundled history through 2026-11-30; candidate horse that ran after that -> age4_elo_history_gap -> previous card_score_age4 / model29 path",
   "unchanged": "graded5 (BG races), confidence table, recommended gate, 6 tickets, learned_model.json",
   "validation": "within noise in pre-registered validation (+9: 220 vs 218 hits 2025-26; Elo: overall 3-layer CI included 0, >=4yo flat 122 vs 100 single-layer). Adopted by user instruction, not by the pre-registered rule.",
-  "switched_before_post": "なし（12/6は発走前の新規保存）"
+  "switched_before_post": "null"
  },
  "revisions": [
   {
