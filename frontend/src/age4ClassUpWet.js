@@ -1,5 +1,11 @@
 // 4歳以上平場 × 帯水分≥1.8%（雨＋重馬場）だけの BOX スコア補正。
-// v2（2026-12-13〜, 本番既定）: age4-classup-wet-v2-prevday — 前日帯（band_source='prevday'）、重み0.25（COEF 0.1513）。
+// v3（2026-12-14〜, 本番既定）: age4-classup-wet-v3-prevday-tiered — 前日帯 yhat を2段に分ける（4帯案の検証 OB_PREV_t2.5_w0.5）。
+//   yhat ≥2.5: 重み0.5（COEF 0.3025）／ 1.8 ≤ yhat < 2.5: 重み0.25（COEF 0.1513, v2と同一）／ yhat < 1.8: 補正なし。帯の入力（L・P0・yhat式）は v2 と同一。
+//   オーナー採用ルール（2026-12-13）: 確認期間の3層合計が本番256を1本でも上回れば即採用 → 257（≤3歳122 / ≥4歳平場131 / 重賞4, ROI 93.3%）。
+//     ブートストラップ（1000回・開催日ブロック）差 +1本, 95%CI −2〜+4, 片側p 0.389。選定期間（2023–24）は本番と同一の188本（同点の中から列挙順で選定）。
+//     （/workspace/banma_moisture_4band/report.md, outputs/confirmation_chosen.csv）。2026-12-14 より前のレース日は従来どおり（12/13 は v2 のまま）。
+//   config フラグ CLASSUP_TIERED=false で v2（全域 w0.25）に戻せる。
+// v2（2026-12-13〜12-13）: age4-classup-wet-v2-prevday — 前日帯（band_source='prevday'）、重み0.25（COEF 0.1513）。
 //   オーナー指示（2026-12-13）: 採用ルール「確認期間の3層合計が本番252を1本でも上回れば即採用」で前日帯版（255）を本番採用。
 //   前日帯: yhat = 0.777 + 0.485·L + 0.322·log1p(P0)（評価キット prevday_v2/kit/band_prev_model.json と同一係数、選定期間のみで当てはめ）
 //     L = 直前の開催日の最終R NAR公式実測水分、P0 = 前日発行の当日雨量予報（Open-Meteo previous-runs precipitation_previous_day1 の日合計, 帯広）
@@ -17,6 +23,8 @@ import BAND_PREVDAY from './data/band_prevday.json' with { type: 'json' }
 
 // ---- config flag: 'prevday'（本番既定, v2）| 'official_pre_race'（v1 に戻す）
 export const CLASSUP_BAND_SOURCE = 'prevday'
+// ---- config flag: true（本番既定, v3 を 2026-12-14 から使う）| false（v2 のまま）
+export const CLASSUP_TIERED = true
 
 const COMMON = {
   layer: 'O_normal (非重賞・全頭4歳以上)', moisture_threshold: 1.8, feature: 'z_class_up', sign: -1,
@@ -33,14 +41,32 @@ export const CLASSUP_VARIANTS = Object.freeze({
       baseline_252: { total_hits: 252, total_roi: 0.9620314960629922, layers: { Y: [121, 1.0868912797281993], O_normal: [127, 0.8172113289760349], O_graded: [4, 0.303125] } },
       L_only_fallback_total_hits: 253, boot_d_hits_ci95: [-8.0, 13.9], p_one_sided: 0.3157 },
   }),
+  prevday_tiered: Object.freeze({
+    ...COMMON, version: 'age4-classup-wet-v3-prevday-tiered', effective_from_race_date: '2026-12-14', band_source: 'prevday',
+    // 2段: yhat>=tier_threshold で重み0.5、それ未満（かつ >=1.8）は 0.25。w / COEF は低段（v2と同一）。
+    w: 0.25, COEF: 0.15126835767711114,
+    tiers: Object.freeze([
+      Object.freeze({ min_yhat: 2.5, w: 0.5, COEF: 0.3025367153542223 }),    // = 0.5 × scale / sd
+      Object.freeze({ min_yhat: 1.8, w: 0.25, COEF: 0.15126835767711114 }),  // = 0.25 × scale / sd
+    ]),
+    tier_threshold: 2.5,
+    band_model: { version: 'band-prev-v2-20261206', coef: [0.7770628077596384, 0.48529863341640816, 0.3223385080660951], formula: 'yhat = c0 + c1*L + c2*log1p(P0); P0 missing -> yhat = L; L missing -> no band' },
+    validation_variant: 'OB_PREV_t2.5_w0.5',
+    adoption_rule: '確認期間の3層合計的中が本番256を1本でも上回れば即採用（オーナー 2026-12-13）。ROI・有意差は参考。',
+    confirmation: { period: '2025-01-01..2026-11-07', races: 3175, total_hits: 257, total_roi: 0.933, layers: { Y: 122, O_normal: 131, O_graded: 4 }, hit_rate: 257 / 3175,
+      baseline_256: { total_hits: 256, total_roi: 0.936, layers: { Y: 122, O_normal: 130, O_graded: 4 } },
+      boot_d_hits_ci95: [-2.0, 4.0], p_one_sided: 0.389, selection_period_hits: 188, selection_baseline_hits: 188,
+      note: '選定期間（2023–24）では本番と同一結果（変更レース0）。確認期間で結果が変わったのは3R（2勝1敗）。' },
+  }),
   official_pre_race: Object.freeze({
     ...COMMON, version: 'age4-classup-wet-v1', effective_from_race_date: '2026-12-07', band_source: 'official_pre_race', w: 0.5,
     COEF: 0.3025367153542223,              // = 0.5 × scale / sd
     confirmation: { band_source: 'official_pre_race', races: 624, days: 126, prod_hits: 55, hits: 59, prod_roi: 0.873477564102564, roi: 1.1278044871794872, roi_ci: [0.5946239167067887, 1.9589915325836853], boxes_changed: 42 },
   }),
 })
-/** レース日に使う設定。prevday は発効日（2026-12-13）以降のみ。それより前は v1（公式実測帯 w0.5）。 */
-export function classupConfigFor(date, source = CLASSUP_BAND_SOURCE) {
+/** レース日に使う設定。2026-12-14 以降は v3（前日帯2段, CLASSUP_TIERED）、12-13 は v2、それより前は v1（公式実測帯 w0.5）。 */
+export function classupConfigFor(date, source = CLASSUP_BAND_SOURCE, tiered = CLASSUP_TIERED) {
+  if (source === 'prevday' && tiered && date >= CLASSUP_VARIANTS.prevday_tiered.effective_from_race_date) return CLASSUP_VARIANTS.prevday_tiered
   if (source === 'prevday' && !(date >= CLASSUP_VARIANTS.prevday.effective_from_race_date)) return CLASSUP_VARIANTS.official_pre_race
   return CLASSUP_VARIANTS[source === 'prevday' ? 'prevday' : 'official_pre_race']
 }
@@ -97,5 +123,7 @@ export function applyClassUpWet(u, classUps, { date, moisture, cfg = CLASSUP_WET
   if (moisture == null || !Number.isFinite(+moisture)) return { applied: false, reason: 'band_moisture_unavailable', u, moisture: null }
   if (+moisture < cfg.moisture_threshold) return { applied: false, reason: 'moisture_below_1.8', u, moisture: +moisture }
   const z = withinRaceZ(classUps)
-  return { applied: true, reason: 'age4_wet_classup', moisture: +moisture, z, u: u.map((x, i) => x + cfg.sign * cfg.COEF * z[i]) }
+  const tier = cfg.tiers ? cfg.tiers.find(t => +moisture >= t.min_yhat) : null   // 2段（v3）: 上の段から順に判定
+  const w = tier ? tier.w : cfg.w, coef = tier ? tier.COEF : cfg.COEF
+  return { applied: true, reason: 'age4_wet_classup', moisture: +moisture, z, w, coef, u: u.map((x, i) => x + cfg.sign * coef * z[i]) }
 }

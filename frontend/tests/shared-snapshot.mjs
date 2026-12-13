@@ -50,7 +50,11 @@ try{
  for(const row of dec6){const r=replay126.find(r=>r.race_id===row.race_id);for(const key of ['selection_meta','predictions','confidence','tickets','recommended'])assert.deepEqual(r[key],row[key],'dec6 calculator replay '+row.race_id+' '+key)}
  const v2d1314={};for(const row of dec1314){const v=row.moisture?.v2;if(v&&v.value!=null)v2d1314[row.race_id]={value:+v.value,stage:v.stage,saved_at:v.saved_at,model_version:v.model_version,fallback:!!v.fallback}}
  const replay1314=calculateRows(rawRaces,original.meta.weather.raw,dec1314[0].snapshot_saved_at,{moistureV2:v2d1314})
- for(const row of dec1314){const r=replay1314.find(r=>r.race_id===row.race_id);for(const key of ['selection_meta','predictions','confidence','tickets','recommended'])assert.deepEqual(r[key],row[key],'dec13-14 calculator replay '+row.race_id+' '+key)}
+ // 2026-12-14 以降の保存行（v3 発効前に v2 コードで保存）は classup メタの version 文字列だけが v3 に変わる（帯未保存で補正なし, w/COEF 同一）。それ以外は完全一致。22:00 の再予想で v3 保存行に置き換わった後は不要（保存値が v3 なら条件に当たらない）。
+const V2N='age4-classup-wet-v2-prevday',V3N='age4-classup-wet-v3-prevday-tiered'
+for(const row of dec1314){const r=replay1314.find(r=>r.race_id===row.race_id);for(const key of ['selection_meta','predictions','confidence','tickets','recommended']){let got=r[key]
+  if(key==='selection_meta'&&row.race_date>='2026-12-14'&&row.selection_meta?.age4_classup_wet?.version===V2N&&got?.age4_classup_wet?.version===V3N){assert.equal(got.age4_classup_wet.applied,false,'v3 label-only difference requires not-applied row');got={...got,age4_classup_wet:{...got.age4_classup_wet,version:V2N}}}
+  assert.deepEqual(got,row[key],'dec13-14 calculator replay '+row.race_id+' '+key)}}
  for(const row of dec4){const r=replay124.find(r=>r.race_id===row.race_id);for(const key of ['selection_meta','predictions','confidence','tickets','recommended'])assert.deepEqual(r[key],row[key],'dec4 calculator replay '+row.race_id+' '+key)}
  assert.equal(nov29.find(r=>r.race_id==='20261129-R11').selection_meta.is_graded_race,true)
  assert.equal(nov29.find(r=>r.race_id==='20261129-R11').selection_meta.box_method,'model29')

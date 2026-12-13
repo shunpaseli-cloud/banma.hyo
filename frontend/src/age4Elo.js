@@ -62,7 +62,7 @@ export function eloBoxAge4(race, { model = MODEL, hist = HISTORY, elo = ELO, lat
   rows.forEach((r, i) => { model.elo_cols.forEach((k, j) => { r.f[k] = rel[i][j] }) })
   const u0 = eloUtilities(rows, model)
   // age4-classup-wet: 帯水分≥1.8%のときだけ u −= COEF × z(class_up)。それ以外は u0 のまま。
-  //   2026-12-13〜 v2-prevday（前日帯 yhat, w0.25）、2026-12-07〜12-12 v1（公式実測, w0.5）。classupConfigFor が日付と config フラグで選ぶ。
+  //   2026-12-14〜 v3-prevday-tiered（前日帯 yhat≥2.5 は w0.5、1.8〜2.5 は w0.25）、2026-12-13 v2-prevday（前日帯 yhat, w0.25）、2026-12-07〜12-12 v1（公式実測, w0.5）。classupConfigFor が日付と config フラグで選ぶ。
   const cu = rows.map(classUp)
   const ccfg = classupConfigFor(date)
   const gmv = gateMoisture(race, ccfg.band_source)
@@ -75,7 +75,7 @@ export function eloBoxAge4(race, { model = MODEL, hist = HISTORY, elo = ELO, lat
     eligible: true, age_type: type, model_version: model.version, history_through: through, memrobo_forced: mi >= 0,
     box: order.map(i => ({ umaban: rows[i].umaban, name: rows[i].name, horse_id: rows[i].horse_id, card_rank: sorted.indexOf(u[i]) + 1 })),
     box_mass: mass,
-    classup_wet: { version: ccfg.version, applied: adj.applied, reason: adj.reason, gate_moisture: adj.moisture ?? null, band_source: adj.band_source, band_value_source: adj.band_value_source, w: ccfg.w, coef: ccfg.COEF, ...(gmv.band ? { band: gmv.band } : {}) },
+    classup_wet: { version: ccfg.version, applied: adj.applied, reason: adj.reason, gate_moisture: adj.moisture ?? null, band_source: adj.band_source, band_value_source: adj.band_value_source, w: adj.w ?? ccfg.w, coef: adj.coef ?? ccfg.COEF, ...(gmv.band ? { band: gmv.band } : {}) },
     scores: rows.map((r, i) => ({ umaban: r.umaban, u: u[i], u_base: u0[i], class_up: cu[i], z_class_up: adj.z ? adj.z[i] : null, p: p[i], elo: +er[i].r.toFixed(3), elo_found: er[i].found, history: r.history })),
   }
 }

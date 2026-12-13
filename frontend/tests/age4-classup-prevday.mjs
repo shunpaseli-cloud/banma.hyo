@@ -49,7 +49,7 @@ try {
     const race = races.find(x => x.race_id === rid)
     const f = { ...race, race_date: '2099-01-01', race_id: rid.replace(/^\d{8}/, '20990101') }
     const wet = E.eloBoxAge4({ ...f, track_moisture: 0.5, band_prevday: { band_source: 'prevday', race_date: '2099-01-01', yhat: 2.2, L: 3.0, P0_mm: 0 } }, { laterCards: [] })
-    assert.equal(wet.classup_wet.applied, true); assert.equal(wet.classup_wet.version, 'age4-classup-wet-v2-prevday'); assert.equal(wet.classup_wet.band.L, 3.0)
+    assert.equal(wet.classup_wet.applied, true); assert.equal(wet.classup_wet.version, 'age4-classup-wet-v3-prevday-tiered')   // 2099年は v3 発効（2026-12-14）以降。yhat 2.2 は低段＝v2 と同一係数（v3 は tests/age4-classup-tiered.mjs）; assert.equal(wet.classup_wet.band.L, 3.0)
     for (const s of wet.scores) assert.ok(Math.abs(s.u - (s.u_base - v2.COEF * s.z_class_up)) < 1e-12)
     const dry = E.eloBoxAge4({ ...f, track_moisture: 3.5, band_prevday: { band_source: 'prevday', race_date: '2099-01-01', yhat: 1.7 } }, { laterCards: [] })
     assert.equal(dry.classup_wet.applied, false, 'official moisture is ignored under prevday')
