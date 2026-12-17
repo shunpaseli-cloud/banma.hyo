@@ -5,11 +5,25 @@
 import MODEL from './data/learned_model_age4_elo.json' with { type: 'json' }
 import HISTORY from './data/card_history_age4_elo.json' with { type: 'json' }
 import ELO from './data/elo_age4.json' with { type: 'json' }
+// SEL_PICK（2026-12-19〜）: 同じ19特徴・Elo・履歴のまま、PL 係数だけを季節別 O_H50（季節内レース重み1・季節外0.5、2026-12 月次 walk-forward）に差し替える。
+import MODEL_H50 from './data/learned_model_age4_elo_h50.json' with { type: 'json' }
 import { ageType, parseClass, cardFeatures, plBox, isScratched } from './cardScoreAge4.js'
 import { isMemrobo } from './memrobo.js'
 import { applyClassUpWet, classUp, gateMoisture, classupConfigFor } from './age4ClassUpWet.js'
 
 export const AGE4_ELO = MODEL
+export const AGE4_ELO_H50 = MODEL_H50
+/** SEL_PICK O_H50 を使うか。false にすると全日付で age4-elo-r5-v1（凍結 2026-11 モデル）に戻る。 */
+export const AGE4_H50_ENABLED = true
+/** レース日付の月で季節を決める（冬=12〜2月、春夏=3〜11月）。 */
+export function seasonOf(date) { const m = +String(date ?? '').slice(5, 7); return m === 12 || m === 1 || m === 2 ? 'winter' : 'spring_summer' }
+/** レース日に使う ≥4歳平場 PL モデル。effective_from_race_date（2026-12-19）以降は季節別 O_H50 の係数、それより前は従来モデル。適用可否の判定日（2026-12-04〜）は従来モデルのまま。 */
+export function age4ModelFor(date, { h50 = MODEL_H50, base = MODEL, enabled = AGE4_H50_ENABLED } = {}) {
+  if (!enabled || !h50 || !date || date < h50.effective_from_race_date) return base
+  const season = seasonOf(date), sm = h50.season_models?.[season]
+  if (!sm || sm.beta?.length !== h50.features.length || h50.features.join() !== base.features.join()) return base
+  return { ...base, version: h50.version + '-' + season, features: h50.features, mu: h50.mu, sd: h50.sd, beta: sm.beta, elo_cols: h50.elo_cols, season, base_version: base.version, h50_effective_from_race_date: h50.effective_from_race_date }
+}
 const nk = s => String(s ?? '').normalize('NFKC')
 const ek = s => nk(s).replace(/[\s\u3000]/g, '')
 
@@ -37,7 +51,8 @@ export function eloUtilities(rows, model = MODEL) {
 }
 
 /** レース単位の判定と BOX。eligible=false のときは理由のみ返す（呼び出し側は従来の card_score_age4 / 29特徴へ戻す）。 */
-export function eloBoxAge4(race, { model = MODEL, hist = HISTORY, elo = ELO, laterCards = [] } = {}) {
+export function eloBoxAge4(race, { model, hist = HISTORY, elo = ELO, laterCards = [] } = {}) {
+  model = model ?? age4ModelFor(race?.race_date)
   if (!model) return { eligible: false, reason: 'age4_elo_model_missing' }
   const date = race.race_date
   if (!date || date < model.effective_from_race_date) return { eligible: false, reason: 'before_effective_date' }

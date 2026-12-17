@@ -8,7 +8,7 @@ import { buildRaceRecommendation } from './selectionReason.js'
 import { cardBoxAge4, CARD } from './cardScoreAge4.js'
 import { gradedCombineBox, isGradedRace, GRADED } from './gradedScoreAge4.js'
 import { ySignalsEligible, YMODEL } from './ySignalsGate.js'
-import { eloBoxAge4, AGE4_ELO } from './age4Elo.js'
+import { eloBoxAge4, AGE4_ELO, age4ModelFor } from './age4Elo.js'
 import { AGE3_CLASSUP_HEAVY } from './age3ClassUpHeavy.js'
 
 const r4 = v => (v == null || !Number.isFinite(+v) ? null : +(+v).toFixed(4))
@@ -25,7 +25,7 @@ function applyBox(rec, race, preds, boxHorsesMeta, method, extra = {}) {
   const label = method === 'graded5_card_combined'
     ? `重賞×4歳以上の出走表スコアと直近5走モデルの合成（${GRADED?.version || 'graded5'}）`
     : method === 'age4_elo'
-      ? `4歳以上平場の出走表評価＋Elo相対（${AGE4_ELO.version}）`
+      ? `4歳以上平場の出走表評価＋Elo相対（${extra.age4_elo_version ?? AGE4_ELO.version}）`
       : `4歳以上限定の出走表評価（${CARD.version}）`
   const comment = rec.selection_comment.replace(/主買い目は三連単三頭ボックス6点（[^）]*）。/, `主買い目は三連単三頭ボックス6点（${boxHorses.join('−')}の全順列）。`) +
     ` 買い目の3頭は${label}で選定。自信度と推奨/見送りは29特徴の軸${ax ? ` ${ax.umaban}番${ax.name}` : ''}で従来どおり判定。`
@@ -37,7 +37,7 @@ function applyBox(rec, race, preds, boxHorsesMeta, method, extra = {}) {
       card_score_version: CARD?.version ?? null,
       card_history_through: extra.card_history_through ?? null,
       graded5_version: GRADED?.version ?? null,
-      ...(method === 'age4_elo' ? { age4_elo_version: AGE4_ELO.version } : {}),
+      ...(method === 'age4_elo' ? { age4_elo_version: extra.age4_elo_version ?? AGE4_ELO.version } : {}),
       graded_history_through: extra.graded_history_through ?? null,
       is_graded_race: !!extra.is_graded_race,
       card_box: extra.meta?.card_box || { ranks: boxHorsesMeta.map(h => h.umaban), model29_top3: meta.top3.map(h => h.umaban), ...(extra.card_box || {}) },
@@ -76,6 +76,7 @@ export function buildSelection(race, preds, { laterCards = [] } = {}) {
     if (el.eligible) {
       return applyBox(rec, race, preds, el.box, 'age4_elo', {
         is_graded_race: false,
+        age4_elo_version: el.model_version,
         card_history_through: el.history_through,
         meta: {
           box_method_reason: el.memrobo_forced ? 'pure_O_memrobo_forced' : 'pure_O',
@@ -91,7 +92,7 @@ export function buildSelection(race, preds, { laterCards = [] } = {}) {
   const card = cardBoxAge4(race, { laterCards })
   if (card.reason === 'before_effective_date') return rec
   const meta = rec.selection_meta
-  const fb = eloFallback ? { age4_elo_fallback: eloFallback, age4_elo_version: AGE4_ELO.version } : {}
+  const fb = eloFallback ? { age4_elo_fallback: eloFallback, age4_elo_version: age4ModelFor(race.race_date).version } : {}
   if (!card.eligible) {
     const y = ySignalsEligible(race, YMODEL, race.race_date)
     return {
