@@ -1,9 +1,9 @@
 {
  "schema_version": 2,
  "meta": {
-  "version": "pred-20261220T042257JST-80b8b038d929",
-  "generated_at_asia_tokyo": "2026-12-20T04:22:57+09:00",
-  "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+  "version": "pred-20261220T064937JST-a24ce6764b09",
+  "generated_at_asia_tokyo": "2026-12-20T06:49:37+09:00",
+  "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
   "config": "plus_hjz BOX123 pf≥0.65 k=0.05",
   "timezone": "Asia/Tokyo",
   "source_races_sha256": "6d9849831014992f1ae9ccd8e000e61f1859e3659fb02f2b76dddfdc39559b4f",
@@ -16,7 +16,10 @@
    "learned_model_y_signals_p9.json": "5194e13b06009d7527f4bde7bffa3ec7765c66ada4b689f324290566e0851ca3",
    "learned_model_age4_elo.json": "6892d15b12fffa890e0cc639b1542646433de2c1abf2c3cff425e9916e534571",
    "card_history_age4_elo.json": "fb40277302d0ae584ed90e5bc35a12c9b953fc7b8bddb9212da2cb27b6021774",
-   "elo_age4.json": "7763ce4fa623799886b41606aa93e6a281b853512a61596b5cb030f3f5157f4b"
+   "elo_age4.json": "7763ce4fa623799886b41606aa93e6a281b853512a61596b5cb030f3f5157f4b",
+   "card_history_age4_elo_r20261219.json": "13ac656685cd074790e042da13127935faef7f9d50f5e3db9ce250f4ba0cb59f",
+   "elo_age4_r20261219.json": "b59fd9d208903a8bd8bbe0c75dd026ce96c3bd3a6c31a06f3ba6b1caa03f8f32",
+   "learned_model_age4_elo_h50.json": "7b705a976710dd9e8ab32d8cec8eb46754d6dcf07bd4b09010e6a0621591601d"
   },
   "engine": "4c91efc0731f4af94ae7dae4d484dd3345e367ddeca46cd90890e8d20c311439",
   "weather": {
@@ -277,8 +280,8 @@
    "scope": "4歳以上だけのレースの3頭BOX候補のみ。3歳以下・混合・発効日前は29特徴BOXのまま。点数・見送り・自信度は不変。",
    "saved_rows": "既存保存行は再生成せず不変（snapshot_versionのみ更新）。"
   },
-  "previous_snapshot_version": "pred-20261213T220113JST-6568a226db24",
-  "append_note": "2026-11-21・2026-11-22の予想を現行本番方式で追加。2026-11-06〜08・11-15〜16の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/21 1R 9番ストロングモモは出走取消のため計算から除外。history_gap判定には11/14〜16の公式出走表を使用。 2026-11-20T21:22:25+09:00 重賞方式(graded5_age4)を 2026-11-22 11R ドリームエイジカップに適用（履歴は重賞パス専用に11/16まで更新）。他の行は不変。 2026-11-22T10:24:02+09:00 2026-11-23帯広12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜22の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/23 11R知床賞はオープン（非BG）のため graded5 不適用。取消なし。 2026-11-27T07:27:29+09:00 2026-11-28帯広12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜23の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/28 11R五稜郭特別はA2混合（非BG）のため graded5 不適用。9–11Rは history_gap で29特徴。取消なし。 2026-11-29T11:53:45+09:00 2026-11-29・11-30帯広各12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜23・11-28の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。水分は公式実測なし・v2 stage1（11/28 12R実測3.4%持ち越し）。11/29 11RばんえいオークスはBG1・全頭3歳牝のため graded5_age4 不適用（29特徴）。11/30 11Rは history_gap なしで card_score_age4。取消なし。 2026-12-04T10:03:53+09:00 2026-12-04帯広12R（第18回1日目）の予想を新モデル（3歳以下 +9案 y-signals-p9-v1、4歳以上平場 age4-elo-r5-v1）で追加。11/30以前の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11R レディースカップは準重賞（BG非該当）のため4歳以上平場扱い。9–11R Elo相対、他は3歳以下を含むため+9案。取消なし。 2026-12-04T10:10:41+09:00 2026-12-05 12R prestart (new models +9案/AGE4_ELO) appended; existing 144 rows unchanged (reproduced identically by the same code). 2026-12-06T04:14:22+09:00 12/6 12R prestart predictions appended with v2 stage1 moisture; existing 156 rows unchanged. 2026-12-06T12:50:26+09:00 2026-12-06T12:50:23+09:00 帯広4R 2番オシマダイヤ出走取消（NAR変更情報）のため、2026-12-06 4Rのみ同一本番方式で再予想（BOX 10番ガッツデー-2番オシマダイヤ-4番スピードシンデレラ → 10番ガッツデー-4番スピードシンデレラ-5番ディーエフアレス）。他の167行は再生成せず不変（snapshot_versionのみ更新）。元の版 pred-20261206T041422JST-d3888d03fcc5 は prediction-history に保存済み。learned_model.json 不変。 2026-12-13T06:08:03+09:00 Add 12/13-14 prestart predictions (24R) with current production (+9案 P9 ≤3歳 / AGE4_ELO + class_up official_pre_race ≥4歳平場 / graded5 重賞); moisture v2 stage1 for 12/13, v1 for 12/14 2026-12-13T06:16:30+09:00 age4-classup-wet-v2-prevday（前日帯 w0.25）採用に伴い 12/13–14 の 7R のみ再予想（20261213-R09, 20261213-R10, 20261213-R11, 20261213-R12, 20261214-R09, 20261214-R11, 20261214-R12）。他の行は再生成せず不変（snapshot_versionのみ更新）。朝の版 pred-20261213T060803JST-95a423ef96f5 は prediction-history に保存済み。気象入力は朝の版と同じ取得レスポンス（raw_sha256 bc9852fcf54e349aef5ac64217b28c73f4427ab1f4f1c060303ee040c519c75c）。learned_model*.json 不変。 2026-12-13T22:01:13+09:00 12/14 前日帯確定（yhat=2.136, 雨帯, v3-prevday-tiered w0.25）に伴い 12/13–14 の 3R のみ再予想（20261214-R09, 20261214-R11, 20261214-R12）。他の行は再生成せず不変（snapshot_versionのみ更新）。朝の版 pred-20261213T061630JST-5ecb44eab312 は prediction-history に保存済み。気象入力は朝の版と同じ取得レスポンス（raw_sha256 bc9852fcf54e349aef5ac64217b28c73f4427ab1f4f1c060303ee040c519c75c）。learned_model*.json 不変。 2026-12-20T04:22:57+09:00 12/20-21 発走前予想 24R を追加（現行本番 SEL_PICK）。12/19 は発走前保存が無いため事後生成として posthoc/posthoc_2026-12-19.json に別保存。既存 192 行は再生成せず不変（snapshot_version のみ更新）。",
+  "previous_snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+  "append_note": "2026-11-21・2026-11-22の予想を現行本番方式で追加。2026-11-06〜08・11-15〜16の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/21 1R 9番ストロングモモは出走取消のため計算から除外。history_gap判定には11/14〜16の公式出走表を使用。 2026-11-20T21:22:25+09:00 重賞方式(graded5_age4)を 2026-11-22 11R ドリームエイジカップに適用（履歴は重賞パス専用に11/16まで更新）。他の行は不変。 2026-11-22T10:24:02+09:00 2026-11-23帯広12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜22の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/23 11R知床賞はオープン（非BG）のため graded5 不適用。取消なし。 2026-11-27T07:27:29+09:00 2026-11-28帯広12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜23の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/28 11R五稜郭特別はA2混合（非BG）のため graded5 不適用。9–11Rは history_gap で29特徴。取消なし。 2026-11-29T11:53:45+09:00 2026-11-29・11-30帯広各12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜23・11-28の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。水分は公式実測なし・v2 stage1（11/28 12R実測3.4%持ち越し）。11/29 11RばんえいオークスはBG1・全頭3歳牝のため graded5_age4 不適用（29特徴）。11/30 11Rは history_gap なしで card_score_age4。取消なし。 2026-12-04T10:03:53+09:00 2026-12-04帯広12R（第18回1日目）の予想を新モデル（3歳以下 +9案 y-signals-p9-v1、4歳以上平場 age4-elo-r5-v1）で追加。11/30以前の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11R レディースカップは準重賞（BG非該当）のため4歳以上平場扱い。9–11R Elo相対、他は3歳以下を含むため+9案。取消なし。 2026-12-04T10:10:41+09:00 2026-12-05 12R prestart (new models +9案/AGE4_ELO) appended; existing 144 rows unchanged (reproduced identically by the same code). 2026-12-06T04:14:22+09:00 12/6 12R prestart predictions appended with v2 stage1 moisture; existing 156 rows unchanged. 2026-12-06T12:50:26+09:00 2026-12-06T12:50:23+09:00 帯広4R 2番オシマダイヤ出走取消（NAR変更情報）のため、2026-12-06 4Rのみ同一本番方式で再予想（BOX 10番ガッツデー-2番オシマダイヤ-4番スピードシンデレラ → 10番ガッツデー-4番スピードシンデレラ-5番ディーエフアレス）。他の167行は再生成せず不変（snapshot_versionのみ更新）。元の版 pred-20261206T041422JST-d3888d03fcc5 は prediction-history に保存済み。learned_model.json 不変。 2026-12-13T06:08:03+09:00 Add 12/13-14 prestart predictions (24R) with current production (+9案 P9 ≤3歳 / AGE4_ELO + class_up official_pre_race ≥4歳平場 / graded5 重賞); moisture v2 stage1 for 12/13, v1 for 12/14 2026-12-13T06:16:30+09:00 age4-classup-wet-v2-prevday（前日帯 w0.25）採用に伴い 12/13–14 の 7R のみ再予想（20261213-R09, 20261213-R10, 20261213-R11, 20261213-R12, 20261214-R09, 20261214-R11, 20261214-R12）。他の行は再生成せず不変（snapshot_versionのみ更新）。朝の版 pred-20261213T060803JST-95a423ef96f5 は prediction-history に保存済み。気象入力は朝の版と同じ取得レスポンス（raw_sha256 bc9852fcf54e349aef5ac64217b28c73f4427ab1f4f1c060303ee040c519c75c）。learned_model*.json 不変。 2026-12-13T22:01:13+09:00 12/14 前日帯確定（yhat=2.136, 雨帯, v3-prevday-tiered w0.25）に伴い 12/13–14 の 3R のみ再予想（20261214-R09, 20261214-R11, 20261214-R12）。他の行は再生成せず不変（snapshot_versionのみ更新）。朝の版 pred-20261213T061630JST-5ecb44eab312 は prediction-history に保存済み。気象入力は朝の版と同じ取得レスポンス（raw_sha256 bc9852fcf54e349aef5ac64217b28c73f4427ab1f4f1c060303ee040c519c75c）。learned_model*.json 不変。 2026-12-20T04:22:57+09:00 12/20-21 発走前予想 24R を追加（現行本番 SEL_PICK）。12/19 は発走前保存が無いため事後生成として posthoc/posthoc_2026-12-19.json に別保存。既存 192 行は再生成せず不変（snapshot_version のみ更新）。 2026-12-20T06:49:37+09:00 ≥4歳Elo履歴を2026-12-19まで更新（12/04-06, 12/12-14, 12/19の確定84R反映: card_history_age4_elo_r20261219.json / elo_age4_r20261219.json）し、12/20-21発走前予想24Rを再生成。≥4歳平場11R（12/20 7R, 12/21 4R）でage4_elo_history_gapフォールバックが0件となりSEL_PICK（age4-elo-r5-h50-v1-winter）が有効化（全11RでBOX更新、≤3歳および12/21 12R重賞は不変）。既存保存行（〜12/14）および12/19事後生成・確定結果は不変。",
   "graded5_age4": {
    "version": "graded5-age4-v1",
    "scope": "重賞(BG1-3)×4歳以上だけのレース: 出走表スコアと重賞5走モデルの等重み合成で3頭BOX、1位を軸。history_gapで29特徴へ戻さない。自信度・推奨/見送りは29特徴の軸で従来どおり。",
@@ -297,7 +300,7 @@
    "effective_from_race_date": "2026-12-04",
    "instruction": "user t399u/t400u 2026-12-04",
    "y_layer": "y-signals-p9-v1 (+9案 T2_int_s2_trown): pre-race moisture gate >=3.0% -> heavy interaction model, >=1.8% -> rain model trained on own-official-moisture labels, else normal (= production y_signals final). Same frozen coefficients as the shadow +9 variant.",
-   "age4_flat": "age4-elo-r5-v1: non-graded all->=4yo races, card17 + Elo-relative R5, frozen 2026-11 monthly PL model; bundled history through 2026-11-30; candidate horse that ran after that -> age4_elo_history_gap -> previous card_score_age4 / model29 path",
+   "age4_flat": "age4-elo-r5-h50-v1 (SEL_PICK, effective 2026-12-19): non-graded all->=4yo races, card17 + Elo-relative R5, seasonal O_H50 PL model; refreshed history through 2026-12-19 for >=2026-12-20 (original <=2026-11-30 retained for historical replay)",
    "unchanged": "graded5 (BG races), confidence table, recommended gate, 6 tickets, learned_model.json",
    "validation": "within noise in pre-registered validation (+9: 220 vs 218 hits 2025-26; Elo: overall 3-layer CI included 0, >=4yo flat 122 vs 100 single-layer). Adopted by user instruction, not by the pre-registered rule.",
    "switched_before_post": "null"
@@ -1352,7 +1355,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -2258,7 +2261,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -3164,7 +3167,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -4070,7 +4073,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -4976,7 +4979,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -5882,7 +5885,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -6788,7 +6791,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -7694,7 +7697,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -8600,7 +8603,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -9436,7 +9439,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -10342,7 +10345,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -11178,7 +11181,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -12084,7 +12087,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -12920,7 +12923,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -13756,7 +13759,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -14662,7 +14665,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -15498,7 +15501,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -16334,7 +16337,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -17240,7 +17243,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -18146,7 +18149,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -19052,7 +19055,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -19958,7 +19961,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -20864,7 +20867,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -21770,7 +21773,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -22676,7 +22679,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -23582,7 +23585,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -24488,7 +24491,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -25394,7 +25397,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -26300,7 +26303,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -27206,7 +27209,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -28112,7 +28115,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -29018,7 +29021,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -29784,7 +29787,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -30690,7 +30693,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -31596,7 +31599,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -32432,7 +32435,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929",
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -33345,7 +33348,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261115-R02",
@@ -34186,7 +34189,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261115-R03",
@@ -35097,7 +35100,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261115-R04",
@@ -36008,7 +36011,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261115-R05",
@@ -36972,7 +36975,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261115-R06",
@@ -37883,7 +37886,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261115-R07",
@@ -38794,7 +38797,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261115-R08",
@@ -39758,7 +39761,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261115-R09",
@@ -40722,7 +40725,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261115-R10",
@@ -41686,7 +41689,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261115-R11",
@@ -42580,7 +42583,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261115-R12",
@@ -43421,7 +43424,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261116-R01",
@@ -44122,7 +44125,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261116-R02",
@@ -44963,7 +44966,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261116-R03",
@@ -45804,7 +45807,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261116-R04",
@@ -46645,7 +46648,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261116-R05",
@@ -47556,7 +47559,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261116-R06",
@@ -48397,7 +48400,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261116-R07",
@@ -49308,7 +49311,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261116-R08",
@@ -50219,7 +50222,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261116-R09",
@@ -51130,7 +51133,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261116-R10",
@@ -52094,7 +52097,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261116-R11",
@@ -53005,7 +53008,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261116-R12",
@@ -53899,7 +53902,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261121-R01",
@@ -54668,7 +54671,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261121-R02",
@@ -55577,7 +55580,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261121-R03",
@@ -56486,7 +56489,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261121-R04",
@@ -57395,7 +57398,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261121-R05",
@@ -58234,7 +58237,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261121-R06",
@@ -59073,7 +59076,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261121-R07",
@@ -59912,7 +59915,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261121-R08",
@@ -60821,7 +60824,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261121-R09",
@@ -61730,7 +61733,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261121-R10",
@@ -62569,7 +62572,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261121-R11",
@@ -63478,7 +63481,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261121-R12",
@@ -64387,7 +64390,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261122-R01",
@@ -65226,7 +65229,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261122-R02",
@@ -66135,7 +66138,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261122-R03",
@@ -67044,7 +67047,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261122-R04",
@@ -67883,7 +67886,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261122-R05",
@@ -68722,7 +68725,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261122-R06",
@@ -69631,7 +69634,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261122-R07",
@@ -70540,7 +70543,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261122-R08",
@@ -71379,7 +71382,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261122-R09",
@@ -72341,7 +72344,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261122-R10",
@@ -73250,7 +73253,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261122-R11",
@@ -74287,7 +74290,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261122-R12",
@@ -75126,7 +75129,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261123-R01",
@@ -76035,7 +76038,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261123-R02",
@@ -76874,7 +76877,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261123-R03",
@@ -77783,7 +77786,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261123-R04",
@@ -78692,7 +78695,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261123-R05",
@@ -79461,7 +79464,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261123-R06",
@@ -80370,7 +80373,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261123-R07",
@@ -81279,7 +81282,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261123-R08",
@@ -82188,7 +82191,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261123-R09",
@@ -83097,7 +83100,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261123-R10",
@@ -83936,7 +83939,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261123-R11",
@@ -84845,7 +84848,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261123-R12",
@@ -85807,7 +85810,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261128-R01",
@@ -86716,7 +86719,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261128-R02",
@@ -87555,7 +87558,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261128-R03",
@@ -88464,7 +88467,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261128-R04",
@@ -89233,7 +89236,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261128-R05",
@@ -90142,7 +90145,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261128-R06",
@@ -91051,7 +91054,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261128-R07",
@@ -91890,7 +91893,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261128-R08",
@@ -92729,7 +92732,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261128-R09",
@@ -93638,7 +93641,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261128-R10",
@@ -94547,7 +94550,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261128-R11",
@@ -95386,7 +95389,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261128-R12",
@@ -96295,7 +96298,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261129-R01",
@@ -97211,7 +97214,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261129-R02",
@@ -98127,7 +98130,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261129-R03",
@@ -99043,7 +99046,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261129-R04",
@@ -99959,7 +99962,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261129-R05",
@@ -100805,7 +100808,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261129-R06",
@@ -101651,7 +101654,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261129-R07",
@@ -102567,7 +102570,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261129-R08",
@@ -103343,7 +103346,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261129-R09",
@@ -104259,7 +104262,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261129-R10",
@@ -105105,7 +105108,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261129-R11",
@@ -106021,7 +106024,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261129-R12",
@@ -106937,7 +106940,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261130-R01",
@@ -107713,7 +107716,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261130-R02",
@@ -108559,7 +108562,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261130-R03",
@@ -109475,7 +109478,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261130-R04",
@@ -110391,7 +110394,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261130-R05",
@@ -111307,7 +111310,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261130-R06",
@@ -112153,7 +112156,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261130-R07",
@@ -112929,7 +112932,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261130-R08",
@@ -113845,7 +113848,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261130-R09",
@@ -114691,7 +114694,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261130-R10",
@@ -115607,7 +115610,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261130-R11",
@@ -116576,7 +116579,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261130-R12",
@@ -117422,7 +117425,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261204-R01",
@@ -118338,7 +118341,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261204-R02",
@@ -119184,7 +119187,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261204-R03",
@@ -120030,7 +120033,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261204-R04",
@@ -120946,7 +120949,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261204-R05",
@@ -121862,7 +121865,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261204-R06",
@@ -122778,7 +122781,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261204-R07",
@@ -123694,7 +123697,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261204-R08",
@@ -124610,7 +124613,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261204-R09",
@@ -125644,7 +125647,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261204-R10",
@@ -126678,7 +126681,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261204-R11",
@@ -127712,7 +127715,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261204-R12",
@@ -128628,7 +128631,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261205-R01",
@@ -129537,7 +129540,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261205-R02",
@@ -130376,7 +130379,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261205-R03",
@@ -131215,7 +131218,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261205-R04",
@@ -132124,7 +132127,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261205-R05",
@@ -133033,7 +133036,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261205-R06",
@@ -133942,7 +133945,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261205-R07",
@@ -134969,7 +134972,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261205-R08",
@@ -135878,7 +135881,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261205-R09",
@@ -136905,7 +136908,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261205-R10",
@@ -137932,7 +137935,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261205-R11",
@@ -138771,7 +138774,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261205-R12",
@@ -139798,7 +139801,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261206-R01",
@@ -140714,7 +140717,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261206-R02",
@@ -141490,7 +141493,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261206-R03",
@@ -142336,7 +142339,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261206-R04",
@@ -143245,7 +143248,7 @@
     },
     "scoring_note": "採点では本行（再予想版）を本番の予想とし、元の予想（supersedes）は取消馬を含むため別記録。"
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261206-R05",
@@ -144161,7 +144164,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261206-R06",
@@ -145077,7 +145080,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261206-R07",
@@ -146111,7 +146114,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261206-R08",
@@ -146957,7 +146960,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261206-R09",
@@ -147991,7 +147994,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261206-R10",
@@ -148907,7 +148910,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261206-R11",
@@ -149941,7 +149944,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261206-R12",
@@ -150899,7 +150902,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261213-R01",
@@ -151815,7 +151818,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261213-R02",
@@ -152661,7 +152664,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261213-R03",
@@ -153507,7 +153510,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261213-R04",
@@ -154423,7 +154426,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261213-R05",
@@ -155339,7 +155342,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261213-R06",
@@ -156185,7 +156188,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261213-R07",
@@ -157101,7 +157104,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261213-R08",
@@ -158017,7 +158020,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261213-R09",
@@ -159162,7 +159165,7 @@
     },
     "scoring_note": "採点では本行（再予想版, 発走前保存）を本番の予想とする。朝の版（supersedes）は prediction-history に保存。"
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261213-R10",
@@ -160307,7 +160310,7 @@
     },
     "scoring_note": "採点では本行（再予想版, 発走前保存）を本番の予想とする。朝の版（supersedes）は prediction-history に保存。"
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261213-R11",
@@ -161373,7 +161376,7 @@
     },
     "scoring_note": "採点では本行（再予想版, 発走前保存）を本番の予想とする。朝の版（supersedes）は prediction-history に保存。"
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261213-R12",
@@ -162518,7 +162521,7 @@
     },
     "scoring_note": "採点では本行（再予想版, 発走前保存）を本番の予想とする。朝の版（supersedes）は prediction-history に保存。"
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261214-R01",
@@ -163287,7 +163290,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261214-R02",
@@ -164126,7 +164129,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261214-R03",
@@ -164965,7 +164968,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261214-R04",
@@ -165874,7 +165877,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261214-R05",
@@ -166783,7 +166786,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261214-R06",
@@ -167622,7 +167625,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261214-R07",
@@ -168531,7 +168534,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261214-R08",
@@ -169378,7 +169381,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261214-R09",
@@ -170522,7 +170525,7 @@
     },
     "scoring_note": "採点では本行（再予想版, 発走前保存）を本番の予想とする。朝の版（supersedes）は prediction-history に保存。"
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261214-R10",
@@ -171361,7 +171364,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261214-R11",
@@ -172505,7 +172508,7 @@
     },
     "scoring_note": "採点では本行（再予想版, 発走前保存）を本番の予想とする。朝の版（supersedes）は prediction-history に保存。"
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261214-R12",
@@ -173649,7 +173652,7 @@
     },
     "scoring_note": "採点では本行（再予想版, 発走前保存）を本番の予想とする。朝の版（supersedes）は prediction-history に保存。"
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261220-R01",
@@ -173657,7 +173660,7 @@
    "race_no": 1,
    "race_name": "帯広1R 行宏爆誕祭！三姉妹よりＣ１−２（340万円未満）",
    "scheduled_start_at": "2026-12-20T13:55:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -174488,7 +174491,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261220-R02",
@@ -174496,7 +174499,7 @@
    "race_no": 2,
    "race_name": "帯広2R 第五回忘年会は蟹鍋記念２歳Ｄ−５",
    "scheduled_start_at": "2026-12-20T14:30:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -175397,7 +175400,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261220-R03",
@@ -175405,7 +175408,7 @@
    "race_no": 3,
    "race_name": "帯広3R キラキラスマイル浦くん記念２歳Ｂ−６",
    "scheduled_start_at": "2026-12-20T15:05:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -176306,7 +176309,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261220-R04",
@@ -176314,13 +176317,13 @@
    "race_no": 4,
    "race_name": "帯広4R グッバイ！颯来さん卒業記念Ｂ４−５（430万円未満）",
    "scheduled_start_at": "2026-12-20T15:35:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": false,
    "confidence": 0.25,
-   "selection_comment": "【見送り】軸の過去着順平均 0.471 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 9番イッポンマツ（モデル1位・スコア 0.539・past_form 0.471<0.65）。 出走 10 頭・一般。レース名「帯広4R グッバイ！颯来さん卒業記念Ｂ４−５（430万円未満）」。 馬場水分 2.1%（帯=wet）。 上位3頭: 1位 9番イッポンマツ（スコア0.539・past_form 0.471）、2位 6番フクフクライデン（スコア0.519・past_form 0.411）、3位 4番マゴ（スコア0.492・past_form 0.444）。 主買い目は三連単三頭ボックス6点（9番イッポンマツ−6番フクフクライデン−4番マゴの全順列）。 軸スコアへの主な正寄与: 馬番+0.212、馬体重×ソリ+0.088、馬勝率(直近10)+0.036。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=ge10・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【見送り】軸の過去着順平均 0.471 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 9番イッポンマツ（モデル1位・スコア 0.539・past_form 0.471<0.65）。 出走 10 頭・一般。レース名「帯広4R グッバイ！颯来さん卒業記念Ｂ４−５（430万円未満）」。 馬場水分 2.1%（帯=wet）。 上位3頭: 1位 9番イッポンマツ（スコア0.539・past_form 0.471）、2位 6番フクフクライデン（スコア0.519・past_form 0.411）、3位 4番マゴ（スコア0.492・past_form 0.444）。 主買い目は三連単三頭ボックス6点（1番スターメジャー−4番マゴ−9番イッポンマツの全順列）。 軸スコアへの主な正寄与: 馬番+0.212、馬体重×ソリ+0.088、馬勝率(直近10)+0.036。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=ge10・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。 買い目の3頭は4歳以上平場の出走表評価＋Elo相対（age4-elo-r5-h50-v1-winter）で選定。自信度と推奨/見送りは29特徴の軸 9番イッポンマツで従来どおり判定。",
    "selection_meta": {
     "recommended": false,
     "confidence": 0.25,
@@ -176357,6 +176360,236 @@
     "gate_skip": true,
     "gate_reason": "軸の過去着順平均 0.471 < 0.65（参考：買い目は表示）",
     "axis": {
+     "horse_id": "20261220-R04-01",
+     "umaban": 1,
+     "name": "スターメジャー",
+     "score": 0.413,
+     "finish_score": 0.413,
+     "past_form": 0.3771,
+     "past_form_ok": false,
+     "horse_streak": 0,
+     "jockey_streak": 0,
+     "top_contribs": [
+      {
+       "name": "gate",
+       "contrib": 0.2211,
+       "value": 1
+      },
+      {
+       "name": "body_x_sled",
+       "contrib": 0.0815,
+       "value": 677820
+      },
+      {
+       "name": "race_no",
+       "contrib": 0.0187,
+       "value": 4
+      },
+      {
+       "name": "sled_change_prev",
+       "contrib": 0.0103,
+       "value": 20
+      },
+      {
+       "name": "est_moist",
+       "contrib": 0.0077,
+       "value": 2.1
+      }
+     ]
+    },
+    "top3": [
+     {
+      "umaban": 1,
+      "name": "スターメジャー",
+      "score": 0.413,
+      "past_form": 0.3771
+     },
+     {
+      "umaban": 4,
+      "name": "マゴ",
+      "score": 0.4918,
+      "past_form": 0.4438
+     },
+     {
+      "umaban": 9,
+      "name": "イッポンマツ",
+      "score": 0.5393,
+      "past_form": 0.4714
+     }
+    ],
+    "box_horses": [
+     "1番スターメジャー",
+     "4番マゴ",
+     "9番イッポンマツ"
+    ],
+    "feature_names": [
+     "est_moist",
+     "sled_weight",
+     "body_weight",
+     "age",
+     "sex_male",
+     "sex_gelding",
+     "field",
+     "race_no",
+     "gate",
+     "umaban",
+     "jockey_count",
+     "horse_starts",
+     "horse_prev_fin_mean",
+     "moist_x_body",
+     "moist_x_sled",
+     "body_x_sled",
+     "last5_fin_std",
+     "last5_fin_mean",
+     "same_jockey_n",
+     "same_jockey_fin_mean",
+     "same_moist_bucket_n",
+     "same_moist_bucket_fin_mean",
+     "sled_change_prev",
+     "sled_change_vs_last3mean",
+     "horse_win_streak",
+     "horse_win_rate_10",
+     "jockey_win_streak",
+     "jockey_win_rate_100",
+     "is_grade"
+    ],
+    "box_method_reason": "pure_O",
+    "card_box": {
+     "mass": 0.063188,
+     "ranks": [
+      1,
+      2,
+      3
+     ],
+     "model29_top3": [
+      9,
+      6,
+      4
+     ]
+    },
+    "age4_elo_box": {
+     "scores": [
+      {
+       "umaban": 1,
+       "u": 0.347528,
+       "elo": 1475.931,
+       "elo_found": true,
+       "u_base": 0.347528,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 2,
+       "u": -1.360292,
+       "elo": 1429.772,
+       "elo_found": true,
+       "u_base": -1.360292,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 3,
+       "u": -0.123812,
+       "elo": 1465.449,
+       "elo_found": true,
+       "u_base": -0.123812,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 4,
+       "u": 0.325809,
+       "elo": 1523.071,
+       "elo_found": true,
+       "u_base": 0.325809,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 5,
+       "u": -0.815617,
+       "elo": 1438.286,
+       "elo_found": true,
+       "u_base": -0.815617,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 6,
+       "u": -0.817065,
+       "elo": 1442.175,
+       "elo_found": true,
+       "u_base": -0.817065,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 7,
+       "u": -0.249281,
+       "elo": 1478.521,
+       "elo_found": true,
+       "u_base": -0.249281,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 8,
+       "u": -2.520019,
+       "elo": 1310.051,
+       "elo_found": true,
+       "u_base": -2.520019,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 9,
+       "u": -0.004233,
+       "elo": 1496.602,
+       "elo_found": true,
+       "u_base": -0.004233,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 10,
+       "u": -0.948299,
+       "elo": 1411.6,
+       "elo_found": true,
+       "u_base": -0.948299,
+       "class_up": 0,
+       "z_class_up": 0
+      }
+     ]
+    },
+    "age4_classup_wet": {
+     "version": "age4-classup-wet-v3-prevday-tiered",
+     "applied": true,
+     "reason": "age4_wet_classup",
+     "gate_moisture": 1.972502,
+     "band_source": "prevday",
+     "band_value_source": "prevday",
+     "w": 0.25,
+     "coef": 0.15126835767711114,
+     "band": {
+      "band_source": "prevday",
+      "yhat": 1.972502,
+      "L": 2.4,
+      "L_date": "2026-12-19",
+      "P0_mm": 0.1,
+      "P0_status": "ok",
+      "fallback": null,
+      "band": "rain",
+      "computed_at": "2026-12-20T04:20:41.551556+09:00",
+      "model_version": "band-prev-v2-20261206"
+     }
+    },
+    "card_score_version": "card-score-age4-v1",
+    "card_history_through": "2026-12-19",
+    "graded5_version": "graded5-age4-v1",
+    "age4_elo_version": "age4-elo-r5-h50-v1-winter",
+    "graded_history_through": null,
+    "is_graded_race": false,
+    "confidence_axis": {
      "horse_id": "20261220-R04-09",
      "umaban": 9,
      "name": "イッポンマツ",
@@ -176394,81 +176627,7 @@
       }
      ]
     },
-    "top3": [
-     {
-      "umaban": 9,
-      "name": "イッポンマツ",
-      "score": 0.5393,
-      "past_form": 0.4714
-     },
-     {
-      "umaban": 6,
-      "name": "フクフクライデン",
-      "score": 0.5186,
-      "past_form": 0.4106
-     },
-     {
-      "umaban": 4,
-      "name": "マゴ",
-      "score": 0.4918,
-      "past_form": 0.4438
-     }
-    ],
-    "box_horses": [
-     "9番イッポンマツ",
-     "6番フクフクライデン",
-     "4番マゴ"
-    ],
-    "feature_names": [
-     "est_moist",
-     "sled_weight",
-     "body_weight",
-     "age",
-     "sex_male",
-     "sex_gelding",
-     "field",
-     "race_no",
-     "gate",
-     "umaban",
-     "jockey_count",
-     "horse_starts",
-     "horse_prev_fin_mean",
-     "moist_x_body",
-     "moist_x_sled",
-     "body_x_sled",
-     "last5_fin_std",
-     "last5_fin_mean",
-     "same_jockey_n",
-     "same_jockey_fin_mean",
-     "same_moist_bucket_n",
-     "same_moist_bucket_fin_mean",
-     "sled_change_prev",
-     "sled_change_vs_last3mean",
-     "horse_win_streak",
-     "horse_win_rate_10",
-     "jockey_win_streak",
-     "jockey_win_rate_100",
-     "is_grade"
-    ],
-    "box_method": "model29",
-    "box_method_reason": "history_gap",
-    "card_score_version": "card-score-age4-v1",
-    "graded5_version": "graded5-age4-v1",
-    "is_graded_race": false,
-    "age4_elo_fallback": {
-     "reason": "age4_elo_history_gap",
-     "history_gap_horses": [
-      "スターメジャー",
-      "イワキダイフク",
-      "マゴ",
-      "フクフクライデン",
-      "ビエイニトドケ",
-      "ハクホウエイ",
-      "イッポンマツ"
-     ],
-     "history_through": "2026-11-30"
-    },
-    "age4_elo_version": "age4-elo-r5-h50-v1-winter"
+    "box_method": "age4_elo"
    },
    "prediction_status": "available",
    "predictions": [
@@ -177175,34 +177334,34 @@
    ],
    "tickets": [
     [
-     9,
-     6,
-     4
-    ],
-    [
-     9,
+     1,
      4,
-     6
+     9
     ],
     [
-     6,
+     1,
      9,
      4
     ],
     [
-     6,
      4,
+     1,
      9
     ],
     [
      4,
      9,
-     6
+     1
     ],
     [
+     9,
+     1,
+     4
+    ],
+    [
+     9,
      4,
-     6,
-     9
+     1
     ]
    ],
    "model": {
@@ -177229,7 +177388,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261220-R05",
@@ -177237,13 +177396,13 @@
    "race_no": 5,
    "race_name": "帯広5R 岡本姫奈さんお誕生日記念Ｂ３−８（550万円未満）",
    "scheduled_start_at": "2026-12-20T16:10:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": false,
    "confidence": 0.25,
-   "selection_comment": "【見送り】軸の過去着順平均 0.424 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 6番クニキヨタイショウ（モデル1位・スコア 0.549・past_form 0.424<0.65）。 出走 9 頭・一般。レース名「帯広5R 岡本姫奈さんお誕生日記念Ｂ３−８（550万円未満）」。 馬場水分 2.1%（帯=wet）。 上位3頭: 1位 6番クニキヨタイショウ（スコア0.549・past_form 0.424）、2位 4番ホクセイシンザン（スコア0.521・past_form 0.535）、3位 9番ソラチ（スコア0.476・past_form 0.378）。 主買い目は三連単三頭ボックス6点（6番クニキヨタイショウ−4番ホクセイシンザン−9番ソラチの全順列）。 軸スコアへの主な正寄与: 馬体重×ソリ+0.144、せん馬+0.079、馬番+0.040。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=eq9・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【見送り】軸の過去着順平均 0.424 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 6番クニキヨタイショウ（モデル1位・スコア 0.549・past_form 0.424<0.65）。 出走 9 頭・一般。レース名「帯広5R 岡本姫奈さんお誕生日記念Ｂ３−８（550万円未満）」。 馬場水分 2.1%（帯=wet）。 上位3頭: 1位 6番クニキヨタイショウ（スコア0.549・past_form 0.424）、2位 4番ホクセイシンザン（スコア0.521・past_form 0.535）、3位 9番ソラチ（スコア0.476・past_form 0.378）。 主買い目は三連単三頭ボックス6点（4番ホクセイシンザン−2番デッカクナーレ−9番ソラチの全順列）。 軸スコアへの主な正寄与: 馬体重×ソリ+0.144、せん馬+0.079、馬番+0.040。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=eq9・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。 買い目の3頭は4歳以上平場の出走表評価＋Elo相対（age4-elo-r5-h50-v1-winter）で選定。自信度と推奨/見送りは29特徴の軸 6番クニキヨタイショウで従来どおり判定。",
    "selection_meta": {
     "recommended": false,
     "confidence": 0.25,
@@ -177280,6 +177439,227 @@
     "gate_skip": true,
     "gate_reason": "軸の過去着順平均 0.424 < 0.65（参考：買い目は表示）",
     "axis": {
+     "horse_id": "20261220-R05-04",
+     "umaban": 4,
+     "name": "ホクセイシンザン",
+     "score": 0.5207,
+     "finish_score": 0.5207,
+     "past_form": 0.5349,
+     "past_form_ok": false,
+     "horse_streak": 0,
+     "jockey_streak": 0,
+     "top_contribs": [
+      {
+       "name": "gate",
+       "contrib": 0.0554,
+       "value": 4
+      },
+      {
+       "name": "body_x_sled",
+       "contrib": 0.0385,
+       "value": 622380
+      },
+      {
+       "name": "horse_win_rate_10",
+       "contrib": 0.0364,
+       "value": 0
+      },
+      {
+       "name": "horse_prev_fin_mean",
+       "contrib": 0.0235,
+       "value": 0.5349
+      },
+      {
+       "name": "sled_change_prev",
+       "contrib": 0.0167,
+       "value": 30
+      }
+     ]
+    },
+    "top3": [
+     {
+      "umaban": 4,
+      "name": "ホクセイシンザン",
+      "score": 0.5207,
+      "past_form": 0.5349
+     },
+     {
+      "umaban": 2,
+      "name": "デッカクナーレ",
+      "score": 0.3724,
+      "past_form": 0.3787
+     },
+     {
+      "umaban": 9,
+      "name": "ソラチ",
+      "score": 0.4761,
+      "past_form": 0.3775
+     }
+    ],
+    "box_horses": [
+     "4番ホクセイシンザン",
+     "2番デッカクナーレ",
+     "9番ソラチ"
+    ],
+    "feature_names": [
+     "est_moist",
+     "sled_weight",
+     "body_weight",
+     "age",
+     "sex_male",
+     "sex_gelding",
+     "field",
+     "race_no",
+     "gate",
+     "umaban",
+     "jockey_count",
+     "horse_starts",
+     "horse_prev_fin_mean",
+     "moist_x_body",
+     "moist_x_sled",
+     "body_x_sled",
+     "last5_fin_std",
+     "last5_fin_mean",
+     "same_jockey_n",
+     "same_jockey_fin_mean",
+     "same_moist_bucket_n",
+     "same_moist_bucket_fin_mean",
+     "sled_change_prev",
+     "sled_change_vs_last3mean",
+     "horse_win_streak",
+     "horse_win_rate_10",
+     "jockey_win_streak",
+     "jockey_win_rate_100",
+     "is_grade"
+    ],
+    "box_method_reason": "pure_O",
+    "card_box": {
+     "mass": 0.084381,
+     "ranks": [
+      1,
+      2,
+      3
+     ],
+     "model29_top3": [
+      6,
+      4,
+      9
+     ]
+    },
+    "age4_elo_box": {
+     "scores": [
+      {
+       "umaban": 1,
+       "u": -0.83941,
+       "elo": 1459.428,
+       "elo_found": true,
+       "u_base": -0.892891,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      },
+      {
+       "umaban": 2,
+       "u": -0.136093,
+       "elo": 1465.602,
+       "elo_found": true,
+       "u_base": -0.189575,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      },
+      {
+       "umaban": 3,
+       "u": -1.13698,
+       "elo": 1428.275,
+       "elo_found": true,
+       "u_base": -1.190461,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      },
+      {
+       "umaban": 4,
+       "u": 0.3114,
+       "elo": 1548.261,
+       "elo_found": true,
+       "u_base": 0.739252,
+       "class_up": 1,
+       "z_class_up": 2.828427
+      },
+      {
+       "umaban": 5,
+       "u": -0.394806,
+       "elo": 1488.361,
+       "elo_found": true,
+       "u_base": -0.448287,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      },
+      {
+       "umaban": 6,
+       "u": -1.220277,
+       "elo": 1454.626,
+       "elo_found": true,
+       "u_base": -1.273759,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      },
+      {
+       "umaban": 7,
+       "u": -1.758548,
+       "elo": 1413.236,
+       "elo_found": true,
+       "u_base": -1.81203,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      },
+      {
+       "umaban": 8,
+       "u": -1.149769,
+       "elo": 1440.151,
+       "elo_found": true,
+       "u_base": -1.20325,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      },
+      {
+       "umaban": 9,
+       "u": -0.150426,
+       "elo": 1507.155,
+       "elo_found": true,
+       "u_base": -0.203907,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      }
+     ]
+    },
+    "age4_classup_wet": {
+     "version": "age4-classup-wet-v3-prevday-tiered",
+     "applied": true,
+     "reason": "age4_wet_classup",
+     "gate_moisture": 1.972502,
+     "band_source": "prevday",
+     "band_value_source": "prevday",
+     "w": 0.25,
+     "coef": 0.15126835767711114,
+     "band": {
+      "band_source": "prevday",
+      "yhat": 1.972502,
+      "L": 2.4,
+      "L_date": "2026-12-19",
+      "P0_mm": 0.1,
+      "P0_status": "ok",
+      "fallback": null,
+      "band": "rain",
+      "computed_at": "2026-12-20T04:20:41.551556+09:00",
+      "model_version": "band-prev-v2-20261206"
+     }
+    },
+    "card_score_version": "card-score-age4-v1",
+    "card_history_through": "2026-12-19",
+    "graded5_version": "graded5-age4-v1",
+    "age4_elo_version": "age4-elo-r5-h50-v1-winter",
+    "graded_history_through": null,
+    "is_graded_race": false,
+    "confidence_axis": {
      "horse_id": "20261220-R05-06",
      "umaban": 6,
      "name": "クニキヨタイショウ",
@@ -177317,83 +177697,7 @@
       }
      ]
     },
-    "top3": [
-     {
-      "umaban": 6,
-      "name": "クニキヨタイショウ",
-      "score": 0.5491,
-      "past_form": 0.4245
-     },
-     {
-      "umaban": 4,
-      "name": "ホクセイシンザン",
-      "score": 0.5207,
-      "past_form": 0.5349
-     },
-     {
-      "umaban": 9,
-      "name": "ソラチ",
-      "score": 0.4761,
-      "past_form": 0.3775
-     }
-    ],
-    "box_horses": [
-     "6番クニキヨタイショウ",
-     "4番ホクセイシンザン",
-     "9番ソラチ"
-    ],
-    "feature_names": [
-     "est_moist",
-     "sled_weight",
-     "body_weight",
-     "age",
-     "sex_male",
-     "sex_gelding",
-     "field",
-     "race_no",
-     "gate",
-     "umaban",
-     "jockey_count",
-     "horse_starts",
-     "horse_prev_fin_mean",
-     "moist_x_body",
-     "moist_x_sled",
-     "body_x_sled",
-     "last5_fin_std",
-     "last5_fin_mean",
-     "same_jockey_n",
-     "same_jockey_fin_mean",
-     "same_moist_bucket_n",
-     "same_moist_bucket_fin_mean",
-     "sled_change_prev",
-     "sled_change_vs_last3mean",
-     "horse_win_streak",
-     "horse_win_rate_10",
-     "jockey_win_streak",
-     "jockey_win_rate_100",
-     "is_grade"
-    ],
-    "box_method": "model29",
-    "box_method_reason": "history_gap",
-    "card_score_version": "card-score-age4-v1",
-    "graded5_version": "graded5-age4-v1",
-    "is_graded_race": false,
-    "age4_elo_fallback": {
-     "reason": "age4_elo_history_gap",
-     "history_gap_horses": [
-      "キタノバンリュウ",
-      "デッカクナーレ",
-      "ジェイサンダー",
-      "ホクセイシンザン",
-      "ケンチャン",
-      "クニキヨタイショウ",
-      "ヒカリファイヤー",
-      "サカノキンザン",
-      "ソラチ"
-     ],
-     "history_through": "2026-11-30"
-    },
-    "age4_elo_version": "age4-elo-r5-h50-v1-winter"
+    "box_method": "age4_elo"
    },
    "prediction_status": "available",
    "predictions": [
@@ -178030,34 +178334,34 @@
    ],
    "tickets": [
     [
-     6,
      4,
-     9
-    ],
-    [
-     6,
-     9,
-     4
-    ],
-    [
-     4,
-     6,
+     2,
      9
     ],
     [
      4,
      9,
-     6
+     2
     ],
     [
+     2,
+     4,
+     9
+    ],
+    [
+     2,
      9,
-     6,
      4
     ],
     [
      9,
      4,
-     6
+     2
+    ],
+    [
+     9,
+     2,
+     4
     ]
    ],
    "model": {
@@ -178084,7 +178388,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261220-R06",
@@ -178092,13 +178396,13 @@
    "race_no": 6,
    "race_name": "帯広6R 姫奈ちゃんが１番可愛いよＢ３−２（550万円未満）",
    "scheduled_start_at": "2026-12-20T16:45:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": true,
    "confidence": 0.767,
-   "selection_comment": "【推奨】軸の past_form が閾値 0.65 以上（またはメムロ特例）のため、本番構成（三連単三頭ボックス6点・BOX123・pf≥0.65・k=0.05・plus_hjz）で購入対象。 軸は 8番ヤマノリュウ（モデル1位・スコア 0.795・past_form 0.830≥0.65）。 出走 10 頭・一般。レース名「帯広6R 姫奈ちゃんが１番可愛いよＢ３−２（550万円未満）」。 馬場水分 2.1%（帯=wet）。 上位3頭: 1位 8番ヤマノリュウ（スコア0.795・past_form 0.830）、2位 10番ホクセイマリン（スコア0.710・past_form 0.552）、3位 4番エレジー（スコア0.590・past_form 0.713）。 主買い目は三連単三頭ボックス6点（8番ヤマノリュウ−10番ホクセイマリン−4番エレジーの全順列）。 軸スコアへの主な正寄与: 過去着順平均+0.202、馬番+0.154、馬体重×ソリ+0.089。 自信度 0.77（高）。類似条件（pf帯=080_plus・頭数帯=ge10・水分帯=wet・normal／照合=080_plus|ge10|wet|normal）の過去実績はN=27・的中率11.111%・回収率317.47%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【推奨】軸の past_form が閾値 0.65 以上（またはメムロ特例）のため、本番構成（三連単三頭ボックス6点・BOX123・pf≥0.65・k=0.05・plus_hjz）で購入対象。 軸は 8番ヤマノリュウ（モデル1位・スコア 0.795・past_form 0.830≥0.65）。 出走 10 頭・一般。レース名「帯広6R 姫奈ちゃんが１番可愛いよＢ３−２（550万円未満）」。 馬場水分 2.1%（帯=wet）。 上位3頭: 1位 8番ヤマノリュウ（スコア0.795・past_form 0.830）、2位 10番ホクセイマリン（スコア0.710・past_form 0.552）、3位 4番エレジー（スコア0.590・past_form 0.713）。 主買い目は三連単三頭ボックス6点（4番エレジー−8番ヤマノリュウ−6番ジェイノミキの全順列）。 軸スコアへの主な正寄与: 過去着順平均+0.202、馬番+0.154、馬体重×ソリ+0.089。 自信度 0.77（高）。類似条件（pf帯=080_plus・頭数帯=ge10・水分帯=wet・normal／照合=080_plus|ge10|wet|normal）の過去実績はN=27・的中率11.111%・回収率317.47%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。 買い目の3頭は4歳以上平場の出走表評価＋Elo相対（age4-elo-r5-h50-v1-winter）で選定。自信度と推奨/見送りは29特徴の軸 8番ヤマノリュウで従来どおり判定。",
    "selection_meta": {
     "recommended": true,
     "confidence": 0.767,
@@ -178135,6 +178439,236 @@
     "gate_skip": false,
     "gate_reason": null,
     "axis": {
+     "horse_id": "20261220-R06-04",
+     "umaban": 4,
+     "name": "エレジー",
+     "score": 0.5897,
+     "finish_score": 0.6397,
+     "past_form": 0.7128,
+     "past_form_ok": true,
+     "horse_streak": 1,
+     "jockey_streak": 0,
+     "top_contribs": [
+      {
+       "name": "horse_prev_fin_mean",
+       "contrib": 0.1313,
+       "value": 0.7128
+      },
+      {
+       "name": "body_x_sled",
+       "contrib": 0.0831,
+       "value": 679900
+      },
+      {
+       "name": "gate",
+       "contrib": 0.0554,
+       "value": 4
+      },
+      {
+       "name": "sex_male",
+       "contrib": 0.0325,
+       "value": 0
+      },
+      {
+       "name": "same_moist_bucket_fin_mean",
+       "contrib": 0.0274,
+       "value": 0.8194
+      }
+     ]
+    },
+    "top3": [
+     {
+      "umaban": 4,
+      "name": "エレジー",
+      "score": 0.5897,
+      "past_form": 0.7128
+     },
+     {
+      "umaban": 8,
+      "name": "ヤマノリュウ",
+      "score": 0.7947,
+      "past_form": 0.8299
+     },
+     {
+      "umaban": 6,
+      "name": "ジェイノミキ",
+      "score": 0.5489,
+      "past_form": 0.5872
+     }
+    ],
+    "box_horses": [
+     "4番エレジー",
+     "8番ヤマノリュウ",
+     "6番ジェイノミキ"
+    ],
+    "feature_names": [
+     "est_moist",
+     "sled_weight",
+     "body_weight",
+     "age",
+     "sex_male",
+     "sex_gelding",
+     "field",
+     "race_no",
+     "gate",
+     "umaban",
+     "jockey_count",
+     "horse_starts",
+     "horse_prev_fin_mean",
+     "moist_x_body",
+     "moist_x_sled",
+     "body_x_sled",
+     "last5_fin_std",
+     "last5_fin_mean",
+     "same_jockey_n",
+     "same_jockey_fin_mean",
+     "same_moist_bucket_n",
+     "same_moist_bucket_fin_mean",
+     "sled_change_prev",
+     "sled_change_vs_last3mean",
+     "horse_win_streak",
+     "horse_win_rate_10",
+     "jockey_win_streak",
+     "jockey_win_rate_100",
+     "is_grade"
+    ],
+    "box_method_reason": "pure_O",
+    "card_box": {
+     "mass": 0.036152,
+     "ranks": [
+      1,
+      2,
+      3
+     ],
+     "model29_top3": [
+      8,
+      10,
+      4
+     ]
+    },
+    "age4_elo_box": {
+     "scores": [
+      {
+       "umaban": 1,
+       "u": -0.641599,
+       "elo": 1596.075,
+       "elo_found": true,
+       "u_base": -0.765109,
+       "class_up": 0,
+       "z_class_up": -0.816497
+      },
+      {
+       "umaban": 2,
+       "u": -1.349948,
+       "elo": 1558.002,
+       "elo_found": true,
+       "u_base": -1.473458,
+       "class_up": 0,
+       "z_class_up": -0.816497
+      },
+      {
+       "umaban": 3,
+       "u": -0.904594,
+       "elo": 1556.852,
+       "elo_found": true,
+       "u_base": -1.028104,
+       "class_up": 0,
+       "z_class_up": -0.816497
+      },
+      {
+       "umaban": 4,
+       "u": 0.404006,
+       "elo": 1615.245,
+       "elo_found": true,
+       "u_base": 0.280496,
+       "class_up": 0,
+       "z_class_up": -0.816497
+      },
+      {
+       "umaban": 5,
+       "u": -0.171595,
+       "elo": 1571.976,
+       "elo_found": true,
+       "u_base": -0.295105,
+       "class_up": 0,
+       "z_class_up": -0.816497
+      },
+      {
+       "umaban": 6,
+       "u": -0.026309,
+       "elo": 1611.786,
+       "elo_found": true,
+       "u_base": -0.149819,
+       "class_up": 0,
+       "z_class_up": -0.816497
+      },
+      {
+       "umaban": 7,
+       "u": -0.110917,
+       "elo": 1627.704,
+       "elo_found": true,
+       "u_base": 0.074348,
+       "class_up": 1,
+       "z_class_up": 1.224745
+      },
+      {
+       "umaban": 8,
+       "u": 0.152598,
+       "elo": 1614.812,
+       "elo_found": true,
+       "u_base": 0.337863,
+       "class_up": 1,
+       "z_class_up": 1.224745
+      },
+      {
+       "umaban": 9,
+       "u": -0.803923,
+       "elo": 1550.145,
+       "elo_found": true,
+       "u_base": -0.618658,
+       "class_up": 1,
+       "z_class_up": 1.224745
+      },
+      {
+       "umaban": 10,
+       "u": -0.174274,
+       "elo": 1593.908,
+       "elo_found": true,
+       "u_base": 0.010992,
+       "class_up": 1,
+       "z_class_up": 1.224745
+      }
+     ]
+    },
+    "age4_classup_wet": {
+     "version": "age4-classup-wet-v3-prevday-tiered",
+     "applied": true,
+     "reason": "age4_wet_classup",
+     "gate_moisture": 1.972502,
+     "band_source": "prevday",
+     "band_value_source": "prevday",
+     "w": 0.25,
+     "coef": 0.15126835767711114,
+     "band": {
+      "band_source": "prevday",
+      "yhat": 1.972502,
+      "L": 2.4,
+      "L_date": "2026-12-19",
+      "P0_mm": 0.1,
+      "P0_status": "ok",
+      "fallback": null,
+      "band": "rain",
+      "computed_at": "2026-12-20T04:20:41.551556+09:00",
+      "model_version": "band-prev-v2-20261206"
+     }
+    },
+    "card_score_version": "card-score-age4-v1",
+    "card_history_through": "2026-12-19",
+    "graded5_version": "graded5-age4-v1",
+    "age4_elo_version": "age4-elo-r5-h50-v1-winter",
+    "graded_history_through": null,
+    "is_graded_race": false,
+    "confidence_axis": {
      "horse_id": "20261220-R06-08",
      "umaban": 8,
      "name": "ヤマノリュウ",
@@ -178172,84 +178706,7 @@
       }
      ]
     },
-    "top3": [
-     {
-      "umaban": 8,
-      "name": "ヤマノリュウ",
-      "score": 0.7947,
-      "past_form": 0.8299
-     },
-     {
-      "umaban": 10,
-      "name": "ホクセイマリン",
-      "score": 0.7103,
-      "past_form": 0.5523
-     },
-     {
-      "umaban": 4,
-      "name": "エレジー",
-      "score": 0.5897,
-      "past_form": 0.7128
-     }
-    ],
-    "box_horses": [
-     "8番ヤマノリュウ",
-     "10番ホクセイマリン",
-     "4番エレジー"
-    ],
-    "feature_names": [
-     "est_moist",
-     "sled_weight",
-     "body_weight",
-     "age",
-     "sex_male",
-     "sex_gelding",
-     "field",
-     "race_no",
-     "gate",
-     "umaban",
-     "jockey_count",
-     "horse_starts",
-     "horse_prev_fin_mean",
-     "moist_x_body",
-     "moist_x_sled",
-     "body_x_sled",
-     "last5_fin_std",
-     "last5_fin_mean",
-     "same_jockey_n",
-     "same_jockey_fin_mean",
-     "same_moist_bucket_n",
-     "same_moist_bucket_fin_mean",
-     "sled_change_prev",
-     "sled_change_vs_last3mean",
-     "horse_win_streak",
-     "horse_win_rate_10",
-     "jockey_win_streak",
-     "jockey_win_rate_100",
-     "is_grade"
-    ],
-    "box_method": "model29",
-    "box_method_reason": "history_gap",
-    "card_score_version": "card-score-age4-v1",
-    "graded5_version": "graded5-age4-v1",
-    "is_graded_race": false,
-    "age4_elo_fallback": {
-     "reason": "age4_elo_history_gap",
-     "history_gap_horses": [
-      "ヤマノトップ",
-      "ツガルケッパレフジ",
-      "ペガサスホース",
-      "エレジー",
-      "マツサンブラック",
-      "ジェイノミキ",
-      "ツガルノセンショウ",
-      "ヤマノリュウ",
-      "トモコ",
-      "ホクセイマリン"
-     ],
-     "history_through": "2026-11-30"
-    },
-    "age4_elo_version": "age4-elo-r5-h50-v1-winter"
+    "box_method": "age4_elo"
    },
    "prediction_status": "available",
    "predictions": [
@@ -178956,34 +179413,34 @@
    ],
    "tickets": [
     [
+     4,
      8,
-     10,
-     4
+     6
+    ],
+    [
+     4,
+     6,
+     8
     ],
     [
      8,
      4,
-     10
+     6
     ],
     [
-     10,
      8,
+     6,
      4
     ],
     [
-     10,
+     6,
      4,
      8
     ],
     [
-     4,
+     6,
      8,
-     10
-    ],
-    [
-     4,
-     10,
-     8
+     4
     ]
    ],
    "model": {
@@ -179010,7 +179467,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261220-R07",
@@ -179018,7 +179475,7 @@
    "race_no": 7,
    "race_name": "帯広7R ｓｓｍ誕生日おめでと杯２歳Ｂ−１",
    "scheduled_start_at": "2026-12-20T17:20:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -179919,7 +180376,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261220-R08",
@@ -179927,7 +180384,7 @@
    "race_no": 8,
    "race_name": "帯広8R ひろあき＆ほのか結婚記念２歳Ａ−１",
    "scheduled_start_at": "2026-12-20T17:55:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -180828,7 +181285,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261220-R09",
@@ -180836,13 +181293,13 @@
    "race_no": 9,
    "race_name": "帯広9R 世界一可愛いサンタ誕生記念Ｂ２−２（670万円未満）",
    "scheduled_start_at": "2026-12-20T18:30:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": true,
    "confidence": 0.763,
-   "selection_comment": "【推奨】軸の past_form が閾値 0.65 以上（またはメムロ特例）のため、本番構成（三連単三頭ボックス6点・BOX123・pf≥0.65・k=0.05・plus_hjz）で購入対象。 軸は 7番サカノテッペン（モデル1位・スコア 0.649・past_form 0.653≥0.65）。 出走 9 頭・一般。レース名「帯広9R 世界一可愛いサンタ誕生記念Ｂ２−２（670万円未満）」。 馬場水分 2.1%（帯=wet）。 上位3頭: 1位 7番サカノテッペン（スコア0.649・past_form 0.653）、2位 9番ビックコンボ（スコア0.599・past_form 0.722）、3位 8番キタサカエカイザー（スコア0.590・past_form 0.635）。 主買い目は三連単三頭ボックス6点（7番サカノテッペン−9番ビックコンボ−8番キタサカエカイザーの全順列）。 軸スコアへの主な正寄与: 馬体重×ソリ+0.132、馬番+0.097、過去着順平均+0.095。 自信度 0.76（高）。類似条件（pf帯=065_070・頭数帯=eq9・水分帯=wet・normal／照合=065_070|eq9|wet|normal）の過去実績はN=37・的中率8.108%・回収率201.67%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【推奨】軸の past_form が閾値 0.65 以上（またはメムロ特例）のため、本番構成（三連単三頭ボックス6点・BOX123・pf≥0.65・k=0.05・plus_hjz）で購入対象。 軸は 7番サカノテッペン（モデル1位・スコア 0.649・past_form 0.653≥0.65）。 出走 9 頭・一般。レース名「帯広9R 世界一可愛いサンタ誕生記念Ｂ２−２（670万円未満）」。 馬場水分 2.1%（帯=wet）。 上位3頭: 1位 7番サカノテッペン（スコア0.649・past_form 0.653）、2位 9番ビックコンボ（スコア0.599・past_form 0.722）、3位 8番キタサカエカイザー（スコア0.590・past_form 0.635）。 主買い目は三連単三頭ボックス6点（8番キタサカエカイザー−5番ジェイライアン−3番アルイテイコウの全順列）。 軸スコアへの主な正寄与: 馬体重×ソリ+0.132、馬番+0.097、過去着順平均+0.095。 自信度 0.76（高）。類似条件（pf帯=065_070・頭数帯=eq9・水分帯=wet・normal／照合=065_070|eq9|wet|normal）の過去実績はN=37・的中率8.108%・回収率201.67%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。 買い目の3頭は4歳以上平場の出走表評価＋Elo相対（age4-elo-r5-h50-v1-winter）で選定。自信度と推奨/見送りは29特徴の軸 7番サカノテッペンで従来どおり判定。",
    "selection_meta": {
     "recommended": true,
     "confidence": 0.763,
@@ -180879,6 +181336,227 @@
     "gate_skip": false,
     "gate_reason": null,
     "axis": {
+     "horse_id": "20261220-R09-08",
+     "umaban": 8,
+     "name": "キタサカエカイザー",
+     "score": 0.5904,
+     "finish_score": 0.5904,
+     "past_form": 0.6346,
+     "past_form_ok": true,
+     "horse_streak": 0,
+     "jockey_streak": 0,
+     "top_contribs": [
+      {
+       "name": "umaban",
+       "contrib": 0.1545,
+       "value": 8
+      },
+      {
+       "name": "body_x_sled",
+       "contrib": 0.1066,
+       "value": 710200
+      },
+      {
+       "name": "horse_prev_fin_mean",
+       "contrib": 0.0839,
+       "value": 0.6346
+      },
+      {
+       "name": "same_moist_bucket_fin_mean",
+       "contrib": 0.0205,
+       "value": 0.7389
+      },
+      {
+       "name": "sled_change_prev",
+       "contrib": 0.0103,
+       "value": 20
+      }
+     ]
+    },
+    "top3": [
+     {
+      "umaban": 8,
+      "name": "キタサカエカイザー",
+      "score": 0.5904,
+      "past_form": 0.6346
+     },
+     {
+      "umaban": 5,
+      "name": "ジェイライアン",
+      "score": 0.426,
+      "past_form": 0.534
+     },
+     {
+      "umaban": 3,
+      "name": "アルイテイコウ",
+      "score": 0.4999,
+      "past_form": 0.6228
+     }
+    ],
+    "box_horses": [
+     "8番キタサカエカイザー",
+     "5番ジェイライアン",
+     "3番アルイテイコウ"
+    ],
+    "feature_names": [
+     "est_moist",
+     "sled_weight",
+     "body_weight",
+     "age",
+     "sex_male",
+     "sex_gelding",
+     "field",
+     "race_no",
+     "gate",
+     "umaban",
+     "jockey_count",
+     "horse_starts",
+     "horse_prev_fin_mean",
+     "moist_x_body",
+     "moist_x_sled",
+     "body_x_sled",
+     "last5_fin_std",
+     "last5_fin_mean",
+     "same_jockey_n",
+     "same_jockey_fin_mean",
+     "same_moist_bucket_n",
+     "same_moist_bucket_fin_mean",
+     "sled_change_prev",
+     "sled_change_vs_last3mean",
+     "horse_win_streak",
+     "horse_win_rate_10",
+     "jockey_win_streak",
+     "jockey_win_rate_100",
+     "is_grade"
+    ],
+    "box_method_reason": "pure_O",
+    "card_box": {
+     "mass": 0.062491,
+     "ranks": [
+      1,
+      2,
+      3
+     ],
+     "model29_top3": [
+      7,
+      9,
+      8
+     ]
+    },
+    "age4_elo_box": {
+     "scores": [
+      {
+       "umaban": 1,
+       "u": -1.275771,
+       "elo": 1519.956,
+       "elo_found": true,
+       "u_base": -1.275771,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 2,
+       "u": -1.247895,
+       "elo": 1555.536,
+       "elo_found": true,
+       "u_base": -1.247895,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 3,
+       "u": -0.355761,
+       "elo": 1609.657,
+       "elo_found": true,
+       "u_base": -0.355761,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 4,
+       "u": -0.517045,
+       "elo": 1573.7,
+       "elo_found": true,
+       "u_base": -0.517045,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 5,
+       "u": -0.151077,
+       "elo": 1593.419,
+       "elo_found": true,
+       "u_base": -0.151077,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 6,
+       "u": -1.318231,
+       "elo": 1574.45,
+       "elo_found": true,
+       "u_base": -1.318231,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 7,
+       "u": -0.950363,
+       "elo": 1611.173,
+       "elo_found": true,
+       "u_base": -0.950363,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 8,
+       "u": 0.14745,
+       "elo": 1638.598,
+       "elo_found": true,
+       "u_base": 0.14745,
+       "class_up": 0,
+       "z_class_up": 0
+      },
+      {
+       "umaban": 9,
+       "u": -0.675269,
+       "elo": 1588.425,
+       "elo_found": true,
+       "u_base": -0.675269,
+       "class_up": 0,
+       "z_class_up": 0
+      }
+     ]
+    },
+    "age4_classup_wet": {
+     "version": "age4-classup-wet-v3-prevday-tiered",
+     "applied": true,
+     "reason": "age4_wet_classup",
+     "gate_moisture": 1.972502,
+     "band_source": "prevday",
+     "band_value_source": "prevday",
+     "w": 0.25,
+     "coef": 0.15126835767711114,
+     "band": {
+      "band_source": "prevday",
+      "yhat": 1.972502,
+      "L": 2.4,
+      "L_date": "2026-12-19",
+      "P0_mm": 0.1,
+      "P0_status": "ok",
+      "fallback": null,
+      "band": "rain",
+      "computed_at": "2026-12-20T04:20:41.551556+09:00",
+      "model_version": "band-prev-v2-20261206"
+     }
+    },
+    "card_score_version": "card-score-age4-v1",
+    "card_history_through": "2026-12-19",
+    "graded5_version": "graded5-age4-v1",
+    "age4_elo_version": "age4-elo-r5-h50-v1-winter",
+    "graded_history_through": null,
+    "is_graded_race": false,
+    "confidence_axis": {
      "horse_id": "20261220-R09-07",
      "umaban": 7,
      "name": "サカノテッペン",
@@ -180916,83 +181594,7 @@
       }
      ]
     },
-    "top3": [
-     {
-      "umaban": 7,
-      "name": "サカノテッペン",
-      "score": 0.6488,
-      "past_form": 0.6534
-     },
-     {
-      "umaban": 9,
-      "name": "ビックコンボ",
-      "score": 0.5985,
-      "past_form": 0.7222
-     },
-     {
-      "umaban": 8,
-      "name": "キタサカエカイザー",
-      "score": 0.5904,
-      "past_form": 0.6346
-     }
-    ],
-    "box_horses": [
-     "7番サカノテッペン",
-     "9番ビックコンボ",
-     "8番キタサカエカイザー"
-    ],
-    "feature_names": [
-     "est_moist",
-     "sled_weight",
-     "body_weight",
-     "age",
-     "sex_male",
-     "sex_gelding",
-     "field",
-     "race_no",
-     "gate",
-     "umaban",
-     "jockey_count",
-     "horse_starts",
-     "horse_prev_fin_mean",
-     "moist_x_body",
-     "moist_x_sled",
-     "body_x_sled",
-     "last5_fin_std",
-     "last5_fin_mean",
-     "same_jockey_n",
-     "same_jockey_fin_mean",
-     "same_moist_bucket_n",
-     "same_moist_bucket_fin_mean",
-     "sled_change_prev",
-     "sled_change_vs_last3mean",
-     "horse_win_streak",
-     "horse_win_rate_10",
-     "jockey_win_streak",
-     "jockey_win_rate_100",
-     "is_grade"
-    ],
-    "box_method": "model29",
-    "box_method_reason": "history_gap",
-    "card_score_version": "card-score-age4-v1",
-    "graded5_version": "graded5-age4-v1",
-    "is_graded_race": false,
-    "age4_elo_fallback": {
-     "reason": "age4_elo_history_gap",
-     "history_gap_horses": [
-      "ツルイテンカ",
-      "アスノチカラ",
-      "アルイテイコウ",
-      "ジェイマーシー",
-      "ジェイライアン",
-      "サカノハマナカ",
-      "サカノテッペン",
-      "キタサカエカイザー",
-      "ビックコンボ"
-     ],
-     "history_through": "2026-11-30"
-    },
-    "age4_elo_version": "age4-elo-r5-h50-v1-winter"
+    "box_method": "age4_elo"
    },
    "prediction_status": "available",
    "predictions": [
@@ -181629,34 +182231,34 @@
    ],
    "tickets": [
     [
-     7,
-     9,
+     8,
+     5,
+     3
+    ],
+    [
+     8,
+     3,
+     5
+    ],
+    [
+     5,
+     8,
+     3
+    ],
+    [
+     5,
+     3,
      8
     ],
     [
-     7,
+     3,
      8,
-     9
+     5
     ],
     [
-     9,
-     7,
+     3,
+     5,
      8
-    ],
-    [
-     9,
-     8,
-     7
-    ],
-    [
-     8,
-     7,
-     9
-    ],
-    [
-     8,
-     9,
-     7
     ]
    ],
    "model": {
@@ -181683,7 +182285,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261220-R10",
@@ -181691,13 +182293,13 @@
    "race_no": 10,
    "race_name": "帯広10R 初来場・・・から半年記念Ｂ１−３混合（1000万円未満）",
    "scheduled_start_at": "2026-12-20T19:00:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": false,
    "confidence": 0.25,
-   "selection_comment": "【見送り】軸の過去着順平均 0.558 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 10番マサタカラ（モデル1位・スコア 0.631・past_form 0.558<0.65）。 出走 10 頭・一般。レース名「帯広10R 初来場・・・から半年記念Ｂ１−３混合（1000万円未満）」。 馬場水分 2.1%（帯=wet）。 上位3頭: 1位 10番マサタカラ（スコア0.631・past_form 0.558）、2位 8番ヤマトタイコー（スコア0.596・past_form 0.366）、3位 4番ハリケーン（スコア0.517・past_form 0.607）。 主買い目は三連単三頭ボックス6点（10番マサタカラ−8番ヤマトタイコー−4番ハリケーンの全順列）。 軸スコアへの主な正寄与: 馬番+0.269、馬体重×ソリ+0.167、過去着順平均+0.038。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=ge10・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【見送り】軸の過去着順平均 0.558 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 10番マサタカラ（モデル1位・スコア 0.631・past_form 0.558<0.65）。 出走 10 頭・一般。レース名「帯広10R 初来場・・・から半年記念Ｂ１−３混合（1000万円未満）」。 馬場水分 2.1%（帯=wet）。 上位3頭: 1位 10番マサタカラ（スコア0.631・past_form 0.558）、2位 8番ヤマトタイコー（スコア0.596・past_form 0.366）、3位 4番ハリケーン（スコア0.517・past_form 0.607）。 主買い目は三連単三頭ボックス6点（2番カイセドクター−1番ユーフォリア−3番コーワレックスの全順列）。 軸スコアへの主な正寄与: 馬番+0.269、馬体重×ソリ+0.167、過去着順平均+0.038。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=ge10・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。 買い目の3頭は4歳以上平場の出走表評価＋Elo相対（age4-elo-r5-h50-v1-winter）で選定。自信度と推奨/見送りは29特徴の軸 10番マサタカラで従来どおり判定。",
    "selection_meta": {
     "recommended": false,
     "confidence": 0.25,
@@ -181734,6 +182336,236 @@
     "gate_skip": true,
     "gate_reason": "軸の過去着順平均 0.558 < 0.65（参考：買い目は表示）",
     "axis": {
+     "horse_id": "20261220-R10-02",
+     "umaban": 2,
+     "name": "カイセドクター",
+     "score": 0.485,
+     "finish_score": 0.485,
+     "past_form": 0.5459,
+     "past_form_ok": false,
+     "horse_streak": 0,
+     "jockey_streak": 0,
+     "top_contribs": [
+      {
+       "name": "gate",
+       "contrib": 0.1659,
+       "value": 2
+      },
+      {
+       "name": "body_x_sled",
+       "contrib": 0.1296,
+       "value": 739820
+      },
+      {
+       "name": "horse_win_rate_10",
+       "contrib": 0.0364,
+       "value": 0
+      },
+      {
+       "name": "last5_fin_std",
+       "contrib": 0.0325,
+       "value": 0.1043
+      },
+      {
+       "name": "horse_prev_fin_mean",
+       "contrib": 0.0301,
+       "value": 0.5459
+      }
+     ]
+    },
+    "top3": [
+     {
+      "umaban": 2,
+      "name": "カイセドクター",
+      "score": 0.485,
+      "past_form": 0.5459
+     },
+     {
+      "umaban": 1,
+      "name": "ユーフォリア",
+      "score": 0.4713,
+      "past_form": 0.4159
+     },
+     {
+      "umaban": 3,
+      "name": "コーワレックス",
+      "score": 0.4949,
+      "past_form": 0.5825
+     }
+    ],
+    "box_horses": [
+     "2番カイセドクター",
+     "1番ユーフォリア",
+     "3番コーワレックス"
+    ],
+    "feature_names": [
+     "est_moist",
+     "sled_weight",
+     "body_weight",
+     "age",
+     "sex_male",
+     "sex_gelding",
+     "field",
+     "race_no",
+     "gate",
+     "umaban",
+     "jockey_count",
+     "horse_starts",
+     "horse_prev_fin_mean",
+     "moist_x_body",
+     "moist_x_sled",
+     "body_x_sled",
+     "last5_fin_std",
+     "last5_fin_mean",
+     "same_jockey_n",
+     "same_jockey_fin_mean",
+     "same_moist_bucket_n",
+     "same_moist_bucket_fin_mean",
+     "sled_change_prev",
+     "sled_change_vs_last3mean",
+     "horse_win_streak",
+     "horse_win_rate_10",
+     "jockey_win_streak",
+     "jockey_win_rate_100",
+     "is_grade"
+    ],
+    "box_method_reason": "pure_O",
+    "card_box": {
+     "mass": 0.065334,
+     "ranks": [
+      1,
+      2,
+      3
+     ],
+     "model29_top3": [
+      10,
+      8,
+      4
+     ]
+    },
+    "age4_elo_box": {
+     "scores": [
+      {
+       "umaban": 1,
+       "u": 0.256,
+       "elo": 1666.967,
+       "elo_found": true,
+       "u_base": 0.441265,
+       "class_up": 1,
+       "z_class_up": 1.224745
+      },
+      {
+       "umaban": 2,
+       "u": 1.051548,
+       "elo": 1662.489,
+       "elo_found": true,
+       "u_base": 0.928038,
+       "class_up": 0,
+       "z_class_up": -0.816497
+      },
+      {
+       "umaban": 3,
+       "u": -0.159141,
+       "elo": 1659.864,
+       "elo_found": true,
+       "u_base": -0.282651,
+       "class_up": 0,
+       "z_class_up": -0.816497
+      },
+      {
+       "umaban": 4,
+       "u": -0.607273,
+       "elo": 1654.411,
+       "elo_found": true,
+       "u_base": -0.730783,
+       "class_up": 0,
+       "z_class_up": -0.816497
+      },
+      {
+       "umaban": 5,
+       "u": -0.895502,
+       "elo": 1627.287,
+       "elo_found": true,
+       "u_base": -0.710237,
+       "class_up": 1,
+       "z_class_up": 1.224745
+      },
+      {
+       "umaban": 6,
+       "u": -0.917617,
+       "elo": 1610.773,
+       "elo_found": true,
+       "u_base": -1.041127,
+       "class_up": 0,
+       "z_class_up": -0.816497
+      },
+      {
+       "umaban": 7,
+       "u": -0.422454,
+       "elo": 1618.415,
+       "elo_found": true,
+       "u_base": -0.545964,
+       "class_up": 0,
+       "z_class_up": -0.816497
+      },
+      {
+       "umaban": 8,
+       "u": -1.318384,
+       "elo": 1579.896,
+       "elo_found": true,
+       "u_base": -1.133119,
+       "class_up": 1,
+       "z_class_up": 1.224745
+      },
+      {
+       "umaban": 9,
+       "u": -0.739078,
+       "elo": 1578.607,
+       "elo_found": true,
+       "u_base": -0.553812,
+       "class_up": 1,
+       "z_class_up": 1.224745
+      },
+      {
+       "umaban": 10,
+       "u": -0.247909,
+       "elo": 1614.172,
+       "elo_found": true,
+       "u_base": -0.371419,
+       "class_up": 0,
+       "z_class_up": -0.816497
+      }
+     ]
+    },
+    "age4_classup_wet": {
+     "version": "age4-classup-wet-v3-prevday-tiered",
+     "applied": true,
+     "reason": "age4_wet_classup",
+     "gate_moisture": 1.972502,
+     "band_source": "prevday",
+     "band_value_source": "prevday",
+     "w": 0.25,
+     "coef": 0.15126835767711114,
+     "band": {
+      "band_source": "prevday",
+      "yhat": 1.972502,
+      "L": 2.4,
+      "L_date": "2026-12-19",
+      "P0_mm": 0.1,
+      "P0_status": "ok",
+      "fallback": null,
+      "band": "rain",
+      "computed_at": "2026-12-20T04:20:41.551556+09:00",
+      "model_version": "band-prev-v2-20261206"
+     }
+    },
+    "card_score_version": "card-score-age4-v1",
+    "card_history_through": "2026-12-19",
+    "graded5_version": "graded5-age4-v1",
+    "age4_elo_version": "age4-elo-r5-h50-v1-winter",
+    "graded_history_through": null,
+    "is_graded_race": false,
+    "confidence_axis": {
      "horse_id": "20261220-R10-10",
      "umaban": 10,
      "name": "マサタカラ",
@@ -181771,84 +182603,7 @@
       }
      ]
     },
-    "top3": [
-     {
-      "umaban": 10,
-      "name": "マサタカラ",
-      "score": 0.631,
-      "past_form": 0.5584
-     },
-     {
-      "umaban": 8,
-      "name": "ヤマトタイコー",
-      "score": 0.5956,
-      "past_form": 0.3657
-     },
-     {
-      "umaban": 4,
-      "name": "ハリケーン",
-      "score": 0.5173,
-      "past_form": 0.6066
-     }
-    ],
-    "box_horses": [
-     "10番マサタカラ",
-     "8番ヤマトタイコー",
-     "4番ハリケーン"
-    ],
-    "feature_names": [
-     "est_moist",
-     "sled_weight",
-     "body_weight",
-     "age",
-     "sex_male",
-     "sex_gelding",
-     "field",
-     "race_no",
-     "gate",
-     "umaban",
-     "jockey_count",
-     "horse_starts",
-     "horse_prev_fin_mean",
-     "moist_x_body",
-     "moist_x_sled",
-     "body_x_sled",
-     "last5_fin_std",
-     "last5_fin_mean",
-     "same_jockey_n",
-     "same_jockey_fin_mean",
-     "same_moist_bucket_n",
-     "same_moist_bucket_fin_mean",
-     "sled_change_prev",
-     "sled_change_vs_last3mean",
-     "horse_win_streak",
-     "horse_win_rate_10",
-     "jockey_win_streak",
-     "jockey_win_rate_100",
-     "is_grade"
-    ],
-    "box_method": "model29",
-    "box_method_reason": "history_gap",
-    "card_score_version": "card-score-age4-v1",
-    "graded5_version": "graded5-age4-v1",
-    "is_graded_race": false,
-    "age4_elo_fallback": {
-     "reason": "age4_elo_history_gap",
-     "history_gap_horses": [
-      "ユーフォリア",
-      "カイセドクター",
-      "コーワレックス",
-      "ハリケーン",
-      "エムタカラ",
-      "シンエイファイト",
-      "レジェンドボス",
-      "ヤマトタイコー",
-      "ゴールデンペガサス",
-      "マサタカラ"
-     ],
-     "history_through": "2026-11-30"
-    },
-    "age4_elo_version": "age4-elo-r5-h50-v1-winter"
+    "box_method": "age4_elo"
    },
    "prediction_status": "available",
    "predictions": [
@@ -182555,34 +183310,34 @@
    ],
    "tickets": [
     [
-     10,
-     8,
-     4
+     2,
+     1,
+     3
     ],
     [
-     10,
-     4,
-     8
+     2,
+     3,
+     1
     ],
     [
-     8,
-     10,
-     4
+     1,
+     2,
+     3
     ],
     [
-     8,
-     4,
-     10
+     1,
+     3,
+     2
     ],
     [
-     4,
-     10,
-     8
+     3,
+     2,
+     1
     ],
     [
-     4,
-     8,
-     10
+     3,
+     1,
+     2
     ]
    ],
    "model": {
@@ -182609,7 +183364,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261220-R11",
@@ -182617,13 +183372,13 @@
    "race_no": 11,
    "race_name": "帯広11R サッポロビール杯 ホワイトクリスマス賞Ａ１−１（1300万円未満）",
    "scheduled_start_at": "2026-12-20T19:30:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": true,
    "confidence": 0.744,
-   "selection_comment": "【推奨】軸の past_form が閾値 0.65 以上（またはメムロ特例）のため、本番構成（三連単三頭ボックス6点・BOX123・pf≥0.65・k=0.05・plus_hjz）で購入対象。 軸は 2番マルホントーマス（モデル1位・スコア 0.658・past_form 0.650≥0.65）。 軸の馬連勝 1（k=0.05 の連勝ペナルティ適用）。 出走 10 頭・一般。レース名「帯広11R サッポロビール杯 ホワイトクリスマス賞Ａ１−１（1300万円未満）」。 馬場水分 2.1%（帯=wet）。 上位3頭: 1位 2番マルホントーマス（スコア0.658・past_form 0.650）、2位 9番ホクセイテンリュウ（スコア0.651・past_form 0.743）、3位 10番スカーレット（スコア0.587・past_form 0.441）。 主買い目は三連単三頭ボックス6点（2番マルホントーマス−9番ホクセイテンリュウ−10番スカーレットの全順列）。 軸スコアへの主な正寄与: 馬体重×ソリ+0.184、枠番+0.166、過去着順平均+0.093。 自信度 0.74（中）。類似条件（pf帯=065_070・頭数帯=ge10・水分帯=wet・normal／照合=065_070|ge10|wet|normal）の過去実績はN=62・的中率4.839%・回収率304.73%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【推奨】軸の past_form が閾値 0.65 以上（またはメムロ特例）のため、本番構成（三連単三頭ボックス6点・BOX123・pf≥0.65・k=0.05・plus_hjz）で購入対象。 軸は 2番マルホントーマス（モデル1位・スコア 0.658・past_form 0.650≥0.65）。 軸の馬連勝 1（k=0.05 の連勝ペナルティ適用）。 出走 10 頭・一般。レース名「帯広11R サッポロビール杯 ホワイトクリスマス賞Ａ１−１（1300万円未満）」。 馬場水分 2.1%（帯=wet）。 上位3頭: 1位 2番マルホントーマス（スコア0.658・past_form 0.650）、2位 9番ホクセイテンリュウ（スコア0.651・past_form 0.743）、3位 10番スカーレット（スコア0.587・past_form 0.441）。 主買い目は三連単三頭ボックス6点（9番ホクセイテンリュウ−10番スカーレット−8番ホクセイウンカイの全順列）。 軸スコアへの主な正寄与: 馬体重×ソリ+0.184、枠番+0.166、過去着順平均+0.093。 自信度 0.74（中）。類似条件（pf帯=065_070・頭数帯=ge10・水分帯=wet・normal／照合=065_070|ge10|wet|normal）の過去実績はN=62・的中率4.839%・回収率304.73%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。 買い目の3頭は4歳以上平場の出走表評価＋Elo相対（age4-elo-r5-h50-v1-winter）で選定。自信度と推奨/見送りは29特徴の軸 2番マルホントーマスで従来どおり判定。",
    "selection_meta": {
     "recommended": true,
     "confidence": 0.744,
@@ -182660,6 +183415,236 @@
     "gate_skip": false,
     "gate_reason": null,
     "axis": {
+     "horse_id": "20261220-R11-09",
+     "umaban": 9,
+     "name": "ホクセイテンリュウ",
+     "score": 0.6508,
+     "finish_score": 0.6508,
+     "past_form": 0.7425,
+     "past_form_ok": true,
+     "horse_streak": 0,
+     "jockey_streak": 0,
+     "top_contribs": [
+      {
+       "name": "umaban",
+       "contrib": 0.2117,
+       "value": 9
+      },
+      {
+       "name": "body_x_sled",
+       "contrib": 0.2016,
+       "value": 832500
+      },
+      {
+       "name": "horse_prev_fin_mean",
+       "contrib": 0.1494,
+       "value": 0.7425
+      },
+      {
+       "name": "sled_change_prev",
+       "contrib": 0.0167,
+       "value": 30
+      },
+      {
+       "name": "last5_fin_std",
+       "contrib": 0.0162,
+       "value": 0.1696
+      }
+     ]
+    },
+    "top3": [
+     {
+      "umaban": 9,
+      "name": "ホクセイテンリュウ",
+      "score": 0.6508,
+      "past_form": 0.7425
+     },
+     {
+      "umaban": 10,
+      "name": "スカーレット",
+      "score": 0.5868,
+      "past_form": 0.4409
+     },
+     {
+      "umaban": 8,
+      "name": "ホクセイウンカイ",
+      "score": 0.5233,
+      "past_form": 0.5491
+     }
+    ],
+    "box_horses": [
+     "9番ホクセイテンリュウ",
+     "10番スカーレット",
+     "8番ホクセイウンカイ"
+    ],
+    "feature_names": [
+     "est_moist",
+     "sled_weight",
+     "body_weight",
+     "age",
+     "sex_male",
+     "sex_gelding",
+     "field",
+     "race_no",
+     "gate",
+     "umaban",
+     "jockey_count",
+     "horse_starts",
+     "horse_prev_fin_mean",
+     "moist_x_body",
+     "moist_x_sled",
+     "body_x_sled",
+     "last5_fin_std",
+     "last5_fin_mean",
+     "same_jockey_n",
+     "same_jockey_fin_mean",
+     "same_moist_bucket_n",
+     "same_moist_bucket_fin_mean",
+     "sled_change_prev",
+     "sled_change_vs_last3mean",
+     "horse_win_streak",
+     "horse_win_rate_10",
+     "jockey_win_streak",
+     "jockey_win_rate_100",
+     "is_grade"
+    ],
+    "box_method_reason": "pure_O",
+    "card_box": {
+     "mass": 0.045932,
+     "ranks": [
+      1,
+      2,
+      3
+     ],
+     "model29_top3": [
+      2,
+      9,
+      10
+     ]
+    },
+    "age4_elo_box": {
+     "scores": [
+      {
+       "umaban": 1,
+       "u": -1.202249,
+       "elo": 1669.849,
+       "elo_found": true,
+       "u_base": -1.252672,
+       "class_up": 0,
+       "z_class_up": -0.333333
+      },
+      {
+       "umaban": 2,
+       "u": -0.418985,
+       "elo": 1719.5,
+       "elo_found": true,
+       "u_base": 0.03482,
+       "class_up": 1,
+       "z_class_up": 3
+      },
+      {
+       "umaban": 3,
+       "u": -0.639764,
+       "elo": 1671.385,
+       "elo_found": true,
+       "u_base": -0.690186,
+       "class_up": 0,
+       "z_class_up": -0.333333
+      },
+      {
+       "umaban": 4,
+       "u": -1.602528,
+       "elo": 1606.578,
+       "elo_found": true,
+       "u_base": -1.652951,
+       "class_up": 0,
+       "z_class_up": -0.333333
+      },
+      {
+       "umaban": 5,
+       "u": -0.976997,
+       "elo": 1662.186,
+       "elo_found": true,
+       "u_base": -1.02742,
+       "class_up": 0,
+       "z_class_up": -0.333333
+      },
+      {
+       "umaban": 6,
+       "u": -0.275041,
+       "elo": 1614.074,
+       "elo_found": true,
+       "u_base": -0.325464,
+       "class_up": 0,
+       "z_class_up": -0.333333
+      },
+      {
+       "umaban": 7,
+       "u": -0.388796,
+       "elo": 1715.909,
+       "elo_found": true,
+       "u_base": -0.439219,
+       "class_up": 0,
+       "z_class_up": -0.333333
+      },
+      {
+       "umaban": 8,
+       "u": -0.096904,
+       "elo": 1677.877,
+       "elo_found": true,
+       "u_base": -0.147327,
+       "class_up": 0,
+       "z_class_up": -0.333333
+      },
+      {
+       "umaban": 9,
+       "u": 0.265182,
+       "elo": 1705.561,
+       "elo_found": true,
+       "u_base": 0.214759,
+       "class_up": 0,
+       "z_class_up": -0.333333
+      },
+      {
+       "umaban": 10,
+       "u": 0.174873,
+       "elo": 1672.601,
+       "elo_found": true,
+       "u_base": 0.12445,
+       "class_up": 0,
+       "z_class_up": -0.333333
+      }
+     ]
+    },
+    "age4_classup_wet": {
+     "version": "age4-classup-wet-v3-prevday-tiered",
+     "applied": true,
+     "reason": "age4_wet_classup",
+     "gate_moisture": 1.972502,
+     "band_source": "prevday",
+     "band_value_source": "prevday",
+     "w": 0.25,
+     "coef": 0.15126835767711114,
+     "band": {
+      "band_source": "prevday",
+      "yhat": 1.972502,
+      "L": 2.4,
+      "L_date": "2026-12-19",
+      "P0_mm": 0.1,
+      "P0_status": "ok",
+      "fallback": null,
+      "band": "rain",
+      "computed_at": "2026-12-20T04:20:41.551556+09:00",
+      "model_version": "band-prev-v2-20261206"
+     }
+    },
+    "card_score_version": "card-score-age4-v1",
+    "card_history_through": "2026-12-19",
+    "graded5_version": "graded5-age4-v1",
+    "age4_elo_version": "age4-elo-r5-h50-v1-winter",
+    "graded_history_through": null,
+    "is_graded_race": false,
+    "confidence_axis": {
      "horse_id": "20261220-R11-02",
      "umaban": 2,
      "name": "マルホントーマス",
@@ -182697,83 +183682,7 @@
       }
      ]
     },
-    "top3": [
-     {
-      "umaban": 2,
-      "name": "マルホントーマス",
-      "score": 0.658,
-      "past_form": 0.6502
-     },
-     {
-      "umaban": 9,
-      "name": "ホクセイテンリュウ",
-      "score": 0.6508,
-      "past_form": 0.7425
-     },
-     {
-      "umaban": 10,
-      "name": "スカーレット",
-      "score": 0.5868,
-      "past_form": 0.4409
-     }
-    ],
-    "box_horses": [
-     "2番マルホントーマス",
-     "9番ホクセイテンリュウ",
-     "10番スカーレット"
-    ],
-    "feature_names": [
-     "est_moist",
-     "sled_weight",
-     "body_weight",
-     "age",
-     "sex_male",
-     "sex_gelding",
-     "field",
-     "race_no",
-     "gate",
-     "umaban",
-     "jockey_count",
-     "horse_starts",
-     "horse_prev_fin_mean",
-     "moist_x_body",
-     "moist_x_sled",
-     "body_x_sled",
-     "last5_fin_std",
-     "last5_fin_mean",
-     "same_jockey_n",
-     "same_jockey_fin_mean",
-     "same_moist_bucket_n",
-     "same_moist_bucket_fin_mean",
-     "sled_change_prev",
-     "sled_change_vs_last3mean",
-     "horse_win_streak",
-     "horse_win_rate_10",
-     "jockey_win_streak",
-     "jockey_win_rate_100",
-     "is_grade"
-    ],
-    "box_method": "model29",
-    "box_method_reason": "history_gap",
-    "card_score_version": "card-score-age4-v1",
-    "graded5_version": "graded5-age4-v1",
-    "is_graded_race": false,
-    "age4_elo_fallback": {
-     "reason": "age4_elo_history_gap",
-     "history_gap_horses": [
-      "マルホントーマス",
-      "ジャパントップ",
-      "ジェイホースワン",
-      "フレイムファースト",
-      "ホクセイヒラリ",
-      "アサゾラ",
-      "ホクセイウンカイ",
-      "ホクセイテンリュウ",
-      "スカーレット"
-     ],
-     "history_through": "2026-11-30"
-    },
-    "age4_elo_version": "age4-elo-r5-h50-v1-winter"
+    "box_method": "age4_elo"
    },
    "prediction_status": "available",
    "predictions": [
@@ -183480,34 +184389,34 @@
    ],
    "tickets": [
     [
-     2,
+     9,
+     10,
+     8
+    ],
+    [
+     9,
+     8,
+     10
+    ],
+    [
+     10,
+     9,
+     8
+    ],
+    [
+     10,
+     8,
+     9
+    ],
+    [
+     8,
      9,
      10
     ],
     [
-     2,
+     8,
      10,
      9
-    ],
-    [
-     9,
-     2,
-     10
-    ],
-    [
-     9,
-     10,
-     2
-    ],
-    [
-     10,
-     2,
-     9
-    ],
-    [
-     10,
-     9,
-     2
     ]
    ],
    "model": {
@@ -183534,7 +184443,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261220-R12",
@@ -183542,13 +184451,13 @@
    "race_no": 12,
    "race_name": "帯広12R オープン−２",
    "scheduled_start_at": "2026-12-20T20:00:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": true,
    "confidence": 0.763,
-   "selection_comment": "【推奨】軸の past_form が閾値 0.65 以上（またはメムロ特例）のため、本番構成（三連単三頭ボックス6点・BOX123・pf≥0.65・k=0.05・plus_hjz）で購入対象。 軸は 3番ウンカイダイマオー（モデル1位・スコア 0.662・past_form 0.655≥0.65）。 出走 9 頭・一般。レース名「帯広12R オープン−２」。 馬場水分 2.1%（帯=wet）。 上位3頭: 1位 3番ウンカイダイマオー（スコア0.662・past_form 0.655）、2位 8番シンエイアロイ（スコア0.611・past_form 0.689）、3位 6番コウテイ（スコア0.541・past_form 0.494）。 主買い目は三連単三頭ボックス6点（3番ウンカイダイマオー−8番シンエイアロイ−6番コウテイの全順列）。 軸スコアへの主な正寄与: 馬体重×ソリ+0.143、枠番+0.111、過去着順平均+0.096。 自信度 0.76（高）。類似条件（pf帯=065_070・頭数帯=eq9・水分帯=wet・normal／照合=065_070|eq9|wet|normal）の過去実績はN=37・的中率8.108%・回収率201.67%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【推奨】軸の past_form が閾値 0.65 以上（またはメムロ特例）のため、本番構成（三連単三頭ボックス6点・BOX123・pf≥0.65・k=0.05・plus_hjz）で購入対象。 軸は 3番ウンカイダイマオー（モデル1位・スコア 0.662・past_form 0.655≥0.65）。 出走 9 頭・一般。レース名「帯広12R オープン−２」。 馬場水分 2.1%（帯=wet）。 上位3頭: 1位 3番ウンカイダイマオー（スコア0.662・past_form 0.655）、2位 8番シンエイアロイ（スコア0.611・past_form 0.689）、3位 6番コウテイ（スコア0.541・past_form 0.494）。 主買い目は三連単三頭ボックス6点（6番コウテイ−4番キョウエイエース−3番ウンカイダイマオーの全順列）。 軸スコアへの主な正寄与: 馬体重×ソリ+0.143、枠番+0.111、過去着順平均+0.096。 自信度 0.76（高）。類似条件（pf帯=065_070・頭数帯=eq9・水分帯=wet・normal／照合=065_070|eq9|wet|normal）の過去実績はN=37・的中率8.108%・回収率201.67%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。 買い目の3頭は4歳以上平場の出走表評価＋Elo相対（age4-elo-r5-h50-v1-winter）で選定。自信度と推奨/見送りは29特徴の軸 3番ウンカイダイマオーで従来どおり判定。",
    "selection_meta": {
     "recommended": true,
     "confidence": 0.763,
@@ -183585,6 +184494,227 @@
     "gate_skip": false,
     "gate_reason": null,
     "axis": {
+     "horse_id": "20261220-R12-06",
+     "umaban": 6,
+     "name": "コウテイ",
+     "score": 0.5413,
+     "finish_score": 0.5413,
+     "past_form": 0.4944,
+     "past_form_ok": true,
+     "horse_streak": 0,
+     "jockey_streak": 0,
+     "top_contribs": [
+      {
+       "name": "body_x_sled",
+       "contrib": 0.2263,
+       "value": 864320
+      },
+      {
+       "name": "umaban",
+       "contrib": 0.04,
+       "value": 6
+      },
+      {
+       "name": "horse_win_rate_10",
+       "contrib": 0.0364,
+       "value": 0
+      },
+      {
+       "name": "est_moist",
+       "contrib": 0.0077,
+       "value": 2.1
+      },
+      {
+       "name": "moist_x_body",
+       "contrib": 0.0057,
+       "value": 2486.4
+      }
+     ]
+    },
+    "top3": [
+     {
+      "umaban": 6,
+      "name": "コウテイ",
+      "score": 0.5413,
+      "past_form": 0.4944
+     },
+     {
+      "umaban": 4,
+      "name": "キョウエイエース",
+      "score": 0.4737,
+      "past_form": 0.4635
+     },
+     {
+      "umaban": 3,
+      "name": "ウンカイダイマオー",
+      "score": 0.6617,
+      "past_form": 0.655
+     }
+    ],
+    "box_horses": [
+     "6番コウテイ",
+     "4番キョウエイエース",
+     "3番ウンカイダイマオー"
+    ],
+    "feature_names": [
+     "est_moist",
+     "sled_weight",
+     "body_weight",
+     "age",
+     "sex_male",
+     "sex_gelding",
+     "field",
+     "race_no",
+     "gate",
+     "umaban",
+     "jockey_count",
+     "horse_starts",
+     "horse_prev_fin_mean",
+     "moist_x_body",
+     "moist_x_sled",
+     "body_x_sled",
+     "last5_fin_std",
+     "last5_fin_mean",
+     "same_jockey_n",
+     "same_jockey_fin_mean",
+     "same_moist_bucket_n",
+     "same_moist_bucket_fin_mean",
+     "sled_change_prev",
+     "sled_change_vs_last3mean",
+     "horse_win_streak",
+     "horse_win_rate_10",
+     "jockey_win_streak",
+     "jockey_win_rate_100",
+     "is_grade"
+    ],
+    "box_method_reason": "pure_O",
+    "card_box": {
+     "mass": 0.171819,
+     "ranks": [
+      1,
+      2,
+      3
+     ],
+     "model29_top3": [
+      3,
+      8,
+      6
+     ]
+    },
+    "age4_elo_box": {
+     "scores": [
+      {
+       "umaban": 1,
+       "u": -1.267191,
+       "elo": 1540.614,
+       "elo_found": true,
+       "u_base": -0.839339,
+       "class_up": 1,
+       "z_class_up": 2.828427
+      },
+      {
+       "umaban": 2,
+       "u": -1.161537,
+       "elo": 1629.041,
+       "elo_found": true,
+       "u_base": -1.215018,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      },
+      {
+       "umaban": 3,
+       "u": -0.059943,
+       "elo": 1688.467,
+       "elo_found": true,
+       "u_base": -0.113425,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      },
+      {
+       "umaban": 4,
+       "u": 0.912538,
+       "elo": 1715.399,
+       "elo_found": true,
+       "u_base": 0.859057,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      },
+      {
+       "umaban": 5,
+       "u": -0.769411,
+       "elo": 1684.396,
+       "elo_found": true,
+       "u_base": -0.822892,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      },
+      {
+       "umaban": 6,
+       "u": 1.742043,
+       "elo": 1716.258,
+       "elo_found": true,
+       "u_base": 1.688561,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      },
+      {
+       "umaban": 7,
+       "u": -0.423706,
+       "elo": 1645.022,
+       "elo_found": true,
+       "u_base": -0.477188,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      },
+      {
+       "umaban": 8,
+       "u": -0.926499,
+       "elo": 1670.667,
+       "elo_found": true,
+       "u_base": -0.97998,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      },
+      {
+       "umaban": 9,
+       "u": -0.663702,
+       "elo": 1626.749,
+       "elo_found": true,
+       "u_base": -0.717183,
+       "class_up": 0,
+       "z_class_up": -0.353553
+      }
+     ]
+    },
+    "age4_classup_wet": {
+     "version": "age4-classup-wet-v3-prevday-tiered",
+     "applied": true,
+     "reason": "age4_wet_classup",
+     "gate_moisture": 1.972502,
+     "band_source": "prevday",
+     "band_value_source": "prevday",
+     "w": 0.25,
+     "coef": 0.15126835767711114,
+     "band": {
+      "band_source": "prevday",
+      "yhat": 1.972502,
+      "L": 2.4,
+      "L_date": "2026-12-19",
+      "P0_mm": 0.1,
+      "P0_status": "ok",
+      "fallback": null,
+      "band": "rain",
+      "computed_at": "2026-12-20T04:20:41.551556+09:00",
+      "model_version": "band-prev-v2-20261206"
+     }
+    },
+    "card_score_version": "card-score-age4-v1",
+    "card_history_through": "2026-12-19",
+    "graded5_version": "graded5-age4-v1",
+    "age4_elo_version": "age4-elo-r5-h50-v1-winter",
+    "graded_history_through": null,
+    "is_graded_race": false,
+    "confidence_axis": {
      "horse_id": "20261220-R12-03",
      "umaban": 3,
      "name": "ウンカイダイマオー",
@@ -183622,82 +184752,7 @@
       }
      ]
     },
-    "top3": [
-     {
-      "umaban": 3,
-      "name": "ウンカイダイマオー",
-      "score": 0.6617,
-      "past_form": 0.655
-     },
-     {
-      "umaban": 8,
-      "name": "シンエイアロイ",
-      "score": 0.6112,
-      "past_form": 0.6887
-     },
-     {
-      "umaban": 6,
-      "name": "コウテイ",
-      "score": 0.5413,
-      "past_form": 0.4944
-     }
-    ],
-    "box_horses": [
-     "3番ウンカイダイマオー",
-     "8番シンエイアロイ",
-     "6番コウテイ"
-    ],
-    "feature_names": [
-     "est_moist",
-     "sled_weight",
-     "body_weight",
-     "age",
-     "sex_male",
-     "sex_gelding",
-     "field",
-     "race_no",
-     "gate",
-     "umaban",
-     "jockey_count",
-     "horse_starts",
-     "horse_prev_fin_mean",
-     "moist_x_body",
-     "moist_x_sled",
-     "body_x_sled",
-     "last5_fin_std",
-     "last5_fin_mean",
-     "same_jockey_n",
-     "same_jockey_fin_mean",
-     "same_moist_bucket_n",
-     "same_moist_bucket_fin_mean",
-     "sled_change_prev",
-     "sled_change_vs_last3mean",
-     "horse_win_streak",
-     "horse_win_rate_10",
-     "jockey_win_streak",
-     "jockey_win_rate_100",
-     "is_grade"
-    ],
-    "box_method": "model29",
-    "box_method_reason": "history_gap",
-    "card_score_version": "card-score-age4-v1",
-    "graded5_version": "graded5-age4-v1",
-    "is_graded_race": false,
-    "age4_elo_fallback": {
-     "reason": "age4_elo_history_gap",
-     "history_gap_horses": [
-      "ネオキングダム",
-      "ウンカイダイマオー",
-      "キョウエイエース",
-      "トウケイレーヴ",
-      "コウテイ",
-      "リュウセイウンカイ",
-      "シンエイアロイ",
-      "ウルトラコタロウ"
-     ],
-     "history_through": "2026-11-30"
-    },
-    "age4_elo_version": "age4-elo-r5-h50-v1-winter"
+    "box_method": "age4_elo"
    },
    "prediction_status": "available",
    "predictions": [
@@ -184334,34 +185389,34 @@
    ],
    "tickets": [
     [
-     3,
-     8,
-     6
-    ],
-    [
-     3,
      6,
-     8
-    ],
-    [
-     8,
-     3,
-     6
-    ],
-    [
-     8,
-     6,
+     4,
      3
     ],
     [
      6,
      3,
-     8
+     4
     ],
     [
+     4,
      6,
-     8,
      3
+    ],
+    [
+     4,
+     3,
+     6
+    ],
+    [
+     3,
+     6,
+     4
+    ],
+    [
+     3,
+     4,
+     6
     ]
    ],
    "model": {
@@ -184388,7 +185443,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261221-R01",
@@ -184396,7 +185451,7 @@
    "race_no": 1,
    "race_name": "帯広1R 堅二＆うた子結婚４０周年祭Ｃ２−３（220万円未満）",
    "scheduled_start_at": "2026-12-21T13:55:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -185227,7 +186282,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261221-R02",
@@ -185235,7 +186290,7 @@
    "race_no": 2,
    "race_name": "帯広2R 緑生誕６０年還暦記念杯２歳Ｄ−６",
    "scheduled_start_at": "2026-12-21T14:25:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -186066,7 +187121,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261221-R03",
@@ -186074,7 +187129,7 @@
    "race_no": 3,
    "race_name": "帯広3R ＡＰＰＬＥＣＵＰＲＡＣＥ杯２歳Ｄ−１",
    "scheduled_start_at": "2026-12-21T15:05:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -186905,7 +187960,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261221-R04",
@@ -186913,7 +187968,7 @@
    "race_no": 4,
    "race_name": "帯広4R 茉里乃ちゃんバースデー記念２歳Ｃ−４",
    "scheduled_start_at": "2026-12-21T15:40:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -187814,7 +188869,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261221-R05",
@@ -187822,7 +188877,7 @@
    "race_no": 5,
    "race_name": "帯広5R てつさん還暦お祝い記念Ｃ１−７（340万円未満）",
    "scheduled_start_at": "2026-12-21T16:15:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -188653,7 +189708,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261221-R06",
@@ -188661,7 +189716,7 @@
    "race_no": 6,
    "race_name": "帯広6R 正チャンありがとうＣ１−１（340万円未満）",
    "scheduled_start_at": "2026-12-21T16:50:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -189562,7 +190617,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261221-R07",
@@ -189570,13 +190625,13 @@
    "race_no": 7,
    "race_name": "帯広7R うっしー結婚おめでとう記念Ｂ４−６（430万円未満）",
    "scheduled_start_at": "2026-12-21T17:25:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": false,
    "confidence": 0.25,
-   "selection_comment": "【見送り】軸の過去着順平均 0.412 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 10番サカノキヨマル（モデル1位・スコア 0.494・past_form 0.412<0.65）。 出走 10 頭・一般。レース名「帯広7R うっしー結婚おめでとう記念Ｂ４−６（430万円未満）」。 馬場水分 2.2%（帯=wet）。 上位3頭: 1位 10番サカノキヨマル（スコア0.494・past_form 0.412）、2位 6番サカノキンショウ（スコア0.477・past_form 0.525）、3位 9番アオタイショウ（スコア0.425・past_form 0.314）。 主買い目は三連単三頭ボックス6点（10番サカノキヨマル−6番サカノキンショウ−9番アオタイショウの全順列）。 軸スコアへの主な正寄与: 馬番+0.269、馬体重×ソリ+0.087、前走からのソリ変更+0.010。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=ge10・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【見送り】軸の過去着順平均 0.412 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 10番サカノキヨマル（モデル1位・スコア 0.494・past_form 0.412<0.65）。 出走 10 頭・一般。レース名「帯広7R うっしー結婚おめでとう記念Ｂ４−６（430万円未満）」。 馬場水分 2.2%（帯=wet）。 上位3頭: 1位 10番サカノキヨマル（スコア0.494・past_form 0.412）、2位 6番サカノキンショウ（スコア0.477・past_form 0.525）、3位 9番アオタイショウ（スコア0.425・past_form 0.314）。 主買い目は三連単三頭ボックス6点（2番シブカツエース−9番アオタイショウ−6番サカノキンショウの全順列）。 軸スコアへの主な正寄与: 馬番+0.269、馬体重×ソリ+0.087、前走からのソリ変更+0.010。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=ge10・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。 買い目の3頭は4歳以上平場の出走表評価＋Elo相対（age4-elo-r5-h50-v1-winter）で選定。自信度と推奨/見送りは29特徴の軸 10番サカノキヨマルで従来どおり判定。",
    "selection_meta": {
     "recommended": false,
     "confidence": 0.25,
@@ -189613,6 +190668,199 @@
     "gate_skip": true,
     "gate_reason": "軸の過去着順平均 0.412 < 0.65（参考：買い目は表示）",
     "axis": {
+     "horse_id": "20261221-R07-02",
+     "umaban": 2,
+     "name": "シブカツエース",
+     "score": 0.3702,
+     "finish_score": 0.3702,
+     "past_form": 0.3925,
+     "past_form_ok": false,
+     "horse_streak": 0,
+     "jockey_streak": 0,
+     "top_contribs": [
+      {
+       "name": "gate",
+       "contrib": 0.1659,
+       "value": 2
+      },
+      {
+       "name": "body_x_sled",
+       "contrib": 0.0697,
+       "value": 662640
+      },
+      {
+       "name": "horse_win_rate_10",
+       "contrib": 0.0364,
+       "value": 0
+      },
+      {
+       "name": "sled_change_prev",
+       "contrib": 0.0167,
+       "value": 30
+      },
+      {
+       "name": "est_moist",
+       "contrib": 0.0047,
+       "value": 2.2
+      }
+     ]
+    },
+    "top3": [
+     {
+      "umaban": 2,
+      "name": "シブカツエース",
+      "score": 0.3702,
+      "past_form": 0.3925
+     },
+     {
+      "umaban": 9,
+      "name": "アオタイショウ",
+      "score": 0.4247,
+      "past_form": 0.3137
+     },
+     {
+      "umaban": 6,
+      "name": "サカノキンショウ",
+      "score": 0.4771,
+      "past_form": 0.5248
+     }
+    ],
+    "box_horses": [
+     "2番シブカツエース",
+     "9番アオタイショウ",
+     "6番サカノキンショウ"
+    ],
+    "feature_names": [
+     "est_moist",
+     "sled_weight",
+     "body_weight",
+     "age",
+     "sex_male",
+     "sex_gelding",
+     "field",
+     "race_no",
+     "gate",
+     "umaban",
+     "jockey_count",
+     "horse_starts",
+     "horse_prev_fin_mean",
+     "moist_x_body",
+     "moist_x_sled",
+     "body_x_sled",
+     "last5_fin_std",
+     "last5_fin_mean",
+     "same_jockey_n",
+     "same_jockey_fin_mean",
+     "same_moist_bucket_n",
+     "same_moist_bucket_fin_mean",
+     "sled_change_prev",
+     "sled_change_vs_last3mean",
+     "horse_win_streak",
+     "horse_win_rate_10",
+     "jockey_win_streak",
+     "jockey_win_rate_100",
+     "is_grade"
+    ],
+    "box_method_reason": "pure_O",
+    "card_box": {
+     "mass": 0.090948,
+     "ranks": [
+      1,
+      2,
+      3
+     ],
+     "model29_top3": [
+      10,
+      6,
+      9
+     ]
+    },
+    "age4_elo_box": {
+     "scores": [
+      {
+       "umaban": 1,
+       "u": -2.510155,
+       "elo": 1283.566,
+       "elo_found": true
+      },
+      {
+       "umaban": 2,
+       "u": 0.138567,
+       "elo": 1440.497,
+       "elo_found": true
+      },
+      {
+       "umaban": 3,
+       "u": -1.079663,
+       "elo": 1382.778,
+       "elo_found": true
+      },
+      {
+       "umaban": 4,
+       "u": -1.159872,
+       "elo": 1401.542,
+       "elo_found": true
+      },
+      {
+       "umaban": 5,
+       "u": -1.137882,
+       "elo": 1403.423,
+       "elo_found": true
+      },
+      {
+       "umaban": 6,
+       "u": -0.137753,
+       "elo": 1492.97,
+       "elo_found": true
+      },
+      {
+       "umaban": 7,
+       "u": -0.577325,
+       "elo": 1393.762,
+       "elo_found": true
+      },
+      {
+       "umaban": 8,
+       "u": -1.16999,
+       "elo": 1364.31,
+       "elo_found": true
+      },
+      {
+       "umaban": 9,
+       "u": -0.005135,
+       "elo": 1415.251,
+       "elo_found": true
+      },
+      {
+       "umaban": 10,
+       "u": -1.687232,
+       "elo": 1342.299,
+       "elo_found": true
+      }
+     ]
+    },
+    "age4_classup_wet": {
+     "version": "age4-classup-wet-v3-prevday-tiered",
+     "applied": false,
+     "reason": "band_moisture_unavailable",
+     "gate_moisture": null,
+     "band_source": "prevday",
+     "band_value_source": null,
+     "w": 0.25,
+     "coef": 0.15126835767711114,
+     "band": {
+      "band_source": "prevday",
+      "yhat": null,
+      "status": "band_not_saved"
+     }
+    },
+    "card_score_version": "card-score-age4-v1",
+    "card_history_through": "2026-12-19",
+    "graded5_version": "graded5-age4-v1",
+    "age4_elo_version": "age4-elo-r5-h50-v1-winter",
+    "graded_history_through": null,
+    "is_graded_race": false,
+    "confidence_axis": {
      "horse_id": "20261221-R07-10",
      "umaban": 10,
      "name": "サカノキヨマル",
@@ -189650,84 +190898,7 @@
       }
      ]
     },
-    "top3": [
-     {
-      "umaban": 10,
-      "name": "サカノキヨマル",
-      "score": 0.4939,
-      "past_form": 0.4118
-     },
-     {
-      "umaban": 6,
-      "name": "サカノキンショウ",
-      "score": 0.4771,
-      "past_form": 0.5248
-     },
-     {
-      "umaban": 9,
-      "name": "アオタイショウ",
-      "score": 0.4247,
-      "past_form": 0.3137
-     }
-    ],
-    "box_horses": [
-     "10番サカノキヨマル",
-     "6番サカノキンショウ",
-     "9番アオタイショウ"
-    ],
-    "feature_names": [
-     "est_moist",
-     "sled_weight",
-     "body_weight",
-     "age",
-     "sex_male",
-     "sex_gelding",
-     "field",
-     "race_no",
-     "gate",
-     "umaban",
-     "jockey_count",
-     "horse_starts",
-     "horse_prev_fin_mean",
-     "moist_x_body",
-     "moist_x_sled",
-     "body_x_sled",
-     "last5_fin_std",
-     "last5_fin_mean",
-     "same_jockey_n",
-     "same_jockey_fin_mean",
-     "same_moist_bucket_n",
-     "same_moist_bucket_fin_mean",
-     "sled_change_prev",
-     "sled_change_vs_last3mean",
-     "horse_win_streak",
-     "horse_win_rate_10",
-     "jockey_win_streak",
-     "jockey_win_rate_100",
-     "is_grade"
-    ],
-    "box_method": "model29",
-    "box_method_reason": "history_gap",
-    "card_score_version": "card-score-age4-v1",
-    "graded5_version": "graded5-age4-v1",
-    "is_graded_race": false,
-    "age4_elo_fallback": {
-     "reason": "age4_elo_history_gap",
-     "history_gap_horses": [
-      "コトブキ",
-      "シブカツエース",
-      "オシャレワアシモト",
-      "シンザンパワー",
-      "ホクショウゴールド",
-      "サカノキンショウ",
-      "ホウショウ",
-      "メトーフウマ",
-      "アオタイショウ",
-      "サカノキヨマル"
-     ],
-     "history_through": "2026-11-30"
-    },
-    "age4_elo_version": "age4-elo-r5-h50-v1-winter"
+    "box_method": "age4_elo"
    },
    "prediction_status": "available",
    "predictions": [
@@ -190434,34 +191605,34 @@
    ],
    "tickets": [
     [
-     10,
-     6,
-     9
-    ],
-    [
-     10,
+     2,
      9,
      6
     ],
     [
+     2,
      6,
-     10,
      9
     ],
     [
-     6,
      9,
-     10
-    ],
-    [
-     9,
-     10,
+     2,
      6
     ],
     [
      9,
      6,
-     10
+     2
+    ],
+    [
+     6,
+     2,
+     9
+    ],
+    [
+     6,
+     9,
+     2
     ]
    ],
    "model": {
@@ -190488,7 +191659,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261221-R08",
@@ -190496,7 +191667,7 @@
    "race_no": 8,
    "race_name": "帯広8R たんぽぽさん祝２０周年記念２歳Ａ−３",
    "scheduled_start_at": "2026-12-21T18:00:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -191397,7 +192568,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261221-R09",
@@ -191405,13 +192576,13 @@
    "race_no": 9,
    "race_name": "帯広9R Ｂ３−９（550万円未満）",
    "scheduled_start_at": "2026-12-21T18:35:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": false,
    "confidence": 0.25,
-   "selection_comment": "【見送り】軸の過去着順平均 0.460 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 6番オーカンペガサス（モデル1位・スコア 0.513・past_form 0.460<0.65）。 出走 9 頭・一般。レース名「帯広9R Ｂ３−９（550万円未満）」。 馬場水分 2.2%（帯=wet）。 上位3頭: 1位 6番オーカンペガサス（スコア0.513・past_form 0.460）、2位 9番マサムネ（スコア0.472・past_form 0.317）、3位 2番キメツノココロ（スコア0.418・past_form 0.335）。 主買い目は三連単三頭ボックス6点（6番オーカンペガサス−9番マサムネ−2番キメツノココロの全順列）。 軸スコアへの主な正寄与: 馬体重×ソリ+0.125、馬番+0.040、馬勝率(直近10)+0.036。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=eq9・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【見送り】軸の過去着順平均 0.460 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 6番オーカンペガサス（モデル1位・スコア 0.513・past_form 0.460<0.65）。 出走 9 頭・一般。レース名「帯広9R Ｂ３−９（550万円未満）」。 馬場水分 2.2%（帯=wet）。 上位3頭: 1位 6番オーカンペガサス（スコア0.513・past_form 0.460）、2位 9番マサムネ（スコア0.472・past_form 0.317）、3位 2番キメツノココロ（スコア0.418・past_form 0.335）。 主買い目は三連単三頭ボックス6点（6番オーカンペガサス−7番アオノオサムライ−2番キメツノココロの全順列）。 軸スコアへの主な正寄与: 馬体重×ソリ+0.125、馬番+0.040、馬勝率(直近10)+0.036。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=eq9・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。 買い目の3頭は4歳以上平場の出走表評価＋Elo相対（age4-elo-r5-h50-v1-winter）で選定。自信度と推奨/見送りは29特徴の軸 6番オーカンペガサスで従来どおり判定。",
    "selection_meta": {
     "recommended": false,
     "confidence": 0.25,
@@ -191493,10 +192664,10 @@
       "past_form": 0.4602
      },
      {
-      "umaban": 9,
-      "name": "マサムネ",
-      "score": 0.4718,
-      "past_form": 0.3168
+      "umaban": 7,
+      "name": "アオノオサムライ",
+      "score": 0.2962,
+      "past_form": 0.2787
      },
      {
       "umaban": 2,
@@ -191507,7 +192678,7 @@
     ],
     "box_horses": [
      "6番オーカンペガサス",
-     "9番マサムネ",
+     "7番アオノオサムライ",
      "2番キメツノココロ"
     ],
     "feature_names": [
@@ -191541,27 +192712,138 @@
      "jockey_win_rate_100",
      "is_grade"
     ],
-    "box_method": "model29",
-    "box_method_reason": "history_gap",
-    "card_score_version": "card-score-age4-v1",
-    "graded5_version": "graded5-age4-v1",
-    "is_graded_race": false,
-    "age4_elo_fallback": {
-     "reason": "age4_elo_history_gap",
-     "history_gap_horses": [
-      "ユウマサイコー",
-      "キメツノココロ",
-      "キンプク",
-      "イワキシチフク",
-      "テンカタイヘイ",
-      "オーカンペガサス",
-      "アオノオサムライ",
-      "カイセキングオー",
-      "マサムネ"
+    "box_method_reason": "pure_O",
+    "card_box": {
+     "mass": 0.03313,
+     "ranks": [
+      1,
+      2,
+      3
      ],
-     "history_through": "2026-11-30"
+     "model29_top3": [
+      6,
+      9,
+      2
+     ]
     },
-    "age4_elo_version": "age4-elo-r5-h50-v1-winter"
+    "age4_elo_box": {
+     "scores": [
+      {
+       "umaban": 1,
+       "u": -0.873327,
+       "elo": 1478.944,
+       "elo_found": true
+      },
+      {
+       "umaban": 2,
+       "u": -0.685353,
+       "elo": 1463.292,
+       "elo_found": true
+      },
+      {
+       "umaban": 3,
+       "u": -2.190258,
+       "elo": 1359.757,
+       "elo_found": true
+      },
+      {
+       "umaban": 4,
+       "u": -1.268738,
+       "elo": 1436.993,
+       "elo_found": true
+      },
+      {
+       "umaban": 5,
+       "u": -0.907109,
+       "elo": 1409.413,
+       "elo_found": true
+      },
+      {
+       "umaban": 6,
+       "u": -0.461371,
+       "elo": 1512.728,
+       "elo_found": true
+      },
+      {
+       "umaban": 7,
+       "u": -0.611197,
+       "elo": 1474.799,
+       "elo_found": true
+      },
+      {
+       "umaban": 8,
+       "u": -0.845827,
+       "elo": 1466.11,
+       "elo_found": true
+      },
+      {
+       "umaban": 9,
+       "u": -0.86438,
+       "elo": 1499.045,
+       "elo_found": true
+      }
+     ]
+    },
+    "age4_classup_wet": {
+     "version": "age4-classup-wet-v3-prevday-tiered",
+     "applied": false,
+     "reason": "band_moisture_unavailable",
+     "gate_moisture": null,
+     "band_source": "prevday",
+     "band_value_source": null,
+     "w": 0.25,
+     "coef": 0.15126835767711114,
+     "band": {
+      "band_source": "prevday",
+      "yhat": null,
+      "status": "band_not_saved"
+     }
+    },
+    "card_score_version": "card-score-age4-v1",
+    "card_history_through": "2026-12-19",
+    "graded5_version": "graded5-age4-v1",
+    "age4_elo_version": "age4-elo-r5-h50-v1-winter",
+    "graded_history_through": null,
+    "is_graded_race": false,
+    "confidence_axis": {
+     "horse_id": "20261221-R09-06",
+     "umaban": 6,
+     "name": "オーカンペガサス",
+     "score": 0.513,
+     "finish_score": 0.513,
+     "past_form": 0.4602,
+     "past_form_ok": false,
+     "horse_streak": 0,
+     "jockey_streak": 0,
+     "top_contribs": [
+      {
+       "name": "body_x_sled",
+       "contrib": 0.1249,
+       "value": 733720
+      },
+      {
+       "name": "umaban",
+       "contrib": 0.04,
+       "value": 6
+      },
+      {
+       "name": "horse_win_rate_10",
+       "contrib": 0.0364,
+       "value": 0
+      },
+      {
+       "name": "last5_fin_std",
+       "contrib": 0.0234,
+       "value": 0.1405
+      },
+      {
+       "name": "sled_change_prev",
+       "contrib": 0.0103,
+       "value": 20
+      }
+     ]
+    },
+    "box_method": "age4_elo"
    },
    "prediction_status": "available",
    "predictions": [
@@ -192199,32 +193481,32 @@
    "tickets": [
     [
      6,
-     9,
+     7,
      2
     ],
     [
      6,
      2,
-     9
+     7
     ],
     [
-     9,
+     7,
      6,
      2
     ],
     [
-     9,
+     7,
      2,
      6
     ],
     [
      2,
      6,
-     9
+     7
     ],
     [
      2,
-     9,
+     7,
      6
     ]
    ],
@@ -192252,7 +193534,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261221-R10",
@@ -192260,13 +193542,13 @@
    "race_no": 10,
    "race_name": "帯広10R 第７回孤独の聖夜杯Ｂ３−７（550万円未満）",
    "scheduled_start_at": "2026-12-21T19:10:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": false,
    "confidence": 0.25,
-   "selection_comment": "【見送り】軸の過去着順平均 0.376 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 1番アアモンドノサップ（モデル1位・スコア 0.520・past_form 0.376<0.65）。 出走 10 頭・一般。レース名「帯広10R 第７回孤独の聖夜杯Ｂ３−７（550万円未満）」。 馬場水分 2.2%（帯=wet）。 上位3頭: 1位 1番アアモンドノサップ（スコア0.520・past_form 0.376）、2位 8番アカネリュウ（スコア0.500・past_form 0.474）、3位 10番ゴールドチップ（スコア0.495・past_form 0.445）。 主買い目は三連単三頭ボックス6点（1番アアモンドノサップ−8番アカネリュウ−10番ゴールドチップの全順列）。 軸スコアへの主な正寄与: 枠番+0.221、馬体重×ソリ+0.122、せん馬+0.079。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=ge10・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【見送り】軸の過去着順平均 0.376 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 1番アアモンドノサップ（モデル1位・スコア 0.520・past_form 0.376<0.65）。 出走 10 頭・一般。レース名「帯広10R 第７回孤独の聖夜杯Ｂ３−７（550万円未満）」。 馬場水分 2.2%（帯=wet）。 上位3頭: 1位 1番アアモンドノサップ（スコア0.520・past_form 0.376）、2位 8番アカネリュウ（スコア0.500・past_form 0.474）、3位 10番ゴールドチップ（スコア0.495・past_form 0.445）。 主買い目は三連単三頭ボックス6点（4番キタノトップエース−8番アカネリュウ−5番バンクフェーブルの全順列）。 軸スコアへの主な正寄与: 枠番+0.221、馬体重×ソリ+0.122、せん馬+0.079。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=ge10・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。 買い目の3頭は4歳以上平場の出走表評価＋Elo相対（age4-elo-r5-h50-v1-winter）で選定。自信度と推奨/見送りは29特徴の軸 1番アアモンドノサップで従来どおり判定。",
    "selection_meta": {
     "recommended": false,
     "confidence": 0.25,
@@ -192303,6 +193585,199 @@
     "gate_skip": true,
     "gate_reason": "軸の過去着順平均 0.376 < 0.65（参考：買い目は表示）",
     "axis": {
+     "horse_id": "20261221-R10-04",
+     "umaban": 4,
+     "name": "キタノトップエース",
+     "score": 0.4477,
+     "finish_score": 0.4477,
+     "past_form": 0.5,
+     "past_form_ok": false,
+     "horse_streak": 0,
+     "jockey_streak": 0,
+     "top_contribs": [
+      {
+       "name": "gate",
+       "contrib": 0.0554,
+       "value": 4
+      },
+      {
+       "name": "horse_starts",
+       "contrib": 0.0532,
+       "value": 0
+      },
+      {
+       "name": "est_moist",
+       "contrib": 0.0047,
+       "value": 2.2
+      },
+      {
+       "name": "horse_prev_fin_mean",
+       "contrib": 0.0023,
+       "value": 0.5
+      },
+      {
+       "name": "jockey_count",
+       "contrib": 0.0009,
+       "value": 0
+      }
+     ]
+    },
+    "top3": [
+     {
+      "umaban": 4,
+      "name": "キタノトップエース",
+      "score": 0.4477,
+      "past_form": 0.5
+     },
+     {
+      "umaban": 8,
+      "name": "アカネリュウ",
+      "score": 0.4999,
+      "past_form": 0.4741
+     },
+     {
+      "umaban": 5,
+      "name": "バンクフェーブル",
+      "score": 0.2891,
+      "past_form": 0.3778
+     }
+    ],
+    "box_horses": [
+     "4番キタノトップエース",
+     "8番アカネリュウ",
+     "5番バンクフェーブル"
+    ],
+    "feature_names": [
+     "est_moist",
+     "sled_weight",
+     "body_weight",
+     "age",
+     "sex_male",
+     "sex_gelding",
+     "field",
+     "race_no",
+     "gate",
+     "umaban",
+     "jockey_count",
+     "horse_starts",
+     "horse_prev_fin_mean",
+     "moist_x_body",
+     "moist_x_sled",
+     "body_x_sled",
+     "last5_fin_std",
+     "last5_fin_mean",
+     "same_jockey_n",
+     "same_jockey_fin_mean",
+     "same_moist_bucket_n",
+     "same_moist_bucket_fin_mean",
+     "sled_change_prev",
+     "sled_change_vs_last3mean",
+     "horse_win_streak",
+     "horse_win_rate_10",
+     "jockey_win_streak",
+     "jockey_win_rate_100",
+     "is_grade"
+    ],
+    "box_method_reason": "pure_O",
+    "card_box": {
+     "mass": 0.074819,
+     "ranks": [
+      1,
+      2,
+      3
+     ],
+     "model29_top3": [
+      1,
+      8,
+      10
+     ]
+    },
+    "age4_elo_box": {
+     "scores": [
+      {
+       "umaban": 1,
+       "u": -1.070819,
+       "elo": 1467.877,
+       "elo_found": true
+      },
+      {
+       "umaban": 2,
+       "u": -1.746372,
+       "elo": 1465.545,
+       "elo_found": true
+      },
+      {
+       "umaban": 3,
+       "u": -0.389919,
+       "elo": 1526.794,
+       "elo_found": true
+      },
+      {
+       "umaban": 4,
+       "u": 0.590436,
+       "elo": 1582.635,
+       "elo_found": true
+      },
+      {
+       "umaban": 5,
+       "u": -0.244966,
+       "elo": 1530.506,
+       "elo_found": true
+      },
+      {
+       "umaban": 6,
+       "u": -0.560908,
+       "elo": 1565.808,
+       "elo_found": true
+      },
+      {
+       "umaban": 7,
+       "u": -0.84049,
+       "elo": 1485.922,
+       "elo_found": true
+      },
+      {
+       "umaban": 8,
+       "u": 0.458637,
+       "elo": 1583.984,
+       "elo_found": true
+      },
+      {
+       "umaban": 9,
+       "u": -0.98893,
+       "elo": 1486.353,
+       "elo_found": true
+      },
+      {
+       "umaban": 10,
+       "u": -0.818622,
+       "elo": 1500.56,
+       "elo_found": true
+      }
+     ]
+    },
+    "age4_classup_wet": {
+     "version": "age4-classup-wet-v3-prevday-tiered",
+     "applied": false,
+     "reason": "band_moisture_unavailable",
+     "gate_moisture": null,
+     "band_source": "prevday",
+     "band_value_source": null,
+     "w": 0.25,
+     "coef": 0.15126835767711114,
+     "band": {
+      "band_source": "prevday",
+      "yhat": null,
+      "status": "band_not_saved"
+     }
+    },
+    "card_score_version": "card-score-age4-v1",
+    "card_history_through": "2026-12-19",
+    "graded5_version": "graded5-age4-v1",
+    "age4_elo_version": "age4-elo-r5-h50-v1-winter",
+    "graded_history_through": null,
+    "is_graded_race": false,
+    "confidence_axis": {
      "horse_id": "20261221-R10-01",
      "umaban": 1,
      "name": "アアモンドノサップ",
@@ -192340,84 +193815,7 @@
       }
      ]
     },
-    "top3": [
-     {
-      "umaban": 1,
-      "name": "アアモンドノサップ",
-      "score": 0.5201,
-      "past_form": 0.376
-     },
-     {
-      "umaban": 8,
-      "name": "アカネリュウ",
-      "score": 0.4999,
-      "past_form": 0.4741
-     },
-     {
-      "umaban": 10,
-      "name": "ゴールドチップ",
-      "score": 0.4947,
-      "past_form": 0.4454
-     }
-    ],
-    "box_horses": [
-     "1番アアモンドノサップ",
-     "8番アカネリュウ",
-     "10番ゴールドチップ"
-    ],
-    "feature_names": [
-     "est_moist",
-     "sled_weight",
-     "body_weight",
-     "age",
-     "sex_male",
-     "sex_gelding",
-     "field",
-     "race_no",
-     "gate",
-     "umaban",
-     "jockey_count",
-     "horse_starts",
-     "horse_prev_fin_mean",
-     "moist_x_body",
-     "moist_x_sled",
-     "body_x_sled",
-     "last5_fin_std",
-     "last5_fin_mean",
-     "same_jockey_n",
-     "same_jockey_fin_mean",
-     "same_moist_bucket_n",
-     "same_moist_bucket_fin_mean",
-     "sled_change_prev",
-     "sled_change_vs_last3mean",
-     "horse_win_streak",
-     "horse_win_rate_10",
-     "jockey_win_streak",
-     "jockey_win_rate_100",
-     "is_grade"
-    ],
-    "box_method": "model29",
-    "box_method_reason": "history_gap",
-    "card_score_version": "card-score-age4-v1",
-    "graded5_version": "graded5-age4-v1",
-    "is_graded_race": false,
-    "age4_elo_fallback": {
-     "reason": "age4_elo_history_gap",
-     "history_gap_horses": [
-      "アアモンドノサップ",
-      "サカノカイリキ",
-      "カミホロナデシコ",
-      "キタノトップエース",
-      "バンクフェーブル",
-      "イワキボブ",
-      "マサノスパークル",
-      "アカネリュウ",
-      "マルホンジュセ",
-      "ゴールドチップ"
-     ],
-     "history_through": "2026-11-30"
-    },
-    "age4_elo_version": "age4-elo-r5-h50-v1-winter"
+    "box_method": "age4_elo"
    },
    "prediction_status": "available",
    "predictions": [
@@ -193124,34 +194522,34 @@
    ],
    "tickets": [
     [
-     1,
+     4,
      8,
-     10
+     5
     ],
     [
-     1,
-     10,
+     4,
+     5,
      8
     ],
     [
      8,
-     1,
-     10
+     4,
+     5
     ],
     [
      8,
-     10,
-     1
+     5,
+     4
     ],
     [
-     10,
-     1,
+     5,
+     4,
      8
     ],
     [
-     10,
+     5,
      8,
-     1
+     4
     ]
    ],
    "model": {
@@ -193178,7 +194576,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261221-R11",
@@ -193186,13 +194584,13 @@
    "race_no": 11,
    "race_name": "帯広11R ノエル特別Ａ１−２（1300万円未満）",
    "scheduled_start_at": "2026-12-21T19:40:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": false,
    "confidence": 0.25,
-   "selection_comment": "【見送り】軸の過去着順平均 0.567 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 7番アアモンドキーマン（モデル1位・スコア 0.639・past_form 0.567<0.65）。 出走 8 頭・一般。レース名「帯広11R ノエル特別Ａ１−２（1300万円未満）」。 馬場水分 2.2%（帯=wet）。 上位3頭: 1位 7番アアモンドキーマン（スコア0.639・past_form 0.567）、2位 5番クリスタルゴースト（スコア0.586・past_form 0.598）、3位 2番ジェイヒーロー（スコア0.556・past_form 0.551）。 主買い目は三連単三頭ボックス6点（7番アアモンドキーマン−5番クリスタルゴースト−2番ジェイヒーローの全順列）。 軸スコアへの主な正寄与: 馬体重×ソリ+0.224、馬番+0.097、せん馬+0.079。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=le8・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【見送り】軸の過去着順平均 0.567 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 7番アアモンドキーマン（モデル1位・スコア 0.639・past_form 0.567<0.65）。 出走 8 頭・一般。レース名「帯広11R ノエル特別Ａ１−２（1300万円未満）」。 馬場水分 2.2%（帯=wet）。 上位3頭: 1位 7番アアモンドキーマン（スコア0.639・past_form 0.567）、2位 5番クリスタルゴースト（スコア0.586・past_form 0.598）、3位 2番ジェイヒーロー（スコア0.556・past_form 0.551）。 主買い目は三連単三頭ボックス6点（1番ジェイホース−2番ジェイヒーロー−6番アオノソルテの全順列）。 軸スコアへの主な正寄与: 馬体重×ソリ+0.224、馬番+0.097、せん馬+0.079。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=le8・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。 買い目の3頭は4歳以上平場の出走表評価＋Elo相対（age4-elo-r5-h50-v1-winter）で選定。自信度と推奨/見送りは29特徴の軸 7番アアモンドキーマンで従来どおり判定。",
    "selection_meta": {
     "recommended": false,
     "confidence": 0.25,
@@ -193229,6 +194627,187 @@
     "gate_skip": true,
     "gate_reason": "軸の過去着順平均 0.567 < 0.65（参考：買い目は表示）",
     "axis": {
+     "horse_id": "20261221-R11-01",
+     "umaban": 1,
+     "name": "ジェイホース",
+     "score": 0.5221,
+     "finish_score": 0.5221,
+     "past_form": 0.5061,
+     "past_form_ok": false,
+     "horse_streak": 0,
+     "jockey_streak": 0,
+     "top_contribs": [
+      {
+       "name": "gate",
+       "contrib": 0.2211,
+       "value": 1
+      },
+      {
+       "name": "body_x_sled",
+       "contrib": 0.1748,
+       "value": 798000
+      },
+      {
+       "name": "horse_win_rate_10",
+       "contrib": 0.0364,
+       "value": 0
+      },
+      {
+       "name": "last5_fin_std",
+       "contrib": 0.0266,
+       "value": 0.1278
+      },
+      {
+       "name": "field",
+       "contrib": 0.0158,
+       "value": 8
+      }
+     ]
+    },
+    "top3": [
+     {
+      "umaban": 1,
+      "name": "ジェイホース",
+      "score": 0.5221,
+      "past_form": 0.5061
+     },
+     {
+      "umaban": 2,
+      "name": "ジェイヒーロー",
+      "score": 0.5559,
+      "past_form": 0.5506
+     },
+     {
+      "umaban": 6,
+      "name": "アオノソルテ",
+      "score": 0.4185,
+      "past_form": 0.5372
+     }
+    ],
+    "box_horses": [
+     "1番ジェイホース",
+     "2番ジェイヒーロー",
+     "6番アオノソルテ"
+    ],
+    "feature_names": [
+     "est_moist",
+     "sled_weight",
+     "body_weight",
+     "age",
+     "sex_male",
+     "sex_gelding",
+     "field",
+     "race_no",
+     "gate",
+     "umaban",
+     "jockey_count",
+     "horse_starts",
+     "horse_prev_fin_mean",
+     "moist_x_body",
+     "moist_x_sled",
+     "body_x_sled",
+     "last5_fin_std",
+     "last5_fin_mean",
+     "same_jockey_n",
+     "same_jockey_fin_mean",
+     "same_moist_bucket_n",
+     "same_moist_bucket_fin_mean",
+     "sled_change_prev",
+     "sled_change_vs_last3mean",
+     "horse_win_streak",
+     "horse_win_rate_10",
+     "jockey_win_streak",
+     "jockey_win_rate_100",
+     "is_grade"
+    ],
+    "box_method_reason": "pure_O",
+    "card_box": {
+     "mass": 0.08022,
+     "ranks": [
+      1,
+      2,
+      3
+     ],
+     "model29_top3": [
+      7,
+      5,
+      2
+     ]
+    },
+    "age4_elo_box": {
+     "scores": [
+      {
+       "umaban": 1,
+       "u": 0.140442,
+       "elo": 1681.242,
+       "elo_found": true
+      },
+      {
+       "umaban": 2,
+       "u": -0.211032,
+       "elo": 1656.604,
+       "elo_found": true
+      },
+      {
+       "umaban": 3,
+       "u": -1.35034,
+       "elo": 1595.198,
+       "elo_found": true
+      },
+      {
+       "umaban": 4,
+       "u": -1.846091,
+       "elo": 1498.035,
+       "elo_found": true
+      },
+      {
+       "umaban": 5,
+       "u": -0.897896,
+       "elo": 1614.117,
+       "elo_found": true
+      },
+      {
+       "umaban": 6,
+       "u": -0.695015,
+       "elo": 1673.889,
+       "elo_found": true
+      },
+      {
+       "umaban": 7,
+       "u": -0.884917,
+       "elo": 1656.447,
+       "elo_found": true
+      },
+      {
+       "umaban": 8,
+       "u": -0.735834,
+       "elo": 1586.475,
+       "elo_found": true
+      }
+     ]
+    },
+    "age4_classup_wet": {
+     "version": "age4-classup-wet-v3-prevday-tiered",
+     "applied": false,
+     "reason": "band_moisture_unavailable",
+     "gate_moisture": null,
+     "band_source": "prevday",
+     "band_value_source": null,
+     "w": 0.25,
+     "coef": 0.15126835767711114,
+     "band": {
+      "band_source": "prevday",
+      "yhat": null,
+      "status": "band_not_saved"
+     }
+    },
+    "card_score_version": "card-score-age4-v1",
+    "card_history_through": "2026-12-19",
+    "graded5_version": "graded5-age4-v1",
+    "age4_elo_version": "age4-elo-r5-h50-v1-winter",
+    "graded_history_through": null,
+    "is_graded_race": false,
+    "confidence_axis": {
      "horse_id": "20261221-R11-07",
      "umaban": 7,
      "name": "アアモンドキーマン",
@@ -193266,75 +194845,7 @@
       }
      ]
     },
-    "top3": [
-     {
-      "umaban": 7,
-      "name": "アアモンドキーマン",
-      "score": 0.6388,
-      "past_form": 0.5672
-     },
-     {
-      "umaban": 5,
-      "name": "クリスタルゴースト",
-      "score": 0.5864,
-      "past_form": 0.5982
-     },
-     {
-      "umaban": 2,
-      "name": "ジェイヒーロー",
-      "score": 0.5559,
-      "past_form": 0.5506
-     }
-    ],
-    "box_horses": [
-     "7番アアモンドキーマン",
-     "5番クリスタルゴースト",
-     "2番ジェイヒーロー"
-    ],
-    "feature_names": [
-     "est_moist",
-     "sled_weight",
-     "body_weight",
-     "age",
-     "sex_male",
-     "sex_gelding",
-     "field",
-     "race_no",
-     "gate",
-     "umaban",
-     "jockey_count",
-     "horse_starts",
-     "horse_prev_fin_mean",
-     "moist_x_body",
-     "moist_x_sled",
-     "body_x_sled",
-     "last5_fin_std",
-     "last5_fin_mean",
-     "same_jockey_n",
-     "same_jockey_fin_mean",
-     "same_moist_bucket_n",
-     "same_moist_bucket_fin_mean",
-     "sled_change_prev",
-     "sled_change_vs_last3mean",
-     "horse_win_streak",
-     "horse_win_rate_10",
-     "jockey_win_streak",
-     "jockey_win_rate_100",
-     "is_grade"
-    ],
-    "box_method": "model29",
-    "box_method_reason": "history_gap",
-    "card_score_version": "card-score-age4-v1",
-    "graded5_version": "graded5-age4-v1",
-    "is_graded_race": false,
-    "age4_elo_fallback": {
-     "reason": "age4_elo_history_gap",
-     "history_gap_horses": [
-      "アアモンドキーマン"
-     ],
-     "history_through": "2026-11-30"
-    },
-    "age4_elo_version": "age4-elo-r5-h50-v1-winter"
+    "box_method": "age4_elo"
    },
    "prediction_status": "available",
    "predictions": [
@@ -193901,34 +195412,34 @@
    ],
    "tickets": [
     [
-     7,
-     5,
+     1,
+     2,
+     6
+    ],
+    [
+     1,
+     6,
      2
     ],
     [
-     7,
      2,
-     5
+     1,
+     6
     ],
     [
-     5,
-     7,
+     2,
+     6,
+     1
+    ],
+    [
+     6,
+     1,
      2
     ],
     [
-     5,
+     6,
      2,
-     7
-    ],
-    [
-     2,
-     7,
-     5
-    ],
-    [
-     2,
-     5,
-     7
+     1
     ]
    ],
    "model": {
@@ -193955,7 +195466,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   },
   {
    "race_id": "20261221-R12",
@@ -193963,7 +195474,7 @@
    "race_no": 12,
    "race_name": "帯広12R ばんえい記念まであと９０日Ｂ１−１（850万円未満）",
    "scheduled_start_at": "2026-12-21T20:10:00+09:00",
-   "snapshot_saved_at": "2026-12-20T04:22:57+09:00",
+   "snapshot_saved_at": "2026-12-20T06:49:37+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -195002,7 +196513,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T042257JST-80b8b038d929"
+   "snapshot_version": "pred-20261220T064937JST-a24ce6764b09"
   }
  ]
 }

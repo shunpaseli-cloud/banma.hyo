@@ -3,8 +3,17 @@
 // 履歴は同梱の公式確定成績（history_through 以前の開催日のみ）。当日・同日先行レースの結果、人気・オッズ、馬体重は使わない。
 // 点数(6点)・購入/見送り・自信度は従来どおり29特徴の軸（呼び出し側 boxSelection.js が BOX の3頭だけ差し替える）。
 import MODEL from './data/learned_model_age4_elo.json' with { type: 'json' }
-import HISTORY from './data/card_history_age4_elo.json' with { type: 'json' }
-import ELO from './data/elo_age4.json' with { type: 'json' }
+// 同梱履歴(〜2026-11-30)は過去日付の再現テスト用に不変のまま保持し、12/01〜12/19確定84Rを反映した更新版を 2026-12-20 以降で使う（gradedScoreAge4.js と同形式）。
+import HISTORY_BUNDLED from './data/card_history_age4_elo.json' with { type: 'json' }
+import ELO_BUNDLED from './data/elo_age4.json' with { type: 'json' }
+import HISTORY_R from './data/card_history_age4_elo_r20261219.json' with { type: 'json' }
+import ELO_R from './data/elo_age4_r20261219.json' with { type: 'json' }
+const HISTORY = HISTORY_BUNDLED
+const ELO = ELO_BUNDLED
+export const AGE4_ELO_HISTORY_REFRESH = { card: HISTORY_R, elo: ELO_R }
+export const eloHistoriesFor = date => date && date > HISTORY_R.history_through && date > ELO_R.history_through
+  ? { hist: HISTORY_R, elo: ELO_R }
+  : { hist: HISTORY_BUNDLED, elo: ELO_BUNDLED }
 // SEL_PICK（2026-12-19〜）: 同じ19特徴・Elo・履歴のまま、PL 係数だけを季節別 O_H50（季節内レース重み1・季節外0.5、2026-12 月次 walk-forward）に差し替える。
 import MODEL_H50 from './data/learned_model_age4_elo_h50.json' with { type: 'json' }
 import { ageType, parseClass, cardFeatures, plBox, isScratched } from './cardScoreAge4.js'
@@ -51,7 +60,8 @@ export function eloUtilities(rows, model = MODEL) {
 }
 
 /** レース単位の判定と BOX。eligible=false のときは理由のみ返す（呼び出し側は従来の card_score_age4 / 29特徴へ戻す）。 */
-export function eloBoxAge4(race, { model, hist = HISTORY, elo = ELO, laterCards = [] } = {}) {
+export function eloBoxAge4(race, { model, hist, elo, laterCards = [] } = {}) {
+  if (!hist || !elo) { const h = eloHistoriesFor(race?.race_date); hist = hist ?? h.hist; elo = elo ?? h.elo }
   model = model ?? age4ModelFor(race?.race_date)
   if (!model) return { eligible: false, reason: 'age4_elo_model_missing' }
   const date = race.race_date
