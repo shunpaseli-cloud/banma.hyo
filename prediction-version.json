@@ -1,6 +1,6 @@
 {
- "version": "pred-20261220T064937JST-a24ce6764b09",
- "generated_at_asia_tokyo": "2026-12-20T06:49:37+09:00",
+ "version": "pred-20261220T122957JST-ae92190378c9",
+ "generated_at_asia_tokyo": "2026-12-20T12:29:57+09:00",
  "models": {
   "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
   "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b",
@@ -13,7 +13,9 @@
   "elo_age4.json": "7763ce4fa623799886b41606aa93e6a281b853512a61596b5cb030f3f5157f4b",
   "card_history_age4_elo_r20261219.json": "13ac656685cd074790e042da13127935faef7f9d50f5e3db9ce250f4ba0cb59f",
   "elo_age4_r20261219.json": "b59fd9d208903a8bd8bbe0c75dd026ce96c3bd3a6c31a06f3ba6b1caa03f8f32",
-  "learned_model_age4_elo_h50.json": "7b705a976710dd9e8ab32d8cec8eb46754d6dcf07bd4b09010e6a0621591601d"
+  "learned_model_age4_elo_h50.json": "7b705a976710dd9e8ab32d8cec8eb46754d6dcf07bd4b09010e6a0621591601d",
+  "results_from_pdf.json": "e8e22640459f038a4e1a5f759985ad1a8c4549dc8296c05c6811caf4940bed93",
+  "y_signals_history.json": "bd40589233c037963baab0148c23f19d3204ebb743d735293ffbdca1eb4058c1"
  },
  "engine": "4c91efc0731f4af94ae7dae4d484dd3345e367ddeca46cd90890e8d20c311439",
  "weather_status": "retrieved",
@@ -47,8 +49,8 @@
   "scope": "4歳以上だけのレースの3頭BOX候補のみ。3歳以下・混合・発効日前は29特徴BOXのまま。点数・見送り・自信度は不変。",
   "saved_rows": "既存保存行は再生成せず不変（snapshot_versionのみ更新）。"
  },
- "previous_snapshot_version": "pred-20261220T042257JST-80b8b038d929",
- "snapshot_sha256": "718c0e18a5bc9a7ac430a4cea1cb48f924fbf35b23f1cbc22f652c4e5d17dda2",
+ "previous_snapshot_version": "pred-20261220T064937JST-a24ce6764b09",
+ "snapshot_sha256": "b5f301315438ffbe279182b69976e7a871cb5d91ce9468ba9d615fede26c58c7",
  "graded5_age4": {
   "version": "graded5-age4-v1",
   "scope": "重賞(BG1-3)×4歳以上だけのレース: 出走表スコアと重賞5走モデルの等重み合成で3頭BOX、1位を軸。history_gapで29特徴へ戻さない。自信度・推奨/見送りは29特徴の軸で従来どおり。",
@@ -228,6 +230,181 @@
    "saved_at": "2026-12-20T06:49:37+09:00",
    "version": "pred-20261220T064937JST-a24ce6764b09",
    "supersedes_version": "pred-20261220T042257JST-80b8b038d929"
+  },
+  {
+   "race_id": "20261220-R01",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261220-R02",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261220-R03",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261220-R04",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261220-R05",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261220-R06",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261220-R07",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261220-R08",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261220-R09",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261220-R10",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261220-R11",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261220-R12",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261221-R01",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261221-R02",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261221-R03",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261221-R04",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261221-R05",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261221-R06",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261221-R07",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261221-R08",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261221-R09",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261221-R10",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261221-R11",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
+  },
+  {
+   "race_id": "20261221-R12",
+   "kind": "history_refresh_le3_reprediction",
+   "saved_at": "2026-12-20T12:29:57+09:00",
+   "version": "pred-20261220T122957JST-ae92190378c9",
+   "supersedes_version": "pred-20261220T064937JST-a24ce6764b09"
   }
- ]
+ ],
+ "history_refresh_le3": {
+  "results_from_pdf_through": "2026-12-19",
+  "y_signals_history_through": "2026-12-19",
+  "past_cards_through": "2026-12-19",
+  "refreshed_at_asia_tokyo": "2026-12-20T12:29:57+09:00",
+  "point_in_time": "history <= 2026-12-19 only"
+ }
 }
