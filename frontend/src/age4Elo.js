@@ -10,8 +10,14 @@ import HISTORY_R from './data/card_history_age4_elo_r20261219.json' with { type:
 import ELO_R from './data/elo_age4_r20261219.json' with { type: 'json' }
 const HISTORY = HISTORY_BUNDLED
 const ELO = ELO_BUNDLED
+import HISTORY_R20 from './data/card_history_age4_elo_r20261220.json' with { type: 'json' }
+import ELO_R20 from './data/elo_age4_r20261220.json' with { type: 'json' }
+// 12/20確定12Rを反映した更新版（history_through 2026-12-20）は 2026-12-21 以降で使う。2026-12-20 は r20261219 版のまま（保存済み予想の再現を変えない）。
 export const AGE4_ELO_HISTORY_REFRESH = { card: HISTORY_R, elo: ELO_R }
-export const eloHistoriesFor = date => date && date > HISTORY_R.history_through && date > ELO_R.history_through
+export const AGE4_ELO_HISTORY_REFRESH_R20 = { card: HISTORY_R20, elo: ELO_R20 }
+export const eloHistoriesFor = date => date && date > HISTORY_R20.history_through && date > ELO_R20.history_through
+  ? { hist: HISTORY_R20, elo: ELO_R20 }
+  : date && date > HISTORY_R.history_through && date > ELO_R.history_through
   ? { hist: HISTORY_R, elo: ELO_R }
   : { hist: HISTORY_BUNDLED, elo: ELO_BUNDLED }
 // SEL_PICK（2026-12-19〜）: 同じ19特徴・Elo・履歴のまま、PL 係数だけを季節別 O_H50（季節内レース重み1・季節外0.5、2026-12 月次 walk-forward）に差し替える。
