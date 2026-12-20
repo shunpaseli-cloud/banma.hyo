@@ -18188,9 +18188,20 @@
       "prediction_saved_at": "2026-12-20T06:51:46.300109+09:00",
       "prediction_status": "saved",
       "attempts": [],
-      "actual_moisture": null,
+      "actual_moisture": 2.3,
       "actual_observed_at": null,
-      "actual_history": [],
+      "actual_history": [
+        {
+          "actual_moisture": 2.3,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=1",
+          "source_retrieved_at": "2026-12-20T21:53:44+09:00",
+          "appended_at": "2026-12-20T21:54:05.431959+09:00",
+          "source_record_sha256": "14ce00e6e3009d0cb917557f05e487bf74e83e0509de31e3e6097b34d5725ab2",
+          "revision": 1
+        }
+      ],
       "forecast_key": "5f73c1ed6d9a7ed45c81def126a82c167998612349aa9a8e937e28a816509768",
       "forecast_retrieved_at": "2026-12-20T06:51:46.299999+09:00",
       "forecast_run_issued_at": null,
@@ -18246,7 +18257,9 @@
           "fallback": true,
           "fallback_reason": null
         }
-      }
+      },
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=1",
+      "actual_source_retrieved_at": "2026-12-20T21:53:44+09:00"
     },
     "20261220-R02": {
       "race_id": "20261220-R02",
@@ -18258,9 +18271,20 @@
       "prediction_saved_at": "2026-12-20T06:51:46.300109+09:00",
       "prediction_status": "saved",
       "attempts": [],
-      "actual_moisture": null,
+      "actual_moisture": 2.3,
       "actual_observed_at": null,
-      "actual_history": [],
+      "actual_history": [
+        {
+          "actual_moisture": 2.3,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=2",
+          "source_retrieved_at": "2026-12-20T21:53:45+09:00",
+          "appended_at": "2026-12-20T21:54:05.431959+09:00",
+          "source_record_sha256": "58bb5d00e96cfa2fdc0c1e23f0f3b6c3bddbd57d8aedd8284c64a7c62eb6194a",
+          "revision": 1
+        }
+      ],
       "forecast_key": "5f73c1ed6d9a7ed45c81def126a82c167998612349aa9a8e937e28a816509768",
       "forecast_retrieved_at": "2026-12-20T06:51:46.299999+09:00",
       "forecast_run_issued_at": null,
@@ -18307,16 +18331,48 @@
           "stage1_source": "v1_formula",
           "method": "v1_formula"
         },
-        "stage2": null,
+        "stage2": {
+          "status": "saved",
+          "value": 2.3,
+          "raw": 2.3,
+          "shift": 0.25524,
+          "saved_at": "2026-12-20T14:00:32.116968+09:00",
+          "anchor": {
+            "race_id": "20261220-R01",
+            "actual": 2.3,
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f20&k_babaCode=3",
+            "retrieved_at": "2026-12-20T14:00:32.115919+09:00",
+            "http_date": "Sun, 20 Dec 2026 05:00:25 GMT",
+            "response_sha256": "3d4368cc9b64f5f1e27bb814a030e950abb7e6bb4240f566057be0bde15b46f1",
+            "stage1_raw_R1": 2.04476,
+            "visible_moisture_by_race": {
+              "1": 2.3,
+              "2": 2.3,
+              "3": 2.3,
+              "4": 2.3,
+              "5": 2.3,
+              "6": 2.3,
+              "7": 2.3,
+              "8": 2.3,
+              "9": 2.3,
+              "10": 2.3,
+              "11": 2.3,
+              "12": 2.3
+            }
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "switch_changed_vs_stage1": false
+        },
         "attempts": [],
         "stage1_status": "saved_fallback_v1",
         "effective": {
-          "value": 2.0,
-          "stage": "stage1_v1_fallback",
-          "fallback": true,
-          "fallback_reason": null
+          "value": 2.3,
+          "stage": "stage2",
+          "fallback": false
         }
-      }
+      },
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=2",
+      "actual_source_retrieved_at": "2026-12-20T21:53:45+09:00"
     },
     "20261220-R03": {
       "race_id": "20261220-R03",
@@ -18328,9 +18384,20 @@
       "prediction_saved_at": "2026-12-20T06:51:46.300109+09:00",
       "prediction_status": "saved",
       "attempts": [],
-      "actual_moisture": null,
+      "actual_moisture": 2.3,
       "actual_observed_at": null,
-      "actual_history": [],
+      "actual_history": [
+        {
+          "actual_moisture": 2.3,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=3",
+          "source_retrieved_at": "2026-12-20T21:53:47+09:00",
+          "appended_at": "2026-12-20T21:54:05.431959+09:00",
+          "source_record_sha256": "eb01c5bb7c8e3f28153f62994a9de29825cac13e16c67a894fe0d0bbbf0fe2e4",
+          "revision": 1
+        }
+      ],
       "forecast_key": "5f73c1ed6d9a7ed45c81def126a82c167998612349aa9a8e937e28a816509768",
       "forecast_retrieved_at": "2026-12-20T06:51:46.299999+09:00",
       "forecast_run_issued_at": null,
@@ -18377,16 +18444,48 @@
           "stage1_source": "v1_formula",
           "method": "v1_formula"
         },
-        "stage2": null,
+        "stage2": {
+          "status": "saved",
+          "value": 2.3,
+          "raw": 2.3,
+          "shift": 0.25524,
+          "saved_at": "2026-12-20T14:00:32.116968+09:00",
+          "anchor": {
+            "race_id": "20261220-R01",
+            "actual": 2.3,
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f20&k_babaCode=3",
+            "retrieved_at": "2026-12-20T14:00:32.115919+09:00",
+            "http_date": "Sun, 20 Dec 2026 05:00:25 GMT",
+            "response_sha256": "3d4368cc9b64f5f1e27bb814a030e950abb7e6bb4240f566057be0bde15b46f1",
+            "stage1_raw_R1": 2.04476,
+            "visible_moisture_by_race": {
+              "1": 2.3,
+              "2": 2.3,
+              "3": 2.3,
+              "4": 2.3,
+              "5": 2.3,
+              "6": 2.3,
+              "7": 2.3,
+              "8": 2.3,
+              "9": 2.3,
+              "10": 2.3,
+              "11": 2.3,
+              "12": 2.3
+            }
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "switch_changed_vs_stage1": false
+        },
         "attempts": [],
         "stage1_status": "saved_fallback_v1",
         "effective": {
-          "value": 2.0,
-          "stage": "stage1_v1_fallback",
-          "fallback": true,
-          "fallback_reason": null
+          "value": 2.3,
+          "stage": "stage2",
+          "fallback": false
         }
-      }
+      },
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=3",
+      "actual_source_retrieved_at": "2026-12-20T21:53:47+09:00"
     },
     "20261220-R04": {
       "race_id": "20261220-R04",
@@ -18398,9 +18497,20 @@
       "prediction_saved_at": "2026-12-20T06:51:46.300109+09:00",
       "prediction_status": "saved",
       "attempts": [],
-      "actual_moisture": null,
+      "actual_moisture": 2.3,
       "actual_observed_at": null,
-      "actual_history": [],
+      "actual_history": [
+        {
+          "actual_moisture": 2.3,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=4",
+          "source_retrieved_at": "2026-12-20T21:53:48+09:00",
+          "appended_at": "2026-12-20T21:54:05.431959+09:00",
+          "source_record_sha256": "c8e7315e0215457d6db5c8df2b8a4283800ff29be647b6a3723302f97ee576b7",
+          "revision": 1
+        }
+      ],
       "forecast_key": "5f73c1ed6d9a7ed45c81def126a82c167998612349aa9a8e937e28a816509768",
       "forecast_retrieved_at": "2026-12-20T06:51:46.299999+09:00",
       "forecast_run_issued_at": null,
@@ -18447,16 +18557,48 @@
           "stage1_source": "v1_formula",
           "method": "v1_formula"
         },
-        "stage2": null,
+        "stage2": {
+          "status": "saved",
+          "value": 2.3,
+          "raw": 2.3,
+          "shift": 0.25524,
+          "saved_at": "2026-12-20T14:00:32.116968+09:00",
+          "anchor": {
+            "race_id": "20261220-R01",
+            "actual": 2.3,
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f20&k_babaCode=3",
+            "retrieved_at": "2026-12-20T14:00:32.115919+09:00",
+            "http_date": "Sun, 20 Dec 2026 05:00:25 GMT",
+            "response_sha256": "3d4368cc9b64f5f1e27bb814a030e950abb7e6bb4240f566057be0bde15b46f1",
+            "stage1_raw_R1": 2.04476,
+            "visible_moisture_by_race": {
+              "1": 2.3,
+              "2": 2.3,
+              "3": 2.3,
+              "4": 2.3,
+              "5": 2.3,
+              "6": 2.3,
+              "7": 2.3,
+              "8": 2.3,
+              "9": 2.3,
+              "10": 2.3,
+              "11": 2.3,
+              "12": 2.3
+            }
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "switch_changed_vs_stage1": false
+        },
         "attempts": [],
         "stage1_status": "saved_fallback_v1",
         "effective": {
-          "value": 2.0,
-          "stage": "stage1_v1_fallback",
-          "fallback": true,
-          "fallback_reason": null
+          "value": 2.3,
+          "stage": "stage2",
+          "fallback": false
         }
-      }
+      },
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=4",
+      "actual_source_retrieved_at": "2026-12-20T21:53:48+09:00"
     },
     "20261220-R05": {
       "race_id": "20261220-R05",
@@ -18468,9 +18610,20 @@
       "prediction_saved_at": "2026-12-20T06:51:46.300109+09:00",
       "prediction_status": "saved",
       "attempts": [],
-      "actual_moisture": null,
+      "actual_moisture": 2.3,
       "actual_observed_at": null,
-      "actual_history": [],
+      "actual_history": [
+        {
+          "actual_moisture": 2.3,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=5",
+          "source_retrieved_at": "2026-12-20T21:53:49+09:00",
+          "appended_at": "2026-12-20T21:54:05.431959+09:00",
+          "source_record_sha256": "7e3f74af340f458349bd0dfccfb80818c8268be7651b9fb61e3f176131b0d746",
+          "revision": 1
+        }
+      ],
       "forecast_key": "5f73c1ed6d9a7ed45c81def126a82c167998612349aa9a8e937e28a816509768",
       "forecast_retrieved_at": "2026-12-20T06:51:46.299999+09:00",
       "forecast_run_issued_at": null,
@@ -18517,16 +18670,48 @@
           "stage1_source": "v1_formula",
           "method": "v1_formula"
         },
-        "stage2": null,
+        "stage2": {
+          "status": "saved",
+          "value": 2.3,
+          "raw": 2.3,
+          "shift": 0.25524,
+          "saved_at": "2026-12-20T14:00:32.116968+09:00",
+          "anchor": {
+            "race_id": "20261220-R01",
+            "actual": 2.3,
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f20&k_babaCode=3",
+            "retrieved_at": "2026-12-20T14:00:32.115919+09:00",
+            "http_date": "Sun, 20 Dec 2026 05:00:25 GMT",
+            "response_sha256": "3d4368cc9b64f5f1e27bb814a030e950abb7e6bb4240f566057be0bde15b46f1",
+            "stage1_raw_R1": 2.04476,
+            "visible_moisture_by_race": {
+              "1": 2.3,
+              "2": 2.3,
+              "3": 2.3,
+              "4": 2.3,
+              "5": 2.3,
+              "6": 2.3,
+              "7": 2.3,
+              "8": 2.3,
+              "9": 2.3,
+              "10": 2.3,
+              "11": 2.3,
+              "12": 2.3
+            }
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "switch_changed_vs_stage1": false
+        },
         "attempts": [],
         "stage1_status": "saved_fallback_v1",
         "effective": {
-          "value": 2.0,
-          "stage": "stage1_v1_fallback",
-          "fallback": true,
-          "fallback_reason": null
+          "value": 2.3,
+          "stage": "stage2",
+          "fallback": false
         }
-      }
+      },
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=5",
+      "actual_source_retrieved_at": "2026-12-20T21:53:49+09:00"
     },
     "20261220-R06": {
       "race_id": "20261220-R06",
@@ -18538,9 +18723,20 @@
       "prediction_saved_at": "2026-12-20T06:51:46.300109+09:00",
       "prediction_status": "saved",
       "attempts": [],
-      "actual_moisture": null,
+      "actual_moisture": 2.3,
       "actual_observed_at": null,
-      "actual_history": [],
+      "actual_history": [
+        {
+          "actual_moisture": 2.3,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=6",
+          "source_retrieved_at": "2026-12-20T21:53:50+09:00",
+          "appended_at": "2026-12-20T21:54:05.431959+09:00",
+          "source_record_sha256": "72861598a3d957db2975f81919991996d4991fa0bade8984b53000a82a9a9842",
+          "revision": 1
+        }
+      ],
       "forecast_key": "5f73c1ed6d9a7ed45c81def126a82c167998612349aa9a8e937e28a816509768",
       "forecast_retrieved_at": "2026-12-20T06:51:46.299999+09:00",
       "forecast_run_issued_at": null,
@@ -18587,16 +18783,48 @@
           "stage1_source": "v1_formula",
           "method": "v1_formula"
         },
-        "stage2": null,
+        "stage2": {
+          "status": "saved",
+          "value": 2.3,
+          "raw": 2.3,
+          "shift": 0.25524,
+          "saved_at": "2026-12-20T14:00:32.116968+09:00",
+          "anchor": {
+            "race_id": "20261220-R01",
+            "actual": 2.3,
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f20&k_babaCode=3",
+            "retrieved_at": "2026-12-20T14:00:32.115919+09:00",
+            "http_date": "Sun, 20 Dec 2026 05:00:25 GMT",
+            "response_sha256": "3d4368cc9b64f5f1e27bb814a030e950abb7e6bb4240f566057be0bde15b46f1",
+            "stage1_raw_R1": 2.04476,
+            "visible_moisture_by_race": {
+              "1": 2.3,
+              "2": 2.3,
+              "3": 2.3,
+              "4": 2.3,
+              "5": 2.3,
+              "6": 2.3,
+              "7": 2.3,
+              "8": 2.3,
+              "9": 2.3,
+              "10": 2.3,
+              "11": 2.3,
+              "12": 2.3
+            }
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "switch_changed_vs_stage1": false
+        },
         "attempts": [],
         "stage1_status": "saved_fallback_v1",
         "effective": {
-          "value": 2.0,
-          "stage": "stage1_v1_fallback",
-          "fallback": true,
-          "fallback_reason": null
+          "value": 2.3,
+          "stage": "stage2",
+          "fallback": false
         }
-      }
+      },
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=6",
+      "actual_source_retrieved_at": "2026-12-20T21:53:50+09:00"
     },
     "20261220-R07": {
       "race_id": "20261220-R07",
@@ -18608,9 +18836,20 @@
       "prediction_saved_at": "2026-12-20T06:51:46.300109+09:00",
       "prediction_status": "saved",
       "attempts": [],
-      "actual_moisture": null,
+      "actual_moisture": 2.2,
       "actual_observed_at": null,
-      "actual_history": [],
+      "actual_history": [
+        {
+          "actual_moisture": 2.2,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=7",
+          "source_retrieved_at": "2026-12-20T21:53:51+09:00",
+          "appended_at": "2026-12-20T21:54:05.431959+09:00",
+          "source_record_sha256": "24d8e3a325be5545c142d6dfde3a2948b4e1e456613570c0cf15fdf83e579f48",
+          "revision": 1
+        }
+      ],
       "forecast_key": "5f73c1ed6d9a7ed45c81def126a82c167998612349aa9a8e937e28a816509768",
       "forecast_retrieved_at": "2026-12-20T06:51:46.299999+09:00",
       "forecast_run_issued_at": null,
@@ -18657,16 +18896,48 @@
           "stage1_source": "v1_formula",
           "method": "v1_formula"
         },
-        "stage2": null,
+        "stage2": {
+          "status": "saved",
+          "value": 2.3,
+          "raw": 2.3,
+          "shift": 0.25524,
+          "saved_at": "2026-12-20T14:00:32.116968+09:00",
+          "anchor": {
+            "race_id": "20261220-R01",
+            "actual": 2.3,
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f20&k_babaCode=3",
+            "retrieved_at": "2026-12-20T14:00:32.115919+09:00",
+            "http_date": "Sun, 20 Dec 2026 05:00:25 GMT",
+            "response_sha256": "3d4368cc9b64f5f1e27bb814a030e950abb7e6bb4240f566057be0bde15b46f1",
+            "stage1_raw_R1": 2.04476,
+            "visible_moisture_by_race": {
+              "1": 2.3,
+              "2": 2.3,
+              "3": 2.3,
+              "4": 2.3,
+              "5": 2.3,
+              "6": 2.3,
+              "7": 2.3,
+              "8": 2.3,
+              "9": 2.3,
+              "10": 2.3,
+              "11": 2.3,
+              "12": 2.3
+            }
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "switch_changed_vs_stage1": false
+        },
         "attempts": [],
         "stage1_status": "saved_fallback_v1",
         "effective": {
-          "value": 2.0,
-          "stage": "stage1_v1_fallback",
-          "fallback": true,
-          "fallback_reason": null
+          "value": 2.3,
+          "stage": "stage2",
+          "fallback": false
         }
-      }
+      },
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=7",
+      "actual_source_retrieved_at": "2026-12-20T21:53:51+09:00"
     },
     "20261220-R08": {
       "race_id": "20261220-R08",
@@ -18678,9 +18949,20 @@
       "prediction_saved_at": "2026-12-20T06:51:46.300109+09:00",
       "prediction_status": "saved",
       "attempts": [],
-      "actual_moisture": null,
+      "actual_moisture": 2.2,
       "actual_observed_at": null,
-      "actual_history": [],
+      "actual_history": [
+        {
+          "actual_moisture": 2.2,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=8",
+          "source_retrieved_at": "2026-12-20T21:53:52+09:00",
+          "appended_at": "2026-12-20T21:54:05.431959+09:00",
+          "source_record_sha256": "c8924c0011d8f6e679650abd94010f3a43256eb9a6e5e345b936622939f3b4d8",
+          "revision": 1
+        }
+      ],
       "forecast_key": "5f73c1ed6d9a7ed45c81def126a82c167998612349aa9a8e937e28a816509768",
       "forecast_retrieved_at": "2026-12-20T06:51:46.299999+09:00",
       "forecast_run_issued_at": null,
@@ -18727,16 +19009,48 @@
           "stage1_source": "v1_formula",
           "method": "v1_formula"
         },
-        "stage2": null,
+        "stage2": {
+          "status": "saved",
+          "value": 2.3,
+          "raw": 2.3,
+          "shift": 0.25524,
+          "saved_at": "2026-12-20T14:00:32.116968+09:00",
+          "anchor": {
+            "race_id": "20261220-R01",
+            "actual": 2.3,
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f20&k_babaCode=3",
+            "retrieved_at": "2026-12-20T14:00:32.115919+09:00",
+            "http_date": "Sun, 20 Dec 2026 05:00:25 GMT",
+            "response_sha256": "3d4368cc9b64f5f1e27bb814a030e950abb7e6bb4240f566057be0bde15b46f1",
+            "stage1_raw_R1": 2.04476,
+            "visible_moisture_by_race": {
+              "1": 2.3,
+              "2": 2.3,
+              "3": 2.3,
+              "4": 2.3,
+              "5": 2.3,
+              "6": 2.3,
+              "7": 2.3,
+              "8": 2.3,
+              "9": 2.3,
+              "10": 2.3,
+              "11": 2.3,
+              "12": 2.3
+            }
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "switch_changed_vs_stage1": false
+        },
         "attempts": [],
         "stage1_status": "saved_fallback_v1",
         "effective": {
-          "value": 2.0,
-          "stage": "stage1_v1_fallback",
-          "fallback": true,
-          "fallback_reason": null
+          "value": 2.3,
+          "stage": "stage2",
+          "fallback": false
         }
-      }
+      },
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=8",
+      "actual_source_retrieved_at": "2026-12-20T21:53:52+09:00"
     },
     "20261220-R09": {
       "race_id": "20261220-R09",
@@ -18748,9 +19062,20 @@
       "prediction_saved_at": "2026-12-20T06:51:46.300109+09:00",
       "prediction_status": "saved",
       "attempts": [],
-      "actual_moisture": null,
+      "actual_moisture": 2.2,
       "actual_observed_at": null,
-      "actual_history": [],
+      "actual_history": [
+        {
+          "actual_moisture": 2.2,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=9",
+          "source_retrieved_at": "2026-12-20T21:53:53+09:00",
+          "appended_at": "2026-12-20T21:54:05.431959+09:00",
+          "source_record_sha256": "071998d757d2bca37b304e7b9c4880c9875cd1d51916943752315737aaf345e3",
+          "revision": 1
+        }
+      ],
       "forecast_key": "5f73c1ed6d9a7ed45c81def126a82c167998612349aa9a8e937e28a816509768",
       "forecast_retrieved_at": "2026-12-20T06:51:46.299999+09:00",
       "forecast_run_issued_at": null,
@@ -18797,16 +19122,48 @@
           "stage1_source": "v1_formula",
           "method": "v1_formula"
         },
-        "stage2": null,
+        "stage2": {
+          "status": "saved",
+          "value": 2.3,
+          "raw": 2.3,
+          "shift": 0.25524,
+          "saved_at": "2026-12-20T14:00:32.116968+09:00",
+          "anchor": {
+            "race_id": "20261220-R01",
+            "actual": 2.3,
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f20&k_babaCode=3",
+            "retrieved_at": "2026-12-20T14:00:32.115919+09:00",
+            "http_date": "Sun, 20 Dec 2026 05:00:25 GMT",
+            "response_sha256": "3d4368cc9b64f5f1e27bb814a030e950abb7e6bb4240f566057be0bde15b46f1",
+            "stage1_raw_R1": 2.04476,
+            "visible_moisture_by_race": {
+              "1": 2.3,
+              "2": 2.3,
+              "3": 2.3,
+              "4": 2.3,
+              "5": 2.3,
+              "6": 2.3,
+              "7": 2.3,
+              "8": 2.3,
+              "9": 2.3,
+              "10": 2.3,
+              "11": 2.3,
+              "12": 2.3
+            }
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "switch_changed_vs_stage1": false
+        },
         "attempts": [],
         "stage1_status": "saved_fallback_v1",
         "effective": {
-          "value": 2.0,
-          "stage": "stage1_v1_fallback",
-          "fallback": true,
-          "fallback_reason": null
+          "value": 2.3,
+          "stage": "stage2",
+          "fallback": false
         }
-      }
+      },
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=9",
+      "actual_source_retrieved_at": "2026-12-20T21:53:53+09:00"
     },
     "20261220-R10": {
       "race_id": "20261220-R10",
@@ -18818,9 +19175,20 @@
       "prediction_saved_at": "2026-12-20T06:51:46.300109+09:00",
       "prediction_status": "saved",
       "attempts": [],
-      "actual_moisture": null,
+      "actual_moisture": 2.2,
       "actual_observed_at": null,
-      "actual_history": [],
+      "actual_history": [
+        {
+          "actual_moisture": 2.2,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=10",
+          "source_retrieved_at": "2026-12-20T21:53:54+09:00",
+          "appended_at": "2026-12-20T21:54:05.431959+09:00",
+          "source_record_sha256": "b58b040669717c46998a02bc32d977ed8cc044a1ddcb617afd3325050545853c",
+          "revision": 1
+        }
+      ],
       "forecast_key": "5f73c1ed6d9a7ed45c81def126a82c167998612349aa9a8e937e28a816509768",
       "forecast_retrieved_at": "2026-12-20T06:51:46.299999+09:00",
       "forecast_run_issued_at": null,
@@ -18867,16 +19235,48 @@
           "stage1_source": "v1_formula",
           "method": "v1_formula"
         },
-        "stage2": null,
+        "stage2": {
+          "status": "saved",
+          "value": 2.3,
+          "raw": 2.3,
+          "shift": 0.25524,
+          "saved_at": "2026-12-20T14:00:32.116968+09:00",
+          "anchor": {
+            "race_id": "20261220-R01",
+            "actual": 2.3,
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f20&k_babaCode=3",
+            "retrieved_at": "2026-12-20T14:00:32.115919+09:00",
+            "http_date": "Sun, 20 Dec 2026 05:00:25 GMT",
+            "response_sha256": "3d4368cc9b64f5f1e27bb814a030e950abb7e6bb4240f566057be0bde15b46f1",
+            "stage1_raw_R1": 2.04476,
+            "visible_moisture_by_race": {
+              "1": 2.3,
+              "2": 2.3,
+              "3": 2.3,
+              "4": 2.3,
+              "5": 2.3,
+              "6": 2.3,
+              "7": 2.3,
+              "8": 2.3,
+              "9": 2.3,
+              "10": 2.3,
+              "11": 2.3,
+              "12": 2.3
+            }
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "switch_changed_vs_stage1": false
+        },
         "attempts": [],
         "stage1_status": "saved_fallback_v1",
         "effective": {
-          "value": 2.0,
-          "stage": "stage1_v1_fallback",
-          "fallback": true,
-          "fallback_reason": null
+          "value": 2.3,
+          "stage": "stage2",
+          "fallback": false
         }
-      }
+      },
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=10",
+      "actual_source_retrieved_at": "2026-12-20T21:53:54+09:00"
     },
     "20261220-R11": {
       "race_id": "20261220-R11",
@@ -18888,9 +19288,20 @@
       "prediction_saved_at": "2026-12-20T06:51:46.300109+09:00",
       "prediction_status": "saved",
       "attempts": [],
-      "actual_moisture": null,
+      "actual_moisture": 2.2,
       "actual_observed_at": null,
-      "actual_history": [],
+      "actual_history": [
+        {
+          "actual_moisture": 2.2,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=11",
+          "source_retrieved_at": "2026-12-20T21:53:56+09:00",
+          "appended_at": "2026-12-20T21:54:05.431959+09:00",
+          "source_record_sha256": "5c9a8c0d0e925980d1ab32a392f5d015e0a8cc0bc3b07c4c3b3d4b55a9752da4",
+          "revision": 1
+        }
+      ],
       "forecast_key": "5f73c1ed6d9a7ed45c81def126a82c167998612349aa9a8e937e28a816509768",
       "forecast_retrieved_at": "2026-12-20T06:51:46.299999+09:00",
       "forecast_run_issued_at": null,
@@ -18937,16 +19348,48 @@
           "stage1_source": "v1_formula",
           "method": "v1_formula"
         },
-        "stage2": null,
+        "stage2": {
+          "status": "saved",
+          "value": 2.3,
+          "raw": 2.3,
+          "shift": 0.25524,
+          "saved_at": "2026-12-20T14:00:32.116968+09:00",
+          "anchor": {
+            "race_id": "20261220-R01",
+            "actual": 2.3,
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f20&k_babaCode=3",
+            "retrieved_at": "2026-12-20T14:00:32.115919+09:00",
+            "http_date": "Sun, 20 Dec 2026 05:00:25 GMT",
+            "response_sha256": "3d4368cc9b64f5f1e27bb814a030e950abb7e6bb4240f566057be0bde15b46f1",
+            "stage1_raw_R1": 2.04476,
+            "visible_moisture_by_race": {
+              "1": 2.3,
+              "2": 2.3,
+              "3": 2.3,
+              "4": 2.3,
+              "5": 2.3,
+              "6": 2.3,
+              "7": 2.3,
+              "8": 2.3,
+              "9": 2.3,
+              "10": 2.3,
+              "11": 2.3,
+              "12": 2.3
+            }
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "switch_changed_vs_stage1": false
+        },
         "attempts": [],
         "stage1_status": "saved_fallback_v1",
         "effective": {
-          "value": 2.0,
-          "stage": "stage1_v1_fallback",
-          "fallback": true,
-          "fallback_reason": null
+          "value": 2.3,
+          "stage": "stage2",
+          "fallback": false
         }
-      }
+      },
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=11",
+      "actual_source_retrieved_at": "2026-12-20T21:53:56+09:00"
     },
     "20261220-R12": {
       "race_id": "20261220-R12",
@@ -18958,9 +19401,20 @@
       "prediction_saved_at": "2026-12-20T06:51:46.300109+09:00",
       "prediction_status": "saved",
       "attempts": [],
-      "actual_moisture": null,
+      "actual_moisture": 2.2,
       "actual_observed_at": null,
-      "actual_history": [],
+      "actual_history": [
+        {
+          "actual_moisture": 2.2,
+          "actual_observed_at": null,
+          "observed_at_status": "Not provided by official result; race start is NOT observation time",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=12",
+          "source_retrieved_at": "2026-12-20T21:53:57+09:00",
+          "appended_at": "2026-12-20T21:54:05.431959+09:00",
+          "source_record_sha256": "651fc3493b12292dfcf5542348e363182a324db0046b328244a65a7c1a69a9ef",
+          "revision": 1
+        }
+      ],
       "forecast_key": "5f73c1ed6d9a7ed45c81def126a82c167998612349aa9a8e937e28a816509768",
       "forecast_retrieved_at": "2026-12-20T06:51:46.299999+09:00",
       "forecast_run_issued_at": null,
@@ -19007,24 +19461,56 @@
           "stage1_source": "v1_formula",
           "method": "v1_formula"
         },
-        "stage2": null,
+        "stage2": {
+          "status": "saved",
+          "value": 2.3,
+          "raw": 2.3,
+          "shift": 0.25524,
+          "saved_at": "2026-12-20T14:00:32.116968+09:00",
+          "anchor": {
+            "race_id": "20261220-R01",
+            "actual": 2.3,
+            "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f20&k_babaCode=3",
+            "retrieved_at": "2026-12-20T14:00:32.115919+09:00",
+            "http_date": "Sun, 20 Dec 2026 05:00:25 GMT",
+            "response_sha256": "3d4368cc9b64f5f1e27bb814a030e950abb7e6bb4240f566057be0bde15b46f1",
+            "stage1_raw_R1": 2.04476,
+            "visible_moisture_by_race": {
+              "1": 2.3,
+              "2": 2.3,
+              "3": 2.3,
+              "4": 2.3,
+              "5": 2.3,
+              "6": 2.3,
+              "7": 2.3,
+              "8": 2.3,
+              "9": 2.3,
+              "10": 2.3,
+              "11": 2.3,
+              "12": 2.3
+            }
+          },
+          "model_version": "moisture-v2-m7-20261117",
+          "switch_changed_vs_stage1": false
+        },
         "attempts": [],
         "stage1_status": "saved_fallback_v1",
         "effective": {
-          "value": 2.0,
-          "stage": "stage1_v1_fallback",
-          "fallback": true,
-          "fallback_reason": null
+          "value": 2.3,
+          "stage": "stage2",
+          "fallback": false
         }
-      }
+      },
+      "actual_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f20&k_babaCode=3&k_raceNo=12",
+      "actual_source_retrieved_at": "2026-12-20T21:53:57+09:00"
     }
   },
   "metrics": {
-    "n": 161,
+    "n": 173,
     "unit": "percentage point",
-    "mae": 0.604968944099379,
-    "rmse": 0.6868778947062024,
-    "bias_prediction_minus_actual": -0.33167701863354043
+    "mae": 0.5803468208092486,
+    "rmse": 0.6660208818264648,
+    "bias_prediction_minus_actual": -0.3260115606936417
   },
   "v2_models": {
     "moisture-v2-m7-20261117": {
@@ -19041,21 +19527,21 @@
   "metrics_v2": {
     "unit": "percentage point",
     "effective": {
-      "n": 108,
-      "mae": 0.09444444444444444,
-      "bias_prediction_minus_actual": -0.06481481481481485,
+      "n": 120,
+      "mae": 0.09249999999999999,
+      "bias_prediction_minus_actual": -0.055833333333333374,
       "switch_miscls": 0.0
     },
     "stage1_only_rows": {
-      "n": 9,
-      "mae": 0.27777777777777773,
-      "bias_prediction_minus_actual": -0.12222222222222223,
+      "n": 10,
+      "mae": 0.2799999999999999,
+      "bias_prediction_minus_actual": -0.13999999999999999,
       "switch_miscls": 0.0
     },
     "stage2_rows": {
-      "n": 99,
-      "mae": 0.07777777777777778,
-      "bias_prediction_minus_actual": -0.059595959595959626,
+      "n": 110,
+      "mae": 0.07545454545454543,
+      "bias_prediction_minus_actual": -0.04818181818181823,
       "switch_miscls": 0.0
     }
   }
