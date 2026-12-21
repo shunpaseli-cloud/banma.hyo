@@ -1,8 +1,8 @@
 {
  "meta": {
-  "version": "pred-20261220T204124JST-0557f7fed39e",
-  "generated_at_asia_tokyo": "2026-12-20T20:41:24+09:00",
-  "snapshot_saved_at": "2026-12-20T20:41:24+09:00",
+  "version": "pred-20261221T121345JST-95fa47026efe",
+  "generated_at_asia_tokyo": "2026-12-21T12:13:45+09:00",
+  "snapshot_saved_at": "2026-12-21T12:13:45+09:00",
   "config": "plus_hjz BOX123 pf≥0.65 k=0.05",
   "timezone": "Asia/Tokyo",
   "source_races_sha256": "6d9849831014992f1ae9ccd8e000e61f1859e3659fb02f2b76dddfdc39559b4f",
@@ -281,8 +281,8 @@
    "scope": "4歳以上だけのレースの3頭BOX候補のみ。3歳以下・混合・発効日前は29特徴BOXのまま。点数・見送り・自信度は不変。",
    "saved_rows": "既存保存行は再生成せず不変（snapshot_versionのみ更新）。"
   },
-  "previous_snapshot_version": "pred-20261220T122957JST-ae92190378c9",
-  "append_note": "2026-11-21・2026-11-22の予想を現行本番方式で追加。2026-11-06〜08・11-15〜16の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/21 1R 9番ストロングモモは出走取消のため計算から除外。history_gap判定には11/14〜16の公式出走表を使用。 2026-11-20T21:22:25+09:00 重賞方式(graded5_age4)を 2026-11-22 11R ドリームエイジカップに適用（履歴は重賞パス専用に11/16まで更新）。他の行は不変。 2026-11-22T10:24:02+09:00 2026-11-23帯広12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜22の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/23 11R知床賞はオープン（非BG）のため graded5 不適用。取消なし。 2026-11-27T07:27:29+09:00 2026-11-28帯広12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜23の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/28 11R五稜郭特別はA2混合（非BG）のため graded5 不適用。9–11Rは history_gap で29特徴。取消なし。 2026-11-29T11:53:45+09:00 2026-11-29・11-30帯広各12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜23・11-28の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。水分は公式実測なし・v2 stage1（11/28 12R実測3.4%持ち越し）。11/29 11RばんえいオークスはBG1・全頭3歳牝のため graded5_age4 不適用（29特徴）。11/30 11Rは history_gap なしで card_score_age4。取消なし。 2026-12-04T10:03:53+09:00 2026-12-04帯広12R（第18回1日目）の予想を新モデル（3歳以下 +9案 y-signals-p9-v1、4歳以上平場 age4-elo-r5-v1）で追加。11/30以前の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11R レディースカップは準重賞（BG非該当）のため4歳以上平場扱い。9–11R Elo相対、他は3歳以下を含むため+9案。取消なし。 2026-12-04T10:10:41+09:00 2026-12-05 12R prestart (new models +9案/AGE4_ELO) appended; existing 144 rows unchanged (reproduced identically by the same code). 2026-12-06T04:14:22+09:00 12/6 12R prestart predictions appended with v2 stage1 moisture; existing 156 rows unchanged. 2026-12-06T12:50:26+09:00 2026-12-06T12:50:23+09:00 帯広4R 2番オシマダイヤ出走取消（NAR変更情報）のため、2026-12-06 4Rのみ同一本番方式で再予想（BOX 10番ガッツデー-2番オシマダイヤ-4番スピードシンデレラ → 10番ガッツデー-4番スピードシンデレラ-5番ディーエフアレス）。他の167行は再生成せず不変（snapshot_versionのみ更新）。元の版 pred-20261206T041422JST-d3888d03fcc5 は prediction-history に保存済み。learned_model.json 不変。 2026-12-13T06:08:03+09:00 Add 12/13-14 prestart predictions (24R) with current production (+9案 P9 ≤3歳 / AGE4_ELO + class_up official_pre_race ≥4歳平場 / graded5 重賞); moisture v2 stage1 for 12/13, v1 for 12/14 2026-12-13T06:16:30+09:00 age4-classup-wet-v2-prevday（前日帯 w0.25）採用に伴い 12/13–14 の 7R のみ再予想（20261213-R09, 20261213-R10, 20261213-R11, 20261213-R12, 20261214-R09, 20261214-R11, 20261214-R12）。他の行は再生成せず不変（snapshot_versionのみ更新）。朝の版 pred-20261213T060803JST-95a423ef96f5 は prediction-history に保存済み。気象入力は朝の版と同じ取得レスポンス（raw_sha256 bc9852fcf54e349aef5ac64217b28c73f4427ab1f4f1c060303ee040c519c75c）。learned_model*.json 不変。 2026-12-13T22:01:13+09:00 12/14 前日帯確定（yhat=2.136, 雨帯, v3-prevday-tiered w0.25）に伴い 12/13–14 の 3R のみ再予想（20261214-R09, 20261214-R11, 20261214-R12）。他の行は再生成せず不変（snapshot_versionのみ更新）。朝の版 pred-20261213T061630JST-5ecb44eab312 は prediction-history に保存済み。気象入力は朝の版と同じ取得レスポンス（raw_sha256 bc9852fcf54e349aef5ac64217b28c73f4427ab1f4f1c060303ee040c519c75c）。learned_model*.json 不変。 2026-12-20T04:22:57+09:00 12/20-21 発走前予想 24R を追加（現行本番 SEL_PICK）。12/19 は発走前保存が無いため事後生成として posthoc/posthoc_2026-12-19.json に別保存。既存 192 行は再生成せず不変（snapshot_version のみ更新）。 2026-12-20T06:49:37+09:00 ≥4歳Elo履歴を2026-12-19まで更新（12/04-06, 12/12-14, 12/19の確定84R反映: card_history_age4_elo_r20261219.json / elo_age4_r20261219.json）し、12/20-21発走前予想24Rを再生成。≥4歳平場11R（12/20 7R, 12/21 4R）でage4_elo_history_gapフォールバックが0件となりSEL_PICK（age4-elo-r5-h50-v1-winter）が有効化（全11RでBOX更新、≤3歳および12/21 12R重賞は不変）。既存保存行（〜12/14）および12/19事後生成・確定結果は不変。 2026-12-20T12:29:57+09:00 ≤3歳向け履歴を2026-12-19まで復旧（results_from_pdf.json: 2026-11-01 R11〜2026-12-19 R12 の242R追加, y_signals_history.json: through 2026-12-19, past/races_1775〜1793.json: 2026-11-06〜12-19の出走表追加）し、12/20-21発走前予想24Rを再生成（≤3歳12RでBOX更新、≥4歳平場11RはBOX不変だが29特徴軸のpast_form変化により推奨/見送りが変わるRあり、12/21 12R重賞はBOX不変）。履歴は2026-12-19まで（12/20当日の結果・オッズ・人気は不使用）。既存保存行（〜12/14）および12/19事後生成・確定結果は不変（snapshot_versionのみ更新）。前版 pred-20261220T064937JST-a24ce6764b09 は prediction-history に保存済み。learned_model*.json 不変。 2026-12-20T20:41:24+09:00 2026-12-20確定12Rを履歴へ反映（results_from_pdf.json +12R, y_signals_history.json through 2026-12-20, past/races_1794.json, ≥4歳 Elo/card履歴 r20261220: history_through 2026-12-20）し、12/21前日帯（L=2.2 12/20 R12公式実測, P0=0.0mm, yhat=1.84472, rain）を保存して 12/21 発走前予想12Rのみ再生成。BOX変更は10Rのみ（4-8-5 → 8-4-3、前日帯による class_up 補正）、推奨変更なし。12/21出走馬に12/20出走馬はおらず、履歴・Elo更新単独ではBOX不変。12/20以前の保存行・確定結果は完全不変（snapshot_version も据え置き）。前版 pred-20261220T122957JST-ae92190378c9 は prediction-history に保存。learned_model*.json 不変。",
+  "previous_snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+  "append_note": "2026-11-21・2026-11-22の予想を現行本番方式で追加。2026-11-06〜08・11-15〜16の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/21 1R 9番ストロングモモは出走取消のため計算から除外。history_gap判定には11/14〜16の公式出走表を使用。 2026-11-20T21:22:25+09:00 重賞方式(graded5_age4)を 2026-11-22 11R ドリームエイジカップに適用（履歴は重賞パス専用に11/16まで更新）。他の行は不変。 2026-11-22T10:24:02+09:00 2026-11-23帯広12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜22の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/23 11R知床賞はオープン（非BG）のため graded5 不適用。取消なし。 2026-11-27T07:27:29+09:00 2026-11-28帯広12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜23の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11/28 11R五稜郭特別はA2混合（非BG）のため graded5 不適用。9–11Rは history_gap で29特徴。取消なし。 2026-11-29T11:53:45+09:00 2026-11-29・11-30帯広各12Rの予想を現行本番方式で追加。2026-11-06〜08・11-15〜16・11-21〜23・11-28の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。水分は公式実測なし・v2 stage1（11/28 12R実測3.4%持ち越し）。11/29 11RばんえいオークスはBG1・全頭3歳牝のため graded5_age4 不適用（29特徴）。11/30 11Rは history_gap なしで card_score_age4。取消なし。 2026-12-04T10:03:53+09:00 2026-12-04帯広12R（第18回1日目）の予想を新モデル（3歳以下 +9案 y-signals-p9-v1、4歳以上平場 age4-elo-r5-v1）で追加。11/30以前の既存行は再生成せず不変（snapshot_versionのみ更新）。learned_model.json 不変。11R レディースカップは準重賞（BG非該当）のため4歳以上平場扱い。9–11R Elo相対、他は3歳以下を含むため+9案。取消なし。 2026-12-04T10:10:41+09:00 2026-12-05 12R prestart (new models +9案/AGE4_ELO) appended; existing 144 rows unchanged (reproduced identically by the same code). 2026-12-06T04:14:22+09:00 12/6 12R prestart predictions appended with v2 stage1 moisture; existing 156 rows unchanged. 2026-12-06T12:50:26+09:00 2026-12-06T12:50:23+09:00 帯広4R 2番オシマダイヤ出走取消（NAR変更情報）のため、2026-12-06 4Rのみ同一本番方式で再予想（BOX 10番ガッツデー-2番オシマダイヤ-4番スピードシンデレラ → 10番ガッツデー-4番スピードシンデレラ-5番ディーエフアレス）。他の167行は再生成せず不変（snapshot_versionのみ更新）。元の版 pred-20261206T041422JST-d3888d03fcc5 は prediction-history に保存済み。learned_model.json 不変。 2026-12-13T06:08:03+09:00 Add 12/13-14 prestart predictions (24R) with current production (+9案 P9 ≤3歳 / AGE4_ELO + class_up official_pre_race ≥4歳平場 / graded5 重賞); moisture v2 stage1 for 12/13, v1 for 12/14 2026-12-13T06:16:30+09:00 age4-classup-wet-v2-prevday（前日帯 w0.25）採用に伴い 12/13–14 の 7R のみ再予想（20261213-R09, 20261213-R10, 20261213-R11, 20261213-R12, 20261214-R09, 20261214-R11, 20261214-R12）。他の行は再生成せず不変（snapshot_versionのみ更新）。朝の版 pred-20261213T060803JST-95a423ef96f5 は prediction-history に保存済み。気象入力は朝の版と同じ取得レスポンス（raw_sha256 bc9852fcf54e349aef5ac64217b28c73f4427ab1f4f1c060303ee040c519c75c）。learned_model*.json 不変。 2026-12-13T22:01:13+09:00 12/14 前日帯確定（yhat=2.136, 雨帯, v3-prevday-tiered w0.25）に伴い 12/13–14 の 3R のみ再予想（20261214-R09, 20261214-R11, 20261214-R12）。他の行は再生成せず不変（snapshot_versionのみ更新）。朝の版 pred-20261213T061630JST-5ecb44eab312 は prediction-history に保存済み。気象入力は朝の版と同じ取得レスポンス（raw_sha256 bc9852fcf54e349aef5ac64217b28c73f4427ab1f4f1c060303ee040c519c75c）。learned_model*.json 不変。 2026-12-20T04:22:57+09:00 12/20-21 発走前予想 24R を追加（現行本番 SEL_PICK）。12/19 は発走前保存が無いため事後生成として posthoc/posthoc_2026-12-19.json に別保存。既存 192 行は再生成せず不変（snapshot_version のみ更新）。 2026-12-20T06:49:37+09:00 ≥4歳Elo履歴を2026-12-19まで更新（12/04-06, 12/12-14, 12/19の確定84R反映: card_history_age4_elo_r20261219.json / elo_age4_r20261219.json）し、12/20-21発走前予想24Rを再生成。≥4歳平場11R（12/20 7R, 12/21 4R）でage4_elo_history_gapフォールバックが0件となりSEL_PICK（age4-elo-r5-h50-v1-winter）が有効化（全11RでBOX更新、≤3歳および12/21 12R重賞は不変）。既存保存行（〜12/14）および12/19事後生成・確定結果は不変。 2026-12-20T12:29:57+09:00 ≤3歳向け履歴を2026-12-19まで復旧（results_from_pdf.json: 2026-11-01 R11〜2026-12-19 R12 の242R追加, y_signals_history.json: through 2026-12-19, past/races_1775〜1793.json: 2026-11-06〜12-19の出走表追加）し、12/20-21発走前予想24Rを再生成（≤3歳12RでBOX更新、≥4歳平場11RはBOX不変だが29特徴軸のpast_form変化により推奨/見送りが変わるRあり、12/21 12R重賞はBOX不変）。履歴は2026-12-19まで（12/20当日の結果・オッズ・人気は不使用）。既存保存行（〜12/14）および12/19事後生成・確定結果は不変（snapshot_versionのみ更新）。前版 pred-20261220T064937JST-a24ce6764b09 は prediction-history に保存済み。learned_model*.json 不変。 2026-12-20T20:41:24+09:00 2026-12-20確定12Rを履歴へ反映（results_from_pdf.json +12R, y_signals_history.json through 2026-12-20, past/races_1794.json, ≥4歳 Elo/card履歴 r20261220: history_through 2026-12-20）し、12/21前日帯（L=2.2 12/20 R12公式実測, P0=0.0mm, yhat=1.84472, rain）を保存して 12/21 発走前予想12Rのみ再生成。BOX変更は10Rのみ（4-8-5 → 8-4-3、前日帯による class_up 補正）、推奨変更なし。12/21出走馬に12/20出走馬はおらず、履歴・Elo更新単独ではBOX不変。12/20以前の保存行・確定結果は完全不変（snapshot_version も据え置き）。前版 pred-20261220T122957JST-ae92190378c9 は prediction-history に保存。learned_model*.json 不変。 2026-12-21T12:13:45+09:00 12/21 の未発走12Rのみ、今朝08:54 JST保存の水分ログ v2 effective（stage1: 1〜6R 2.3%, 7〜12R 2.2%）で再判定。水分値: 1〜6R 2.2%→2.3%、7〜12R 2.2%のまま（source captured_weather→moisture_v2）。BOX・推奨（2R, 8R, 12R）・本番スコア・自信度は全12R不変。前日帯ゲート band_prevday（yhat=1.84472, rain）は据え置き。12/20以前の保存行は内容不変（snapshot_version のみ更新）。前版 pred-20261220T204124JST-0557f7fed39e は prediction-history に保存。learned_model*.json・水分ログ不変。",
   "graded5_age4": {
    "version": "graded5-age4-v1",
    "scope": "重賞(BG1-3)×4歳以上だけのレース: 出走表スコアと重賞5走モデルの等重み合成で3頭BOX、1位を軸。history_gapで29特徴へ戻さない。自信度・推奨/見送りは29特徴の軸で従来どおり。",
@@ -472,6 +472,27 @@
    },
    "refreshed_at_asia_tokyo": "2026-12-20T20:41:24+09:00",
    "point_in_time": "history <= 2026-12-20 only; replaced rows = 2026-12-21 only"
+  },
+  "moisture_latest_1221": {
+   "moisture_log_sha256": "430050579a62159a70b726c4eddcfd20d7ef947bb010eb1a56054b1c91cdeb5e",
+   "source": "moisture_prediction_log.json races[*].v2.effective (stage1, saved 2026-12-21T08:54:11+09:00)",
+   "values": {
+    "20261221-R01": 2.3,
+    "20261221-R02": 2.3,
+    "20261221-R03": 2.3,
+    "20261221-R04": 2.3,
+    "20261221-R05": 2.3,
+    "20261221-R06": 2.3,
+    "20261221-R07": 2.2,
+    "20261221-R08": 2.2,
+    "20261221-R09": 2.2,
+    "20261221-R10": 2.2,
+    "20261221-R11": 2.2,
+    "20261221-R12": 2.2
+   },
+   "band_gate": "band_prevday unchanged (yhat=1.84472 rain)",
+   "replaced_rows": "2026-12-21 only (all prestart at 2026-12-21T12:13:45+09:00)",
+   "refreshed_at_asia_tokyo": "2026-12-21T12:13:45+09:00"
   }
  },
  "races": [
@@ -675,7 +696,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -879,7 +900,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -1083,7 +1104,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -1287,7 +1308,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -1491,7 +1512,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -1695,7 +1716,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -1899,7 +1920,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -2103,7 +2124,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -2307,7 +2328,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -2511,7 +2532,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -2715,7 +2736,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -2919,7 +2940,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -3123,7 +3144,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -3327,7 +3348,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -3531,7 +3552,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -3735,7 +3756,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -3939,7 +3960,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -4143,7 +4164,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -4347,7 +4368,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -4551,7 +4572,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -4755,7 +4776,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -4959,7 +4980,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -5163,7 +5184,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -5367,7 +5388,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -5571,7 +5592,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "postrace"
   },
@@ -5775,7 +5796,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -5979,7 +6000,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -6183,7 +6204,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -6387,7 +6408,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -6591,7 +6612,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -6795,7 +6816,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -6999,7 +7020,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -7203,7 +7224,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -7407,7 +7428,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -7611,7 +7632,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -7815,7 +7836,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e",
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe",
    "confidence_saved_at": "2026-11-08T14:50:54+09:00",
    "confidence_timing": "prestart"
   },
@@ -8026,7 +8047,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261115-R02",
@@ -8235,7 +8256,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261115-R03",
@@ -8444,7 +8465,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261115-R04",
@@ -8653,7 +8674,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261115-R05",
@@ -8915,7 +8936,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261115-R06",
@@ -9124,7 +9145,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261115-R07",
@@ -9333,7 +9354,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261115-R08",
@@ -9595,7 +9616,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261115-R09",
@@ -9857,7 +9878,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261115-R10",
@@ -10119,7 +10140,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261115-R11",
@@ -10381,7 +10402,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261115-R12",
@@ -10590,7 +10611,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261116-R01",
@@ -10799,7 +10820,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261116-R02",
@@ -11008,7 +11029,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261116-R03",
@@ -11217,7 +11238,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261116-R04",
@@ -11426,7 +11447,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261116-R05",
@@ -11635,7 +11656,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261116-R06",
@@ -11844,7 +11865,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261116-R07",
@@ -12053,7 +12074,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261116-R08",
@@ -12262,7 +12283,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261116-R09",
@@ -12471,7 +12492,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261116-R10",
@@ -12733,7 +12754,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261116-R11",
@@ -12942,7 +12963,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261116-R12",
@@ -13204,7 +13225,7 @@
    },
    "confidence_saved_at": "2026-11-15T09:53:31+09:00",
    "confidence_timing": "prestart",
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261121-R01",
@@ -13411,7 +13432,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261121-R02",
@@ -13618,7 +13639,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261121-R03",
@@ -13825,7 +13846,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261121-R04",
@@ -14032,7 +14053,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261121-R05",
@@ -14239,7 +14260,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261121-R06",
@@ -14446,7 +14467,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261121-R07",
@@ -14653,7 +14674,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261121-R08",
@@ -14860,7 +14881,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261121-R09",
@@ -15067,7 +15088,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261121-R10",
@@ -15274,7 +15295,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261121-R11",
@@ -15481,7 +15502,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261121-R12",
@@ -15688,7 +15709,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261122-R01",
@@ -15895,7 +15916,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261122-R02",
@@ -16102,7 +16123,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261122-R03",
@@ -16309,7 +16330,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261122-R04",
@@ -16516,7 +16537,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261122-R05",
@@ -16723,7 +16744,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261122-R06",
@@ -16930,7 +16951,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261122-R07",
@@ -17137,7 +17158,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261122-R08",
@@ -17344,7 +17365,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261122-R09",
@@ -17604,7 +17625,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261122-R10",
@@ -17811,7 +17832,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261122-R11",
@@ -18146,7 +18167,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261122-R12",
@@ -18353,7 +18374,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261123-R01",
@@ -18560,7 +18581,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261123-R02",
@@ -18767,7 +18788,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261123-R03",
@@ -18974,7 +18995,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261123-R04",
@@ -19181,7 +19202,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261123-R05",
@@ -19388,7 +19409,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261123-R06",
@@ -19595,7 +19616,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261123-R07",
@@ -19802,7 +19823,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261123-R08",
@@ -20009,7 +20030,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261123-R09",
@@ -20216,7 +20237,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261123-R10",
@@ -20423,7 +20444,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261123-R11",
@@ -20630,7 +20651,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261123-R12",
@@ -20890,7 +20911,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261128-R01",
@@ -21097,7 +21118,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261128-R02",
@@ -21304,7 +21325,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261128-R03",
@@ -21511,7 +21532,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261128-R04",
@@ -21718,7 +21739,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261128-R05",
@@ -21925,7 +21946,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261128-R06",
@@ -22132,7 +22153,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261128-R07",
@@ -22339,7 +22360,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261128-R08",
@@ -22546,7 +22567,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261128-R09",
@@ -22753,7 +22774,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261128-R10",
@@ -22960,7 +22981,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261128-R11",
@@ -23167,7 +23188,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261128-R12",
@@ -23374,7 +23395,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261129-R01",
@@ -23588,7 +23609,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261129-R02",
@@ -23802,7 +23823,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261129-R03",
@@ -24016,7 +24037,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261129-R04",
@@ -24230,7 +24251,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261129-R05",
@@ -24444,7 +24465,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261129-R06",
@@ -24658,7 +24679,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261129-R07",
@@ -24872,7 +24893,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261129-R08",
@@ -25086,7 +25107,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261129-R09",
@@ -25300,7 +25321,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261129-R10",
@@ -25514,7 +25535,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261129-R11",
@@ -25728,7 +25749,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261129-R12",
@@ -25942,7 +25963,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261130-R01",
@@ -26156,7 +26177,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261130-R02",
@@ -26370,7 +26391,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261130-R03",
@@ -26584,7 +26605,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261130-R04",
@@ -26798,7 +26819,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261130-R05",
@@ -27012,7 +27033,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261130-R06",
@@ -27226,7 +27247,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261130-R07",
@@ -27440,7 +27461,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261130-R08",
@@ -27654,7 +27675,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261130-R09",
@@ -27868,7 +27889,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261130-R10",
@@ -28082,7 +28103,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261130-R11",
@@ -28349,7 +28370,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261130-R12",
@@ -28563,7 +28584,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261204-R01",
@@ -28777,7 +28798,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261204-R02",
@@ -28991,7 +29012,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261204-R03",
@@ -29205,7 +29226,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261204-R04",
@@ -29419,7 +29440,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261204-R05",
@@ -29633,7 +29654,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261204-R06",
@@ -29847,7 +29868,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261204-R07",
@@ -30061,7 +30082,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261204-R08",
@@ -30275,7 +30296,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261204-R09",
@@ -30607,7 +30628,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261204-R10",
@@ -30939,7 +30960,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261204-R11",
@@ -31271,7 +31292,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261204-R12",
@@ -31485,7 +31506,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261205-R01",
@@ -31692,7 +31713,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261205-R02",
@@ -31899,7 +31920,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261205-R03",
@@ -32106,7 +32127,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261205-R04",
@@ -32313,7 +32334,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261205-R05",
@@ -32520,7 +32541,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261205-R06",
@@ -32727,7 +32748,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261205-R07",
@@ -33052,7 +33073,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261205-R08",
@@ -33259,7 +33280,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261205-R09",
@@ -33584,7 +33605,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261205-R10",
@@ -33909,7 +33930,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261205-R11",
@@ -34116,7 +34137,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261205-R12",
@@ -34441,7 +34462,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261206-R01",
@@ -34655,7 +34676,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261206-R02",
@@ -34869,7 +34890,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261206-R03",
@@ -35083,7 +35104,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261206-R04",
@@ -35360,7 +35381,7 @@
     },
     "scoring_note": "採点では本行（再予想版）を本番の予想とし、元の予想（supersedes）は取消馬を含むため別記録。"
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261206-R05",
@@ -35574,7 +35595,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261206-R06",
@@ -35788,7 +35809,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261206-R07",
@@ -36120,7 +36141,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261206-R08",
@@ -36334,7 +36355,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261206-R09",
@@ -36666,7 +36687,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261206-R10",
@@ -36880,7 +36901,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261206-R11",
@@ -37212,7 +37233,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261206-R12",
@@ -37538,7 +37559,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261213-R01",
@@ -37752,7 +37773,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261213-R02",
@@ -37966,7 +37987,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261213-R03",
@@ -38180,7 +38201,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261213-R04",
@@ -38394,7 +38415,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261213-R05",
@@ -38608,7 +38629,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261213-R06",
@@ -38822,7 +38843,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261213-R07",
@@ -39036,7 +39057,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261213-R08",
@@ -39250,7 +39271,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261213-R09",
@@ -39693,7 +39714,7 @@
     },
     "scoring_note": "採点では本行（再予想版, 発走前保存）を本番の予想とする。朝の版（supersedes）は prediction-history に保存。"
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261213-R10",
@@ -40136,7 +40157,7 @@
     },
     "scoring_note": "採点では本行（再予想版, 発走前保存）を本番の予想とする。朝の版（supersedes）は prediction-history に保存。"
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261213-R11",
@@ -40570,7 +40591,7 @@
     },
     "scoring_note": "採点では本行（再予想版, 発走前保存）を本番の予想とする。朝の版（supersedes）は prediction-history に保存。"
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261213-R12",
@@ -41013,7 +41034,7 @@
     },
     "scoring_note": "採点では本行（再予想版, 発走前保存）を本番の予想とする。朝の版（supersedes）は prediction-history に保存。"
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261214-R01",
@@ -41220,7 +41241,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261214-R02",
@@ -41427,7 +41448,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261214-R03",
@@ -41634,7 +41655,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261214-R04",
@@ -41841,7 +41862,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261214-R05",
@@ -42048,7 +42069,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261214-R06",
@@ -42255,7 +42276,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261214-R07",
@@ -42462,7 +42483,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261214-R08",
@@ -42677,7 +42698,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261214-R09",
@@ -43119,7 +43140,7 @@
     },
     "scoring_note": "採点では本行（再予想版, 発走前保存）を本番の予想とする。朝の版（supersedes）は prediction-history に保存。"
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261214-R10",
@@ -43326,7 +43347,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261214-R11",
@@ -43768,7 +43789,7 @@
     },
     "scoring_note": "採点では本行（再予想版, 発走前保存）を本番の予想とする。朝の版（supersedes）は prediction-history に保存。"
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261214-R12",
@@ -44210,7 +44231,7 @@
     },
     "scoring_note": "採点では本行（再予想版, 発走前保存）を本番の予想とする。朝の版（supersedes）は prediction-history に保存。"
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261220-R01",
@@ -44417,7 +44438,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261220-R02",
@@ -44624,7 +44645,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261220-R03",
@@ -44831,7 +44852,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261220-R04",
@@ -45208,7 +45229,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261220-R05",
@@ -45576,7 +45597,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261220-R06",
@@ -45953,7 +45974,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261220-R07",
@@ -46160,7 +46181,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261220-R08",
@@ -46367,7 +46388,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261220-R09",
@@ -46735,7 +46756,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261220-R10",
@@ -47112,7 +47133,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261220-R11",
@@ -47489,7 +47510,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261220-R12",
@@ -47857,7 +47878,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261221-R01",
@@ -47865,13 +47886,13 @@
    "race_no": 1,
    "race_name": "帯広1R 堅二＆うた子結婚４０周年祭Ｃ２−３（220万円未満）",
    "scheduled_start_at": "2026-12-21T13:55:00+09:00",
-   "snapshot_saved_at": "2026-12-20T20:41:24+09:00",
+   "snapshot_saved_at": "2026-12-21T12:13:45+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": false,
    "confidence": 0.25,
-   "selection_comment": "【見送り】軸の過去着順平均 0.454 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 9番フェアリーブラック（モデル1位・スコア 0.747・past_form 0.454<0.65）。 出走 9 頭・一般。レース名「帯広1R 堅二＆うた子結婚４０周年祭Ｃ２−３（220万円未満）」。 馬場水分 2.2%（帯=wet）。 上位3頭: 1位 9番フェアリーブラック（スコア0.747・past_form 0.454）、2位 3番ヒメトラダイア（スコア0.692・past_form 0.555）、3位 8番マオノビクトリー（スコア0.669・past_form 0.507）。 主買い目は三連単三頭ボックス6点（9番フェアリーブラック−3番ヒメトラダイア−8番マオノビクトリーの全順列）。 軸スコアへの主な正寄与: 馬番+0.097、wet_x_class_up+0.051、form_slope+0.039。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=eq9・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【見送り】軸の過去着順平均 0.454 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 9番フェアリーブラック（モデル1位・スコア 0.747・past_form 0.454<0.65）。 出走 9 頭・一般。レース名「帯広1R 堅二＆うた子結婚４０周年祭Ｃ２−３（220万円未満）」。 馬場水分 2.3%（帯=wet）。 上位3頭: 1位 9番フェアリーブラック（スコア0.747・past_form 0.454）、2位 3番ヒメトラダイア（スコア0.692・past_form 0.555）、3位 8番マオノビクトリー（スコア0.669・past_form 0.507）。 主買い目は三連単三頭ボックス6点（9番フェアリーブラック−3番ヒメトラダイア−8番マオノビクトリーの全順列）。 軸スコアへの主な正寄与: 馬番+0.097、wet_x_class_up+0.051、form_slope+0.039。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=eq9・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
    "selection_meta": {
     "recommended": false,
     "confidence": 0.25,
@@ -47893,7 +47914,7 @@
     "race_no": 1,
     "race_name": "帯広1R 堅二＆うた子結婚４０周年祭Ｃ２−３（220万円未満）",
     "field_size": 9,
-    "track_moisture": 2.2,
+    "track_moisture": 2.3,
     "is_grade": false,
     "memrobo_axis": false,
     "past_form_threshold": 0.65,
@@ -48044,18 +48065,25 @@
     "asOf": "2026-11-01",
     "kind": "final",
     "which": "rain",
-    "moist": 2.2,
+    "moist": 2.3,
     "plus_hjz": true,
     "k": 0.05,
     "w": 0
    },
    "moisture": {
-    "model_selection_pct": 2.2,
+    "model_selection_pct": 2.3,
     "feature_estimate_pct": 2.2,
     "measured_pct": null,
-    "source": "captured_weather",
+    "source": "moisture_v2",
     "unit": "percentage point",
-    "weather_timing": "forecast"
+    "weather_timing": "forecast",
+    "v2": {
+     "value": 2.3,
+     "stage": "stage1",
+     "saved_at": "2026-12-21T08:54:11.847377+09:00",
+     "model_version": "moisture-v2-m7-20261117",
+     "fallback": false
+    }
    },
    "formula": {
     "intercept": 2.33,
@@ -48064,7 +48092,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261221-R02",
@@ -48072,13 +48100,13 @@
    "race_no": 2,
    "race_name": "帯広2R 緑生誕６０年還暦記念杯２歳Ｄ−６",
    "scheduled_start_at": "2026-12-21T14:25:00+09:00",
-   "snapshot_saved_at": "2026-12-20T20:41:24+09:00",
+   "snapshot_saved_at": "2026-12-21T12:13:45+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": true,
    "confidence": 0.763,
-   "selection_comment": "【推奨】軸の past_form が閾値 0.65 以上（またはメムロ特例）のため、本番構成（三連単三頭ボックス6点・BOX123・pf≥0.65・k=0.05・plus_hjz）で購入対象。 軸は 9番ファンタジスタ（モデル1位・スコア 0.791・past_form 0.658≥0.65）。 出走 9 頭・一般。レース名「帯広2R 緑生誕６０年還暦記念杯２歳Ｄ−６」。 馬場水分 2.2%（帯=wet）。 上位3頭: 1位 9番ファンタジスタ（スコア0.791・past_form 0.658）、2位 4番ヨシノグレンザ（スコア0.697・past_form 0.535）、3位 8番ヴルールシュクセ（スコア0.596・past_form 0.460）。 主買い目は三連単三頭ボックス6点（9番ファンタジスタ−4番ヨシノグレンザ−8番ヴルールシュクセの全順列）。 軸スコアへの主な正寄与: 馬番+0.097、form_last1+0.062、馬出走数+0.061。 自信度 0.76（高）。類似条件（pf帯=065_070・頭数帯=eq9・水分帯=wet・normal／照合=065_070|eq9|wet|normal）の過去実績はN=37・的中率8.108%・回収率201.67%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【推奨】軸の past_form が閾値 0.65 以上（またはメムロ特例）のため、本番構成（三連単三頭ボックス6点・BOX123・pf≥0.65・k=0.05・plus_hjz）で購入対象。 軸は 9番ファンタジスタ（モデル1位・スコア 0.791・past_form 0.658≥0.65）。 出走 9 頭・一般。レース名「帯広2R 緑生誕６０年還暦記念杯２歳Ｄ−６」。 馬場水分 2.3%（帯=wet）。 上位3頭: 1位 9番ファンタジスタ（スコア0.791・past_form 0.658）、2位 4番ヨシノグレンザ（スコア0.697・past_form 0.535）、3位 8番ヴルールシュクセ（スコア0.596・past_form 0.460）。 主買い目は三連単三頭ボックス6点（9番ファンタジスタ−4番ヨシノグレンザ−8番ヴルールシュクセの全順列）。 軸スコアへの主な正寄与: 馬番+0.097、form_last1+0.062、馬出走数+0.061。 自信度 0.76（高）。類似条件（pf帯=065_070・頭数帯=eq9・水分帯=wet・normal／照合=065_070|eq9|wet|normal）の過去実績はN=37・的中率8.108%・回収率201.67%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
    "selection_meta": {
     "recommended": true,
     "confidence": 0.763,
@@ -48100,7 +48128,7 @@
     "race_no": 2,
     "race_name": "帯広2R 緑生誕６０年還暦記念杯２歳Ｄ−６",
     "field_size": 9,
-    "track_moisture": 2.2,
+    "track_moisture": 2.3,
     "is_grade": false,
     "memrobo_axis": false,
     "past_form_threshold": 0.65,
@@ -48251,18 +48279,25 @@
     "asOf": "2026-11-01",
     "kind": "final",
     "which": "rain",
-    "moist": 2.2,
+    "moist": 2.3,
     "plus_hjz": true,
     "k": 0.05,
     "w": 0
    },
    "moisture": {
-    "model_selection_pct": 2.2,
+    "model_selection_pct": 2.3,
     "feature_estimate_pct": 2.2,
     "measured_pct": null,
-    "source": "captured_weather",
+    "source": "moisture_v2",
     "unit": "percentage point",
-    "weather_timing": "forecast"
+    "weather_timing": "forecast",
+    "v2": {
+     "value": 2.3,
+     "stage": "stage1",
+     "saved_at": "2026-12-21T08:54:11.847377+09:00",
+     "model_version": "moisture-v2-m7-20261117",
+     "fallback": false
+    }
    },
    "formula": {
     "intercept": 2.33,
@@ -48271,7 +48306,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261221-R03",
@@ -48279,13 +48314,13 @@
    "race_no": 3,
    "race_name": "帯広3R ＡＰＰＬＥＣＵＰＲＡＣＥ杯２歳Ｄ−１",
    "scheduled_start_at": "2026-12-21T15:05:00+09:00",
-   "snapshot_saved_at": "2026-12-20T20:41:24+09:00",
+   "snapshot_saved_at": "2026-12-21T12:13:45+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": false,
    "confidence": 0.25,
-   "selection_comment": "【見送り】軸の過去着順平均 0.420 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 6番ホクセイウグイス（モデル1位・スコア 0.662・past_form 0.420<0.65）。 出走 9 頭・一般。レース名「帯広3R ＡＰＰＬＥＣＵＰＲＡＣＥ杯２歳Ｄ−１」。 馬場水分 2.2%（帯=wet）。 上位3頭: 1位 6番ホクセイウグイス（スコア0.662・past_form 0.420）、2位 5番ポップコーン（スコア0.650・past_form 0.559）、3位 4番ゴーゴーソウタ（スコア0.610・past_form 0.415）。 主買い目は三連単三頭ボックス6点（6番ホクセイウグイス−5番ポップコーン−4番ゴーゴーソウタの全順列）。 軸スコアへの主な正寄与: form_slope+0.057、wet_x_class_up+0.051、直近3走平均とのソリ差+0.044。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=eq9・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【見送り】軸の過去着順平均 0.420 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 6番ホクセイウグイス（モデル1位・スコア 0.662・past_form 0.420<0.65）。 出走 9 頭・一般。レース名「帯広3R ＡＰＰＬＥＣＵＰＲＡＣＥ杯２歳Ｄ−１」。 馬場水分 2.3%（帯=wet）。 上位3頭: 1位 6番ホクセイウグイス（スコア0.662・past_form 0.420）、2位 5番ポップコーン（スコア0.650・past_form 0.559）、3位 4番ゴーゴーソウタ（スコア0.610・past_form 0.415）。 主買い目は三連単三頭ボックス6点（6番ホクセイウグイス−5番ポップコーン−4番ゴーゴーソウタの全順列）。 軸スコアへの主な正寄与: form_slope+0.057、wet_x_class_up+0.051、直近3走平均とのソリ差+0.044。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=eq9・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
    "selection_meta": {
     "recommended": false,
     "confidence": 0.25,
@@ -48307,7 +48342,7 @@
     "race_no": 3,
     "race_name": "帯広3R ＡＰＰＬＥＣＵＰＲＡＣＥ杯２歳Ｄ−１",
     "field_size": 9,
-    "track_moisture": 2.2,
+    "track_moisture": 2.3,
     "is_grade": false,
     "memrobo_axis": false,
     "past_form_threshold": 0.65,
@@ -48458,18 +48493,25 @@
     "asOf": "2026-11-01",
     "kind": "final",
     "which": "rain",
-    "moist": 2.2,
+    "moist": 2.3,
     "plus_hjz": true,
     "k": 0.05,
     "w": 0
    },
    "moisture": {
-    "model_selection_pct": 2.2,
+    "model_selection_pct": 2.3,
     "feature_estimate_pct": 2.2,
     "measured_pct": null,
-    "source": "captured_weather",
+    "source": "moisture_v2",
     "unit": "percentage point",
-    "weather_timing": "forecast"
+    "weather_timing": "forecast",
+    "v2": {
+     "value": 2.3,
+     "stage": "stage1",
+     "saved_at": "2026-12-21T08:54:11.847377+09:00",
+     "model_version": "moisture-v2-m7-20261117",
+     "fallback": false
+    }
    },
    "formula": {
     "intercept": 2.33,
@@ -48478,7 +48520,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261221-R04",
@@ -48486,13 +48528,13 @@
    "race_no": 4,
    "race_name": "帯広4R 茉里乃ちゃんバースデー記念２歳Ｃ−４",
    "scheduled_start_at": "2026-12-21T15:40:00+09:00",
-   "snapshot_saved_at": "2026-12-20T20:41:24+09:00",
+   "snapshot_saved_at": "2026-12-21T12:13:45+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": false,
    "confidence": 0.25,
-   "selection_comment": "【見送り】軸の過去着順平均 0.649 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 8番ヒノクニプリンセス（モデル1位・スコア 0.670・past_form 0.649<0.65）。 出走 10 頭・一般。レース名「帯広4R 茉里乃ちゃんバースデー記念２歳Ｃ−４」。 馬場水分 2.2%（帯=wet）。 上位3頭: 1位 8番ヒノクニプリンセス（スコア0.670・past_form 0.649）、2位 3番サカノブラック（スコア0.567・past_form 0.574）、3位 10番ツカサドジャース（スコア0.550・past_form 0.534）。 主買い目は三連単三頭ボックス6点（8番ヒノクニプリンセス−3番サカノブラック−10番ツカサドジャースの全順列）。 軸スコアへの主な正寄与: 馬番+0.071、class_up+0.066、form_last1+0.059。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=ge10・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【見送り】軸の過去着順平均 0.649 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 8番ヒノクニプリンセス（モデル1位・スコア 0.670・past_form 0.649<0.65）。 出走 10 頭・一般。レース名「帯広4R 茉里乃ちゃんバースデー記念２歳Ｃ−４」。 馬場水分 2.3%（帯=wet）。 上位3頭: 1位 8番ヒノクニプリンセス（スコア0.670・past_form 0.649）、2位 3番サカノブラック（スコア0.567・past_form 0.574）、3位 10番ツカサドジャース（スコア0.550・past_form 0.534）。 主買い目は三連単三頭ボックス6点（8番ヒノクニプリンセス−3番サカノブラック−10番ツカサドジャースの全順列）。 軸スコアへの主な正寄与: 馬番+0.071、class_up+0.066、form_last1+0.059。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=ge10・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
    "selection_meta": {
     "recommended": false,
     "confidence": 0.25,
@@ -48514,7 +48556,7 @@
     "race_no": 4,
     "race_name": "帯広4R 茉里乃ちゃんバースデー記念２歳Ｃ−４",
     "field_size": 10,
-    "track_moisture": 2.2,
+    "track_moisture": 2.3,
     "is_grade": false,
     "memrobo_axis": false,
     "past_form_threshold": 0.65,
@@ -48665,18 +48707,25 @@
     "asOf": "2026-11-01",
     "kind": "final",
     "which": "rain",
-    "moist": 2.2,
+    "moist": 2.3,
     "plus_hjz": true,
     "k": 0.05,
     "w": 0
    },
    "moisture": {
-    "model_selection_pct": 2.2,
+    "model_selection_pct": 2.3,
     "feature_estimate_pct": 2.2,
     "measured_pct": null,
-    "source": "captured_weather",
+    "source": "moisture_v2",
     "unit": "percentage point",
-    "weather_timing": "forecast"
+    "weather_timing": "forecast",
+    "v2": {
+     "value": 2.3,
+     "stage": "stage1",
+     "saved_at": "2026-12-21T08:54:11.847377+09:00",
+     "model_version": "moisture-v2-m7-20261117",
+     "fallback": false
+    }
    },
    "formula": {
     "intercept": 2.33,
@@ -48685,7 +48734,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261221-R05",
@@ -48693,13 +48742,13 @@
    "race_no": 5,
    "race_name": "帯広5R てつさん還暦お祝い記念Ｃ１−７（340万円未満）",
    "scheduled_start_at": "2026-12-21T16:15:00+09:00",
-   "snapshot_saved_at": "2026-12-20T20:41:24+09:00",
+   "snapshot_saved_at": "2026-12-21T12:13:45+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": false,
    "confidence": 0.25,
-   "selection_comment": "【見送り】軸の過去着順平均 0.569 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 6番アオノメビウス（モデル1位・スコア 0.795・past_form 0.569<0.65）。 出走 9 頭・一般。レース名「帯広5R てつさん還暦お祝い記念Ｃ１−７（340万円未満）」。 馬場水分 2.2%（帯=wet）。 上位3頭: 1位 6番アオノメビウス（スコア0.795・past_form 0.569）、2位 9番ヒゴサクラ（スコア0.764・past_form 0.535）、3位 5番マルホンカムイ（スコア0.757・past_form 0.552）。 主買い目は三連単三頭ボックス6点（6番アオノメビウス−9番ヒゴサクラ−5番マルホンカムイの全順列）。 軸スコアへの主な正寄与: wet_x_class_up+0.051、馬体重×ソリ+0.049、直近3走平均とのソリ差+0.030。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=eq9・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【見送り】軸の過去着順平均 0.569 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 6番アオノメビウス（モデル1位・スコア 0.795・past_form 0.569<0.65）。 出走 9 頭・一般。レース名「帯広5R てつさん還暦お祝い記念Ｃ１−７（340万円未満）」。 馬場水分 2.3%（帯=wet）。 上位3頭: 1位 6番アオノメビウス（スコア0.795・past_form 0.569）、2位 9番ヒゴサクラ（スコア0.764・past_form 0.535）、3位 5番マルホンカムイ（スコア0.757・past_form 0.552）。 主買い目は三連単三頭ボックス6点（6番アオノメビウス−9番ヒゴサクラ−5番マルホンカムイの全順列）。 軸スコアへの主な正寄与: wet_x_class_up+0.051、馬体重×ソリ+0.049、直近3走平均とのソリ差+0.030。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=eq9・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
    "selection_meta": {
     "recommended": false,
     "confidence": 0.25,
@@ -48721,7 +48770,7 @@
     "race_no": 5,
     "race_name": "帯広5R てつさん還暦お祝い記念Ｃ１−７（340万円未満）",
     "field_size": 9,
-    "track_moisture": 2.2,
+    "track_moisture": 2.3,
     "is_grade": false,
     "memrobo_axis": false,
     "past_form_threshold": 0.65,
@@ -48872,18 +48921,25 @@
     "asOf": "2026-11-01",
     "kind": "final",
     "which": "rain",
-    "moist": 2.2,
+    "moist": 2.3,
     "plus_hjz": true,
     "k": 0.05,
     "w": 0
    },
    "moisture": {
-    "model_selection_pct": 2.2,
+    "model_selection_pct": 2.3,
     "feature_estimate_pct": 2.2,
     "measured_pct": null,
-    "source": "captured_weather",
+    "source": "moisture_v2",
     "unit": "percentage point",
-    "weather_timing": "forecast"
+    "weather_timing": "forecast",
+    "v2": {
+     "value": 2.3,
+     "stage": "stage1",
+     "saved_at": "2026-12-21T08:54:11.847377+09:00",
+     "model_version": "moisture-v2-m7-20261117",
+     "fallback": false
+    }
    },
    "formula": {
     "intercept": 2.33,
@@ -48892,7 +48948,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261221-R06",
@@ -48900,13 +48956,13 @@
    "race_no": 6,
    "race_name": "帯広6R 正チャンありがとうＣ１−１（340万円未満）",
    "scheduled_start_at": "2026-12-21T16:50:00+09:00",
-   "snapshot_saved_at": "2026-12-20T20:41:24+09:00",
+   "snapshot_saved_at": "2026-12-21T12:13:45+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
    "recommended": false,
    "confidence": 0.25,
-   "selection_comment": "【見送り】軸の過去着順平均 0.545 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 9番ピュアリーヒナリ（モデル1位・スコア 0.688・past_form 0.545<0.65）。 出走 10 頭・一般。レース名「帯広6R 正チャンありがとうＣ１−１（340万円未満）」。 馬場水分 2.2%（帯=wet）。 上位3頭: 1位 9番ピュアリーヒナリ（スコア0.688・past_form 0.545）、2位 5番ツガルミサキ（スコア0.674・past_form 0.729）、3位 10番ガッツワン（スコア0.667・past_form 0.675）。 主買い目は三連単三頭ボックス6点（9番ピュアリーヒナリ−5番ツガルミサキ−10番ガッツワンの全順列）。 軸スコアへの主な正寄与: 馬番+0.097、wet_x_class_up+0.051、馬体重×ソリ+0.037。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=ge10・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
+   "selection_comment": "【見送り】軸の過去着順平均 0.545 < 0.65（参考：買い目は表示）。買い目は参考表示のみ。 軸は 9番ピュアリーヒナリ（モデル1位・スコア 0.688・past_form 0.545<0.65）。 出走 10 頭・一般。レース名「帯広6R 正チャンありがとうＣ１−１（340万円未満）」。 馬場水分 2.3%（帯=wet）。 上位3頭: 1位 9番ピュアリーヒナリ（スコア0.688・past_form 0.545）、2位 5番ツガルミサキ（スコア0.674・past_form 0.729）、3位 10番ガッツワン（スコア0.667・past_form 0.675）。 主買い目は三連単三頭ボックス6点（9番ピュアリーヒナリ−5番ツガルミサキ−10番ガッツワンの全順列）。 軸スコアへの主な正寄与: 馬番+0.097、wet_x_class_up+0.051、馬体重×ソリ+0.037。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=ge10・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。",
    "selection_meta": {
     "recommended": false,
     "confidence": 0.25,
@@ -48928,7 +48984,7 @@
     "race_no": 6,
     "race_name": "帯広6R 正チャンありがとうＣ１−１（340万円未満）",
     "field_size": 10,
-    "track_moisture": 2.2,
+    "track_moisture": 2.3,
     "is_grade": false,
     "memrobo_axis": false,
     "past_form_threshold": 0.65,
@@ -49079,18 +49135,25 @@
     "asOf": "2026-11-01",
     "kind": "final",
     "which": "rain",
-    "moist": 2.2,
+    "moist": 2.3,
     "plus_hjz": true,
     "k": 0.05,
     "w": 0
    },
    "moisture": {
-    "model_selection_pct": 2.2,
+    "model_selection_pct": 2.3,
     "feature_estimate_pct": 2.2,
     "measured_pct": null,
-    "source": "captured_weather",
+    "source": "moisture_v2",
     "unit": "percentage point",
-    "weather_timing": "forecast"
+    "weather_timing": "forecast",
+    "v2": {
+     "value": 2.3,
+     "stage": "stage1",
+     "saved_at": "2026-12-21T08:54:11.847377+09:00",
+     "model_version": "moisture-v2-m7-20261117",
+     "fallback": false
+    }
    },
    "formula": {
     "intercept": 2.33,
@@ -49099,7 +49162,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261221-R07",
@@ -49107,7 +49170,7 @@
    "race_no": 7,
    "race_name": "帯広7R うっしー結婚おめでとう記念Ｂ４−６（430万円未満）",
    "scheduled_start_at": "2026-12-21T17:25:00+09:00",
-   "snapshot_saved_at": "2026-12-20T20:41:24+09:00",
+   "snapshot_saved_at": "2026-12-21T12:13:45+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -49465,9 +49528,16 @@
     "model_selection_pct": 2.2,
     "feature_estimate_pct": 2.2,
     "measured_pct": null,
-    "source": "captured_weather",
+    "source": "moisture_v2",
     "unit": "percentage point",
-    "weather_timing": "forecast"
+    "weather_timing": "forecast",
+    "v2": {
+     "value": 2.2,
+     "stage": "stage1",
+     "saved_at": "2026-12-21T08:54:11.847377+09:00",
+     "model_version": "moisture-v2-m7-20261117",
+     "fallback": false
+    }
    },
    "formula": {
     "intercept": 2.33,
@@ -49476,7 +49546,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261221-R08",
@@ -49484,7 +49554,7 @@
    "race_no": 8,
    "race_name": "帯広8R たんぽぽさん祝２０周年記念２歳Ａ−３",
    "scheduled_start_at": "2026-12-21T18:00:00+09:00",
-   "snapshot_saved_at": "2026-12-20T20:41:24+09:00",
+   "snapshot_saved_at": "2026-12-21T12:13:45+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -49672,9 +49742,16 @@
     "model_selection_pct": 2.2,
     "feature_estimate_pct": 2.2,
     "measured_pct": null,
-    "source": "captured_weather",
+    "source": "moisture_v2",
     "unit": "percentage point",
-    "weather_timing": "forecast"
+    "weather_timing": "forecast",
+    "v2": {
+     "value": 2.2,
+     "stage": "stage1",
+     "saved_at": "2026-12-21T08:54:11.847377+09:00",
+     "model_version": "moisture-v2-m7-20261117",
+     "fallback": false
+    }
    },
    "formula": {
     "intercept": 2.33,
@@ -49683,7 +49760,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261221-R09",
@@ -49691,7 +49768,7 @@
    "race_no": 9,
    "race_name": "帯広9R Ｂ３−９（550万円未満）",
    "scheduled_start_at": "2026-12-21T18:35:00+09:00",
-   "snapshot_saved_at": "2026-12-20T20:41:24+09:00",
+   "snapshot_saved_at": "2026-12-21T12:13:45+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -50040,9 +50117,16 @@
     "model_selection_pct": 2.2,
     "feature_estimate_pct": 2.2,
     "measured_pct": null,
-    "source": "captured_weather",
+    "source": "moisture_v2",
     "unit": "percentage point",
-    "weather_timing": "forecast"
+    "weather_timing": "forecast",
+    "v2": {
+     "value": 2.2,
+     "stage": "stage1",
+     "saved_at": "2026-12-21T08:54:11.847377+09:00",
+     "model_version": "moisture-v2-m7-20261117",
+     "fallback": false
+    }
    },
    "formula": {
     "intercept": 2.33,
@@ -50051,7 +50135,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261221-R10",
@@ -50059,7 +50143,7 @@
    "race_no": 10,
    "race_name": "帯広10R 第７回孤独の聖夜杯Ｂ３−７（550万円未満）",
    "scheduled_start_at": "2026-12-21T19:10:00+09:00",
-   "snapshot_saved_at": "2026-12-20T20:41:24+09:00",
+   "snapshot_saved_at": "2026-12-21T12:13:45+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -50417,9 +50501,16 @@
     "model_selection_pct": 2.2,
     "feature_estimate_pct": 2.2,
     "measured_pct": null,
-    "source": "captured_weather",
+    "source": "moisture_v2",
     "unit": "percentage point",
-    "weather_timing": "forecast"
+    "weather_timing": "forecast",
+    "v2": {
+     "value": 2.2,
+     "stage": "stage1",
+     "saved_at": "2026-12-21T08:54:11.847377+09:00",
+     "model_version": "moisture-v2-m7-20261117",
+     "fallback": false
+    }
    },
    "formula": {
     "intercept": 2.33,
@@ -50428,7 +50519,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261221-R11",
@@ -50436,7 +50527,7 @@
    "race_no": 11,
    "race_name": "帯広11R ノエル特別Ａ１−２（1300万円未満）",
    "scheduled_start_at": "2026-12-21T19:40:00+09:00",
-   "snapshot_saved_at": "2026-12-20T20:41:24+09:00",
+   "snapshot_saved_at": "2026-12-21T12:13:45+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -50776,9 +50867,16 @@
     "model_selection_pct": 2.2,
     "feature_estimate_pct": 2.2,
     "measured_pct": null,
-    "source": "captured_weather",
+    "source": "moisture_v2",
     "unit": "percentage point",
-    "weather_timing": "forecast"
+    "weather_timing": "forecast",
+    "v2": {
+     "value": 2.2,
+     "stage": "stage1",
+     "saved_at": "2026-12-21T08:54:11.847377+09:00",
+     "model_version": "moisture-v2-m7-20261117",
+     "fallback": false
+    }
    },
    "formula": {
     "intercept": 2.33,
@@ -50787,7 +50885,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   },
   {
    "race_id": "20261221-R12",
@@ -50795,7 +50893,7 @@
    "race_no": 12,
    "race_name": "帯広12R ばんえい記念まであと９０日Ｂ１−１（850万円未満）",
    "scheduled_start_at": "2026-12-21T20:10:00+09:00",
-   "snapshot_saved_at": "2026-12-20T20:41:24+09:00",
+   "snapshot_saved_at": "2026-12-21T12:13:45+09:00",
    "snapshot_timing": "prestart",
    "ticket_yen": 100,
    "stake_yen": 600,
@@ -51121,9 +51219,16 @@
     "model_selection_pct": 2.2,
     "feature_estimate_pct": 2.2,
     "measured_pct": null,
-    "source": "captured_weather",
+    "source": "moisture_v2",
     "unit": "percentage point",
-    "weather_timing": "forecast"
+    "weather_timing": "forecast",
+    "v2": {
+     "value": 2.2,
+     "stage": "stage1",
+     "saved_at": "2026-12-21T08:54:11.847377+09:00",
+     "model_version": "moisture-v2-m7-20261117",
+     "fallback": false
+    }
    },
    "formula": {
     "intercept": 2.33,
@@ -51132,7 +51237,7 @@
     "hum": 0.002,
     "et0_3day": -0.132
    },
-   "snapshot_version": "pred-20261220T204124JST-0557f7fed39e"
+   "snapshot_version": "pred-20261221T121345JST-95fa47026efe"
   }
  ]
 }
