@@ -3,6 +3,7 @@ import rules from './data/skip_rules.json' with { type: 'json' }
 import { adjustedScore, forceAxisOrder, isMemrobo } from './memrobo.js'
 import { age3ClassUpAdj } from './age3ClassUpHeavy.js'
 import { isScratched } from './cardScoreAge4.js'
+import { jockeyPenaltyAge3 } from './jockeyPenaltyAge3.js'
 // ban_ei_feedback.py の JS 移植。永続化は localStorage。
 export const FEATURES = ['weight_pull', 'recent_form_3', 'recent_form_5', 'gate', 'jockey', 'time_index', 'sled_light', 'age_prime', 'body_mass', 'apprentice', 'prev_field_strength', 'prev_opp_quality', 'peer_form_3', 'track_moisture', 'moisture_form']
 export const DEFAULT_WEIGHTS = { weight_pull: 0.4, recent_form_3: 0.22, recent_form_5: 0.13, gate: 0.05, jockey: 0.2, time_index: 0.1, sled_light: 0.08, age_prime: 0.05, body_mass: 0.06, apprentice: 0.03, prev_field_strength: 0.03, prev_opp_quality: 0.05, peer_form_3: 0.05, track_moisture: 0.02, moisture_form: 0.05 }
@@ -92,6 +93,12 @@ export function predict(race, save = false) {
     const entryOf = Object.fromEntries((race.entries || []).map(e => [e.horse_id, e]))
     a3 = age3ClassUpAdj(race, raw.map(q => (isScratched(entryOf[q.hid] || {}) ? null : q.lp?.class_up_y ?? null)))
     if (a3.applied) raw.forEach((q, i) => { q.adj = q.adj + a3.adj[i]; q.age3 = { version: 'age3-heavy-classup-v1-prevday', yhat: +a3.yhat.toFixed(4), z: +a3.z[i].toFixed(4), adj: +a3.adj[i].toFixed(5) } })
+  }
+  // jockey-penalty-age3-v1（2026-12-28〜）: ≤3歳のみ、対象3騎手の騎乗馬を 0.05×レース内SD 減点（メムロ免除）。
+  {
+    const entryOfJ = Object.fromEntries((race.entries || []).map(e => [e.horse_id, e]))
+    const jp = jockeyPenaltyAge3(race, raw.map(q => ({ entry: entryOfJ[q.hid] || {}, score: q.adj })))
+    if (jp.applied) raw.forEach((q, i) => { q.adj = q.adj + jp.adj[i] })
   }
   // 調整スコア降順。メムロがいれば軸固定
   const ordered = forceAxisOrder(raw.map(q => ({ ...q, score: q.adj, horse_id: q.hid, name: q.name, horse_streak: q.hs, past_form: q.pf })), 'score')
