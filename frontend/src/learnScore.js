@@ -52,13 +52,9 @@ const JK_HIST = {}
 for (const r of JH_RACES) for (const q of r.rows) if (q.jockey) JK_HIST[`${r.rid}|${q.horse}`] = q.jockey
 export const JOCKEY_HISTORY_INFO = { through: JH.through, races: JH_RACES.length, rides: JH_RACES.reduce((s, r) => s + r.rows.length, 0) }
 
-/** 当日計量値だけを採用する。正の数値でなければ null（学習平均で補完）。前走馬体重では代替しない。 */
-export function dayBodyWeight(e) {
-  const v = e?.body_weight
-  if (v == null || v === '') return { body_weight: null, body_weight_source: 'missing' }
-  const n = +v
-  if (!Number.isFinite(n) || n <= 0) return { body_weight: null, body_weight_source: 'missing' }
-  return { body_weight: n, body_weight_source: e.body_weight_source === 'day_official' || !e.body_weight_source ? 'day_official' : String(e.body_weight_source) }
+/** 運用方針により馬体重（当日計量値・前走値とも）は一切使用せず、常に null（学習平均補完）に固定する。 */
+export function dayBodyWeight() {
+  return { body_weight: null, body_weight_source: 'disabled_null' }
 }
 export { MODEL, RAIN, GRADE }
 export const RAIN_TH = RAIN.moisture_threshold
@@ -77,7 +73,7 @@ export function learnedPredict(race) {
   const yOk = ySignalsEligible(race, YMODEL, date)
   for (const e of race.entries) {
     const hist = priorFinishes(e.name, race.race_id, 1e9).map(x => histEntry(finScore(x.finish, x.field), yOk ? JK_HIST[`${x.rid}|${e.name}`] : null, x.rid, x.sled_weight)).reverse()
-    // 馬体重: 当日計量値（正の数値）のみ。未公表・欠損は null → モデルの学習平均で補完。前走値フォールバックは廃止。
+    // 馬体重: 運用方針により当日計量値・前走値とも一切使用せず、常に null（モデルの学習平均で補完）に固定。
     const bw = dayBodyWeight(e)
     const ee = { ...e, body_weight: bw.body_weight }
     const rides = jockeyRidesBefore(e.jockey, date)
