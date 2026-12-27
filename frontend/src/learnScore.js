@@ -8,10 +8,58 @@ import RAIN from './data/learned_model_rain.json' with { type: 'json' }
 import GRADE from './data/grade_races.json' with { type: 'json' }
 import { estimateMoisture } from './moisture.js'
 import { featureVec, applyModel, featureContribs, dateOf, finScore, histEntry, isGradeRace, winStreak, winRate } from './learnCore.js'
-import { prevFinish, priorFinishes } from './prevFinish.js'
+import { priorFinishes } from './prevFinish.js'
 import { ySignalsEligible, applyYSignals } from './ySignalsScore.js'
 import YMODEL from './data/learned_model_y_signals.json' with { type: 'json' }
-const cards = Object.values(import.meta.glob ? import.meta.glob('./data/past/*.json', { eager: true, import: 'default' }) : {}).flatMap(d => d.races || d)
+import JH from './data/jockey_history.json' with { type: 'json' }
+// 騎手履歴（pipeline-fix 2026-12-28）: 旧実装は import.meta.glob ガードでビルド後も cards が常に空になり、
+// さらに past/*.json に着順が無いため騎手系5特徴が定数化していた。確定済み過去結果から作った
+// jockey_history.json（scripts/build_jockey_history.py）を静的 import し、Vite バンドルでも Node でも同じ履歴を使う。
+const JH_RACES = Object.keys(JH.races).sort().map(rid => {
+  const [field, rows] = JH.races[rid]
+  return { rid, date: dateOf(rid), field, rows: rows.map(([hi, ji, fin]) => ({ horse: JH.horses[hi], jockey: ji >= 0 ? JH.jockeys[ji] : null, finish: fin >= 1 ? fin : null })) }
+})
+const JH_DATES = JH_RACES.map(r => r.date)
+/** date より前の開催日のレースだけ（同日先行レースは含めない＝学習時の日単位更新と同じ） */
+function jockeyRacesBefore(date) {
+  let lo = 0, hi = JH_DATES.length
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (JH_DATES[mid] < date) lo = mid + 1; else hi = mid }
+  return JH_RACES.slice(0, lo)
+}
+const _jkCache = new Map()
+/** 騎手 jk の「date より前」の騎乗（古い順）。finish は完走時のみ整数。 */
+function jockeyRidesBefore(jk, date) {
+  if (!jk) return []
+  const key = `${jk}|${date}`
+  if (_jkCache.has(key)) return _jkCache.get(key)
+  const out = []
+  for (const r of jockeyRacesBefore(date)) for (const q of r.rows) if (q.jockey === jk) out.push({ rid: r.rid, horse: q.horse, finish: q.finish, field: r.field })
+  _jkCache.set(key, out)
+  return out
+}
+const _horseCache = new Map()
+/** 馬 horse の「date より前」の出走（古い順）。same_jockey_* 用。完走のみ。 */
+function horseRidesBefore(horse, date) {
+  const key = `${horse}|${date}`
+  if (_horseCache.has(key)) return _horseCache.get(key)
+  const out = []
+  for (const r of jockeyRacesBefore(date)) for (const q of r.rows) if (q.horse === horse && q.finish != null) out.push({ y: finScore(q.finish, r.field), jk: q.jockey })
+  _horseCache.set(key, out)
+  return out
+}
+/** 過去走の騎手（race_id|馬名 → 騎手）。results_from_pdf.json に騎手列が無いため履歴から補う。 */
+const JK_HIST = {}
+for (const r of JH_RACES) for (const q of r.rows) if (q.jockey) JK_HIST[`${r.rid}|${q.horse}`] = q.jockey
+export const JOCKEY_HISTORY_INFO = { through: JH.through, races: JH_RACES.length, rides: JH_RACES.reduce((s, r) => s + r.rows.length, 0) }
+
+/** 当日計量値だけを採用する。正の数値でなければ null（学習平均で補完）。前走馬体重では代替しない。 */
+export function dayBodyWeight(e) {
+  const v = e?.body_weight
+  if (v == null || v === '') return { body_weight: null, body_weight_source: 'missing' }
+  const n = +v
+  if (!Number.isFinite(n) || n <= 0) return { body_weight: null, body_weight_source: 'missing' }
+  return { body_weight: n, body_weight_source: e.body_weight_source === 'day_official' || !e.body_weight_source ? 'day_official' : String(e.body_weight_source) }
+}
 export { MODEL, RAIN, GRADE }
 export const RAIN_TH = RAIN.moisture_threshold
 export function modelFor(date, moist) {
@@ -22,34 +70,21 @@ export function modelFor(date, moist) {
   if (date > MODEL.last_result_date) return { m: MODEL.final, asOf: MODEL.last_result_date, kind: 'final', model: 'normal', moist: mo }
   return null
 }
-const JK = {}; const nameOf = {}
-for (const r of cards) {
-  if (r.race_id) nameOf[r.race_id] = r.name
-  for (const e of r.entries || []) JK[`${e.race_id || r.race_id}|${e.name}`] = e.jockey
-}
-const jockeyCount = (jk, rid) => jk ? cards.reduce((s, r) => s + (r.race_id < rid ? (r.entries || []).filter(e => e.jockey === jk).length : 0), 0) : 0
-/** 当該レースより前の騎手勝敗フラグ(1/0)を古い順で */
-function jockeyWinsBefore(jk, rid) {
-  if (!jk) return []
-  const out = []
-  for (const r of cards) {
-    if (!r.race_id || r.race_id >= rid) continue
-    for (const e of r.entries || []) {
-      if (e.jockey === jk && Number.isInteger(e.finish)) out.push(e.finish === 1 ? 1 : 0)
-    }
-  }
-  return out
-}
 export function learnedPredict(race) {
   const date = race.race_date || dateOf(race.race_id), mm = modelFor(date, race.track_moisture != null ? +race.track_moisture : race.track_moisture_v2 != null ? +race.track_moisture_v2 : undefined); if (!mm) return null
   const n = race.entries.length, out = {}
-  const g = isGradeRace(race.race_id, race.name || nameOf[race.race_id], GRADE)
+  const g = isGradeRace(race.race_id, race.name || race.race_name, GRADE)
   const yOk = ySignalsEligible(race, YMODEL, date)
   for (const e of race.entries) {
-    const hist = priorFinishes(e.name, race.race_id, 1e9).map(x => histEntry(finScore(x.finish, x.field), JK[`${x.rid}|${e.name}`], x.rid, x.sled_weight)).reverse()
-    const ee = { ...e, body_weight: e.body_weight ?? prevFinish(e.name, race.race_id)?.body_weight }
-    const jw = jockeyWinsBefore(e.jockey, race.race_id)
-    const x = featureVec(ee, race.race_id, n, { jockeyCount: jockeyCount(e.jockey, race.race_id), jockey: e.jockey, hist, jockeyWins: jw, isGrade: g })
+    const hist = priorFinishes(e.name, race.race_id, 1e9).map(x => histEntry(finScore(x.finish, x.field), yOk ? JK_HIST[`${x.rid}|${e.name}`] : null, x.rid, x.sled_weight)).reverse()
+    // 馬体重: 当日計量値（正の数値）のみ。未公表・欠損は null → モデルの学習平均で補完。前走値フォールバックは廃止。
+    const bw = dayBodyWeight(e)
+    const ee = { ...e, body_weight: bw.body_weight }
+    const rides = jockeyRidesBefore(e.jockey, date)
+    const finished = rides.filter(q => q.finish != null)
+    const jw = finished.map(q => q.finish === 1 ? 1 : 0)
+    const x = yOk ? featureVec(ee, race.race_id, n, { jockeyCount: finished.length, jockey: e.jockey, hist, sameJockeyHist: horseRidesBefore(e.name, date), jockeyWins: jw, isGrade: g }) : featureVec(ee, race.race_id, n, { jockeyCount: 0, jockey: e.jockey, hist, jockeyWins: [], isGrade: g })
+    if (globalThis.__FEATURE_AUDIT__) globalThis.__FEATURE_AUDIT__.push({ race_id: race.race_id, horse_id: e.horse_id, umaban: e.umaban, name: e.name, jockey: e.jockey, card_bw: e.body_weight ?? null, used_bw: bw.body_weight, body_weight_source: bw.body_weight_source, x: x.map(v => Number.isNaN(v) ? null : v), jockey_finished_rides: finished.length, model: mm.model })
     const hw = hist.map(q => q.y === 1)
     let finish = applyModel(mm.m.finish, x)
     let top = featureContribs(mm.m.finish, x).filter(c => c.contrib > 0).slice(0, 5)
@@ -68,6 +103,8 @@ export function learnedPredict(race) {
       jockey_streak: winStreak(jw),
       jockey_win_rate_100: winRate(jw, 100),
       is_grade: g,
+      body_weight_used: bw.body_weight,
+      body_weight_source: bw.body_weight_source,
       top_contribs: top,
       score_model: scoreModel,
       class_up_y: classUpY,

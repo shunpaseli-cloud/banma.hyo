@@ -35,7 +35,9 @@ export function featureVec(e, rid, field, ctx) {
   const mo = estimateMoisture(dateOf(rid)) ?? 1.6, sl = N(e.sled_weight), bw = N(e.body_weight)
   const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN, ys = h.map(q => q.y)
   const l5 = ys.slice(-5), m5 = mean(l5), jk = ctx.jockey || e.jockey
-  const sj = jk ? h.filter(q => q.jk === jk).map(q => q.y) : [], mbk = moistBucket(mo), sm = h.filter(q => q.mb === mbk).map(q => q.y)
+  // sameJockeyHist: 騎手履歴（長期・日単位）を別に渡した場合はそれで same_jockey_* を計算。未指定なら従来どおり hist。
+  const sjh = ctx.sameJockeyHist ? ctx.sameJockeyHist.map(q => typeof q === 'number' ? { y: q } : q) : h
+  const sj = jk ? sjh.filter(q => q.jk === jk).map(q => q.y) : [], mbk = moistBucket(mo), sm = h.filter(q => q.mb === mbk).map(q => q.y)
   const sls = h.slice(-3).map(q => q.sl).filter(v => v), has = !Number.isNaN(sl) && sl && sls.length
   const hw = ys.map(y => y === 1)
   const jw = ctx.jockeyWins || []
