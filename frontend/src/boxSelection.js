@@ -10,6 +10,9 @@ import { gradedCombineBox, isGradedRace, GRADED } from './gradedScoreAge4.js'
 import { ySignalsEligible, YMODEL } from './ySignalsGate.js'
 import { eloBoxAge4, AGE4_ELO, age4ModelFor } from './age4Elo.js'
 import { AGE3_CLASSUP_HEAVY } from './age3ClassUpHeavy.js'
+import { prevBigLossBoostAge4, PREV_BIG_LOSS_BOOST_AGE4 } from './prevBigLossBoostAge4.js'
+import { isMemrobo } from './memrobo.js'
+import { plBox, isScratched } from './cardScoreAge4.js'
 
 const r4 = v => (v == null || !Number.isFinite(+v) ? null : +(+v).toFixed(4))
 
@@ -47,6 +50,54 @@ function applyBox(rec, race, preds, boxHorsesMeta, method, extra = {}) {
   }
 }
 
+// prev-big-loss-boost-age4-v1（2026-12-28〜）: ≥4歳平場のみ、直前走6着以下または完走せずの馬の BOX 決定スコアへ
+// +0.15×レース内SD を加点してから PL BOX を選び直す。推奨/見送り・自信度（29特徴の軸）は変えない。
+function boostPlResult(race, res) {
+  const ents = race.entries || []
+  const nameOf = u => ents.find(e => +e.umaban === +u)?.name
+  const rows = res.scores.map(s => ({ umaban: s.umaban, name: nameOf(s.umaban), score: s.u }))
+  const b = prevBigLossBoostAge4(race, rows)
+  if (!b.applied) return res
+  const u = res.scores.map((s, i) => s.u + b.adj[i])
+  const mi = rows.findIndex(r => isMemrobo(r.name))
+  const { set, mass, p } = plBox(u, mi >= 0 ? mi : null)
+  const order = [...set].sort((a, c) => (mi >= 0 && a === mi ? -1 : mi >= 0 && c === mi ? 1 : u[c] - u[a] || a - c))
+  const sorted = [...u].sort((a, c) => c - a)
+  return {
+    ...res,
+    box: order.map(i => ({ ...res.box.find(h => +h.umaban === +res.scores[i].umaban), umaban: res.scores[i].umaban, name: rows[i].name, horse_id: ents.find(e => +e.umaban === +res.scores[i].umaban)?.horse_id ?? res.box.find(h => +h.umaban === +res.scores[i].umaban)?.horse_id, card_rank: sorted.indexOf(u[i]) + 1 })),
+    box_mass: mass,
+    scores: res.scores.map((s, i) => ({ ...s, u_before_prev_big_loss: s.u, u: u[i], p: p[i] })),
+    prev_big_loss_boost: {
+      version: PREV_BIG_LOSS_BOOST_AGE4.version, applied: true, sd: +b.sd.toFixed(6), boost_sd: PREV_BIG_LOSS_BOOST_AGE4.boost_sd,
+      horses: rows.map((r, i) => ({ umaban: r.umaban, name: r.name, prev_rid: b.prev[i]?.rid ?? null, prev_finish: b.prev[i]?.finish ?? null, prev_status: b.prev[i]?.status ?? null, adj: +b.adj[i].toFixed(6) })).filter(h => h.adj !== 0),
+    },
+  }
+}
+
+// ≥4歳平場が 29特徴 BOX にフォールバックした場合のみ BOX を選び直す（≤3歳の y_signals は対象外）。
+function boostModel29(race, rec, preds) {
+  if (rec.selection_meta?.box_method !== 'model29' || isGradedRace(race)) return rec
+  const ents = race.entries || []
+  const rows = (preds || []).map(p => { const e = ents.find(x => x.horse_id === p.horse_id) || {}; return { umaban: +e.umaban, name: e.name ?? p.name, score: p.score, scratched: isScratched(e) } })
+  const b = prevBigLossBoostAge4(race, rows)
+  if (!b.applied) return rec
+  const order = rows.map((r, i) => ({ ...r, s: +r.score + b.adj[i] })).filter(r => !r.scratched)
+    .sort((a, c) => (isMemrobo(a.name) && !isMemrobo(c.name) ? -1 : isMemrobo(c.name) && !isMemrobo(a.name) ? 1 : c.s - a.s || a.umaban - c.umaban))
+  const top = order.slice(0, 3)
+  const meta = rec.selection_meta
+  return {
+    ...rec,
+    selection_meta: {
+      ...meta,
+      top3: top.map(r => ({ ...(meta.top3.find(h => +h.umaban === r.umaban) || {}), umaban: r.umaban, name: r.name, score: r4(r.s) })),
+      box_horses: top.map(r => `${r.umaban}番${r.name}`),
+      prev_big_loss_boost: { version: PREV_BIG_LOSS_BOOST_AGE4.version, applied: true, sd: +b.sd.toFixed(6), boost_sd: PREV_BIG_LOSS_BOOST_AGE4.boost_sd,
+        horses: rows.map((r, i) => ({ umaban: r.umaban, name: r.name, adj: +b.adj[i].toFixed(6) })).filter(h => h.adj !== 0) },
+    },
+  }
+}
+
 export function buildSelection(race, preds, { laterCards = [] } = {}) {
   const rec = buildRaceRecommendation(race, preds)
   const gradedFlag = isGradedRace(race)
@@ -74,14 +125,16 @@ export function buildSelection(race, preds, { laterCards = [] } = {}) {
   if (!gradedFlag) {
     const el = eloBoxAge4(race, { laterCards })
     if (el.eligible) {
-      return applyBox(rec, race, preds, el.box, 'age4_elo', {
+      const elb = boostPlResult(race, el)
+      return applyBox(rec, race, preds, elb.box, 'age4_elo', {
         is_graded_race: false,
-        age4_elo_version: el.model_version,
-        card_history_through: el.history_through,
+        age4_elo_version: elb.model_version,
+        card_history_through: elb.history_through,
         meta: {
-          box_method_reason: el.memrobo_forced ? 'pure_O_memrobo_forced' : 'pure_O',
-          card_box: { mass: +el.box_mass.toFixed(6), ranks: el.box.map(h => h.card_rank), model29_top3: rec.selection_meta.top3.map(h => h.umaban) },
-          age4_elo_box: { scores: el.scores.map(s => ({ umaban: s.umaban, u: +s.u.toFixed(6), elo: s.elo, elo_found: s.elo_found, ...(el.classup_wet?.applied ? { u_base: +s.u_base.toFixed(6), class_up: s.class_up, z_class_up: +s.z_class_up.toFixed(6) } : {}) })) },
+          box_method_reason: elb.memrobo_forced ? 'pure_O_memrobo_forced' : 'pure_O',
+          card_box: { mass: +elb.box_mass.toFixed(6), ranks: elb.box.map(h => h.card_rank), model29_top3: rec.selection_meta.top3.map(h => h.umaban) },
+          age4_elo_box: { scores: elb.scores.map(s => ({ umaban: s.umaban, u: +s.u.toFixed(6), elo: s.elo, elo_found: s.elo_found, ...(elb.classup_wet?.applied ? { u_base: +s.u_base.toFixed(6), class_up: s.class_up, z_class_up: +s.z_class_up.toFixed(6) } : {}), ...(s.u_before_prev_big_loss != null ? { u_before_prev_big_loss: +s.u_before_prev_big_loss.toFixed(6) } : {}) })) },
+          ...(elb.prev_big_loss_boost ? { prev_big_loss_boost: elb.prev_big_loss_boost } : {}),
           ...(el.classup_wet && el.classup_wet.reason !== 'before_effective_date' ? { age4_classup_wet: el.classup_wet } : {}),
         },
       })
@@ -95,7 +148,7 @@ export function buildSelection(race, preds, { laterCards = [] } = {}) {
   const fb = eloFallback ? { age4_elo_fallback: eloFallback, age4_elo_version: age4ModelFor(race.race_date).version } : {}
   if (!card.eligible) {
     const y = ySignalsEligible(race, YMODEL, race.race_date)
-    return {
+    return boostModel29(race, {
       ...rec,
       selection_meta: {
         ...meta,
@@ -107,15 +160,17 @@ export function buildSelection(race, preds, { laterCards = [] } = {}) {
         is_graded_race: gradedFlag,
         ...fb,
       },
-    }
+    }, preds)
   }
-  return applyBox(rec, race, preds, card.box, 'card_score_age4', {
+  const cb = boostPlResult(race, card)
+  return applyBox(rec, race, preds, cb.box, 'card_score_age4', {
     is_graded_race: gradedFlag,
-    card_history_through: card.history_through,
+    card_history_through: cb.history_through,
     meta: {
       ...fb,
-      box_method_reason: card.memrobo_forced ? 'pure_O_memrobo_forced' : 'pure_O',
-      card_box: { mass: +card.box_mass.toFixed(6), ranks: card.box.map(h => h.card_rank), model29_top3: meta.top3.map(h => h.umaban) },
+      box_method_reason: cb.memrobo_forced ? 'pure_O_memrobo_forced' : 'pure_O',
+      card_box: { mass: +cb.box_mass.toFixed(6), ranks: cb.box.map(h => h.card_rank), model29_top3: meta.top3.map(h => h.umaban) },
+      ...(cb.prev_big_loss_boost ? { prev_big_loss_boost: cb.prev_big_loss_boost } : {}),
     },
   })
 }
