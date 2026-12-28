@@ -1,6 +1,6 @@
 {
- "version": "pred-20261228T124716JST-c0962036203c",
- "generated_at_asia_tokyo": "2026-12-28T12:47:16+09:00",
+ "version": "pred-20261228T125738JST-4ea8b8324121",
+ "generated_at_asia_tokyo": "2026-12-28T12:57:38+09:00",
  "models": {
   "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
   "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b",
@@ -49,8 +49,8 @@
   "scope": "4歳以上だけのレースの3頭BOX候補のみ。3歳以下・混合・発効日前は29特徴BOXのまま。点数・見送り・自信度は不変。",
   "saved_rows": "既存保存行は再生成せず不変（snapshot_versionのみ更新）。"
  },
- "previous_snapshot_version": "pred-20261228T115118JST-be1ef454feaf",
- "snapshot_sha256": "f11dbc9cc2f7eae242b70ef4a8e9fad2694582e1da7545ca75c53dbcd6a32cb8",
+ "previous_snapshot_version": "pred-20261228T124716JST-c0962036203c",
+ "snapshot_sha256": "6ae9ae9365c14b241ad7e677e3b258b498f3a2a41b8bddd604ca8a58fb4f58ca",
  "graded5_age4": {
   "version": "graded5-age4-v1",
   "scope": "重賞(BG1-3)×4歳以上だけのレース: 出走表スコアと重賞5走モデルの等重み合成で3頭BOX、1位を軸。history_gapで29特徴へ戻さない。自信度・推奨/見送りは29特徴の軸で従来どおり。",
@@ -798,5 +798,31 @@
   "engine": "f1323fe1a85f576166f08b87cc1c5606a92bf2b0b9eb02792bec808470e2dc15",
   "supersedes_version": "pred-20261228T115118JST-be1ef454feaf",
   "saved_at_asia_tokyo": "2026-12-28T12:47:16+09:00"
+ },
+ "results_page_measured_fix_1228": {
+  "track_moisture": 3.1,
+  "source_races_sha256": "d72b506235a76ff7523cffdfa5b5058dade085bb300f4a9162674775a8bdbe94",
+  "previous_source_races_sha256": "9234a5fcaa4bd32cc291a1d6b7129e7f56885f967829906b2d8f70273efdd7ca",
+  "boxes": {
+   "20261228-R01": "9-1-7",
+   "20261228-R02": "4-7-5",
+   "20261228-R03": "8-2-6",
+   "20261228-R04": "7-8-6",
+   "20261228-R05": "2-5-1",
+   "20261228-R06": "6-1-5",
+   "20261228-R07": "7-1-10",
+   "20261228-R08": "9-6-2",
+   "20261228-R09": "2-5-8",
+   "20261228-R10": "9-8-4",
+   "20261228-R11": "2-4-3",
+   "20261228-R12": "2-6-9"
+  },
+  "recommended": [
+   "R05",
+   "R09"
+  ],
+  "supersedes_version": "pred-20261228T124716JST-c0962036203c",
+  "saved_at_asia_tokyo": "2026-12-28T12:57:38+09:00",
+  "fix": "races_from_pdf 2026-12-28 track_moisture=3.1; refreshSnapshot excludes measured races from v2 comparison"
  }
 }

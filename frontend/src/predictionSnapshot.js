@@ -68,7 +68,10 @@ export async function refreshSnapshot({force=false,fetcher=globalThis.fetch,calc
    let v2map={}
    try{const lr=await fetchLatest(`${import.meta.env.BASE_URL}moisture_prediction_log.json?check=${now()}`,{cache:'no-store'});if(lr?.ok){const {effectiveV2Map}=await import('./moistureV2.js');v2map=effectiveV2Map(await lr.json(),new Set(base.races.map(r=>r.race_id)))}}catch{v2map={}}
    const {v2Fingerprint}=await import('./moistureV2.js')
-   const v2Changed=v2Fingerprint(v2map)!==v2Fingerprint(Object.fromEntries(base.races.filter(r=>r.moisture?.v2).map(r=>[r.race_id,r.moisture.v2])))
+   // 実測水分(measured_pct)が反映済みのレースは、moisture_prediction_log.json の予測値(v2)で再計算・上書きしない。
+   const measuredIds=new Set(base.races.filter(r=>r.moisture?.measured_pct!=null).map(r=>r.race_id))
+   const filteredV2=Object.fromEntries(Object.entries(v2map).filter(([id])=>!measuredIds.has(id)))
+   const v2Changed=v2Fingerprint(filteredV2)!==v2Fingerprint(Object.fromEntries(base.races.filter(r=>r.moisture?.v2&&!measuredIds.has(r.race_id)).map(r=>[r.race_id,r.moisture.v2])))
    const checked=stamp()
    if(!v2Changed&&forecastFingerprint(base,raw)===forecastFingerprint(base,base.meta.weather.raw)&&base.meta.confidence_method===CONFIDENCE_METHOD.version&&base.meta.confidence_table?.table_sha256===CONFIDENCE_METHOD.table_sha256&&checkedConfidenceTable){
     publish({snapshot:base,status:'current',lastCheckedAt:checked,error:null,persistence:base.meta.generated_in==='browser_shared_store'?base.meta.persistence_status:'server_archive'});return state
