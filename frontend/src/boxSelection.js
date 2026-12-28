@@ -13,6 +13,7 @@ import { AGE3_CLASSUP_HEAVY } from './age3ClassUpHeavy.js'
 import { prevBigLossBoostAge4, PREV_BIG_LOSS_BOOST_AGE4 } from './prevBigLossBoostAge4.js'
 import { isMemrobo } from './memrobo.js'
 import { plBox, isScratched } from './cardScoreAge4.js'
+import { applyAge3GateToRecommendation, AGE3_TWO_CONDITION_GATE } from './age3TwoConditionGate.js'
 
 const r4 = v => (v == null || !Number.isFinite(+v) ? null : +(+v).toFixed(4))
 
@@ -98,7 +99,13 @@ function boostModel29(race, rec, preds) {
   }
 }
 
-export function buildSelection(race, preds, { laterCards = [] } = {}) {
+export function buildSelection(race, preds, opts = {}) {
+  // confidence-only 更新（legacyGate）は保存済みの推奨/見送りを従来判定のまま照合するため、≤3歳2条件ゲートを掛けない。
+  const sel = buildSelectionLegacyGate(race, preds, opts)
+  return opts.legacyGate ? sel : applyAge3GateToRecommendation(race, preds, sel, opts.age3GateConfig || AGE3_TWO_CONDITION_GATE)
+}
+
+function buildSelectionLegacyGate(race, preds, { laterCards = [] } = {}) {
   const rec = buildRaceRecommendation(race, preds)
   const gradedFlag = isGradedRace(race)
 
