@@ -1,6 +1,6 @@
 {
- "version": "pred-20261228T115118JST-be1ef454feaf",
- "generated_at_asia_tokyo": "2026-12-28T11:51:18+09:00",
+ "version": "pred-20261228T124716JST-c0962036203c",
+ "generated_at_asia_tokyo": "2026-12-28T12:47:16+09:00",
  "models": {
   "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
   "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b",
@@ -49,8 +49,8 @@
   "scope": "4歳以上だけのレースの3頭BOX候補のみ。3歳以下・混合・発効日前は29特徴BOXのまま。点数・見送り・自信度は不変。",
   "saved_rows": "既存保存行は再生成せず不変（snapshot_versionのみ更新）。"
  },
- "previous_snapshot_version": "pred-20261228T054642JST-425f7e169f5d",
- "snapshot_sha256": "17681e69afe05824edf0e25ab5515ba48cbd0233d81263cd88e147524c92f511",
+ "previous_snapshot_version": "pred-20261228T115118JST-be1ef454feaf",
+ "snapshot_sha256": "f11dbc9cc2f7eae242b70ef4a8e9fad2694582e1da7545ca75c53dbcd6a32cb8",
  "graded5_age4": {
   "version": "graded5-age4-v1",
   "scope": "重賞(BG1-3)×4歳以上だけのレース: 出走表スコアと重賞5走モデルの等重み合成で3頭BOX、1位を軸。history_gapで29特徴へ戻さない。自信度・推奨/見送りは29特徴の軸で従来どおり。",
@@ -766,5 +766,37 @@
   ],
   "supersedes_version": "pred-20261228T054642JST-425f7e169f5d",
   "saved_at_asia_tokyo": "2026-12-28T11:51:18+09:00"
+ },
+ "measured_moisture_31_1228": {
+  "track_moisture": 3.1,
+  "source": "race_input_measured",
+  "model_which": "rain",
+  "body_weight": "前走公式馬体重（results_from_pdf.json 2026-04-17〜2026-12-20 ＋ body_weight_history_supplement.json 2026-12-21 公式計量値）。レース日より前の最新の正の公式計量値。欠損・初出走は null（学習平均補完）。当日計量馬体重は使用しない。",
+  "coverage_1228": {
+   "horses": 117,
+   "prev_official": 117,
+   "null": 0
+  },
+  "boxes": {
+   "20261228-R01": "9-1-7",
+   "20261228-R02": "4-7-5",
+   "20261228-R03": "8-2-6",
+   "20261228-R04": "7-8-6",
+   "20261228-R05": "2-5-1",
+   "20261228-R06": "6-1-5",
+   "20261228-R07": "10-9-1",
+   "20261228-R08": "9-6-2",
+   "20261228-R09": "2-10-8",
+   "20261228-R10": "3-10-8",
+   "20261228-R11": "10-8-3",
+   "20261228-R12": "9-2-4"
+  },
+  "recommended": [
+   "R05",
+   "R09"
+  ],
+  "engine": "f1323fe1a85f576166f08b87cc1c5606a92bf2b0b9eb02792bec808470e2dc15",
+  "supersedes_version": "pred-20261228T115118JST-be1ef454feaf",
+  "saved_at_asia_tokyo": "2026-12-28T12:47:16+09:00"
  }
 }
