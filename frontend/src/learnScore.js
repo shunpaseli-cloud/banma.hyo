@@ -9,6 +9,8 @@ import GRADE from './data/grade_races.json' with { type: 'json' }
 import { estimateMoisture } from './moisture.js'
 import { featureVec, applyModel, featureContribs, dateOf, finScore, histEntry, isGradeRace, winStreak, winRate } from './learnCore.js'
 import { priorFinishes } from './prevFinish.js'
+import RESULTS_PDF from './data/results_from_pdf.json' with { type: 'json' }
+import BW_SUPPLEMENT from './data/body_weight_history_supplement.json' with { type: 'json' }
 import { ySignalsEligible, applyYSignals } from './ySignalsScore.js'
 import YMODEL from './data/learned_model_y_signals.json' with { type: 'json' }
 import JH from './data/jockey_history.json' with { type: 'json' }
@@ -52,9 +54,27 @@ const JK_HIST = {}
 for (const r of JH_RACES) for (const q of r.rows) if (q.jockey) JK_HIST[`${r.rid}|${q.horse}`] = q.jockey
 export const JOCKEY_HISTORY_INFO = { through: JH.through, races: JH_RACES.length, rides: JH_RACES.reduce((s, r) => s + r.rows.length, 0) }
 
-/** 運用方針により馬体重（当日計量値・前走値とも）は一切使用せず、常に null（学習平均補完）に固定する。 */
-export function dayBodyWeight() {
-  return { body_weight: null, body_weight_source: 'disabled_null' }
+// 前走馬体重（prev-body-weight 2026-12-28）: 過去の公式レース結果の計量馬体重だけを使う。
+// results_from_pdf.json（2026-04-17〜2026-12-20）＋ body_weight_history_supplement.json（2026-12-21 公式計量値）。
+// 同じ馬の「レース日より前の開催日」のうち、正の公式馬体重がある最新の出走の値。無ければ null（学習平均で補完）。
+// 当日計量馬体重（出馬表の body_weight）は参照しない。
+const BW_HIST = {}
+const addBw = (rid, rows) => { for (const q of rows || []) { const n = +q.body_weight; if (q.name && Number.isFinite(n) && n > 0) (BW_HIST[q.name] ||= []).push({ rid, bw: n }) } }
+for (const [rid, rows] of Object.entries(RESULTS_PDF.races || {})) addBw(rid, rows)
+for (const [rid, rows] of Object.entries(BW_SUPPLEMENT.races || {})) addBw(rid, rows)
+for (const k in BW_HIST) BW_HIST[k].sort((a, b) => (a.rid < b.rid ? 1 : -1))
+/** 前走公式馬体重。raceId の開催日より前の最新の正の公式馬体重。欠損・初出走は null。 */
+export function prevBodyWeight(name, raceId) {
+  const day = String(raceId || '').slice(0, 8)
+  const l = BW_HIST[name]
+  if (!l || !/^\d{8}$/.test(day)) return { body_weight: null, body_weight_source: 'prev_missing', prev_race_id: null }
+  const hit = l.find(x => x.rid.slice(0, 8) < day)
+  if (!hit) return { body_weight: null, body_weight_source: 'prev_missing', prev_race_id: null }
+  return { body_weight: hit.bw, body_weight_source: 'prev_official', prev_race_id: hit.rid }
+}
+/** 互換名。当日計量値は使わず、前走公式馬体重を返す。 */
+export function dayBodyWeight(e, raceId) {
+  return prevBodyWeight(e?.name, raceId || e?.race_id)
 }
 export { MODEL, RAIN, GRADE }
 export const RAIN_TH = RAIN.moisture_threshold
@@ -73,14 +93,14 @@ export function learnedPredict(race) {
   const yOk = ySignalsEligible(race, YMODEL, date)
   for (const e of race.entries) {
     const hist = priorFinishes(e.name, race.race_id, 1e9).map(x => histEntry(finScore(x.finish, x.field), yOk ? JK_HIST[`${x.rid}|${e.name}`] : null, x.rid, x.sled_weight)).reverse()
-    // 馬体重: 運用方針により当日計量値・前走値とも一切使用せず、常に null（モデルの学習平均で補完）に固定。
-    const bw = dayBodyWeight(e)
+    // 馬体重: 前走公式馬体重（レース日より前の最新の公式計量値）。欠損・初出走は null → モデルの学習平均で補完。当日計量値は使わない。
+    const bw = prevBodyWeight(e.name, race.race_id)
     const ee = { ...e, body_weight: bw.body_weight }
     const rides = jockeyRidesBefore(e.jockey, date)
     const finished = rides.filter(q => q.finish != null)
     const jw = finished.map(q => q.finish === 1 ? 1 : 0)
     const x = yOk ? featureVec(ee, race.race_id, n, { jockeyCount: finished.length, jockey: e.jockey, hist, sameJockeyHist: horseRidesBefore(e.name, date), jockeyWins: jw, isGrade: g }) : featureVec(ee, race.race_id, n, { jockeyCount: 0, jockey: e.jockey, hist, jockeyWins: [], isGrade: g })
-    if (globalThis.__FEATURE_AUDIT__) globalThis.__FEATURE_AUDIT__.push({ race_id: race.race_id, horse_id: e.horse_id, umaban: e.umaban, name: e.name, jockey: e.jockey, card_bw: e.body_weight ?? null, used_bw: bw.body_weight, body_weight_source: bw.body_weight_source, x: x.map(v => Number.isNaN(v) ? null : v), jockey_finished_rides: finished.length, model: mm.model })
+    if (globalThis.__FEATURE_AUDIT__) globalThis.__FEATURE_AUDIT__.push({ race_id: race.race_id, horse_id: e.horse_id, umaban: e.umaban, name: e.name, jockey: e.jockey, card_bw: e.body_weight ?? null, used_bw: bw.body_weight, body_weight_source: bw.body_weight_source, prev_body_weight_race_id: bw.prev_race_id, x: x.map(v => Number.isNaN(v) ? null : v), jockey_finished_rides: finished.length, model: mm.model })
     const hw = hist.map(q => q.y === 1)
     let finish = applyModel(mm.m.finish, x)
     let top = featureContribs(mm.m.finish, x).filter(c => c.contrib > 0).slice(0, 5)
