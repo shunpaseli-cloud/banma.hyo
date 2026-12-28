@@ -78,9 +78,9 @@ try {
   assert.deepEqual(states,[true,false],'open/close follow own native toggle, not nested toggle')
   for(const date of ['2026-11-06','2026-11-07','2026-11-08'])for(const view of VIEWS){
     const q=new URLSearchParams(viewSearch(date,view))
-    assert.equal(q.get('date'),date);assert.equal(q.get('view')||'races',view)
+    assert.equal(q.get('date'),date);assert.equal(q.get('view')||'results',view)
   }
-  assert.deepEqual([...VIEWS],['races','confidence','results','racecard'])
+  assert.deepEqual([...VIEWS],['results','confidence'])
   const race=dayInfo('2026-11-07').races[0],preds=predict(race),rec=buildRaceRecommendation(race,preds)
   const predictedBefore=JSON.stringify(preds)
   const detail=render(RaceDetail,{race,preds,rec}),card=render(RaceCard,{race})

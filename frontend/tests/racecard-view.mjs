@@ -7,7 +7,7 @@ import {createServer} from 'vite'
 const server=await createServer({optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false}})
 try{
  const {default:View}=await server.ssrLoadModule('/src/components/RaceCardsView.jsx'),{RACECARD_DATES}=await server.ssrLoadModule('/src/racecards.js'),{VIEWS,viewSearch}=await server.ssrLoadModule('/src/App.jsx')
- assert.ok(VIEWS.has('racecard'));assert.equal(viewSearch('2026-11-14','racecard'),'?date=2026-11-14&view=racecard')
+ assert.ok(!VIEWS.has('racecard'),'racecard tab removed; old ?view=racecard falls back to results');assert.deepEqual([...VIEWS],['results','confidence'])
  const expect={'2026-11-14':[10,9,9,10,10,10,10,10,10,9,9,7],'2026-11-15':[10,9,10,10,10,10,10,10,10,10,9,9],'2026-11-16':[7,9,9,9,10,9,10,10,10,10,10,9],'2026-11-21':[9,10,10,10,9,9,9,10,10,9,10,10],'2026-11-22':[9,10,10,9,9,10,10,9,10,10,10,9],'2026-11-23':[10,9,10,10,8,10,10,10,10,9,10,10],'2026-11-28':[10,9,10,8,10,10,9,9,10,10,9,10],'2026-11-29':[10,10,10,10,9,9,10,8,10,9,10,10],'2026-11-30':[8,9,10,10,10,9,8,10,9,10,10,9]}
  for(const [date,counts] of Object.entries(expect)){
   assert.ok(RACECARD_DATES.includes(date))

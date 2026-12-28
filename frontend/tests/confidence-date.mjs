@@ -48,7 +48,7 @@ try {
   const legacy = await renderResolved(createElement(ui.App))
   assert.ok(!legacy.includes('日別まとめ'))
   assert.ok(!legacy.includes('confidence-rank'))
-  assert.ok(legacy.includes('recommendation-card'), 'Removed summary URL falls back to normal races')
+  assert.ok(legacy.includes('class="confidence-results results-page"')&&!legacy.includes('recommendation-card'), 'Removed summary URL falls back to default results page')
   assert.ok(checked > 0, 'Fixture must include recommended races')
   console.log(`PASS: ${ui.DATES.length} available dates plus empty date; ${checked} recommendations, date isolation, confidence order, shared date picker and URL date.`)
 } finally {
