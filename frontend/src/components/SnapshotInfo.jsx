@@ -13,6 +13,8 @@ export default function SnapshotInfo({date,view}){
   return()=>{clearInterval(interval);removeEventListener('storage',crossTab);removeEventListener('focus',revisit);removeEventListener('pageshow',revisit);document.removeEventListener('visibilitychange',revisit)}
  },[])
  const old=meta.legacy?.prestart_summary,prefix=`${import.meta.env.BASE_URL}prediction-history/`
+ // 結果ページでは内部版情報・管理説明を表示しない（自動更新の useSnapshot / refreshSnapshot は上の effect で従来どおり動く）。
+ if(view==='results')return null
  return <aside className="snapshot-info" data-snapshot-version={meta.version}>
   <p className="meta" title={meta.content_version||meta.version}>内容版 {meta.date_content_versions?.[date]||meta.content_version?.slice(0,24)||meta.version}<br/>予想計算 {meta.generated_at_asia_tokyo} JST · 最新確認 {current.lastCheckedAt||'確認中'} {current.lastCheckedAt?'JST':''}</p>
   {['checking','refreshing'].includes(current.status)&&<p className="muted" role="status">全画面共通の最新入力を確認中です。</p>}

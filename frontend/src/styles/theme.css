@@ -250,3 +250,12 @@ a { overflow-wrap:anywhere; }
 @media(max-width:360px) {
   .kinso-chip { flex-basis:100%; }
 }
+
+/* Results detail additions (tap rows: cursor only; list layout unchanged) */
+.results-table tbody tr[data-results-tap]{cursor:pointer}
+.results-detail-row .editorial-comment{margin:8px 0;line-height:1.7}
+.results-detail-row .results-entries{margin:10px 0}
+.results-detail-row .results-mark,.comment-mark{font-weight:700;margin-right:2px}
+.kinso-dated{display:flex;flex-wrap:wrap;gap:0 4px}
+.kinso-date{display:inline-block}
+.kinso-time{display:inline-block;opacity:.9}

@@ -14,11 +14,11 @@ try{
    const row=snapshot.races.find(r=>r.race_id===id),result=verified.races[id];assert.equal(row.race_no,i+1)
    const pick=body.match(/<td data-box-numbers="([^"]*)">([\s\S]*?)<\/td>/);assert.equal(pick[1],row.selection_meta.top3.map(h=>h.umaban).join('-'));assert.equal((pick[2].match(/<b>/g)||[]).length,3,'main BOX is exactly3 numbers, not6 permutations');assert.ok(!pick[2].includes('番'))
    for(const horse of row.selection_meta.top3){assert.ok(expanded.includes(horse.name));assert.ok(!body.includes(horse.name))}
-   for(const ticket of row.tickets)assert.ok(expanded.includes(ticket.join('−')))
+   for(const h of row.selection_meta.top3)assert.ok(expanded.includes(`${h.umaban}番 ${h.name}`))
    if(result.status==='final'){const actual=result.finishes.filter(f=>f.finish>=1&&f.finish<=3).sort((a,b)=>a.finish-b.finish);assert.ok(body.includes(`data-finish-numbers="${actual.map(f=>f.umaban).join('-')}"`));for(const f of actual)assert.ok(expanded.includes(f.name)&&!body.includes(f.name))}
    else assert.ok(body.includes('未確定')&&!body.includes('不的中')&&!body.includes('¥0'))
   }
-  assert.equal((expanded.match(/class="results-box-tickets"/g)||[]).length,12);assert.equal((expanded.match(/class="horse-comment"/g)||[]).length,36)
+  assert.equal((expanded.match(/class="results-box-tickets"/g)||[]).length,0,'approved: six-permutation list removed');assert.equal((expanded.match(/class="results-box-marked"/g)||[]).length,12);assert.equal((expanded.match(/class="horse-comment"/g)||[]).length,36)
  }
  // Compact (not details) payouts must be visible on every results date, including post-hoc 11/14.
  for(const date of ['2026-11-06','2026-11-07','2026-11-08','2026-11-14','2026-11-15']){

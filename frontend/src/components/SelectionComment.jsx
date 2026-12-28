@@ -1,4 +1,6 @@
 import STYLE from '../data/comment_style.json'
+import EDITORIAL from '../data/editorial_comments.json'
+import {markOf} from '../marks.js'
 
 // Presentation only. Input is the shared saved selection, never a new prediction or result.
 export function horseComments(rec, policy=STYLE.comment_style) {
@@ -22,13 +24,21 @@ export function horseComments(rec, policy=STYLE.comment_style) {
   })
 }
 export function qualitativeReason(rec) { return horseComments(rec).map(h=>h.text).join(' ') }
+// 予想スコア順の印（◎◯▲△☆）。順位が無ければ BOX の並び順で代用。
+export function markForHorse(rec, horse, index=0) {
+  const p=rec?.predictions?.find(p=>p.name===horse?.name||(horse?.horse_id&&p.horse_id===horse.horse_id)||(horse?.umaban!=null&&String(p.horse_id||'').endsWith('-'+String(horse.umaban).padStart(2,'0'))))
+  return markOf(p?.pred_rank)||markOf(index+1)
+}
+export function editorialComment(rec) {
+  const text=EDITORIAL?.[rec?.race_id]
+  return typeof text==='string'&&text.trim()?text:null
+}
 export default function SelectionComment({ rec }) {
   const notes=horseComments(rec)
+  const editorial=editorialComment(rec)
   return <div className="selection-comment" data-comment-style={STYLE.comment_style.version} data-comment-model={STYLE.model_file_sha256}>
+    {editorial&&<p className="editorial-comment" data-editorial-comment={rec.race_id}>{editorial}</p>}
     <h3>選定理由</h3>
-    {rec?.selection_meta?.box_method==='card_score_age4'&&<p className="box-method muted" data-box-method="card_score_age4">買い目の3頭は、4歳以上限定の出走表評価で選びました。</p>}
-    {rec?.selection_meta?.box_method==='age4_elo'&&<p className="box-method muted" data-box-method="age4_elo">買い目の3頭は、4歳以上平場の出走表評価にElo相対（過去の対戦成績から出した強さの、他馬との差）を加えたモデルで選びました（12/4から。過去の検証では従来との差は誤差の範囲）。自信度と推奨はこれまでどおりです。</p>}
-    {rec?.selection_meta?.box_method==='y_signals'&&<p className="box-method muted" data-box-method="y_signals">買い目の3頭は、3歳以下を含むレース向けの信号モデルで選びました{String(rec?.race_date||'')>='2026-12-04'?'（12/4から+9案：水分3.0%以上は重馬場用、1.8%以上は雨用の係数。過去の検証では従来との差は誤差の範囲）':''}。自信度と推奨はこれまでどおりです。</p>}
-    {notes.length?notes.map(h=><p className="horse-comment" key={h.umaban}><strong>{h.name}</strong><span>　{h.text}</span></p>):<p>保存された選定馬の情報がなく、寸評は用意できません。</p>}
+    {notes.length?notes.map((h,i)=><p className="horse-comment" key={h.umaban}><strong><span className="comment-mark" data-mark={markForHorse(rec,h,i)}>{markForHorse(rec,h,i)}</span>{h.name}</strong><span>　{h.text}</span></p>):<p>保存された選定馬の情報がなく、寸評は用意できません。</p>}
   </div>
 }
