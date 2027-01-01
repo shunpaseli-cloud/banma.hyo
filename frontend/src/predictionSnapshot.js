@@ -38,9 +38,13 @@ export function adoptLocalSnapshot(){
   const candidate=validateSnapshot(JSON.parse(localStorage.getItem(`banma.snapshot.history.${id}`)))
   if(JSON.stringify(candidate.meta.models)!==JSON.stringify(compiled.models)||candidate.meta.engine!==compiled.engine||candidate.meta.source_races_sha256!==initial.meta.source_races_sha256)return false
   const a=Date.parse(candidate.meta.generated_at_asia_tokyo),b=Date.parse(state.snapshot.meta.generated_at_asia_tokyo)
+  // 端末保存版が現在の表示版のレースを欠く（出走表未同梱の開催日の公開予想を落とした旧ブラウザ再計算版など）なら採用しない。
+  const have=new Set(candidate.races.map(r=>r.race_id));if(state.snapshot.races.some(r=>!have.has(r.race_id)))return false
   if(a>b||a===b&&candidate.meta.version>state.snapshot.meta.version){publish({snapshot:candidate,status:'checking',persistence:'browser_history'});return true}
  }catch{}return false
 }
+// ブラウザ再計算は同梱出走表(races_from_pdf)のレースしか作れない。公開保存版にあって再計算に無いレース（出走表未同梱の開催日の公開予想）は、公開値のまま残す。
+export function keepPublishedRows(published,rows){const done=new Set(rows.map(r=>r.race_id));return [...rows,...published.filter(r=>!done.has(r.race_id))]}
 export async function refreshSnapshot({force=false,fetcher=globalThis.fetch,calculate=null,now=Date.now}={}){
  if(inflight)return inflight
  if(!force&&now()-lastAttempt<30000)return state
@@ -81,7 +85,8 @@ export async function refreshSnapshot({force=false,fetcher=globalThis.fetch,calc
    const weatherChanged=forecastFingerprint(base,raw)!==forecastFingerprint(base,base.meta.weather.raw)
    let rows
    if(weatherChanged||v2Changed){const engine=calculate||((await import('./calculateSnapshot.js')).calculateRows);rows=Object.keys(v2map).length?await engine(races,raw,checked,{moistureV2:v2map}):await engine(races,raw,checked)}
-   else{const {replaceConfidence}=await import('./confidenceTable.js');const byId=new Map(races.map(r=>[r.race_id,r]));rows=base.races.map(row=>replaceConfidence(row,byId.get(row.race_id),{at:checked,laterCards:races}))}
+   else{const {replaceConfidence}=await import('./confidenceTable.js');const byId=new Map(races.map(r=>[r.race_id,r]));rows=base.races.map(row=>byId.has(row.race_id)?replaceConfidence(row,byId.get(row.race_id),{at:checked,laterCards:races}):row)}
+   rows=keepPublishedRows(base.races,rows)
    checkedConfidenceTable=true
    const identity=await contentIdentity(base,raw,CONFIDENCE_METHOD,rows),version=identity.version
    let snapshot={schema_version:2,meta:{...base.meta,...identity,version,server_parent_version:pointer.version,generated_at_asia_tokyo:checked,snapshot_saved_at:checked,generated_in:'browser_shared_store',confidence_method:CONFIDENCE_METHOD.version,confidence_table:CONFIDENCE_METHOD,weather:{...base.meta.weather,source_url:weatherUrl.href,raw,raw_sha256:await sha(JSON.stringify(raw)),retrieved_at:checked,status:'retrieved'},persistence_status:'browser_history'},races:rows.map(row=>({...row,snapshot_version:version,persistence_status:'browser_history'}))}
