@@ -1,6 +1,6 @@
 {
- "version": "pred-20261228T125738JST-4ea8b8324121",
- "generated_at_asia_tokyo": "2026-12-28T12:57:38+09:00",
+ "version": "pred-20270101T185529JST-7c23736c6416",
+ "generated_at_asia_tokyo": "2027-01-01T18:55:29+09:00",
  "models": {
   "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
   "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b",
@@ -17,7 +17,7 @@
   "results_from_pdf.json": "279d0c80b39756e69a386253754246b0b414e9985fd5b8d754155b174af4da5e",
   "y_signals_history.json": "0dbeb22865a24a3f5ce7b87e094988da5cfb25696f7fbd1c67b43e3ba5846224"
  },
- "engine": "f1323fe1a85f576166f08b87cc1c5606a92bf2b0b9eb02792bec808470e2dc15",
+ "engine": "f066b80e167ef79a1d9c78bdb6974ae559db29c78e09e1a296abae0448eb70ae",
  "weather_status": "retrieved",
  "weather_retrieved_at": "2026-12-13T06:07:45+09:00",
  "legacy": {
@@ -49,8 +49,8 @@
   "scope": "4歳以上だけのレースの3頭BOX候補のみ。3歳以下・混合・発効日前は29特徴BOXのまま。点数・見送り・自信度は不変。",
   "saved_rows": "既存保存行は再生成せず不変（snapshot_versionのみ更新）。"
  },
- "previous_snapshot_version": "pred-20261228T124716JST-c0962036203c",
- "snapshot_sha256": "6ae9ae9365c14b241ad7e677e3b258b498f3a2a41b8bddd604ca8a58fb4f58ca",
+ "previous_snapshot_version": "pred-20261228T125738JST-4ea8b8324121",
+ "snapshot_sha256": "c15b9b2de0921fe72cd39bf30b0573308f72f9c3c798f90c30ced39d3d0bcde4",
  "graded5_age4": {
   "version": "graded5-age4-v1",
   "scope": "重賞(BG1-3)×4歳以上だけのレース: 出走表スコアと重賞5走モデルの等重み合成で3頭BOX、1位を軸。history_gapで29特徴へ戻さない。自信度・推奨/見送りは29特徴の軸で従来どおり。",
@@ -824,5 +824,200 @@
   "supersedes_version": "pred-20261228T124716JST-c0962036203c",
   "saved_at_asia_tokyo": "2026-12-28T12:57:38+09:00",
   "fix": "races_from_pdf 2026-12-28 track_moisture=3.1; refreshSnapshot excludes measured races from v2 comparison"
+ },
+ "prod_20270102": {
+  "source": "/home/workdir/banma-hyo/shadow_records/prod_preview_20270102/prod/20270102",
+  "generated_at_engine": "2027-01-01T18:55:29+09:00",
+  "moisture_v2_effective": {
+   "20270102-R01": {
+    "value": 2.8,
+    "stage": "stage1",
+    "saved_at": "2027-01-01T18:54:09.093385+09:00",
+    "model_version": "moisture-v2-m7-20261117",
+    "fallback": false
+   },
+   "20270102-R02": {
+    "value": 2.8,
+    "stage": "stage1",
+    "saved_at": "2027-01-01T18:54:09.093385+09:00",
+    "model_version": "moisture-v2-m7-20261117",
+    "fallback": false
+   },
+   "20270102-R03": {
+    "value": 2.8,
+    "stage": "stage1",
+    "saved_at": "2027-01-01T18:54:09.093385+09:00",
+    "model_version": "moisture-v2-m7-20261117",
+    "fallback": false
+   },
+   "20270102-R04": {
+    "value": 2.8,
+    "stage": "stage1",
+    "saved_at": "2027-01-01T18:54:09.093385+09:00",
+    "model_version": "moisture-v2-m7-20261117",
+    "fallback": false
+   },
+   "20270102-R05": {
+    "value": 2.8,
+    "stage": "stage1",
+    "saved_at": "2027-01-01T18:54:09.093385+09:00",
+    "model_version": "moisture-v2-m7-20261117",
+    "fallback": false
+   },
+   "20270102-R06": {
+    "value": 2.8,
+    "stage": "stage1",
+    "saved_at": "2027-01-01T18:54:09.093385+09:00",
+    "model_version": "moisture-v2-m7-20261117",
+    "fallback": false
+   },
+   "20270102-R07": {
+    "value": 2.8,
+    "stage": "stage1",
+    "saved_at": "2027-01-01T18:54:09.093385+09:00",
+    "model_version": "moisture-v2-m7-20261117",
+    "fallback": false
+   },
+   "20270102-R08": {
+    "value": 2.7,
+    "stage": "stage1",
+    "saved_at": "2027-01-01T18:54:09.093385+09:00",
+    "model_version": "moisture-v2-m7-20261117",
+    "fallback": false
+   },
+   "20270102-R09": {
+    "value": 2.7,
+    "stage": "stage1",
+    "saved_at": "2027-01-01T18:54:09.093385+09:00",
+    "model_version": "moisture-v2-m7-20261117",
+    "fallback": false
+   },
+   "20270102-R10": {
+    "value": 2.7,
+    "stage": "stage1",
+    "saved_at": "2027-01-01T18:54:09.093385+09:00",
+    "model_version": "moisture-v2-m7-20261117",
+    "fallback": false
+   },
+   "20270102-R11": {
+    "value": 2.7,
+    "stage": "stage1",
+    "saved_at": "2027-01-01T18:54:09.093385+09:00",
+    "model_version": "moisture-v2-m7-20261117",
+    "fallback": false
+   },
+   "20270102-R12": {
+    "value": 2.7,
+    "stage": "stage1",
+    "saved_at": "2027-01-01T18:54:09.093385+09:00",
+    "model_version": "moisture-v2-m7-20261117",
+    "fallback": false
+   }
+  },
+  "moisture_source": "moisture_v2.py stage1（前日時点、作業用コピーのログに保存: shadow_records/prod_preview_20270102/moisture/log_copy.json）",
+  "graded_replacement": [
+   {
+    "race_id": "20270102-R01",
+    "box": "6-7-9",
+    "prod_orig_box": "6-7-9",
+    "box_source": "prod",
+    "reason": "重賞以外：本番のまま"
+   },
+   {
+    "race_id": "20270102-R02",
+    "box": "2-4-9",
+    "prod_orig_box": "2-4-9",
+    "box_source": "prod",
+    "reason": "重賞以外：本番のまま"
+   },
+   {
+    "race_id": "20270102-R03",
+    "box": "4-6-9",
+    "prod_orig_box": "4-6-9",
+    "box_source": "prod",
+    "reason": "重賞以外：本番のまま"
+   },
+   {
+    "race_id": "20270102-R04",
+    "box": "1-7-10",
+    "prod_orig_box": "1-7-10",
+    "box_source": "prod",
+    "reason": "重賞以外：本番のまま"
+   },
+   {
+    "race_id": "20270102-R05",
+    "box": "2-5-9",
+    "prod_orig_box": "2-5-9",
+    "box_source": "prod",
+    "reason": "重賞以外：本番のまま"
+   },
+   {
+    "race_id": "20270102-R06",
+    "box": "3-9-10",
+    "prod_orig_box": "3-9-10",
+    "box_source": "prod",
+    "reason": "重賞以外：本番のまま"
+   },
+   {
+    "race_id": "20270102-R07",
+    "box": "4-5-6",
+    "prod_orig_box": "4-5-6",
+    "box_source": "prod",
+    "reason": "重賞以外：本番のまま"
+   },
+   {
+    "race_id": "20270102-R08",
+    "box": "3-4-5",
+    "prod_orig_box": "4-5-6",
+    "box_source": "rebuild_p4_graded",
+    "reason": "重賞：再建 P4_basebag+P3rank に差し替え"
+   },
+   {
+    "race_id": "20270102-R09",
+    "box": "1-4-8",
+    "prod_orig_box": "1-4-8",
+    "box_source": "prod",
+    "reason": "重賞以外：本番のまま"
+   },
+   {
+    "race_id": "20270102-R10",
+    "box": "1-5-8",
+    "prod_orig_box": "1-5-8",
+    "box_source": "prod",
+    "reason": "重賞以外：本番のまま"
+   },
+   {
+    "race_id": "20270102-R11",
+    "box": "2-4-5",
+    "prod_orig_box": "2-4-5",
+    "box_source": "prod",
+    "reason": "重賞以外：本番のまま"
+   },
+   {
+    "race_id": "20270102-R12",
+    "box": "1-3-8",
+    "prod_orig_box": "1-3-8",
+    "box_source": "prod",
+    "reason": "本番は重賞判定だが再建ファイルに行が無い（名称に「ばんえい記念」を含む平場）：本番のまま"
+   }
+  ],
+  "replaced_race": "20270102-R08",
+  "rebuild_file_sha256": "9b65866e8890c39d03b8734314796de6f82c89f8e867e307c0796e58142708f9",
+  "added_rows": [
+   "20270102-R01",
+   "20270102-R02",
+   "20270102-R03",
+   "20270102-R04",
+   "20270102-R05",
+   "20270102-R06",
+   "20270102-R07",
+   "20270102-R08",
+   "20270102-R09",
+   "20270102-R10",
+   "20270102-R11",
+   "20270102-R12"
+  ],
+  "supersedes_version": "pred-20261228T125738JST-4ea8b8324121",
+  "saved_at_asia_tokyo": "2027-01-01T18:55:29+09:00"
  }
 }
