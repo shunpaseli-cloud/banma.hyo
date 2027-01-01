@@ -1,0 +1,18 @@
+2027-01-01T16:55:17+09:00
+<cursor_untrusted_data_redacted source="TS">
+22:| `lib_frame.py`, `frozen/` | 本番再現の凍結ハーネス（`/workspace/banma_exp_band_feature_sweep` の frame.npz / races.csv のコピー）。本番スコア`base`を含む |
+28:- キー: `rid`(YYYYMMDD-Rnn), `ri`(races.csvの行番号), `date`, `layer`(Y/O_normal/O_graded), `umaban`, `fin`(着順・結果。**特徴量ではない**), `y_top3`, `y_win`
+30:- 本番: `prod_score`（本番のスコア＝調整のベース）, `mem`（≤3歳の本番メンバー優先フラグ）
+51:`candidates.csv` 共通形式（各シャード）: `band, layer, features, sign, w, sel_races, sel_hits, sel_prod_hits, sel_roi, advanced, conf_races, conf_hits, conf_prod_hits, conf_roi, conf_roi_ci_lo, conf_roi_ci_hi, d_hit_pt, d_hit_ci_lo, d_hit_ci_hi, boxes_changed, p_raw_one_sided, gate_pass`（`band`=発走前の帯）。
+/workspace/banma_band_winner_profiles/shared/eval.py
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py
+/workspace/banma_band_winner_profiles/scripts/02_build_kit.py
+/workspace/banma_band_winner_profiles/shared/lib_frame.py
+/workspace/banma_band_winner_profiles/shared/eval.py
+/workspace/banma_band_winner_profiles/prevday_v2/kit/lib_frame.py
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py
+/workspace/banma_band_winner_profiles/scripts/07_report.py
+/workspace/banma_band_winner_profiles/scripts/05_profile.py
+[kept] r
+[cells[4]]
+</cursor_untrusted_data_redacted>

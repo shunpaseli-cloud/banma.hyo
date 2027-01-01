@@ -1,0 +1,65 @@
+2027-01-01T21:59:46+09:00
+<cursor_untrusted_data_redacted source="TS">
+Plan: Super
+Weekly usage limit: 41.2% used. This limit is shared with the other apps on th
+6
+frame.npz
+races.csv
+# 共有キット v2（前日確定情報のみ）— 旧版 `../../shared/` は上書きしていません
+
+**制約（明記）:** 特徴量・帯分けは発走前に確定する point-in-time 情報のみ。NAR公式実測水分は可。発走後確定情報（タイム・着順・配当）とS2推定は不使用。
+一次の制約は「前日に確定する情報のみ」で、帯分けの主（`band_prev`）はこれに従う。公式実測水分は副（`band_off`）として並走。
+
+## 帯分け
+- `band_prev`（主）: 前日確定情報のみ。`yhat = a + b·L + c·log1p(P0)`（係数 `band_prev_model.json`: const 0.777, L 0.485, log1p(P0) 0.322。選定期間かつP0がPITの2024-01-20〜2024-12-31の行のみでOLS）。
+  - L = 直前開催日の最終Rの公式水分（その開催日の終了後に確定。`prev_meeting_last_L`、生の公式値から再計算し v1 の列と全一致）。
+  - P0 = 当日雨量予報（前日発行 previous_runs day1。2024-01-20以降は point-in-time）。
+  - **2024-01-20より前**: P0 は historical-forecast（非PIT）なので使わず、`yhat = L`（直前開催日の最終公式値のcarry-over。係数なし）。
+  - L欠測（2023-01-02の12R）は `unk`（補正なし＝本番BOX）。
+  - yhat<1.8 normal / <3.0 rain / ≥3.0 heavy。`wet` = rain+heavy。公式帯との一致率 71.0%（確認期間 75.3%）。
+- `band_off`（副・正当）: `official_moisture_pct`（NAR公式、各Rの発走前直近測定）。
+- **不使用**: S2（当日1R補正）、S1（当日朝stage1の予報＝前日発行ではない）、`actual`（公式ではない）。races.csv/features.csv.gz から `s1,s2,s2_real,band_pre,band_pre_9am,R_s1_9am_moisture,R_s2_prerace_moisture` を削除済み。
+
+## 特徴量
+H（40、レース内z）＋ R（6: `R_fc_prevday_P0_mm, R_fc_prevday_P1_mm, R_prev_meeting_last_moisture, R_class_val, R_field, R_race_no`）。v1から S1/S2 の2項目を削除。
+全て前日出走表の項目か過去の履歴（Eloは過去着順のみ、TEはprior開催日のみ）。公式水分は特徴量に入れていない（帯分けのみ）。
+
+## 評価
+- `eval.py`: `GATE_ROI=1.10`、`band_col` 既定 `band_prev`、`wet` は rain+heavy（`unk`を含めない）。本番再現は v1 と同一（確認248的中・ROI 91.2%）。
+- ゲート: 確認ROI>110% かつ 的中≥本番 かつ boxes_changed≥10。**オーナーの採用規則（23:09）: 確認的中≥単位内の本番なら適用可（ROIは参考）**。同一層・帯の排他的な案の中では的中最多（同数ROI）。
+- `units.csv`: 帯分け別の単位・適格性。`preregistration_v2.json`（+`.sha256`）: v2事前登録。
+
+## 注意
+- 本番BOX（比較基準）自体は本番の定義のまま（≤3歳は当日体重と水分予測を使う）。ここで変えたのは候補側の特徴量と帯分けのみ。
+- 係数は選定期間（2024）で当てはめ、2024の選定行には in-sample で適用。確認期間は選定に一切関与しない。
+
+## 改訂履歴
+- 2026-12-06 23:2x v2 作成（v1 `shared/` は不変）。
+/workspace/banma_exp_anchor_gap/scripts:
+00_prereg.py
+01_moisture_variants.py
+02_run.py
+03_evaluate.py
+04_splice_check.py
+engine_ag.py
+engine_base.py
+engine_rr.py
+
+/workspace/banma_rain_review_20261206:
+NOTES.md
+inputs
+outputs
+scripts
+audit.json
+base_rates.csv
+bootstrap.csv
+calibration_abs.csv
+calibration_rel.csv
+chaos_lambda.py
+check_wfit.mjs
+coefficients_abs.csv
+coefficients_rel.csv
+crosstab.csv
+[kept] W, u, r
+[cells[0]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,81 @@
+2027-01-01T17:00:52+09:00
+<cursor_untrusted_data_redacted source="TS">
+# ---- graded ロジット a22 版: 履歴は2022年1月2日から、学習は2023年1月1日以降の重賞（全頭4歳以上）の出走、40走以上で学習 ----
+A2=A[A.date.astype(str)>='2022-01-02']
+hist2={}
+for k,g in A2[A2.starter].sort_values(['date','rid']).groupby('key'):
+    fin=g.finish.values.astype(float); ok=(g.status.values=='finished')&np.isfinite(fin)
+    hist2[k]=(g.date.values,fin,ok,np.where(ok,(fin-1)/np.maximum(g.n.values-1,1),np.nan),g.gr.values)
+G['hist_rows']=hist2
+GR=[rid for rid in GX]  # 全頭4歳以上の重賞
+GX2={rid:np.array([gfeatsrc(k,RR.date[rid]) for k in grp[rid].key],float) for rid in GR}
+def wf_logit(GXd,train_from,min_starts):
+    out={}; byday={}
+    for rid in GR: byday.setdefault(RR.date[rid],[]).append(rid)
+    for D in sorted(byday):
+        prior=[r for r in GR if train_from<=RR.date[r]<D]
+        n=sum(len(GY[r]) for r in prior)
+        if n<min_starts: continue
+        mu,sd,b=fit_logit(np.vstack([GXd[r] for r in prior]),np.concatenate([GY[r] for r in prior]))
+        for rid in byday[D]: out[rid]=b[0]+((GXd[rid]-mu)/sd)@b[1:]
+    return out
+WF2=wf_logit(GX2,'2023-01-01',40); WF3=wf_logit(GX2,'2022-01-02',40)
+# ---- 変種 ----
+def cls_delta(rid,g):
+    m=RR.pre_moist[rid]; w=0.5 if m>=2.5 else (0.25 if m>=1.8 else 0.0); return -0.605*w*z(g.class_up.values)
+def box_str(g,bi): return '-'.join(map(str,sorted(int(g.umaban.values[k]) for k in bi)))
+def race_box(rid,var):
+    g=grp[rid]; u=g.umaban.values; mem=g.mem.values.astype(bool); mi=int(np.where(mem)[0][0]) if mem.any() else None
+    yrow=(g.layer.values=='≤3歳').all() if 'layer' in g else False
+    s=g.score.values.astype(float)
+    if rid not in GX:   # 3歳以下を含む重賞（Y 扱い）
+        if var.get('y_nolowj'): s=g.s0.values.astype(float)
+        return box_str(g,topbox(u,s,mi))
+    logit={'v4e':WF,'a22':WF2,'a22_2022':WF3}[var.get('logit','v4e')].get(rid)
+    base=s if var.get('base','pl')=='pl' else np.array([M1.get(rid,{}).get(int(x),np.nan) for x in u])
+    if not np.isfinite(base).all(): base=s
+    if logit is not None: return box_str(g,topbox(u,0.5*z(base)+0.5*z(logit),mi))
+    fb=var.get('fallback','v4e')
+    if fb=='v4e': return box_str(g,topbox(u,s,mi))
+    if fb=='card': return box_str(g,topbox(u,base,mi))
+    if fb=='age4': return box_str(g,plbox(s+cls_delta(rid,g),mi))
+VARS={'G0 v4e':{},
+ 'G1 3歳以下を含む重賞は低騎手減点なし':{'y_nolowj':True},
+ 'G2 基礎を card M1（a22）に':{'base':'m1'},
+ 'G3 ロジットを a22（履歴2022年1月2日〜・学習2023年1月1日〜・40走）に':{'logit':'a22'},
+ 'G4 ロジット未学習のときは card の上位3頭':{'fallback':'card'},
+ 'G5 ロジット未学習のときは ≥4歳平場と同じ':{'fallback':'age4'},
+ 'G6 G1＋G2＋G3＋G4':{'y_nolowj':True,'base':'m1','logit':'a22','fallback':'card'},
+ 'G7 G1＋G2＋G3＋G5':{'y_nolowj':True,'base':'m1','logit':'a22','fallback':'age4'},
+ 'G8 G1＋G2＋ロジット a22（学習2022年1月2日〜）＋G5':{'y_nolowj':True,'base':'m1','logit':'a22_2022','fallback':'age4'},
+}
+rows=[]; per={}
+for nm,var in VARS.items():
+    bs={rid:race_box(rid,var) for rid in T if rid in grp}
+    same={rid:bs[rid]==BR.box[rid] for rid in bs}
+    per[nm]=same
+    def kind(rid):
+        if rid not in GX: return 'Y扱い'
+        return 'O_graded' if rid>='20230430' else 'O_normal扱い(2023年1〜3月)'
+    r=dict(variant=nm,races=len(same),same=sum(same.values()),rate=round(100*np.mean(list(same.values())),1))
+    for k in ['Y扱い','O_graded','O_normal扱い(2023年1〜3月)']:
+        v=[same[x] for x in same if kind(x)==k]; r[k]=f"{sum(v)}/{len(v)}"
+    hits=0; pay=0
+    for rid,b in bs.items():
+        hp=[y for cc,y in pays.get(rid,[]) if '-'.join(map(str,sorted(cc)))==b]; hits+=bool(hp); pay+=sum(hp)
+    r['hits_2023_2026']=hits; r['roi']=round(pay/len(bs)/6,2)
+    rows.append(r); print(r,flush=True)
+pd.DataFrame(rows).to_csv(f'{OUT}/s8_graded_variants.csv',index=False,encoding='utf-8-sig')
+# 診断: 基礎とロジットの相関（O_graded）
+dg=[]
+for rid in T:
+    if rid not in GX or rid not in WP: continue
+    g=grp[rid]; u=g.umaban.values.astype(int); wp=dict(zip(FJ.get(rid,[]),WP[rid]))
+    e=np.array([wp.get(int(x),np.nan) for x in u]); m1=np.array([M1.get(rid,{}).get(int(x),np.nan) for x in u]); pl=g.score.values
+    if np.isfinite(e).all():
+        dg.append(dict(rid=rid,corr_M1mine_M1exist=pd.Series(m1).corr(pd.Series(e)),corr_PL_M1exist=pd.Series(pl).corr(pd.Series(e)),maxdiff_M1=float(np.nanmax(np.abs(m1-e)))))
+D=pd.DataFrame(dg); print('M1 診断',len(D),D[['corr_M1mine_M1exist','corr_PL_M1exist','maxdiff_M1']].median().round(4).to_dict())
+print('ロジットあり v4e/a22/a22_2022:',sum(r in WF for r in T),sum(r in WF2 for r in T),sum(r in WF3 for r in T))
+[kept] a
+[cells[21]]
+</cursor_untrusted_data_redacted>

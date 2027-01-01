@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`grep -n "import" ${H}/dump_features_ext.mjs | head -5; rg -n "class_up" /workspace/banma_results_20261228_publish/repo/frontend/src -g '*.js' | head -8`});
+console.log(r.stdout.slice(0,4000));

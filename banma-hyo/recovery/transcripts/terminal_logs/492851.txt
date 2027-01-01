@@ -1,0 +1,32 @@
+---
+pid: 1089600
+cwd: "/home/workdir/banma-hyo/validations/sel_pick_deploy_20261217"
+command: "cd /home/workdir/banma-hyo/validations/sel_pick_deploy_20261217 && python3 - <<'PY'\nimport re,difflib,json\npairs=[('ghp/assets/index-MC2ScSqL.js','repo/frontend/dist/assets/index-Bse5w4Bh.js'),\n('ghp/assets/raceResults-ByXxp0kI.js','repo/frontend/dist/assets/raceResults-CRzS0hNq.js'),\n('ghp/assets/RecommendationCard-D-lZA4Hg.js','repo/frontend/dist/assets/RecommendationCard-P9_nK-yS.js'),\n('ghp/assets/feedback-Ca59Frao.js','repo/frontend/dist/assets/feedback-B-q99dsK.js')]\nnorm=lambda s: re.sub(r'-[-\\w]{8}\\.(js|css)', r'.\\1', s)\nfor a,b in pairs:\n    x=norm(open(a).read()); y=norm(open(b).read())\n    print(a,b,len(x),len(y),x==y)\n    if x!=y:\n        sm=difflib.SequenceMatcher(None,x,y,autojunk=False)\n        n=0\n        for tag,i1,i2,j1,j2 in sm.get_opcodes():\n            if tag!='equal':\n                n+=1\n                if n<=12: print('  ',tag, repr(x[max(0,i1-40):i2+40][:260]), '=>', repr(y[max(0,j1-40):j2+40][:260]))\n        print('  hunks',n)\nPY"
+status: failed   
+started_at: 2026-12-20T11:13:07.451Z
+running_for_ms: 1607353  
+---
+ghp/assets/index-MC2ScSqL.js repo/frontend/dist/assets/index-Bse5w4Bh.js 3984718 3984718 True
+ghp/assets/raceResults-ByXxp0kI.js repo/frontend/dist/assets/raceResults-CRzS0hNq.js 601406 604422 False
+   replace '026-12-20",retrieved_at_jst:"2026-12-20T19:11:22+09:00",confirmed_races:{"2026-11-' => '026-12-20",retrieved_at_jst:"2026-12-20T20:12:01+09:00",confirmed_races:{"2026-11-'
+   insert '12-20",retrieved_at_jst:"2026-12-20T19:11:22+09:00",confirmed_races:{"2026-11-28' => '12-20",retrieved_at_jst:"2026-12-20T20:12:01+09:00",confirmed_races:{"2026-11-28":1'
+   delete '2-20",retrieved_at_jst:"2026-12-20T19:11:22+09:00",confirmed_races:{"2026-11-28":12' => '0",retrieved_at_jst:"2026-12-20T20:12:01+09:00",confirmed_races:{"2026-11-28":12'
+   replace '12-14":12,"2026-12-19":12,"2026-12-20":10},pending_races:["20261220-R11","2026122' => '12-14":12,"2026-12-19":12,"2026-12-20":12},pending_races:[],payout_missing_races:'
+   delete '-19":12,"2026-12-20":10},pending_races:["20261220-R11","20261220-R12"],payout_missing_races:[],crosscheck_dis' => '-19":12,"2026-12-20":12},pending_races:[],payout_missing_races:[],crosscheck_dis'
+   replace 'ote:"NAR公式 RaceMarkTable 2026-12-20 の確定10Rを一次出典とし、NAR RefundMoneyList で三連複・三連単を照合' => 'ote:"NAR公式 RaceMarkTable 2026-12-20 の確定12Rを一次出典とし、NAR RefundMoneyList で単勝・三連複・三連単'
+   insert '2-20 の確定10Rを一次出典とし、NAR RefundMoneyList で三連複・三連単を照合（不一致0）。スポーツナビはHTTP 500、ばんえい公式成' => '2-20 の確定12Rを一次出典とし、NAR RefundMoneyList で単勝・三連複・三連単を照合（不一致0）。11R・12Rは全着順掲載を確認。"}},K='
+   delete 'し、NAR RefundMoneyList で三連複・三連単を照合（不一致0）。スポーツナビはHTTP 500、ばんえい公式成績表PDFは未公開のため照合不可。未確定: 11R, 12R。"}},K={"2026-11-06":{status:"fi' => 'AR RefundMoneyList で単勝・三連複・三連単を照合（不一致0）。11R・12Rは全着順掲載を確認。"}},K={"2026-11-06":{st'
+   replace 'TTP 500、ばんえい公式成績表PDFは未公開のため照合不可。未確定: 11R, 12R。"}},K={"2026-11-06":{status:"final",' => 'RefundMoneyList で単勝・三連複・三連単を照合（不一致0）。11R・12Rは全着順掲載を確認。"}},K={"2026-11-06":{status'
+   insert '00、ばんえい公式成績表PDFは未公開のため照合不可。未確定: 11R, 12R。"}},K={"2026-11-06":{status:"final",not' => 'ndMoneyList で単勝・三連複・三連単を照合（不一致0）。11R・12Rは全着順掲載を確認。"}},K={"2026-11-06":{status:"final",not'
+   replace 'nfirmed_races:12},"2026-12-20":{status:"provisional",confirmed_races:10,note:"10/12R' => 'nfirmed_races:12},"2026-12-20":{status:"final",confirmed_races:12,note:"12/12R確定"'
+   delete 'ed_races:12},"2026-12-20":{status:"provisional",confirmed_races:10,note:"10/12R確定（残' => 'irmed_races:12},"2026-12-20":{status:"final",confirmed_races:12,note:"12/12R確定"}'
+  hunks 63
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'ghp/assets/RecommendationCard-D-lZA4Hg.js'
+
+---
+exit_code: 1
+elapsed_ms: 1607353
+ended_at: 2026-12-20T11:39:54.804Z
+---

@@ -1,0 +1,21 @@
+---
+pid: 917732
+cwd: "/workspace"
+command: "cd /home/workdir/banma-hyo/frontend && (test -x .venv/bin/python || (python3 -m venv .venv && .venv/bin/pip install -q pdfplumber)) && .venv/bin/python scripts/fetch_pdf_races.py --path 000000/17/0000001776 --out /tmp/races_20261106.json && .venv/bin/python scripts/fetch_pdf_races.py --path 000000/17/0000001777 --out /tmp/races_20261107.json && .venv/bin/python scripts/fetch_pdf_races.py --path 000000/17/0000001778 --out /tmp/races_20261108.json && python3 -c \"\nimport json\nfor d in ['20261106','20261107','20261108']:\n  r=json.load(open(f'/tmp/races_{d}.json'))\n  print(d, 'races', len(r), 'entries', sum(len(x['entries']) for x in r), 'sample', r[0]['name'] if r else None, 'fields', sorted(r[0]['entries'][0].keys()) if r and r[0]['entries'] else None)\n\""
+title: "Parse official PDFs for Nov 6-8"
+status: succeeded
+started_at: 2026-11-06T07:12:12.967Z
+running_for_ms: 30754    
+---
+OK 12 races (2026-11-06)
+OK 12 races (2026-11-07)
+OK 12 races (2026-11-08)
+20261106 races 12 entries 118 sample 帯広1R fields ['age', 'gate', 'horse_id', 'jockey', 'name', 'race_id', 'recent_form', 'sex', 'sled_weight', 'umaban', 'weight_reduction']
+20261107 races 12 entries 116 sample 帯広1R ありがとう帯広!旅費回収杯 fields ['age', 'gate', 'horse_id', 'jockey', 'name', 'race_id', 'recent_form', 'sex', 'sled_weight', 'umaban', 'weight_reduction']
+20261108 races 12 entries 117 sample 帯広1R ちゃむさんじゅっさい記念 fields ['age', 'gate', 'horse_id', 'jockey', 'name', 'race_id', 'recent_form', 'sex', 'sled_weight', 'umaban', 'weight_reduction']
+
+---
+exit_code: 0
+elapsed_ms: 30754
+ended_at: 2026-11-06T07:12:43.721Z
+---

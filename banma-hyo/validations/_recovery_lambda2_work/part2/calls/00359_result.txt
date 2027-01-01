@@ -1,0 +1,25 @@
+2027-01-01T17:12:07+09:00
+<cursor_untrusted_data_redacted source="TS">
+export function checkSubscriptionUsage(input?: CheckSubscriptionUsageInput): Promise<string>;
+export interface CheckSubscriptionUsageInput {
+  /** Up to two of bot, activity, routine, or day to group by, outermost first. */
+  breakdown?: ("bot" | "activity" | "routine" | "day")[];
+  /** A bot name as the user calls it. */
+  bot?: string;
+  /** A routine name as the user calls it. */
+  routine?: string;
+  /** Only this kind of activity. */
+  activity?: "chats" | "routines" | "bot" | "group_chats";
+  /** The window the shares cover. Default this_week. this_billing_cycle is an Enterprise team's current billing cycle. The percent used, on-demand, and reset are always current. */
+  period?: "this_week" | "last_7_days" | "last_30_days" | "this_billing_cycle";
+  /** Most bots or routines listed per level; the rest are summed. Default 5. */
+  limit?: number;
+}
+"Plan: Super\nWeekly usage limit: 23.9% used. This limit is shared with the other apps on their plan, so it isn't only Grok Bot.\nThe weekly usage limit resets Friday, Jan 8 at 07:23 their local time (in 6d 14h).\nAdditional usage credits left: $0. Once included usage runs out, Grok Bot stops working until they add credits in Settings > Usage > On-demand usage."
+[kept] m
+[cells[39]]
+</cursor_untrusted_data_redacted>
+2027-01-01T17:12:07+09:00
+<cursor_untrusted_data_redacted source="SendToUser">
+Sent in the thread of task "ばん馬表 重賞の切り分けと長い履歴比較" (T-16).
+</cursor_untrusted_data_redacted>

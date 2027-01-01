@@ -1,0 +1,10 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${O}; grep -n "def is_graded" -A6 stageD_evaluate_v4e.py; grep -n "^GRADES\\|GRADES =\\|STARTER =" /workspace/banma_age4_graded_analysis/analyze_graded.py; python3 - <<'EOF'
+import pandas as pd, pickle, glob
+E=pd.read_csv('/workspace/banma_age4_graded_analysis/graded_walkforward_predictions.csv')
+er=set(c.split(':')[0].replace('-','')+'-R%02d'%int(c.split(':')[2]) for c in E.canonical_id)
+print('既存重賞レース数',len(er), min(er), max(er))
+import json
+print(E.grade.value_counts().to_dict())
+EOF`});
+console.log(r.stdout, r.stderr.slice(-800));

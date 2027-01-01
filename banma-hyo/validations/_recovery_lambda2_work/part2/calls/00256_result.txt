@@ -1,0 +1,19 @@
+2027-01-01T16:15:24+09:00
+<cursor_untrusted_data_redacted source="TS">
+00_prereg.py
+01_run.py
+02_evaluate.py
+03_leak_audit.py
+04_report.py
+__pycache__
+engine_base.py
+engine_rr.py
+15:        a = np.load(AM / "horse_arrays.npz"); b = np.load(OUT / "rebuild_arrays.npz")
+16:        self.X29, self.Xex, self.y = a["X29"], a["Xex"], a["y"]
+19:        self.M3 = b["M3"] if "M3" in b.files else np.full(len(self.y), np.nan)
+33:        self.is_y = np.isin(self.sub, list(Y_SUBS)); self.is_o = self.sub == "pure_O"
+34:        self.row_layer = np.array([self.layer_of.get(r, "warm") for r in self.rid])
+40:    def msrc(self, src):
+[kept] r
+[cells[2]]
+</cursor_untrusted_data_redacted>

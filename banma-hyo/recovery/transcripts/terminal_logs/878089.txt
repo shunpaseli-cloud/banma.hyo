@@ -1,0 +1,28 @@
+---
+pid: 433047
+cwd: "/workspace/banma_ghp_dec6"
+command: "cd /workspace/banma_results_20261206_publish\necho local_index: $(grep -o 'index-[A-Za-z0-9_-]*\\.js' /workspace/banma_ghp_dec6/index.html | head -1)\necho local_ver: $(sha256sum /workspace/banma_ghp_dec6/verified-results.json | cut -c1-16)\necho local_conf: $(sha256sum /workspace/banma_ghp_dec6/confidence-results.json | cut -c1-16)\necho local_moist: $(sha256sum /workspace/banma_ghp_dec6/moisture_prediction_log.json | cut -c1-16)\nsleep 45\nCB=$(date +%s)\nfor f in verified-results.json confidence-results.json moisture_prediction_log.json; do\n  echo live_$f $(curl -s -m 30 \"https://shunpaseli-cloud.github.io/banma.hyo/$f?cb=$CB\" | sha256sum | cut -c1-16) $(sha256sum /workspace/banma_ghp_dec6/$f | cut -c1-16)\ndone\necho live_index $(curl -s -m 20 \"https://shunpaseli-cloud.github.io/banma.hyo/index.html?cb=$CB\" | grep -o 'index-[A-Za-z0-9_-]*\\.js' | head -1)\n# also confirm 12R final on live JSON\npython3 - <<'E'\nimport json,urllib.request\nu='https://shunpaseli-cloud.github.io/banma.hyo/verified-results.json?cb=' + str(__import__('time').time())\nd=json.load(urllib.request.urlopen(u, timeout=30))\nprint('date', d['dates']['2026-12-06'])\nprint('R9', d['races']['20261206-R09']['status'], d['races']['20261206-R09']['payouts']['trifecta'])\nprint('R10', d['races']['20261206-R10']['status'], d['races']['20261206-R10']['payouts']['trifecta'])\nprint('R11', d['races']['20261206-R11']['status'], d['races']['20261206-R11']['payouts']['trifecta'])\nprint('R12', d['races']['20261206-R12']['status'], d['races']['20261206-R12']['payouts']['trifecta'])\nE\n"
+title: "Wait for Pages and verify live JSON matches deploy"
+status: succeeded
+started_at: 2026-12-06T11:43:41.529Z
+running_for_ms: 45669    
+---
+local_index: index-CJgSPqm7.js
+local_ver: 91fc9cbc6f3ea309
+local_conf: 4f8c22fc570f49c6
+local_moist: 6b8e6414d2c82661
+live_verified-results.json 91fc9cbc6f3ea309 91fc9cbc6f3ea309
+live_confidence-results.json 4f8c22fc570f49c6 4f8c22fc570f49c6
+live_moisture_prediction_log.json 6b8e6414d2c82661 6b8e6414d2c82661
+live_index index-CJgSPqm7.js
+date {'status': 'final', 'confirmed_races': 12}
+R9 final [{'combo': [10, 6, 9], 'yen': 14710}]
+R10 final [{'combo': [5, 4, 10], 'yen': 21100}]
+R11 final [{'combo': [3, 10, 5], 'yen': 270280}]
+R12 final [{'combo': [8, 1, 3], 'yen': 26720}]
+
+---
+exit_code: 0
+elapsed_ms: 45668
+ended_at: 2026-12-06T11:44:27.198Z
+---

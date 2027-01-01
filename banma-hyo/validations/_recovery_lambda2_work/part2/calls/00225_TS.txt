@@ -1,0 +1,6 @@
+import { writeFile, shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r0=await shell({command:`cd /home/workdir/banma-hyo && awk '{print $2}' ${O}/protected_before.sha256 | xargs sha256sum > ${O}/protected_after.sha256 && diff <(sort ${O}/protected_before.sha256) <(sort ${O}/protected_after.sha256) && echo SAME; wc -l < ${O}/protected_after.sha256; ls ${O}`});
+const u=await checkSubscriptionUsage({} as any);
+console.log(r0.stdout, JSON.stringify(u).match(/\d+(\.\d+)?% used/)?.[0]);

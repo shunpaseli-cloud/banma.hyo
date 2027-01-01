@@ -1,0 +1,20 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const [u,r]=await Promise.all([checkSubscriptionUsage({} as any),shell({command:`cat ${O}/log_s6.txt; cd /home/workdir/banma-hyo/validations; python3 - <<'E'
+import json, pandas as pd, collections
+S={r['race_id']:r for r in json.load(open('jockey_penalty_prod_20261227/saved_box_scores_20261108_1221.json'))}
+B=pd.read_csv('one_hit_vs_zero_hit_20261228/_baseline_race.csv').set_index('rid'); X=B[(B.layer=='≤3歳')&~B.modeled]
+snap={r['race_id']:r for r in json.load(open('pred_20261228_draft/prod_snapshot/frontend/src/data/prediction_snapshot.json'))['races']}
+H=pd.read_csv('${O}/horse_scores_2019_2026_v4c.csv'); bx=H[H.in_box].groupby('race_id').umaban.apply(lambda s:'-'.join(map(str,sorted(s))))
+rows=[]
+for rid in X.index:
+  s=S[rid]; bm=s['box_method']; sv='-'.join(map(str,sorted(s['saved_box'])))
+  rows.append(dict(rid=rid,date=s['date'],kind=s['kind'],bm=str(bm),base=B.box[rid],saved=sv,mine=bx.get(rid),which=collections.Counter(str((p.get('model') or {}).get('which')) for p in snap.get(rid,{}).get('predictions',[]))))
+D=pd.DataFrame(rows); D['same']=D.base==D.mine; D['base_eq_saved']=D.base==D.saved
+print(D.groupby(['bm']).agg(n=('same','size'),agree=('same','mean'),base_eq_saved=('base_eq_saved','mean'),dmin=('date','min'),dmax=('date','max')).to_string())
+print(D[D.bm=='None'][['rid','kind','which']].to_string())
+print(D.groupby('bm').which.apply(lambda s: sum(s,collections.Counter())).to_string())
+D.to_csv('${O}/s6_151_sources.csv',index=False,encoding='utf-8-sig')
+E`,block_until_ms:60000})]);
+console.log(JSON.stringify(u).slice(0,80)); console.log(r.stdout.slice(0,5000),r.stderr.slice(-600));

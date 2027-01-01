@@ -1,0 +1,18 @@
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd ${O}; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import numpy as np, pandas as pd
+Z=np.load('s6_aligned.npz'); XE=Z['XE']; j=Z['j']; F=pd.read_pickle('B_feat_v5mb.pkl').iloc[j[j>=0]].reset_index(drop=True)
+I=pd.read_csv('/workspace/banma_age_models/outputs/horse_index.csv')
+F['e']=XE[:,10]; F['m']=F.jockey_count.values; F['date']=I.date.values
+# per jockey cum count within horse_index order
+I['jk']=F.jockey.values
+I['cc']=I.groupby('jk').cumcount()
+F['cc_idx']=I.cc.values
+for y in ['2022','2023','2025','2026']:
+  s=F[F.date.str[:4]==y]; print(y, 'e/m ratio median', round((s.e/s.m.replace(0,np.nan)).median(),3), 'corr e~cc_idx',round(s.e.corr(s.cc_idx),4), 'eq cc',round((s.e==s.cc_idx).mean(),3), 'eq cc+?',round(((s.e-s.cc_idx)).median(),1))
+print(F[['rid','umaban','jockey','e','m','cc_idx']].iloc[[100,5000,30000,70000]].to_string())
+# existing jockey_count per jockey on a fixed day
+s=F[F.rid.str.startswith('20251220')]; print(s[['jockey','e','m','cc_idx']].drop_duplicates('jockey').head(12).to_string())
+E`,block_until_ms:120000});
+console.log(r.stdout.slice(-5000),r.stderr.slice(-800));

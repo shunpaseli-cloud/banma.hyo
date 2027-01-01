@@ -1,0 +1,16 @@
+---
+pid: 186844
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('frontend/src/calculateSnapshot.js');s=p.read_text().replace(' return races.map(original=>{',' const rows=races.map(original=>{');s=s.replace('\\n })\\n}', '\\n })\\n // Canonical JSON representation (auxiliary NaN rates become null).\\n return JSON.parse(JSON.stringify(rows))\\n}');p.write_text(s)\nPY\ncd frontend && node tests/shared-snapshot.mjs"
+title: "Normalize non-finite auxiliary metadata consistently for CLI/browser snapshots and rerun full cross-view/version regression"
+status: succeeded
+started_at: 2026-11-07T21:37:57.924Z
+running_for_ms: 1347     
+---
+PASS shared snapshot: all36 exact CLI replay; normal/confidence/results/detail same version/top3/score/confidence/6 tickets; Nov8 R4 4-10-8/.744; one concurrent calculation; stable load order; latest-input refresh; immutable history; stale/version mismatch/missing weather; strict prestart boundary; no auto learning.
+
+---
+exit_code: 0
+elapsed_ms: 1347
+ended_at: 2026-11-07T21:37:59.271Z
+---

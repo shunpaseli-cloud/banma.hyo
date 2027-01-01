@@ -1,0 +1,16 @@
+import { read, shell, writeFile } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const N="/home/workdir/banma-hyo/validations/recency_weighted_20270101";
+const [u,s,rm,ev]=await Promise.all([checkSubscriptionUsage({} as any), shell({command:`cd /home/workdir/banma-hyo && sha256sum -c ${N}/protected_before.sha256 --quiet && echo CHECK_OK; ls ${N} | grep ydecay2; date`}), read({path:N+"/ydecay_run_models.py"}), read({path:N+"/ydecay_evaluate.py"})]);
+console.log(JSON.stringify(u).match(/[\d.]+% used/)?.[0], s.stdout);
+// build run script
+let run=rm.content.replace("dec=float(sys.argv[1]); p=f'{C}/ydecay_Y_d{int(round(dec*100)):03d}.npz'",
+ "dec=float(sys.argv[1]); dech=float(sys.argv[2]); p=f'{C}/ydecay2_Y_n{int(round(dec*100)):03d}_h{int(round(dech*100)):03d}.npz'")
+ .replace("        w=dec**((i-1-DN).astype(float))\n","        w=dec**((i-1-DN).astype(float)); wh=dech**((i-1-DN).astype(float))\n")
+ .replace("mh=fit(XiT[past],y[past],w[past],1.0)","mh=fit(XiT[past],y[past],wh[past],1.0)")
+ .replace("'ydY'","'yd2Y'").replace("print(dec,'done'","print(dec,dech,'done'")
+ .replace('"""ydecay:','"""ydecay2: 通常・雨の重み dec^n と重の重み dech^n を別々に指定（preregistered_ydecay2.json）。ydecay_run_models.py の写し。')
+ .replace("出力 cache/ydecay_Y_dXXX.npz","出力 cache/ydecay2_Y_nXXX_hYYY.npz");
+for(const k of ["dech=float","wh[past]","ydecay2_Y_n","wh=dech"]) if(!run.includes(k)) console.log("MISS",k);
+console.log(rm.content.includes("'ydY'"));
+var RUN=run, EV=ev.content;

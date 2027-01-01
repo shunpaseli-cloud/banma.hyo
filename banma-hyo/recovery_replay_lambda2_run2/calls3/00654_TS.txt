@@ -1,0 +1,23 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma-hyo/data_dig_lambda2; python3 - <<'E'
+import pandas as pd, json
+U=json.load(open('/workspace/banma_card_horse_score_experiment/races_unified.json'))
+print(U[0]['horses'][0])
+a=pd.read_csv('outputs/a_history_2019_2022_v2.csv',usecols=['rid','umaban','post_time'])
+a=a[a.rid.str.startswith('2022')]
+m={}
+for r in U:
+  if r['rid'].startswith('2022'):
+    for h in r['horses']: m[(r['rid'],int(h.get('no') or h.get('umaban') or 0))]=h
+keys=[k for k in m]; print('unified 2022 horses',len(keys))
+tk=[k for k in m[keys[0]] if 'time' in k.lower()]; print('time keys',tk)
+E
+python3 - <<'E'
+import pandas as pd
+rm=pd.read_csv('/workspace/banma-hyo/data_dig_lambda2/outputs/races_moisture_payout_2019_2026_recovery.csv')
+for lo,hi,lab in [('2019-01-01','2022-12-31','2019-2022'),('2023-01-02','2026-12-21','2023-2026')]:
+  x=rm[(rm.date>=lo)&(rm.date<=hi)]
+  for c in ['prev_race_moist','prev_meeting_last_moist']:
+    e=(x[c]-x.moist).abs(); print(lab,c,'MAE',round(e.mean(),3),'n',e.notna().sum())
+E`});
+console.log(r.stdout, r.stderr.slice(-600));

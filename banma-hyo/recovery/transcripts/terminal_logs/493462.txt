@@ -1,0 +1,15 @@
+---
+pid: 261864
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\nimport shutil,hashlib,json\nB=Path('/workspace/banma_confidence_backtest_2023_2026');O=Path('/workspace/banma_confidence_box4_gt08')\nfor name in ['canonical_races.json','training_race_ids.json']:shutil.copyfile(B/name,O/name)\nshutil.copytree(B/'engine',O/'engine',dirs_exist_ok=True)\np=O/'engine/run_backtest.mjs';s=p.read_text();needle=\"const box=rec.selection_meta.top3.map(v=>v.umaban);\";assert needle in s\ns=s.replace(needle,needle+\"\\n  const ranking_top4=forceAxisOrder(preds).slice(0,4).map(p=>r.entries.find(e=>e.horse_id===p.horse_id).umaban);\\n  if(JSON.stringify(ranking_top4.slice(0,3))!==JSON.stringify(box))throw Error('Top3/top4 ranking mismatch');\")\nneedle=\"box_umaban:box,hit:\";assert needle in s;s=s.replace(needle,\"box_umaban:box,ranking_top4,hit:\")\np.write_text(s)\ninputs={str(B/n):hashlib.sha256((B/n).read_bytes()).hexdigest() for n in ['canonical_races.json','training_race_ids.json','prediction_rows.json','engine/run_backtest.mjs']}\n(O/'input_manifest.json').write_text(json.dumps({'original_inputs':inputs,'copied_canonical_sha256':hashlib.sha256((O/'canonical_races.json').read_bytes()).hexdigest(),'copied_model_sha256':hashlib.sha256((O/'engine/data/learned_model.json').read_bytes()).hexdigest(),'instrumentation_only':'Output ranking_top4 after unchanged recommendation calculation; original top3/confidence untouched. No result-based fourth-horse selection.'},ensure_ascii=False,indent=2))\nPY\nnode /workspace/banma_confidence_box4_gt08/engine/run_backtest.mjs > /workspace/banma_confidence_box4_gt08/replay_progress.txt 2>&1"
+title: "Replay the unchanged frozen models in a separate directory and record the fourth-ranked horse"
+status: succeeded
+started_at: 2026-11-08T02:38:43.107Z
+running_for_ms: 3719     
+---
+
+---
+exit_code: 0
+elapsed_ms: 3719
+ended_at: 2026-11-08T02:38:46.826Z
+---

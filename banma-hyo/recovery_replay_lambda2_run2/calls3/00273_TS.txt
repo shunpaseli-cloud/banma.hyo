@@ -1,0 +1,23 @@
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd /home/workdir/banma-hyo/validations; python3 - <<'E'
+import json, pandas as pd, numpy as np
+snap={r['race_id']:r for r in json.load(open('pred_20261228_draft/prod_snapshot/frontend/src/data/prediction_snapshot.json'))['races']}
+D=pd.read_csv('${O}/s6_151_sources.csv')
+H=pd.read_csv('${O}/horse_scores_2019_2026_v4c.csv').set_index(['race_id','umaban'])
+for bm in ['y_signals','model29']:
+  rid=D[D.bm==bm].rid.iloc[3]; x=snap[rid]
+  print(bm,rid,json.dumps(x['predictions'][0],ensure_ascii=False)[:1500]); print(json.dumps(x['selection_meta'],ensure_ascii=False)[:600])
+  print([(int(str(p['horse_id']).split('-')[-1]),round(p['score'],4),round(H.score.get((rid,int(str(p['horse_id']).split('-')[-1])),np.nan),4)) for p in x['predictions']])
+cs={}
+for _,d in D.iterrows():
+  x=snap.get(d.rid)
+  if not x: continue
+  a=[];b=[]
+  for p in x['predictions']:
+    u=int(str(p['horse_id']).split('-')[-1]); 
+    if (d.rid,u) in H.index: a.append(p['score']); b.append(H.score[(d.rid,u)])
+  if len(a)>3: cs.setdefault(d.bm,[]).append(pd.Series(a).rank().corr(pd.Series(b).rank()))
+print({k:(len(v),round(np.nanmean(v),3)) for k,v in cs.items()})
+E`,block_until_ms:60000});
+console.log(r.stdout.slice(0,7000),r.stderr.slice(-600));

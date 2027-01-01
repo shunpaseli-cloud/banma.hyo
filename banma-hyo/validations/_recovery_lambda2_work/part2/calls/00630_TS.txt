@@ -1,0 +1,2 @@
+const Bm=(globalThis as any).Bm, A=(globalThis as any).A, C=(globalThis as any).C;
+for (const [n,s] of [["A",A],["B",Bm],["C",C]] as any){ console.log(n, (s.match(/def /g)||[]).length, (s.match(/\.py/g)||[]).length); const f=[...new Set((s.match(/[A-Za-z0-9_]+\.py/g)||[]))]; console.log(f.join(" ")); const c=[...new Set((s.match(/[A-Za-z0-9_\-]+\.(csv|json|md|npz|pkl)/g)||[]))]; console.log(c.join(" ")); }

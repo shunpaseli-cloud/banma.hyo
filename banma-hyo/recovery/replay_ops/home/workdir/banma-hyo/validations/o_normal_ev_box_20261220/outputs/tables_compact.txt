@@ -1,0 +1,11 @@
+import json
+E=json.load(open("outputs/eval_raw.json"))
+R=E["results"]
+for p in ["select","confirm","recent_1108_1214","recent_1121_1214"]:
+    print("=====",p)
+    for c,v in R.items():
+        d=v[p]["s2"]; o=d["O_normal"]; a=d["ALL3"]; n2=v[p]["nos2"]["ALL3"]
+        bo=d.get("boot_O_vs_SEL"); ba=d.get("boot_ALL_vs_SEL")
+        s=f"{c:16s} O {o['hits']:3d} roi{o['roi_pct']:7.2f} avg{o['avg_hit_pay']} med{o['median_hit_pay']} ex1 {o['roi_ex_top1_pct']:6.2f} ex3 {o['roi_ex_top3_pct']:6.2f} chg{o['box_changed']:4d} | 3L {a['hits']:3d} roi{a['roi_pct']:6.2f} | n2 {n2['hits']:3d} roi{n2['roi_pct']:6.2f}"
+        if bo: s+=f" | dOh {bo['diff_hits']:+d}{bo['diff_hits_ci95']} dOroi {bo['diff_roi_pt']:+.1f}{bo['diff_roi_ci95']} | d3h {ba['diff_hits']:+d}{ba['diff_hits_ci95']} d3roi {ba['diff_roi_pt']:+.1f}{ba['diff_roi_ci95']}"
+        print(s)

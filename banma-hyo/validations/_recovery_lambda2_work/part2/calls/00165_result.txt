@@ -1,0 +1,34 @@
+2027-01-01T15:06:33+09:00
+<cursor_untrusted_data_redacted source="TS">
+61-                f['last_dnf']=1.0 if (last and last['dnf']) else 0.0
+62:                if last and r['ctype'] and last['ctype']==r['ctype']:
+63:                    f['class_change']=r['cval']-last['cval']; f['class_unknown_or_switch']=0.0
+64-                else: f['class_change']=0.0; f['class_unknown_or_switch']=1.0
+65-                f['scratch_hist']=math.log1p(sum(1 for s in scr[h['key']] if (D-d2(s)).days<=180))
+66-                J=[x for x in jk[h['jockey']] if (D-d2(x[0])).days<=365]
+67-                f['jockey_top3_365']=(sum(x[1] for x in J)+0.30*10)/(len(J)+10)
+68-                rows.append(dict(no=h['no'],band=b,finish=h['finish'],status=h['status'],pop=h.get('popularity'),f=f))
+69:            out.append(dict(rid=r['rid'],date=date,rtype=rtype,n=n,rows=rows,trifecta=r['trifecta'],tri_yen=r['tri_yen'],pdf_verified=r.get('pdf_verified'),src=r['src'],ctype=r['ctype']))
+70-            todays.append((r,st))
+71-        # update history only after the whole date (no same-day leakage)
+72-        for r,st in todays:
+73-            n=len(st)
+74-            for h in st:
+75-                dnf=h['status'] in ('did_not_finish','disqualified') or h['finish'] is None
+76-                nf=1.0 if dnf else (h['finish']-1)/(n-1)
+77-                fin=None if dnf else h['finish']
+78:                hist[h['key']].append(dict(date=date,nf=nf,win=int(fin==1),top3=int(fin is not None and fin<=3),w=h['w'],ctype=r['ctype'],cval=r['cval'],dnf=dnf))
+79-                jk[h['jockey']].append((date,int(fin is not None and fin<=3)))
+80-        for r in bydate[date]:
+81-            for h in r['horses']:
+82-                if not h['starter'] and h['status'] in ('withdrawn','excluded'): scr[h['key']].append(date)
+83-    return out
+84-
+85-def order_of(rows):
+86-    fin=[(r['finish'],i) for i,r in enumerate(rows) if r['status'] in('finished',) and r['finish'] is not None]
+{'rid': '20221203-R01', 'date': '2022-12-03', 'name': 'Ｃ１－７', 'ctype': 'G', 'cval': 7.35, 'craw': 'C1-7', 'trifecta': [[1, 5, 2]], 'tri_yen': [30380], 'pdf_verified': None, 'src': 'canonical2022'}
+{'rid': '20221203-R02', 'date': '2022-12-03', 'name': '誕生日ちっくおめでとうしっ２歳Ｄ－６', 'ctype': 'Y', 'cval': 4.3, 'craw': '2歳D-6', 'trifecta': [[6, 5, 8]], 'tri_yen': [30610], 'pdf_verified': None, 'src': 'canonical2022'}
+{'rid': '20221203-R03', 'date': '2022-12-03', 'name': '本別町馬事振興会記念２歳Ｃ－４', 'ctype': 'Y', 'cval': 3.2, 'craw': '2歳C-4', 'trifecta': [[3, 5, 4]], 'tri_yen': [16340], 'pdf_verified': None, 'src': 'canonical2022'}
+[kept] r
+[cells[12]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,156 @@
+---
+pid: 820728
+cwd: "/workspace"
+command: "cat > /tmp/enrich_odds.py << 'PY'\n\"\"\"Re-fetch win odds+人気 from umanity into progress JSONs (in place).\"\"\"\nimport re, json, os, time, subprocess, html as H\nfrom concurrent.futures import ThreadPoolExecutor, as_completed\n\ndef get(u):\n    for i in range(3):\n        r = subprocess.run(['curl', '-s', '-m', '30', '-A', 'Mozilla/5.0', u], capture_output=True)\n        if r.returncode == 0 and len(r.stdout) > 5000:\n            return r.stdout.decode('utf-8', 'ignore')\n        time.sleep(1.5)\n    return ''\n\ndef txt(x):\n    return re.sub(r'\\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', x))).strip()\n\ndef parse_odds(h):\n    \"\"\"Return {umaban: (odds, popular)} from result HTML.\"\"\"\n    out = {}\n    for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', h, flags=re.S):\n        c = [txt(x) for x in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, flags=re.S)]\n        if len(c) >= 12 and re.fullmatch(r'\\d+|中止|除外|取消|失格', c[0] or '') and re.fullmatch(r'\\d+', c[2] or ''):\n            try:\n                u = int(c[2])\n                od = float(c[10]) if re.fullmatch(r'[\\d.]+', c[10] or '') else None\n                pop = int(c[11]) if re.fullmatch(r'\\d+', c[11] or '') else None\n                out[u] = (od, pop)\n            except Exception:\n                pass\n    return out\n\ndef enrich(path, date_lo='20251101', date_hi='20261102', workers=6):\n    P = json.load(open(path))\n    races = P['races']\n    targets = [rid for rid in races if date_lo <= rid[:8] <= date_hi]\n    # skip if already has odds coverage\n    have = sum(1 for rid in targets for e in races[rid]['entries'] if e.get('odds'))\n    need = [rid for rid in targets if not any(e.get('odds') for e in races[rid]['entries'])]\n    print(path, 'targets', len(targets), 'already_odds_entries', have, 'races_need', len(need), flush=True)\n    done = 0\n    def one(rid):\n        h = get(f'https://nar.umanity.jp/racecard_result.php?race_id={rid}')\n        return rid, (parse_odds(h) if h else {})\n    with ThreadPoolExecutor(workers) as ex:\n        futs = [ex.submit(one, rid) for rid in need]\n        for fut in as_completed(futs):\n            rid, odmap = fut.result()\n            if odmap:\n                for e in races[rid]['entries']:\n                    if e['umaban'] in odmap:\n                        o, p = odmap[e['umaban']]\n                        e['odds'] = o\n                        e['popularity'] = p\n            done += 1\n            if done % 50 == 0:\n                json.dump(P, open(path, 'w'), ensure_ascii=False)\n                print(' ', done, '/', len(need), flush=True)\n    json.dump(P, open(path, 'w'), ensure_ascii=False)\n    have2 = sum(1 for rid in targets for e in races[rid]['entries'] if e.get('odds'))\n    print('done', path, 'odds_entries', have2, flush=True)\n\n# Enrich the three progress files used by y24_loop (via replace)\nfor f in ['/tmp/uman/progress.json', '/tmp/uman2024/progress.json', '/tmp/uman2023/progress.json', '/tmp/uman202611/progress.json']:\n    if os.path.exists(f):\n        # only need odds for selection+holdout+nov window; 2023 file only helps hist but rho on 2025+\n        lo, hi = ('20251101', '20261102') if '2023' not in f and '2024' not in f else ('20230101', '20241231')\n        if '2024' in f: lo, hi = '20240101', '20251031'\n        if '2023' in f: lo, hi = '20230101', '20231231'\n        if '202611' in f: lo, hi = '20261001', '20261102'\n        if f.endswith('/uman/progress.json'): lo, hi = '20251101', '20261102'\n        enrich(f, lo, hi)\nPY\npython3 /tmp/enrich_odds.py"
+title: "Re-fetch win odds into umanity progress JSONs"
+status: succeeded
+started_at: 2026-11-06T01:31:31.938Z
+running_for_ms: 1033292  
+---
+/tmp/uman/progress.json targets 1763 already_odds_entries 0 races_need 1763
+  50 / 1763
+  100 / 1763
+  150 / 1763
+  200 / 1763
+  250 / 1763
+  300 / 1763
+  350 / 1763
+  400 / 1763
+  450 / 1763
+  500 / 1763
+  550 / 1763
+  600 / 1763
+  650 / 1763
+  700 / 1763
+  750 / 1763
+  800 / 1763
+  850 / 1763
+  900 / 1763
+  950 / 1763
+  1000 / 1763
+  1050 / 1763
+  1100 / 1763
+  1150 / 1763
+  1200 / 1763
+  1250 / 1763
+  1300 / 1763
+  1350 / 1763
+  1400 / 1763
+  1450 / 1763
+  1500 / 1763
+  1550 / 1763
+  1600 / 1763
+  1650 / 1763
+  1700 / 1763
+  1750 / 1763
+done /tmp/uman/progress.json odds_entries 16568
+/tmp/uman2024/progress.json targets 3152 already_odds_entries 0 races_need 3152
+  50 / 3152
+  100 / 3152
+  150 / 3152
+  200 / 3152
+  250 / 3152
+  300 / 3152
+  350 / 3152
+  400 / 3152
+  450 / 3152
+  500 / 3152
+  550 / 3152
+  600 / 3152
+  650 / 3152
+  700 / 3152
+  750 / 3152
+  800 / 3152
+  850 / 3152
+  900 / 3152
+  950 / 3152
+  1000 / 3152
+  1050 / 3152
+  1100 / 3152
+  1150 / 3152
+  1200 / 3152
+  1250 / 3152
+  1300 / 3152
+  1350 / 3152
+  1400 / 3152
+  1450 / 3152
+  1500 / 3152
+  1550 / 3152
+  1600 / 3152
+  1650 / 3152
+  1700 / 3152
+  1750 / 3152
+  1800 / 3152
+  1850 / 3152
+  1900 / 3152
+  1950 / 3152
+  2000 / 3152
+  2050 / 3152
+  2100 / 3152
+  2150 / 3152
+  2200 / 3152
+  2250 / 3152
+  2300 / 3152
+  2350 / 3152
+  2400 / 3152
+  2450 / 3152
+  2500 / 3152
+  2550 / 3152
+  2600 / 3152
+  2650 / 3152
+  2700 / 3152
+  2750 / 3152
+  2800 / 3152
+  2850 / 3152
+  2900 / 3152
+  2950 / 3152
+  3000 / 3152
+  3050 / 3152
+  3100 / 3152
+  3150 / 3152
+done /tmp/uman2024/progress.json odds_entries 29326
+/tmp/uman2023/progress.json targets 1788 already_odds_entries 0 races_need 1788
+  50 / 1788
+  100 / 1788
+  150 / 1788
+  200 / 1788
+  250 / 1788
+  300 / 1788
+  350 / 1788
+  400 / 1788
+  450 / 1788
+  500 / 1788
+  550 / 1788
+  600 / 1788
+  650 / 1788
+  700 / 1788
+  750 / 1788
+  800 / 1788
+  850 / 1788
+  900 / 1788
+  950 / 1788
+  1000 / 1788
+  1050 / 1788
+  1100 / 1788
+  1150 / 1788
+  1200 / 1788
+  1250 / 1788
+  1300 / 1788
+  1350 / 1788
+  1400 / 1788
+  1450 / 1788
+  1500 / 1788
+  1550 / 1788
+  1600 / 1788
+  1650 / 1788
+  1700 / 1788
+  1750 / 1788
+done /tmp/uman2023/progress.json odds_entries 16528
+/tmp/uman202611/progress.json targets 36 already_odds_entries 0 races_need 36
+done /tmp/uman202611/progress.json odds_entries 343
+
+---
+exit_code: 0
+elapsed_ms: 1033292
+ended_at: 2026-11-06T01:48:45.230Z
+---

@@ -1,0 +1,66 @@
+2027-01-01T22:10:38+09:00
+<cursor_untrusted_data_redacted source="TS">
+115 frozen models frozen models', last)
+# ---------- 本体（朝の水分版） ----------
+XHm, Im, Am = design('_morn')
+sel = np.where((Im.layer.values == 'Y') & (Im.date.values >= '2026-11-01'))[0]
+kind = np.where(MORN[sel] >= 3.0, 'hi', np.where(MORN[sel] >= 1.8, 'r', 'n'))
+raw = np.array([apply(last[k][1], XHm[i]) for k, i in zip(kind, sel)])
+out = pd.DataFrame(dict(rid=Im.rid.values[sel], date=Im.date.values[sel], umaban=Im.u.values[sel], model=kind, moist_morning=MORN[sel], raw=raw, mem=Am['mem'][sel],
+                        hs=Am['X29'][sel, 24], jockey=[JK[(r, int(u))] for r, u in zip(Im.rid.values[sel], Im.u.values[sel])]))
+out = finalize(out)
+out.to_csv(HERE/'h_static_y_20261101_20261230.csv', index=False)
+print('static Y rows', len(out), 'races', out.rid.nunique(), out.date.min(), out.date.max(), out.model.value_counts().to_dict())
+json.dump(dict(summary=summary, frozen={k: dict(date=v[0], model_id=
+117 frozen models frozen models', last)
+# ---------- 本体（朝の水分版） ----------
+XHm, Im, Am = design('_morn')
+sel = np.where((Im.layer.values == 'Y') & (Im.date.values >= '2026-11-01'))[0]
+kind = np.where(MORN[sel] >= 3.0, 'hi', np.where(MORN[sel] >= 1.8, 'r', 'n'))
+raw = np.array([apply(last[k][1], XHm[i]) for k, i in zip(kind, sel)])
+out = pd.DataFrame(dict(rid=Im.rid.values[sel], date=Im.date.values[sel], umaban=Im.u.values[sel], model=kind, moist_morning=MORN[sel], raw=raw, mem=Am['mem'][sel],
+                        hs=Am['X29'][sel, 24], jockey=[JK[(r, int(u))] for r, u in zip(Im.rid.values[sel], Im.u.values[sel])]))
+out = finalize(out)
+out.to_csv(HERE/'h_static_y_20261101_20261230.csv', index=False)
+print('static Y rows', len(out), 'races', out.rid.nunique(), out.date.min(), out.date.max(), out.model.value_counts().to_dict())
+json.dump(dict(summary=summary, frozen={k: dict(date=v[0], model_id=
+139 CHECK { CHECK {\"feature_rows_equal\": \"36022/36022\", \"horses_compared\": 36022, \"horse_score_equal\": \"34694/36022\", \"races\": 3832, \"box_same\": \"3815/3832\", \"max_abs_diff\": 0.02779097817425452}
+      date  races  score_all  box_same      maxdiff  horses  feature_rows_equal
+2026-10-24      9          7         9 6.466400e-03      86                  86
+2026-10-25      9          8         9 6.864602e-03      87                  87
+2026-10-26      8          6         7 5.127922e-03      78                  78
+2026-10-31      7          6         7 6.575625e-03      68                  68
+2026-11-01      8          7         8 9.283024e-03      79                  79
+2026-11-02      7          7         7 5.551115e-17      63                  63
+2026-11-06      7          6         7 3.628886e-03      70                  70
+2026-11-07     10          9        10 4.510548e-0
+143 CHECK { CHECK {\"feature_rows_equal\": \"36022/36022\", \"horses_compared\": 36022, \"horse_score_equal\": \"35670/36022\", \"races\": 3832, \"box_same\": \"3827/3832\", \"max_abs_diff\": 0.02779097817425452}
+      date  races  score_all  box_same      maxdiff  horses  feature_rows_equal
+2026-10-24      9          9         9 8.326673e-17      86                  86
+2026-10-25      9          9         9 8.326673e-17      87                  87
+2026-10-26      8          8         8 5.551115e-17      78                  78
+2026-10-31      7          7         7 5.551115e-17      68                  68
+2026-11-01      8          7         8 9.283024e-03      79                  79
+2026-11-02      7          7         7 5.551115e-17      63                  63
+2026-11-06      7          7         7 5.551115e-17      70                  70
+2026-11-07     10         10        10 5.551115e-1
+144 mismatch races mismatch races', mis.rid.nunique(), 'of which non-modeled', int((~BX.loc[mis.rid.unique(),'modeled']).sum()), 'layers', BX.loc[mis.rid.unique(),'layer'].value_counts().to_dict())\\\
+summary = dict(\",1)
+open('h_static_y.py','w').write(s)
+EOF
+timeout 600 python3 h_static_y.py 2>&1 | grep -E \"mismatch|CHECK\"`, block_until_ms:620000});
+console.log(r.stdout.slice(-3000), r.stderr.slice(-1000));"}}]}}
+145 CHECK { CHECK {\"feature_rows_equal\": \"36022/36022\", \"horses_compared\": 36022, \"horse_score_equal\": \"35670/36022\", \"races\": 3832, \"box_same\": \"3827/3832\", \"max_abs_diff\": 0.02779097817425452}
+[kept] D, r
+[cells[12]]
+</cursor_untrusted_data_redacted>"}]}}
+353 frozen models frozen models only cover 2027, so I'll need to validate the feature construction another way. I'll write a quick validation script that recomputes the deltas through the freeze code path for a few 2026 races and compares them against the shadow function, then run the backtest over the November–December races alongside it."},{"type":"tool_use","id":"toolu_vrtx_018e6t2S2Ahigb3Ay15ceqiT","name":"TS","input":{"code":"import { shell, writeFile } from \"bot/box\";
+const S=\"/home/workdir/banma-hyo/validations/age4flat_h2m_minus_shadow_20270101\";
+await writeFile({path:`${S}/backtest_nov_dec.py`, contents:`# 影(a) の試し精算: 11月8日〜12月30日の≥4歳平場（ラムダ2の静的Hスコア 83R）に H2M＋減点のみを載せ、canonical の払戻で採点。
+# あわせて H2M の式（shadow_lib.h2m_delta）を freeze と同じ経路の計算と突き合わせる。出力はこのフォルダに新規作成。
+import sys, json, os, numpy as np, pandas as pd
+sys.path.insert(0,'/home/workdir/banma-hyo/ops/prod/age4flat_h2m_minus')
+import sh
+[kept] f, L
+[cells[2]]
+</cursor_untrusted_data_redacted>

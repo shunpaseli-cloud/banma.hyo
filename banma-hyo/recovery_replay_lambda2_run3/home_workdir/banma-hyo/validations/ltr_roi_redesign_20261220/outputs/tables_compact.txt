@@ -1,0 +1,14 @@
+import json, pandas as pd
+S=json.load(open('outputs/step1_summary.json')); T=json.load(open('outputs/step2_recent.json'))
+C=pd.DataFrame(S['confirm'].values()).set_index('id')
+V=pd.read_csv('outputs/selection_all_candidates.csv').set_index('id')
+f=lambda x: f"{x:.2f}"
+print('| 候補 | 選定 的中/ROI/合成 | 確認 ≤3歳 | ≥4歳平場 | 重賞 | 確認 的中 | 的中率 | ROI | 合成 | top1除外ROI | top3除外ROI | 的中差 vs SEL [95%CI] | ROI差 vs SEL [95%CI] | 直近 的中(Y/O/G) ROI | 不調 的中 ROI |')
+print('|'+'---|'*15)
+wo={'none':0,'log025':1,'log050':2,'log100':3,'sqrt':4,'hi15':5,'hi20':6}
+for cid in sorted(C.index, key=lambda c:(c.split('|')[0], wo[c.split('|')[1]], -C.loc[c,'w_ltr'])):
+    c=C.loc[cid]; v=V.loc[cid]; a=T['candidates'][cid]['1108_1214']; b=T['candidates'][cid]['1121_1214']
+    ci=c.boot_d_hits_ci; rc=c.boot_d_roi_ci
+    print(f"| {cid} | {v.val_hits}/{f(v.val_roi)}/{f(v.val_composite)} | {c.Y_hits} | {c.O_normal_hits} | {c.O_graded_hits} | {c.hits} | {f(c.hits/3175*100)}% | {f(c.roi)}% | {f(c.composite)} | {f(c.roi_excl_top1)}% | {f(c.roi_excl_top3)}% | {c.boot_d_hits:+d} [{ci[0]:.0f}, {ci[1]:.0f}] | {c.boot_d_roi_pt:+.2f} [{rc[0]:.1f}, {rc[1]:.1f}] | {a['hits']} ({a['Y']['hits']}/{a['O_normal']['hits']}/{a['O_graded']['hits']}) {f(a['roi'])}% | {b['hits']} {f(b['roi'])}% |")
+print('maxhits',C.hits.max(),C.hits.idxmax(),'maxroi',C.roi.max(),C.roi.idxmax(),'maxcomp',C.composite.max(),C.composite.idxmax(),'n>=262',int((C.hits>=262).sum()), 'n roi>94.07', int((C.roi>94.07).sum()))
+for pn in T['selpick']: print(pn, T['selpick'][pn])

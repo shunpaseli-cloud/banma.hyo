@@ -1,0 +1,5 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const [u,r]=await Promise.all([checkSubscriptionUsage({} as any).then(String), shell({command:`cd /workspace; sha256sum -c banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2/protected_3files_start.sha256 | grep -c OK$; ls banma_exp_age3_heavy_prevday banma_exp_age3_heavy_prevday/outputs banma_exp_age3_heavy_prevday/scripts 2>&1 | head -40; head -30 banma_exp_age3_heavy_prevday/NOTES.md banma_exp_age3_heavy_prevday/README* 2>/dev/null | head -40; ls -la banma_shadow/posthoc/c1_prevweight/ | head; python3 -c "
+import json;j=json.load(open('banma_shadow/posthoc/c1_prevweight/C1_prevweight_live.json'));print(type(j), list(j)[:10] if isinstance(j,dict) else len(j)); print(json.dumps(j,ensure_ascii=False)[:1200])"`})]);
+console.log(u.slice(0,80)); console.log(r.stdout.slice(0,8000));

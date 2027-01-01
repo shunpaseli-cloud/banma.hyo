@@ -1,0 +1,26 @@
+<cursor_untrusted_data_redacted source="TS">
+2027-01-02 {"status": "settled", "date": "2027-01-02", "appended": 12, "pending": 0, "day": {"prod_consensus_rain": {"races": 6, "hits": 0, "pay": 0, "roi_pct": 0.0}, "shadow_current_prod": {"races": 6, "hits": 6, "pay": 30000, "roi_pct": 833.33}}, "cumulative": {"全体": {"changed": 6, "new": [0, 0.0], "shadow": [6, 833.33], "trigger": false}, "≤3歳": {"changed": 6, "new": [0, 0.0], "shadow": [6, 833.33], "trigger": false}, "≥4歳平場": {"changed": 0, "new": [0, null], "shadow": [0, null], "trigger": false}}, "rollback_actions": []} 
+2027-01-03 {"status": "settled", "date": "2027-01-03", "appended": 12, "pending": 0, "day": {"prod_consensus_rain": {"races": 6, "hits": 0, "pay": 0, "roi_pct": 0.0}, "shadow_current_prod": {"races": 6, "hits": 6, "pay": 30000, "roi_pct": 833.33}}, "cumulative": {"全体": {"changed": 12, "new": [0, 0.0], "shadow": [12, 833.33], "trigger": true}, "≤3歳": {"changed": 12, "new": [0, 0.0], "shadow": [12, 833.33], "trigger": true}, "≥4歳平場": {"changed": 0, "new": [0, null], "shadow": [0, null], "trigger": false}}, "rollback_actions": ["全体を停止（enabled=false）", "≤3歳 を停止"]} 
+False ['≤3歳']
+25 shadow_records/_dryrun/consensus_rain_20270101/settle_test/settle/consensus_rain_ledger.csv
+config_history
+rollback_checks.jsonl
+{"status": "saved", "enabled": true, "rain_races": 12, "r1_races": 0, "changed_races": 0, "share_waited_sec": 0, "final": "/home/workdir/banma-hyo/shadow_records/_dryrun/consensus_rain_20270101/share_missing/consensus_rain_prod/20270102/consensus_rain_boxes.csv", "shadow": "/home/workdir/banma-hyo/shadow_records/_dryrun/consensus_rain_20270101/share_missing/shadow_current_prod/20270102"}
+date,race_id,moisture_pct,rain_band,cur_box,cur_box_source,r1_box,r1_order,box,box_source,changed
+2027-01-02,20270102-R01,2.8,1,6-7-9,prod,,,6-7-9,prod_no_share,0
+2027-01-02,20270102-R02,2.8,1,2-4-9,prod,,,2-4-9,prod_no_share,0
+2027-01-02,20270102-R03,2.8,1,4-6-9,prod,,,4-6-9,prod_no_share,0
+ Traceback (most recent call last):
+  File "/home/workdir/banma-hyo/validations/consensus_rain_prod_20270101/test_settle_rollback.py", line 23, in <module>
+    day('2027-01-03',6,'≤3歳',False)   # rerun: no duplicate append
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/workdir/banma-hyo/validations/consensus_rain_prod_20270101/test_settle_rollback.py", line 8, in day
+    DN=D.replace('-',''); d=T/'prod'/DN; d.mkdir(parents=True)
+                                         ~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 724, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '/home/workdir/banma-hyo/shadow_records/_dryrun/consensus_rain_20270101/settle_test/prod/20270103'
+[kept] t, r
+[cells[10]]
+</cursor_untrusted_data_redacted>

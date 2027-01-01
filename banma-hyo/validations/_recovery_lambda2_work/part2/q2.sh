@@ -1,0 +1,3 @@
+cd /workspace/banma-hyo/validations/_recovery_lambda2_work/part2/calls
+for k in "race_dataset.csv" "_baseline_race.csv" "d_status_history_v4" "pre_sled_kg" "missed_horse_profile" "prediction_snapshot.json" "build_features29.py" "_wf_prev_jkhist"; do echo "== $k: TS/Shell $(grep -l "$k" 0*_TS.txt 0*_Shell.txt 2>/dev/null | head -12 | tr '\n' ' ') | results $(grep -l "$k" 0*_result.txt | wc -l)"; done
+for t in /workspace/banma-hyo/t211_transcript.txt /workspace/banma-hyo/recovery/transcripts/*.jsonl /workspace/banma-hyo/recovery/transcripts/anauma/main_session_full.jsonl; do echo "-- $t"; for k in race_dataset.csv pre_sled_kg d_status_history_v4 _baseline_race.csv build_features29.py; do echo "$k $(grep -o "$k" $t | wc -l)"; done; done

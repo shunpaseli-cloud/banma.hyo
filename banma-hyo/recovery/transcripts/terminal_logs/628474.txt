@@ -1,0 +1,28 @@
+---
+pid: 401202
+cwd: "/workspace/banma_ghp_dec6"
+command: "cd /workspace/banma_results_20261206_publish; sleep 45; for f in verified-results.json confidence-results.json moisture_prediction_log.json; do echo $f $(curl -s -m 30 \"https://shunpaseli-cloud.github.io/banma.hyo/$f?cb=$(date +%s)\" | sha256sum | cut -c1-16) $(sha256sum /workspace/banma_ghp_dec6/$f | cut -c1-16); done; curl -s \"https://shunpaseli-cloud.github.io/banma.hyo/index.html?cb=$RANDOM\" | grep -o 'index-[A-Za-z0-9_-]*\\.js'; grep -o 'index-[A-Za-z0-9_-]*\\.js' /workspace/banma_ghp_dec6/index.html; which chromium chromium-browser google-chrome 2>/dev/null; python3 -c \"import playwright;print(playwright.__file__)\"; ls /workspace/banma_results_20261204_05_publish/screenshots; grep -rl \"screenshot\" /workspace/banma_scripts /workspace/banma_scratch_20261206/*.py 2>/dev/null | head"
+status: succeeded
+started_at: 2026-12-06T09:25:47.798Z
+running_for_ms: 45484    
+---
+verified-results.json b8d10c819d70a027 b8d10c819d70a027
+confidence-results.json 437ecfce25520c50 437ecfce25520c50
+moisture_prediction_log.json 6b8e6414d2c82661 6b8e6414d2c82661
+index-CKNUsSoC.js
+index-CKNUsSoC.js
+/usr/bin/google-chrome
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import playwright;print(playwright.__file__)
+    ^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'playwright'
+pred-2026-12-06.png
+results-2026-12-04.png
+results-2026-12-05.png
+
+---
+exit_code: 0
+elapsed_ms: 45484
+ended_at: 2026-12-06T09:26:33.283Z
+---

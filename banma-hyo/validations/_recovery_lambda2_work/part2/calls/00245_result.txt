@@ -1,0 +1,40 @@
+2027-01-01T16:11:25+09:00
+<cursor_untrusted_data_redacted source="TS">
+[note] `box.shell` exited with code 2.
+190 stageD_evaluate_v4b.py
+3:"""【v4b: ≤3歳は v4（直前レースの公式水分）、≥4歳平場の class_up 補正水分は v3 のまま。stageD_evaluate_v4mb.py の写し。出力は d4b/ と horse_scores_2019_2026_v4b.csv】
+9:  2024年1月1日から＝既存の前日予測 band_prevday（missed_horse_profile_20270101/race_dataset.csv の prerace_moist、無ければ直前開催の公式）。
+14:出力: v3/D3_race_level.csv, horse_scores_2019_2026_v4.csv, v3/D3_summary.csv, v3/D3_agreement.csv, v3/D3_agreement_by_config.csv"""
+18:OUT=os.path.dirname(os.path.abspath(__file__)); SRC='/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2'; W=f'{OUT}/d4b'
+19:if os.path.exists(f'{OUT}/horse_scores_2019_2026_v4b.csv'): raise SystemExit('horse_scores_2019_2026_v4b.csv は既にある（上書きしない）')
+22:S=pd.read_pickle(f'{OUT}/C_horse_scores_v5mb.pkl'); F=pd.read_pickle(f'{OUT}/B_feat_v5mb.pkl'); RR=pd.read_pickle(f'{OUT}/B_race_v3mb.pkl').set_index('rid')
+23:A=pd.read_pickle(f'{SRC}/A_horses.pkl'); AR=pd.read_pickle(f'{SRC}/A_races.pkl').set_index('rid')
+24:RD=pd.read_csv(f'{V}/missed_horse_profile_20270101/race_dataset.csv',encoding='utf-8-sig').set_index('rid')
+27:P=pd.read_pickle(f'{SRC}/A_payouts.pkl'); pays={r:[(frozenset(c),y) for c,y in zip(g.combo,g.yen)] for r,g in P.groupby('rid')}
+42:MM=pd.read_csv(f'{OUT}/s2_race_moisture.csv',encoding='utf-8-sig').set_index('rid')
+45:# v4b: ≥4歳平場の class_up 補正と水分帯の水分は v3 のまま（2023年12月31日まで前の開催日の最終レース、2024年1月1日から既存ログの前日予測 band_prevday）
+110:def score_of(rid,g,cfg):
+111:    L=RR.layer[rid]; s=g.score.values.astype(float)
+117:        if lg is not None: s=0.5*z(g.score.values)+0.5*z(lg)
+127:     'D ＋graded5（係数は開催日前の重賞で学習）＝v4b採用':dict(classup=True,graded='wf'),
+129:BRC=pd.read_csv(f'{V}/one_hit_vs_zero_hit_20261228/_baseline_race.csv').set_index('rid')
+130:BH=pd.read_csv(f'{V}/one_hit_vs_zero_hit_20261228/_baseline_horse_scores.csv'); BHs={(r,int(u)):s for r,u,s in zip(BH.rid,BH.umaban,BH.score)}
+133:    if rid not in pays or len(g)<3 or not np.isfinite(g.score.values).all(): continue
+135:        s=score_of(rid,g,cfg); bi=box_of(rid,g,s); u=g.umaban.values
+153:AG=pd.DataFrame(ag); AG.to_csv(f'{W}/D3_agreement_by_config.csv',index=False,encoding='utf-8-sig')
+154:RL=pd.DataFrame(res['D ＋graded5（係数は開催日前の重賞で学習）＝v4b採用']); RL.to_csv(f'{W}/D3_race_level.csv',index=False,encoding='utf-8-sig')
+155:# horse_scores v3
+156:S2=S.copy(); S2['score_v3']=np.nan; S2['in_box']=False; S2['pred_rank']=0
+158:    g=grp[rid]; S2.loc[g.index,'score_v3']=s; S2.loc[g.index[list(bi)],'in_box']=True
+162:HS=HS.rename(columns={'rid':'race_id','body_weight':'body_weight_used'}); HS['score']=HS.score_v3
+164:cols=['race_id','date','layer','umaban','name','age','sex','sled_weight','jockey','weight_reduction','score','pred_rank','in_box','body_weight_used','body_weight_source','prev_bw_race_id']
+165:p=f'{OUT}/horse_scores_2019_2026_v4b.csv'
+166:if os.path.exists(p): raise SystemExit('horse_scores_2019_2026_v4b.csv は既にある（上書きしない）')
+167:HS[cols].to_csv(p,index=False,encoding='utf-8-sig')
+184:SU=pd.DataFrame(out); SU.to_csv(f'{W}/D3_summary.csv',index=False,encoding='utf-8-sig')
+188:pd.DataFrame(ya).to_csv(f'{W}/D3_agreement.csv',index=False,encoding='utf-8-sig')
+ls: cannot access 'horse_scores_2019_2026_v4c.csv': No such file or directory
+ls: cannot access 'd4c': No such file or directory
+[kept] r
+[cells[12]]
+</cursor_untrusted_data_redacted>

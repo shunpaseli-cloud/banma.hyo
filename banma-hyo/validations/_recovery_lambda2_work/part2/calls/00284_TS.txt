@@ -1,0 +1,4 @@
+import { read } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const [a,b,c]=await Promise.all([read({path:O+"/stageB_features_v3mb.py"}),read({path:O+"/stageB_patch_v4mb.py"}),read({path:O+"/stageB_patch_v5mb.py"})]);
+console.log(a.content); console.log(b.content); console.log(c.content);

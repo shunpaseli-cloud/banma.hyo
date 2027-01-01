@@ -1,0 +1,10 @@
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd ${O}; sed -n 128,145p stageD_evaluate_v4e.py; grep -n "def box_of" -A6 stageD_evaluate_v4e.py | head; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import pandas as pd, numpy as np
+X=pd.read_csv('s8_graded_paths.csv',encoding='utf-8-sig',index_col=0)
+AR=pd.read_pickle('/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/A_races.pkl').set_index('rid')
+X['name']=AR.name.reindex(X.index).values; X['kind']=AR.kind.reindex(X.index).values
+print(X[X.kit=='O_normal'][['name','kind','same']].to_string()); print(X[X.kit=='O_graded'].kind.value_counts())
+E`,block_until_ms:60000});
+console.log(r.stdout.slice(0,4000),r.stderr.slice(-500));

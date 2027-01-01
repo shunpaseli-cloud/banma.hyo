@@ -1,0 +1,44 @@
+---
+pid: 487433
+cwd: "/home/workdir/banma-hyo/validations/miss_deep_dive_20261228"
+command: "cd /home/workdir/banma-hyo/validations/miss_deep_dive_20261228 && python3 build_dataset2.py; echo EXIT $?; ls -la"
+status: succeeded
+started_at: 2026-12-28T10:39:50.573Z
+running_for_ms: 36731    
+---
+history rows 81094 late 2185
+pf exact match vs stored 1.0 62883
+late pf missing rate 0.002288329519450801
+p_learn2324  p_val2025  p_test2026  p_check
+False        False      True        False       228
+                                    True       1519
+             True       False       True       1656
+True         False      False       False      3576
+dtype: int64
+hits 456 zero 696 roi 89.21287672541433
+prod reco 1556 0.07326478149100257 92.8416880891174
+k
+0     696
+1    2993
+2    2831
+3     459
+Name: count, dtype: int64
+EXIT 0
+total 80252
+drwxr-xr-x  2 box box     4096 Dec 28 19:40 .
+drwxr-xr-x 36 box box     4096 Dec 28 19:36 ..
+-rw-r--r--  1 box box 51632205 Dec 28 19:40 _horses.pkl
+-rw-r--r--  1 box box  3820426 Dec 28 19:40 _race_features.pkl
+-rw-r--r--  1 box box  2598937 Dec 28 19:38 _races.pkl
+-rw-r--r--  1 box box 24072803 Dec 28 19:39 _unified_pf.pkl
+-rw-r--r--  1 box box        0 Dec 28 19:40 build2.log
+-rw-r--r--  1 box box     3281 Dec 28 19:37 build_dataset.py
+-rw-r--r--  1 box box     6410 Dec 28 19:39 build_dataset2.py
+-rw-r--r--  1 box box     1269 Dec 28 19:38 pf_rebuild.py
+-rw-r--r--  1 box box    19072 Dec 28 19:36 protected_before.txt
+
+---
+exit_code: 0
+elapsed_ms: 36731
+ended_at: 2026-12-28T10:40:27.304Z
+---

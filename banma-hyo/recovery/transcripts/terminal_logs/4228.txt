@@ -1,0 +1,14 @@
+---
+pid: 546379
+cwd: "/workspace/banma_exp_age3_review/scripts"
+command: "cd /workspace/banma_exp_age3_review/scripts; cat > 07_leak.py <<'E'\nfrom common import *\nimport warnings; warnings.filterwarnings(\"ignore\")\nsys.argv = [\"x\"]; import importlib; R = importlib.import_module(\"02_runs\") if False else None\nexec(open(\"02_runs.py\").read().split(\"def job\")[0].split(\"from common import *\")[1].replace(\"from multiprocessing import Pool\", \"\"))\nD = data(); rng = np.random.default_rng(7); fut = D.date >= \"2025-01-01\"\nres = {}\nfor name, tmk in ((\"P_OWN\", \"y\"), (\"R23all_OWN\", \"all23\"), (\"P_S2\", \"y\")):\n    c = RUNS[name][\"cfg\"]; tm = D.is_y if tmk == \"y\" else (D.is_y | D.is_o); tm = tm & ((D.date >= \"2023-01-02\") if tmk != \"y\" else True)\n    with np.errstate(all=\"ignore\"): a = E.run_pool(D, c, tm, D.row_layer == \"Y\")[0]\n    y0 = D.y.copy(); fin0 = D.fin.copy(); own0 = D.src[\"OWN\"].copy(); tr0 = D.src[\"OWNTR\"].copy()\n    D.y[fut] = rng.permutation(y0[fut]); D.fin[fut] = rng.permutation(fin0[fut])\n    D.src[\"OWN\"][fut] = rng.permutation(own0[fut]); D.src[\"OWNTR\"][fut] = rng.permutation(tr0[fut])\n    with np.errstate(all=\"ignore\"): b = E.run_pool(D, c, tm, D.row_layer == \"Y\")[0]\n    D.y[:] = y0; D.fin[:] = fin0; D.src[\"OWN\"][:] = own0; D.src[\"OWNTR\"][:] = tr0\n    pre = (D.date < \"2025-01-01\") & (D.row_layer == \"Y\"); same = np.isclose(a[pre], b[pre], equal_nan=True, atol=0, rtol=0)\n    post = fut & (D.row_layer == \"Y\")\n    res[name] = dict(pre2025_rows=int(pre.sum()), identical=int(same.sum()), post2025_rows_changed=int((~np.isclose(a[post], b[post], equal_nan=True)).sum()), post_rows=int(post.sum()))\n    print(name, res[name], flush=True)\njson.dump(res, open(f\"{OUT}/leak_check.json\", \"w\"), indent=1)\nE\npython3 07_leak.py > ../outputs/leak.log 2>&1"
+status: succeeded
+started_at: 2026-12-06T14:18:56.400Z
+running_for_ms: 148613   
+---
+
+---
+exit_code: 0
+elapsed_ms: 148612
+ended_at: 2026-12-06T14:21:25.012Z
+---

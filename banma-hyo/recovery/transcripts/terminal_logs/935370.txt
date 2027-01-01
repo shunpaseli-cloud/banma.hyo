@@ -1,0 +1,46 @@
+---
+pid: 34004
+cwd: "/workspace"
+command: "mkdir -p /tmp/seam_fix/shire /tmp/seam_fix/smooth /tmp/seam_fix/src /tmp/seam_fix/diag /tmp/seam_fix/plate\n# frames 8.5-10.5s = 204..252 (24fps). Also a bit earlier for trajectory.\n# Extract from current shiretoko, the pre-plate \"perfect\" splice, and original source\nSRC=\"/home/box/agent-data/agents/ee019402-1f47-49d8-8cde-e619e9b4db3a/attachments/fe0f74da8b1ff20e8fc407e3dd315f29894700c9eb2197999b18b5b73e9bd97d.mp4\"\nffmpeg -hide_banner -loglevel error -i /workspace/artifacts/imagine_videos/spliced_9s_shiretoko.mp4 -vf \"select=between(n\\,192\\,264)\" -vsync vfr /tmp/seam_fix/shire/f%04d.png\n# ffmpeg select with vsync vfr renumbers from 0001; also extract by start_number from existing frames_out which are already numbered\n# Better: copy existing frames_out 192-264 and also extract from smooth and source with exact timestamps\nrm -rf /tmp/seam_fix/shire\nmkdir -p /tmp/seam_fix/shire\n# Use the already-composited frames (same as encoded video, lossless)\nfor i in $(seq 192 264); do\n  printf -v n \"%04d\" $i\n  cp /tmp/shiretoko_work/frames_out/f${n}.png /tmp/seam_fix/shire/f${n}.png\ndone\n# extract from spliced_9s_smooth (pre-plate) with frame numbers preserved\nffmpeg -hide_banner -loglevel error -i /workspace/artifacts/imagine_videos/spliced_9s_smooth.mp4 \\\n  -vf \"select=gte(n\\,192)*lte(n\\,264),setpts=N/TB\" -start_number 192 /tmp/seam_fix/smooth/f%04d.png\n# extract source 8.0-11s\nffmpeg -hide_banner -loglevel error -i \"$SRC\" \\\n  -vf \"select=gte(n\\,192)*lte(n\\,264),setpts=N/TB\" -start_number 192 /tmp/seam_fix/src/f%04d.png\necho \"counts:\" $(ls /tmp/seam_fix/shire | wc -l) $(ls /tmp/seam_fix/smooth | wc -l) $(ls /tmp/seam_fix/src | wc -l)\nls /tmp/seam_fix/shire | head -3\nls /tmp/seam_fix/smooth | head -3\n# confirm 9s clip source exists\nls -la /workspace/artifacts/imagine_videos/09sec_smooth_clean.mp4\nffprobe -hide_banner -show_streams -show_format /workspace/artifacts/imagine_videos/09sec_smooth_clean.mp4 2>&1 | grep -E 'width|height|nb_frames|duration|r_frame_rate|codec'\n"
+title: "Extract seam frames from shiretoko, smooth, source"
+status: succeeded
+started_at: 2026-11-26T01:53:14.173Z
+running_for_ms: 37456    
+---
+counts: 73 1824 1824
+f0192.png
+f0193.png
+f0194.png
+f0192.png
+f0193.png
+f0194.png
+-rw-r--r-- 1 box box 8810430 Nov 26 10:06 /workspace/artifacts/imagine_videos/09sec_smooth_clean.mp4
+codec_name=h264
+codec_long_name=H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
+codec_type=video
+codec_tag_string=avc1
+codec_tag=0x31637661
+width=1248
+height=1664
+coded_width=1248
+coded_height=1664
+r_frame_rate=24/1
+duration_ts=61952
+duration=5.041667
+nb_frames=121
+codec_name=aac
+codec_long_name=AAC (Advanced Audio Coding)
+codec_type=audio
+codec_tag_string=mp4a
+codec_tag=0x6134706d
+r_frame_rate=0/0
+duration_ts=242688
+duration=5.056000
+nb_frames=238
+duration=5.056000
+
+---
+exit_code: 0
+elapsed_ms: 37456
+ended_at: 2026-11-26T01:53:51.629Z
+---

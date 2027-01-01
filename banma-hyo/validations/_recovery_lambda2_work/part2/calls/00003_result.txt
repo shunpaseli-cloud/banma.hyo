@@ -1,0 +1,148 @@
+2027-01-01T09:08:45+09:00
+<cursor_untrusted_data_redacted source="TS">
+ sort=True):
+            tr = z[ok & (z.date < d) & z.moisture.notna() & z.sled.notna()]
+            idx = gd.index
+            if len(tr) < 60:
+                z.loc[idx, 'adj_time'] = z.loc[idx, 'time_sec']
+                coef_log.append(dict(month=mth, date=d, n_train=len(tr), coef=None))
+                continue
+            fill = dict(m=tr.moisture.mean(), s=tr.sled.mean())
+            coef, *_ = np.linalg.lstsq(design(tr, fill), tr.time_sec.values, rcond=None)
+            z.loc[idx, 'adj_time'] = z.loc[idx, 'time_sec'].values - design(z.loc[idx], fill) @ coef
+            coef_log.append(dict(month=mth, date=d, n_train=len(tr), coef=coef.tolist()))
+        continue
+    tr = z[ok & (z.date < start) & z.moisture.notna() & z.sled.notna()]
+    fill = dict(m=tr.moisture.mean(), s=tr.sled.mean())
+    coef, *_ = np.linalg.lstsq(design(tr, fill), tr.time_sec.values, rcond=None)
+    z.loc[g.index, 'adj_time'] = g.time_sec.values - design(g, fill) @ coef
+    coef_log.append(dict(month=mth, n_train=len(tr), coef=coef.tolist()))
+z.loc[~ok, 'adj_time'] = np.nan
+json.dump(coef_log, open(f'{OUT}/adjustment_coefs_monthly.json', 'w'), ensure_ascii=False, indent=1)
+
+# 勝ち馬とのタイム差（当該過去レース内）
+z['win_time'] = z.groupby('rid').time_sec.transform('min')
+z['margin_sec'] = z.time_sec - z.win_time
+
+# 馬ごと履歴（当該レースより厳密に過去の日付のみ）
+z = z.sort_values(['horse', 'date', 'rid']).reset_index(drop=True)
+res = {k: np.full(len(z), np.nan) for k in ['w3', 'best3', 'pmargin', 'n_prev_timed']}
+hist = {}
+for horse, g in z.groupby('horse', sort=False):
+    past = []  # list of (date, adj_time, margin)
+    for d, gd in g.groupby('date', sort=True):
+        # past には d より前の日付のみ
+        timed = [p for p in past if not np.isnan(p[1])]
+        last3 = timed[-3:][::-1]  # 新しい順
+        for i in gd.index:
+            if last3:
+                w = np.array([0.5, 0.3, 0.2][:len(last3)]); w = w / w.sum()
+                res['w3'][i] = float(np.sum(w * np.array([p[1] for p in last3])))
+                res['best3'][i] = float(min(p[1] for p in last3))
+                res['n_prev_timed'][i] = len(last3)
+            if past:
+                pm = past[-1][2]
+                if not np.isnan(pm):
+                    res['pmargin'][i] = float(np.clip(pm, 0, 30))
+        for i in gd.index:
+            past.append((d, z.at[i, 'adj_time'], z.at[i, 'margin_sec']))
+for k, v in res.items():
+    z[k] = v
+
+# 対象: 基準スコアのある出走馬
+BH = pd.read_csv(f'{V}/one_hit_vs_zero_hit_20261228/_baseline_horse_scores.csv')
+BH['umaban'] = BH.umaban.astype(int)
+T = BH.merge(z[['rid', 'umaban', 'horse', 'w3', 'best3', 'pmargin', 'n_prev_timed', 'moisture']], on=['rid', 'umaban'], how='left')
+assert len(T) == len(BH)
+cover = {}
+for src, dst, sign in [('w3', 'z_time_w3', -1), ('best3', 'z_time_best3', -1), ('pmargin', 'z_prev_margin', -1)]:
+    cover[dst] = float(T[src].notna().mean())
+    med = T.groupby('rid')[src].transform('median')
+    v = T[src].fillna(med)
+    v = v.fillna(v.median())  # レース全員欠測
+    T[dst + '_raw'] = sign * v
+    g = T.groupby('rid')[dst + '_raw']
+    mu = g.transform('mean'); sd = g.transform('std').fillna(0)
+    T[dst] = np.where(sd > 1e-9, (T[dst + '_raw'] - mu) / sd.where(sd > 1e-9, 1), 0.0)
+    T[dst + '_missing'] = T[src].isna().astype(int)
+T.to_pickle(f'{OUT}/_time_features.pkl')
+T.to_csv(f'{OUT}/time_features.csv', index=False, encoding='utf-8-sig')
+print('rows', len(T), 'coverage', cover)
+print(T[['z_time_w3', 'z_time_best3', 'z_prev_margin']].describe())
+
+=====
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""補正持ち時計 salvage 試算の共通エンジン。基準 H_prev_all3 のスコア（_baseline_horse_scores.csv）に
+レース内z単位で持ち時計パーツを上乗せし、本番と同じ box_idx（age4_pl は PL 最適3頭）で BOX を決める。読み取り専用。"""
+import sys, itertools
+sys.path.insert(0, '/home/workdir/banma-hyo/validations/feature29_importance_20261227')
+import baseline_check as BC
+import numpy as np, pandas as pd
+
+V = '/home/workdir/banma-hyo/validations'
+OUT = f'{V}/adjusted_time_salvage_20261228'
+STAKE = 600
+LAYERS = ['≤3歳', '≥4歳平場', '重賞']
+BANDS = ['乾<1.8', '雨1.8-2.9', '重≥3.0', '水分不明']
+
+def band_of(m):
+    if pd.isna(m): return '水分不明'
+    if m < 1.8: return '乾<1.8'
+    if m < 3.0: return '雨1.8-2.9'
+    return '重≥3.0'
+
+class Data:
+    def __init__(self):
+        self.races = BC.load_races()
+        BH = pd.read_csv(f'{V}/one_hit_vs_zero_hit_20261228/_baseline_horse_scores.csv')
+        bs = {(r, int(u)): s for r, u, s in zip(BH.rid, BH.umaban, BH.score)}
+        T = pd.read_pickle(f'{OUT}/_time_features.pkl')
+        fz = {(r, int(u)): i for i, (r, u) in enumerate(zip(T.rid, T.umaban))}
+        R = pd.read_pickle(f'{V}/zero_hit_structure_deep_dive_20261228/_races_enriched.pkl').set_index('rid')
+        self.RR = []
+        for rc in self.races:
+            s = np.array([bs[(rc['rid'], int(u))] for u in rc['u']], float)
+            idx = [fz[(rc['rid'], int(u))] for u in rc['u']]
+            sd = float(np.std(s))
+            zb = (s - s.mean()) / sd if sd > 1e-12 else np.zeros_like(s)
+            order = sorted(range(len(s)), key=lambda k: (-s[k], rc['u'][k]))
+            rank = np.empty(len(s), int)
+            for p, k in enumerate(order): rank[k] = p + 1
+            self.RR.append(dict(rc=rc, s=s, sd=sd, zb=zb, rank=rank, idx=np.array(idx),
+                                moist=R.loc[rc['rid'], 'moisture']))
+        self.Z = {c: T[c].values.astype(float) for c in ['z_time_w3', 'z_time_best3', 'z_prev_margin']}
+        self.meta = pd.DataFrame(dict(rid=[r['rc']['rid'] for r in self.RR], date=[r['rc']['date'] for r in self.RR],
+                                      layer=[r['rc']['layer'] for r in self.RR],
+                                      band=[band_of(r['moist']) for r in self.RR], moisture=[r['moist'] for r in self.RR]))
+        self.meta['year'] = self.meta.date.str[:4]
+
+    def evaluate(self, delta_fn=None):
+        """delta_fn(r, D) -> レース内z単位の上乗せベクトル（None なら基準）"""
+        rows = []
+        for r in self.RR:
+            s = r['s']
+            if delta_fn is not None:
+                d = delta_fn(r, self)
+                if d is not None and np.any(d != 0):
+                    s = s + r['sd'] * d
+            b, hit, pay, cat = BC.outcome(r['rc'], BC.box_idx(r['rc'], s))
+            rows.append(('-'.join(map(str, sorted(b))), hit, pay, int(cat == '0頭絡み')))
+        E = self.meta.copy()
+        E['box'] = [x[0] for x in rows]; E['hit'] = [x[1] for x in rows]
+        E['pay'] = [x[2] for x in rows]; E['zero'] = [x[3] for x in rows]
+        return E
+
+def agg(E, m):
+    n = int(m.sum()); h = int(E.hit[m].sum())
+    return dict(races=n, hits=h, hit_rate=round(h / n * 100, 2) if n else np.nan,
+                roi=round(float(E.pay[m].sum()) / (n * STAKE) * 100, 2) if n else np.nan, zero=int(E.zero[m].sum()))
+
+def composite(E, B, m):
+    """複合基準: 的中率差(pt) + 回収率差(pt)/10 − 0頭絡み率差(pt)"""
+    c = agg(E, m); b = agg(B, m)
+    if c['races'] == 0: return -1e9
+    return (c['hit_rate'] - b['hit_rate']) + (c['roi'] - b['roi']) / 10 - (c['zero'] - b['zero']) / c['races'] * 100
+[kept] D, a, b
+[cells[2]]
+</cursor_untrusted_data_redacted>

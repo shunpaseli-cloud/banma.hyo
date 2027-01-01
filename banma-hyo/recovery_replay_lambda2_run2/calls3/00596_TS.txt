@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma_age_models/scripts; grep -n "form_slope\\|wet_x\\|sled_rel\\|Xex\\|extra_names\\|X29\\|hs\\b\\|\\"mem\\"\\|'mem'\\|m=\\|moist" 01_build_dataset.py | cut -c1-260 | head -40`});
+console.log(r.stdout.slice(0,6000));

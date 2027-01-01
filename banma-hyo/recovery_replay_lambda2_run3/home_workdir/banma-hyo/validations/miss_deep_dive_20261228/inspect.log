@@ -1,0 +1,11 @@
+import pandas as pd, numpy as np
+H=pd.read_pickle('_horses.pkl')
+print(H[['prev_bad','prev_finish','prev_dnf','has_prev','career_starts','days_since','sled_diff','opp_diff','jockey_upgrade','jockey_change','moist_absdiff','band_changed','layer_change','prev_bw_change']].describe().T)
+print(pd.crosstab(H.prev_bad.fillna(-1), H.prev_finish.fillna(-1)).iloc[:, :12])
+print(H[H.prev_finish.isna()].prev_bad.value_counts(dropna=False), H[H.prev_finish.isna()].has_prev.value_counts(dropna=False))
+bo=H[(~H.in_box)&(H.placed==1)]
+print('box-out placed', len(bo), 'prevbad', (bo.prev_bad==1).mean(), 'noprev', (bo.has_prev!=1).mean())
+print(bo.groupby('has_prev').prev_bad.value_counts(dropna=False))
+R=pd.read_pickle('_race_features.pkl')
+print(R[['box_is_123','box_rank_sum','entropy','top3_mass','box_sled_up_mean','moist_jump_intraday']].describe().T)
+print(R.box_is_123.mean())

@@ -1,0 +1,10 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${O}; ls -la horse_scores_2019_2026_v4c.csv; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import pandas as pd
+pd.set_option('display.width',250)
+for v in ['d4b','d4c']:
+  S=pd.read_csv(f'{v}/D3_summary.csv'); print(v,list(S.columns))
+  print(S[S.iloc[:,0].astype(str).str.contains('2024-2026|2019-2022')].iloc[:,:9].to_string())
+  A=pd.read_csv(f'{v}/D3_agreement_by_config.csv'); print(A.to_string()[:1500])
+E`,block_until_ms:60000});
+console.log(r.stdout.slice(-9000),r.stderr.slice(-800));

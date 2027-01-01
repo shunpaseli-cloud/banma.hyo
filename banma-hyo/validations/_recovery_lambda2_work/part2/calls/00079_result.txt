@@ -1,0 +1,45 @@
+2027-01-01T13:48:00+09:00
+<cursor_untrusted_data_redacted source="TS">
+  0.15,
+  0.2,
+  0.3
+ ],
+ "application": "≤3歳レースの全出走馬に w × z（選んだ特徴量のレース内zの平均を再z化）を本番スコアのレース内z単位で加算し、本番と同じ方法でBOXを作り直す。他の層は本番のまま",
+ "baseline_2023_le3": {
+  "races": 1018,
+  "hits": 41,
+  "hit_rate": 4.03,
+  "roi": 81.02,
+  "zero": 100,
+  "roi_ex_top3": 63.6
+ },
+ "chosen": {
+  "feature_set": "dnf+jockey",
+  "w": 0.2,
+  "metrics_2023_le3": {
+   "races": 1018,
+   "hits": 46,
+   "hit_rate": 4.52,
+   "roi": 92.29,
+   "zero": 103,
+   "roi_ex_top3": 67.0
+  }
+ },
+ "forward_protocol": {
+  "candidates": "同じ70候補",
+  "criterion": "同じ複合基準（学習期間の≤3歳レース）",
+  "expanding": [
+   "2023→2024",
+   "2023〜2024→2025",
+   "2023〜2025→2026"
+  ],
+  "rolling": [
+   "2023→2024",
+   "2024→2025",
+   "2025→2026"
+  ]
+ }
+}
+[kept] ev, r5
+[cells[4]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,6 @@
+import { read, shell } from "bot/box";
+const [a]=await Promise.all([read({path:O+"/stageB_patch_a22.py"})]);
+console.log(a.content);
+const r=await shell({command:`cd ${O}; grep -n "a22\\|to_pickle\\|2022" stageB_features_a22.py | head -30; python3 -c "
+import pandas as pd; R=pd.read_pickle('/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/A_races.pkl'); print(R.date.min(), R.date.max(), len(R))"`});
+console.log(r.stdout);

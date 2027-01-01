@@ -1,0 +1,99 @@
+<cursor_untrusted_data_redacted source="TS">
+.:
+total 324
+drwxr-xr-x 3 box box   4096 Jan  1 19:00 .
+drwxr-xr-x 3 box box   4096 Jan  1 18:55 ..
+-rw-r--r-- 1 box box    927 Jan  1 19:00 graded_p4_boxes_publish.csv
+-rw-r--r-- 1 box box  12203 Jan  1 18:55 horses.csv
+drwxr-xr-x 2 box box   4096 Jan  1 18:55 inputs
+-rw-r--r-- 1 box box   2717 Jan  1 18:55 manifest.json
+-rw-r--r-- 1 box box   2321 Jan  1 18:55 races.csv
+-rw-r--r-- 1 box box 291054 Jan  1 18:55 rows.json
+
+inputs:
+total 132
+drwxr-xr-x 2 box box  4096 Jan  1 18:55 .
+drwxr-xr-x 3 box box  4096 Jan  1 19:00 ..
+-rw-r--r-- 1 box box 72043 Jan  1 18:55 audit.json
+-rw-r--r-- 1 box box 42384 Jan  1 18:55 races.json
+-rw-r--r-- 1 box box  2114 Jan  1 18:55 v2map.json
+-rw-r--r-- 1 box box   731 Jan  1 18:55 weather.json
+race_id,race_no,post_time,race_name,layer,field_size,box,box_rank_order,recommended,confidence,status,model_kind,model_which,moisture_model_pct,moisture_source,v2_stage,bw_prev_official,bw_missing,is_grade,memrobo_axis
+20270102-R01,1,12:45,帯広1R 第５回 コラソンカップＣ１－５,≥4歳平場,10,6-7-9,9-6-7,False,0.25,available,final,rain,2.8,moisture_v2,stage1,10,0,False,False
+20270102-R02,2,13:20,帯広2R 我らの哲郎プリティカップ３歳Ｄ－５,≤3歳,10,2-4-9,4-9-2,True,0.744,available,final,rain,2.8,moisture_v2,stage1,10,0,False,False
+
+race_id,umaban,name,age,sex,sled_weight,jockey,weight_reduction,score,pred_rank,in_box,body_weight_used,body_weight_source,prev_bw_race_id
+20270102-R01,8,ホクトノユメ,4,牡,660,島津新,,0.697,1,0,1036,prev_official,20261219-R08
+20270102-R01,9,キタサカエクオン,4,牡,660,阿部優哉,,0.652,2,1,1052,prev_official,20261228-R01
+
+<class 'list'> 12
+12
+{'race_id': '20270102-R01', 'race_date': '2027-01-02', 'race_no': 1, 'name': '帯広1R 第５回 コラソンカップＣ１－５', 'track_moisture': None, 'entries': 10, 'post_time': '12:45', 'pdf_name': '帯広1R 第5回 コラソンカップ'}
+{"gate": 1, "umaban": 1, "name": "サカノオオオク", "sled_weight": 640, "jockey": "船山蔵人", "weight_reduction": null, "sex": "牝", "age": 5, "race_id": "20270102-R01", "horse_id": "20270102-R01-01", "recent_form": 0.3, "body_weight": null, "body_weight_diff": null}
+{
+ "kind": "prod_prediction",
+ "mode": "live",
+ "date": "2027-01-02",
+ "saved_at": "2027-01-01T18:55:30+09:00",
+ "run_started_at": "2027-01-01T18:54:20+09:00",
+ "generated_at_engine": "2027-01-01T18:55:29+09:00",
+ "information_cutoff": "2027-01-01T18:54:21+09:00",
+ "first_post": "2027-01-02T12:45:00+09:00",
+ "saved_races": 12,
+ "skipped_after_start": [],
+ "engine": {
+  "repo": "shunpaseli-cloud/banma.hyo",
+  "main_commit": "2db72723aab0cc258a692bbc5f8dff420a49e117",
+  "function": "src/calculateSnapshot.js calculateRows",
+  "protected_sha256": {
+   "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
+   "learned_model_y_signals_p9.json": "5194e13b06009d7527f4bde7bffa3ec7765c66ada4b689f324290566e0851ca3",
+   "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b"
+  }
+ },
+ "inputs": {
+  "racecard": [
+   {
+    "url": "https://banei-keiba.or.jp/data/shpdf/000000/18/0000001805/run1.pdf",
+    "retrieved_at": "2027-01-01T18:54:24+09:00",
+    "last_modified": "Thu, 31 Dec 2026 05:19:30 GMT",
+    "sha256": "5f7dbdc1f57fe146836b926226dcbd7d480d19bb11fc27bba3ee609a48918fd1"
+   },
+   {
+    "url": "https://banei-keiba.or.jp/data/shpdf/000000/18/0000001805/run2.pdf",
+    "retrieved_at": "2027-01-01T18:54:30+09:00",
+    "last_modified": "Thu, 31 Dec 2026 05:19:30 GMT",
+    "sha256": "5c567fd2a4a84c1e020597d574cb04dc4562d0097e8a185abee0b11ca10f5001"
+   }
+  ],
+  "schedule": {
+   "source": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2027%2f01%2f02&k_babaCode=3",
+   "retrieved_at": "2027-01-01T18:54:21+09:00"
+  },
+  "weather": {
+   "source": "https://api.open-meteo.com/v1/forecast?latitude=42.92&longitude=143.20&daily=precipitation_sum,relative_humidity_2m_mean,et0_fao_evapotranspiration&past_days=3&forecast_days=3&timezone=Asia%2FTokyo",
+   "retrieved_at": "2027-01-01T18:55:05+09:00",
+   "sha256": "8f21dc7c1034d713df68a4d3273473d82376440a06f905c97893f3f114cdb8fa"
+  },
+  "moisture_v2": {
+   "log": "/home/workdir/banma-hyo/shadow_records/prod_preview_20270102/moisture/log_copy.json",
+   "log_sha256_at_read": "302a09f13f11381b736751cb9e9605e55224639239fc026eb2c2b7581098d298",
+   "entries": 12,
+   "rule": "saved_at < min(cutoff, race start)"
+  },
+  "history_refresh": {
+   "results": 48,
+   "y_signals": 48,
+   "jockey": 36,
+   "dates": [
+    "2026-12-21",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+
+dict_keys(['date', 'source', 'races']) [{'url': 'https://banei-keiba.or.jp/data/shpdf/000000/18/0000001805/run1.pdf', 'retrieved_at': '2027-01-01T16:15:13+09:00', 'last_modified': 'Thu, 31 Dec 2026 05:19:30 GMT', 'sha256': '5f7dbdc1f57fe146836b926226dcbd7d480d19bb11fc27bba3ee609a48918fd1'}, {'url': 'https://banei-keiba.or.jp/data/shpdf/000000/18/0000001805/run2.pdf', 'retrieved_at': '2027-01-01T16:15:17+09:00', 'last_modified': 'Thu, 31 Dec 2026 05:19:30 GMT', 'sha256': '5c567fd2a4a84c1e020597d574cb04dc4562d0097e8a185abee0b11ca10f5001'}]
+{'race_id': '20270102-R01', 'race_date': '2027-01-02', 'race_no': 1, 'name': '帯広1R 第5回 コラソンカップ', 'track_moisture': None, 'entries': 10}
+{"gate": 1, "umaban": 1, "name": "サカノオオオク", "sled_weight": 640, "jockey": "船山蔵人", "weight_reduction": null, "sex": "牝", "age": 5, "race_id": "20270102-R01", "horse_id": "20270102-R01-01", "recent_form": 0.3}
+[kept] r
+[cells[8]]
+</cursor_untrusted_data_redacted>

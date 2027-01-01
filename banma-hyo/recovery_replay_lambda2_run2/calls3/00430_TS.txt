@@ -1,0 +1,17 @@
+import { writeFile, shell } from "bot/box";
+const pre={
+ saved:"1月1日（日本時間）、評価前",
+ theme:"≤3歳（Y）の重み: A=0.93（全部分モデル）、B=重馬場部分モデルのみ0.90（通常・雨0.92）、比較用C=0.92（v4e相当）",
+ methods:{A_d093:{normal:0.93,rain:0.93,heavy:0.93,half_life_meeting_days:+(Math.log(0.5)/Math.log(0.93)).toFixed(2)},B_h090:{normal:0.92,rain:0.92,heavy:0.90,note:"重（S2≥3.0 で使う hi モデル）の学習重みだけ 0.90^n"},C_d092:{normal:0.92,rain:0.92,heavy:0.92,note:"v4e相当と同一のはず。再計算して最大差と買い目一致を出す"}},
+ fixed:"≥4歳平場・重賞は v4e のまま（cache/O_base.npz）。Y の構造・特徴量・連勝数上限3・lowj 補正は不変。前回(3) 0.93… ではなく今回の A/B のみ",
+ evaluation:"年ごとの前進型、2021年1月1日〜2026年12月21日。Y は開催日ごと、O は月ごとの再学習（既存の形）。発走前データのみ。見送りなし",
+ selection_rule:"2021〜2023年の全体で、的中数・回収率がともに v4e相当以上の方式（A, B）のうち回収率最大を選ぶ。無ければ選ばない。2024〜2026年は選び直しに使わない",
+ honmei_rule:"選択条件を満たし、かつ 2024・2025・2026年のうち2年以上で全体の的中数・回収率がともに v4e相当以上かつ H_prev_all3 以上。回収率のみ基準以上なら『回収率改善のみ』",
+ metrics:"全体・層別（≤3歳/≥4歳平場/重賞）・年別・水分帯別（乾<1.8/雨1.8〜2.9/重≥3.0）の的中数・的中率・回収率（600円/R・三連単3頭BOX）・上位3レース除き回収率・0頭絡み",
+ baselines:["v4e相当","H_prev_all3（2023年1月2日以降）"],
+ reference:"≤3歳の H_prev_all3 BOX 完全一致率（2023年1月2日〜2026年12月21日）。判定には使わない",
+ stop_rule:"使用量90%到達で即停止し途中結果を残す", no_score_file:true};
+await writeFile({path:N+"/preregistered_ydecay2.json",contents:JSON.stringify(pre,null,1)});
+await writeFile({path:N+"/ydecay2_run_models.py",contents:RUN});
+const r=await shell({command:`cd ${N}; ls -la --time-style=+%H:%M:%S preregistered_ydecay2.json; sha256sum preregistered_ydecay2.json; (OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 ydecay2_run_models.py 0.93 0.93 > ydecay2_log_A.txt 2>&1 &); (OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 ydecay2_run_models.py 0.92 0.90 > ydecay2_log_B.txt 2>&1 &); (OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 ydecay2_run_models.py 0.92 0.92 > ydecay2_log_C.txt 2>&1 &); sleep 2; echo started`});
+console.log(r.stdout,r.stderr);

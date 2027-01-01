@@ -1,0 +1,18 @@
+2027-01-01T17:04:51+09:00
+<cursor_untrusted_data_redacted source="TS">
+19:if os.path.exists(f'{OUT}/horse_scores_2019_2026_v4e.csv'): raise SystemExit('horse_scores_2019_2026_v4e.csv は既にある（上書きしない）')
+168:if os.path.exists(p): raise SystemExit('horse_scores_2019_2026_v4e.csv は既にある（上書きしない）')
+出力: s8_graded_variants.csv, s8_graded_races.csv"""
+import os, sys, json, re, numpy as np, pandas as pd
+OUT=os.path.dirname(os.path.abspath(__file__)); V='/home/workdir/banma-hyo/validations'
+src=open(f'{OUT}/stageD_evaluate_v4e.py',encoding='utf-8').read().split('# ---- BOX ----')[0]
+src='\n'.join(l for l in src.split('\n') if 'raise SystemExit' not in l)
+G={'__file__':f'{OUT}/stageD_evaluate_v4e.py','__name__':'s8lib'}; exec(compile(src,'stageD_v4e_defs','exec'),G)
+src2=open(f'{OUT}/stageD_evaluate_v4e.py',encoding='utf-8').read().split('# ---- BOX ----')[1].split('CFG=')[0]
+exec(compile(src2,'stageD_v4e_box','exec'),G)
+RR=G['RR']; grp=G['grp']; WF=G['WF']; GX=G['GX']; GY=G['GY']; z=G['z']; plbox=G['plbox']; topbox=G['topbox']; A=G['A']; gfeatsrc=G['gfeat']; fit_logit=G['fit_logit']; is_graded=G['is_graded']
+BR=pd.read_csv(f'{V}/one_hit_vs_zero_hit_20261228/_baseline_race.csv').set_index('rid'); T=[r for r in BR.index if BR.layer[r]=='重賞']
+pays=G['pays']
+[kept] r0
+[cells[30]]
+</cursor_untrusted_data_redacted>

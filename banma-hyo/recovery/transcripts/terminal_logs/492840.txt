@@ -1,0 +1,57 @@
+---
+pid: 873698
+cwd: "/home/workdir/banma-hyo/validations/predictions_20261219_21/raw"
+command: "cd /home/workdir/banma-hyo/validations/predictions_20261219_21/raw && for k in run1 run2; do curl -s -m 60 -A 'Mozilla/5.0' -o pdf/1800_$k.pdf -w \"1800 $k %{http_code} %{size_download}\\n\" https://banei-keiba.or.jp/data/shpdf/000000/18/0000001800/$k.pdf; done; file pdf/1800*; for d in 19 20 21; do for i in $(seq -w 1 12); do curl -s -m 30 -A 'Mozilla/5.0' -o deba_${d}_R$i.html \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2026%2F12%2F$d&k_raceNo=${i#0}&k_babaCode=3\"; done; done; ls -la deba_* | awk '{print $5, $9}'"
+title: "Get 12/21 PDFs and all DebaTables"
+status: succeeded
+started_at: 2026-12-19T19:14:45.547Z
+running_for_ms: 65975    
+---
+1800 run1 200 743663
+1800 run2 200 746338
+pdf/1800_res1.pdf: HTML document, ASCII text
+pdf/1800_res2.pdf: HTML document, ASCII text
+pdf/1800_run1.pdf: PDF document, version 1.7, 1 page(s)
+pdf/1800_run2.pdf: PDF document, version 1.7, 2 page(s)
+211048 deba_19_R01.html
+210929 deba_19_R02.html
+211116 deba_19_R03.html
+210838 deba_19_R04.html
+192286 deba_19_R05.html
+210879 deba_19_R06.html
+192349 deba_19_R07.html
+192350 deba_19_R08.html
+210752 deba_19_R09.html
+210904 deba_19_R10.html
+210635 deba_19_R11.html
+210887 deba_19_R12.html
+184018 deba_20_R01.html
+201903 deba_20_R02.html
+202056 deba_20_R03.html
+202030 deba_20_R04.html
+184310 deba_20_R05.html
+201816 deba_20_R06.html
+201935 deba_20_R07.html
+202263 deba_20_R08.html
+183807 deba_20_R09.html
+202055 deba_20_R10.html
+201915 deba_20_R11.html
+184008 deba_20_R12.html
+184271 deba_21_R01.html
+184385 deba_21_R02.html
+184348 deba_21_R03.html
+201323 deba_21_R04.html
+184452 deba_21_R05.html
+202380 deba_21_R06.html
+202349 deba_21_R07.html
+202299 deba_21_R08.html
+184413 deba_21_R09.html
+202358 deba_21_R10.html
+166361 deba_21_R11.html
+202144 deba_21_R12.html
+
+---
+exit_code: 0
+elapsed_ms: 65975
+ended_at: 2026-12-19T19:15:51.522Z
+---

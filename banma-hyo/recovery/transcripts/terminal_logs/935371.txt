@@ -1,0 +1,60 @@
+---
+pid: 38960
+cwd: "/workspace"
+command: "# plate test on original base frames first (fast visual iteration)\n/tmp/inpvenv/bin/python /tmp/seam_fix/pipeline.py --stage plate_test\nls -la /tmp/seam_fix/qc/ptest_plate_*.jpg | awk '{print $5, $9}'\n"
+title: "Test region-only plate on key frames"
+status: succeeded
+started_at: 2026-11-26T02:02:10.653Z
+running_for_ms: 40982    
+---
+linking base -> morphed for plate test
+  plate f0 applied=True pw=72.1
+  plate f24 applied=True pw=72.2
+  plate f48 applied=True pw=73.1
+  plate f72 applied=True pw=75.7
+  plate f96 applied=True pw=81.4
+  plate f108 applied=True pw=76.2
+  plate f155 applied=True pw=63.8
+  plate f167 applied=True pw=94.6
+  plate f180 applied=True pw=102.8
+  plate f192 applied=True pw=97.8
+  plate f204 applied=True pw=86.3
+  plate f214 applied=True pw=82.3
+  plate f215 applied=True pw=81.2
+  plate f216 applied=True pw=81.1
+  plate f220 applied=True pw=81.0
+  plate f228 applied=True pw=82.3
+  plate f240 applied=True pw=85.1
+  plate f264 applied=True pw=88.3
+  plate f288 applied=True pw=91.8
+  plate f312 applied=True pw=89.8
+  plate f324 applied=True pw=87.3
+plate done
+qc written /tmp/seam_fix/qc
+143959 /tmp/seam_fix/qc/ptest_plate_0000.jpg
+148193 /tmp/seam_fix/qc/ptest_plate_0024.jpg
+138840 /tmp/seam_fix/qc/ptest_plate_0048.jpg
+128065 /tmp/seam_fix/qc/ptest_plate_0072.jpg
+116545 /tmp/seam_fix/qc/ptest_plate_0096.jpg
+97020 /tmp/seam_fix/qc/ptest_plate_0108.jpg
+136651 /tmp/seam_fix/qc/ptest_plate_0155.jpg
+172096 /tmp/seam_fix/qc/ptest_plate_0167.jpg
+152763 /tmp/seam_fix/qc/ptest_plate_0180.jpg
+139650 /tmp/seam_fix/qc/ptest_plate_0192.jpg
+114414 /tmp/seam_fix/qc/ptest_plate_0204.jpg
+97446 /tmp/seam_fix/qc/ptest_plate_0214.jpg
+95914 /tmp/seam_fix/qc/ptest_plate_0215.jpg
+103726 /tmp/seam_fix/qc/ptest_plate_0216.jpg
+103593 /tmp/seam_fix/qc/ptest_plate_0220.jpg
+110357 /tmp/seam_fix/qc/ptest_plate_0228.jpg
+117294 /tmp/seam_fix/qc/ptest_plate_0240.jpg
+124060 /tmp/seam_fix/qc/ptest_plate_0264.jpg
+131050 /tmp/seam_fix/qc/ptest_plate_0288.jpg
+134462 /tmp/seam_fix/qc/ptest_plate_0312.jpg
+113852 /tmp/seam_fix/qc/ptest_plate_0324.jpg
+
+---
+exit_code: 0
+elapsed_ms: 40982
+ended_at: 2026-11-26T02:02:51.636Z
+---

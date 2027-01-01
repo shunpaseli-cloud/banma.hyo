@@ -1,0 +1,14 @@
+/workspace/banma-hyo/recovery/np_blend_20270101/regen/rides_jan01/jockey_weekly_analysis.py:161: Pandas4Warning: Series.dt.weekday is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  wk_start = dd - pd.to_timedelta((dd.dt.weekday - 5) % 7, unit="D")
+/workspace/banma-hyo/recovery/np_blend_20270101/regen/rides_jan01/jockey_weekly_analysis.py:449: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  r, p = stats.pearsonr(a, b)
+Traceback (most recent call last):
+  File "/workspace/banma-hyo/recovery/np_blend_20270101/regen/rides_jan01/jockey_weekly_analysis.py", line 499, in <module>
+    ofin_sum = combo.horse_fin_sum - combo.groupby(["horse"])["finish"].transform("sum") * 0  # placeholder
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/workspace/banma-v2-rebuild/venv/lib/python3.13/site-packages/pandas/core/groupby/generic.py", line 3002, in __getitem__
+    return super().__getitem__(key)
+           ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/workspace/banma-v2-rebuild/venv/lib/python3.13/site-packages/pandas/core/base.py", line 241, in __getitem__
+    raise KeyError(f"Column not found: {key}")
+KeyError: 'Column not found: finish'

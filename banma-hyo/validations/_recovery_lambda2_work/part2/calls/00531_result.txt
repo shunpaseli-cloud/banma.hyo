@@ -1,0 +1,18 @@
+2027-01-01T21:01:53+09:00
+<cursor_untrusted_data_redacted source="TS">
+1:// Walk-forward feature dump using UNMODIFIED production Lambda code (read-only import).
+2:import fs from 'node:fs';
+4:const {featureVec,finScore,moistBucket,winStreak,isGradeRace,FEATURE_NAMES,LAMBDA}=await import(E+'learnCore.js');
+5:const {isMemrobo}=await import(E+'memrobo.js');
+6:const {setMeasuredMoisture}=await import(E+'moisture.js');
+/workspace/banma_results_20261228_publish/repo/frontend/src/boxSelection.js:3:// - 非重賞の4歳以上のみ（2026-12-04以降）: age4-elo-r5（出走表17特徴＋Elo相対）。2026-12-07以降は発走前水分≥1.8%で class_up 補正（age4-classup-wet-v1）。履歴ギャップ等で使えなければ card-score-age4 → 29特徴
+/workspace/banma_results_20261228_publish/repo/frontend/src/boxSelection.js:136:          age4_elo_box: { scores: elb.scores.map(s => ({ umaban: s.umaban, u: +s.u.toFixed(6), elo: s.elo, elo_found: s.elo_found, ...(elb.classup_wet?.applied ? { u_base: +s.u_base.toFixed(6), class_up: s.class_up, z_class_up: +s.z_class_up.toFixed(6) } : {}), ...(s.u_before_prev_big_loss != null ? { u_before_prev_big_loss: +s.u_before_prev_big_loss.toFixed(6) } : {}) })) },
+/workspace/banma_results_20261228_publish/repo/frontend/src/age4ClassUpWet.js:18:// 補正: u_i ← u_i − w × scale(O_normal) / sd_sel(z_class_up) × z_class_up_i
+/workspace/banma_results_20261228_publish/repo/frontend/src/age4ClassUpWet.js:19://   class_up = 前走と同系統クラス(ctype一致)で今回クラス値が小さい(=昇級)なら1、同じか降級なら0、前走なし/系統違いは欠損
+/workspace/banma_results_20261228_publish/repo/frontend/src/age4ClassUpWet.js:20://   z_class_up = レース内（出走予定馬）で標準化。欠損は平均・SDの計算から除き z=0。有効2頭未満またはSD=0なら全頭0。
+/workspace/banma_results_20261228_publish/repo/frontend/src/age4ClassUpWet.js:30:  layer: 'O_normal (非重賞・全頭4歳以上)', moisture_threshold: 1.8, feature: 'z_class_up', sign: -1,
+/workspace/banma_results_20261228_publish/repo/frontend/src/age4ClassUpWet.js:32:  sd_sel_z_class_up: 0.8900578872832026,   // 選定期間 O_normal 全頭の z_class_up の SD
+/workspace/banma_results_20261228_publish/repo/frontend/src/age4ClassUpWet.js:103:/** cardFeatures の行から class_up（1/0/null）。 */
+[kept] r
+[cells[49]]
+</cursor_untrusted_data_redacted>

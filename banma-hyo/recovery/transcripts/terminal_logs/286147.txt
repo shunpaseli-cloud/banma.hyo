@@ -1,0 +1,15 @@
+---
+pid: 526237
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('/workspace/banma_official_pdf_audit_2023_onward/audit_results.py');s=p.read_text();needle=\"missing={f:('Not separately published\";insert=\"\"\"# Canceled-day CSV zeros are not evidence of a measured0% track or a published\n# prize schedule. Preserve raw values, but quarantine these uncertain semantics.\n if meta['race_status']=='canceled' and meta.get('actual_moisture_pct')==0 and k not in PDF:\n  meta['official_moisture_raw_unconfirmed']=r.get('馬場');fieldprovenance['official_moisture_raw_unconfirmed']=RP[k]\n  change(k,'canceled_raw_zero_not_confirmed_observation','metadata.actual_moisture_pct',0,None,RP[k],RP[k],'All-day canceled/noPDF/no weather: a rawCSV zero is not established as an actual measurement. Raw preserved.')\n  meta['actual_moisture_pct']=None;meta['moisture_null_reason']='Canceled, rawCSV0 only, actual measurement not established; not inferred to be dry'\n if meta['race_status']=='canceled' and isinstance(meta.get('published_prize_schedule_yen'),dict) and all(v in [0,None] for v in meta['published_prize_schedule_yen'].values()):\n  change(k,'canceled_raw_zero_not_confirmed_prize_schedule','metadata.published_prize_schedule_yen',meta['published_prize_schedule_yen'],None,RP[k],proof(k),'Cancellation result zeros do not establish the pre-cancellation published prize schedule; raw retained')\n  meta['published_prize_schedule_yen']=None\n \"\"\"\nassert needle in s;s=s.replace(needle,insert+needle)\np.write_text(s)\np=Path('/workspace/banma_official_pdf_audit_2023_onward/make_report.py');s=p.read_text().replace(\"'- ばんえいPDFは水分表示であり\", \"'- 全日中止24RのCSV水分0は実測と確認できないため、原文を別保存しactual_moistureをnullにした。中止41Rの賞金0も発走前公表賞金の証明とはせず別扱い。', '- ばんえいPDFは水分表示であり\");p.write_text(s)\nPY\npython3 -m py_compile /workspace/banma_official_pdf_audit_2023_onward/audit_results.py /workspace/banma_official_pdf_audit_2023_onward/make_report.py && python3 /workspace/banma_official_pdf_audit_2023_onward/audit_results.py > /workspace/banma_official_pdf_audit_2023_onward/audit.log 2> /workspace/banma_official_pdf_audit_2023_onward/audit_errors.log && python3 /workspace/banma_official_pdf_audit_2023_onward/make_report.py > /workspace/banma_official_pdf_audit_2023_onward/report_build.log 2> /workspace/banma_official_pdf_audit_2023_onward/report_errors.log && python3 /workspace/banma_official_pdf_audit_2023_onward/package_audit.py > /workspace/banma_official_pdf_audit_2023_onward/package.log"
+title: "Quarantine canceled-day raw zero moisture/prize placeholders rather than falsely treating them as confirmed observations, then rebuild final deliverables"
+status: succeeded
+started_at: 2026-11-09T00:34:32.210Z
+running_for_ms: 34202    
+---
+
+---
+exit_code: 0
+elapsed_ms: 34202
+ended_at: 2026-11-09T00:35:06.412Z
+---

@@ -1,0 +1,16 @@
+import { writeFile, shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const jobs:any[]=[];
+for(const K of [12,24,36,48]) for(const R of [1500,1450,1400]) for(const H of [0,365,730]){
+  const e=`elo_K${K}_R${R}_H${H}`;
+  jobs.push({nm:`G_${e}_exp`,tag:"L",elo:e,ls:false,plo:"2020-01-01",phi:"2022-12-31",roll:null});
+  jobs.push({nm:`G_${e}_roll`,tag:"L",elo:e,ls:false,plo:"2020-01-01",phi:"2022-12-31",roll:365});
+}
+for(let yr=2021;yr<=2026;yr++){ const tag="a"+String(yr-2001).padStart(2,"0");
+  jobs.push({nm:`PEL_${yr}`,tag,elo:"L",ls:true,plo:`${yr}-01-01`,phi:`${yr}-12-31`,roll:null});
+  jobs.push({nm:`PELR_${yr}`,tag,elo:"L",ls:true,plo:`${yr}-01-01`,phi:`${yr}-12-31`,roll:365});
+}
+const groups:any[][]=Array.from({length:8},()=>[]); jobs.forEach((j,i)=>groups[i%8].push(j));
+for(let i=0;i<8;i++) await writeFile({path:`${O}/s12_jobs_grid_${i}.json`,contents:JSON.stringify(groups[i])});
+const r=await shell({command:`cd ${O}; (for i in 0 1 2 3 4 5 6 7; do OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 s12_orun.py "$(cat s12_jobs_grid_$i.json)" > s12_run_grid_$i.log 2>&1 & done; wait); cat s12_run_grid_*.log | grep -c done; grep -h -i "trace\\|error" s12_run_grid_*.log | head -5`,block_until_ms:780000});
+console.log(r.stdout, r.stderr.slice(-400));

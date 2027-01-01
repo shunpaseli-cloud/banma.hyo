@@ -1,0 +1,95 @@
+2027-01-01T22:00:17+09:00
+<cursor_untrusted_data_redacted source="TS">
+    def msrc(self, src):
+        if src == "actual": return self.m
+        if src == "prevobs": return np.where(np.isfinite(self.M3), self.M3, np.nanmedian(self.m))
+        p = self.M1 if src == "stage1" else self.M2
+        return np.where(np.isfinite(p), p, self.m)  # before 2024-01-20 no prediction -> actual (flagged in report)
+
+    def features(self, fs, msrc="actual"):
+        X29 = self.X29.copy()
+        if msrc != "actual":
+            mm = self.msrc(msrc)
+            X29[:, self.ci["est_moist"]] = mm
+            X29[:, self.ci["moist_x_body"]] = mm * X29[:, self.ci["body_weight"]]
+            X29[:, self.ci["moist_x_sled"]] = mm * X29[:, self.ci["sled_weight"]]
+        parts = {"29": X29, "ex": self.Xex, "card": self.Xcard, "bw": self.BW, "hs": np.minimum(self.hs, 3)[:, None] * (self.mem == 0)[:, None]}
+        return np.hstack([parts[p] for p in fs])
+
+
+class Data(B.Data):
+    def __init__(self):
+        super().__init__()
+        s = np.load(INP / "moisture_sources.npz")
+        self.src = {k: s[k] for k in s.files}
+        L = self.src["LAG"]
+        self.src["OWNTR"] = np.where(np.isfinite(self.src["OWN"]), self.src["OWN"], L)
+        self.ord = np.array([datetime.date.fromisoformat(d).toordinal() for d in self.days])
+        self.ex_names = ["form_last1", "form_slope", "top3_streak", "class_up", "class_down", "wet_x", "sled_rel"]
+        self.names = list(self.f29) + self.ex_names
+
+    def ms(self, name):
+        L = self.src["LAG"]
+        if name == "LAG": return L
+        if name in ("OWN", "OWNTR"): return self.src["OWNTR"]
+        v = self.src[name]
+        return np.where(np.isfinite(v), v, L)
+
+    def feats(self, fs, msrc):
+        X29 = self.X29.copy()
+        if msrc != "LAG":
+            mm = self.ms(msrc)
+            X29[:, self.ci["est_moist"]] = mm
+            X29[:, self.ci["moist_x_body"]] = mm * X29[:, self.ci["body_weight"]]
+            X29[:, self.ci["moist_x_sled"]] = mm * X29[:, self.ci["sled_weight"]]
+        parts = {"29": X29, "ex": self.Xex}
+        return np.hstack([parts[p] for p in fs])
+
+
+all_races_bets.csv
+all_races_bets_with2023.csv
+bad_partner_cmp.csv
+bad_partner_cmp.py
+bad_recent.py
+bad_recent_table.csv
+bootstrap_sanrenpuku1.py
+bootstrap_sanrenpuku1_E000.csv
+bootstrap_sanrenpuku1_meta.json
+bootstrap_sanrenpuku1_results.csv
+box3_run.log
+build_with2023.sh
+chaos_5var
+chaos_6var
+chaos_accuracy
+chaos_band20k
+chaos_feature_lifts.csv
+chaos_hole_overlap.csv
+chaos_lambda
+chaos_lambda_conf
+chaos_planB_deviation
+chaos_rate.py
+chaos_rate_by_def_year.csv
+chaos_refine
+chaos_refine2
+chaos_reforecast
+curated_run.log
+daily3_box.py
+dayref.py
+engine.py
+engine3.py
+engine_3ptspec.py
+engine_allrace.py
+engine_noodds.py
+enum_sanrenpuku1.py
+enum_sanrenpuku1_audit.json
+enum_sanrenpuku1_bias.json
+enum_sanrenpuku1_manifest.json
+enum_sanrenpuku1_results.csv
+enum_sanrenpuku1_run.log
+/workspace/anauma/chaos_lambda/dump_features.mjs
+/workspace/banma_src_nov21_results/frontend/src/learnCore.js
+/workspace/banma_src_recent_form/frontend/src/learnCore.js
+/workspace/banma_pred_20261204/verify/copy_2026-11-30/frontend/src/learnCore.js
+[kept] r
+[cells[3]]
+</cursor_untrusted_data_redacted>

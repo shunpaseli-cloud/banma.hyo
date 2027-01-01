@@ -1,0 +1,76 @@
+---
+pid: 909670
+cwd: "/workspace"
+command: "\nls -la /workspace/banma_shadow/data/cards_cache/\npython3 - <<'PY'\nimport json, sys, os, hashlib, datetime as dt, collections\nfrom pathlib import Path\nimport numpy as np\n\nsys.path.insert(0, \"/workspace/banma_shadow/scripts\")\nimport age4_data as A\nsys.path.insert(0, \"/workspace/banma_fieldlevel/scripts\")\nimport fl_features as F\nREPO = \"/home/workdir/banma-hyo/validations/sel_pick_deploy_20261217/repo\"\nFRONT = os.path.join(REPO, \"frontend\")\nsys.path.insert(0, os.path.join(FRONT, \"analysis/card-score-age4\"))\nimport fit_and_export as FE\n\nOUT = Path(\"/home/workdir/banma-hyo/validations/elo_refresh_20261220/history_out\")\nOUT.mkdir(parents=True, exist_ok=True)\n\n# 1. Gather cards for all meeting days > BASE_THROUGH (2026-11-08) and < 2026-12-20\n# Sources: races_from_pdf.json, /workspace/banma_shadow/data/cards_cache/*.json, and frontend/src/data/racecards/racecard_*.json\nbydate = {}\ndef add_cards(cs):\n    for c in cs:\n        d = c.get(\"race_date\")\n        rid = c.get(\"race_id\")\n        if d and rid and d > A.BASE_THROUGH and d < \"2026-12-20\":\n            bydate.setdefault(d, {})[rid] = c\n\n# From cards_cache first (already verified in shadow)\nfor p in sorted(Path(\"/workspace/banma_shadow/data/cards_cache\").glob(\"*.json\")):\n    add_cards(json.load(open(p)))\n\n# From races_from_pdf.json\ncardsl = json.load(open(os.path.join(FRONT, \"src/data/races_from_pdf.json\")))\nadd_cards(cardsl)\n\n# From racecards/ (in case 2026-12-12 is only there)\nfor p in sorted(Path(FRONT, \"src/data/racecards\").glob(\"racecard_*.json\")):\n    obj = json.load(open(p))\n    rs = obj[\"races\"] if isinstance(obj, dict) and \"races\" in obj else obj\n    if isinstance(rs, list):\n        for r in rs:\n            d = r.get(\"race_date\")\n            rid = r.get(\"race_id\")\n            if d and rid and d > A.BASE_THROUGH and d < \"2026-12-20\" and d not in bydate:\n                bydate.setdefault(d, {})[rid] = r\n\nprint(\"Card dates (>2026-11-08, <2026-12-20):\", sorted(bydate.keys()))\nfor d in sorted(bydate):\n    print(f\"  {d}: {len(bydate[d])} races\")\n\n# 2. Load verified_results.json from repo for race_name fallback\nver = json.load(open(os.path.join(FRONT, \"src/data/verified_results.json\")))[\"races\"]\nclass_names = {k: v.get(\"race_name\") for k, v in ver.items()}\n\n# 3. Load base research corpus (through 2026-11-08) + fetch official result PDFs (< 2026-12-20)\nuni, birth = A.load_base()\nres_ext, days = A.res_extension(\"2026-12-20\")\nprint(\"Official PDF days (<2026-12-20):\", sorted(d for d in days if A.BASE_THROUGH < d < \"2026-12-20\"))\n\nneed = sorted(d for d in bydate if A.BASE_THROUGH < d < \"2026-12-20\")\nmissing_pdfs = [d for d in need if d not in days]\nif missing_pdfs:\n    raise SystemExit(f\"Missing official result PDFs for: {missing_pdfs}\")\n\next_by_date = {}\nfor d in need:\n    ext_by_date[d] = A.pdf_day_unified(d, days[d], bydate[d], res_ext, birth, class_names)\n    print(f\"  Built unified {d}: {len(ext_by_date[d])} races (did={days[d]})\")\n\ndef elo_state(races):\n    elo = collections.defaultdict(lambda: F.R0)\n    bd = collections.defaultdict(list)\n    for r in races: bd[r[\"date\"]].append(r)\n    for date in sorted(bd):\n        newelo = {}\n        for r in bd[date]:\n            st = [h for h in r[\"horses\"] if h.get(\"starter\")]\n            n = len(st)\n            if n < 2: continue\n            rk = np.array([n + 1 if (h.get(\"status\") in (\"did_not_finish\", \"disqualified\") or h.get(\"finish\") is None) else int(h[\"finish\"]) for h in st], float)\n            R = np.array([elo[h[\"key\"]] for h in st])\n            for i, h in enumerate(st):\n                o = np.arange(n) != i\n                S_ = (np.sum(rk[o] > rk[i]) + 0.5 * np.sum(rk[o] == rk[i])) / (n - 1)\n                E = np.mean(1 / (1 + 10 ** ((R[o] - R[i]) / 400)))\n                newelo[h[\"key\"]] = R[i] + F.K_ELO * (S_ - E)\n        elo.update(newelo)\n    return dict(elo)\n\n# 4. INTEGRITY CHECK: reproduce 2026-11-30 (target 2026-12-04) and compare with existing repo files!\nhist_1130 = [r for r in uni if r[\"date\"] < \"2026-12-04\"] + [r for d in need if d < \"2026-12-04\" for r in ext_by_date[d]]\nthrough_1130 = max(r[\"date\"] for r in hist_1130)\nkeep_1130 = (FE.d2(through_1130) - dt.timedelta(days=400)).isoformat()\nhorses_1130 = FE.summary(hist_1130, \"2026-12-04\", scratch_keep_from=keep_1130)\nel_1130 = elo_state(hist_1130)\nbyname_1130 = collections.defaultdict(list)\nfor k, v in el_1130.items():\n    nm, _, b = k.partition(\"|\"); byname_1130[nm].append([b, round(float(v), 9)])\nelo_horses_1130 = {k: sorted(v) for k, v in sorted(byname_1130.items())}\n\nold_ch = json.load(open(os.path.join(FRONT, \"src/data/card_history_age4_elo.json\")))\nold_eo = json.load(open(os.path.join(FRONT, \"src/data/elo_age4.json\")))\nprint(\"INTEGRITY CHECK <=2026-11-30:\")\nprint(\"  card_history horses exact match:\", dict(sorted(horses_1130.items())) == old_ch[\"horses\"])\nprint(\"  elo_age4 horses exact match:\", elo_horses_1130 == old_eo[\"horses\"])\n\n# 5. BUILD 2026-12-19 (target 2026-12-20)\nD = \"2026-12-20\"\nhist_1219 = [r for r in uni if r[\"date\"] < D] + [r for d in need if d < D for r in ext_by_date[d]]\nthrough = max(r[\"date\"] for r in hist_1219)\nassert through == \"2026-12-19\", through\nkeep = (FE.d2(through) - dt.timedelta(days=400)).isoformat()\nhorses = FE.summary(hist_1219, D, scratch_keep_from=keep)\nch = dict(schema=\"card-history-age4-v1\", history_through=through, built_for_race_dates_from=D,\n          source=\"official confirmed results: research corpus through 2026-11-08 + official result PDFs (banei-keiba.or.jp) of later meeting days; prior dates only\",\n          fields=dict(b=\"birth date YYYYMMDD\", n=\"#prior starts\", bt=\"max sled weight with a prior top3 (null none)\",\n                      h=\"last5 [date,nf,win,top3,w,ctype,cval,dnf]\", s=\"withdrawn/excluded dates (kept >= history_through-400d)\"),\n          horses=dict(sorted(horses.items())))\nel = elo_state(hist_1219)\nbyname = collections.defaultdict(list)\nfor k, v in el.items():\n    nm, _, b = k.partition(\"|\"); byname[nm].append([b, round(float(v), 9)])\neo = dict(schema=\"elo-age4-v1\", history_through=through, built_for_race_dates_from=D, k=F.K_ELO, r0=F.R0,\n          rule=\"multi-horse Elo over all starters of every race (all ages); ratings updated after each whole meeting day; DNF ranked last; prior dates only\",\n          lookup=\"name (NFKC, no spaces) + birth year = race year - card age; several -> smallest birth date; none -> r0\",\n          horses={k: sorted(v) for k, v in sorted(byname.items())})\n\nch_path = OUT / \"card_history_age4_elo.json\"\neo_path = OUT / \"elo_age4.json\"\njson.dump(ch, open(ch_path, \"w\"), ensure_ascii=False, separators=(\",\", \":\"))\njson.dump(eo, open(eo_path, \"w\"), ensure_ascii=False, separators=(\",\", \":\"))\n\nsha = lambda p: hashlib.sha256(open(p, \"rb\").read()).hexdigest()\nlm = json.load(open(os.path.join(FRONT, \"src/data/learned_model_age4_elo.json\")))\nlm[\"history_files\"][\"history_through\"] = through\nlm[\"history_files\"][\"card_sha256\"] = sha(ch_path)\nlm[\"history_files\"][\"elo_sha256\"] = sha(eo_path)\nlm_path = OUT / \"learned_model_age4_elo.json\"\njson.dump(lm, open(lm_path, \"w\"), ensure_ascii=False, indent=1)\n\n# Check that horses that did NOT run in 12/01..12/19 have identical Elo!\ndec_runners = set()\nfor d in need:\n    if d >= \"2026-12-01\":\n        for r in ext_by_date[d]:\n            for h in r[\"horses\"]:\n                if h.get(\"starter\"):\n                    dec_runners.add(h[\"key\"].split(\"|\")[0])\nunchanged_elo = 0\nchanged_non_runner = 0\nfor nm, vals in old_eo[\"horses\"].items():\n    if nm not in dec_runners:\n        if eo[\"horses\"].get(nm) == vals:\n            unchanged_elo += 1\n        else:\n            changed_non_runner += 1\n\nprint(\"BUILT 2026-12-19:\")\nprint(\"  through:\", through, \"ext_days:\", need)\nprint(\"  card_horses:\", len(horses), \"(was\", len(old_ch[\"horses\"]), \")\")\nprint(\"  elo_horses:\", len(eo[\"horses\"]), \"(was\", len(old_eo[\"horses\"]), \")\")\nprint(\"  non-Dec-runners Elo unchanged:\", unchanged_elo, \"changed:\", changed_non_runner)\nprint(\"  card_sha256:\", sha(ch_path))\nprint(\"  elo_sha256:\", sha(eo_path))\nPY\n"
+title: "Verify <=11/30 integrity and build age4 Elo history through 2026-12-19"
+status: succeeded
+started_at: 2026-12-19T21:43:03.490Z
+running_for_ms: 44748    
+---
+total 532
+drwxr-xr-x 2 box box  4096 Dec 13 12:33 .
+drwxr-xr-x 4 box box  4096 Dec 13 07:04 ..
+-r--r--r-- 1 box box  2490 Dec 13 07:04 2026-11-14.json
+-r--r--r-- 1 box box 40514 Dec 13 07:05 2026-11-15.json
+-r--r--r-- 1 box box 39049 Dec 13 07:05 2026-11-16.json
+-r--r--r-- 1 box box 39277 Dec 13 07:04 2026-11-21.json
+-r--r--r-- 1 box box 39466 Dec 13 07:05 2026-11-22.json
+-r--r--r-- 1 box box 39831 Dec 13 07:05 2026-11-23.json
+-r--r--r-- 1 box box 39133 Dec 13 07:04 2026-11-28.json
+-r--r--r-- 1 box box 39529 Dec 13 07:05 2026-11-29.json
+-r--r--r-- 1 box box 38575 Dec 13 07:05 2026-11-30.json
+-r--r--r-- 1 box box 40285 Dec 13 07:05 2026-12-04.json
+-r--r--r-- 1 box box 40126 Dec 13 07:05 2026-12-05.json
+-r--r--r-- 1 box box 39895 Dec 13 07:04 2026-12-06.json
+-r--r--r-- 1 box box 40064 Dec 13 12:33 2026-12-13.json
+-r--r--r-- 1 box box 39137 Dec 13 12:33 2026-12-14.json
+Card dates (>2026-11-08, <2026-12-20): ['2026-11-14', '2026-11-15', '2026-11-16', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-12', '2026-12-13', '2026-12-14', '2026-12-19']
+  2026-11-14: 1 races
+  2026-11-15: 12 races
+  2026-11-16: 12 races
+  2026-11-21: 12 races
+  2026-11-22: 12 races
+  2026-11-23: 12 races
+  2026-11-28: 12 races
+  2026-11-29: 12 races
+  2026-11-30: 12 races
+  2026-12-04: 12 races
+  2026-12-05: 12 races
+  2026-12-06: 12 races
+  2026-12-12: 1 races
+  2026-12-13: 12 races
+  2026-12-14: 12 races
+  2026-12-19: 12 races
+Official PDF days (<2026-12-20): ['2026-11-14', '2026-11-15', '2026-11-16', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-12', '2026-12-13', '2026-12-14', '2026-12-19']
+  Built unified 2026-11-14: 1 races (did=0000001779)
+  Built unified 2026-11-15: 12 races (did=0000001780)
+  Built unified 2026-11-16: 12 races (did=0000001781)
+  Built unified 2026-11-21: 12 races (did=0000001783)
+  Built unified 2026-11-22: 12 races (did=0000001784)
+  Built unified 2026-11-23: 12 races (did=0000001785)
+  Built unified 2026-11-28: 12 races (did=0000001786)
+  Built unified 2026-11-29: 12 races (did=0000001787)
+  Built unified 2026-11-30: 12 races (did=0000001788)
+  Built unified 2026-12-04: 12 races (did=0000001790)
+  Built unified 2026-12-05: 12 races (did=0000001791)
+  Built unified 2026-12-06: 12 races (did=0000001792)
+  Built unified 2026-12-12: 1 races (did=0000001793)
+  Built unified 2026-12-13: 12 races (did=0000001794)
+  Built unified 2026-12-14: 12 races (did=0000001795)
+  Built unified 2026-12-19: 12 races (did=0000001798)
+INTEGRITY CHECK <=2026-11-30:
+  card_history horses exact match: True
+  elo_age4 horses exact match: True
+BUILT 2026-12-19:
+  through: 2026-12-19 ext_days: ['2026-11-14', '2026-11-15', '2026-11-16', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-12', '2026-12-13', '2026-12-14', '2026-12-19']
+  card_horses: 2066 (was 2066 )
+  elo_horses: 2064 (was 2064 )
+  non-Dec-runners Elo unchanged: 1464 changed: 0
+  card_sha256: 8989d723e0d5fb3df8c637aa0f0e1b0819f215c8a45b5d8ae1109a784161ea6a
+  elo_sha256: 8173b6a5563f454d6a2260e855f9dd9d8449d47b42edcbb4a085db06c34dc5c7
+
+---
+exit_code: 0
+elapsed_ms: 44748
+ended_at: 2026-12-19T21:43:48.238Z
+---

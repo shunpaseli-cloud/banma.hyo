@@ -1,0 +1,17 @@
+2027-01-01T16:16:57+09:00
+<cursor_untrusted_data_redacted source="TS">
+179 engine.py
+4:≤3歳 modeled レースについて、各馬の raw と 29特徴（＋追加7信号）の線形寄与を作り、
+53:        self.R = []   # modeled races
+55:            rc['modeled'] = bool(BX.loc[rc['rid'], 'modeled'])
+57:            if not rc['modeled']:
+80:        # fixed (non-modeled) race outcomes under baseline final score
+83:            if rc['modeled']: continue
+84:            s = rc['s0'] - np.where(rc['lowj'], 0.05 * float(np.std(rc['s0'])), 0.0) if rc['layer'] == '≤3歳' else rc['s0']
+93:        s0 = np.maximum(raw, 0.001) - r['pen']
+97:        """全6,979Rの hit/pay/zero を返す（modeled 以外は固定）。"""
+117:    @staticmethod
+124:    # ---------- likelihoods (modeled races only) ----------
+[kept] r
+[cells[11]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,15 @@
+---
+pid: 885370
+cwd: "/workspace/anauma"
+command: "python3 - <<'PY'\np='/workspace/anauma/enum_sanrenpuku1.py'\ns=open(p).read().replace('{dates.min()}–{dates.max()}','{min(dates)}–{max(dates)}')\nopen(p,'w').write(s)\nPY\nOPENBLAS_NUM_THREADS=1 python3 /workspace/anauma/enum_sanrenpuku1.py > /workspace/anauma/enum_sanrenpuku1_run.log 2>&1"
+title: "出力日付の型エラー修正と同一定義で再出力"
+status: succeeded
+started_at: 2026-11-06T04:34:05.879Z
+running_for_ms: 7176     
+---
+
+---
+exit_code: 0
+elapsed_ms: 7176
+ended_at: 2026-11-06T04:34:13.055Z
+---

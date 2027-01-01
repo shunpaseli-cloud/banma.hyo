@@ -1,0 +1,245 @@
+2027-01-01T09:08:48+09:00
+<cursor_untrusted_data_redacted source="TS">
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""補正持ち時計特徴量の生成（point-in-time 厳守）。
+- 走破タイム ~ 水分 + 水分^2 + 橇重量 + クラス(層ダミー) を「対象レースの属する月より前」のデータだけで毎月再推定（拡張窓）。
+  2023年1月は過去データが無いため、同月内でも対象日より前の日だけで推定（最小二乗が成立しない最初の数日は補正なし＝生タイム）。
+- 各馬について当該レースより厳密に過去（日付 < 当日）の出走から近3走を取り、
+  z_time_w3（近3走加重平均残差, 重み 0.5/0.3/0.2）, z_time_best3（近3走ベスト残差）, z_prev_margin（前走の勝ち馬とのタイム差, 0〜30秒クリップ）
+  を作り、欠測はレース内中央値で補完、レース内z-score化（速い＝正になるよう符号反転）。
+入力は読み取り専用。
+"""
+import numpy as np, pandas as pd, json
+V = '/home/workdir/banma-hyo/validations'
+OUT = f'{V}/adjusted_time_salvage_20261228'
+H = pd.read_pickle(f'{V}/zero_hit_structure_deep_dive_20261228/_horses_enriched2.pkl')
+cols = ['rid', 'date', 'layer', 'umaban', 'horse', 'status', 'time_sec', 'moisture', 'sled', 'race_no']
+z = H[cols].copy()
+z['umaban'] = z.umaban.astype(int)
+z['month'] = z.date.str[:7]
+
+LAYERS = ['≤3歳', '≥4歳平場', '重賞']
+def design(df, fill):
+    m = df.moisture.fillna(fill['m']).values.astype(float)
+    s = df.sled.fillna(fill['s']).values.astype(float)
+    X = [np.ones(len(df)), m, m ** 2, s]
+    for L in LAYERS[1:]:
+        X.append((df.layer == L).values.astype(float))
+    return np.c_[tuple(X)]
+
+ok = z.time_sec.notna() & z.status.isin(['finished'])
+z['adj_time'] = np.nan
+coef_log = []
+for mth, g in z.groupby('month', sort=True):
+    start = mth + '-01'
+    if mth == '2023-01':
+        # 同月内: 対象日より前の日だけで推定
+        for d, gd in g.groupby('date',
+=====
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""補正持ち時計 4案の部分採用（salvage）試算。試算のみ・本番投入なし。
+パーツ:
+  P1   : zb + w * zt                                   （連続スコア上乗せ）
+  P2A  : zb + w * max(0, zt - tau+) * I(rank 4..7)       （下位・速時計の引き上げのみ）
+  P2B  : zb - w * max(0, tau- - zt) * I(rank <= 3)       （上位・遅時計の減点のみ）
+  P2AB : P2A + P2B（両側）
+  P3   : zb + w[層,水分帯] * (zt + a*lift - b*pen)        （統合複合、層×水分帯別 w）
+  SALV_cell : 層×水分帯セルごとに、過去期間だけで「基準より複合基準が良いパーツ」を1つ選び、良ければ採用
+  SALV_part : パーツ×層×水分帯セル単位で、過去期間だけで改善したセルだけ採用（パーツは加算合成）
+  SALV_stable: SALV_part のうち、選択期間を前半・後半に割った両方で悪化しないセルだけ採用
+  M4   : 参考上限。独立再学習（条件付きロジット）に持ち時計3指標を入れた場合と入れない場合
+"""
+import json, pickle, itertools, sys
+import numpy as np, pandas as pd
+from engine import Data, agg, composite, LAYERS, BANDS, OUT, STAKE
+
+D = Data()
+B = pd.read_csv(f'{OUT}/baseline_race_outcomes.csv', encoding='utf-8-sig')
+B['zero'] = B.zero.astype(int)
+meta = D.meta
+N = len(meta)
+FEATS = ['z_time_w3', 'z_time_best3', 'z_prev_margin']
+
+SPLITS = [
+    ('S1_2023to2024', '2023-01-01', '2023-12-31', '2024-01-01', '2024-12-31'),
+    ('S2_2023-24to2025', '2023-01-01', '2024-12-31', '2025-01-01', '2025-12-31'),
+    ('S3_2023-25to2026', '2023-01-01', '2025-12-31', '2026-01-01', '2026-12-31'),
+    ('H1_to2023H2', '2023-01-01', '2023-06-30', '2023-07-01', '2023-12-31'),
+    ('H2_to2024H1', '2023-01-01', '2023-12-31', '2024-01-01', '2024-06-30'),
+    ('H3_to2024H2', '2023-01-01', '2024-06-30', '2024-07-01', '2024-12-31'),
+    ('H4_to2025H1', '2023-01-01', '2024-12-31', '2025-01-01', '2025-06-30'),
+    ('H5_to2025H2', '2023-01-01', '2025-06-30', '2025-07-01', '2025-12-31'),
+    ('H6_to2026H1', '2023-01-01', '2025-12-31', '2026-01-01', '2026-06-30'),
+    ('H7_to2026H2', '2023-01-01', '2026-06-30', '2026-07-01', '2026-12-31'),
+]
+def pmask(a, b): return ((meta.date >= a) & (meta.date <= b)).values
+
+# ---------------- パーツの delta ----------------
+def lift_of(r, zt, taup): return np.maximum(0, zt - taup) * ((r['rank'] >= 4) & (r['rank'] <= 7))
+def pen_of(r, zt, taum): return np.maximum(0, taum - zt) * (r['rank'] <= 3)
+
+def make_delta(part, feat, p, cellw=None, cellpart=None):
+    """cellw: dict (layer,band)->w （P3）。cellpart: dict (layer,band)-> (part, feat, params) or list（salvage）"""
+    def fn(r, DD):
+        lay = r['rc']['layer']; bd = meta_band[r['rc']['rid']]
+        if cellpart is not None:
+            spec = cellpart.get((lay, bd))
+            if not spec: return None
+            d = np.zeros(len(r['s']))
+            for (pt, ft, pp) in spec:
+                d = d + part_delta(r, pt, ft, pp)
+            return d
+        if part == 'P3':
+            w = cellw.get((lay, bd), 0.0)
+            if w == 0: return None
+            zt = DD.Z[feat][r['idx']]
+            return w * (zt + p['a'] * lift_of(r, zt, p['taup']) - p['b'] * pen_of(r, zt, p['taum']))
+        return part_delta(r, part, feat, p)
+    return fn
+
+def part_delta(r, part, feat, p):
+    zt = D.Z[feat][r['idx']]
+    if part == 'P1': return p['w'] * zt
+    if part == 'P2A': return p['w'] * lift_of(r, zt, p['tau'])
+    if part == 'P2B': return -p['w'] * pen_of(r, zt, p['tau'])
+    if part == 'P2AB': return p['wA'] * lift_of(r, zt, p['taup']) - p['wB'] * pen_of(r, zt, p['taum'])
+    raise ValueError(part)
+
+meta_band = dict(zip(meta.rid, meta.band))
+
+GRIDS = {
+    'P1': [dict(w=w) for w in [-0.3, -0.2, -0.1, -0.05, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.6]],
+    'P2A': [dict(w=w, tau=t) for w in [0.1, 0.2, 0.3, 0.5, 0.8, 1.2] for t in [-0.5, 0.0, 0.5, 1.0]],
+    'P2B': [dict(w=w, tau=t) for w in [0.1, 0.2, 0.3, 0.5, 0.8, 1.2] for t in [-1.0, -0.5, 0.0, 0.5]],
+    'P2AB': [dict(wA=a, taup=tp, wB=b, taum=tm) for a in [0.0, 0.2, 0.5, 0.8] for tp in [-0.5, 0.0, 0.5]
+             for b in [0.0, 0.2, 0.5, 0.8] for tm in [-0.5, 0.0, 0.5] if not (a == 0 and b == 0)],
+}
+def psize(p): return sum(abs(v) for k, v in p.items() if k.startswith('w'))
+
+cache = {}
+def ev(key, fn):
+    if key not in cache:
+        cache[key] = D.evaluate(fn)
+    return cache[key]
+
+def E_part(part, feat, p):
+    return ev((part, feat, json.dumps(p, sort_keys=True)), make_delta(part, feat, p))
+
+# ---------------- 1. 単体方向性（固定グリッド診断） ----------------
+rows = []
+PERIODS = {'2023': ('2023-01-01', '2023-12-31'), '2024': ('2024-01-01', '2024-12-31'), '2025': ('2025-01-01', '2025-12-31'),
+           '2026': ('2026-01-01', '2026-12-31'), 'all': ('2023-01-01', '2026-12-31')}
+for feat in FEATS:
+    for part in ['P1', 'P2A', 'P2B', 'P2AB']:
+        for p in GRIDS[part]:
+            E = E_part(part, feat, p)
+            for pn, (a, b) in PERIODS.items():
+                pm = pmask(a, b)
+                for L in LAYERS + ['3層合計']:
+                    m = pm if L == '3層合計' else pm & (meta.layer == L).values
+                    c = agg(E, m); bb = agg(B, m)
+                    rows.append(dict(feature=feat, part=part, params=json.dumps(p), period=pn, layer=L, **c,
+                                     d_hits=c['hits'] - bb['hits'], d_roi=round(c['roi'] - bb['roi'], 2), d_zero=c['zero'] - bb['zero'],
+                                     box_changed=int((E.box.values[m] != B.box.values[m]).sum())))
+pd.DataFrame(rows).to_csv(f'{OUT}/fixed_grid_diagnostics.csv', index=False, encoding='utf-8-sig')
+print('fixed grid done', len(cache), flush=True)
+
+# ---------------- 2. 分割ごとの選択 ----------------
+def select(part, a, b, feats=FEATS, layer=None):
+    m = pmask(a, b)
+    if layer: m = m & (meta.layer == layer).values
+    best = None
+    for feat in feats:
+        for p in GRIDS[part]:
+            E = E_part(part, feat, p)
+            key = (round(composite(E, B, m), 9), -psize(p))
+            if best is None or key > best[0]:
+                best = (key, feat, p)
+    return best[1], best[2], best[0][0]
+
+CELLS = [(L, bd) for L in LAYERS for bd in BANDS[:3]]
+def cellmask(L, bd, a, b): return pmask(a, b) & (meta.layer == L).values & (meta.band == bd).values
+
+def halves(a, b):
+    ds = sorted(meta.date[pmask(a, b)].unique())
+    mid = ds[len(ds) // 2]
+    return (a, ds[ds.index(mid) - 1]), (mid, b)
+
+W3GRID = [0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.6]
+MIN_CELL_RACES = 30
+sel_log = []
+oos_frames = {}   # (split, candidate) -> E
+for (sn, sa, sb, oa, ob) in SPLITS:
+    chosen = {}
+    for part in ['P1', 'P2A', 'P2B', 'P2AB']:
+        feat, p, sc = select(part, sa, sb)
+        chosen[part] = (feat, p)
+        sel_log.append(dict(split=sn, candidate=part, feature=feat, params=json.dumps(p), sel_composite=round(sc, 4)))
+    # 主指標: 選択期間で P1 の複合基準が最良の特徴量
+    main_feat = chosen['P1'][0]
+    # P3: P2AB の形（選択期間で選択）を使い、層×水分帯ごとに w を選択
+    fAB, pAB = chosen['P2AB']
+    shape = dict(a=pAB['wA'], taup=pAB['taup'], b=pAB['wB'], taum=pAB['taum'])
+    # 形のスケールを P2AB のまま使う（w=1 が P2AB と同じ）
+    cw = {}
+    for (L, bd) in CELLS:
+        m = cellmask(L, bd, sa, sb)
+        best = None
+        for w in W3GRID:
+            fn = make_delta('P3', fAB, shape, cellw={(L, bd): w})
+            E = ev(('P3one', fAB, json.dumps(shape, sort_keys=True), w, L, bd), lambda r, DD, fn=fn, L=L, bd=bd: fn(r, DD) if (r['rc']['layer'] == L and meta_band[r['rc']['rid']] == bd) else None)
+            key = (round(composite(E, B, m), 9), -w) if m.sum() >= MIN_CELL_RACES else (-w,)
+            if best is None or key > best[0]: best = (key, w)
+        cw[(L, bd)] = best[1]
+    chosen['P3'] = (fAB, dict(shape=shape, cellw={f'{k[0]}|{k[1]}': v for k, v in cw.items()}))
+    sel_log.append(dict(split=sn, candidate='P3', feature=fAB, params=json.dumps(chosen['P3'][1], ensure_ascii=False), sel_composite=np.nan))
+
+    # ---- salvage 候補（パーツ×特徴量×パラメータ）: 各パーツの選択済み設定 ----
+    cand = {pt: chosen[pt] for pt in ['P1', 'P2A', 'P2B', 'P2AB']}
+    # SALV_cell: セルごとに最良パーツ
+    cellpart = {}; stable = {}
+    (h1a, h1b), (h2a, h2b) = halves(sa, sb)
+    partcell = {}
+    detail = []
+    for (L, bd) in CELLS:
+        m = cellmask(L, bd, sa, sb)
+        best = None
+        for pt, (ft, pp) in cand.items():
+            E = E_part(pt, ft, pp)
+            sc = composite(E, B, m)
+            c = agg(E, m); bb = agg(B, m)
+            ok_stable = (composite(E, B, cellmask(L, bd, h1a, h1b)) >= 0) and (composite(E, B, cellmask(L, bd, h2a, h2b)) >= 0)
+            detail.append(dict(split=sn, layer=L, band=bd, part=pt, feature=ft, params=json.dumps(pp), sel_races=c['races'],
+                               sel_d_hits=c['hits'] - bb['hits'], sel_d_roi=round(c['roi'] - bb['roi'], 2), sel_d_zero=c['zero'] - bb['zero'],
+                               sel_composite=round(sc, 4), stable_halves=ok_stable))
+            if m.sum() >= MIN_CELL_RACES:
+                if best is None or sc > best[0]: best = (sc, pt, ft, pp)
+                if sc > 0:
+                    partcell.setdefault((L, bd), []).append((pt, ft, pp))
+                    if ok_stable: stable.setdefault((L, bd), []).append((pt, ft, pp))
+        if best is not None and best[0] > 0:
+            cellpart[(L, bd)] = [(best[1], best[2], best[3])]
+    pd.DataFrame(detail).to_csv(f'{OUT}/salvage_cell_selection_{sn}.csv', index=False, encoding='utf-8-sig')
+    sel_log.append(dict(split=sn, candidate='SALV_cell', feature='', params=json.dumps({f'{k[0]}|{k[1]}': v[0][0] + ':' + v[0][1] for k, v in cellpart.items()}, ensure_ascii=False), sel_composite=np.nan))
+    sel_log.append(dict(split=sn, candidate='SALV_part', feature='', params=json.dumps({f'{k[0]}|{k[1]}': [x[0] for x in v] for k, v in partcell.items()}, ensure_ascii=False), sel_composite=np.nan))
+    sel_log.append(dict(split=sn, candidate='SALV_stable', feature='', params=json.dumps({f'{k[0]}|{k[1]}': [x[0] for x in v] for k, v in stable.items()}, ensure_ascii=False), sel_composite=np.nan))
+
+    # ---- OOS 評価用フレーム ----
+    for pt in ['P1', 'P2A', 'P2B', 'P2AB']:
+        ft, pp = chosen[pt]
+        oos_frames[(sn, pt)] = E_part(pt, ft, pp)
+    oos_frames[(sn, 'P3')] = ev(('P3', sn), make_delta('P3', fAB, shape, cellw=cw))
+    oos_frames[(sn, 'SALV_cell')] = ev(('SALV_cell', sn), make_delta(None, None, None, cellpart=cellpart))
+    oos_frames[(sn, 'SALV_part')] = ev(('SALV_part', sn), make_delta(None, None, None, cellpart=partcell))
+    oos_frames[(sn, 'SALV_stable')] = ev(('SALV_stable', sn), make_delta(None, None, None, cellpart=stable))
+    print(sn, 'done', {k: v for k, v in chosen.items() if k != 'P3'}, flush=True)
+
+pd.DataFrame(sel_log).to_csv(f'{OUT}/split_selection_log.csv', index=False, encoding='utf-8-sig')
+pickle.dump(oos_frames, open(f'{OUT}/_oos_frames.pkl', 'wb'))
+pickle.dump(cache, open(f'{OUT}/_eval_cache.pkl', 'wb'))
+print('all splits done', len(cache))
+[kept] c
+[cells[3]]
+</cursor_untrusted_data_redacted>

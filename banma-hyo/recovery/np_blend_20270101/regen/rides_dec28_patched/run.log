@@ -1,0 +1,68 @@
+/workspace/banma-hyo/recovery/np_blend_20270101/regen/rides_dec28_patched/jockey_weekly_analysis.py:170: Pandas4Warning: Series.dt.weekday is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  wk_start = dd - pd.to_timedelta((dd.dt.weekday - 5) % 7, unit="D")
+/workspace/banma-hyo/recovery/np_blend_20270101/regen/rides_dec28_patched/jockey_weekly_analysis.py:459: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  r, p = stats.pearsonr(a, b)
+{
+ "period": [
+  "2023-01-02",
+  "2026-12-21"
+ ],
+ "races": 6979,
+ "rides": 65063,
+ "jockeys": 30,
+ "weeks": 194,
+ "race_days": 583,
+ "first_date": "2023-01-02",
+ "last_date": "2026-12-21",
+ "canceled_races_in_clean": 41,
+ "later_races_from_snapshot": 216,
+ "hist_last": "2026-11-08",
+ "layers_races": {
+  "≤3歳": 3946,
+  "≥4歳平場": 2927,
+  "重賞": 106
+ },
+ "finished_rides": 64614,
+ "nonfinished_status": {
+  "did_not_finish": 335,
+  "disqualified": 96,
+  "dnf": 18
+ },
+ "moisture_missing_races": 35,
+ "moisture_missing_dates": [
+  "2026-12-13",
+  "2026-12-14",
+  "2026-12-19"
+ ],
+ "pred_missing_races": 0,
+ "pred_src_races": {
+  "retrospective_frozen_normal": 3568,
+  "retrospective_frozen_rain": 3159,
+  "production_snapshot": 216,
+  "posthoc_事後生成": 36
+ },
+ "jockey_name_map": {
+  "赤塚健": "赤塚健仁",
+  "菊池一": "菊池一樹",
+  "臼杵龍": "臼杵龍美",
+  "竹ケ茉": "竹ケ原茉耶",
+  "大友一": "大友一馬",
+  "菅原響": "菅原響希",
+  "中山直": "中山直樹",
+  "阿部優": "阿部優哉",
+  "金田利": "金田利貴",
+  "渡来心": "渡来心路",
+  "松本秀": "松本秀克",
+  "長澤幸": "長澤幸太",
+  "鈴木恵": "鈴木恵介",
+  "今井千": "今井千尋",
+  "船山蔵": "船山蔵人",
+  "吉田理": "吉田理人",
+  "阿部武": "阿部武臣",
+  "中村太": "中村太陽"
+ },
+ "jockey_missing_rides": 0,
+ "trainer_missing_rides": 7,
+ "trainer_filled_from_same_horse": 3,
+ "week_definition": "土曜起点の開催週（土〜金）。帯広は原則 土・日・月（一部 金・火等）開催のため、同一開催節を同一週にまとめる。"
+}

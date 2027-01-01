@@ -1,0 +1,15 @@
+---
+pid: 510587
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('/workspace/anauma/chaos_reforecast/reproduce.py');s=p.read_text()\ns=s.replace(\"lastkey=None;starts=0\", \"lastkey=None;hcut=None;starts=0\")\ns=s.replace(\"lag_source=lastkey,ju=ju)\",\"lag_source=lastkey,history_cutoff=hcut,ju=ju)\")\ns=s.replace(\" if r.get('moisture') is not None:\\n\", \" if r['status']!='prestart_card':hcut=k\\n if r.get('moisture') is not None:\\n\")\ns=s.replace(\"'dataset_role':'main' if primary[i] else 'supplementary_retrospective_card','main_chaos_probability'\", \"'dataset_role':'main' if primary[i] else 'supplementary_retrospective_card','feature_history_cutoff':r['history_cutoff'],'lag_moisture_cutoff':r['lag_source'],'main_chaos_probability'\")\ns=s.replace(\"dict(race_id=r['race_id'],date=r['date'],target=t,**forecast[t][i])\", \"dict(race_id=r['race_id'],date=r['date'],feature_history_cutoff=r['history_cutoff'],lag_moisture_cutoff=r['lag_source'],target=t,**forecast[t][i])\")\ns=s.replace(\"stake_yen=cost,return_yen=ret[i]))\", \"stake_yen=cost,result_available=bool(win),return_yen=float(ret[i]) if win else None))\")\ns=s.replace(\"# Descriptive full6703 baseline\", \"# Descriptive common-field baseline (6702 of6703, one four-runner field excluded)\")\ns=s.replace(\"audit=dict(source_excluded_count=\", \"\"\"# Independent exact ticket reconciliation with historical no-odds score baseline.\noldtickets={}\nwith (BASE/'enum_sanrenpuku1_tickets.csv').open(encoding='utf-8-sig') as f:\n for rec in csv.DictReader(f):\n  if rec['condition_id']=='E000':oldtickets[rec['race']]=tuple(sorted(map(int,rec['ticket'].split('-'))))\ncompared=[r for r in ticketrows if r['preset']=='P124' and r['race_id'] in oldtickets]\nchanged=sum(tuple(sorted(map(int,r['tickets'].split('-'))))!=oldtickets[r['race_id']] for r in compared)\nassert changed==0\nbaseline_reconciliation=dict(old_races=len(oldtickets),compared_races=len(compared),changed_tickets=changed,common_field_excluded=[str(keys[i]) for i in np.where(primary&(X[:,0]<5))[0]])\naudit=dict(baseline_reconciliation=baseline_reconciliation,source_excluded_count=\"\"\")\ns=s.replace(\"'## 手順','- 評価計画\", \"'## 手順','- 共通買い目対象は5頭以上6,702R。2025年の4頭立て1Rは事前固定の共通券要件で除外。予測・荒れ記述集計はその1Rも含む6,703R。旧E000券と6,702R照合し買い目変更0。2025–26の収支分母は3,126R、予測評価分母は3,127R。','- 評価計画\")\np.write_text(s)\nPY\nOPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 /workspace/anauma/chaos_reforecast/reproduce.py > /workspace/anauma/chaos_reforecast/run.log 2>&1"
+title: "予報の参照時点・未知払戻null・既存券照合を明示して最終実行"
+status: succeeded
+started_at: 2026-11-09T00:04:05.909Z
+running_for_ms: 27858    
+---
+
+---
+exit_code: 0
+elapsed_ms: 27858
+ended_at: 2026-11-09T00:04:33.767Z
+---

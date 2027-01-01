@@ -1,0 +1,10 @@
+2027-01-01T16:19:48+09:00
+<cursor_untrusted_data_redacted source="TS">
+6:export const FEATURE_NAMES = ['est_moist', 'sled_weight', 'body_weight', 'age', 'sex_male', 'sex_gelding', 'field', 'race_no', 'gate', 'umaban', 'jockey_count', 'horse_starts', 'horse_prev_fin_mean', 'moist_x_body', 'moist_x_sled', 'body_x_sled',
+32:// 特徴ベクトル。ctx = { jockeyCount, hist, jockeyWins(0/1配列), isGrade(0|1) }
+46:    field, raceNoOf(rid), N(e.gate), N(e.umaban), ctx.jockeyCount || 0, h.length, h.length ? mean(ys) : 0.5,
+107:        rows.push({ e, jk, rid, g, k: !keep || keep(rid), x: featureVec(e, rid, n, { jockeyCount: jk ? cnt[jk] || 0 : 0, jockey: jk, hist: hist[e.name], jockeyWins: jk ? (jWins[jk] || []) : [], isGrade: g }), yf: finScore(e.finish, n), yt: tsec(e.time, e.time_sec) }) } }
+300 2026-10-25 2026-12-20
+[kept] r
+[cells[24]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,16 @@
+2027-01-01T17:39:12+09:00
+<cursor_untrusted_data_redacted source="TS">
+OUT=os.path.dirname(os.path.abspath(__file__)); SRC='/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2'
+if os.path.exists(f'{OUT}/B_feat_v3mb_a22.pkl'): raise SystemExit('a22は済み')
+R=pd.read_pickle(f'{SRC}/A_races.pkl'); H=pd.read_pickle(f'{SRC}/A_horses.pkl')
+ST=pd.read_csv('/home/workdir/banma-hyo/data_dig_lambda2/outputs/d_status_history_v4.csv',usecols=['rid','umaban','post_status'])
+H=H.merge(ST,on=['rid','umaban'],how='left')
+BS=pd.read_csv('/home/workdir/banma-hyo/data_dig_lambda2/outputs/b_runner_prerace_attrs_2019_2026_v2.csv',usecols=['rid','umaban','pre_sled_kg'])
+H=H.merge(BS,on=['rid','umaban'],how='left'); H['sled']=H.pre_sled_kg.fillna(H.sled)
+H['status2']=H.post_status.fillna(H.status)
+H['starter']=H.status2.isin(['finished','dnf','disqualified'])
+H['dnf']=H.status2.isin(['dnf','disqualified'])
+R=R[R.date.astype(str)>='2022-01-02'].copy(); H=H[H.rid.isin(set(R.rid))].copy()
+[kept] O, a
+[cells[1]]
+</cursor_untrusted_data_redacted>

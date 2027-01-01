@@ -1,0 +1,39 @@
+2027-01-01T20:53:17+09:00
+<cursor_untrusted_data_redacted source="TS">
+01_repro.py
+02_retrain_eval.py
+03_eval.py
+04_overlay_bands.py
+05_prod_repro.py
+06_leak_check.py
+07_adoption.py
+08_report.py
+common.py
+lib_eval.py
+22 /workspace/banma_exp_age4_retrain/scripts/common.py
+
+import sys, json, os
+os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+sys.path.insert(0, "/workspace/banma_band_winner_profiles/shared")
+sys.path.insert(0, "/workspace/banma_heavy_track/explore_loop_20261201/scripts")
+sys.path.insert(0, "/workspace/banma_fieldlevel/scripts")
+sys.path.insert(0, "/workspace/banma_card_horse_score_experiment")
+import numpy as np
+import o_engine as OE            # read-only reuse of the production-equivalent walk-forward PL code
+import pipeline as P
+import fl_features as F
+from eval import Kit
+OUT = "/workspace/banma_exp_age4_retrain/outputs"
+FEATS_ELO = list(P.F1) + F.colnames("R5_elo")
+FEATS_CARD = list(P.F1)
+def load_frame():
+    fr, _ = OE.load()
+    G = json.load(open("/workspace/banma_fieldlevel/outputs/fl_card_real.json"))
+    cols = [c for cand in F.CANDS for c in F.colnames(cand)]
+    for r in fr:
+        for x in r["rows"]:
+            for k, v in zip(cols, G[f"{r['rid']}|{x['no']}"]): x["f"][k] = v
+    return fr
+[kept] r, c
+[cells[2]]
+</cursor_untrusted_data_redacted>

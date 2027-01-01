@@ -1,0 +1,18 @@
+2027-01-01T22:45:48+09:00
+<cursor_untrusted_data_redacted source="TS">
+                        context=self._context)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 1322, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>
+{"date": "20240511", "url": "https://www.data.jma.go.jp/stats/etrn/view/10min_s1.php?prec_no=20&block_no=47417&year=2024&month=5&day=11&view=p1", "retrieved_at_jst": "2027-01-01T22:35:42.488162+09:00", "bytes": 71187}
+{"date": "20240512", "url": "https://www.data.jma.go.jp/stats/etrn/view/10min_s1.php?prec_no=20&block_no=47417&year=2024&month=5&day=12&view=p1", "retrieved_at_jst": "2027-01-01T22:35:47.694028+09:00", "bytes": 70957}
+{"date": "20240513", "url": "https://www.data.jma.go.jp/stats/etrn/view/10min_s1.php?prec_no=20&block_no=47417&year=2024&month=5&day=13&view=p1", "retrieved_at_jst": "2027-01-01T22:35:52.762991+09:00", "bytes": 70952}
+200 2.358572
+ 
+real	0m2.397s
+user	0m0.016s
+sys	0m0.008s
+[kept] r
+[cells[3]]
+</cursor_untrusted_data_redacted>

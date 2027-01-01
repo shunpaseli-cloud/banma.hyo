@@ -1,0 +1,18 @@
+---
+pid: 1317437
+cwd: "/home/workdir/banma-v2-rebuild/experiments/phase12"
+command: "cd /home/workdir/banma-v2-rebuild/experiments/phase12 && cat > pl.py <<'EOF'\nimport itertools, numpy as np, pandas as pd\n\ndef pl_set_probs(u, strength):\n    \"\"\"全3頭組について P(その3頭が上位3着を占める) を返す。strength>0。\"\"\"\n    n = len(u)\n    Z = strength.sum()\n    out = {}\n    for comb in itertools.combinations(range(n), 3):\n        p = 0.0\n        for perm in itertools.permutations(comb):\n            a, b, c = perm\n            p += strength[a] / Z * strength[b] / (Z - strength[a]) * strength[c] / (Z - strength[a] - strength[b])\n        out[tuple(sorted(int(u[i]) for i in comb))] = p\n    return out\n\ndef choose_box(g, score_col, beta, mode=\"prob\"):\n    g = g.sort_values(\"umaban\")\n    u = g.umaban.values\n    s = g[score_col].values.astype(float)\n    # 同点処理のため順位百分位を使う\n    rp = pd.Series(s).rank(pct=True).values\n    st = np.exp(beta * rp)\n    probs = pl_set_probs(u, st)\n    best = max(probs.items(), key=lambda kv: (kv[1], tuple(-x for x in kv[0])))\n    return best[0], probs\nEOF\ncat > diag_pl.py <<'EOF'\nimport sys, numpy as np, pandas as pd\nsys.path.insert(0, \".\")\nfrom pl import pl_set_probs\nW = pd.read_pickle(\"components.pkl\")\nfor beta in [1, 2, 4, 8]:\n    diff = 0; tot = 0\n    for (sp, rs, rid), g in W.groupby([\"split\", \"rule_split\", \"rid\"]):\n        g = g.sort_values(\"umaban\")\n        rp = g.P4_layer_rule.rank(pct=True).values\n        st = np.exp(beta * rp)\n        probs = pl_set_probs(g.umaban.values, st)\n        best = max(probs, key=lambda k: probs[k])\n        top3 = tuple(sorted(g.sort_values([\"P4_layer_rule\", \"umaban\"], ascending=[False, True]).umaban.head(3).astype(int)))\n        tot += 1; diff += best != top3\n    print(beta, diff, tot)\nEOF\n/home/workdir/banma-v2-rebuild/.venv/bin/python diag_pl.py"
+status: succeeded
+started_at: 2027-01-01T10:31:51.961Z
+running_for_ms: 79823    
+---
+1 219 14757
+2 178 14757
+4 245 14757
+8 175 14757
+
+---
+exit_code: 0
+elapsed_ms: 79823
+ended_at: 2027-01-01T10:33:11.783Z
+---

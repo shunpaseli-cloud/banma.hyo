@@ -1,0 +1,22 @@
+---
+pid: 1390753
+cwd: "/home/workdir/banma-hyo/validations"
+command: "sleep 40; ps -p 1377752 -o etime,pcpu || echo dead; ls /home/workdir/banma-hyo/validations/leak_check_20270101/prod_vs_hmorning"
+title: "Short check of comparison progress"
+status: succeeded
+started_at: 2027-01-01T11:55:38.306Z
+running_for_ms: 40066    
+---
+    ELAPSED %CPU
+      10:47 99.8
+H_a_horse.csv
+H_a_race.csv
+H_b_horse.csv
+H_b_race.csv
+H_cur_horse_modeled.csv
+
+---
+exit_code: 0
+elapsed_ms: 40066
+ended_at: 2027-01-01T11:56:18.372Z
+---

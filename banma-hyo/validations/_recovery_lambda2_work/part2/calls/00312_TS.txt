@@ -1,0 +1,30 @@
+import { writeFile, shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const py=`#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""v4e 用: C_horse_scores_v5d.pkl（v4d）の ≤3歳以外の行の score_o / s0 / score を s7_cache/O_a22.npz（2023年以降は履歴2022年1月2日起点の O層 PL）に差し替えて
+C_horse_scores_v5e.pkl に保存（既存は上書きしない）。≤3歳の行は v4d のまま。"""
+import os, numpy as np, pandas as pd
+OUT=os.path.dirname(os.path.abspath(__file__)); p=f'{OUT}/C_horse_scores_v5e.pkl'
+if os.path.exists(p): raise SystemExit('C_horse_scores_v5e.pkl は既にある')
+C=pd.read_pickle(f'{OUT}/C_horse_scores_v5d.pkl'); so=np.load(f'{OUT}/s7_cache/O_a22.npz')['score']; old=np.load(f'{OUT}/C_o_score_v5mb.npz')['score']
+assert np.allclose(np.nan_to_num(C.score_o.values,nan=-9),np.nan_to_num(old,nan=-9))
+m=(C.layer.values!='≤3歳')
+N=C.copy(); N['score_o']=so; N.loc[m,'s0']=so[m]; N.loc[m,'score']=so[m]
+ch=m&(np.abs(np.nan_to_num(N.score.values,nan=-9)-np.nan_to_num(C.score.values,nan=-9))>1e-12)
+d=C.date.astype(str).values
+print('変更行',int(ch.sum()),'最初',d[ch].min(),'2023年より前の変更',int((ch&(d<'2023-01-01')).sum()))
+N.to_pickle(p); print('saved',p)
+`;
+await writeFile({path:O+"/s7_build_c5e.py",contents:py});
+const r=await shell({command:`cd ${O}; ls stageD_evaluate_v4e.py d4e horse_scores_2019_2026_v4e.csv 2>&1 | grep -v "No such"; PYTHONDONTWRITEBYTECODE=1 python3 s7_build_c5e.py && python3 - <<'E'
+s=open('stageD_evaluate_v4d.py',encoding='utf-8').read()
+s=s.replace('C_horse_scores_v5d','C_horse_scores_v5e').replace('v4d','v4e').replace('d4d','d4e')
+lines=s.split('\\n')
+i=[k for k,l in enumerate(lines) if l.startswith("S=pd.read_pickle(f'{OUT}/C_horse_scores_v5e.pkl')")][0]
+lines.insert(i+1,"_fa=pd.read_pickle(f'{OUT}/B_feat_v5mb_a22.pkl').set_index(['rid','umaban']).class_up; _m=(F.rid.map(RR.date).astype(str)>='2023-01-01').values  # v4e: 2023年以降の class_up は a22（履歴2022年1月2日起点）\\nF['class_up']=np.where(_m,np.array([_fa.get((r,int(u)),np.nan) for r,u in zip(F.rid,F.umaban)],float),F.class_up.values)")
+lines[2]=lines[2].replace('"""【v4e: ','"""【v4e: ≥4歳平場・重賞の O層スコアを s7_cache/O_a22（2023年以降は履歴2022年1月2日起点）に、2023年以降の class_up を a22 に差し替え。それ以外は v4d と同じ。元の説明→ ',1)
+open('stageD_evaluate_v4e.py','w',encoding='utf-8').write('\\n'.join(lines))
+E
+head -3 stageD_evaluate_v4e.py | cut -c1-160; grep -n "_fa=\\|v5e\\|horse_scores_2019_2026_v4" stageD_evaluate_v4e.py | cut -c1-150; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 stageD_evaluate_v4e.py > log_v4e.txt 2>&1; tail -14 log_v4e.txt; ls -la horse_scores_2019_2026_v4e.csv`,block_until_ms:780000});
+console.log(r.stdout.slice(-4000),r.stderr.slice(-1500));

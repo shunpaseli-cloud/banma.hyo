@@ -1,0 +1,30 @@
+---
+pid: 170042
+cwd: "/workspace/banma-confidence-dates/frontend"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tests/confidence-date.mjs');s=p.read_text().replace(\"import assert\", \"import {writeFile} from 'node:fs/promises'\\nimport assert\",1);s=s.replace('    assert.ok(app.includes(html),', \"    if(!app.includes(html)){await writeFile('/workspace/banma-ui-app-debug.html',app);await writeFile('/workspace/banma-ui-direct-debug.html',html)}\\n    assert.ok(app.includes(html),\");p.write_text(s)\nPY\nnode tests/confidence-date.mjs"
+title: "Diagnose exact streamed-SSR comparison difference without a browser"
+status: failed   
+started_at: 2026-11-07T21:07:35.878Z
+running_for_ms: 2233     
+---
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: App forwards selected date 2026-11-07
+    at file:///workspace/banma-confidence-dates/frontend/tests/confidence-date.mjs:46:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+
+---
+exit_code: 1
+elapsed_ms: 2232
+ended_at: 2026-11-07T21:07:38.110Z
+---

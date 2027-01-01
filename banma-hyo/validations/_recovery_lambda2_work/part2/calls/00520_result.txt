@@ -1,0 +1,179 @@
+2027-01-01T20:57:18+09:00
+<cursor_untrusted_data_redacted source="TS">
+"""Card-only horse score experiment: features (strict prior dates), monthly walk-forward PL per age band."""
+import json, math, itertools, collections, datetime as dt
+import numpy as np
+from scipy.optimize import minimize
+
+F1=['w_rel','w_delta_prev','w_minus_best_top3','best_top3_missing','female','age_months','form_last1','form_avg3',
+    'win_rate5','top3_rate5','log_starts','log_days_since','no_history','last_dnf','class_change','class_unknown_or_switch','scratch_hist']
+F2=F1+['jockey_top3_365']
+LAMBDA=1.0; EVAL_START='2023-01-01'
+
+def band(age): return 'Y' if age is not None and age<=3 else 'O'
+def d2(s): return dt.date.fromisoformat(s)
+
+def build_features(races, perturb_from=None, seed=0):
+    """Returns list of race dicts with per-starter feature rows. If perturb_from is set, finishes/statuses of races
+    dated >= perturb_from are randomized BEFORE they could enter history (leakage audit)."""
+    rng=np.random.default_rng(seed)
+    if perturb_from:
+        races=json.loads(json.dumps(races))
+        for r in races:
+            if r['date']>=perturb_from:
+                st=[h for h in r['horses'] if h['starter']]
+                perm=rng.permutation(len(st))+1
+                for h,f in zip(st,perm): h['finish']=int(f); h['status']='finished'
+                for h in r['horses']:
+                    if not h['starter'] and rng.random()<0.5: h['status']='withdrawn'
+                r['trifecta']=[[h['no'] for h in sorted(st,key=lambda x:x['finish'])[:3]]]
+    hist=collections.defaultdict(list); scr=collections.defaultdict(list); jk=collections.defaultdict(list)
+    out=[]
+    bydate=collections.defaultdict(list)
+    for r in races: bydate[r['date']].append(r)
+    for date in sorted(bydate):
+        D=d2(date); todays=[]
+        for r in bydate[date]:
+            st=[h for h in r['horses'] if h['starter'] and h.get('w') is not None and h.get('age') is not None]
+            if len(st)<3: continue
+            bands={band(h['age']) for h in st}
+            rtype=('pure_'+bands.pop()) if len(bands)==1 else 'mixed'
+            n=len(st); rows=[]
+            for h in st:
+                b=band(h['age']); same=[x['w'] for x in st if band(x['age'])==b]
+                H=hist[h['key']]; last=H[-1] if H else None
+                f={}
+                f['w_rel']=h['w']-np.mean(same)
+                f['w_delta_prev']=(h['w']-last['w']) if last else 0.0
+                t3w=[x['w'] for x in H if x['top3']]
+                f['w_minus_best_top3']=(h['w']-max(t3w)) if t3w else 0.0
+                f['best_top3_missing']=0.0 if t3w else 1.0
+                f['female']=1.0 if h['sex']=='牝' else 0.0
+                try:
+                    bd=dt.date(int(h['birth'][:4]),int(h['birth'][4:6]),int(h['birth'][6:8])); f['age_months']=(D-bd).days/30.44
+                except Exception: f['age_months']=h['age']*12.0
+                f['form_last1']=last['nf'] if last else 0.5
+                l3=[x['nf'] for x in H[-3:]]; f['form_avg3']=float(np.mean(l3)) if l3 else 0.5
+                l5=H[-5:]; k=len(l5)
+                f['win_rate5']=(sum(x['win'] for x in l5)+0.12*2)/(k+2)
+                f['top3_rate5']=(sum(x['top3'] for x in l5)+0.35*2)/(k+2)
+                f['log_starts']=math.log1p(len(H))
+                f['log_days_since']=math.log1p(min((D-d2(last['date'])).days,365)) if last else math.log1p(365)
+                f['no_history']=0.0 if H else 1.0
+                f['last_dnf']=1.0 if (last and last['dnf']) else 0.0
+                if last and r['ctype'] and last['ctype']==r['ctype']:
+                    f['class_change']=r['cval']-last['cval']; f['class_unknown_or_switch']=0.0
+                else: f['class_change']=0.0; f['class_unknown_or_switch']=1.0
+                f['scratch_hist']=math.log1p(sum(1 for s in scr[h['key']] if (D-d2(s)).days<=180))
+                J=[x for x in jk[h['jockey']] if (D-d2(x[0])).days<=365]
+                f['jockey_top3_365']=(sum(x[1] for x in J)+0.30*10)/(len(J)+10)
+                rows.append(dict(no=h['no'],band=b,finish=h['finish'],status=h['status'],pop=h.get('popularity'),f=f))
+            out.append(dict(rid=r['rid'],date=date,rtype=rtype,n=n,rows=rows,trifecta=r['trifecta'],tri_yen=r['tri_yen'],pdf_verified=r.get('pdf_verified'),src=r['src'],ctype=r['ctype']))
+            todays.append((r,st))
+        # update history only after the whole date (no same-day leakage)
+        for r,st in todays:
+            n=len(st)
+            for h in st:
+                dnf=h['status'] in ('did_not_finish','disqualified') or h['finish'] is None
+                nf=1.0 if dnf else (h['finish']-1)/(n-1)
+                fin=None if dnf else h['finish']
+                hist[h['key']].append(dict(date=date,nf=nf,win=int(fin==1),top3=int(fin is not None and fin<=3),w=h['w'],ctype=r['ctype'],cval=r['cval'],dnf=dnf))
+                jk[h['jockey']].append((date,int(fin is not None and fin<=3)))
+        for r in bydate[date]:
+            for h in r['horses']:
+                if not h['starter'] and h['status'] in ('withdrawn','excluded'): scr[h['key']].append(date)
+    return out
+
+"""Unify 2022 warmup (canonical) + 2023+ clean official data into compact race list."""
+import json, unicodedata, re
+CLEAN='/workspace/banma_official_pdf_audit_2023_onward/clean_results_2023_onward.json'
+CANON='/workspace/banma_lambda_confidence_experiment/inputs/canonical_races.json'
+N=lambda s: unicodedata.normalize('NFKC', s or '')
+LAD={'A1':1,'A2':2,'B1':3,'B2':4,'B3':5,'B4':6,'C1':7,'C2':8}
+def parse_class(name):
+    n=N(name).replace(' ','').replace('\u3000','')
+    ms=list(re.finditer(r'([23])歳([A-D])(?:-(\d+))?', n)); m=ms[-1] if ms else None
+    if m: return ('Y', 'ABCD'.index(m.group(2))+1 + (int(m.group(3))/20 if m.group(3) else 0.0), m.group(0))
+    ms=list(re.finditer(r'([ABC][12]|B[34])(?:-(\d+))?', n)); m=ms[-1] if ms else None
+    if m: return ('G', LAD[m.group(1)] + (int(m.group(2))/20 if m.group(2) else 0.0), m.group(0))
+    if 'オープン' in n: return ('G', 0.0, 'オープン')
+    if '選抜' in n: return (('Y',0.5,'2歳選抜') if '2歳選抜' in n else ('G',0.0,'選抜'))
+    if n.endswith('2歳新馬'): return ('Y', 5.0, '2歳新馬')
+    return (None, None, None)
+races=[]
+for r in json.load(open(CANON)):
+    if r['year']!=2022: continue
+    hs=[]
+    for e in r['entries']:
+        st={'finished':'finished','競走中止':'did_not_finish','失格':'disqualified'}[e['status']]
+        hs.append(dict(no=e['umaban'],key=N(e['name'])+'|'+str(e['birth_date']),age=int(e['age']),sex=e['sex'],birth=str(e['birth_date']),w=e['sled_weight'],jockey=e['jockey'],finish=e['finish'],status=st,starter=True,popularity=None))
+    ct,cv,craw=parse_class(r['name'])
+    races.append(dict(rid=r['race_id'],date=r['date'],name=r['name'],ctype=ct,cval=cv,craw=craw,horses=hs,
+        trifecta=[x['combo'] for x in r['trifecta_payouts']],tri_yen=[x['yen'] for x in r['trifecta_payouts']],pdf_verified=None,src='canonical2022'))
+clean=json.load(open(CLEAN))['races']
+for r in clean:
+    if r['status']!='final': continue
+    m=r['metadata']
+    rid=[s for s in r['source_race_ids'] if re.fullmatch(r'\d{8}-R\d\d',s)]
+    rid=rid[0] if rid else r['date'].replace('-','')+'-R%02d'%r['race_no']
+    hs=[]
+    for h in r['horses']:
+        if h['status']=='race_canceled': continue
+        hs.append(dict(no=h['horse_no'],key=N(h['name'])+'|'+str(h.get('birth_date')),age=h.get('age'),sex=h.get('sex'),birth=str(h.get('birth_date')),
+            w=h.get('sled_weight_kg'),jockey=h.get('jockey'),finish=h.get('finish'),status=h['status'],starter=bool(h.get('actual_starter')),popularity=h.get('popularity')))
+    ct,cv,craw=parse_class(m.get('race_name_official') or '')
+    if ct is None: ct,cv,craw=parse_class(m.get('race_class_raw') or '')
+    tri=r['payouts'].get('trifecta') or []
+    races.append(dict(rid=rid,cid=r['canonical_id'],date=r['date'],name=m.get('race_name_official'),ctype=ct,cval=cv,craw=craw,age_cond=m.get('age_condition_raw'),horses=hs,
+        trifecta=[x['combination'] for x in tri],tri_yen=[x['yen_per_100'] for x in tri],pdf_verified=(r['audit']['overall']=='PDF_four_fields_verified'),src='clean'))
+races.sort(key=lambda x:(x['date'],x['rid']))
+json.dump(races,open('races_unified.json','w'),ensure_ascii=False)
+import collections
+print(len(races), collections.Counter(r['src'] for r in races), collections.Counter(r['ctype'] for r in races))
+print('no trifecta',sum(1 for r in races if not r['trifecta']), 'dup rid', len(races)-len(set(r['rid'] for r in races)))
+print([ (r['name'],r['craw']) for r in races if r['ctype'] is None][:30])
+#!/usr/bin/env python3
+"""Build features (real + leak-audit variants) -> outputs/fl_feats_<tag>.npz aligned to age_models horse rows (rid,u),
+and outputs/fl_card_<tag>.json keyed 'rid|no' for features.json rows."""
+import sys, json, csv, time
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).parent)); import fl_features as F
+OUT = Path(__file__).resolve().parents[1] / "outputs"
+AM = Path("/workspace/banma_age_models/outputs")
+tag = sys.argv[1]
+races = F.load_races()
+if tag == "rand2025": races = F.perturb(races, from_date="2025-01-01")
+elif tag.startswith("day_"): races = F.perturb(races, only_date=tag[4:])
+t = time.time(); base, rel = F.build(races)
+idx = list(csv.DictReader(open(AM / "horse_index.csv")))
+cols = [c for cand in F.CANDS for c in F.colnames(cand)]
+X = np.full((len(idx), len(cols)), np.nan); miss = 0
+for i, r in enumerate(idx):
+    d = rel.get((r["rid"], int(r["u"])))
+    if d is None: miss += 1; continue
+    X[i] = [v for cand in F.CANDS for v in d[cand]]
+B = np.array([[base[k][m] for m in ("wr", "t3", "pf", "elo", "tpr", "k")] for k in [(r["rid"], int(r["u"])) for r in idx] if k in base])
+np.savez_compressed(OUT / f"fl_feats_{tag}.npz", X=X, cols=np.array(cols))
+fr = json.load(open("/workspace/banma_card_horse_score_experiment/features.json"))
+card = {}; cmiss = 0
+for r in fr:
+    for x in r["rows"]:
+        d = rel.get((r["rid"], int(x["no"])))
+        if d is None: cmiss += 1; continue
+        card[f"{r['rid']}|{x['no']}"] = [v for cand in F.CANDS for v in d[cand]]
+json.dump(card, open(OUT / f"fl_card_{tag}.json", "w"))
+meta = dict(tag=tag, rows=len(idx), missing_rows=miss, card_rows=len(card), card_missing=cmiss, cols=cols, secs=round(time.time() - t, 1),
+            base_summary={m: [float(np.nanpercentile(B[:, j], q)) for q in (5, 50, 95)] for j, m in enumerate(("wr", "t3", "pf", "elo", "tpr", "k"))})
+json.dump(meta, open(OUT / f"fl_build_meta_{tag}.json", "w"), ensure_ascii=False, indent=1); print(json.dumps(meta, ensure_ascii=False))
+
+
+def colnames(c):
+    return [f"{c}_{j}" for j in range(NCOL[c])]
+
+
+def build(races):
+    b = base_indicators(races); return b, relative(races, b)
+[kept] r
+[cells[39]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,813 @@
+---
+pid: 650582
+cwd: "/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/ghp"
+command: "cd /home/workdir/banma-hyo\ncat behavior_norms.md next_validation_themes.md\nls -la validations/moisture_run_20261229 validations/moisture_backup_20261229 /workspace/banma_shadow/logs\necho '--- run files ---'\nfind validations/moisture_run_20261229 validations/moisture_backup_20261229 -maxdepth 1 -type f -size -20k -exec sh -c 'echo \"===== $1\"; cat \"$1\"' _ {} \\;\necho '--- fallback ---'\nrg -n 'anchor_stale_crosses_tuesday' /home/workdir/banma-hyo /workspace --glob '!**/node_modules/**' --glob '!**/.git/**' -g '!*.json' -g '!*.jsonl' -l 2>/dev/null | head -40\n"
+title: "Investigate morning moisture fallback and notes"
+status: failed   
+started_at: 2026-12-29T02:43:50.395Z
+running_for_ms: 32614    
+---
+# ばん馬表 検証・試算 行動規範（Behavior Norms）
+
+制定日: 2026年12月28日 21:42 JST  
+保存先: `/home/workdir/banma-hyo/behavior_norms.md`
+
+1. **内訳の必須記録**  
+   検証結果は「採用・不採用」の二値で終わらせず、層別（≤3歳・≥4歳平場・重賞）・水分帯別・的中数・的中率・回収率（600円/R・三連単3頭BOX）・0頭絡みの内訳まで必ず記録する。
+
+2. **salvage 候補の必須抽出**  
+   不採用になった案からも、特定の層や条件（水分帯・片側パーツ等）で効いている部分（salvage 候補）を必ず抽出して記録する。
+
+3. **中間結果・キャッシュの全量保全と再利用**  
+   試算の中間結果・キャッシュは消さず上書きせずすべて残す。過去の試算ログも分析材料として再利用する。
+
+4. **失敗資産の再集計による掘り直し**  
+   失敗した試算も資産とみなし、新しい計算をゼロからやり直すのではなく、残存出力を読み直して集計の切り口を変える形で掘り直す。
+
+5. **レポート末尾の「salvage候補」セクション必須化**  
+   各試算レポートの末尾に「salvage候補」セクションを必須とする。
+
+6. **次点有望テーマの自主提案**  
+   0頭絡み深掘りのように次点の有望テーマが出た場合、ユーザーの指示を待たずに自主的に提案する。
+
+7. **忖度しない**  
+   数値や結果が悪くても悪いと正直に言い、ユーザーの発想や決定に迎合して結論を歪めない。不同意意見も根拠と一緒に提示する。
+# ばん馬表 次の検証テーマメモ
+
+## 1. 対戦歴特徴量の強化（記録：2026年12月28日 21:21 JST）
+- **状態:** テーマ記録のみ（未実装）
+- **狙い:** 過去に今回の出走メンバーと同一レースで対戦したときの着順・着順差（直接対決の先着実績やタイム差）をスコアへ織り込み、同走相手との相対的な力量差を読む特徴量を強化する。
+- **背景・具体例:**
+  - 12月28日 帯広1R で5番ハートキング（1着）が前走12月14日5Rなどで7番タカラジーザスに先着していたように、直近の直接対戦歴から力量差が読めるケースがある。
+  - 0頭絡み691R深掘り（`/home/workdir/banma-hyo/validations/zero_hit_structure_deep_dive_20261228/report.md`）でも、BOX馬との直接対決勝率（AUC 0.561）が持ち時計に次ぐ盲点2位として浮上している。
+- **検証時の前提:** 発走前データのみ（リーク禁止）、複数時系列分割での安定性、3層別（≤3歳・≥4歳平場・重賞）＋合計の的中率・参考回収率（600円/R・三連単3頭BOX）・0頭絡み数で現行 `H_prev_all3` と比較する。
+/workspace/banma_shadow/logs:
+total 172
+drwxr-xr-x  2 box box 4096 Dec 29 10:18 .
+drwxr-xr-x 15 box box 4096 Dec 23 14:05 ..
+-rw-r--r--  1 box box  810 Dec 23 14:05 age4_dry_282930.log
+-rw-r--r--  1 box box 2023 Dec 23 14:05 pre_20261204.log
+-rw-r--r--  1 box box  283 Dec 23 14:05 pre_20261205.log
+-rw-r--r--  1 box box  436 Dec 23 14:05 pre_20261206.log
+-rw-r--r--  1 box box  438 Dec 23 14:05 pre_20261212.log
+-rw-r--r--  1 box box  283 Dec 23 14:05 pre_20261213.log
+-rw-r--r--  1 box box  283 Dec 23 14:05 pre_20261214.log
+-rw-r--r--  1 box box  438 Dec 23 14:05 pre_20261219.log
+-rw-r--r--  1 box box  283 Dec 23 14:05 pre_20261220.log
+-rw-r--r--  1 box box  283 Dec 23 14:05 pre_20261221.log
+-rw-r--r--  1 box box  124 Dec 28 13:37 pre_20261228.log
+-rw-r--r--  1 box box 2120 Dec 23 14:05 pre_age4_20261204.log
+-rw-r--r--  1 box box  352 Dec 23 14:05 pre_age4_20261205.log
+-rw-r--r--  1 box box 3428 Dec 23 14:05 pre_age4_20261206.log
+-rw-r--r--  1 box box  438 Dec 23 14:05 pre_age4_20261212.log
+-rw-r--r--  1 box box  352 Dec 23 14:05 pre_age4_20261213.log
+-rw-r--r--  1 box box  352 Dec 23 14:05 pre_age4_20261214.log
+-rw-r--r--  1 box box  438 Dec 23 14:05 pre_age4_20261219.log
+-rw-r--r--  1 box box  352 Dec 23 14:05 pre_age4_20261220.log
+-rw-r--r--  1 box box  352 Dec 23 14:05 pre_age4_20261221.log
+-rw-r--r--  1 box box  124 Dec 28 13:37 pre_age4_20261228.log
+-rw-r--r--  1 box box 2651 Dec 23 14:05 results_20261202.log
+-rw-r--r--  1 box box 2651 Dec 23 14:05 results_20261204.log
+-rw-r--r--  1 box box 8697 Dec 23 14:05 results_20261206.log
+-rw-r--r--  1 box box 3287 Dec 23 14:05 results_20261207.log
+-rw-r--r--  1 box box 3287 Dec 23 14:05 results_20261212.log
+-rw-r--r--  1 box box 6657 Dec 23 14:05 results_20261213.log
+-rw-r--r--  1 box box 6817 Dec 23 14:05 results_20261214.log
+-rw-r--r--  1 box box 3447 Dec 23 14:05 results_20261215.log
+-rw-r--r--  1 box box 3447 Dec 23 14:05 results_20261219.log
+-rw-r--r--  1 box box 7516 Dec 23 14:05 results_20261220.log
+-rw-r--r--  1 box box 7168 Dec 23 14:05 results_20261221.log
+-rw-r--r--  1 box box 3650 Dec 23 14:05 results_20261222.log
+-rw-r--r--  1 box box 3650 Dec 28 21:35 results_20261228.log
+-rw-r--r--  1 box box 3650 Dec 29 10:19 results_20261229.log
+
+validations/moisture_backup_20261229:
+total 900
+drwxr-xr-x  2 box box   4096 Dec 29 08:58 .
+drwxr-xr-x 47 box box   4096 Dec 29 08:58 ..
+-rw-------  1 box box 910917 Dec 28 14:04 moisture_prediction_log.pre_085803.json
+
+validations/moisture_run_20261229:
+total 1952
+drwxr-xr-x  2 box box   4096 Dec 29 09:00 .
+drwxr-xr-x 47 box box   4096 Dec 29 08:58 ..
+-rw-r--r--  1 box box  13532 Dec 29 08:58 actuals_20261228_fresh.json
+-rw-------  1 box box 940481 Dec 29 08:59 after_v1.json
+-rw-r--r--  1 box box 958249 Dec 29 09:00 live_moisture_prediction_log.json
+-rw-r--r--  1 box box  63035 Dec 29 08:58 racelist_20261229.html
+-rw-r--r--  1 box box   1008 Dec 29 09:00 report.md
+-rw-r--r--  1 box box   2360 Dec 29 08:59 schedule_20261229.json
+--- run files ---
+===== validations/moisture_run_20261229/actuals_20261228_fresh.json
+{
+ "meta": {
+  "date": "2026-12-28",
+  "venue": "帯広ばんえい",
+  "primary_source": "NAR公式 keiba.go.jp",
+  "list_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f28&k_babaCode=3",
+  "list_取得時刻JST": "2026-12-29T08:58:28+09:00",
+  "最終R発走": "19:55",
+  "total_R": 12,
+  "確定R": 12,
+  "未確定R": [],
+  "raw_dir": "/tmp/banma_raw_2026-12-28",
+  "note": "払戻は100円あたり。未確定はnull。予測特徴には使わない。",
+  "validation_ng": []
+ },
+ "races": [
+  {
+   "race_id": "20261228-03-01",
+   "date": "2026-12-28",
+   "race_no": 1,
+   "発走時刻": "13:50",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f28&k_babaCode=3&k_raceNo=1",
+   "status": "確定",
+   "取得時刻JST": "2026-12-29T08:58:30+09:00",
+   "競走名": "りずな生誕記念Ｃ１－６",
+   "天候": "曇",
+   "馬場水分%": 3.1,
+   "頭数": 9,
+   "top3": [
+    {
+     "着順": 1,
+     "馬番": 5,
+     "馬名": "ハートキング"
+    },
+    {
+     "着順": 2,
+     "馬番": 9,
+     "馬名": "ヒメトラマリア"
+    },
+    {
+     "着順": 3,
+     "馬番": 1,
+     "馬名": "キタサカエクオン"
+    }
+   ],
+   "三連複": [
+    {
+     "組合せ": "1-5-9",
+     "払戻円": 840,
+     "人気": 2
+    }
+   ],
+   "三連単": [
+    {
+     "組合せ": "5-9-1",
+     "払戻円": 7140,
+     "人気": 22
+    }
+   ],
+   "validation": {
+    "上位3そろう": true,
+    "着順重複なし": true,
+    "三連単一致": true,
+    "三連複一致": true
+   }
+  },
+  {
+   "race_id": "20261228-03-02",
+   "date": "2026-12-28",
+   "race_no": 2,
+   "発走時刻": "14:20",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f28&k_babaCode=3&k_raceNo=2",
+   "status": "確定",
+   "取得時刻JST": "2026-12-29T08:58:32+09:00",
+   "競走名": "石油じゃぶじゃぶ同好会杯２歳Ｄ－４",
+   "天候": "曇",
+   "馬場水分%": 3.1,
+   "頭数": 10,
+   "top3": [
+    {
+     "着順": 1,
+     "馬番": 8,
+     "馬名": "サクライブキ"
+    },
+    {
+     "着順": 2,
+     "馬番": 4,
+     "馬名": "コトブキエルダー"
+    },
+    {
+     "着順": 3,
+     "馬番": 5,
+     "馬名": "コマサンブロッサム"
+    }
+   ],
+   "三連複": [
+    {
+     "組合せ": "4-5-8",
+     "払戻円": 720,
+     "人気": 1
+    }
+   ],
+   "三連単": [
+    {
+     "組合せ": "8-4-5",
+     "払戻円": 3280,
+     "人気": 2
+    }
+   ],
+   "validation": {
+    "上位3そろう": true,
+    "着順重複なし": true,
+    "三連単一致": true,
+    "三連複一致": true
+   }
+  },
+  {
+   "race_id": "20261228-03-03",
+   "date": "2026-12-28",
+   "race_no": 3,
+   "発走時刻": "14:50",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f28&k_babaCode=3&k_raceNo=3",
+   "status": "確定",
+   "取得時刻JST": "2026-12-29T08:58:34+09:00",
+   "競走名": "ＡＰＰＬＥＣＵＰＲＡＣＥ杯２歳Ｃ－１",
+   "天候": "曇",
+   "馬場水分%": 3.1,
+   "頭数": 10,
+   "top3": [
+    {
+     "着順": 1,
+     "馬番": 9,
+     "馬名": "フクマルペガサス"
+    },
+    {
+     "着順": 2,
+     "馬番": 5,
+     "馬名": "ホクセイサチコ"
+    },
+    {
+     "着順": 3,
+     "馬番": 6,
+     "馬名": "ジェイマット"
+    }
+   ],
+   "三連複": [
+    {
+     "組合せ": "5-6-9",
+     "払戻円": 5640,
+     "人気": 23
+    }
+   ],
+   "三連単": [
+    {
+     "組合せ": "9-5-6",
+     "払戻円": 28960,
+     "人気": 98
+    }
+   ],
+   "validation": {
+    "上位3そろう": true,
+    "着順重複なし": true,
+    "三連単一致": true,
+    "三連複一致": true
+   }
+  },
+  {
+   "race_id": "20261228-03-04",
+   "date": "2026-12-28",
+   "race_no": 4,
+   "発走時刻": "15:20",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f28&k_babaCode=3&k_raceNo=4",
+   "status": "確定",
+   "取得時刻JST": "2026-12-29T08:58:36+09:00",
+   "競走名": "はなしか勝たん！誕生日記念Ｃ１－４",
+   "天候": "曇",
+   "馬場水分%": 3.1,
+   "頭数": 9,
+   "top3": [
+    {
+     "着順": 1,
+     "馬番": 6,
+     "馬名": "ホクセイソウリ"
+    },
+    {
+     "着順": 2,
+     "馬番": 7,
+     "馬名": "ジェイワールド"
+    },
+    {
+     "着順": 3,
+     "馬番": 8,
+     "馬名": "ホクセイハスゴイ"
+    }
+   ],
+   "三連複": [
+    {
+     "組合せ": "6-7-8",
+     "払戻円": 1220,
+     "人気": 4
+    }
+   ],
+   "三連単": [
+    {
+     "組合せ": "6-7-8",
+     "払戻円": 4930,
+     "人気": 9
+    }
+   ],
+   "validation": {
+    "上位3そろう": true,
+    "着順重複なし": true,
+    "三連単一致": true,
+    "三連複一致": true
+   }
+  },
+  {
+   "race_id": "20261228-03-05",
+   "date": "2026-12-28",
+   "race_no": 5,
+   "発走時刻": "15:55",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f28&k_babaCode=3&k_raceNo=5",
+   "status": "確定",
+   "取得時刻JST": "2026-12-29T08:58:38+09:00",
+   "競走名": "怪談師ウエダコウジ生誕祭Ｂ４－１",
+   "天候": "曇",
+   "馬場水分%": 3.1,
+   "頭数": 10,
+   "top3": [
+    {
+     "着順": 1,
+     "馬番": 7,
+     "馬名": "キタサカエシンバ"
+    },
+    {
+     "着順": 2,
+     "馬番": 1,
+     "馬名": "カワノラクシュミー"
+    },
+    {
+     "着順": 3,
+     "馬番": 5,
+     "馬名": "フジダイマルス"
+    }
+   ],
+   "三連複": [
+    {
+     "組合せ": "1-5-7",
+     "払戻円": 6720,
+     "人気": 32
+    }
+   ],
+   "三連単": [
+    {
+     "組合せ": "7-1-5",
+     "払戻円": 41530,
+     "人気": 181
+    }
+   ],
+   "validation": {
+    "上位3そろう": true,
+    "着順重複なし": true,
+    "三連単一致": true,
+    "三連複一致": true
+   }
+  },
+  {
+   "race_id": "20261228-03-06",
+   "date": "2026-12-28",
+   "race_no": 6,
+   "発走時刻": "16:30",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f28&k_babaCode=3&k_raceNo=6",
+   "status": "確定",
+   "取得時刻JST": "2026-12-29T08:58:41+09:00",
+   "競走名": "あさひちゃん生誕愛してる２歳Ｂ－４",
+   "天候": "曇",
+   "馬場水分%": 3.1,
+   "頭数": 10,
+   "top3": [
+    {
+     "着順": 1,
+     "馬番": 10,
+     "馬名": "マルホンエルフ"
+    },
+    {
+     "着順": 2,
+     "馬番": 4,
+     "馬名": "クリスタルパール"
+    },
+    {
+     "着順": 3,
+     "馬番": 1,
+     "馬名": "マオノジュピター"
+    }
+   ],
+   "三連複": [
+    {
+     "組合せ": "1-4-10",
+     "払戻円": 5800,
+     "人気": 28
+    }
+   ],
+   "三連単": [
+    {
+     "組合せ": "10-4-1",
+     "払戻円": 37450,
+     "人気": 156
+    }
+   ],
+   "validation": {
+    "上位3そろう": true,
+    "着順重複なし": true,
+    "三連単一致": true,
+    "三連複一致": true
+   }
+  },
+  {
+   "race_id": "20261228-03-07",
+   "date": "2026-12-28",
+   "race_no": 7,
+   "発走時刻": "17:00",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f28&k_babaCode=3&k_raceNo=7",
+   "status": "確定",
+   "取得時刻JST": "2026-12-29T08:58:43+09:00",
+   "競走名": "埼玉から来たぜ拓哉来場記念Ｂ３－６",
+   "天候": "曇",
+   "馬場水分%": 3.1,
+   "頭数": 10,
+   "top3": [
+    {
+     "着順": 1,
+     "馬番": 2,
+     "馬名": "サクラダイヤモンド"
+    },
+    {
+     "着順": 2,
+     "馬番": 1,
+     "馬名": "サダノショウリキ"
+    },
+    {
+     "着順": 3,
+     "馬番": 7,
+     "馬名": "ビール"
+    }
+   ],
+   "三連複": [
+    {
+     "組合せ": "1-2-7",
+     "払戻円": 960,
+     "人気": 1
+    }
+   ],
+   "三連単": [
+    {
+     "組合せ": "2-1-7",
+     "払戻円": 6750,
+     "人気": 14
+    }
+   ],
+   "validation": {
+    "上位3そろう": true,
+    "着順重複なし": true,
+    "三連単一致": true,
+    "三連複一致": true
+   }
+  },
+  {
+   "race_id": "20261228-03-08",
+   "date": "2026-12-28",
+   "race_no": 8,
+   "発走時刻": "17:35",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f28&k_babaCode=3&k_raceNo=8",
+   "status": "確定",
+   "取得時刻JST": "2026-12-29T08:58:46+09:00",
+   "競走名": "ゴンちゃん幸せ願う記念２歳Ａ－２",
+   "天候": "曇",
+   "馬場水分%": 3.1,
+   "頭数": 10,
+   "top3": [
+    {
+     "着順": 1,
+     "馬番": 9,
+     "馬名": "クリスタルソリッド"
+    },
+    {
+     "着順": 2,
+     "馬番": 2,
+     "馬名": "クリスタルソウル"
+    },
+    {
+     "着順": 3,
+     "馬番": 3,
+     "馬名": "クリボー"
+    }
+   ],
+   "三連複": [
+    {
+     "組合せ": "2-3-9",
+     "払戻円": 2480,
+     "人気": 4
+    }
+   ],
+   "三連単": [
+    {
+     "組合せ": "9-2-3",
+     "払戻円": 10260,
+     "人気": 13
+    }
+   ],
+   "validation": {
+    "上位3そろう": true,
+    "着順重複なし": true,
+    "三連単一致": true,
+    "三連複一致": true
+   }
+  },
+  {
+   "race_id": "20261228-03-09",
+   "date": "2026-12-28",
+   "race_no": 9,
+   "発走時刻": "18:10",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f28&k_babaCode=3&k_raceNo=9",
+   "status": "確定",
+   "取得時刻JST": "2026-12-29T08:58:48+09:00",
+   "競走名": "ヴィクトリア 仙台 ２周年Ｂ３－３",
+   "天候": "曇",
+   "馬場水分%": 3.1,
+   "頭数": 10,
+   "top3": [
+    {
+     "着順": 1,
+     "馬番": 2,
+     "馬名": "トマランサーヨウコ"
+    },
+    {
+     "着順": 2,
+     "馬番": 1,
+     "馬名": "タカシマフクマツ"
+    },
+    {
+     "着順": 3,
+     "馬番": 10,
+     "馬名": "スターフェニックス"
+    }
+   ],
+   "三連複": [
+    {
+     "組合せ": "1-2-10",
+     "払戻円": 3140,
+     "人気": 14
+    }
+   ],
+   "三連単": [
+    {
+     "組合せ": "2-1-10",
+     "払戻円": 16830,
+     "人気": 67
+    }
+   ],
+   "validation": {
+    "上位3そろう": true,
+    "着順重複なし": true,
+    "三連単一致": true,
+    "三連複一致": true
+   }
+  },
+  {
+   "race_id": "20261228-03-10",
+   "date": "2026-12-28",
+   "race_no": 10,
+   "発走時刻": "18:45",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f28&k_babaCode=3&k_raceNo=10",
+   "status": "確定",
+   "取得時刻JST": "2026-12-29T08:58:50+09:00",
+   "競走名": "三浦圭太＆裕美 結婚式記念Ｂ２－５混合",
+   "天候": "曇",
+   "馬場水分%": 3.1,
+   "頭数": 10,
+   "top3": [
+    {
+     "着順": 1,
+     "馬番": 9,
+     "馬名": "サカノダイヤ"
+    },
+    {
+     "着順": 2,
+     "馬番": 2,
+     "馬名": "コトブキテンザン"
+    },
+    {
+     "着順": 3,
+     "馬番": 8,
+     "馬名": "ホクセイマジェスタ"
+    }
+   ],
+   "三連複": [
+    {
+     "組合せ": "2-8-9",
+     "払戻円": 3360,
+     "人気": 13
+    }
+   ],
+   "三連単": [
+    {
+     "組合せ": "9-2-8",
+     "払戻円": 17920,
+     "人気": 60
+    }
+   ],
+   "validation": {
+    "上位3そろう": true,
+    "着順重複なし": true,
+    "三連単一致": true,
+    "三連複一致": true
+   }
+  },
+  {
+   "race_id": "20261228-03-11",
+   "date": "2026-12-28",
+   "race_no": 11,
+   "発走時刻": "19:20",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f28&k_babaCode=3&k_raceNo=11",
+   "status": "確定",
+   "取得時刻JST": "2026-12-29T08:58:52+09:00",
+   "競走名": "第１６回 地吹雪賞３歳以上選抜定量",
+   "天候": "曇",
+   "馬場水分%": 3.1,
+   "頭数": 10,
+   "top3": [
+    {
+     "着順": 1,
+     "馬番": 4,
+     "馬名": "ツガルノヒロイモノ"
+    },
+    {
+     "着順": 2,
+     "馬番": 2,
+     "馬名": "キングフェスタ"
+    },
+    {
+     "着順": 3,
+     "馬番": 8,
+     "馬名": "トワイチロ"
+    }
+   ],
+   "三連複": [
+    {
+     "組合せ": "2-4-8",
+     "払戻円": 310,
+     "人気": 1
+    }
+   ],
+   "三連単": [
+    {
+     "組合せ": "4-2-8",
+     "払戻円": 980,
+     "人気": 3
+    }
+   ],
+   "validation": {
+    "上位3そろう": true,
+    "着順重複なし": true,
+    "三連単一致": true,
+    "三連複一致": true
+   }
+  },
+  {
+   "race_id": "20261228-03-12",
+   "date": "2026-12-28",
+   "race_no": 12,
+   "発走時刻": "19:55",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f28&k_babaCode=3&k_raceNo=12",
+   "status": "確定",
+   "取得時刻JST": "2026-12-29T08:58:55+09:00",
+   "競走名": "Ｂ１－４",
+   "天候": "曇",
+   "馬場水分%": 3.1,
+   "頭数": 9,
+   "top3": [
+    {
+     "着順": 1,
+     "馬番": 8,
+     "馬名": "イワキブラボー"
+    },
+    {
+     "着順": 2,
+     "馬番": 2,
+     "馬名": "ダイヤセンプー"
+    },
+    {
+     "着順": 3,
+     "馬番": 6,
+     "馬名": "ツカサセンター"
+    }
+   ],
+   "三連複": [
+    {
+     "組合せ": "2-6-8",
+     "払戻円": 2550,
+     "人気": 10
+    }
+   ],
+   "三連単": [
+    {
+     "組合せ": "8-2-6",
+     "払戻円": 12450,
+     "人気": 42
+    }
+   ],
+   "validation": {
+    "上位3そろう": true,
+    "着順重複なし": true,
+    "三連単一致": true,
+    "三連複一致": true
+   }
+  }
+ ]
+}===== validations/moisture_run_20261229/schedule_20261229.json
+{
+ "races": [
+  {
+   "race_date": "2026-12-29",
+   "race_no": 1,
+   "post_time": "14:05",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f29&k_babaCode=3"
+  },
+  {
+   "race_date": "2026-12-29",
+   "race_no": 2,
+   "post_time": "14:40",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f29&k_babaCode=3"
+  },
+  {
+   "race_date": "2026-12-29",
+   "race_no": 3,
+   "post_time": "15:15",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f29&k_babaCode=3"
+  },
+  {
+   "race_date": "2026-12-29",
+   "race_no": 4,
+   "post_time": "15:50",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f29&k_babaCode=3"
+  },
+  {
+   "race_date": "2026-12-29",
+   "race_no": 5,
+   "post_time": "16:20",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f29&k_babaCode=3"
+  },
+  {
+   "race_date": "2026-12-29",
+   "race_no": 6,
+   "post_time": "16:50",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f29&k_babaCode=3"
+  },
+  {
+   "race_date": "2026-12-29",
+   "race_no": 7,
+   "post_time": "17:25",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f29&k_babaCode=3"
+  },
+  {
+   "race_date": "2026-12-29",
+   "race_no": 8,
+   "post_time": "17:55",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f29&k_babaCode=3"
+  },
+  {
+   "race_date": "2026-12-29",
+   "race_no": 9,
+   "post_time": "18:25",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f29&k_babaCode=3"
+  },
+  {
+   "race_date": "2026-12-29",
+   "race_no": 10,
+   "post_time": "18:55",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f29&k_babaCode=3"
+  },
+  {
+   "race_date": "2026-12-29",
+   "race_no": 11,
+   "post_time": "19:30",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f29&k_babaCode=3"
+  },
+  {
+   "race_date": "2026-12-29",
+   "race_no": 12,
+   "post_time": "20:10",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f29&k_babaCode=3"
+  }
+ ]
+}===== validations/moisture_run_20261229/report.md
+# ばん馬表 水分予測 12月29日 朝9時回（代行実行）
+
+- v1: 20261229 R01〜R12 の12件を 2026-12-29T08:59:04+09:00 に保存（全R 2.4%、発走前）。未保存 0件。
+- 実測追記: 20261228 R01〜R12 の12件（NAR公式 3.1%）。他に実測待ちだった保存済みレースはなし。
+- v2 stage1: 12Rとも 2.4%（raw 2.43672）、status saved_fallback_v1、理由 anchor_stale_crosses_tuesday（対象日が火曜）。保存 08:59:15 JST。
+- v1 metrics: N=197, MAE=0.5523, RMSE=0.6476, bias=-0.3289
+- v2 metrics: effective N=144 MAE=0.0931 / stage1_only N=12 MAE=0.2750 / stage2 N=132 MAE=0.0765
+- 12月28日単日: v1 MAE 0.70、v2 effective MAE 0.0917
+- 公開: gh-pages 465346b8067233edfdaefd9dbb22646ffbf072d3（1c00d51 から通常push）。live ファイルは正本と sha256 一致 f405cca0...
+- 保護モデル3ファイル sha256 不変。
+- バックアップ: /home/workdir/banma-hyo/validations/moisture_backup_20261229/moisture_prediction_log.pre_085803.json
+--- fallback ---
+
+---
+exit_code: unknown
+elapsed_ms: 32613
+ended_at: 2026-12-29T02:44:23.009Z
+---

@@ -1,0 +1,13 @@
+import { writeFile, shell } from "bot/box";
+let e=EV.replace(/出力: ydecay_results[^\n]*/,"出力: ydecay2_results.csv, ydecay2_race_level.csv, ydecay2_selection.json, ydecay2_box_agreement.csv（新規名）")
+ .replace('"""ydecay 評価（preregistered_ydecay.json）。evaluate_v2.py の写し。','"""ydecay2 評価（preregistered_ydecay2.json）。ydecay_evaluate.py の写し。')
+ .replace("'ydE'","'yd2E'")
+ .replace("for nm in ['ydecay_Y_d092','ydecay_Y_d090','ydecay_Y_d088']:","for nm in ['ydecay2_Y_n092_h092','ydecay2_Y_n093_h093','ydecay2_Y_n092_h090']:")
+ .replace("print('確認 ydecay_Y_d092 vs Y_base 最大差',np.nanmax(np.abs(Y('ydecay_Y_d092')[m&yl]-Y('Y_base')[m&yl])))","print('確認 C vs Y_base 最大差',np.nanmax(np.abs(Y('ydecay2_Y_n092_h092')[m&yl]-Y('Y_base')[m&yl])))\nub=np.load(f'{N}/cache/ydecay2_Y_n092_h090.npz',allow_pickle=True)['used']; print('B で重モデル使用の≤3歳行（2021以降）',int(((ub=='hi')&m&yl).sum()))")
+ .replace(/M=\{'v4e相当'[^\n]*\nCAND=[^\n]*\n/,"M={'v4e相当':('Y_base','O_base'),'C（確認用 0.92）':('ydecay2_Y_n092_h092','O_base'),'A（0.93 全部分）':('ydecay2_Y_n093_h093','O_base'),'B（重のみ0.90）':('ydecay2_Y_n092_h090','O_base')}\nCAND=['A（0.93 全部分）','B（重のみ0.90）']\n")
+ .replace("print('D092 vs v4e 買い目一致'","print('C vs v4e 買い目一致'");
+for(const x of ["ydecay_results.csv","ydecay_race_level.csv","ydecay_selection.json","ydecay_box_agreement.csv"]) e=e.split(`f'{N}/${x}'`).join(`f'{N}/${x.replace("ydecay_","ydecay2_")}'`);
+console.log((e.match(/ydecay_/g)||[]).length, e.includes("CAND=['A"), e.includes("ydecay2_results.csv"));
+await writeFile({path:N+"/ydecay2_evaluate.py",contents:e});
+const r=await shell({command:`cd ${N}; grep -n "ydecay_" ydecay2_evaluate.py; cat ydecay2_log_*.txt`});
+console.log(r.stdout);

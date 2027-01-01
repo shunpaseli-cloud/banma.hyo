@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`sed -n 1,45p /workspace/banma_exp_high_moisture/scripts/01_build.py; rg -n "class_up" /workspace/banma_exp_high_moisture/scripts/hm_feats.py /workspace/banma_shadow/scripts/age4_pre.py | head`});
+console.log(r.stdout.slice(0,6000));

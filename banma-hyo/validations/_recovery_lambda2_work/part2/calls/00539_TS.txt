@@ -1,0 +1,5 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const H="/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101", W=H+"/age4flat_lambda2";
+const [u,r]=await Promise.all([checkSubscriptionUsage({} as any).catch(e=>String(e)), shell({command:`cd /home/workdir/banma-hyo && sha256sum -c ${W}/protected_before.sha256 2>&1 | grep -vc ': OK$'; ls -d /home/workdir/banma-hyo/ops /home/workdir/banma-hyo/ops/h_daily /home/workdir/banma-hyo/ops/h_daily/out 2>&1; ls /home/workdir/banma-hyo/ops/h_daily/out 2>&1 | head; head -40 ${H}/racecard_grokbot/fetch_racecard_kit.py | grep -n "usage\\|argv\\|argparse\\|add_argument\\|out" ; grep -n "argv\\|add_argument\\|usage" ${H}/fetch_official.py ${H}/build_canonical.py | head -20; cat ${H}/racecard_grokbot/test_20270103/races_20270103.csv | cut -d, -f1-4; grep -c "" ${H}/racecard_grokbot/test_20270103/entries_20270103.csv; head -c 600 ${H}/racecard_grokbot/test_20270103/meta_20270103.json`})]);
+console.log(JSON.stringify(u).slice(0,400)); console.log(r.stdout.slice(0,5000));

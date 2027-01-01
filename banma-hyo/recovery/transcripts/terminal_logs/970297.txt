@@ -1,0 +1,107 @@
+---
+pid: 233593
+cwd: "/workspace"
+command: "cat > /workspace/banma_wide_trio/scripts/04_live_snapshots.py << 'END'\n#!/usr/bin/env python3\n\"\"\"Score real pre-race snapshots (2026-11-08 onward) for wide / trio / trifecta.\n\nWide payouts after the official JSON cutoff (2026-11-08) are taken from NAR\nRaceMarkTable HTML (existing local copies first, then official fetch).\nTrio/trifecta are cross-checked against verified-results.json.\nDoes not write to the repo or gh-pages.\n\"\"\"\nfrom __future__ import annotations\n\nimport csv\nimport json\nimport os\nimport re\nimport time\nimport urllib.request\nfrom collections import Counter\nfrom html.parser import HTMLParser\nfrom pathlib import Path\n\nfrom bs4 import BeautifulSoup\n\nOUT = Path(\"/workspace/banma_wide_trio/outputs\")\nRAW = Path(\"/workspace/banma_wide_trio/raw/nar\")\nCR = \"/workspace/banma_ghp_1130_r411/confidence-results.json\"\nVR = \"/workspace/banma_ghp_1130_r411/verified-results.json\"\nPAY = OUT / \"official_payouts.json\"\nEXISTING_NAR = [\n    Path(\"/workspace/banma_results_20261128_29/raw/nar\"),\n    Path(\"/workspace/banma_results_20261129_30/raw/nar\"),\n]\nUA = \"Mozilla/5.0 (compatible; banma-research/1.0; +https://github.com/shunpaseli-cloud/banma.hyo)\"\nSTAKE_WIDE, STAKE_TRIO, STAKE_TRI = 300, 300, 600\n\n\ndef uma_from_pred(p):\n    if p.get(\"umaban\") not in (None, \"\"):\n        return int(p[\"umaban\"])\n    hid = str(p.get(\"horse_id\") or \"\")\n    m = re.search(r\"-(\\d+)$\", hid)\n    if m:\n        return int(m.group(1))\n    return None\n\n\ndef combo_pay(payouts, bets):\n    table = {}\n    for p in payouts:\n        key = frozenset(int(x) for x in p[\"combo\"])\n        table[key] = table.get(key, 0) + int(p[\"yen\"])\n    total = n_hit = 0\n    for b in bets:\n        yen = table.get(frozenset(int(x) for x in b), 0)\n        if yen:\n            n_hit += 1\n            total += yen\n    return total, n_hit\n\n\ndef parse_nar_payouts(html: str):\n    soup = BeautifulSoup(html, \"html.parser\")\n    out = {\"wide\": [], \"trio\": [], \"trifecta\": []}\n    label_map = {\"ワイド\": \"wide\", \"三連複\": \"trio\", \"三連単\": \"trifecta\"}\n    current = None\n    remaining = 0\n    for table in soup.find_all(\"table\"):\n        for tr in table.find_all(\"tr\"):\n            tds = tr.find_all(\"td\")\n            if not tds:\n                continue\n            title = None\n            start = 0\n            if tds[0].get(\"class\") and \"title\" in tds[0].get(\"class\"):\n                title = tds[0].get_text(strip=True)\n                start = 1\n                rs = tds[0].get(\"rowspan\")\n                remaining = int(rs) if rs else 1\n                current = label_map.get(title)\n            if current and start < len(tds):\n                combo_td = tds[start]\n                yen_td = tds[start + 1] if start + 1 < len(tds) else None\n                if yen_td and \"refundMoney\" in (yen_td.get(\"class\") or []):\n                    combo = [int(x) for x in re.findall(r\"\\d+\", combo_td.get_text(strip=True))]\n                    yen_s = re.sub(r\"[^\\d]\", \"\", yen_td.get_text())\n                    if combo and yen_s:\n                        out[current].append({\"combo\": combo, \"yen\": int(yen_s)})\n                remaining -= 1\n                if remaining <= 0:\n                    current = None\n    return out\n\n\ndef nar_url(date, race_no):\n    y, m, d = date.split(\"-\")\n    return (\n        \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable\"\n        f\"?k_raceDate={y}%2f{m}%2f{d}&k_babaCode=3&k_raceNo={race_no}\"\n    )\n\n\ndef find_existing(date, race_no):\n    name = f\"R{race_no:02d}.html\"\n    # also R1.html style\n    alts = [name, f\"R{race_no}.html\"]\n    for root in EXISTING_NAR + [RAW]:\n        for alt in alts:\n            p = root / date / alt\n            if p.exists() and p.stat().st_size > 1000:\n                return p\n    return None\n\n\ndef fetch_nar(date, race_no):\n    dest_dir = RAW / date\n    dest_dir.mkdir(parents=True, exist_ok=True)\n    dest = dest_dir / f\"R{race_no:02d}.html\"\n    if dest.exists() and dest.stat().st_size > 1000:\n        return dest, \"cached\"\n    ex = find_existing(date, race_no)\n    if ex:\n        dest.write_bytes(ex.read_bytes())\n        return dest, f\"copied:{ex}\"\n    url = nar_url(date, race_no)\n    req = urllib.request.Request(url, headers={\"User-Agent\": UA})\n    with urllib.request.urlopen(req, timeout=30) as resp:\n        data = resp.read()\n    dest.write_bytes(data)\n    return dest, \"fetched\"\n\n\ndef yen_list_equal(a, b):\n    def norm(xs):\n        return sorted((tuple(sorted(p[\"combo\"])), int(p[\"yen\"])) for p in xs)\n    return norm(a) == norm(b)\n\n\ndef main():\n    cr = json.load(open(CR))\n    vr = json.load(open(VR))[\"races\"]\n    official = json.load(open(PAY))\n    RAW.mkdir(parents=True, exist_ok=True)\n\n    live = [r for r in cr[\"races\"] if r.get(\"snapshot_timing\") == \"prestart\"]\n    print(\"prestart races in confidence-results:\", len(live))\n\n    # determine which dates need NAR wide\n    need = []\n    rows_src = []\n    for r in live:\n        rid = r[\"race_id\"]\n        date = r[\"race_date\"]\n        no = int(r[\"race_no\"])\n        res = vr.get(rid) or {}\n        status = res.get(\"status\")\n        if status != \"final\":\n            rows_src.append((\"skip_not_final\", r, res))\n            continue\n        rows_src.append((\"ok\", r, res))\n        if rid not in official or not official[rid].get(\"wide\"):\n            need.append((date, no, rid))\n\n    fetch_log = []\n    nar_pay = {}\n    # unique races to fetch\n    seen = []\n    for date, no, rid in need:\n        try:\n            path, how = fetch_nar(date, no)\n            html = path.read_text(\"utf-8\", \"replace\")\n            parsed = parse_nar_payouts(html)\n            nar_pay[rid] = parsed\n            fetch_log.append({\"rid\": rid, \"how\": how, \"path\": str(path),\n                              \"n_wide\": len(parsed[\"wide\"]), \"n_trio\": len(parsed[\"trio\"]),\n                              \"n_trifecta\": len(parsed[\"trifecta\"])})\n            time.sleep(0.15 if how == \"fetched\" else 0)\n        except Exception as e:\n            fetch_log.append({\"rid\": rid, \"error\": str(e)})\n        seen.append(rid)\n    json.dump(fetch_log, open(OUT / \"live_nar_fetch_log.json\", \"w\"), ensure_ascii=False, indent=2)\n    json.dump(nar_pay, open(OUT / \"live_nar_payouts.json\", \"w\"), ensure_ascii=False, indent=2)\n    print(\"NAR payout races\", len(nar_pay), \"errors\", sum(1 for x in fetch_log if x.get(\"error\")))\n\n    out_rows = []\n    chk = Counter()\n    for flag, r, res in rows_src:\n        rid = r[\"race_id\"]\n        date = r[\"race_date\"]\n        sm = r.get(\"selection_meta\") or {}\n        method = sm.get(\"box_method\") or \"model29\"\n        rec = int(bool(r.get(\"recommended\") or sm.get(\"recommended\")))\n        preds = r.get(\"predictions\") or []\n        # ranks\n        rank4_source = None\n        ranks = None\n        if method in (\"card_score_age4\", \"graded5_card_combined\"):\n            top3 = [int(h[\"umaban\"]) for h in (sm.get(\"top3\") or [])]\n            ranks = top3  # 4th not saved in the snapshot\n            rank4_source = \"missing_not_in_snapshot\"\n            chk[\"card_or_graded_no_rank4\"] += 1\n        else:\n            scored = []\n            for p in preds:\n                u = uma_from_pred(p)\n                rk = p.get(\"pred_rank\")\n                if u is None or rk is None:\n                    continue\n                scored.append((int(rk), u, float(p.get(\"score\") or 0)))\n            scored.sort()\n            ranks = [u for _, u, _ in scored]\n            rank4_source = \"snapshot_pred_rank\"\n        if not ranks or len(ranks) < 3:\n            chk[\"no_ranks\"] += 1\n            continue\n\n        box = ranks[:3]\n        # tickets as production trifecta box check\n        tickets = r.get(\"tickets\") or []\n        if tickets:\n            tbox = sorted({n for t in tickets for n in t})\n            if sorted(box) != sorted(tbox) and method in (\"card_score_age4\", \"graded5_card_combined\"):\n                # box from top3 should match tickets\n                if sorted(box) != sorted(tbox):\n                    chk[\"top3_ne_tickets\"] += 1\n            elif sorted(box) != sorted(tbox):\n                # model29: ranks 1-3 should match tickets\n                chk[\"pred_top3_ne_tickets\"] += 1\n\n        has4 = len(ranks) >= 4 and rank4_source != \"missing_not_in_snapshot\"\n        wide_bets = [(box[0], box[1]), (box[0], box[2]), (box[1], box[2])]\n        trio_bets = None\n        if has4:\n            r1, r2, r3, r4 = ranks[:4]\n            trio_bets = [(r1, r2, r3), (r1, r2, r4), (r1, r3, r4)]\n\n        # payouts\n        wide_src = trio_src = tri_src = None\n        wide_p = trio_p = tri_p = None\n        if rid in official and official[rid].get(\"wide\"):\n            wide_p, wide_src = official[rid][\"wide\"], \"official_pdf_audit\"\n            trio_p, trio_src = official[rid][\"trio\"], \"official_pdf_audit\"\n            tri_p, tri_src = official[rid][\"trifecta\"], \"official_pdf_audit\"\n        else:\n            nar = nar_pay.get(rid)\n            ver_p = (res.get(\"payouts\") or {})\n            if nar and nar.get(\"wide\"):\n                wide_p, wide_src = nar[\"wide\"], \"nar_racemarktable\"\n            if nar and nar.get(\"trio\"):\n                trio_p, trio_src = nar[\"trio\"], \"nar_racemarktable\"\n            elif ver_p.get(\"trio\"):\n                trio_p, trio_src = [{\"combo\": x[\"combo\"], \"yen\": x[\"yen\"]} for x in ver_p[\"trio\"]], \"verified-results\"\n            if nar and nar.get(\"trifecta\"):\n                tri_p, tri_src = nar[\"trifecta\"], \"nar_racemarktable\"\n            elif ver_p.get(\"trifecta\"):\n                tri_p, tri_src = [{\"combo\": x[\"combo\"], \"yen\": x[\"yen\"]} for x in ver_p[\"trifecta\"]], \"verified-results\"\n            # cross-check NAR vs verified\n            if nar and ver_p.get(\"trio\") and nar.get(\"trio\"):\n                if yen_list_equal(nar[\"trio\"], [{\"combo\": x[\"combo\"], \"yen\": x[\"yen\"]} for x in ver_p[\"trio\"]]):\n                    chk[\"nar_trio_match_verified\"] += 1\n                else:\n                    chk[\"nar_trio_MISMATCH_verified\"] += 1\n            if nar and ver_p.get(\"trifecta\") and nar.get(\"trifecta\"):\n                if yen_list_equal(nar[\"trifecta\"], [{\"combo\": x[\"combo\"], \"yen\": x[\"yen\"]} for x in ver_p[\"trifecta\"]]):\n                    chk[\"nar_trifecta_match_verified\"] += 1\n                else:\n                    chk[\"nar_trifecta_MISMATCH_verified\"] += 1\n\n        if flag != \"ok\":\n            chk[\"excluded_not_final\"] += 1\n            continue\n\n        wide_yen = wide_hits = None\n        trio_yen = trio_hit = None\n        tri_yen = tri_hit = None\n        if wide_p:\n            wide_yen, wide_hits = combo_pay(wide_p, wide_bets)\n        if trio_p and trio_bets:\n            trio_yen, trio_n = combo_pay(trio_p, trio_bets)\n            trio_hit = int(trio_n > 0)\n        if tri_p:\n            tri_yen, tri_n = combo_pay(tri_p, [box])\n            tri_hit = int(tri_yen > 0)\n\n        # layer (approximate from applied method on the actual day)\n        if method == \"graded5_card_combined\":\n            layer = \"O_graded\"\n        elif method == \"card_score_age4\":\n            layer = \"O_normal\"\n        else:\n            layer = \"Y_or_model29\"\n            if date <= \"2026-11-08\":\n                layer = \"all_model29_before_card_effective\"\n\n        out_rows.append({\n            \"rid\": rid,\n            \"date\": date,\n            \"year\": date[:4],\n            \"layer\": layer,\n            \"method\": method,\n            \"recommended\": rec,\n            \"pred_origin\": \"real_prestart_snapshot\",\n            \"snapshot_saved_at\": r.get(\"snapshot_saved_at\"),\n            \"rank4_source\": rank4_source,\n            \"ranks\": \"-\".join(map(str, ranks[:4] if has4 else ranks[:3])),\n            \"box\": \"-\".join(map(str, box)),\n            \"wide_src\": wide_src or \"\",\n            \"trio_src\": trio_src or \"\",\n            \"tri_src\": tri_src or \"\",\n            \"wide_yen\": wide_yen if wide_yen is not None else \"\",\n            \"wide_hit_points\": wide_hits if wide_hits is not None else \"\",\n            \"wide_hit\": (int(wide_hits > 0) if wide_hits is not None else \"\"),\n            \"wide_stake\": STAKE_WIDE if wide_yen is not None else \"\",\n            \"trio_yen\": trio_yen if trio_yen is not None else \"\",\n            \"trio_hit\": trio_hit if trio_hit is not None else \"\",\n            \"trio_stake\": STAKE_TRIO if trio_yen is not None else \"\",\n            \"tri_yen\": tri_yen if tri_yen is not None else \"\",\n            \"tri_hit\": tri_hit if tri_hit is not None else \"\",\n            \"tri_stake\": STAKE_TRI if tri_yen is not None else \"\",\n            \"result_status\": res.get(\"status\"),\n        })\n        chk[\"written\"] += 1\n        if wide_yen is not None:\n            chk[\"wide_scored\"] += 1\n        else:\n            chk[\"wide_missing\"] += 1\n        if trio_yen is not None:\n            chk[\"trio_scored\"] += 1\n        elif not has4:\n            chk[\"trio_excluded_no_rank4\"] += 1\n        else:\n            chk[\"trio_missing_payout\"] += 1\n        if tri_yen is not None:\n            chk[\"tri_scored\"] += 1\n\n    if out_rows:\n        with open(OUT / \"live_per_race.csv\", \"w\", newline=\"\") as fh:\n            w = csv.DictWriter(fh, fieldnames=list(out_rows[0].keys()))\n            w.writeheader()\n            w.writerows(out_rows)\n\n    # live summaries (no bootstrap if days few? still do day-block)\n    def simple(rows, yen, hit, stake):\n        rs = [r for r in rows if r[yen] != \"\"]\n        if not rs:\n            return {\"races\": 0}\n        pays = [float(r[yen]) for r in rs]\n        hits = [int(r[hit]) for r in rs]\n        n = len(rs)\n        inv = n * stake\n        tot = sum(pays)\n        out = {\"races\": n, \"hits\": sum(hits), \"hit_rate\": sum(hits) / n, \"investment\": inv,\n               \"payout\": tot, \"roi\": tot / inv}\n        if yen == \"wide_yen\":\n            pts = [int(r[\"wide_hit_points\"]) for r in rs]\n            out[\"avg_hit_points\"] = sum(pts) / n\n            out[\"races_hit_1\"] = sum(1 for p in pts if p == 1)\n            out[\"races_hit_2\"] = sum(1 for p in pts if p == 2)\n            out[\"races_hit_3\"] = sum(1 for p in pts if p == 3)\n        return out\n\n    summary = {\n        \"checks\": dict(chk),\n        \"n_rows\": len(out_rows),\n        \"dates\": sorted({r[\"date\"] for r in out_rows}),\n        \"excluded_not_final\": [r[\"race_id\"] for flag, r, res in rows_src if flag != \"ok\"],\n        \"no_11_14_snapshot\": True,\n        \"all\": {\n            \"wide\": simple(out_rows, \"wide_yen\", \"wide_hit\", STAKE_WIDE),\n            \"trio\": simple(out_rows, \"trio_yen\", \"trio_hit\", STAKE_TRIO),\n            \"trifecta\": simple(out_rows, \"tri_yen\", \"tri_hit\", STAKE_TRI),\n        },\n        \"recommended_only\": {\n            \"wide\": simple([r for r in out_rows if r[\"recommended\"] == 1], \"wide_yen\", \"wide_hit\", STAKE_WIDE),\n            \"trio\": simple([r for r in out_rows if r[\"recommended\"] == 1], \"trio_yen\", \"trio_hit\", STAKE_TRIO),\n            \"trifecta\": simple([r for r in out_rows if r[\"recommended\"] == 1], \"tri_yen\", \"tri_hit\", STAKE_TRI),\n        },\n    }\n    json.dump(summary, open(OUT / \"live_summary.json\", \"w\"), ensure_ascii=False, indent=2)\n    print(json.dumps(summary, ensure_ascii=False, indent=2))\n\n\nif __name__ == \"__main__\":\n    main()\nEND\npython3 /workspace/banma_wide_trio/scripts/04_live_snapshots.py\n"
+title: "Score live pre-race snapshots and fetch NAR wide payouts"
+status: succeeded
+started_at: 2026-11-30T21:12:47.180Z
+running_for_ms: 38445    
+---
+prestart races in confidence-results: 108
+NAR payout races 95 errors 0
+{
+  "checks": {
+    "written": 107,
+    "wide_scored": 106,
+    "trio_scored": 96,
+    "tri_scored": 107,
+    "nar_trio_match_verified": 94,
+    "nar_trifecta_match_verified": 94,
+    "card_or_graded_no_rank4": 11,
+    "trio_excluded_no_rank4": 11,
+    "wide_missing": 1,
+    "excluded_not_final": 1
+  },
+  "n_rows": 107,
+  "dates": [
+    "2026-11-08",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30"
+  ],
+  "excluded_not_final": [
+    "20261130-R12"
+  ],
+  "no_11_14_snapshot": true,
+  "all": {
+    "wide": {
+      "races": 106,
+      "hits": 44,
+      "hit_rate": 0.41509433962264153,
+      "investment": 31800,
+      "payout": 32270.0,
+      "roi": 1.0147798742138365,
+      "avg_hit_points": 0.5471698113207547,
+      "races_hit_1": 37,
+      "races_hit_2": 0,
+      "races_hit_3": 7
+    },
+    "trio": {
+      "races": 96,
+      "hits": 8,
+      "hit_rate": 0.08333333333333333,
+      "investment": 28800,
+      "payout": 15730.0,
+      "roi": 0.5461805555555556
+    },
+    "trifecta": {
+      "races": 107,
+      "hits": 7,
+      "hit_rate": 0.06542056074766354,
+      "investment": 64200,
+      "payout": 42140.0,
+      "roi": 0.6563862928348909
+    }
+  },
+  "recommended_only": {
+    "wide": {
+      "races": 41,
+      "hits": 20,
+      "hit_rate": 0.4878048780487805,
+      "investment": 12300,
+      "payout": 11140.0,
+      "roi": 0.9056910569105691,
+      "avg_hit_points": 0.6341463414634146,
+      "races_hit_1": 17,
+      "races_hit_2": 0,
+      "races_hit_3": 3
+    },
+    "trio": {
+      "races": 36,
+      "hits": 3,
+      "hit_rate": 0.08333333333333333,
+      "investment": 10800,
+      "payout": 6080.0,
+      "roi": 0.562962962962963
+    },
+    "trifecta": {
+      "races": 41,
+      "hits": 3,
+      "hit_rate": 0.07317073170731707,
+      "investment": 24600,
+      "payout": 15150.0,
+      "roi": 0.6158536585365854
+    }
+  }
+}
+
+---
+exit_code: 0
+elapsed_ms: 38444
+ended_at: 2026-11-30T21:13:25.625Z
+---

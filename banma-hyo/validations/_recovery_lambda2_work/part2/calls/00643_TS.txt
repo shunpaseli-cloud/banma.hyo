@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`find /workspace -name 'obihiro_20*.json' -not -path '*/recovery/*' 2>/dev/null | sed 's#/obihiro_.*##' | sort | uniq -c; find /workspace -name 'obihiro_2024_0*.json' -not -path '*/recovery/*' | head -3; find /workspace -name 'obihiro_2025_1*.json' | head -3; find /workspace -name 'races_2024_*.download' | head -3`, block_until_ms:60000});
+console.log(r.stdout);

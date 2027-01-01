@@ -1,0 +1,24 @@
+---
+pid: 178286
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\nimport json,hashlib,urllib.request\nfrom pathlib import Path\nroot=Path('/workspace/banma-confidence-dates');r=json.loads(Path('/workspace/banma-prediction-investigation.json').read_text())\nprint('all cold confidences equal',sum(x['savedConfidence']==x['nowConfidence'] for x in r['cold']))\nprint('common per-horse pf/streak unchanged',all(all((p['past_form'],p['horse_streak'])==(next(q for q in b['preds'] if q['horse_id']==p['horse_id'])['past_form'],next(q for q in b['preds'] if q['horse_id']==p['horse_id'])['horse_streak']) for p in a['preds']) for a,b in zip(r['cold'],r['warm'])))\nrec=[x for x in r['warm'] if x['savedRecommended']]\nprint('saved recommended 15, ordered changes',sum([h['umaban'] for h in x['saved']]!=[h['umaban'] for h in x['now']] for x in rec),'BOX changes',sum({h['umaban'] for h in x['saved']}!={h['umaban'] for h in x['now']} for x in rec))\nfor path in ['index.html','assets/index-C5lScj_5.js','assets/trioPayout-D1wAloeq.js','assets/ConfidenceResults-CTkGpUXT.js']:\n with urllib.request.urlopen('https://shunpaseli-cloud.github.io/banma.hyo/'+path,timeout=30) as response:data=response.read()\n assert data==(Path('/workspace/banma-readable-light-ui-build')/path).read_bytes();print('LIVE asset exact',path)\nold=Path('/workspace/banma-finish-readability-build/assets');print('old artifact glob guard',[(p.name,'import.meta.glob?' in p.read_text()) for p in old.glob('*.js')])\nbefore=json.loads(Path('/workspace/banma-finish-typography-data-hashes.json').read_text());assert all(hashlib.sha256((root/p).read_bytes()).hexdigest()==v for p,v in before.items());print('all protected27 unchanged')\nPY"
+title: "Validate unchanged penalties/history inputs, distinguish genuine BOX changes from reordered horses and verify live production assets"
+status: succeeded
+started_at: 2026-11-07T21:22:20.414Z
+running_for_ms: 1111     
+---
+all cold confidences equal 36
+common per-horse pf/streak unchanged True
+saved recommended 15, ordered changes 12 BOX changes 10
+LIVE asset exact index.html
+LIVE asset exact assets/index-C5lScj_5.js
+LIVE asset exact assets/trioPayout-D1wAloeq.js
+LIVE asset exact assets/ConfidenceResults-CTkGpUXT.js
+old artifact glob guard [('index-iLCsZEXK.js', True)]
+all protected27 unchanged
+
+---
+exit_code: 0
+elapsed_ms: 1111
+ended_at: 2026-11-07T21:22:21.525Z
+---

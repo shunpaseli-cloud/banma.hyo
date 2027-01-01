@@ -1,0 +1,71 @@
+---
+pid: 188101
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('frontend/scripts/generate_prediction_snapshot.mjs');s=p.read_text().replace('export async function generate({apply=false,weatherFile=null,outputDir=', 'async function generateUnlocked({apply=false,weatherFile=null,outputDir=')\ns=s.replace(\" const generated=stamp();rows=rows.map\", \" weather.missing_races=rows.filter(r=>r.prediction_status!=='available').map(r=>r.race_id)\\n if(weather.missing_races.length)weather.status=weather.missing_races.length===rows.length?'missing':'partial'\\n const generated=stamp();rows=rows.map\")\ni=s.index('export async function runCli');s=s[:i]+'''export async function generate(options={}){\n if(!options.apply)return generateUnlocked(options)\n const lockPath=path.join(ROOT,'.prediction_snapshot.lock')\n const lock=await fs.open(lockPath,'wx').catch(error=>{throw new Error(`Another export may be running; refusing concurrent snapshot publication: ${error.message}`)})\n try{await lock.writeFile(JSON.stringify({pid:process.pid,started_at:stamp()}));return await generateUnlocked(options)}finally{await lock.close();await fs.unlink(lockPath)}\n}\n'''+s[i:];p.write_text(s)\np=Path('frontend/src/components/RecommendationCard.jsx');s=p.read_text().replace(\"rec.snapshot_timing==='postrace'?'事後再計算':rec.persistence_status\", \"rec.snapshot_timing==='postrace'?'事後再計算':rec.snapshot_timing!=='prestart'?'保存時期不明・参考':rec.persistence_status\");p.write_text(s)\nPY\nmkdir -p frontend/docs\ncat > frontend/docs/shared-predictions.md <<'TXT'\n# 共通の最新版予想\n\n- 全画面の主表示は `predictionSnapshot.js` の単一external store。各画面の独立predictは禁止。\n- 起動、画面/日付変更、focus/pageshow/visibility、表示中60秒ごとに `prediction-version.json` をno-store取得。新版JSONはmanifestのSHA256と全行version/6券を検証して採用する。\n- 同じ処理が一つのOpen-Meteoレスポンスを取得。daily入力が変わった場合だけ `calculateSnapshot.js` で全36Rを一括計算し、全画面へ一回でpublishする。同時refreshは一つのPromiseに集約。変更がなければ再計算しない。\n- ブラウザ版は履歴キー `banma.snapshot.history.<version>` へ追記（上書き拒否）。別タブ/再訪も共通latest pointerから履歴を採用して最新確認。履歴容量不足/利用不可は明示し、事前精度検証対象にはしない。履歴は端末内であり公開サーバーへの自動アップロードではない。\n- 通信失敗/hash/version不一致は最後の共通版を残し「最新確認できず」と表示。最新取得時刻と予想更新時刻は区別する。古い値を最新と偽らない。\n- `prediction-history/legacy-20261106T190648/` は上書き前のJSONと照合データをbytewise保全。旧事前7R/0的中を新版の事後参考成績と合算しない。\n- 発走以後に計算する版は事後再計算。過去日の現在API入力は発走前予報の復元ではない。水分予測正本ログやモデル/重み、公式結果生データは変更しない。glob guardの別問題は変更していない。\n\n## 公開保存版を更新するCLI\n\n```\ncd /workspace/banma-confidence-dates/frontend\nnode scripts/generate_prediction_snapshot.mjs --apply\nnpm test\nnpm run build -- --base=/banma.hyo/ --manifest\n```\n\n`export_recommendations.mjs` はこの新CLIへ委譲。`--apply` なしは `/workspace/banma-prepared-snapshot` への準備のみで、公開sourceを上書きしない。applyは排他lock、immutable history、atomic writeを使用。\n\n公式結果取得/追記routineは従来通り。`materialize_confidence_results.py` は新snapshotがあればそれを使い、予想を生成せず結果だけjoinする。\n\n今回新しいserver cron/workflow/routineは作成していない。画面が開いている間/再訪時の最新化は実装済みだが、誰も開いていない間のpublic JSON無人更新・ブラウザ履歴のサーバー集約は実装していない。必要なら親がこのCLI+通常build/deployを独立routineに設定する（OLS学習routineは再開しない）。旧checkoutや旧no-trifectaからのdeployで新版を巻き戻さないこと。\nTXT\ncd frontend && npm test && npm run build -- --base=/banma.hyo/ --manifest && node tests/measure-ui.mjs dist /workspace/banma-shared-snapshot-size.json"
+title: "Finalize locking/history semantics and operational notes, then run final tests/build/measurements before publication"
+status: failed   
+started_at: 2026-11-07T21:39:57.592Z
+running_for_ms: 8887     
+---
+
+> banma-hyo-frontend@0.1.0 test
+> node tests/confidence-date.mjs && node tests/race-results.mjs && node tests/confidence-results.mjs && node tests/official-finishes.mjs && node tests/readable-ui.mjs && node tests/shared-snapshot.mjs && python3 -m unittest discover -s tests -p test_moisture_log.py
+
+PASS: 8 available dates plus empty date; 9 recommendations, date isolation, confidence order, shared date picker and URL date.
+PASS: 24R official results/payout consistency; unknown states remain unavailable; saved BOX settlement; missing/refunds/cancelled/partial; no training writes.
+REFERENCE snapshot settlement (not actual purchases or proven pre-race): {"recommended":8,"hit":0,"miss":8,"unavailable":0,"stake":4800,"return":0,"learningHorses":230}
+PASS: common current recommendation version, exact metadata/tickets, postrace-only reference, unknown future returns, bytewise legacy archive and independent old prestart 7R/0 hits.
+PASS official finishes: both target component markups, unchanged data, shared classes, scoped wrapping CSS and responsive clamp calculations (not browser-computed styles).
+[{"width":320,"baselinePx":13.6,"rankPx":24,"numberPx":20,"namePx":18.4},{"width":375,"baselinePx":13.6,"rankPx":25.1,"numberPx":20,"namePx":18.95},{"width":880,"baselinePx":13.6,"rankPx":32,"numberPx":24,"namePx":22}]
+PASS readable UI: 15 frozen comments, no numeric rationale, confidence/6 tickets/payouts retained, lazy disclosure open/close, top3/all finishes, post-start/pending separation, single result section, route/date preservation, unchanged model.
+PASS shared snapshot: all36 exact CLI replay; normal/confidence/results/detail same version/top3/score/confidence/6 tickets; Nov8 R4 4-10-8/.744; one concurrent calculation; stable load order; latest-input refresh; immutable history; stale/version mismatch/missing weather; strict prestart boundary; no auto learning.
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.059s
+
+OK
+
+> banma-hyo-frontend@0.1.0 build
+> vite build --base=/banma.hyo/ --manifest
+
+vite v5.4.21 building for production...
+transforming...
+✓ 88 modules transformed.
+rendering chunks...
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) /workspace/banma-confidence-dates/frontend/src/data/races_from_pdf.json is dynamically imported by /workspace/banma-confidence-dates/frontend/src/predictionSnapshot.js but also statically imported by /workspace/banma-confidence-dates/frontend/src/dataSource.js, dynamic import will not move module into another chunk.
+
+computing gzip size...
+dist/index.html                                 0.38 kB │ gzip:   0.29 kB
+dist/.vite/manifest.json                        2.48 kB │ gzip:   0.49 kB
+dist/assets/index-DPQ5Wd_F.css                  7.27 kB │ gzip:   2.16 kB
+dist/assets/ConfidenceRank-DNPyCfmT.js          1.00 kB │ gzip:   0.70 kB
+dist/assets/RaceLearning-CepZEPzn.js            1.32 kB │ gzip:   0.91 kB
+dist/assets/ConfidenceResults-DDTxB0wT.js       2.08 kB │ gzip:   1.30 kB
+dist/assets/RaceList-DCqBkeTn.js                3.56 kB │ gzip:   1.88 kB
+dist/assets/RaceListTools-a2d5dERP.js           6.32 kB │ gzip:   3.63 kB
+dist/assets/calculateSnapshot-BnASyfHj.js      12.80 kB │ gzip:   5.15 kB
+dist/assets/RecommendationCard-fePH-Mjy.js     51.95 kB │ gzip:  12.65 kB
+dist/assets/index-BV4d9Wna.js                 811.10 kB │ gzip: 136.60 kB
+dist/assets/feedback-wmjNzlJs.js            1,433.09 kB │ gzip: 273.29 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.74s
+file:///workspace/banma-confidence-dates/frontend/tests/measure-ui.mjs:35
+   const visit=key=>{if(included.has(key))return;included.add(key);for(const dep of manifest[key].imports||[])visit(dep)}
+                                                                                                  ^
+
+TypeError: Cannot read properties of undefined (reading 'imports')
+    at visit (file:///workspace/banma-confidence-dates/frontend/tests/measure-ui.mjs:35:99)
+    at file:///workspace/banma-confidence-dates/frontend/tests/measure-ui.mjs:36:39
+
+Node.js v24.22.1
+
+---
+exit_code: 1
+elapsed_ms: 8887
+ended_at: 2026-11-07T21:40:06.479Z
+---

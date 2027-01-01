@@ -1,0 +1,15 @@
+---
+pid: 329205
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\nfrom pathlib import Path\nimport shutil,hashlib\nO=Path('/workspace/banma_lambda_hit_rate_evaluation');source=Path('/workspace/banma_lambda_confidence_experiment/inputs/canonical_races.json');shutil.copyfile(source,O/'inputs/canonical_races.json');assert hashlib.sha256(source.read_bytes()).digest()==hashlib.sha256((O/'inputs/canonical_races.json').read_bytes()).digest();p=O/'evaluate.py';s=p.read_text().replace(\"(P/'inputs/canonical_races.json')\",\"(O/'inputs/canonical_races.json')\").replace('v>=j*.2','v>=[0,.2,.4,.6,.8][j]').replace('v<((j+1)*.2)','v<[.2,.4,.6,.8,1][j]');p.write_text(s)\nPY\nOPENBLAS_NUM_THREADS=1 python3 /workspace/banma_lambda_hit_rate_evaluation/evaluate.py > /workspace/banma_lambda_hit_rate_evaluation/progress.log 2>&1"
+title: "Make the replay self-contained and use exact declared decimal bin boundaries"
+status: succeeded
+started_at: 2026-11-08T04:41:46.874Z
+running_for_ms: 2994     
+---
+
+---
+exit_code: 0
+elapsed_ms: 2993
+ended_at: 2026-11-08T04:41:49.867Z
+---

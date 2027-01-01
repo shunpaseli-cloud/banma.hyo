@@ -1,0 +1,107 @@
+2027-01-01T19:28:32+09:00
+<cursor_untrusted_data_redacted source="TS">
+26:| C10 ≤3歳 生産牧場＋馬主 | 4 | 8 | 負け | 427 | 76.17 | 70.52 | 0.543 | 的中のみ改善（同数、回収率わずかに下） |
+30:| C14 雨帯ランプ | 5 | 8 | 片方 | 425 | 75.46 | 69.81 | 0.800 | 不採用 |
+54:| C10 | 362 | 98.40 |
+55:| C14 | 362 | 98.50 |
+62:- C10 と C14 は v4e に対して的中・回収率とも上、既存に対しては的中が同じで回収率が上。ただし選択期間では C10 が4票、C14 が5票で、どちらも2023年の既存基準では勝てていない（C14 は片方のみ）。参考期間は何度も見ているので、これで採用はしない。
+63:- 年別（既存比）: C10 は2024年 91→96、2025年 133→131、2026年 138→135。C14 は2024年 91→97、2025年 133→129、2026年 138→136。上がったのは2024年だけで、2025年と2026年は既存より的中が少ない。
+72:選択期間・拡大型・全体。v4e基準: 4位36.99、5位32.08、6位26.72、7位24.81、8位18.91、9位14.85、10位12.28。候補ごとの値は `rank4_10_by_pred_rank.csv` に、層別・移動窓・参考期間・既存基準と一緒に保存した。候補間の差は小さく、4位で最大でも C14・C15 の37.28 と C01 の35.99 の差にとどまる。
+89:- C10・C14: 参考期間で v4e より的中・回収率とも上。選択期間では届かず、年別では2024年だけ良い。影の記録で並べて見る候補。
+96:- C10 と C14 を、2027年の影の記録で本番予想と並べて追う（載せるかはユーザー判断）。
+====
+﻿candidate,protocol_expanding_base_hits,protocol_expanding_cand_hits,protocol_expanding_base_roi,protocol_expanding_cand_roi,protocol_expanding_base_ex3,protocol_expanding_cand_ex3,protocol_expanding_base_zero,protocol_expanding_cand_zero,protocol_rolling2y_base_hits,protocol_rolling2y_cand_hits,protocol_rolling2y_base_roi,protocol_rolling2y_cand_roi,protocol_rolling2y_base_ex3,protocol_rolling2y_cand_ex3,protocol_rolling2y_base_zero,protocol_rolling2y_cand_zero,protocol_votes,protocol_changed_votes,protocol_votes_2020_2022,protocol_y2023_both,protocol_y2023_any,protocol_pooled_ok,protocol_ex3_ok,protocol_hits_all,protocol_roi_all,all_v4e_expanding_base_hits,all_v4e_expanding_cand_hits,all_v4e_expanding_base_roi,all_v4e_expanding_cand_roi,all_v4e_expanding_base_ex3,all_v4e_expanding_cand_ex3,all_v4e_expanding_base_zero,all_v4e_expanding_cand_zero,all_v4e_rolling2y_base_hits,all_v4e_rolling2y_cand_hits,all_v4e_rolling2y_base_roi,all_v4e_rolling2y_cand_roi,all_v4e_rolling2y_base_ex3,all_v4e_rolling2y_cand_ex3,all_v4e_rolling2y_base_zero,all_v4e_rolling2y_cand_zero,all_v4e_votes,all_v4e_changed_votes,all_v4e_votes_2020_2022,all_v4e_y2023_both,all_v4e_y2023_any,all_v4e_pooled_ok,all_v4e_ex3_ok,all_v4e_hits_all,all_v4e_roi_all,all_existing_expanding_base_hits,all_existing_expanding_cand_hits,all_existing_expanding_base_roi,all_existing_expanding_cand_roi,all_existing_expanding_base_ex3,all_existing_expanding_cand_ex3,all_existing_expanding_base_zero,all_existing_expanding_cand_zero,all_existing_rolling2y_base_hits,all_existing_rolling2y_cand_hits,all_existing_rolling2y_base_roi,all_existing_rolling2y_cand_roi,all_existing_rolling2y_base_ex3,all_existing_rolling2y_cand_ex3,all_existing_rolling2y_base_zero,all_existing_rolling2y_cand_zero,all_existing_votes,all_existing_changed_votes,all_existing_votes_2020_2022,all_existing_y2023_both,all_existing_y2023_any,all_existing_pooled_ok,all_existing_ex3_ok,all_existing_hits_all,all_existing_roi_all,layer_guard_ok,p_roi,p_roi_holm,class,roi_only_flag
+C01,427,424,76.23,72.54,70.58,67.88,606,586,427,430,76.23,75.01,70.58,69.29,606,587,4,8,2,True,True,False,False,False,False,426,424,76.06,72.54,70.41,67.88,607,586,426,430,76.06,75.01,70.41,69.29,607,587,4,8,2,True,True,False,False,False,False,94,94,67.78,67.84,57.76,57.82,159,155,94,99,67.78,77.06,57.76,62.38,159,157,2,2,0,True,True,True,True,True,True,False,0.8796,1.0,不採用,False
+C02,427,423,76.23,72.52,70.58,67.85,606,587,427,428,76.23,74.65,70.58,68.92,606,587,4,8
+_race_out.pkl
+c15_prevday_substitute_breakdown.csv
+candidate_results.csv
+changed_races_by_vote.csv
+chosen_grid.csv
+detail_layer_moisture.csv
+rank4_10_by_pred_rank.csv
+report.md
+votes_by_split_year.csv
+====
+consensus_box_20270101:
+README.md
+agreement_overlap_breakdown.csv
+bootstrap_meeting_day.csv
+breakdown_year_half_moisture.csv
+evaluate.py
+judgement.csv
+preregistered_rules.json
+preregistered_rules.sha256
+preregistered_rules.time
+protected_after.sha256
+protected_before.sha256
+protected_before.time
+race_level_consensus.csv
+reference_2023H2.csv
+report.md
+summary_overall_layers.csv
+top3_contribution.csv
+
+payout_weighted_20270101:
+_diag_listwise.py
+_results.pkl
+_results_m6b.pkl
+_tables.md
+bootstrap_ci.csv
+bootstrap_m6b.csv
+make_tables.py
+meta.json
+meta_m6b.json
+preregistered.json
+preregistered.sha256
+preregistered_addendum_m6.md
+protected_after.sha256
+protected_before.sha256
+report.md
+run_m6b_lbfgs.py
+run_payout_weighted.py
+summary_all.csv
+summary_combined.csv
+summary_m6b.csv
+v4e_component_weighted
+
+payout_weighted_20270101/v4e_component_weighted:
+_results.pkl
+_tables.md
+bootstrap_ci.csv
+checks.json
+evaluate.py
+le3_cap.npz
+le3_components.py
+le3_none.npz
+le3_sqrt.npz
+log_le3_cap.txt
+log_le3_none.txt
+log_le3_sqrt.txt
+log_o4_cap.txt
+log_o4_none.txt
+log_o4_sqrt.txt
+make_tables.py
+o4_cap.npz
+o4_components.py
+o4_none.npz
+o4_sqrt.npz
+preregistered.sha256
+preregistered_addendum_component.md
+protected_after.sha256
+protected_before.sha256
+report.md
+summary_all.csv
+README.md
+README_v2.md
+README_v4.md
+logs
+outputs
+probe
+probe_v4
+raw
+scripts
+v4
+[kept] r
+[cells[1]]
+</cursor_untrusted_data_redacted>

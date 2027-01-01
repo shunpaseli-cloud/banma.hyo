@@ -1,0 +1,2 @@
+const C=(globalThis as any).C;
+for(const pat of ["preregistered_boot_o3o4.json","preregistered_mde.json","preregistered.json","preregistered_o_half.json"]){ let i=0; while((i=C.indexOf(pat,i))>=0){ const s=C.slice(i-250,i+250).replace(/\s+/g," "); if(/\d{1,2}:\d{2}|保存時刻|sha/.test(s)) console.log(pat,"--",s); i+=pat.length; } }

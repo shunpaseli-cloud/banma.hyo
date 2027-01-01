@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/anauma/chaos_lambda; wc -l dump_features.mjs; sed -n 1,60p dump_features.mjs | cut -c1-260; ls /workspace/banma-hyo-recover-main/frontend/public/prediction-history | head -5; ls /workspace/banma-hyo-recover-main/frontend/public/prediction-history | wc -l; ls /workspace/banma-hyo-recover-main/frontend/src/data/past | head -5; ls /workspace/banma-hyo-recover-main/frontend/src/data/past | wc -l`});
+console.log(r.stdout.slice(0,9000));

@@ -1,0 +1,26 @@
+---
+pid: 474917
+cwd: "/workspace/banma_moisture_night_20261214/ghp"
+command: "cd /workspace/banma_moisture_night_20261214/ghp && git diff --name-only b11ef9b e377cb6; git show e377cb6:moisture_prediction_log.json | sha256sum; sleep 20; for u in https://shunpaseli-cloud.github.io/banma.hyo/moisture_prediction_log.json; do curl -sL -o /tmp/live_moist_1214.json -w \"%{http_code}\\n\" \"$u?nocache=$(date +%s)\"; sha256sum /tmp/live_moist_1214.json; done; git fetch -q origin main; for f in learned_model.json learned_model_y_signals_p9.json learned_model_rain.json; do echo main $f $(git show origin/main:frontend/src/data/$f | sha256sum | cut -c1-16); done; git ls-tree -r --name-only origin/gh-pages | rg learned_model\\.json | head -3"
+status: succeeded
+started_at: 2026-12-14T12:57:47.253Z
+running_for_ms: 554594   
+---
+moisture_prediction_log.json
+39f248d7f3fb61ed0b9b27bf2091a9e44a720b9858cd17b60544a5253964e1cf  -
+200
+96595b943cef2e546d82557cfcc75e24b7b90ee17cfb52eee49232ff876c9f4d  /tmp/live_moist_1214.json
+error: RPC failed; curl 56 GnuTLS recv error (-9): Error decoding the received TLS packet.
+error: 5 bytes of body are still expected
+fetch-pack: unexpected disconnect while reading sideband packet
+fatal: early EOF
+fatal: fetch-pack: invalid index-pack output
+main learned_model.json e657cd397eccf5ca
+main learned_model_y_signals_p9.json 5194e13b06009d75
+main learned_model_rain.json 470165d1cbf0e1b4
+
+---
+exit_code: 0
+elapsed_ms: 554594
+ended_at: 2026-12-14T13:07:01.847Z
+---

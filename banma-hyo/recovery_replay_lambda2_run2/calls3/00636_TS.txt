@@ -1,0 +1,9 @@
+const M=(globalThis as any).M, P=(globalThis as any).P;
+const pos=P.map((x:any)=>x[0]);
+const G:any={};
+for(let j=0;j<P.length;j++){ const a=pos[j], b=pos[j+1]??1e9; const msgs:any[]=[];
+ for(const m of M){ if(m.position<=a||m.position>=b) continue; for(const c of m.content||[]){ if(c.type==="tool_use"&&(c.name==="SendToAgent"||c.name==="SendToUser")) msgs.push([m.position,c.name,c.input.message||c.input.content]); if(m.role==="user"&&c.type==="text"&&c.text.includes("ラムダ:")) msgs.push([m.position,"FromLambda",c.text.slice(c.text.indexOf("ラムダ:"), c.text.indexOf("If it needs an action")>0?c.text.indexOf("If it needs an action"):undefined)]); } }
+ G[a]={desc:P[j][1],brief:P[j][2],msgs}; }
+(globalThis as any).G=G;
+for(const a of [482,499,516,533,555,571,582]) console.log(a, G[a].msgs.map((m:any)=>m[0]+m[1]+":"+m[2].length).join(" "));
+// Lambda message preceding each brief too

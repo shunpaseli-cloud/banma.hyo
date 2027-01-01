@@ -1,0 +1,39 @@
+---
+pid: 452052
+cwd: "/workspace/banma_results_20261214_publish/raw"
+command: "cd /workspace/banma_results_20261214_publish/raw; for i in $(seq 1 25); do c=$(curl -s -m 20 -o /dev/null -w \"%{http_code}\" https://banei-keiba.or.jp/data/shpdf/000000/17/0000001795/res2.pdf); echo $(date +%T) $c; [ \"$c\" = 200 ] && break; sleep 30; done"
+status: succeeded
+started_at: 2026-12-14T11:14:53.137Z
+running_for_ms: 783427   
+---
+20:14:54 302
+20:15:25 302
+20:15:56 302
+20:16:28 302
+20:16:59 302
+20:17:31 302
+20:18:02 302
+20:18:33 302
+20:19:04 302
+20:19:35 302
+20:20:07 302
+20:20:39 302
+20:21:10 302
+20:21:41 302
+20:22:13 302
+20:22:44 302
+20:23:16 302
+20:23:47 302
+20:24:19 302
+20:24:50 302
+20:25:21 302
+20:25:52 302
+20:26:23 302
+20:26:55 302
+20:27:26 302
+
+---
+exit_code: 0
+elapsed_ms: 783427
+ended_at: 2026-12-14T11:27:56.564Z
+---

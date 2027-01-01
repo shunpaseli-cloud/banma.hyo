@@ -1,0 +1,11 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma-hyo/data_dig_lambda2; python3 - <<'E'
+import pandas as pd, glob
+b=pd.read_csv('outputs/b_runner_prerace_attrs_2019_2026_v2.csv',usecols=['rid','date','umaban','pre_career_starts'])
+for p in ['/workspace/banma_band_winner_profiles/prevday_v2/kit/races.csv']+glob.glob('/workspace/banma_confidence_backtest_2023_2026/*race*.csv')[:5]:
+    try:
+        k=pd.read_csv(p); col=[c for c in k.columns if c in('rid','race_id')][0]; s=set(k[col])
+        bb=b[b.rid.isin(s)]; print(p,len(s),'rows',len(bb),'races',bb.rid.nunique(), k.columns.tolist()[:12])
+    except Exception as e: print(p,e)
+E`});
+console.log(r.stdout, r.stderr.slice(0,500));

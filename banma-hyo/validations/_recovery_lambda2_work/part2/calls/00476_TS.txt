@@ -1,0 +1,15 @@
+import { writeFile } from "bot/box";
+import { stringify } from "lib/csv";
+const want:[string,string[]][]=[["C10",["全体","≤3歳"]],["C14",["全体","雨1.8-2.9"]],["合議BOX R1",["雨1.8-2.9","全体"]],["合議BOX R2",["雨1.8-2.9"]],["O3",["全体","≥4歳平場"]],["O4",["全体","≥4歳平場"]],
+ ["配当重み ≥4歳平場 sqrt",["≥4歳平場","全体"]],["配当重み ≥4歳平場 上限付き",["≥4歳平場"]],["M2（重賞込み）",["全体"]],["M2flat",["≥4歳平場"]],["P5",["全体","≥4歳平場"]],["Y1",["全体","≤3歳"]],["D090",["全体"]],["A093",["全体"]],["B重0.90",["全体"]]];
+const judge=(d:number,m:number)=>{ if(!(m>0)) return ["—","差なし（MDE算出不可）"]; const r=d/m; const a=Math.abs(r); const v= a>=1? (r>0?"検出可能":"悪化を検出") : a>=0.70? (r>0?"境界（有意・MDE未満）":"悪化（有意・MDE未満）") : "偶然の範囲"; return [r.toFixed(2),v];};
+const rows:any[]=[];
+for(const [c,sls] of want) for(const sl of sls) for(const p of ["2021〜2023年","2024〜2026年"]){
+  const x=EE.find((e:any)=>e.candidate===c&&e.slice===sl&&e.period===p); if(!x) continue;
+  const [rh,vh]=judge(+x.d_hits,+x.mde_hits); const [rr,vr]=judge(+x.d_roi,+x.mde_roi);
+  rows.push({candidate:c,src:x.src,base:x.base,slice:sl,period:(c.startsWith("合議")&&p==="2021〜2023年")?"2023年後半のみ":p,races:x.races,changed_pct:unk.has(c)?"不明":(+x.changed_frac*100).toFixed(1),
+    hits:`${x.hits_cand} vs ${x.hits_base}`,d_hits:+x.d_hits,mde_hits:+x.mde_hits,ratio_hits:rh,judge_hits:vh,roi:`${x.roi_cand} vs ${x.roi_base}`,d_roi:+(+x.d_roi).toFixed(2),mde_roi:+x.mde_roi,ratio_roi:rr,judge_roi:vr});
+}
+await writeFile({path:N+"/mde_positions.csv",contents:"\ufeff"+stringify([Object.keys(rows[0]),...rows.map(r=>Object.values(r).map(String))])});
+var POS=rows;
+for(const r of rows) console.log(r.candidate,r.slice,r.period,r.changed_pct,r.hits,r.d_hits,r.mde_hits,r.ratio_hits,r.judge_hits,"|",r.roi,r.d_roi,r.mde_roi,r.ratio_roi,r.judge_roi);

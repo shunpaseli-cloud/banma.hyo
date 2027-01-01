@@ -1,0 +1,40 @@
+<cursor_untrusted_data_redacted source="TS">
+ls: cannot access 'shadow_records/settle': No such file or directory
+== missing daily
+{"date": "2027-01-02", "mode": "dryrun", "layer_hybrid_p4": {"status": "skipped", "reason": "rebuild_daily_missing", "log": "/home/workdir/banma-hyo/ops/runs/layer_hybrid_p4/skip_20270102.jsonl", "expected": "/nonexistent_share/daily_20270102/box.csv"}}
+rc=0
+== full default
+{"date": "2027-01-02", "mode": "dryrun", "rain_slow_4box": {"status": "saved", "dir": "/home/workdir/banma-hyo/shadow_records/_dryrun/layer_hybrid_p4_20270101/full/rain_slow_4box/20270102", "races": 12, "skipped_after_start": []}, "h2_penalty_s050": {"status": "saved", "dir": "/home/workdir/banma-hyo/shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_penalty_s050/20270102", "races": 12, "skipped_after_start": [], "changed_races": 1, "not_reproduced": 0}, "h2_penalty_s025": {"status": "saved", "dir": "/home/workdir/banma-hyo/shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_penalty_s025/20270102", "races": 12, "skipped_after_start": [], "changed_races": 0, "not_reproduced": 0}, "h2_lam1_s050": {"status": "saved", "dir": "/home/workdir/banma-hyo/shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_lam1_s050/20270102", "races": 12, "skipped_after_start": [], "changed_races": 1, "not_reproduced": 0}, "layer_hybrid_p4": {"status": "saved", "dir": "/home/workdir/banma-hyo/shadow_records/_dryrun/layer_hybrid_p4_20270101/full/layer_hybrid_p4/20270102", "races": 12, "skipped_after_start": [], "p4_races": 8, "changed_races": 6, "layer_disagree": 1}}
+rc=0
+== rerun
+{"date": "2027-01-02", "mode": "dryrun", "rain_slow_4box": {"status": "already_saved", "dir": "/home/workdir/banma-hyo/shadow_records/_dryrun/layer_hybrid_p4_20270101/full/rain_slow_4box/20270102"}, "h2_penalty_s050": {"status": "already_saved", "dir": "/home/workdir/banma-hyo/shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_penalty_s050/20270102"}, "h2_penalty_s025": {"status": "already_saved", "dir": "/home/workdir/banma-hyo/shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_penalty_s025/20270102"}, "h2_lam1_s050": {"status": "already_saved", "dir": "/home/workdir/banma-hyo/shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_lam1_s050/20270102"}, "layer_hybrid_p4": {"status": "already_saved", "dir": "/home/workdir/banma-hyo/shadow_records/_dryrun/layer_hybrid_p4_20270101/full/layer_hybrid_p4/20270102"}}
+rc=0
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_lam1_s050/20270102/boxes.csv
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_lam1_s050/20270102/boxes.json
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_lam1_s050/20270102/horses.csv
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_lam1_s050/20270102/manifest.json
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_lam1_s050/20270102/races.csv
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_penalty_s025/20270102/boxes.csv
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_penalty_s025/20270102/boxes.json
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_penalty_s025/20270102/horses.csv
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_penalty_s025/20270102/manifest.json
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_penalty_s025/20270102/races.csv
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_penalty_s050/20270102/boxes.csv
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_penalty_s050/20270102/boxes.json
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_penalty_s050/20270102/horses.csv
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_penalty_s050/20270102/manifest.json
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/h2_penalty_s050/20270102/races.csv
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/layer_hybrid_p4/20270102/boxes.csv
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/layer_hybrid_p4/20270102/manifest.json
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/layer_hybrid_p4/20270102/races.csv
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/rain_slow_4box/20270102/card.json
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/rain_slow_4box/20270102/extra_results.csv
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/rain_slow_4box/20270102/manifest.json
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/rain_slow_4box/20270102/moisture.json
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/rain_slow_4box/20270102/races.csv
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/rain_slow_4box/20270102/rule_output.csv
+shadow_records/_dryrun/layer_hybrid_p4_20270101/full/rain_slow_4box/20270102/scores.csv
+{"logged_at": "2027-01-01T16:07:49+09:00", "date": "2027-01-02", "mode": "dryrun", "kind": "layer_hybrid_p4", "status": "skipped", "reason": "rebuild_daily_missing", "out_root": "/home/workdir/banma-hyo/shadow_records/_dryrun/layer_hybrid_p4_20270101/missing_daily", "prod_dir": "/home/workdir/banma-hyo/shadow_records/_dryrun/live_test_20270101/prod/20270102", "expected": "/nonexistent_share/daily_20270102/box.csv"}
+[kept] r
+[cells[12]]
+</cursor_untrusted_data_redacted>

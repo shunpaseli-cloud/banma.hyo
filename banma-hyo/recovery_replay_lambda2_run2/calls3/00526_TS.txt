@@ -1,0 +1,14 @@
+import { writeFile, shell } from "bot/box";
+await writeFile({path:W+"/t10.py",contents:`import pickle, numpy as np, sys, json, urllib.request
+bx=pickle.load(open('/workspace/banma_seasonal_why_20261214/outputs/o_boxes.pkl','rb'))
+print(type(bx), list(bx)[:10]); p=bx['PROD']; print({k:(getattr(v,'shape',None), type(v).__name__) for k,v in p.items()})
+M=json.load(open('/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101/morning_moisture_by_race.json')); print(type(M), list(M)[:3] if isinstance(M,dict) else M[:2]); k=list(M)[0] if isinstance(M,dict) else None; print(M[k] if k else '')
+u='https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.917397&longitude=143.1454&hourly=precipitation_previous_day1&timezone=Asia%2FTokyo&start_date=2026-12-13&end_date=2026-12-13'
+try:
+  j=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'banma-hyo-band-prevday'}),timeout=30)); print('P0 1213', round(sum(v for v in j['hourly']['precipitation_previous_day1'] if v is not None),4), j.get('utc_offset_seconds'))
+except Exception as e: print('fetch fail', e)
+B=json.load(open('/workspace/banma_results_20261228_publish/repo/frontend/src/data/band_prevday.json'))['days']
+for d,v in B.items(): print(d, {k:v.get(k) for k in ('L','P0_mm','yhat','formula','band')} if isinstance(v,dict) else v)
+`});
+const r=await shell({command:`cd ${W}; python3 t10.py 2>&1 | tail -20`});
+console.log(r.stdout.slice(0,5000));

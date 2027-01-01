@@ -1,0 +1,30 @@
+---
+pid: 1277743
+cwd: "/home/workdir/banma-hyo/validations/payout_weighted_20270101/v4e_component_weighted"
+command: "cd /home/workdir/banma-hyo/validations/payout_weighted_20270101/v4e_component_weighted && for p in $(pgrep -f le3_components.py); do tail --pid=$p -f /dev/null; done; cat log_le3_*.txt; tail -n3 log_o4_*.txt"
+status: succeeded
+started_at: 2027-01-01T09:48:34.707Z
+running_for_ms: 1504186  
+---
+cap done 1515.1
+v4d_y_base との最大差(2021+) 4.440892098500626e-16 nan不一致 0
+none done 1549.8
+sqrt done 1530.7
+==> log_o4_cap.txt <==
+v5mb done 55.8
+a22 done 166.3
+
+==> log_o4_none.txt <==
+v5mb done 52.6
+a22 done 173.0
+v4e score_o との最大差 0.0 比較行 39358
+
+==> log_o4_sqrt.txt <==
+v5mb done 56.3
+a22 done 168.9
+
+---
+exit_code: 0
+elapsed_ms: 1504186
+ended_at: 2027-01-01T10:13:38.893Z
+---

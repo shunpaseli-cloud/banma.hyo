@@ -1,0 +1,20 @@
+2027-01-01T17:01:03+09:00
+<cursor_untrusted_data_redacted source="TS">
+/workspace/banma_third_horse/scripts/01_build_horse_rows.py
+20:GRADED = "/workspace/banma_age4_graded_analysis/graded_walkforward_predictions.csv"
+82:        if r["model_fitted"] != "True" or not r["p_top3_model"]:
+86:        p = min(max(float(r["p_top3_model"]), 1e-6), 1 - 1e-6)
+120:            if layer == "O_graded" and g["src"] == "graded5_recon":
+140:        srange = smax - smin if smax != smin else float("nan")
+93:def z(v):
+94-    v=np.asarray(v,float); ok=np.isfinite(v)
+95-    if ok.sum()<2: return np.zeros_like(v)
+96-    sd=v[ok].std(); return np.where(ok,(v-v[ok].mean())/sd,0.0) if sd>0 else np.zeros_like(v)
+97-# ---- BOX ----
+68:S=S.merge(F[['rid','umaban','key','age','class_up']],on=['rid','umaban'],how='left')
+162:HS=S2.drop(columns=['age']).merge(F[['rid','umaban','age','sex_male','sex_gelding','sled_weight','jockey','body_weight']],on=['rid','umaban'],how='left')
+164:HS=HS.rename(columns={'rid':'race_id','body_weight':'body_weight_used'}); HS['score']=HS.score_v3
+166:cols=['race_id','date','layer','umaban','name','age','sex','sled_weight','jockey','weight_reduction','score','pred_rank','in_box','body_weight_used','body_weight_source','prev_bw_race_id']
+[kept] r
+[cells[22]]
+</cursor_untrusted_data_redacted>

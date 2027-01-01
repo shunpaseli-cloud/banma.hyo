@@ -1,0 +1,290 @@
+total 16
+drwxr-xr-x  4 box box 4096 Dec 27 21:33 .
+drwxr-xr-x  3 box box 4096 Dec 27 04:31 ..
+drwxr-xr-x  3 box box 4096 Dec 27 21:33 frontend
+drwxr-xr-x 38 box box 4096 Dec 28 19:50 validations
+=== GIT LOG ===
+=== MODEL META ===
+/home/workdir/banma-hyo/validations/age3_gate2_prod_20261228/repo/frontend/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/age3_gate2_prod_20261228/repo/frontend/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/age3_gate2_prod_20261228/repo/frontend/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/age3_gate2_prod_20261228/repo/frontend/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/age3_gate2_prod_20261228/repo/frontend/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/age3_gate2_prod_20261228/repo/frontend/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/feature29_leak_audit_20261227/work_copy/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/feature29_leak_audit_20261227/work_copy/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/feature29_leak_audit_20261227/work_copy/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/feature29_leak_audit_20261227/work_copy/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/feature29_leak_audit_20261227/work_copy/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/feature29_leak_audit_20261227/work_copy/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/repo/frontend/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/repo/frontend/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/repo/frontend/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/repo/frontend/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/repo/frontend/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/repo/frontend/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/snap_ro/frontend/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/snap_ro/frontend/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/snap_ro/frontend/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/snap_ro/frontend/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/snap_ro/frontend/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/snap_ro/frontend/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/pipeline_deploy_20261228/before_src/frontend/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/pipeline_deploy_20261228/before_src/frontend/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/pipeline_deploy_20261228/before_src/frontend/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/pipeline_deploy_20261228/before_src/frontend/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/pipeline_deploy_20261228/before_src/frontend/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/pipeline_deploy_20261228/before_src/frontend/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/pipeline_deploy_20261228/repo/frontend/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/pipeline_deploy_20261228/repo/frontend/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/pipeline_deploy_20261228/repo/frontend/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/pipeline_deploy_20261228/repo/frontend/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/pipeline_deploy_20261228/repo/frontend/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/pipeline_deploy_20261228/repo/frontend/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/after_y_only/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/after_y_only/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/after_y_only/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/after_y_only/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/after_y_only/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/after_y_only/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/before/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/before/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/before/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/before/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/before/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/before/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/before_audit/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/before_audit/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/before_audit/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/before_audit/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/before_audit/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/before_audit/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/jockey_only/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/jockey_only/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/jockey_only/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/jockey_only/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/jockey_only/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/jockey_only/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/weight_only/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/weight_only/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/weight_only/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/weight_only/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/weight_only/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/_variants/weight_only/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/before_frontend/frontend/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/before_frontend/frontend/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/before_frontend/frontend/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/before_frontend/frontend/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/before_frontend/frontend/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/before_frontend/frontend/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/repo/frontend/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/repo/frontend/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/repo/frontend/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/repo/frontend/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/repo/frontend/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/repo/frontend/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/pred_20261228_draft/work/frontend/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/pred_20261228_draft/work/frontend/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/pred_20261228_draft/work/frontend/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/pred_20261228_draft/work/frontend/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/pred_20261228_draft/work/frontend/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/pred_20261228_draft/work/frontend/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/baseline_wt/frontend/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/baseline_wt/frontend/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/baseline_wt/frontend/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/baseline_wt/frontend/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/baseline_wt/frontend/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/baseline_wt/frontend/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/repo/frontend/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/repo/frontend/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/repo/frontend/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/repo/frontend/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/repo/frontend/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/repo/frontend/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+/home/workdir/banma-hyo/validations/proposal1_prod_20261227/repo/frontend/src/data/learned_model.json n_feats= 29 meta_keys= ['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+   version : 1
+   trained_at : 2026-11-06T09:52:09.178Z
+/home/workdir/banma-hyo/validations/proposal1_prod_20261227/repo/frontend/src/data/learned_model_age4_elo.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'features', 'mu', 'sd', 'beta', 'elo_cols', 'train_before', 'n_train_races', 'frozen', 'elo_definition', 'source', 'validation', 'popularity_odds']
+   version : age4-elo-r5-v1
+/home/workdir/banma-hyo/validations/proposal1_prod_20261227/repo/frontend/src/data/learned_model_age4_elo_h50.json n_feats= 19 meta_keys= ['version', 'kind', 'effective_from_race_date', 'base_model', 'features', 'mu', 'sd', 'elo_cols', 'season_rule', 'season_models', 'train_before', 'train_last_race_date', 'n_train_races', 'training', 'unchanged']
+   version : age4-elo-r5-h50-v1
+/home/workdir/banma-hyo/validations/proposal1_prod_20261227/repo/frontend/src/data/learned_model_rain.json n_feats= 29 meta_keys= ['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+   version : 1
+   trained_at : 2026-11-06T09:52:16.282Z
+/home/workdir/banma-hyo/validations/proposal1_prod_20261227/repo/frontend/src/data/learned_model_y_signals.json n_feats= 36 meta_keys= ['version', 'kind', 'method', 'lambda', 'ridge', 'moisture_threshold', 'streak_penalty_k', 'warmup_days', 'features', 'features29', 'extra_features', 'trained_at_asia_tokyo', 'last_result_date', 'effective_from_race_date', 'applies_to']
+   version : 1
+/home/workdir/banma-hyo/validations/proposal1_prod_20261227/repo/frontend/src/data/learned_model_y_signals_p9.json n_feats= 36 meta_keys= ['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds']
+   version : y-signals-p9-v1
+=== VALIDATIONS ===
+total 144
+drwxr-xr-x 3 box box 4096 Dec 28 19:53 moisture_planC_deep_dive_20261228
+drwxr-xr-x 3 box box 4096 Dec 28 19:51 moisture_planB_deep_dive_20261228
+drwxr-xr-x 3 box box 4096 Dec 28 19:50 age3_gate2_prod_20261228
+drwxr-xr-x 2 box box 4096 Dec 28 19:48 zero_base_raw_features_20261228
+drwxr-xr-x 2 box box 4096 Dec 28 19:45 miss_deep_dive_20261228
+drwxr-xr-x 3 box box 4096 Dec 28 19:13 moisture_01pct_bands_20261228
+drwxr-xr-x 2 box box 4096 Dec 28 19:01 comeback_horse_factors_20261228
+drwxr-xr-x 2 box box 4096 Dec 28 18:32 two_hit_near_miss_20261228
+drwxr-xr-x 2 box box 4096 Dec 28 18:22 one_hit_vs_zero_hit_20261228
+drwxr-xr-x 2 box box 4096 Dec 28 13:05 jockey_and_sled_affinity_20261228
+drwxr-xr-x 4 box box 4096 Dec 28 13:01 results_page_m31_fix_20261228
+drwxr-xr-x 3 box box 4096 Dec 28 12:56 continuous_moisture_feature_20261228
+drwxr-xr-x 5 box box 4096 Dec 28 12:50 m31_prod_deploy_20261228
+drwxr-xr-x 2 box box 4096 Dec 28 12:44 recalc_20261228_m31
+drwxr-xr-x 3 box box 4096 Dec 28 12:35 body_sled_and_bw_alt_20261228
+drwxr-xr-x 3 box box 4096 Dec 28 12:24 feature29_weight_opt_20261228
+drwxr-xr-x 6 box box 4096 Dec 28 11:59 prev_weight_prod_deploy_20261228
+drwxr-xr-x 2 box box 4096 Dec 28 11:55 moist_x_body_ablation_20261228
+drwxr-xr-x 2 box box 4096 Dec 28 10:35 gap_2vs5_decomposition_20261228
+drwxr-xr-x 2 box box 4096 Dec 28 10:33 horse_moisture_band_20261228
+drwxr-xr-x 2 box box 4096 Dec 28 09:07 retrain_prevweight_jockey_20261228
+drwxr-xr-x 8 box box 4096 Dec 28 05:50 pipeline_deploy_20261228
+drwxr-xr-x 9 box box 4096 Dec 28 04:52 pipeline_fix_weight_jockey_20261228
+drwxr-xr-x 3 box box 4096 Dec 27 22:03 feature29_importance_20261227
+drwxr-xr-x 3 box box 4096 Dec 27 21:56 feature29_leak_audit_20261227
+drwxr-xr-x 2 box box 4096 Dec 27 21:54 extra_3checks_20261227
+drwxr-xr-x 2 box box 4096 Dec 27 21:42 zero_hit_deep_dive_20261227
+drwxr-xr-x 2 box box 4096 Dec 27 21:40 prev_finish_exclude_filter_20261227
+drwxr-xr-x 4 box box 4096 Dec 27 21:38 proposal1_prod_20261227

@@ -1,0 +1,31 @@
+
+> banma-hyo-frontend@0.1.0 prebuild
+> node scripts/sync_comment_style.mjs
+
+Comment metadata synced; predictive payload unchanged: 47e29f8011c9bdacff680905667ba567f0ee240d12eabf2935e049f6498514d8
+
+> banma-hyo-frontend@0.1.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 143 modules transformed.
+
+<--- Last few GCs --->
+
+[31364:0x25875000]    20896 ms: Mark-Compact 2064.4 (2072.7) -> 2064.0 (2074.5) MB, pooled: 0 MB, 1588.83 / 0.00 ms  (average mu = 0.283, current mu = 0.032) allocation failure; scavenge might not succeed
+
+FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x93a9b0  [/usr/local/lib/nodejs/node]
+ 2: 0x75e586 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/usr/local/lib/nodejs/node]
+ 3: 0xc9b860  [/usr/local/lib/nodejs/node]
+ 4: 0xc9b94f  [/usr/local/lib/nodejs/node]
+ 5: 0xf3fb65  [/usr/local/lib/nodejs/node]
+ 6: 0xf50cbc  [/usr/local/lib/nodejs/node]
+ 7: 0xf26a43  [/usr/local/lib/nodejs/node]
+ 8: 0xefc550  [/usr/local/lib/nodejs/node]
+ 9: 0x13f46e8  [/usr/local/lib/nodejs/node]
+10: 0x7f835be769b6 
+Aborted

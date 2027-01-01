@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`grep -n "'--'" /workspace/banma-hyo/data_dig_lambda2/build_w1_recovery.py; ls /workspace/banma-hyo/data_dig_lambda2/raw_jma10min | wc -l; tail -1 /workspace/banma-hyo/data_dig_lambda2/jma_fetch.log; ps aux|grep fetch_jma|grep -v grep|wc -l`});
+console.log(r.stdout);

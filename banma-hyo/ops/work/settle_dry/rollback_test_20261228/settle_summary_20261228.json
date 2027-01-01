@@ -1,0 +1,112 @@
+{
+ "date": "2026-12-28",
+ "fetch": {
+  "refund": "cached",
+  "1": "cached",
+  "2": "cached",
+  "3": "cached",
+  "4": "cached",
+  "5": "cached",
+  "6": "cached",
+  "7": "cached",
+  "8": "cached",
+  "9": "cached",
+  "10": "cached",
+  "11": "cached",
+  "12": "cached"
+ },
+ "final": 12,
+ "issues": {},
+ "systems": [
+  "prod_published",
+  "prod_app",
+  "shadow_current_prod"
+ ],
+ "table": {
+  "prod_published": {
+   "all": {
+    "races": 12,
+    "hits": 1,
+    "stake": 7200,
+    "return": 4930,
+    "roi_pct": 68.5
+   },
+   "≤3歳": {
+    "races": 7,
+    "hits": 1,
+    "stake": 4200,
+    "return": 4930,
+    "roi_pct": 117.4
+   },
+   "≥4歳平場": {
+    "races": 5,
+    "hits": 0,
+    "stake": 3000,
+    "return": 0,
+    "roi_pct": 0.0
+   }
+  },
+  "prod_app": {
+   "all": {
+    "races": 12,
+    "hits": 1,
+    "stake": 7200,
+    "return": 4930,
+    "roi_pct": 68.5
+   },
+   "≤3歳": {
+    "races": 7,
+    "hits": 1,
+    "stake": 4200,
+    "return": 4930,
+    "roi_pct": 117.4
+   },
+   "≥4歳平場": {
+    "races": 5,
+    "hits": 0,
+    "stake": 3000,
+    "return": 0,
+    "roi_pct": 0.0
+   }
+  },
+  "shadow_current_prod": {
+   "all": {
+    "races": 12,
+    "hits": 1,
+    "stake": 7200,
+    "return": 4930,
+    "roi_pct": 68.5
+   },
+   "≤3歳": {
+    "races": 7,
+    "hits": 1,
+    "stake": 4200,
+    "return": 4930,
+    "roi_pct": 117.4
+   },
+   "≥4歳平場": {
+    "races": 5,
+    "hits": 0,
+    "stake": 3000,
+    "return": 0,
+    "roi_pct": 0.0
+   }
+  }
+ },
+ "rollback": {
+  "start_date": "2026-12-28",
+  "races": 12,
+  "changed_races": 0,
+  "prod": {
+   "hits": 1,
+   "return": 4930
+  },
+  "shadow_current_prod": {
+   "hits": 1,
+   "return": 4930
+  },
+  "rollback": false
+ },
+ "share_results": "settle_dry/rollback_test_20261228/share_from_lambda/daily_20261228/results.csv",
+ "dry_run": true
+}

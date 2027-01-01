@@ -1,0 +1,24 @@
+2027-01-01T11:35:31+09:00
+<cursor_untrusted_data_redacted source="TS">
+status values {'finished': 127033, 'other': 1360, nan: 1266, 'did_not_finish': 335, 'disqualified': 96, 'dnf': 18}
+baseline rows 65068 pedigree matched 1.0
+           own_n     sire_n  damsire_n      sib_n  sireband_n    sire_t3   sire_win  damsire_t3     sib_t3  sire_band
+count  65068.000  65068.000  65068.000  65068.000   65068.000  65068.000  65068.000   65068.000  65068.000  65068.000
+mean      53.048   1570.290    900.604     87.130     699.583      0.010      0.005       0.008      0.003     -0.000
+std       45.459   1730.286   1125.567    103.192     788.385      0.037      0.020       0.039      0.057      0.022
+min        0.000      0.000      0.000      0.000       0.000     -0.151     -0.078      -0.199     -0.178     -0.184
+25%       15.000    307.000    231.000      2.000     133.000     -0.006     -0.006      -0.013     -0.027     -0.012
+50%       40.000   1004.000    546.000     50.000     434.000      0.014      0.006       0.011      0.000      0.000
+75%       82.000   2077.000   1066.000    132.000     925.000      0.028      0.016       0.029      0.029      0.011
+max      224.000   8316.000   6514.000    587.000    4120.000      0.223      0.175       0.168      0.383      0.155
+Traceback (most recent call last):
+  File "/home/workdir/banma-hyo/validations/pedigree_20270101_lambda2/build_pedigree_features.py", line 97, in <module>
+    T2['t3']=(pd.to_numeric(T2.finish,errors='coerce')<=3)
+                            ^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/generic.py", line 6194, in __getattr__
+    return object.__getattribute__(self, name)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AttributeError: 'DataFrame' object has no attribute 'finish'. Did you mean: 'finish_x'?
+[kept] build, r2
+[cells[1]]
+</cursor_untrusted_data_redacted>

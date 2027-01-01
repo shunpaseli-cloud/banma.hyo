@@ -1,0 +1,35 @@
+---
+pid: 169680
+cwd: "/workspace/banma-confidence-dates/frontend"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tests/render-resolved.mjs');s=p.read_text().replace(\"resolve(html)\",\"resolve(html.replace(/<!--[\\\\s\\\\S]*?-->/g,''))\");p.write_text(s)\np=Path('src/App.jsx');s=p.read_text().replace('ばんえい競馬 出走表と予想スコア','ばんえい競馬 出走表・推奨・公式結果');p.write_text(s)\np=Path('src/components/RaceCard.jsx');s=p.read_text();s=s.replace('<Disclosure label=\"出走馬を見る\">{participants}</Disclosure>','<Disclosure label=\"出走馬・馬場情報を見る\"><p className=\"meta\">{race.entries.length}頭 · {race.track_moisture!=null?`馬場水分 ${race.track_moisture}%`:race.track_moisture_est!=null?`予報による推定水分 ${race.track_moisture_est}%`:\"馬場水分未取得\"}</p>{participants}</Disclosure>');p.write_text(s)\np=Path('src/components/Disclosure.jsx');p.write_text('''import { useState } from 'react'\nexport function syncDisclosure(event,setOpen) {\n  // Ignore toggle events from a nested disclosure.\n  if(event.target===event.currentTarget)setOpen(event.currentTarget.open)\n}\nexport default function Disclosure({label,children,className='',initialOpen=false}) {\n  const [open,setOpen]=useState(initialOpen)\n  return <details className={`disclosure ${className}`} open={open} onToggle={event=>syncDisclosure(event,setOpen)}>\n    <summary>{label}</summary>\n    {open&&<div className=\"disclosure-body\">{children}</div>}\n  </details>\n}\n''')\nPY\nnpm test"
+title: "Retain field/moisture information on demand and validate resolved lazy-route SSR output"
+status: failed   
+started_at: 2026-11-07T21:07:01.538Z
+running_for_ms: 2261     
+---
+
+> banma-hyo-frontend@0.1.0 test
+> node tests/confidence-date.mjs && node tests/race-results.mjs && node tests/confidence-results.mjs && node tests/official-finishes.mjs && python3 -m unittest discover -s tests -p test_moisture_log.py
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: App forwards selected date 2026-11-07
+    at file:///workspace/banma-confidence-dates/frontend/tests/confidence-date.mjs:44:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+
+---
+exit_code: 1
+elapsed_ms: 2261
+ended_at: 2026-11-07T21:07:03.799Z
+---

@@ -1,0 +1,56 @@
+---
+pid: 487042
+cwd: "/home/workdir/banma-hyo/validations/moisture_planC_deep_dive_20261228"
+command: "cd /home/workdir/banma-hyo/validations/moisture_planC_deep_dive_20261228 && python3 - <<'EOF' > /tmp/chk.txt 2>&1; cat /tmp/chk.txt\nimport sys; sys.path.insert(0,'.')\nfrom common import *\nprint(pd.Series(RUSED).value_counts())\nrows=[]\nfor b in range(NB):\n    xs=[x for x in R if x['bin']==b]\n    if not xs: continue\n    dn=sum(np.max(np.abs(x['raw']-x['sn']))<1e-9 for x in xs)\n    dr=sum(np.max(np.abs(x['raw']-x['sr']))<1e-9 for x in xs)\n    rows.append((BINV[b], len(xs), dn, dr, dict(pd.Series([x['used'] for x in xs]).value_counts())))\nfor r_ in rows: print(r_)\nEOF"
+title: "Check base model usage per moisture bin"
+status: succeeded
+started_at: 2026-12-28T10:39:19.367Z
+running_for_ms: 333571   
+---
+n     2018
+r     1606
+hi     171
+Name: count, dtype: int64
+(np.float64(0.4), 12, np.int64(12), np.int64(0), {'n': np.int64(12)})
+(np.float64(0.5), 43, np.int64(43), np.int64(0), {'n': np.int64(43)})
+(np.float64(0.6), 74, np.int64(74), np.int64(0), {'n': np.int64(74)})
+(np.float64(0.7), 80, np.int64(80), np.int64(0), {'n': np.int64(80)})
+(np.float64(0.8), 96, np.int64(96), np.int64(0), {'n': np.int64(96)})
+(np.float64(0.9), 117, np.int64(117), np.int64(0), {'n': np.int64(117)})
+(np.float64(1.0), 136, np.int64(134), np.int64(2), {'n': np.int64(134), 'r': np.int64(2)})
+(np.float64(1.1), 127, np.int64(125), np.int64(2), {'n': np.int64(125), 'r': np.int64(2)})
+(np.float64(1.2), 175, np.int64(173), np.int64(2), {'n': np.int64(173), 'r': np.int64(2)})
+(np.float64(1.3), 195, np.int64(194), np.int64(1), {'n': np.int64(194), 'r': np.int64(1)})
+(np.float64(1.4), 190, np.int64(183), np.int64(7), {'n': np.int64(183), 'r': np.int64(7)})
+(np.float64(1.5), 247, np.int64(244), np.int64(3), {'n': np.int64(244), 'r': np.int64(3)})
+(np.float64(1.6), 292, np.int64(284), np.int64(8), {'n': np.int64(284), 'r': np.int64(8)})
+(np.float64(1.7), 220, np.int64(184), np.int64(36), {'n': np.int64(184), 'r': np.int64(36)})
+(np.float64(1.8), 211, np.int64(14), np.int64(197), {'r': np.int64(197), 'n': np.int64(14)})
+(np.float64(1.9), 203, np.int64(5), np.int64(198), {'r': np.int64(198), 'n': np.int64(5)})
+(np.float64(2.0), 210, np.int64(9), np.int64(201), {'r': np.int64(201), 'n': np.int64(9)})
+(np.float64(2.1), 174, np.int64(6), np.int64(168), {'r': np.int64(168), 'n': np.int64(6)})
+(np.float64(2.2), 166, np.int64(7), np.int64(159), {'r': np.int64(159), 'n': np.int64(7)})
+(np.float64(2.3), 152, np.int64(6), np.int64(146), {'r': np.int64(146), 'n': np.int64(6)})
+(np.float64(2.4), 130, np.int64(4), np.int64(125), {'r': np.int64(125), 'n': np.int64(4), 'hi': np.int64(1)})
+(np.float64(2.5), 102, np.int64(6), np.int64(96), {'r': np.int64(96), 'n': np.int64(6)})
+(np.float64(2.6), 83, np.int64(4), np.int64(78), {'r': np.int64(78), 'n': np.int64(4), 'hi': np.int64(1)})
+(np.float64(2.7), 64, np.int64(3), np.int64(61), {'r': np.int64(61), 'n': np.int64(3)})
+(np.float64(2.8), 56, np.int64(3), np.int64(52), {'r': np.int64(52), 'n': np.int64(3), 'hi': np.int64(1)})
+(np.float64(2.9), 46, np.int64(0), np.int64(37), {'r': np.int64(37), 'hi': np.int64(9)})
+(np.float64(3.0), 36, np.int64(3), np.int64(9), {'hi': np.int64(24), 'r': np.int64(9), 'n': np.int64(3)})
+(np.float64(3.1), 43, np.int64(3), np.int64(2), {'hi': np.int64(38), 'n': np.int64(3), 'r': np.int64(2)})
+(np.float64(3.2), 35, np.int64(0), np.int64(4), {'hi': np.int64(31), 'r': np.int64(4)})
+(np.float64(3.3), 36, np.int64(2), np.int64(6), {'hi': np.int64(28), 'r': np.int64(6), 'n': np.int64(2)})
+(np.float64(3.4), 13, np.int64(0), np.int64(3), {'hi': np.int64(10), 'r': np.int64(3)})
+(np.float64(3.5), 5, np.int64(0), np.int64(0), {'hi': np.int64(5)})
+(np.float64(3.6), 8, np.int64(0), np.int64(3), {'hi': np.int64(5), 'r': np.int64(3)})
+(np.float64(3.7), 11, np.int64(0), np.int64(0), {'hi': np.int64(11)})
+(np.float64(3.8), 2, np.int64(0), np.int64(0), {'hi': np.int64(2)})
+(np.float64(3.9), 1, np.int64(0), np.int64(0), {'hi': np.int64(1)})
+(np.float64(4.0), 4, np.int64(0), np.int64(0), {'hi': np.int64(4)})
+
+---
+exit_code: 0
+elapsed_ms: 333571
+ended_at: 2026-12-28T10:44:52.938Z
+---

@@ -1,0 +1,33 @@
+{
+ "enabled": true,
+ "start_date": "2027-01-02",
+ "rule": "重賞（再建P4差し替え＋固定馬ガード）はそのまま。重賞以外で朝の水分 moisture_model_pct が 1.8 以上 3.0 未満（validations/consensus_box_20270101 の band3『雨1.8-2.9』と同じ境界）のレースは合議BOX R1（Borda）。それ以外は本番アプリのBOX。見送りなし。",
+ "rain_band": {
+  "min_inclusive": 1.8,
+  "max_exclusive": 3
+ },
+ "moisture_field": "moisture_model_pct",
+ "rule_layers": [
+  "≤3歳",
+  "≥4歳平場"
+ ],
+ "disabled_layers": [],
+ "rollback": {
+  "condition": "start_date からの累積で、本番（新）が影 shadow_current_prod（今の本番のやり方）を的中数と回収率の両方で下回ったら戻す。全体で満たせば enabled=false、層（≤3歳・≥4歳平場）で満たせばその層を disabled_layers に入れる。",
+  "min_changed_races": 10,
+  "min_changed_races_note": "BOXが替わったレースがその範囲で10レースたまるまでは判定しない（一致レースは差が出ないため）",
+  "applies_from": "条件を満たした夜の精算で設定を書き換え、翌朝の保存から今の本番のやり方に戻る"
+ },
+ "approval": {
+  "at": "2027年1月1日 19:37",
+  "text": "本番に反映して（条件を固定し、的中と回収率の両方で本番基準を下回ったらすぐ戻す）"
+ },
+ "source_validation": "validations/consensus_box_20270101/（report.md・evaluate.py）",
+ "history": [
+  {
+   "at": "2027-01-01T19:50:00+09:00",
+   "event": "created",
+   "enabled": true
+  }
+ ]
+}

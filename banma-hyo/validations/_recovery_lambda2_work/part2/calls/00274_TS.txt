@@ -1,0 +1,11 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /home/workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data; python3 -c "
+import json
+for f in ['learned_model.json','learned_model_rain.json','learned_model_y_signals_p9.json']:
+  d=json.load(open(f)); print('==',f); 
+  for k in ['method','train_days','train_rows','last_result_date','trained_at','asOf','moisture_threshold','target','y','label','rain_rule','window','heavy_int','features']:
+    if k in d: v=d[k]; print(k, (json.dumps(v,ensure_ascii=False)[:700] if not isinstance(v,dict) else list(v.keys())))
+  print([k for k in d.keys()][:40])
+  print('final finish len b', len(d['final']['finish']['b']))
+"; ls posthoc | head; grep -rn "moist" ../../src/*.js 2>/dev/null | grep -i "which\\|rain\\|heavy" | head -20; ls ../../src | head -50`,block_until_ms:60000});
+console.log(r.stdout.slice(0,7000),r.stderr.slice(-500));

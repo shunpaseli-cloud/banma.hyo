@@ -1,0 +1,25 @@
+2027-01-01T21:04:23+09:00
+<cursor_untrusted_data_redacted source="TS">
+2:// v3（2026-12-14〜, 本番既定）: age4-classup-wet-v3-prevday-tiered — 前日帯 yhat を2段に分ける（4帯案の検証 OB_PREV_t2.5_w0.5）。
+3://   yhat ≥2.5: 重み0.5（COEF 0.3025）／ 1.8 ≤ yhat < 2.5: 重み0.25（COEF 0.1513, v2と同一）／ yhat < 1.8: 補正なし。帯の入力（L・P0・yhat式）は v2 と同一。
+7://   config フラグ CLASSUP_TIERED=false で v2（全域 w0.25）に戻せる。
+8:// v2（2026-12-13〜12-13）: age4-classup-wet-v2-prevday — 前日帯（band_source='prevday'）、重み0.25（COEF 0.1513）。
+9://   オーナー指示（2026-12-13）: 採用ルール「確認期間の3層合計が本番252を1本でも上回れば即採用」で前日帯版（255）を本番採用。
+14://   確認期間 2025-01-01〜2026-11-07（3,175R, 600円/R）: 3層合計 255 的中・ROI 92.4%（≤3歳121 / ≥4歳平場130 / 重賞4）vs 旧本番 252・96.2%（121/127/4）
+16:// v1（2026-12-07〜12-12）: age4-classup-wet-v1 — 公式実測帯（official_pre_race）、重み0.5（COEF 0.3025）。
+18:// 補正: u_i ← u_i − w × scale(O_normal) / sd_sel(z_class_up) × z_class_up_i
+31:  scale_O_normal: 0.5385503793875575,      // 選定期間 O_normal の本番スコア(レース内SD)の中央値
+32:  sd_sel_z_class_up: 0.8900578872832026,   // 選定期間 O_normal 全頭の z_class_up の SD
+36:    ...COMMON, version: 'age4-classup-wet-v2-prevday', effective_from_race_date: '2026-12-13', band_source: 'prevday', w: 0.25,
+37:    COEF: 0.15126835767711114,             // = 0.25 × scale / sd
+38:    band_model: { version: 'band-prev-v2-20261206', coef: [0.7770628077596384, 0.48529863341640816, 0.3223385080660951], formula: 'yhat = c0 + c1*L + c2*log1p(P0); P0 missing -> yhat = L; L missing -> no band' },
+40:    confirmation: { period: '2025-01-01..2026-11-07', races: 3175, total_hits: 255, total_roi: 0.9240472440944881, layers: { Y: [121, 1.0868912797281993], O_normal: [130, 0.7296296296296296], O_graded: [4, 0.303125] },
+46:    // 2段: yhat>=tier_threshold で重み0.5、それ未満（かつ >=1.8）は 0.25。w / COEF は低段（v2と同一）。
+47:    w: 0.25, COEF: 0.15126835767711114,
+49:      Object.freeze({ min_yhat: 2.5, w: 0.5, COEF: 0.3025367153542223 }),    // = 0.5 × scale / sd
+50:      Object.freeze({ min_yhat: 1.8, w: 0.25, COEF: 0.15126835767711114 }),  // = 0.25 × scale / sd
+52:    tier_threshold: 2.5,
+53:    band_model: { version: 'band-prev-v2-20261206', coef: [0.7770628077596384, 0.48529863341640816, 0.3223385080660951], formula: 'yhat = c0 + c1*L + c2*log1p(P0); P0 missing -> yhat = L; L missing -> no band' },
+[kept] r
+[cells[52]]
+</cursor_untrusted_data_redacted>

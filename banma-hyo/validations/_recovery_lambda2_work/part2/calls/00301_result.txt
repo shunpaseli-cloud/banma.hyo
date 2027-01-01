@@ -1,0 +1,76 @@
+2027-01-01T16:46:51+09:00
+<cursor_untrusted_data_redacted source="TS">
+"""O_normal (>=4yo flat) seasonal walk-forward of the production age4-elo-r5 PL (monthly expanding). Usage: python3 02_o_walk.py [--scramble]"""
+import sys, json, time, copy
+sys.path.insert(0, "/workspace/banma_exp_age4_retrain/scripts")
+from common import *            # OE, P, F, FEATS_ELO, load_frame, Kit
+from scipy.optimize import minimize
+OUTD = "/workspace/banma_seasonal_v3_20261214/outputs"
+def isW(d): return d[5:7] in ("12", "01", "02")
+def walk(fr, variant, feats=FEATS_ELO):
+    out = {}; info = dict(fallback_months=[], viol=0)
+    for mo in P.months():
+        start = mo + '-01'; s = isW(start)
+        tr = [r for r in fr if r['date'] < start and r['rtype'] == 'pure_O']
+        if variant == "O_S0": tr = [r for r in tr if isW(r['date']) == s]
+        info["viol"] += sum(r['date'] >= start for r in tr)
+        ev = [r for r in fr if r['date'][:7] == mo and r['rtype'] == 'pure_O']
+        if not ev: continue
+        if len(tr) < 30: info["fallback_months"].append(mo); continue
+        mu, sd = P.standardize_stats(tr, feats, 'O')
+        def tx(r):
+            rr = dict(r); rr['rows'] = [dict(x, f={k: (x['f'][k] - mu[i]) / sd[i] for i, k in enumerate(feats)}) for x in r['rows'] if x['band'] == 'O']; return rr
+        wf = {"O_H50": 0.5, "O_H25": 0.25}.get(variant)
+        dd = {r['rid']: r['date'] for r in tr}
+        rwf = (lambda rid: 1.0) if wf is None else (lambda rid: 1.0 if isW(dd[rid]) == s else wf)
+        X, M, O, W = OE.pack_w([tx(r) for r in tr], feats, lambda r, n: False, rwf)
+        if np.all(W == 1.0): beta = P.fit(X, M, O)
+        else: beta = minimize(OE.pl_negll_w, np.zeros(X.shape[2]), args=(X, M, O, P.LAMBDA, W), jac=True, method='L-BFGS-B', options=dict(maxiter=500)).x
+        for r in ev:
+            Z = (np.array([[x['f'][k] for k in feats] for x in r['rows']]) - mu) / sd
+            out[r['rid']] = Z @ beta
+    return out, info
+if __name__ == "__main__":
+    scr = "--scramble" in sys.argv; t = time.time(); fr = load_frame(); K = Kit()
+    if scr:
+        fr = copy.deepcopy(fr); rr = np.random.default_rng(3)
+        for r in fr:
+            if r["date"] >= "2025-01-01":
+                fin = [x["finish"] for x in r["rows"]]; p = rr.permutation(len(fin))
+                for x, j in zip(r["rows"], p): x["finish"] = fin[j]
+    frd = {r["rid"]: r for r in fr}; res = {}; infos = {}
+    for v in ["PROD", "O_S0", "O_H50", "O_H25"]:
+        cc, info = walk(fr, v); base = np.full(len(K.feat), np.nan); n = 0; bad = 0
+        for i, rid in enumerate(K.races.rid.values):
+            if K.layer[i] != "O_normal": continue
+            s_, e_ = K.start[i], K.end[i]
+            if rid not in cc: bad += 1; continue
+            if list(K.u[s_:e_]) != [x["no"] for x in frd[rid]["rows"]]: bad += 1; continue
+            base[s_:e_] = cc[rid]; n += 1
+        on = np.isfinite(base); info.update(races=n, unmatched=bad)
+        if v == "PROD": info["maxdiff_vs_kit_prod_score"] = float(np.abs(base[on] - K.base[on]).max())
+        res[v] = base; infos[v] = info; print(v, info, round(time.time() - t, 1), flush=True)
+    np.savez(f"{OUTD}/o_base{'_scr' if scr else ''}.npz", **res)
+    json.dump(infos, open(f"{OUTD}/o_walk_info{'_scr' if scr else ''}.json", "w"), indent=1)
+
+116 stageC_scores_v5mb.py
+12:O層（全頭4歳以上の平場）: 月ごと再学習の Plackett-Luce（card F1＋R5_elo、λ=1、季節重み H50: 同じ季節1・違う季節0.5、学習は過去の全頭4歳以上レース、30R未満なら採点しない）。
+13:重賞: 本番は graded5（重賞だけで学習）。ここでは O層の PL スコアで代用。
+24:def standardize(Xa):
+27:def fit_ridge(Xa,ya,w,lam=1.0):
+34:def apply(m,X):
+44:    def subs_has(mask):
+68:# ---------- O (PL, 月次) ----------
+69:FO=['w_rel','w_delta_prev','w_minus_best_top3','best_top3_missing','female','age_months','c_form_last1','form_avg3','win_rate5','top3_rate5','log_starts','log_days_since','no_history','last_dnf','class_change','class_unknown_or_switch','scratch_hist','elo_0','elo_1']
+70:def pl_negll_w(beta,X,M,O,lam,rw):
+73:        Ua=np.where(avail,U,-1e9); mx=Ua.max(1,keepdims=True); E=np.exp(Ua-mx)*avail; S=E.sum(1,keepdims=True); Pp=E/S; ch=O[:,k]
+78:    Fo=F.copy(); Fo['band']=np.where(Fo.age<=3,'Y','O')
+81:        d=g.date.iloc[0]; races.append(dict(rid=rid,date=d,sub=g['sub'].iloc[0],layer=g.layer.iloc[0],idx=g.index.values,Xf=np.nan_to_num(g[FO].values.astype(float)),fin=g.finish.values,band=g.band.values))
+86:        trr=[r for r in races if r['date']<start and r['sub']=='pure_O']
+95:            x=np.zeros((10,len(FO))); m=np.zeros(10,bool); k=min(len(fin),10)
+99:            X.append(x);M.append(m);Oo.append(o[:3]);W.append(1.0 if isW(r['date'])==s else 0.5)
+101:        beta=minimize(pl_negll_w,np.zeros(len(FO)),args=(X,M,Oo,1.0,W),jac=True,method='L-BFGS-B',options=dict(maxiter=500)).x
+105:    print('O done',round(time.time()-t,1),'s',flush=True)
+[kept] a, b
+[cells[3]]
+</cursor_untrusted_data_redacted>

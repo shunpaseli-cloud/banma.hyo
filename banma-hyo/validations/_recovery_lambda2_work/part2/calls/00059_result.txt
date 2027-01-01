@@ -1,0 +1,41 @@
+2027-01-01T11:35:44+09:00
+<cursor_untrusted_data_redacted source="TS">
+status values {'finished': 127033, 'other': 1360, nan: 1266, 'did_not_finish': 335, 'disqualified': 96, 'dnf': 18}
+baseline rows 65068 pedigree matched 1.0
+           own_n     sire_n  damsire_n      sib_n  sireband_n    sire_t3   sire_win  damsire_t3     sib_t3  sire_band
+count  65068.000  65068.000  65068.000  65068.000   65068.000  65068.000  65068.000   65068.000  65068.000  65068.000
+mean      53.161   1574.197    903.452     87.350     701.498      0.010      0.005       0.008      0.003     -0.000
+std       45.471   1732.866   1129.846    103.419     789.730      0.037      0.020       0.039      0.057      0.022
+min        0.000      0.000      0.000      0.000       0.000     -0.149     -0.077      -0.198     -0.178     -0.189
+25%       15.000    309.000    232.000      2.000     134.000     -0.006     -0.006      -0.013     -0.027     -0.012
+50%       40.000   1007.000    548.000     50.000     436.000      0.014      0.006       0.011      0.000      0.000
+75%       82.000   2081.000   1069.000    133.000     929.000      0.028      0.016       0.029      0.029      0.011
+max      224.000   8331.000   6548.000    588.000    4128.000      0.228      0.170       0.171      0.384      0.155
+Traceback (most recent call last):
+  File "/home/workdir/banma-hyo/validations/pedigree_20270101_lambda2/build_pedigree_features_v2.py", line 100, in <module>
+    res['cov_by_layer']=T2.groupby('layer').in_pedcsv.mean().round(4).to_dict()
+                        ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/util/_decorators.py", line 336, in wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/frame.py", line 10835, in groupby
+    return DataFrameGroupBy(
+        obj=self,
+    ...<6 lines>...
+        dropna=dropna,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/groupby/groupby.py", line 1095, in __init__
+    grouper, exclusions, obj = get_grouper(
+                               ~~~~~~~~~~~^
+        obj,
+        ^^^^
+    ...<4 lines>...
+        dropna=self.dropna,
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/groupby/grouper.py", line 901, in get_grouper
+    raise KeyError(gpr)
+KeyError: 'layer'
+[kept] b, r3
+[cells[2]]
+</cursor_untrusted_data_redacted>

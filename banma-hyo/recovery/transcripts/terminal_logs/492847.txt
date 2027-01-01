@@ -1,0 +1,28 @@
+---
+pid: 978332
+cwd: "/home/workdir/banma-hyo/validations"
+command: "python3 /home/workdir/banma-hyo/validations/y_heavyint_forward_20261220/scripts/01_walk_Y_ext.py"
+title: "Run extended Y walk-forward ridge (N/R/H) + CH contributions + time-leak scramble"
+status: succeeded
+started_at: 2026-12-20T01:17:41.474Z
+running_for_ms: 109987   
+---
+Verify <=12/14 X29: maxdiff=0.000e+00, nan_mm=0
+Verify <=12/14 Xex: maxdiff=0.000e+00, nan_mm=0
+Verify <=12/14 LAG: maxdiff=0.000e+00, nan_mm=0
+Verify <=12/14 S2_eff: maxdiff=0.000e+00, nan_mm=0
+Built features in 2.9s, n=81089
+Walk normal done in 53.6s, viol=0
+Verify H recon (IH + sum CH vs H): maxdiff=1.431e-07
+Verify <=12/14 raw N vs replay: maxdiff=0.000e+00, nan_mm=0
+Verify <=12/14 raw R vs replay: maxdiff=0.000e+00, nan_mm=0
+Verify <=12/14 raw H vs replay: maxdiff=0.000e+00, nan_mm=0
+Walk scramble done in 52.8s, viol=0
+LEAK CHECK: {"raw_N_pre2025_maxdiff": 0.0, "raw_N_pre2025_nan_mm": 0, "raw_R_pre2025_maxdiff": 0.0, "raw_R_pre2025_nan_mm": 0, "raw_H_pre2025_maxdiff": 0.0, "raw_H_pre2025_nan_mm": 0, "CH_pre2025_maxdiff": 0.0, "IH_pre2025_maxdiff": 0.0, "raw_H_post2025_maxdiff": 4.676846146123674, "train_rows_on_or_after_pred_day": 0}
+Saved /home/workdir/banma-hyo/validations/y_heavyint_forward_20261220/work/y_walk_ext_20261221.npz (total 109.6s)
+
+---
+exit_code: 0
+elapsed_ms: 109987
+ended_at: 2026-12-20T01:19:31.461Z
+---

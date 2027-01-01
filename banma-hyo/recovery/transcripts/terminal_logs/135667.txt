@@ -1,0 +1,22 @@
+---
+pid: 225189
+cwd: "/workspace/banma_ghp_dec6"
+command: "cd /workspace/banma_pred_20261206; for i in 1 2 3 4 5 6; do v=$(curl -s -H 'Cache-Control: no-cache' \"https://shunpaseli-cloud.github.io/banma.hyo/prediction-version.json?t=$RANDOM\" | python3 -c \"import sys,json;print(json.load(sys.stdin)['version'])\" 2>/dev/null); echo $v; [ \"$v\" = \"pred-20261206T041422JST-d3888d03fcc5\" ] && break; sleep 20; done\npython3 - <<'E'\nimport json,urllib.request\ndef g(p): return json.load(urllib.request.urlopen(urllib.request.Request('https://shunpaseli-cloud.github.io/banma.hyo/'+p+'?t=9',headers={'Cache-Control':'no-cache'})))\ns=g('prediction-snapshot.json'); loc=json.load(open('/workspace/banma_src_dec6_pred/frontend/src/data/prediction_snapshot.json'))\nprint(s['meta']['version'],len(s['races']), s==loc)\nrows=[r for r in s['races'] if r['race_date']=='2026-12-06']\nlr={r['race_id']:r for r in loc['races']}\nprint(all(r['tickets'][0]==lr[r['race_id']]['tickets'][0] for r in rows), len(rows))\nrc=g('racecards/racecard_2026-12-06.json'); print(rc['meta']['races'],rc['meta']['entries'])\nm=g('moisture_prediction_log.json'); print(len(m['races']), m['races']['20261206-R01']['v2']['effective'])\nhtml=urllib.request.urlopen('https://shunpaseli-cloud.github.io/banma.hyo/?t=1').read().decode(); import re; print(re.findall(r'assets/index-[^\"]+\\.js',html))\nE"
+status: succeeded
+started_at: 2026-12-05T19:27:14.508Z
+running_for_ms: 40750    
+---
+pred-20261204T101041JST-21e2dbab6164
+pred-20261204T101041JST-21e2dbab6164
+pred-20261206T041422JST-d3888d03fcc5
+pred-20261206T041422JST-d3888d03fcc5 168 True
+True 12
+12 115
+156 {'value': 3.2, 'stage': 'stage1', 'fallback': False, 'fallback_reason': None}
+['assets/index-HRu5u4oo.js']
+
+---
+exit_code: 0
+elapsed_ms: 40750
+ended_at: 2026-12-05T19:27:55.258Z
+---

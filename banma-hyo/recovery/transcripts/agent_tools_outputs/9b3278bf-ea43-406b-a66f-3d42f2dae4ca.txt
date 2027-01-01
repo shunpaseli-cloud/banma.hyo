@@ -1,0 +1,248 @@
+class PP(F.FoldPreprocessor):
+    def __init__(self, extra):
+        super().__init__()
+        self.extra = list(extra)
+
+    def _base(self, d):
+        X = super()._base(d)
+        for c in self.extra:
+            X[c] = d[c].astype(float).values
+        return X
+
+
+def fit_pred(kind, train, pred, extra):
+    tr = train.sort_values(["rid", "umaban"]).reset_index(drop=True)
+    pp = PP(extra).fit_transform_setup(tr)
+    Xtr = pp.transform(tr).fillna(-999.0)
+    Xp = pp.transform(pred).fillna(-999.0)
+    if kind == "top3":
+        m = CatBoostClassifier(random_seed=SEED, verbose=0, thread_count=THREADS, allow_writing_files=False, **CFG)
+        m.fit(Xtr, tr.y_top3)
+        return m.predict_proba(Xp)[:, 1]
+    gid = pd.factorize(tr.rid)[0]
+    m = CatBoostRanker(loss_function="YetiRank", random_seed=SEED, verbose=0, thread_count=THREADS, allow_writing_files=False, **CFG)
+    m.fit(Xtr, tr.y_rel, group_id=gid)
+    return m.predict(Xp)
+
+
+def layer_fit_pred(kind, train, pred, extra):
+    out = np.full(len(pred), np.nan)
+    pred = pred.reset_index(drop=True)
+    for L in LAYERS:
+        trL = train[train.layer == L]
+        idx = np.where(pred.layer.values == L)[0]
+        if len(idx) == 0:
+            continue
+        if trL.rid.nunique() < 50:
+            out[idx] = fit_pred(kind, train, pred.iloc[idx], extra)
+        else:
+            out[idx] = fit_pred(kind, trL, pred.iloc[idx], extra)
+    return out
+
+
+def P(s, e):
+    return DF[(DF.date >= s) & (DF.date <= e)]
+
+
+CANDS = ["P2_base", "P2_feat", "P2_rank_feat", "P2_layer_base", "P2_layer_feat"]
+
+
+def run_candidates(train, pred):
+    res = {}
+    res["P2_base"] = fit_pred("top3", train, pred, [])
+    res["P2_feat"] = fit_pred("top3", train, pred, NEW)
+    res["P2_rank_feat"] = fit_pred("rank", train, pred, NEW)
+    res["P2_layer_base"] = layer_fit_pred("top3", train, pred, [])
+    res["P2_layer_feat"] = layer_fit_pred("top3", train, pred, NEW)
+    return res
+
+
+17:F_ZB = BASE / "zero_base_raw_features_20261228/_zb_horses.pkl"
+/home/workdir/banma-v2-rebuild/experiments/features.py:85: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__gap"] = best - x
+/home/workdir/banma-v2-rebuild/experiments/features.py:81: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features.py:82: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features.py:83: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__dm"] = x - mu
+/home/workdir/banma-v2-rebuild/experiments/features.py:85: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__gap"] = best - x
+/home/workdir/banma-v2-rebuild/experiments/features.py:81: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features.py:82: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features.py:83: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__dm"] = x - mu
+/home/workdir/banma-v2-rebuild/experiments/features.py:85: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__gap"] = best - x
+/home/workdir/banma-v2-rebuild/experiments/features.py:81: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features.py:82: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features.py:83: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__dm"] = x - mu
+/home/workdir/banma-v2-rebuild/experiments/features.py:85: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__gap"] = best - x
+/home/workdir/banma-v2-rebuild/experiments/features.py:81: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features.py:82: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features.py:83: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__dm"] = x - mu
+/home/workdir/banma-v2-rebuild/experiments/features.py:85: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__gap"] = best - x
+/home/workdir/banma-v2-rebuild/experiments/features.py:81: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features.py:82: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features.py:83: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__dm"] = x - mu
+/home/workdir/banma-v2-rebuild/experiments/features.py:85: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__gap"] = best - x
+/home/workdir/banma-v2-rebuild/experiments/features.py:81: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features.py:82: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features.py:83: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__dm"] = x - mu
+/home/workdir/banma-v2-rebuild/experiments/features.py:85: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__gap"] = best - x
+/home/workdir/banma-v2-rebuild/experiments/features.py:81: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features.py:82: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features.py:83: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__dm"] = x - mu
+/home/workdir/banma-v2-rebuild/experiments/features.py:85: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__gap"] = best - x
+/home/workdir/banma-v2-rebuild/experiments/features.py:81: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features.py:82: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features.py:83: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__dm"] = x - mu
+/home/workdir/banma-v2-rebuild/experiments/features.py:85: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__gap"] = best - x
+/home/workdir/banma-v2-rebuild/experiments/features.py:81: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features.py:82: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features.py:83: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__dm"] = x - mu
+/home/workdir/banma-v2-rebuild/experiments/features.py:85: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__gap"] = best - x
+/home/workdir/banma-v2-rebuild/experiments/features.py:81: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features.py:82: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features.py:83: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__dm"] = x - mu
+/home/workdir/banma-v2-rebuild/experiments/features.py:85: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__gap"] = best - x
+/home/workdir/banma-v2-rebuild/experiments/features.py:81: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features.py:82: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features.py:83: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__dm"] = x - mu
+/home/workdir/banma-v2-rebuild/experiments/features.py:85: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__gap"] = best - x
+/home/workdir/banma-v2-rebuild/experiments/features.py:81: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features.py:82: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features.py:83: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__dm"] = x - mu
+/home/workdir/banma-v2-rebuild/experiments/features.py:85: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__gap"] = best - x
+/home/workdir/banma-v2-rebuild/experiments/features.py:81: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features.py:82: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features.py:83: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__dm"] = x - mu
+/home/workdir/banma-v2-rebuild/experiments/features.py:85: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__gap"] = best - x
+/home/workdir/banma-v2-rebuild/experiments/features.py:81: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features.py:82: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features.py:83: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__dm"] = x - mu
+/home/workdir/banma-v2-rebuild/experiments/features.py:85: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__gap"] = best - x
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:39: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["sled_vs_prior"] = df.sled - df.h_sled_mean_prior
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:40: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["rentou"] = (df.days_since <= 7).astype(float).where(df.days_since.notna())
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:41: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["layoff60"] = (df.days_since >= 60).astype(float).where(df.days_since.notna())
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:47: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["second_after_layoff"] = (df.prev_days_since >= 60).astype(float).where(df.prev_days_since.notna())
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:49: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["prev_moist_vs_prevrace"] = known - df.prev_moisture
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:50: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["prev_moist_vs_prevday"] = df.moist_prevday_mean - df.prev_moisture
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:51: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["opp_diff_le3"] = df.opp_diff * df.is_le3
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:52: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["opp_diff_ge4"] = df.opp_diff * (1 - df.is_le3) * (1 - df.is_graded)
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:58: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:59: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:58: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:59: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:58: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:59: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:58: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:59: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:58: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features_phase2.py:59: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features_phase3.py:81: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["sled_per_bw"] = df.sled / df.prev_bw
+/home/workdir/banma-v2-rebuild/experiments/features_phase3.py:90: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["sled_per_age"] = df.sled / df.age
+/home/workdir/banma-v2-rebuild/experiments/features_phase3.py:96: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features_phase3.py:97: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features_phase3.py:96: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features_phase3.py:97: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features_phase3.py:96: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features_phase3.py:97: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+/home/workdir/banma-v2-rebuild/experiments/features_phase3.py:96: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__z"] = (x - mu) / sd.replace(0, np.nan)
+/home/workdir/banma-v2-rebuild/experiments/features_phase3.py:97: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c + "__rp"] = g[c].rank(pct=True, ascending=True)
+(65063, 234) 2023-01-02 2026-12-21 ['rid', 'date', 'layer', 'modeled', 'umaban', 'score', 'finish', 'lowj', 'mem', 'race_no', 'horse_key', 'horse', 'age', 'status', 'field', 'moisture', 'band', 'top3', 'win', 'sled', 'jockey', 'h_n', 'h_top3', 'h_top3_sh', 'h_fin', 'j_n', 'j_top3_sh', 'same_prev_jockey', 'prev_bw', 'bw_today_ref', 'horse_oh', 'bw_today', 'mem_s', 'model_rank', 'in_box', 'placed', 'cat', 'prev_bad_ref', 'archetype_code', 'archetype', 'trifecta_pay', 'fin_eff', 'is_top3', 'is_win', 'opp_strength', 'race_mean_sled', 'rel_sled', 'has_prev', 'prev_date', 'prev_rid', 'prev_finish', 'prev_fin_eff', 'prev_field', 'prev_dnf', 'prev_moisture', 'prev_band', 'prev_sled', 'prev_rel_sled', 'prev_jockey', 'prev_j_top3_sh', 'prev_opp_strength', 'prev_layer', 'prev_bw_calc', 'bw_before_prev', 'days_since', 'career_starts', 'career_top3', 'career_win', 'career_mean_fin', 'p25_n', 'p25_top3', 'p25_win', 'p25_mean_fin', 'p25_best_fin', 'before_prev_n', 'before_prev_top3', 'band_n_cur', 'band_top3_cur', 'band_n_prev', 'band_top3_prev', 'prev_margin_sec', 'prev_bad', 'period', 'year', 'moist_diff', 'moist_absdiff', 'prev_extreme_dry', 'prev_extreme_heavy', 'prev_extreme', 'band_changed', 'band_fit_diff', 'sled_diff', 'rel_sled_diff', 'opp_diff', 'jockey_change', 'jockey_upgrade', 'prev_bw_change', 'prev_finish_ratio', 'layer_change', 'rank', 'past_form', 'pf_n', 'hkey', 'sd_race', 'hkey2', 'last5_n', 'last5_fs_mean', 'last5_fs_std', 'prev25_fs_mean', 'career_fs_mean', 'career_n_hist', 'win_streak', 'top3_streak', 'win_rate_10', 'sled_last3_mean', 'form_slope', 'sex', 'j_win_sh', 'j_fin_sh', 'p_n', 'p_top3_sh', 'p_win_sh', 'p_fin_sh', 'p_dtop3_h', 'p_dtop3_j', 'rel_top3_sh', 'rel_n', 'abs_top3_sh', 'h_win_sh', 'h_fin_sh', 'prev_fs', 'no_prev', 'sled_change_vs_last3', 'umaban_rel', 'sex_male', 'sex_gelding', 'is_le3', 'is_graded', 'pair_n', 'prev_bw_rel', 'rel_sled_calc', 'prev_fs__rp', 'prev_fs__z', 'prev_finish_ratio__rp', 'prev_finish_ratio__z', 'last5_fs_mean__rp', 'last5_fs_mean__z', 'last5_fs_std__rp', 'last5_fs_std__z', 'prev25_fs_mean__rp', 'prev25_fs_mean__z', 'career_fs_mean__rp', 'career_fs_mean__z', 'career_top3__rp', 'career_top3__z', 'career_win__rp', 'career_win__z', 'past_form__rp', 'past_form__z', 'win_streak__rp', 'win_streak__z', 'top3_streak__rp', 'top3_streak__z', 'win_rate_10__rp', 'win_rate_10__z', 'form_slope__rp', 'form_slope__z', 'p25_best_fin__rp', 'p25_best_fin__z', 'opp_diff__rp', 'opp_diff__z', 'opp_strength__rp', 'opp_strength__z', 'prev_opp_strength__rp', 'prev_opp_strength__z', 'j_top3_sh__rp', 'j_top3_sh__z', 'j_win_sh__rp', 'j_win_sh__z', 'prev_j_top3_sh__rp', 'prev_j_top3_sh__z', 'jockey_upgrade__rp', 'jockey_upgrade__z', 'jockey_change__rp', 'jockey_change__z', 'same_prev_jockey__rp', 'same_prev_jockey__z', 'p_top3_sh__rp', 'p_top3_sh__z', 'p_win_sh__rp', 'p_win_sh__z', 'pair_n__rp', 'pair_n__z', 'p_dtop3_h__rp', 'p_dtop3_h__z', 'sled__rp', 'sled__z', 'rel_sled_calc__rp', 'rel_sled_calc__z', 'sled_diff__rp', 'sled_diff__z', 'sled_change_vs_last3__rp', 'sled_change_vs_last3__z', 'prev_bw__rp', 'prev_bw__z', 'prev_bw_rel__rp', 'prev_bw_rel__z', 'prev_bw_change__rp', 'prev_bw_change__z', 'age__rp', 'age__z', 'career_starts__rp', 'career_starts__z', 'days_since__rp', 'days_since__z', 'umaban__rp', 'umaban__z', 'umaban_rel__rp', 'umaban_rel__z', 'moist_diff__rp', 'moist_diff__z', 'band_top3_cur__rp', 'band_top3_cur__z', 'band_fit_diff__rp', 'band_fit_diff__z', 'layer_change__rp', 'layer_change__z', 'no_prev__rp', 'no_prev__z', 'sex_male__rp', 'sex_male__z', 'sex_gelding__rp', 'sex_gelding__z', 'n_runners']
+['アアモンドアイドル|20200430', 'アアモンドアイドル|20200430', 'アアモンドアイドル|20200430'] 449
+(65068, 273) 2023-01-02 2026-12-21
+['p_n', 'pair_n', 'p_top3_sh', 'p_win_sh', 'p_fin_sh', 'p_dtop3_h', 'p_dtop3_j', 'p_top3_sh__z', 'p_top3_sh__rp', 'p_top3_sh__dm', 'p_top3_sh__gap', 'p_win_sh__z', 'p_win_sh__rp', 'p_win_sh__dm', 'p_win_sh__gap', 'pair_n__z', 'pair_n__rp', 'pair_n__dm', 'pair_n__gap', 'p_dfin_h', 'p_dfin_j', 'p_dwin_h', 'p_other_top3_sh', 'p_logn', 'p_dfin_j__z', 'p_dfin_j__rp']
+['キタサカエクオン|20230423', 'カネノキセキ|20230526', 'ホクセイアサノヤマ|20230321'] 0
+['abs_b', 'feat_missing_row', 'h2h_beat', 'h2h_beat__rp', 'h2h_beat__z', 'h2h_cover', 'h2h_n', 'p_dfin_h', 'p_dfin_j', 'p_dfin_j__rp', 'p_dfin_j__z', 'p_dwin_h', 'p_logn', 'p_other_top3_sh', 'p_top3_sh__dm', 'p_top3_sh__gap', 'p_top3_sh__rp', 'p_top3_sh__z', 'p_win_sh__dm', 'p_win_sh__gap', 'p_win_sh__rp', 'p_win_sh__z', 'pair_n__dm', 'pair_n__gap', 'pair_n__rp', 'pair_n__z', 'prev_days_since', 'prior_starts_in_data', 'rel_b', 'sled_per_age', 'sled_per_bw', 'sled_per_bw__rp', 'sled_per_bw__z', 'sled_vs_first', 'sled_vs_first__rp', 'sled_vs_first__z', 'sled_vs_prior_max', 'sled_vs_prior_max__rp', 'sled_vs_prior_max__z', 'y_top2', 'y_win', 'year']
+['horse', 'is_fwd', 'status']
+README.md
+baseline_agreement_by_race.csv
+days
+horse_scores.csv
+race_top3.csv
+﻿rid,date,race_no,umaban,horse_id,horse,gate,finish,status,finish_raw,margin_raw,time_raw,time_sec,trifecta_combo,trifecta_yen_per_100,trifecta_n_payouts,official_moisture_pct_postrace,source
+20261228-R01,2026-12-28,1,1,20261228-R01-01,キタサカエクオン,1,3.0,finished,3,,2:02.1,122.1,5-9-1,7140,1,3.1,NAR RaceMarkTable
+20261228-R01,2026-12-28,1,2,20261228-R01-02,カネノキセキ,2,8.0,finished,8,,2:49.0,169.0,5-9-1,7140,1,3.1,NAR RaceMarkTable
+﻿rid,date,race_no,post_time,race_name,condition,gate,umaban,horse_id,horse,sex,age,sled_weight,weight_reduction_mark,jockey_abbr,trainer_abbr,source
+20261228-R01,2026-12-28,1,13:50,りずな生誕記念Ｃ１－６,混合 3歳以上 規定,1,1,20261228-R01-01,キタサカエクオン,牡,3,660,,阿部優,金山明,NAR DebaTable 取得 2027年1月1日
+20261228-R01,2026-12-28,1,13:50,りずな生誕記念Ｃ１－６,混合 3歳以上 規定,2,2,20261228-R01-02,カネノキセキ,牡,3,660,,阿部武,坂本東,NAR DebaTable 取得 2027年1月1日

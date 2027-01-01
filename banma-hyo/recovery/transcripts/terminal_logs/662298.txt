@@ -1,0 +1,15 @@
+---
+pid: 399469
+cwd: "/workspace"
+command: "cat > /workspace/banma_class_promotion_experiment/fetch_class_tables.py <<'PY'\nfrom pathlib import Path\nimport json,re,unicodedata,time,urllib.request\nO=Path(__file__).resolve().parent;rows=json.loads((O/'official_class_pdf_manifest.json').read_text());out=[]\nfor r in rows:\n num=int(re.search(r'第(\\d+)回',unicodedata.normalize('NFKC',r['label']))[1]);p=O/'cache'/f'class_2026_{num:02}.pdf'\n if not p.exists():\n  with urllib.request.urlopen(r['url'],timeout=40) as resp:data=resp.read()\n  assert data.startswith(b'%PDF'),r['url'];p.write_bytes(data);time.sleep(.6)\n out.append({**r,'file':str(p.relative_to(O)),'bytes':p.stat().st_size,'success':True});print(num,p.stat().st_size,flush=True)\n(O/'class_downloads.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))\nPY\npython3 /workspace/banma_class_promotion_experiment/fetch_class_tables.py > /workspace/banma_class_promotion_experiment/fetch.log"
+title: "Cache the 16 linked official 2026 affiliation tables sequentially at a modest request rate"
+status: succeeded
+started_at: 2026-11-08T09:49:16.280Z
+running_for_ms: 46480    
+---
+
+---
+exit_code: 0
+elapsed_ms: 46480
+ended_at: 2026-11-08T09:50:02.760Z
+---

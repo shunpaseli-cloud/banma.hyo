@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${B}; timeout 760 python3 y_score.py 2>&1 | tail -40`, block_until_ms:770000});
+console.log(r.stdout.slice(-5000));

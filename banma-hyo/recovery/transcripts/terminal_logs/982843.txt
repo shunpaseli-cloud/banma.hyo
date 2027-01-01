@@ -1,0 +1,20 @@
+---
+pid: 327779
+cwd: "/workspace/banma_ghp_dec6"
+command: "sleep 45; for i in 1 2 3 4 5 6; do v=$(curl -s \"https://shunpaseli-cloud.github.io/banma.hyo/prediction-version.json?$RANDOM\" | python3 -c \"import sys,json;print(json.load(sys.stdin)['version'])\" 2>/dev/null); echo $v; [ \"$v\" = \"pred-20261206T125026JST-788166be0d95\" ] && break; sleep 20; done; which chromium chromium-browser google-chrome playwright 2>/dev/null; python3 -c \"import playwright;print(playwright.__file__)\" 2>&1|tail -1; ls ~/.cache/ms-playwright 2>/dev/null"
+status: succeeded
+started_at: 2026-12-06T03:52:40.573Z
+running_for_ms: 45158    
+---
+pred-20261206T125026JST-788166be0d95
+/usr/bin/google-chrome
+ModuleNotFoundError: No module named 'playwright'
+chromium-1255
+chromium_headless_shell-1255
+ffmpeg-1013
+
+---
+exit_code: 0
+elapsed_ms: 45157
+ended_at: 2026-12-06T03:53:25.730Z
+---

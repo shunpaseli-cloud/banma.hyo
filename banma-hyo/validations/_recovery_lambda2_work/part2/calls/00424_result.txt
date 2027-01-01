@@ -1,0 +1,14 @@
+2027-01-01T18:54:30+09:00
+<cursor_untrusted_data_redacted source="TS">
+false
+Traceback (most recent call last):
+  File "/home/workdir/banma-hyo/validations/recency_weighted_20270101/ydecay_evaluate.py", line 11, in <module>
+    G={'__file__':f'{OLD}/s9_eval.py','__name__':'ydE'}; exec(compile(src,'s9_defs','exec'),G)
+                                                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "s9_defs", line 43
+    out.append(dict(rid=rid,miss=0,date=D,layer=L,band=band(RR.pre_moist[rid]),hit=int(bool(hp)),pay=float(sum(hp)),zero=int((not hp) and (not dh) and len(bb&t3)==0),box='-'.join(map(str,sorted(bb))))))
+                                                                                                                                                                                                         ^
+SyntaxError: unmatched ')'
+[kept] code2, r
+[cells[7]]
+</cursor_untrusted_data_redacted>

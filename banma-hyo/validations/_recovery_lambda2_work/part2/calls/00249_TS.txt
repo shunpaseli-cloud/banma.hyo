@@ -1,0 +1,10 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${O}; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import pandas as pd
+for v in ['d4b','d4c']:
+  A=pd.read_csv(f'{v}/D3_agreement_by_config.csv'); print(v,A[A.config.str.startswith('D')][['layer','box_same','box_same_rate','mean_rank_corr']].to_string(index=False))
+  S=pd.read_csv(f'{v}/D3_summary.csv'); print(S[S.period.str.startswith('2024')&S.slice.isin(['全体','≤3歳'])][['slice','in1','in2','in3','roi_ex_top3']].to_string(index=False))
+  print(S[S.period.isin(['2024','2025','2026'])&(S.slice=='≤3歳')][['period','races','hits','hit_rate','roi','zero']].to_string(index=False))
+E
+sha256sum -c protected_before_v4c.sha256 --quiet 2>&1 | tail -3; echo rc=$?; sha256sum $(awk '{print $2}' protected_before_v4c.sha256) > /tmp/l2_after.txt; test -e protected_after_v4c.sha256 || cp /tmp/l2_after.txt protected_after_v4c.sha256; cmp protected_before_v4c.sha256 protected_after_v4c.sha256 && echo SHA_SAME; wc -l protected_after_v4c.sha256`,block_until_ms:120000});
+console.log(r.stdout.slice(-5000),r.stderr.slice(-500));

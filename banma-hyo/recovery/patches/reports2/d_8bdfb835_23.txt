@@ -1,0 +1,101 @@
+<cursor_untrusted_data_redacted source="TS">
+rid,date,layer,year,half,band_prerace,box,hit,pay,zero,pays_p,t3,deadheat,prerace_moist,box_eval,box_p4,split,p4_h,p4_p,p4_z,base_h,base_p,base_z
+20230701-R01,2023-07-01,≤3歳,2023,2023後半,乾<1.8,1-3-4,0,0,0,"[[[2, 4, 5], 8080]]","{2, 4, 5}",False,0.5,1-2-4,1-2-4,Split3_Fold2024_innerSel2023H2,0,0.0,0,0,0,0
+20230701-R02,2023-07-01,≤3歳,2023,2023後半,乾<1.8,3-7-9,0,0,0,"[[[1, 6, 9], 11700]]","{1, 6, 9}",False,0.5,1-6-7,1-6-7,Split3_Fold2024_innerSel2023H2,0,0.0,0,0,0,0
+consensus_box_20270101:
+README.md
+agreement_overlap_breakdown.csv
+bootstrap_meeting_day.csv
+breakdown_year_half_moisture.csv
+evaluate.py
+judgement.csv
+preregistered_rules.json
+preregistered_rules.sha256
+preregistered_rules.time
+protected_after.sha256
+protected_before.sha256
+protected_before.time
+race_level_consensus.csv
+reference_2023H2.csv
+report.md
+summary_overall_layers.csv
+top3_contribution.csv
+
+layer_hybrid_prod_p4_20270101:
+README_shadow.md
+bootstrap_meeting_day.csv
+breakdown_year_half_moisture.csv
+protected_after.sha256
+protected_before.sha256
+race_level_base_p4.csv
+report.md
+reproduction_oos_layers.csv
+settle_dryrun.py
+shadow_dryrun_settled_20261228_30.csv
+shadow_dryrun_summary_20261228_30.csv
+shadow_out
+shadow_rule.py
+step1_identify.py
+step2_evaluate.py
+summary_overall_layers.csv
+top3_contribution.csv
+walkforward_assignment.csv
+
+leak_check_20270101:
+consensus_rainband_moisture_check.csv
+consensus_rainband_reband.csv
+prod_copy
+protected_before.sha256
+protected_before.time
+sample_dates.json
+scripts
+usage_start.txt
+v4e_feature_diff_by_date.csv
+v4e_feature_diff_by_date_all36.csv
+v4e_feature_diff_summary.csv
+v4e_feature_diff_summary_all36.csv
+work
+
+==> consensus_box_20270101/agreement_overlap_breakdown.csv <==
+group,model,races,hits,roi,roi_ex_top3,zero,d_hits,d_roi,changed_vs_base,layer
+一致,基準,1077,148,114.98,100.03,56,0,0.0,0,
+
+==> consensus_box_20270101/bootstrap_meeting_day.csv <==
+model,group,meeting_days,d_hits,d_hits_lo,d_hits_hi,d_roi,d_roi_lo,d_roi_hi,p_both_ge
+P4,全体,434,31,-16.0,73.02499999999986,-3.94,-32.24,21.58,0.381
+
+==> consensus_box_20270101/breakdown_year_half_moisture.csv <==
+dim,group,model,races,hits,roi,roi_ex_top3,zero,d_hits,d_roi,changed_vs_base,layer
+年,2024,基準,1788,91,79.03,62.82,190,0,0.0,0,
+
+==> consensus_box_20270101/judgement.csv <==
+rule,hits,roi,d_hits,d_roi,years_both_ge,year_detail,champion,roi_only_improved
+R1,398,95.72,36,-0.87,1,2024:+10/-3.21pt; 2025:+15/-4.60pt; 2026:+11/+5.05pt,False,False
+
+==> consensus_box_20270101/race_level_consensus.csv <==
+rid,date,layer,year,half,band_prerace,box,hit,pay,zero,deadheat,box_base,box_p4,overlap,box_R1,box_R2,box_R3,box_R4,agree,base_h,base_p,base_z,base_k,p4_h,p4_p,p4_z,p4_k,R1_h,R1_p,R1_z,R1_k,R2_h,R2_p,R2_z,R2_k,R3_h,R3_p,R3_z,R3_k,R4_h,R4_p,R4_z,R4_k
+20230701-R01,2023-07-01,≤3歳,2023,2023後半,乾<1.8,1-3-4,0,0,0,False,1-3-4,1-2-4,2,1-2-4,1-2-4,1-2-4,1-3-4,食い違い,0,0.0,0,1,0,0.0,0,2,0,0.0,0,2,0,0.0,0,2,0,0.0,0,2,0,0.0,0,1
+
+==> consensus_box_20270101/reference_2023H2.csv <==
+group,model,races,hits,roi,roi_ex_top3,zero,d_hits,d_roi,changed_vs_base
+全体,基準,972,50,60.92,46.02,80,0,0.0,0
+
+==> consensus_box_20270101/summary_overall_layers.csv <==
+group,model,races,hits,roi,roi_ex_top3,zero,d_hits,d_roi,changed_vs_base
+全体,基準,5191,362,96.59,85.3,532,0,0.0,0
+
+==> consensus_box_20270101/top3_contribution.csv <==
+rule,net_pay_diff,top3_gain_sum,top3_races,share_top3,gained_hits,lost_hits
+R1,-27170.0,112000.0,20261121-R09:41140;20260108-R12:39610;20240722-R04:31250,,114,78
+1:# 基準 H_prev_all3 × 再建 P4_layer_rule 合議BOX検証
+11:| P4_layer_rule 単独（参考） | 393 | 92.66% | 82.68% | 388 | +31・−3.93pt | — | 参考 |
+24:- 基準の馬別スコアは `validations/missed_horse_profile_20270101/horse_dataset.pkl`（in_box が基準BOXと6,979R全件一致）。P4 は `phase4_scores.csv.gz` の P4_layer_rule（Split3 の各年）。(rid, umaban) で突き合わせ、頭数が合わないレースは0件。
+64:| 区分 | 対象R | 基準 | P4単独 | R1 | R2 | R3 |
+86:| P4単独 | 64 | 102.40% | +14・+41.48pt |
+92:2023年後半では R1・R2 が両方で基準を上回ったが、この期間の P4 は選別期間のスコアで、2024〜2026年では再現していない。判定には使わない。
+96:参考までに、再建の毎日の `share_for_lambda/daily_20270102/horse_scores.csv` の中身を確かめた。スコアは同じ日の `forward_pred_graded_cand_20270102.csv` の **NP_blend 列と完全一致**（最大差0）で、P4_basebag+P3rank の score 列とは違う（上位3頭の一致は12R中9R）。また過去の P4_layer_rule と NP_blend は、2024〜2026年で上位3頭が5,191R中4,984R（96.0%）一致（≤3歳100%、≥4歳平場91.0%、重賞86.1%）。つまり毎日の horse_scores.csv は NP_blend で、今回検証した P4_layer_rule とは完全には同じではない。
+109:3. **重賞の R1**：79Rで11的中・63.90%（基準7・27.00%）。本番の重賞はすでに P4_basebag+P3rank（11的中・109.66%）に切り替える決定済みなので、そちらより劣る。
+110:4. **≥4歳平場の R1**：196的中・80.34%（基準192・77.44%）だが、2024年は回収率−8.59pt、2026年は−3的中で安定しない。P4単独（195・95.65%）にも届かない。
+[kept] r
+[cells[10]]
+</cursor_untrusted_data_redacted>

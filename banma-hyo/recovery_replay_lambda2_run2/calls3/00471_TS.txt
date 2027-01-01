@@ -1,0 +1,15 @@
+import { shell, writeFile } from "bot/box";
+await writeFile({path:N+"/mde_probe3.py",contents:`import pandas as pd, numpy as np
+V='${V}'
+x=pd.read_pickle(f'{V}/loop_redo_protocol_20270101/real_run_v4e_1/_race_out.pkl')
+races=x['races']; c=x['race_out']['C10']['conf']
+for k,v in c.items(): print('conf',k,type(v), (len(v) if hasattr(v,'__len__') else v), (list(v.items())[:2] if isinstance(v,dict) else (v[:3] if hasattr(v,'__getitem__') and not isinstance(v,str) else '')))
+a=x['race_out']['C10']['asm']['expanding']; print('asm',type(a), (list(a.keys())[:10] if isinstance(a,dict) else getattr(a,'shape',None)))
+print('chosen',x['chosen'][:3],'skipped',x['skipped'][:3])
+y=pd.read_pickle(f'{V}/payout_weighted_20270101/v4e_component_weighted/_results.pkl'); print(type(y))
+if isinstance(y,dict):
+    for k,v in list(y.items())[:12]: print(' ',k,type(v),getattr(v,'shape',None),(v.columns.tolist()[:15] if hasattr(v,'columns') else ''))
+elif hasattr(y,'columns'): print(y.shape,y.columns.tolist()); print(y.head(2).to_string())
+`});
+const r=await shell({command:`cd ${N}; python3 mde_probe3.py 2>&1 | tail -40`});
+console.log(r.stdout.slice(0,8000));

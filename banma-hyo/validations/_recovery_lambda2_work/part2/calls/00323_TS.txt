@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma_band_winner_profiles/shared; grep -n -i "graded\\|base\\|prod" README.md | head -30; grep -rln "prod_score" /workspace/banma_band_winner_profiles --include=*.py | head; grep -rln "graded" /workspace/banma_band_winner_profiles --include=*.py | head`,block_until_ms:60000});
+console.log(r.stdout.slice(0,5000));

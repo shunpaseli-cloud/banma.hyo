@@ -1,0 +1,16 @@
+---
+pid: 187267
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('frontend/src/snapshotPolicy.js');s=p.read_text().replace(\"export const stamp=()=>new Date().toLocaleString('sv-SE',{timeZone:'Asia/Tokyo'}).replace(' ','T')+'+09:00'\", \"export const stamp=()=>new Date(Date.now()+9*3600000).toISOString().replace('Z','+09:00')\");p.write_text(s)\np=Path('frontend/src/predictionSnapshot.js');s=p.read_text();needle='export async function refreshSnapshot';idx=s.index(needle);s=s[:idx]+'''export function adoptLocalSnapshot(){\n try{\n  const id=localStorage.getItem('banma.snapshot.latestVersion');if(!id)return false\n  const candidate=validateSnapshot(JSON.parse(localStorage.getItem(`banma.snapshot.history.${id}`)))\n  if(JSON.stringify(candidate.meta.models)!==JSON.stringify(compiled.models)||candidate.meta.source_races_sha256!==initial.meta.source_races_sha256)return false\n  const a=Date.parse(candidate.meta.generated_at_asia_tokyo),b=Date.parse(state.snapshot.meta.generated_at_asia_tokyo)\n  if(a>b||a===b&&candidate.meta.version>state.snapshot.meta.version){publish({snapshot:candidate,status:'checking',persistence:'browser_history'});return true}\n }catch{}return false\n}\n'''+s[idx:]\ns=s.replace(' lastAttempt=now();publish', ' adoptLocalSnapshot()\\n lastAttempt=now();publish')\ns=s.replace(' inflight=(async()=>{\\n  try{', \" inflight=(async()=>{\\n  const fetchLatest=(url,options={})=>fetcher(url,{...options,signal:AbortSignal.timeout(15000)})\\n  try{\")\ns=s.replace('await fetcher(', 'await fetchLatest(')\ns=s.replace('inputHash.slice(0,12)}`', 'inputHash.slice(0,8)}-${crypto.randomUUID().slice(0,8)}`')\np.write_text(s)\np=Path('frontend/src/components/SnapshotInfo.jsx');s=p.read_text().replace('useSnapshot,refreshSnapshot','useSnapshot,refreshSnapshot,adoptLocalSnapshot');s=s.replace(\"  addEventListener('focus',revisit);\", \"  const crossTab=event=>{if(event.key==='banma.snapshot.latestVersion'){adoptLocalSnapshot();refreshSnapshot({force:true})}}\\n  addEventListener('storage',crossTab);addEventListener('focus',revisit);\")\ns=s.replace(\"return()=>{clearInterval(interval);\", \"return()=>{clearInterval(interval);removeEventListener('storage',crossTab);\")\np.write_text(s)\nPY\ncd frontend && node tests/shared-snapshot.mjs"
+title: "Add bounded latest-data fetches and shared immutable browser history adoption across tabs/revisits; retest single-store synchronization"
+status: succeeded
+started_at: 2026-11-07T21:38:47.754Z
+running_for_ms: 1545     
+---
+PASS shared snapshot: all36 exact CLI replay; normal/confidence/results/detail same version/top3/score/confidence/6 tickets; Nov8 R4 4-10-8/.744; one concurrent calculation; stable load order; latest-input refresh; immutable history; stale/version mismatch/missing weather; strict prestart boundary; no auto learning.
+
+---
+exit_code: 0
+elapsed_ms: 1544
+ended_at: 2026-11-07T21:38:49.298Z
+---

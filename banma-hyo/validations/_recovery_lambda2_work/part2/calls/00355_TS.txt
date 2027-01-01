@@ -1,0 +1,24 @@
+import { writeFile, shell } from "bot/box";
+const rep=(t:string,a:string,b:string)=>{ if(!t.includes(a)) throw new Error("missing: "+a.slice(0,60)); return t.split(a).join(b); };
+let t=s;
+t=rep(t,'"""【v4e:','"""【v4f: v4e の写し。変更は「2023年1月2日以降の重賞×全頭4歳以上」だけ: 基礎を card M1（s8_cache_m1.npz、a22 特徴・月次PL・重みなし）に、ロジットを既存 analyze_graded.py と同じ手順（履歴窓2023年1月2日〜・40走上限なし・重賞フラグ=種別「重賞」かつ2023年4月30日以降・学習は4歳以上の完走行40行以上、s8b_cache_wf4_gk2.pkl の WF4a）に。全頭ロジットがあれば 0.5·z(M1)+0.5·z(ロジット)、無ければ M1 上位3頭。2022年以前は v4e と同じ。既定は評価のみ（d4f/ に書く）、引数 save のときだけ horse_scores_2019_2026_v4f.csv を書く（比較してから保存）】\n【v4e:');
+t=rep(t,'horse_scores_2019_2026_v4e.csv','horse_scores_2019_2026_v4f.csv');
+t=rep(t,"W=f'{OUT}/d4e'","W=f'{OUT}/d4f'; import sys, pickle; SAVE=(len(sys.argv)>1 and sys.argv[1]=='save')");
+t=rep(t,"# ---- BOX ----","M1=dict(np.load(f'{OUT}/s8_cache_m1.npz',allow_pickle=True)['M1'].item())\nWF4=pickle.load(open(f'{OUT}/s8b_cache_wf4_gk2.pkl','rb'))['WF4a']\n# ---- BOX ----");
+t=rep(t,"    if rid in GX and cfg['graded']:\n        lg=WF.get(rid) if cfg['graded']=='wf' else PRODL.get(rid)",
+"    if rid in GX and cfg['graded']=='v4f' and RR.date[rid]>='2023-01-02':\n        b=np.array([M1.get(rid,{}).get(int(x),np.nan) for x in g.umaban.values],float)\n        if np.isfinite(b).all():\n            lg=WF4.get(rid)\n            return 0.5*z(b)+0.5*z(lg) if (lg is not None and np.isfinite(lg).all()) else b\n    if rid in GX and cfg['graded']:\n        lg=WF.get(rid) if cfg['graded'] in ('wf','v4f') else PRODL.get(rid)");
+const cfgStart=t.indexOf("CFG={'C0"); const cfgEnd=t.indexOf("BRC=pd.read_csv");
+t=t.slice(0,cfgStart)+"CFG={'D v4e':dict(classup=True,graded='wf'),\n     'F v4f候補（2023年以降の重賞を既存手順に）':dict(classup=True,graded='v4f')}\n"+t.slice(cfgEnd);
+t=rep(t,"if c.startswith('D '): keep[rid]=(s,bi)","if c.startswith('F '): keep[rid]=(s,bi)");
+t=rep(t,"RL=pd.DataFrame(res['D ＋graded5（係数は開催日前の重賞で学習）＝v4e採用'])","RL=pd.DataFrame(res['F v4f候補（2023年以降の重賞を既存手順に）']); RLD=pd.DataFrame(res['D v4e']); RLD.to_csv(f'{W}/D3_race_level_v4e_recalc.csv',index=False,encoding='utf-8-sig')");
+t=rep(t,"if os.path.exists(p): raise SystemExit('horse_scores_2019_2026_v4f.csv は既にある（上書きしない）')\nHS[cols].to_csv(p,index=False,encoding='utf-8-sig')",
+"if SAVE:\n    if os.path.exists(p): raise SystemExit('horse_scores_2019_2026_v4f.csv は既にある（上書きしない）')\n    HS[cols].to_csv(p,index=False,encoding='utf-8-sig'); print('保存',p)");
+// summary for D too: after SU saved
+t=rep(t,"SU=pd.DataFrame(out); SU.to_csv(f'{W}/D3_summary.csv',index=False,encoding='utf-8-sig')",
+"SU=pd.DataFrame(out); SU.to_csv(f'{W}/D3_summary.csv',index=False,encoding='utf-8-sig')\nn_m1=sum(1 for r in GX if RR.date[r]>='2023-01-02' and r in M1); n_gx23=sum(1 for r in GX if RR.date[r]>='2023-01-02'); print('2023年以降の全頭4歳以上重賞',n_gx23,'M1あり',n_m1,'WF4あり',sum(1 for r in GX if r in WF4))\nchg=(RL.set_index('rid').box!=RLD.set_index('rid').box); print('BOXが変わったレース',int(chg.sum()),'最初',RL.set_index('rid')[chg].index.min())");
+t=rep(t,"os.makedirs(W,exist_ok=True)","os.makedirs(W,exist_ok=True)");
+const e1=t.indexOf("if os.path.exists(f'{OUT}/horse_scores_2019_2026_v4f.csv'): raise SystemExit");
+console.log(e1>0);
+await writeFile({path:O+"/stageD_evaluate_v4f.py",contents:t});
+const r=await shell({command:`cd ${O}; ls horse_scores_2019_2026_v4f.csv d4f 2>&1 | head -3; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 stageD_evaluate_v4f.py 2>&1 | grep -v Warning | tail -80`,block_until_ms:780000});
+console.log(r.stdout.slice(-9000),r.stderr.slice(-1000));

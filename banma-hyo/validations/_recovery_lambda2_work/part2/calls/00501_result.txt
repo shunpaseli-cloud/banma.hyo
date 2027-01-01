@@ -1,0 +1,31 @@
+2027-01-01T20:55:48+09:00
+<cursor_untrusted_data_redacted source="TS">
+"""Export production v3 per-horse scores + per-race hit/pay (read-only reuse of v3_weight_sweep sweeplib). Writes only under elo/outputs."""
+import sys, os
+sys.path.insert(0, "/home/workdir/banma-hyo/validations/v3_weight_sweep_20261213/scripts")
+os.environ.setdefault("OMP_NUM_THREADS","1")
+from sweeplib import *
+OUT = "/workspace/banma_alt_methods_20261214/elo/outputs"
+# --- Y v3 score (same as y_eval defaults) ---
+raw = y_raw(); kpen=0.05; w=0.5; thr=2.7
+S = np.maximum(raw, 0.001) - np.where(Yo.mem == 1, 0.0, kpen * np.minimum(Yo.hs, 3.0))
+rm = np.zeros(nD, bool); rm[yrow] = (YH_Y >= thr)[rowrace[yrow]]
+S = np.where(rm, S + w * SCALE * Z / SD, S)
+hY, pY, bY = Yo.run(np.where(np.isnan(S), 0, S))
+print("Y con", int(hY[CON_Y].sum()), "sel", int(hY[SEL_Y].sum()))
+ydf = pd.DataFrame(dict(rid=D.rid[yrow], umaban=D.u[yrow].astype(int), v3=S[yrow], mem_y=Yo.mem[yrow] if len(Yo.mem)==nD else np.nan))
+ydf.to_csv(f"{OUT}/v3_scores_Y.csv.gz", index=False)
+yr = pd.DataFrame(dict(rid=Yo.rids, date=Yo.date, hit=hY, pay=pY, box=["-".join(map(str,sorted(map(int,b)))) for b in bY], sel=SEL_Y, con=CON_Y))
+# --- O_normal v3 utility ---
+wv = np.where(ONm & (YH_K >= 2.5), 0.5, np.where(ONm & (YH_K >= 1.8), 0.25, 0.0))
+UO = BASE0 + A1 * wv[ri]
+hO, pO = o_eval()
+print("O con", int(hO[CON_O].sum()), "sel", int(hO[SEL_O].sum()), "G con", GR_CON, "G sel", GR_SEL)
+kr = pd.DataFrame(dict(rid=K.races.rid.values, date=K.date, layer=K.layer, period=K.period, hitO=hO, payO=pO, hitK=K.prod[0], payK=K.prod[1]))
+kr.to_csv(f"{OUT}/v3_kit_races.csv.gz", index=False); yr.to_csv(f"{OUT}/v3_Y_races.csv.gz", index=False)
+np.save(f"{OUT}/v3_util_kitrows.npy", np.where(K.layer[ri] == "O_normal", UO, BASE0))
+print("TOTAL con", int(hY[CON_Y].sum()) + int(hO[CON_O].sum()) + GR_CON, "nY", len(Yo.rids), "Y_con_races", int(CON_Y.sum()), "O_con", int(CON_O.sum()))
+print("Yo.mem len", len(Yo.mem), "nD", nD)
+[kept] r
+[cells[20]]
+</cursor_untrusted_data_redacted>

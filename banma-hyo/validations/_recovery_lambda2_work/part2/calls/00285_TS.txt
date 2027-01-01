@@ -1,0 +1,6 @@
+import { read, shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const b=await read({path:O+"/stageB_patch_v4mb.py"});
+console.log(b.content);
+const s=await shell({command:`cd ${O}; sed -n 55,153p stageB_features_v3mb.py | grep -n "date\\|for \\|hist\\[" | head -30`});
+console.log(s.stdout);

@@ -1,0 +1,71 @@
+2027-01-01T16:56:16+09:00
+<cursor_untrusted_data_redacted source="TS">
+957 analyze_graded.py
+15:from sklearn.linear_model import LogisticRegression
+21:from sklearn.preprocessing import StandardScaler
+29:MODEL_SHA = "3b711cf0d157bbe8f0ef2a2c3032c4040d9d41f577c7e16a8a4a211bd05ec6c2"
+34:def parse_date(s: str) -> date:
+38:def norm_finish(finish, field_size):
+44:def bootstrap_day_block(items, day_key, stat_fn, n_boot=N_BOOT, seed=SEED):
+82:def rate_stats(starts):
+108:def diff_stats_factory(label_a, label_b, key="group"):
+109:    def fn(items):
+128:def spearman_avg_per_race(rows, score_key, outcome_key="finish"):
+151:def safe_auc(y, p):
+162:def main():
+196:    # Yes - pre-race form should include all prior starts of the horse in the window,
+257:        prior = [s for s in hist if (s["date"] < row["date"])]
+261:        # leak check: prior must not include same-day or future
+262:        for s in prior:
+264:                leak_flags.append(("prior_not_before", row["canonical_id"], row["horse_id"]))
+266:        finished_prior = [s for s in prior if s["status"] == "finished" and s["finish"] is not None]
+267:        last5 = finished_prior[-5:]
+273:        career_n = len(prior)
+274:        career_wins = sum(1 for s in prior if s["finish"] == 1 and s["status"] == "finished")
+276:        last_start = finished_prior[-1] if finished_prior else None
+279:        prior_graded = sum(1 for s in prior if s["is_graded"])
+280:        prior_graded_ext = sum(1 for s in prior if s["is_graded_ext"])
+281:        # truncated history flag: fewer than 5 finished priors OR race in first 60 days of window
+282:        truncated = n_last5 < 5 or row["date"] < "2023-03-01"
+286:            "n_prior_starts": career_n,
+294:            "prior_graded_count": prior_graded,
+295:            "prior_graded_ext_count": prior_graded_ext,
+296:            "history_truncated": truncated,
+390:    def paired_stat(rows):
+392:        def mean_diff(key):
+430:    # require at least 1 prior finished for score features
+434:    for sk in ("score_last5_inv", "score_last5_norm_inv", "score_career_wr", "score_last5_wr", "prior_graded_count"):
+435:        # for prior_graded_count higher may or may not be better — still report spearman
+440:            rows_sc.append({**r, "_score": r[sk] if sk != "prior_graded_count" else r[sk]})
+449:        # For AUC, higher score should predict top3. prior_graded_count as-is.
+464:        "prior_graded_count",
+465:        "n_prior_starts",
+471:    def row_vec(r):
+481:    # Minimum training graded starts before fitting
+482:    MIN_TRAIN = 40
+488:            if r["date"] < d and r["status"] == "finished" and row_vec(r) is not None
+500:                        **{k: r[k] for k in ("date", "canonical_id", "horse_id", "name", "finish", "win", "top3", "field_size", "grade", "history_truncated")},
+505:                        "model_fitted": False,
+506:                        "n_train": len(train),
+515:        scaler = StandardScaler()
+516:        Xs = scaler.fit_transform(X_train)
+519:        fit_top3 = len(set(y_top3.tolist())) > 1
+520:        fit_win = len(set(y_win.tolist())) > 1
+548 2023-04-30 2026-11-08
+                     min         max  count
+model_fitted                               
+False         2023-04-30  2023-07-16     45
+True          2023-08-13  2026-11-08    503
+history_truncated
+False    547
+True       1
+Name: count, dtype: int64
+date
+2023     93
+2024    246
+2025    394
+2026    538
+Name: n_train, dtype: int64
+[kept] r
+[cells[13]]
+</cursor_untrusted_data_redacted>

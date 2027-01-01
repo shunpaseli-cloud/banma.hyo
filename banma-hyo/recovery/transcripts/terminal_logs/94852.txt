@@ -1,0 +1,23 @@
+---
+pid: 5362
+cwd: "/workspace"
+command: "sleep 45; ls /home/workdir 2>&1 | head -3; mount | grep -vE \"proc|sys|cgroup|tmpfs|devpts|mqueue\" | head -20; cat /etc/fstab 2>/dev/null | head"
+status: succeeded
+started_at: 2027-01-01T12:32:22.062Z
+running_for_ms: 45070    
+---
+ls: cannot access '/home/workdir': No such file or directory
+/dev/vdc on / type ext4 (rw,relatime)
+hugetlbfs on /dev/hugepages type hugetlbfs (rw,relatime,pagesize=2M)
+/dev/vdb on /mnt/bot type ext4 (rw,relatime)
+/dev/vdb on /home/box type ext4 (rw,relatime)
+/dev/vdb on /workspace type ext4 (rw,relatime)
+/dev/vdc on /var/lib/sand-box-runtime/allow type ext4 (ro,relatime)
+cursor-agent-store on /cursor/stores type fuse.agent-store (rw,nosuid,nodev,relatime,user_id=0,group_id=0,default_permissions,allow_other)
+# UNCONFIGURED FSTAB FOR BASE SYSTEM
+
+---
+exit_code: 0
+elapsed_ms: 45070
+ended_at: 2027-01-01T12:33:07.132Z
+---

@@ -1,0 +1,14 @@
+2027-01-01T20:56:58+09:00
+<cursor_untrusted_data_redacted source="TS">
+9:FEATS = ["prank", "elo", "last5_fin_mean", "form_last1", "horse_prev_fin_mean", "horse_win_rate_10", "top3_streak", "form_slope",
+17:def load():
+18:    Z = np.load(OUT / "dataset.npz", allow_pickle=False)
+19:    d = {k: Z[k] for k in Z.files}; names = list(d["names"])
+20:    for j, n in enumerate(names): d[n] = d["X"][:, j]
+27:def feat(d, name, T):
+32:def bstats(rows):
+36:def bdiff(base, alt, seed=SEED):
+46:def roi_ci(rows, seed=SEED):
+[kept] r
+[cells[34]]
+</cursor_untrusted_data_redacted>

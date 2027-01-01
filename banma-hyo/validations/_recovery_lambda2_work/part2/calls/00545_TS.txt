@@ -1,0 +1,25 @@
+import { writeFile, shell } from "bot/box";
+await writeFile({path:W+"/s7_check_json_conv.py",contents:`import sys, json
+W='${W}'; sys.path.insert(0,W); import age4flat_daily as AD
+src=open(f'{W}/age4flat_daily.py').read()
+fn=src.split('def load_history')[1].split('def fetch_official_month')[0]
+fn='def load_history2'+fn.replace("            if rid in have: continue\\n","")
+g=dict(vars(AD)); exec(fn,g)
+out,moist,added=g['load_history2']([str(AD.H/'official/obihiro_2026_12.json')])
+conv={}; 
+for r in out:
+    if r.get('src','').startswith('official_json'): conv[r['rid']]=r
+base={r['rid']:r for r in out if r.get('src')=='canonical_ext'}
+n=0; bad=[]
+for rid,r in conv.items():
+    b=base.get(rid)
+    if not b: continue
+    n+=1
+    ka=[(h['no'],h['key'],h['age'],h['w'],h['finish'],h['status'],h['jockey']) for h in r['horses']]; kb=[(h['no'],h['key'],h['age'],h['w'],h['finish'],h['status'],h['jockey']) for h in b['horses']]
+    if ka!=kb or r['ctype']!=b['ctype'] or r['cval']!=b['cval'] or sorted(map(tuple,r['trifecta']))!=sorted(map(tuple,b['trifecta'])): bad.append(rid)
+print('Dec races converted',len(conv),'compared',n,'mismatch',len(bad),bad[:5])
+if bad:
+    r=conv[bad[0]]; b=base[bad[0]]; print(r['name'],r['ctype'],r['cval'],b['ctype'],b['cval']); print(r['horses'][0]); print(b['horses'][0]); print(r['trifecta'],b['trifecta'])
+`});
+const r=await shell({command:`cd ${W}; timeout 300 python3 s7_check_json_conv.py 2>&1 | tail -12`, block_until_ms:320000});
+console.log(r.stdout.slice(-3000));

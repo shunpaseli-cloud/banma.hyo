@@ -1,0 +1,17 @@
+---
+pid: 398098
+cwd: "/workspace/banma_results_20261206_publish/raw"
+command: "cd /workspace/banma_results_20261206_publish; cat > fetch.sh <<'E'\n#!/bin/bash\n# fetch NAR/Sportsnavi raw for 2026-12-06 (public pages only)\ncd /workspace/banma_results_20261206_publish/raw\nD=2026-12-06\ncurl -s -m 30 -D racelist/$D.hdr -o racelist/$D.html \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f06&k_babaCode=3\"\ncurl -s -m 30 -D nar/refund_$D.hdr -o nar/refund_$D.html \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_raceDate=2026%2f12%2f06&k_babaCode=3\"\nfor r in $(seq 1 12); do n=$(printf %02d $r)\n curl -s -m 30 -D nar/${D}_r$n.hdr -o nar/${D}_r$n.html \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f06&k_babaCode=3&k_raceNo=$r\"\n curl -s -m 30 -A \"Mozilla/5.0\" -D sportsnavi/20261206_r$n.hdr -o sportsnavi/20261206_r$n.html \"https://sports.yahoo.co.jp/keiba_local/race/result/202612060303$n\"\ndone\nfor part in res1 res2; do curl -s -m 30 -D pdf/0000001792_$part.hdr -o pdf/0000001792_$part.pdf \"https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/$part.pdf\"; done\nfor f in pdf/0000001792_res*.hdr; do echo $f $(head -1 $f); done\ndate +%FT%T%z\nE\nchmod +x fetch.sh; ./fetch.sh; ls -la raw/nar | awk '{print $5,$9}' | grep html | tr '\\n' ' '"
+status: succeeded
+started_at: 2026-12-06T09:22:00.526Z
+running_for_ms: 49403    
+---
+pdf/0000001792_res1.hdr HTTP/2 302 
+pdf/0000001792_res2.hdr HTTP/2 302 
+2026-12-06T18:22:49+0900
+63063 2026-12-06_r01.html 55356 2026-12-06_r02.html 60185 2026-12-06_r03.html 62874 2026-12-06_r04.html 63055 2026-12-06_r05.html 63042 2026-12-06_r06.html 62985 2026-12-06_r07.html 59490 2026-12-06_r08.html 8039 2026-12-06_r09.html 8039 2026-12-06_r10.html 8039 2026-12-06_r11.html 8039 2026-12-06_r12.html 183320 refund_2026-12-06.html 
+---
+exit_code: 0
+elapsed_ms: 49403
+ended_at: 2026-12-06T09:22:49.929Z
+---

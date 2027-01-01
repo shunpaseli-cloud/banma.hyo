@@ -1,0 +1,11 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${O}; python3 -c "
+import numpy as np,pandas as pd
+C=pd.read_pickle('C_horse_scores_v5e.pkl'); d=C.date.astype(str).values
+a=np.load('s9_cache/S_exp_2023.npz',allow_pickle=True); w=np.load('s6_cache/W4.npz',allow_pickle=True); o=np.load('s7_cache/O_a22.npz')['score']
+m=(d>='2023-01-01')&(d<='2023-12-31')&(C.layer.values=='≤3歳')
+print('Y 2023 行',m.sum(),'両方有限',int((np.isfinite(a['raw'])&np.isfinite(w['raw'])&m).sum()),'最大差',np.nanmax(np.abs(a['raw'][m]-w['raw'][m])),'used一致',np.mean(a['used'][m]==w['used'][m]))
+mo=(d>='2023-01-01')&(d<='2023-12-31')&(C.layer.values!='≤3歳')
+print('O 2023 行',mo.sum(),'最大差',np.nanmax(np.abs(a['so'][mo]-o[mo])),'NaN',int(np.isnan(a['so'][mo]).sum()))
+"; (for k in L_exp L_roll S_roll_2023 2021 2022; do OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 s9_longhist.py $k > s9_run_$k.log 2>&1 & done; wait); tail -q -n 3 s9_run_*.log | grep done`,block_until_ms:780000});
+console.log(r.stdout.slice(-3000),r.stderr.slice(-500));

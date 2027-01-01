@@ -1,0 +1,41 @@
+2027-01-01T13:54:04+09:00
+<cursor_untrusted_data_redacted source="TS">
+import sys, json, pickle, importlib.util as iu, numpy as np, pandas as pd
+ROOT = "/workspace/banma_seasonal_why_20261214"; OUT = f"{ROOT}/outputs"
+sp = iu.spec_from_file_location("SL", "/home/workdir/banma-hyo/validations/v3_weight_sweep_20261213/scripts/sweeplib.py"); SL = iu.module_from_spec(sp); sp.loader.exec_module(SL)
+K = SL.K; ONm = SL.ONm; ri = SL.ri
+OB = np.load(f"{OUT}/o_base_recomputed.npz")
+import itertools
+C_ = {n: np.array(list(itertools.combinations(range(n), 3))) for n in range(3, 17)}
+PERM = list(itertools.permutations(range(3)))
+def pl_boxes(S):
+    box = np.full((len(K.races), 3), -1)
+    for (kind, n), (L, rows) in K.G.items():
+        if kind != "PL": continue
+        m_ = ONm[L]; Ls = L[m_]; 
+        if not len(Ls): continue
+        rr = rows[m_]; SS = S[rr]; U = K.u[rr]
+        p = np.exp(SS - SS.max(1, keepdims=True)); p /= p.sum(1, keepdims=True); C = C_[n]; t = np.zeros((len(Ls), len(C)))
+        for a, b, c in PERM:
+            pa, pb, pc = p[:, C[:, a]], p[:, C[:, b]], p[:, C[:, c]]
+            t += pa * pb / np.maximum(1 - pa, 1e-12) * pc / np.maximum(1 - pa - pb, 1e-12)
+        bi = np.argmax(t, 1); box[Ls] = np.sort(U[np.arange(len(Ls))[:, None], C[bi]], axis=1)
+    return box
+wv = np.where(ONm & (SL.YH_K >= 2.5), 0.5, np.where(ONm & (SL.YH_K >= 1.8), 0.25, 0.0))
+res = {}
+P0 = pickle.load(open("/workspace/banma_seasonal_v3_20261214/outputs/per_race_hits.pkl", "rb"))
+for v in ["PROD", "O_S0", "O_H50", "O_H25"]:
+    nb = SL.BASE0 if v == "PROD" else np.where(np.isfinite(OB[v]), OB[v], SL.BASE0)
+    K.base = nb; h, p = K.run(SL.A1 * wv[ri], ONm); box = pl_boxes(nb + SL.A1 * wv[ri]); K.base = SL.BASE0
+    hp = P0["OR"][v]
+    print(v, "hits/pay match saved seasonal trial:", bool(np.array_equal(h, hp[0]) and np.array_equal(p, hp[1])), "box-hit agree", int(((box == K.t3m).all(1) & K.t3ok & ONm).sum()), "hit", int(h[ONm].sum()))
+    res[v] = dict(hit=h, pay=p, box=box, base=nb, score=nb + SL.A1 * wv[ri])
+pickle.dump(res, open(f"{OUT}/o_boxes.pkl", "wb"))
+/workspace/banma_seasonal_why_20261214/scripts/02_boxes.py:26:    nb = SL.BASE0 if v == "PROD" else np.where(np.isfinite(OB[v]), OB[v], SL.BASE0)
+/workspace/banma_seasonal_why_20261214/scripts/02_boxes.py:27:    K.base = nb; h, p = K.run(SL.A1 * wv[ri], ONm); box = pl_boxes(nb + SL.A1 * wv[ri]); K.base = SL.BASE0
+/workspace/banma_seasonal_why_20261214/scripts/03_diff_races.py:51:                     fin=x.get("finish"), sled_weight=float(sled[j]), class_up=float(f.class_up.values[j]), rank_prod=int(rk_p[j]), rank_sel=int(rk_s[j]),
+/workspace/banma_seasonal_why_20261214/scripts/07_sweep_cross.py:21:    nb = np.where(np.isfinite(base), base, SL.BASE0)
+/workspace/banma_seasonal_why_20261214/scripts/07_sweep_cross.py:22:    K.base = nb; h, p = K.run(SL.A1 * wv[ri], ONm); K.base = SL.BASE0; return h, p
+[kept] r
+[cells[23]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,29 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma-hyo/data_dig_lambda2; python3 - <<'E'
+import pandas as pd, json
+b=pd.read_csv('outputs/b_runner_prerace_attrs_2019_2026_v2.csv')
+a=pd.read_csv('outputs/a_history_2019_2022_v2.csv',usecols=['rid','umaban','horse_key','date','post_finish','post_time'])
+rm=pd.read_csv('outputs/races_moisture_payout_2019_2026_recovery.csv')
+# finish for all years
+import glob
+fin={}
+for p in sorted(json.load(open('outputs/_sources_manifest_recovery.json')),key=lambda z:z['ym']):
+  for r in json.load(open(p['path']))['tables']['horselist']:
+    fin[(r['競走年月日']+'-R%02d'%int(r['レース番号']),int(r['馬番']))]=r['着順']
+b['fin']=pd.to_numeric([fin.get((x,int(u)),'') for x,u in zip(b.rid,b.umaban)],errors='coerce')
+base=b[(b.date>='2023-01-02')&(b.date<='2026-12-21')]
+good_r=set(base[base.fin.notna()].rid)
+print('rows in 6979 races',len(base[base.rid.isin(good_r)]),'started rows',base.fin.notna().sum())
+s=b.sort_values(['horse_key','date','rid']).copy(); s=s[s.fin.notna()]; g=s.groupby('horse_key')
+ok=True; m=None
+d={k:g[f'pre_career_{k}'].shift(-1)-s[f'pre_career_{k}'] for k in ['1st','2nd','3rd','other']}
+m=d['1st'].notna()
+e={'1st':(s.fin==1),'2nd':(s.fin==2),'3rd':(s.fin==3),'other':(s.fin>3)}
+good=m.copy(); 
+for k in d: good&=(d[k]==e[k].astype(int))
+print('pre_career consistent among started runs',int(good[m].sum()),'/',int(m.sum()))
+# 2022 time vs races_unified
+U=json.load(open('/workspace/banma_card_horse_score_experiment/races_unified.json'))
+print(type(U), (list(U.keys())[:5] if isinstance(U,dict) else U[0].keys()))
+E`});
+console.log(r.stdout, r.stderr.slice(-800));

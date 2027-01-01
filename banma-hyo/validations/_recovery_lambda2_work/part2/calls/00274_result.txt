@@ -1,0 +1,93 @@
+2027-01-01T16:18:35+09:00
+<cursor_untrusted_data_redacted source="TS">
+== learned_model.json
+method "exp-weighted ridge OLS lambda=0.92, ridge=1, standardized"
+train_days 88
+train_rows 9847
+last_result_date "2026-11-01"
+trained_at "2026-11-06T09:52:09.178Z"
+features ["est_moist", "sled_weight", "body_weight", "age", "sex_male", "sex_gelding", "field", "race_no", "gate", "umaban", "jockey_count", "horse_starts", "horse_prev_fin_mean", "moist_x_body", "moist_x_sled", "body_x_sled", "last5_fin_std", "last5_fin_mean", "same_jockey_n", "same_jockey_fin_mean", "same_moist_bucket_n", "same_moist_bucket_fin_mean", "sled_change_prev", "sled_change_vs_last3mean", "horse_win_streak", "horse_win_rate_10", "jockey_win_streak", "jockey_win_rate_100", "is_grade"]
+['version', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest', 'comment_style', 'card_score_age4', 'graded5_age4']
+final finish len b 30
+== learned_model_rain.json
+method "rain-only exp-weighted ridge OLS lambda=0.92; rows from days with moisture>=1.8"
+train_days 27
+train_rows 3008
+last_result_date "2026-11-01"
+trained_at "2026-11-06T09:52:16.282Z"
+moisture_threshold 1.8
+features ["est_moist", "sled_weight", "body_weight", "age", "sex_male", "sex_gelding", "field", "race_no", "gate", "umaban", "jockey_count", "horse_starts", "horse_prev_fin_mean", "moist_x_body", "moist_x_sled", "body_x_sled", "last5_fin_std", "last5_fin_mean", "same_jockey_n", "same_jockey_fin_mean", "same_moist_bucket_n", "same_moist_bucket_fin_mean", "sled_change_prev", "sled_change_vs_last3mean", "horse_win_streak", "horse_win_rate_10", "jockey_win_streak", "jockey_win_rate_100", "is_grade"]
+['version', 'kind', 'moisture_threshold', 'method', 'lambda', 'features', 'trained_at', 'train_days', 'train_rows', 'last_result_date', 'final', 'snapshots', 'backtest']
+final finish len b 30
+== learned_model_y_signals_p9.json
+method "Y-only exp-weighted ridge lambda=0.92 ridge=1, 29+7 features (same as production y_only_29_signals). rain_final trained on rows whose OWN official moisture>=1.8; heavy_int = ridge on [x, x*(own>=3)] over all Y rows, applied as model([x,x]) when the pre-race gate moisture>=3.0 (overrides rain/normal). final identical to production."
+last_result_date "2026-11-07"
+moisture_threshold 1.8
+heavy_int ['finish']
+features ["est_moist", "sled_weight", "body_weight", "age", "sex_male", "sex_gelding", "field", "race_no", "gate", "umaban", "jockey_count", "horse_starts", "horse_prev_fin_mean", "moist_x_body", "moist_x_sled", "body_x_sled", "last5_fin_std", "last5_fin_mean", "same_jockey_n", "same_jockey_fin_mean", "same_moist_bucket_n", "same_moist_bucket_fin_mean", "sled_change_prev", "sled_change_vs_last3mean", "horse_win_streak", "horse_win_rate_10", "jockey_win_streak", "jockey_win_rate_100", "is_grade", "form_last1", "form_slope", "top3_streak", "class_up", "class_down", "wet_x_class_up", "sled_rel_band"]
+['version', 'kind', 'candidate', 'status', 'method', 'lambda', 'ridge', 'moisture_threshold', 'heavy_threshold', 'features', 'heavy_int_features', 'last_result_date', 'trained_at_asia_tokyo', 'pre_race_gate', 'popularity_odds', 'learned_model_json', 'final', 'rain_final', 'heavy_int', 'check_vs_production', 'effective_from_race_date', 'source_shadow_model_sha256', 'validation']
+final finish len b 37
+posthoc_2026-11-14.json
+posthoc_2026-12-12.json
+posthoc_2026-12-19.json
+../../src/age3ClassUpHeavy.js:14:  layer: 'Y (3歳以下を含むレース)', moisture_threshold: 2.7, feature: 'z_class_up', sign: 1, w: 0.5,
+../../src/age3ClassUpHeavy.js:27:  if (g.value == null || !Number.isFinite(+g.value)) return { applied: false, reason: 'band_moisture_unavailable', adj: zeros, band: g.band }
+../../src/age3ClassUpHeavy.js:28:  if (+g.value < cfg.moisture_threshold) return { applied: false, reason: 'yhat_below_2.7', adj: zeros, yhat: +g.value, band: g.band }
+../../src/boxSelection.js:104:        ...(y && preds?.some(p => p.age3_classup_heavy) ? { age3_classup_heavy: { version: AGE3_CLASSUP_HEAVY.version, applied: true, yhat: preds.find(p => p.age3_classup_heavy).age3_classup_heavy.yhat, w: AGE3_CLASSUP_HEAVY.w, coef: AGE3_CLASSUP_HEAVY.COEF, threshold: AGE3_CLASSUP_HEAVY.moisture_threshold } } : {}),
+../../src/feedback.js:114:      model: L ? { asOf: L.asOf, kind: L.kind, which: L.model, moist: L.moist, plus_hjz: !!rules.features?.plus_hjz, k, w: pw } : null,
+../../src/learnScore.js:16:export const RAIN_TH = RAIN.moisture_threshold
+../../src/learnScore.js:19:  if (mo >= RAIN_TH) { if (RAIN.snapshots[date]) return { m: RAIN.snapshots[date], asOf: date, kind: 'snapshot', model: 'rain', moist: mo }
+../../src/learnScore.js:20:    if (date > RAIN.last_result_date) return { m: RAIN.final, asOf: RAIN.last_result_date, kind: 'final', model: 'rain', moist: mo } }
+../../src/ySignalsGate.js:8:export const Y_RAIN_TH = YMODEL.moisture_threshold ?? 1.8
+../../src/ySignalsScore.js:21:  if (Number.isFinite(g) && g >= model.moisture_threshold && model.rain_final?.finish) return { m: model.rain_final.finish, kind: 'y_signals_p9_rain', rain: true, heavy: false, names: model.features }
+../../src/ySignalsScore.js:27:  const rain = moist != null && Number.isFinite(+moist) && +moist >= (model.moisture_threshold ?? Y_RAIN_TH)
+../../src/ySignalsScore.js:76:  const wet = moist != null && Number.isFinite(+moist) && +moist >= Y_RAIN_TH
+App.jsx
+age3ClassUpHeavy.js
+age4ClassUpWet.js
+age4Elo.js
+boxSelection.js
+calculateSnapshot.js
+cardScoreAge4.js
+components
+confidenceTable.js
+data
+dataSource.js
+feedback.js
+forecastReady.js
+gradedScoreAge4.js
+learnCore.js
+learnScore.js
+lib
+main.jsx
+marks.js
+memrobo.js
+missAnalysis.js
+moisture.js
+moistureV2.js
+pdfRaces.js
+posthocPredictions.js
+predictionPersistence.js
+predictionSnapshot.js
+predictionVersion.js
+prevFinish.js
+raceResults.js
+racecardData.js
+racecards.js
+recentFormDisplay.js
+resultDates.js
+scraper.js
+selectionReason.js
+settlement.js
+skipWarn.js
+snapshotPolicy.js
+storageGuard.js
+styles
+trio.js
+trioPayout.jsx
+upcoming.js
+ySignalsGate.js
+ySignalsScore.js
+[kept] r
+[cells[20]]
+</cursor_untrusted_data_redacted>

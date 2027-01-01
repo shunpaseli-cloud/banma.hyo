@@ -1,0 +1,34 @@
+---
+pid: 439497
+cwd: "/workspace/banma-confidence-date-pages"
+command: "git fetch origin gh-pages && git merge --ff-only origin/gh-pages && python3 - <<'PY'\nimport subprocess,pathlib,shutil,json,hashlib\nroot=pathlib.Path('/workspace/banma-confidence-date-pages');source=pathlib.Path('/workspace/banma-confidence-dates/frontend/dist')\nassert not subprocess.check_output(['git','status','--porcelain'],cwd=root,text=True).strip()\npublic_protected={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in root.iterdir() if p.is_file() and p.name not in ['index.html','404.html','verified-results.json','confidence-results.json','feedback-inputs.json','.git']}\npathlib.Path('/workspace/banma-results-update-20261108-pages-protected.json').write_text(json.dumps(public_protected,indent=2))\nfor f in (source/'assets').iterdir():shutil.copy2(f,root/'assets'/f.name)\nfor name in ['index.html','verified-results.json','confidence-results.json','feedback-inputs.json']:shutil.copy2(source/name,root/name)\nshutil.copy2(source/'index.html',root/'404.html')\nfor name,sha in public_protected.items():assert hashlib.sha256((root/name).read_bytes()).hexdigest()==sha,name\nfor p in (root/'prediction-history').rglob('*'):\n if p.is_file():assert p.read_bytes()==subprocess.check_output(['git','show','HEAD:'+str(p.relative_to(root))],cwd=root)\nprint('Release only new assets/index and three result exports; current public water log, prediction files and archives untouched. Old assets retained for cache compatibility.')\nPY\ngit add assets index.html 404.html verified-results.json confidence-results.json feedback-inputs.json && git -c user.name='Grok Bot' -c user.email='bot@users.noreply.github.com' commit -m \"Deploy 0ad1894 Nov8 results 1-11R; keep12R pending\" && git push origin HEAD:gh-pages"
+title: "Deploy result-only build through existing gh-pages workflow without overwriting water logs, predictions or history"
+status: succeeded
+started_at: 2026-11-08T11:24:21.948Z
+running_for_ms: 2105     
+---
+From https://github.com/shunpaseli-cloud/banma.hyo
+ * branch            gh-pages   -> FETCH_HEAD
+Already up to date.
+Release only new assets/index and three result exports; current public water log, prediction files and archives untouched. Old assets retained for cache compatibility.
+[deploy/confidence-by-date 879aac0] Deploy 0ad1894 Nov8 results 1-11R; keep12R pending
+ 16 files changed, 2676 insertions(+), 379 deletions(-)
+ create mode 100644 assets/ConfidenceRank-CJqn7DiT.js
+ create mode 100644 assets/ConfidenceResults-fPh2zMz9.js
+ create mode 100644 assets/RaceLearning-CgMX7KwM.js
+ create mode 100644 assets/RaceList-B2bzwyFN.js
+ create mode 100644 assets/RaceListTools-DFfwpyJC.js
+ create mode 100644 assets/RecommendationCard-DY9AKJxH.js
+ create mode 100644 assets/calculateSnapshot-DVI1xWTL.js
+ create mode 100644 assets/confidenceTable-B1cbyrD4.js
+ create mode 100644 assets/feedback-B6iyHkz1.js
+ create mode 100644 assets/index-CitcTbce.js
+ create mode 100644 assets/raceResults-ByrAQ5D6.js
+To https://github.com/shunpaseli-cloud/banma.hyo.git
+   bc395d8..879aac0  HEAD -> gh-pages
+
+---
+exit_code: 0
+elapsed_ms: 2105
+ended_at: 2026-11-08T11:24:24.053Z
+---

@@ -1,0 +1,38 @@
+---
+pid: 325914
+cwd: "/workspace/banma_src_dec6_r04/frontend"
+command: "cd /workspace/banma_src_dec6_r04/frontend; time bash /workspace/banma_pred_20261204/run_tests_each.sh $PWD 2>&1 | tee /workspace/banma_scratch_20261206/tests_after.txt; git status --short | grep -v node_modules | grep -v \"prediction\\|confidence-results\\|recommendations\\|racecard\\|races_from_pdf\""
+status: failed   
+started_at: 2026-12-06T03:50:43.171Z
+running_for_ms: 60459    
+---
+rc=0 :: node tests/confidence-date.mjs :: PASS: 19 available dates plus empty date; 62 recommendations, date isolation, confidence order, shared date picker and URL date. 
+rc=0 :: node tests/race-results.mjs :: PASS: 24R official results/payout consistency; unknown states remain unavailable; saved BOX settlement; missing/refunds/cancelled/partial; no training writes. 
+rc=0 :: node tests/confidence-results.mjs :: PASS: common current recommendation version, exact metadata/tickets, postrace-only reference, unknown future returns, bytewise legacy archive and independent old prestart 7R/0 hits. 
+rc=0 :: node tests/official-finishes.mjs :: PASS official finishes: both target component markups, unchanged data, shared classes, scoped wrapping CSS and responsive clamp calculations (not browser-computed styles). 
+rc=1 :: node tests/readable-ui.mjs :: AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:   assert.ok(!/<table|着順スコア|past_form|寄与|λ|feature|牽引力/.test(detail+card)) 
+rc=0 :: node tests/shared-snapshot.mjs :: PASS shared snapshot: 168R (36 preserved + 24 Nov15-16 + 24 Nov21-22 + 12 Nov23 + 12 Nov28 + 12 Nov29 + 12 Nov30 + 12 Dec4 + 12 Dec5 + 12 Dec6 new models) exact CLI replay; normal/confidence/results/detail same version/t
+rc=0 :: python3 -m unittest discover -s tests -p test_moisture_log.py :: OK 
+rc=0 :: node tests/short-comments.mjs :: 
+rc=0 :: node tests/original-confidence-table.mjs :: 
+rc=0 :: node tests/prediction-persistence.mjs :: 
+rc=0 :: node tests/results-no-scroll.mjs :: 
+rc=0 :: node tests/card-score-age4.mjs :: 
+rc=0 :: node tests/graded5-age4.mjs :: 
+rc=0 :: node tests/racecard-view.mjs :: 
+rc=0 :: node tests/recent-form.mjs :: PASS recent-form display: official last-4 inline 着/頭 クラス, 詳細開閉, 取消/中止/失格, missing as —, 11/28 official results, no model change, night-dirt CSS, no kinso horizontal scroll rules. 
+rc=0 :: node tests/posthoc-results.mjs :: 
+rc=1 :: node tests/moisture-v2.mjs :: AssertionError [ERR_ASSERTION]: log unavailable + same weather -> original kept, v1 only 
+rc=0 :: node tests/y-signals-model.mjs :: 
+rc=0 :: python3 -m unittest discover -s tests -p test_moisture_v2.py :: OK 
+rc=0 :: node tests/plus9-age4-elo.mjs :: PASS plus9/age4-elo: p9 gate paths, Elo relative, 3 12/4 races JS == Python shadow AGE4_ELO, effective-date and history_gap fallbacks, learned_model.json unchanged 
+
+real	1m0.434s
+user	1m22.877s
+sys	0m16.136s
+
+---
+exit_code: 1
+elapsed_ms: 60459
+ended_at: 2026-12-06T03:51:43.630Z
+---

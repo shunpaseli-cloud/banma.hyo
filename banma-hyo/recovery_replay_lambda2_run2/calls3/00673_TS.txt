@@ -1,0 +1,8 @@
+import { shell, read, writeFile } from "bot/box";
+const p="/workspace/banma-hyo/data_dig_lambda2/build_w1_recovery.py";
+let c=(await read({path:p})).content;
+c=c.replace("rm=rm[(rm.date>=","rm=rm.rename(columns={'発走時刻':'start_time'})\nrm=rm[(rm.date>=");
+await writeFile({path:p,contents:c});
+const r=await shell({command:`cd /workspace/banma-hyo/data_dig_lambda2; python3 build_w1_recovery.py 2>&1 | tail -3; python3 -c "
+import pandas as pd; d=pd.read_csv('outputs/w1_race_weather_prerace_jma10min_v3.csv'); print(d.iloc[0].to_dict())"`});
+console.log(r.stdout);

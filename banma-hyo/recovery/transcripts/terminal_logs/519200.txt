@@ -1,0 +1,24 @@
+---
+pid: 319498
+cwd: "/workspace/banma-confidence-dates"
+command: "cd /workspace/banma_moisture_usage && python3 -u scripts/evaluate_threshold.py"
+title: "Run rain-threshold walk-forward evaluation"
+status: succeeded
+started_at: 2026-11-30T23:41:49.311Z
+running_for_ms: 597316   
+---
+moisture audit {"eval_races": 6751, "official_moisture_available": 6751, "official_moisture_missing": 0, "lag_equals_same_race_official": 5337, "lag_differs_from_same_race_official": 1414, "lag_equals_reconstructed_previous_official": 6750, "lag_differs_from_reconstructed_previous_official": 1, "lag_expected_missing": 0, "v2_CplusM7_coverage_in_universe": 4855, "v1_M0_coverage_in_universe": 4855, "note": "lag should equal previous official, not the same race. A modest number of same-race equals can occur when moisture is unchanged from the previous race."}
+walk-forward on lag_official...
+repro th_1.8 vs current Y {'match': 3832, 'total': 3832, 'mismatches': []}
+keep_current (363, 6751) th_1.8 (363, 6751)
+robustness v2_effective missing in window 0
+robustness v1_weather missing in window 0
+chosen th_2.5
+train ranking [(0.047818791946308725, 171, 0.5724366144668158, 'th_2.5'), (0.047818791946308725, 171, 0.5723667039522744, 'th_3.0'), (0.04725950782997763, 169, 0.5663730425055928, 'th_1.8'), (0.04725950782997763, 169, 0.5585057792692021, 'th_3.5'), (0.04725950782997763, 169, 0.5585057792692021, 'never_rain'), (0.04697986577181208, 168, 0.6095963832960477, 'th_2.0'), (0.04670022371364653, 167, 0.5771951901565996, 'th_1.5'), (0.046420581655480984, 166, 0.5502376957494407, 'th_1.2'), (0.04614093959731544, 165, 0.5829651379567486, 'always_rain')]
+done
+
+---
+exit_code: 0
+elapsed_ms: 597315
+ended_at: 2026-11-30T23:51:46.626Z
+---

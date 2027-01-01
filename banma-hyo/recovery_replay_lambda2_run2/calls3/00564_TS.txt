@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace && sha256sum banma-hyo-recover-main/frontend/src/data/learned_model.json banma-hyo-recover-main/frontend/src/data/learned_model_y_signals_p9.json banma-hyo-recover-main/frontend/src/data/learned_model_rain.json banma_results_20261228_publish/repo/frontend/src/data/learned_model.json banma_results_20261228_publish/repo/frontend/src/data/learned_model_y_signals_p9.json banma_results_20261228_publish/repo/frontend/src/data/learned_model_rain.json | tee ${W}/protected_3files_start.sha256; ls -la --time-style=+%m-%d_%H:%M banma-hyo-recover-main/frontend/src/data/learned_model.json; cd banma-hyo-recover-main && git log -1 --format='%H %cd' 2>/dev/null | head -1`});
+console.log(r.stdout);

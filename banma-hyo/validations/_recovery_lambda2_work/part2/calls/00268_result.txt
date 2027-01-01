@@ -1,0 +1,41 @@
+2027-01-01T16:17:12+09:00
+<cursor_untrusted_data_redacted source="TS">
+['race_id', 'date', 'layer', 'method', 'umaban', 'horse', 'jockey', 'finish', 'score', 'mem', 'source', 'pays', 'saved_box']
+151 151
+source                     method
+saved_posthoc              top3       26
+saved_production_snapshot  top3      125
+saved_box nonnull 151
+modeled 3795
+source                   method
+kit_replay_current_prod  top3      3795
+saved_box nonnull 0
+build_replay.py
+dump_saved_scores.mjs
+ghp
+grid_per_race.pkl
+grid_validation.py
+inbox_top3_rate_prod_replay.csv
+patch
+penalty_grid_validation.csv
+pred_20261228_before_after.csv
+pred_after_raw.json
+pred_before_raw.json
+replay_horse_scores.csv
+repo
+report.md
+saved_box_scores_20261108_1221.json
+snap_ro
+jockey_penalty_prod_20261227/build_replay.py:5:- 2026-11-08〜2026-12-21: 保存予測（production_snapshot / posthoc）の BOX 決定スコア
+jockey_penalty_prod_20261227/build_replay.py:45:                         source='kit_replay_current_prod', pays=json.dumps([[sorted(c), y] for c, y in pays])))
+jockey_penalty_prod_20261227/build_replay.py:48:saved = json.load(open(f'{OUT}/saved_box_scores_20261108_1221.json'))
+jockey_penalty_prod_20261227/build_replay.py:49:ver = json.load(open('/home/workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data/verified_results.json'))['races']
+jockey_penalty_prod_20261227/build_replay.py:70:                         source='saved_' + rec['kind'], pays=json.dumps(pays), saved_box=json.dumps(sorted(rec['saved_box']))))
+jockey_penalty_prod_20261227/build_replay.py:74:print(df.groupby(['source']).race_id.nunique())
+jockey_penalty_prod_20261227/grid_validation.py:40:                      horse=g.horse.values, finish=g.finish.values, pays=pays, source=g.source.iloc[0],
+jockey_penalty_prod_20261227/grid_validation.py:41:                      saved_box=(json.loads(g.saved_box.iloc[0]) if 'saved_box' in g and isinstance(g.saved_box.iloc[0], str) else None)))
+jockey_penalty_prod_20261227/grid_validation.py:79:    if rc['saved_box'] is not None:
+jockey_penalty_prod_20261227/grid_validation.py:81:        mism += (set(rc['saved_box']) != set(b['box']))
+[kept] V, r
+[cells[14]]
+</cursor_untrusted_data_redacted>

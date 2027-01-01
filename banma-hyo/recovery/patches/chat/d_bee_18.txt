@@ -1,0 +1,67 @@
+<cursor_untrusted_data_redacted source="TS">
+./data_dig_lambda2/README_v4.md
+./data_dig_lambda2/README.md
+./data_dig_lambda2/README_v2.md
+./next_validation_themes.md
+./shadow_records/prod_backfill_20261228_30/README.md
+./shadow_records/_dryrun/graded_p4_model_20270101/dummy/settle/20270102/summary_162149.md
+./shadow_records/_dryrun/graded_p4_model_20270101/real/settle/20270102/summary_162149.md
+./shadow_records/_dryrun/graded_p4_20270101/missing/settle/20270102/summary_161616.md
+./shadow_records/_dryrun/graded_p4_20270101/dummy/settle/20270102/summary_161616.md
+./shadow_records/_dryrun/graded_p4_20270101/real/settle/20270102/summary_161616.md
+./shadow_records/_dryrun/settle/20261230/summary_093439.md
+./shadow_records/_dryrun/settle/20261229/summary_093410.md
+./shadow_records/_dryrun/settle/20261228/summary_093341.md
+./ops/backup_graded_p4_20270101/report.md
+./ops/backup_consensus_rain_20270101/PUBLISH_PREDICTIONS.md
+./ops/backup_graded_p4_model_20270101/PUBLISH_PREDICTIONS.md
+./ops/PUBLISH_PREDICTIONS.md
+./teammate_data/INDEX.md
+./teammate_data/banma-v2-rebuild/reports/phase1_data_audit.md
+./teammate_data/banma-v2-rebuild/reports/phase1_baseline_comparison.md
+---
+./teammate_data/banma-v2-rebuild/reports/phase2_results.md:125:| カット | 対象R | H_prev_all3 | P2_base (=M5a) | P2_feat | P2_rank_feat | P2_layer_feat | P2_layerchoice | P2_fix_base+rankfeat | P2_gate_rankblend | P2_bag_base+rankfeat | **P2_gate_bag_rankblend** |
+./teammate_data/banma-v2-rebuild/BRIEF.md:30:- 現行本番 `H_prev_all3` 参考値（2023年1月2日〜2026年12月21日・6,979R）：
+./validations/jockey_and_sled_affinity_20261228/report.md:11:- **交互作用そのもの（帯成績−馬全体）** を `H_prev_all3` に加えても、2025年内部検証で λ=0（加えない）が選ばれた。2025年で選ばれた相対帯の過去3着内率 `rel_top3_sh`（λ=0.10）は2026年testで +4的中・回収率 +6.81pt だったが、これは帯内の成績水準＝馬の実力寄りで、交互作用ではない。的中差の95%区間は −6〜+15（p=0.50）で、train の回収率は −0.62pt。採用根拠としては弱い。
+./validations/jockey_and_sled_affinity_20261228/report.md:13:- **特徴追加:** 騎手×馬の候補は、2025年で選ばれた `p_fin_sh`（コンビ過去着順スコア、λ=0.20）が train +17的中だが回収率 −3.99pt、2026年test −8的中・−2.31pt。交互作用差分系はすべて λ=0。**本番採用は推奨しない。現行 `H_prev_all3` のまま。**
+./validations/jockey_and_sled_affinity_20261228/report.md:128:| 期間 | 層 | R数 | 基準 H_prev_all3 | 相対帯 過去3着内率 rel_top3_sh λ=0.10 | コンビ過去着順スコア p_fin_sh λ=0.20 |
+./validations/recency_weighted_20270101/report_ydecay.md:121:- 以前の診断の値（0.92 で 74.6%、0.90 で 71.8%）は、v4b を作り直したときの比較です（report_v4c.md）。今の v4e相当（90.6%）とは基準が違うので、数値をそのまま比べることはできません。ただ、**0.92 から離れるほど H_prev_all3 から離れる**という向きは同じでした。
+./validations/recency_weighted_20270101/report_boot_o3o4.md:29:  - ただし、これは H_prev_all3 自体が冬の平場で弱いことを示している面が大きい（冬・確認の平場で v4e も H を上回る）。O3 固有の効果とは言えない。
+./validations/recency_weighted_20270101/report_season_near.md:306:  - O3 は v4e には3年とも勝ったが、H_prev_all3 の的中数に届かず、事前に決めた条件では本命にならない。条件を後から緩めることはしない。
+./validations/confidence_redesign_20270101/report.md:147:7. 注意: 今回の学習は検証用の基準スコア（H_prev_all3）で行った。本番アプリのスコアとは上位3頭の組が52%しか一致しないので、本番に載せるなら本番スコアで作り直して、同じ確認をする必要がある。
+./validations/opp_strength_retrain_20261228/_report_intro.md:9:- **判定: 不採用（現行 H_prev_all3 を維持）。** 相手弱化特徴量（opp_change = 今回相手平均実力 − 前走相手平均実力）の学習係数は、すべての学習窓・両枠（≤3歳枠 / ≥4歳枠）・通常/雨/heavy モデルで**負**（相手が弱くなるほどスコアを上げる向き）で、符号は安定していた。フェアな再学習ベースライン Retrain_Base に対しては、的中数が多くのカットで増え、0頭絡みも減った。
+./validations/opp_strength_retrain_20261228/_report_intro.md:16:- **特徴量（発走前 point-in-time のみ）**: 相手平均実力 = レース内の他馬の通算3着内率（縮小推定、当該レース日より前の履歴のみ）の平均。opp_change = 今回 − 前走（負 = 相手弱化）。opp_now = 今回相手平均実力。opp_change_z = opp_change のレース内 z 値。前走なし等の欠損は学習窓平均で補完。当日オッズ・人気・当日測定馬体重は不使用。馬体重は前走公式馬体重（≤3歳枠は H_prev_all3 の設計行列、≥4歳枠は horse_arrays の馬体重3列を前走公式馬体重へ差し替え）。
+./validations/opp_strength_retrain_20261228/report.md:9:- **判定: 不採用（現行 H_prev_all3 を維持）。** 相手弱化特徴量（opp_change = 今回相手平均実力 − 前走相手平均実力）の学習係数は、すべての学習窓・両枠（≤3歳枠 / ≥4歳枠）・通常/雨/heavy モデルで**負**（相手が弱くなるほどスコアを上げる向き）で、符号は安定していた。フェアな再学習ベースライン Retrain_Base に対しては、的中数が多くのカットで増え、0頭絡みも減った。
+./validations/opp_strength_retrain_20261228/report.md:16:- **特徴量（発走前 point-in-time のみ）**: 相手平均実力 = レース内の他馬の通算3着内率（縮小推定、当該レース日より前の履歴のみ）の平均。opp_change = 今回 − 前走（負 = 相手弱化）。opp_now = 今回相手平均実力。opp_change_z = opp_change のレース内 z 値。前走なし等の欠損は学習窓平均で補完。当日オッズ・人気・当日測定馬体重は不使用。馬体重は前走公式馬体重（≤3歳枠は H_prev_all3 の設計行列、≥4歳枠は horse_arrays の馬体重3列を前走公式馬体重へ差し替え）。
+./validations/consensus_rain_prod_20270101/report.md:21:| 基準の順位 | H_prev_all3（研究用のウォークフォワード。model_rank、BOX＝上位3頭） | 本番アプリ（calculateRows）の順位 | 毎朝の H_prev_all3 は作れない（研究ハーネスは発走前の新しい日付を計算できず、直近の≤3歳も replay）。本番アプリと H_prev_all3 は、上位3頭の組が約52%しか一致しない（2026年11月14日〜12月21日で52.4%）。**検証の成績（雨帯 1,992R：167的中・126.92%、基準 151・108.23%）は、この組み合わせでは確かめていない。** |
+./validations/prod_app_backtest_20270101/report.md:88:| 層 | 本番アプリ | H_prev_all3 | F1=F2 | F3 | F4 |
+
+build_dataset.py
+existing_files_before.tsv
+feature_compare.py
+feature_compare_placed_vs_not.csv
+forward_race_level.csv
+forward_select.py
+forward_selections.csv
+forward_vs_reference_metrics.csv
+horse_dataset.pkl
+horse_dataset_rr.pkl
+protected_after.sha256
+protected_before.sha256
+race_dataset.csv
+rank_placed_rates.csv
+rank_tables.py
+report.md
+swap_bootstrap_ci.csv
+swap_conditional_posthoc_race_level.csv
+swap_layer_officialband_by_year.csv
+swap_layer_preraceband_by_year.csv
+swap_metrics_by_slice.csv
+swap_metrics_by_slice_officialzero.csv
+swap_race_level.csv
+swap_race_level_zero_placedset.csv
+swap_sim.py
+type_placed_rates_rank4_7.csv
+[kept] r
+[cells[0]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,13 @@
+import { shell, writeFile } from "bot/box";
+await writeFile({path:N+"/mde_probe2.py",contents:`import pandas as pd
+V='${V}'
+x=pd.read_pickle(f'{V}/loop_redo_protocol_20270101/real_run_v4e_1/_race_out.pkl')
+ro=x['race_out']; print(list(ro.keys()))
+c=ro['C10']; print(type(c))
+if isinstance(c,dict):
+    for k,v in list(c.items())[:8]: print(' ',k,type(v),getattr(v,'shape',None),(v.columns.tolist() if hasattr(v,'columns') else (list(v.keys())[:8] if isinstance(v,dict) else str(v)[:200])))
+elif hasattr(c,'columns'): print(c.shape,c.columns.tolist()); print(c.head(3).to_string())
+r=x['races']; print(len(r), r[:2] if not hasattr(r[0],'keys') else list(r[0].keys()))
+`});
+const r=await shell({command:`cd ${N}; python3 mde_probe2.py 2>&1 | tail -30; cd ${V}/payout_weighted_20270101; echo ====; sed -n 1,45p report.md | cut -c1-350; echo ====; sed -n 1,45p v4e_component_weighted/report.md | cut -c1-350; head -5 v4e_component_weighted/bootstrap_ci.csv`});
+console.log(r.stdout.slice(0,14000));

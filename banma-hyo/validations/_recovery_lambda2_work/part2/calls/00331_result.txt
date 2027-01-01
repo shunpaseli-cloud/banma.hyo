@@ -1,0 +1,71 @@
+2027-01-01T16:56:09+09:00
+<cursor_untrusted_data_redacted source="TS">
+analyze_graded.py
+banma_age4_graded_analysis.zip
+graded_age4_starts.csv
+graded_walkforward_predictions.csv
+report.md
+results.json
+date,canonical_id,horse_id,name,grade,finish,win,top3,field_size,p_top3_model,p_top3_null,p_win_model,p_win_null,model_fitted,n_train,history_truncated,last5_mean_norm_finish,last5_win_rate,career_win_rate_before,last_start_finish,days_since_last,prior_graded_count,n_prior_starts
+2023-04-30,2023-04-30:03:11,79b9f4ac88fb7428e920,カイセドクター,BG2,4,0,0,10,,0.3,,0.1,False,0,False,,,,,,,
+2023-04-30,2023-04-30:03:11,215700ee8cfed761431f,コマサンブラック,BG2,5,0,0,10,,0.3,,0.1,False,0,False,,,,,,,
+__pycache__
+banma_card_horse_score_experiment.zip
+bootstrap_draws.csv
+build_dataset.py
+coefficients_by_band.csv
+evaluate.py
+features.json
+leakage_audit.json
+leakage_audit.py
+manifest.json
+pipeline.py
+prediction_rows.csv
+prediction_rows.json
+protected_after.txt
+protected_before.txt
+races_unified.json
+report.md
+results.json
+run_walkforward.py
+summarize.py
+summary_by_band.csv
+walkforward_preds.json
+write_report.py
+['M1', 'M2']
+['preds', 'models']
+{'preds': 'dict6763', 'models': 'dict47'}
+124:def walk_forward(fr, feats, only_months=None):
+125-    preds={}; models={}
+126-    for mo in months():
+127-        if only_months and mo not in only_months: continue
+128-        start=mo+'-01'
+129-        train=[r for r in fr if r['date']<start]
+130-        evalr=[r for r in fr if r['date'][:7]==mo]
+131-        if not evalr: continue
+132-        bm={}
+133-        for b in 'YO':
+134-            tr=[r for r in train if r['rtype']=='pure_'+b]
+135-            mu,sd=standardize_stats(tr,feats,b)
+136-            def tx(r,b=b,mu=mu,sd=sd):
+137-                rr=dict(r); rr['rows']=[dict(x,f={k:(x['f'][k]-mu[i])/sd[i] for i,k in enumerate(feats)}) for x in r['rows'] if x['band']==b]; return rr
+138-            X,M,O=pack([tx(r) for r in tr],feats)
+139-            beta=fit(X,M,O); bm[b]=(mu,sd,beta,len(X))
+140-        def util(row):
+141-            mu,sd,beta,_=bm[row['band']]; z=(np.array([row['f'][k] for k in feats])-mu)/sd; return float(z@beta)
+142-        # mixed offset delta on prior mixed races
+143-        mx=[r for r in train if r['rtype']=='mixed']
+144-        Xd=[];Md=[];Od=[]
+145-        for r in mx:
+146-            o=order_of(r['rows'])
+147-            if len(o)<3: continue
+148-            u=np.full(10,0.0);m=np.zeros(10,bool);y=np.zeros(10)
+149-            for i,row in enumerate(r['rows'][:10]): u[i]=util(row);m[i]=True;y[i]=row['band']=='Y'
+150-            Xd.append(np.stack([u,y],1));Md.append(m);Od.append(o[:3])
+151-        Xd=np.array(Xd);Md=np.array(Md);Od=np.array(Od)
+152-        # fix coefficient on own-band utility to 1: optimize delta only
+153-        def nll(d):
+154-            beta=np.array([1.0,d[0]]); v,g=pl_negll(beta,Xd,Md,Od,0.0); return v,np.array([g[1]])
+[kept] r
+[cells[12]]
+</cursor_untrusted_data_redacted>

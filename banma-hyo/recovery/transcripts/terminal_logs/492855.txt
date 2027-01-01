@@ -1,0 +1,43 @@
+---
+pid: 1101220
+cwd: "/home/workdir/banma-hyo/validations/history_refresh_20261220_eod"
+command: "cd /home/workdir/banma-hyo/validations/history_refresh_20261220_eod && ls -la . history_out; python3 build_elo.py; echo EXIT $?"
+status: succeeded
+started_at: 2026-12-20T11:33:20.847Z
+running_for_ms: 59873    
+---
+.:
+total 120
+drwxr-xr-x  6 box box  4096 Dec 20 20:32 .
+drwxr-xr-x 25 box box  4096 Dec 20 20:30 ..
+drwxr-xr-x  2 box box  4096 Dec 20 20:32 __pycache__
+drwxr-xr-x  3 box box  4096 Dec 20 20:32 backup_before
+-rw-r--r--  1 box box  6921 Dec 20 20:32 build_elo.py
+-rw-r--r--  1 box box  5351 Dec 20 20:32 build_history.py
+drwxr-xr-x  3 box box  4096 Dec 20 20:32 history_out
+-rw-r--r--  1 box box 13656 Dec 20 20:32 marks_1220.json
+-rw-r--r--  1 box box   969 Dec 20 20:32 parse_mark.py
+-rw-r--r--  1 box box   273 Dec 20 20:32 protected_before.sha
+drwxr-xr-x  2 box box  4096 Dec 20 20:31 raw
+-rw-r--r--  1 box box 55422 Dec 20 20:32 tracked_before.sha
+
+history_out:
+total 3832
+drwxr-xr-x 3 box box    4096 Dec 20 20:32 .
+drwxr-xr-x 6 box box    4096 Dec 20 20:32 ..
+drwxr-xr-x 2 box box    4096 Dec 20 20:32 past
+-rw-r--r-- 1 box box 1883837 Dec 20 20:32 results_from_pdf.json
+-rw-r--r-- 1 box box 2023450 Dec 20 20:32 y_signals_history.json
+repro days ['2026-11-14', '2026-11-15', '2026-11-16', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-13', '2026-12-14', '2026-12-19'] through 2026-12-19
+card_history_age4_elo_repro_r20261219.json identical content: False bytes equal: False
+elo_age4_repro_r20261219.json identical content: False bytes equal: False
+days <12/21 from pdf: ['2026-11-14', '2026-11-15', '2026-11-16', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-13', '2026-12-14', '2026-12-19', '2026-12-20']
+12/20 races 12 through 2026-12-20
+birth key mismatches vs unified ext: []
+EXIT 0
+
+---
+exit_code: 0
+elapsed_ms: 59873
+ended_at: 2026-12-20T11:34:20.720Z
+---

@@ -1,0 +1,25 @@
+{
+ "written_at_jst": "2026-12-20 before any candidate was scored (baselines only reproduced)",
+ "task": "R-series payout-weighted re-training on current SEL_PICK (Y=y_signals + PROD S2-on / nos2; O_normal=O_H50; graded=PROD), all races bet, 600 yen/R, no odds/popularity",
+ "bet": "always model top-3 box, all races",
+ "composite": "hits + 0.5 * ROI%",
+ "periods": {"selection": "2023-01-02..2024-12-31 (3,576R)", "confirmation": "2025-01-01..2026-11-07 (3,175R)", "recent1": "2026-11-08..2026-12-14 (192R)", "recent2": "2026-11-21..2026-12-14 (144R)"},
+ "weight_definitions_from_20261201": {
+  "logpay": "max(0.25, log(T/100)/log(100)); alpha scaling w = 1 + alpha*(logpay-1), alpha in {0.25,0.5,1.0}; alpha=1 equals 12/1 definition",
+  "sqrtpay": "clip(sqrt(T/10000),0.25,4)", "linpay": "clip(T/10000,0.1,10)",
+  "upset2": "rows (Y) / races (O) where a horse with current-base walk-forward pre-race rank>=4 finished top3 get weight 2 (mild m1.5 extra)",
+  "paytarget": "target = top3 * logpay",
+  "T": "own-race trifecta payout (yen per 100); missing -> weight 1",
+  "application": "Y: multiplied onto time-decay weight lam**(i-1-DN) of daily ridge N/R/H; O: multiplied onto O_H50 off-season decay 0.5 in monthly PL"
+ },
+ "Y_candidates": ["R_Y_logpay_a0.25","R_Y_logpay_a0.5","R_Y_logpay_a1.0","R_Y_sqrtpay","R_Y_linpay","R_Y_upset2","R_Y_paytarget","R_Y_upset2_m1.5"],
+ "O_candidates": ["R_O_logpay_a0.25","R_O_logpay_a0.5","R_O_logpay_a1.0","R_O_sqrtpay","R_O_upset2","R_O_upset2_m1.5"],
+ "single_side_rule": "Y candidates evaluated with O = O_H50 base; O candidates evaluated with Y = base",
+ "combos": "R_combo_<axis> = best Y-side (incl. base) + best O-side (incl. base) on selection period for that axis; if both are base -> combo = base",
+ "selection_axes": {"axis_composite": "max selection composite", "axis_roi": "max selection ROI", "axis_hits": "max selection hits"},
+ "tie_break": "higher selection hits, then higher selection ROI, then base preferred, then listed order",
+ "selection_done_separately_for": ["S2-on (SEL_PICK)", "S2-off (nos2)"],
+ "adoption_rule": "pre-registered winner AND confirmation 3-layer hits >= 262 (SEL_PICK 261 + 1)",
+ "bootstrap": "meeting-day block, 1000 draws, seed 20261206",
+ "top_k_exclusion_roi": "(total return - top k hit payouts) / (all races x 600)"
+}

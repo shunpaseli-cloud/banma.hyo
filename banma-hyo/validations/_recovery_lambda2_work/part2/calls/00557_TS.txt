@@ -1,0 +1,12 @@
+import { shell } from "bot/box";
+const r=await shell({command:`for f in $(find /workspace -name moisture_prediction_log.json 2>/dev/null); do python3 - "$f" <<'EOF'
+import json,sys
+p=sys.argv[1]
+try:
+  j=json.load(open(p)); R=j.get('races',{}) if isinstance(j,dict) else {}
+  ds=sorted({v.get('date') for v in R.values() if isinstance(v,dict) and v.get('date')})
+  print(p, len(R), ds[-1] if ds else None)
+except Exception as e: print(p,'ERR',e)
+EOF
+done; find /workspace -name "moisture_prediction_log*.json" -newer /workspace/banma_seasonal_v3_20261214/outputs/o_base.npz 2>/dev/null | head`, block_until_ms:120000});
+console.log(r.stdout.slice(0,3000));

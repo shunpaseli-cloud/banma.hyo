@@ -1,0 +1,5 @@
+const M=(globalThis as any).M;
+function fmt(m:any){ return (m.content||[]).map((c:any)=>{ if(c.type==="text") return `[${m.role} text] `+c.text; if(c.type==="tool_use"){ if(["UpdateTrackedTasks","CreateTrackedTasks"].includes(c.name)) return ""; return `[use ${c.name}] `+JSON.stringify(c.input);} if(c.type==="tool_result"){const s=typeof c.result==="string"?c.result:JSON.stringify(c.result); return s.length>300?`[res ${c.name}] `+s:"";} return ""; }).filter(Boolean).join("\n"); }
+(globalThis as any).fmt=fmt;
+let o=""; for(const m of M.filter((m:any)=>m.position>=282&&m.position<=330)){ const t=fmt(m); if(t) o+=`\n### ${m.position}\n`+t.replace(/\\n/g,"\n").replace(/\\"/g,'"'); }
+console.log(o.slice(0,30000));

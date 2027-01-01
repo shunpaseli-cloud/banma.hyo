@@ -1,0 +1,19 @@
+---
+pid: 483309
+cwd: "/home/workdir/banma-hyo/validations/moisture_planB_deep_dive_20261228"
+command: "cd /home/workdir/banma-hyo/validations/moisture_planB_deep_dive_20261228 && cp ../moisture_01pct_bands_20261228/engine.py . && sed -i \"s#{HERE}/_alt_H.npz#/home/workdir/banma-hyo/validations/moisture_01pct_bands_20261228/_alt_H.npz#\" lib.py && grep -n \"_alt_H\" lib.py && python3 -c \"\nimport sys; sys.path.insert(0,'.')\nimport time; t=time.time()\nimport lib\nprint(time.time()-t)\nimport json\njson.dump(lib.PB, open('protected_before.json','w'), indent=1)\n\""
+status: succeeded
+started_at: 2026-12-28T10:34:58.573Z
+running_for_ms: 340785   
+---
+29:A = np.load(f'/home/workdir/banma-hyo/validations/moisture_01pct_bands_20261228/_alt_H.npz')
+[    5.1s] baseline reproduced
+[  339.7s] modeled races 3795 bins 39 free features 25 used kinds {'n': 2018, 'r': 1606, 'hi': 171}
+[  339.8s] spec scorer matches baseline
+340.47857546806335
+
+---
+exit_code: 0
+elapsed_ms: 340784
+ended_at: 2026-12-28T10:40:39.356Z
+---

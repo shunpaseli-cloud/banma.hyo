@@ -1,0 +1,787 @@
+_failed_run1
+bootstrap_meeting_day.csv
+calibration_deciles.csv
+confidence_band_performance.csv
+forward_metrics.csv
+frozen_logit_coef_hit.csv
+frozen_logit_coef_zero.csv
+frozen_rule.json
+inner_selection_2022_2023.csv
+low_band_strategy_forward_reference.csv
+protected_after.csv
+protected_before.csv
+race_features.csv
+race_predictions_forward.csv
+run.log
+run_confidence_redesign.py
+run_stdout.txt
+summary.json
+switch_forward_eval.csv
+switch_selection_grid_2022_2023.csv
+train_period_baseline.csv
+walkforward_train_info.csv
+yearly_metrics.csv
+        scheme target        model  layer  races     auc    brier  brier_const
+1       frozen    hit        logit    ≤3歳   2928  0.5719  0.05244      0.05257
+2       frozen    hit        logit  ≥4歳平場   2184  0.5932  0.07953      0.08018
+3       frozen    hit        logit     重賞     79  0.7718  0.08377      0.08076
+5       frozen    hit  layer_logit    ≤3歳   2928  0.5848  0.05239      0.05257
+6       frozen    hit  layer_logit  ≥4歳平場   2184  0.5818  0.07968      0.08018
+7       frozen    hit  layer_logit     重賞     79  0.7718  0.08377      0.08076
+9       frozen    hit         gbdt    ≤3歳   2928  0.5569  0.05256      0.05257
+10      frozen    hit         gbdt  ≥4歳平場   2184  0.5598  0.07988      0.08018
+11      frozen    hit         gbdt     重賞     79  0.6786  0.07867      0.08076
+13      frozen    hit           pl    ≤3歳   2928  0.5952  0.05227      0.05257
+14      frozen    hit           pl  ≥4歳平場   2184  0.6021  0.08024      0.08018
+15      frozen    hit           pl     重賞     79  0.6637  0.07410      0.08076
+17      frozen    hit  approx_conf    ≤3歳   2928  0.5179  0.05259      0.05257
+18      frozen    hit  approx_conf  ≥4歳平場   2184  0.4981  0.08093      0.08018
+19      frozen    hit  approx_conf     重賞     79  0.7262  0.08138      0.08076
+21      frozen    hit        gap13    ≤3歳   2928  0.4682  0.05261      0.05257
+22      frozen    hit        gap13  ≥4歳平場   2184  0.5232  0.08093      0.08018
+23      frozen    hit        gap13     重賞     79  0.6448  0.08152      0.08076
+25      frozen    hit        gap34    ≤3歳   2928  0.5606  0.05237      0.05257
+26      frozen    hit        gap34  ≥4歳平場   2184  0.5566  0.08071      0.08018
+27      frozen    hit        gap34     重賞     79  0.7609  0.08054      0.08076
+29      frozen    hit       negent    ≤3歳   2928  0.5253  0.05261      0.05257
+30      frozen    hit       negent  ≥4歳平場   2184  0.5477  0.08088      0.08018
+31      frozen    hit       negent     重賞     79  0.6111  0.08142      0.08076
+33      frozen    hit    composite    ≤3歳   2928  0.5278  0.05261      0.05257
+34      frozen    hit    composite  ≥4歳平場   2184  0.5573  0.08071      0.08018
+35      frozen    hit    composite     重賞     79  0.7183  0.08049      0.08076
+37      frozen   zero        logit    ≤3歳   2928  0.5709  0.10440      0.10499
+38      frozen   zero        logit  ≥4歳平場   2184  0.6116  0.07480      0.07562
+39      frozen   zero        logit     重賞     79  0.8070  0.03514      0.03653
+41      frozen   zero  layer_logit    ≤3歳   2928  0.5661  0.10478      0.10499
+42      frozen   zero  layer_logit  ≥4歳平場   2184  0.5931  0.07506      0.07562
+43      frozen   zero  layer_logit     重賞     79  0.8070  0.03514      0.03653
+45      frozen   zero         gbdt    ≤3歳   2928  0.5600  0.10518      0.10499
+46      frozen   zero         gbdt  ≥4歳平場   2184  0.5949  0.07543      0.07562
+47      frozen   zero         gbdt     重賞     79  0.6974  0.03616      0.03653
+49      frozen   zero           pl    ≤3歳   2928  0.5421  0.10583      0.10499
+50      frozen   zero           pl  ≥4歳平場   2184  0.6104  0.07471      0.07562
+51      frozen   zero           pl     重賞     79  0.9079  0.03454      0.03653
+53      frozen   zero  approx_conf    ≤3歳   2928  0.4962  0.10609      0.10499
+54      frozen   zero  approx_conf  ≥4歳平場   2184  0.5174  0.07564      0.07562
+55      frozen   zero  approx_conf     重賞     79  0.8399  0.03797      0.03653
+57      frozen   zero        gap13    ≤3歳   2928  0.4999  0.10595      0.10499
+58      frozen   zero        gap13  ≥4歳平場   2184  0.5467  0.07556      0.07562
+59      frozen   zero        gap13     重賞     79  0.9386  0.03884      0.03653
+61      frozen   zero        gap34    ≤3歳   2928  0.4988  0.10597      0.10499
+62      frozen   zero        gap34  ≥4歳平場   2184  0.4975  0.07569      0.07562
+63      frozen   zero        gap34     重賞     79  0.7500  0.03846      0.03653
+65      frozen   zero       negent    ≤3歳   2928  0.5157  0.10592      0.10499
+66      frozen   zero       negent  ≥4歳平場   2184  0.5633  0.07545      0.07562
+67      frozen   zero       negent     重賞     79  0.8333  0.03856      0.03653
+69      frozen   zero    composite    ≤3歳   2928  0.5076  0.10600      0.10499
+70      frozen   zero    composite  ≥4歳平場   2184  0.5503  0.07549      0.07562
+71      frozen   zero    composite     重賞     79  0.9430  0.03754      0.03653
+73   expanding    hit        logit    ≤3歳   2928  0.5759  0.05245      0.05257
+74   expanding    hit        logit  ≥4歳平場   2184  0.5933  0.07940      0.08018
+75   expanding    hit        logit     重賞     79  0.7619  0.07462      0.08076
+77   expanding    hit  layer_logit    ≤3歳   2928  0.5874  0.05242      0.05257
+78   expanding    hit  layer_logit  ≥4歳平場   2184  0.5840  0.07977      0.08018
+79   expanding    hit  layer_logit     重賞     79  0.7619  0.07462      0.08076
+81   expanding    hit         gbdt    ≤3歳   2928  0.5889  0.05244      0.05257
+82   expanding    hit         gbdt  ≥4歳平場   2184  0.5684  0.07946      0.08018
+83   expanding    hit         gbdt     重賞     79  0.7421  0.07067      0.08076
+85   expanding    hit           pl    ≤3歳   2928  0.5952  0.05227      0.05257
+86   expanding    hit           pl  ≥4歳平場   2184  0.6146  0.07950      0.08018
+87   expanding    hit           pl     重賞     79  0.6637  0.07410      0.08076
+89   expanding    hit    pl_global    ≤3歳   2928  0.5952  0.05227      0.05257
+90   expanding    hit    pl_global  ≥4歳平場   2184  0.6021  0.08024      0.08018
+91   expanding    hit    pl_global     重賞     79  0.6944  0.07516      0.08076
+93   expanding    hit  approx_conf    ≤3歳   2928  0.4887  0.05260      0.05257
+94   expanding    hit  approx_conf  ≥4歳平場   2184  0.5003  0.08094      0.08018
+95   expanding    hit  approx_conf     重賞     79  0.4742  0.08158      0.08076
+97   expanding    hit        gap13    ≤3歳   2928  0.4639  0.05262      0.05257
+98   expanding    hit        gap13  ≥4歳平場   2184  0.5288  0.08093      0.08018
+99   expanding    hit        gap13     重賞     79  0.4256  0.08164      0.08076
+101  expanding    hit        gap34    ≤3歳   2928  0.5597  0.05236      0.05257
+102  expanding    hit        gap34  ≥4歳平場   2184  0.5574  0.08071      0.08018
+103  expanding    hit        gap34     重賞     79  0.7679  0.08070      0.08076
+105  expanding    hit       negent    ≤3歳   2928  0.5156  0.05263      0.05257
+106  expanding    hit       negent  ≥4歳平場   2184  0.5457  0.08091      0.08018
+107  expanding    hit       negent     重賞     79  0.5635  0.08156      0.08076
+109  expanding    hit    composite    ≤3歳   2928  0.5271  0.05262      0.05257
+110  expanding    hit    composite  ≥4歳平場   2184  0.5581  0.08072      0.08018
+111  expanding    hit    composite     重賞     79  0.7103  0.08061      0.08076
+113  expanding   zero        logit    ≤3歳   2928  0.5680  0.10451      0.10499
+114  expanding   zero        logit  ≥4歳平場   2184  0.6074  0.07481      0.07562
+115  expanding   zero        logit     重賞     79  0.7544  0.03561      0.03653
+117  expanding   zero  layer_logit    ≤3歳   2928  0.5685  0.10466      0.10499
+118  expanding   zero  layer_logit  ≥4歳平場   2184  0.5882  0.07506      0.07562
+119  expanding   zero  layer_logit     重賞     79  0.7544  0.03561      0.03653
+121  expanding   zero         gbdt    ≤3歳   2928  0.5639  0.10481      0.10499
+122  expanding   zero         gbdt  ≥4歳平場   2184  0.6020  0.07521      0.07562
+123  expanding   zero         gbdt     重賞     79  0.6974  0.03664      0.03653
+125  expanding   zero           pl    ≤3歳   2928  0.5421  0.10583      0.10499
+126  expanding   zero           pl  ≥4歳平場   2184  0.6104  0.07485      0.07562
+127  expanding   zero           pl     重賞     79  0.9079  0.03454      0.03653
+129  expanding   zero    pl_global    ≤3歳   2928  0.5421  0.10583      0.10499
+130  expanding   zero    pl_global  ≥4歳平場   2184  0.6104  0.07471      0.07562
+131  expanding   zero    pl_global     重賞     79  0.8991  0.03675      0.03653
+133  expanding   zero  approx_conf    ≤3歳   2928  0.4961  0.10587      0.10499
+134  expanding   zero  approx_conf  ≥4歳平場   2184  0.4955  0.07573      0.07562
+135  expanding   zero  approx_conf     重賞     79  0.8026  0.03846      0.03653
+137  expanding   zero        gap13    ≤3歳   2928  0.5014  0.10580      0.10499
+138  expanding   zero        gap13  ≥4歳平場   2184  0.5196  0.07568      0.07562
+139  expanding   zero        gap13     重賞     79  0.9561  0.03914      0.03653
+141  expanding   zero        gap34    ≤3歳   2928  0.5023  0.10579      0.10499
+142  expanding   zero        gap34  ≥4歳平場   2184  0.4889  0.07577      0.07562
+143  expanding   zero        gap34     重賞     79  0.6798  0.03895      0.03653
+145  expanding   zero       negent    ≤3歳   2928  0.5196  0.10575      0.10499
+146  expanding   zero       negent  ≥4歳平場   2184  0.5507  0.07557      0.07562
+147  expanding   zero       negent     重賞     79  0.8421  0.03890      0.03653
+149  expanding   zero    composite    ≤3歳   2928  0.5117  0.10581      0.10499
+150  expanding   zero    composite  ≥4歳平場   2184  0.5425  0.07560      0.07562
+151  expanding   zero    composite     重賞     79  0.9342  0.03794      0.03653
+153  rolling2y    hit        logit    ≤3歳   2928  0.5672  0.05272      0.05257
+154  rolling2y    hit        logit  ≥4歳平場   2184  0.5801  0.08020      0.08018
+155  rolling2y    hit        logit     重賞     79  0.7321  0.08047      0.08076
+157  rolling2y    hit  layer_logit    ≤3歳   2928  0.5543  0.05282      0.05257
+158  rolling2y    hit  layer_logit  ≥4歳平場   2184  0.5589  0.08113      0.08018
+159  rolling2y    hit  layer_logit     重賞     79  0.7321  0.08047      0.08076
+161  rolling2y    hit         gbdt    ≤3歳   2928  0.5338  0.05310      0.05257
+162  rolling2y    hit         gbdt  ≥4歳平場   2184  0.5410  0.08209      0.08018
+163  rolling2y    hit         gbdt     重賞     79  0.6865  0.08037      0.08076
+165  rolling2y    hit           pl    ≤3歳   2928  0.5519  0.05262      0.05257
+166  rolling2y    hit           pl  ≥4歳平場   2184  0.6146  0.07950      0.08018
+167  rolling2y    hit           pl     重賞     79  0.6637  0.07410      0.08076
+169  rolling2y    hit    pl_global    ≤3歳   2928  0.5952  0.05227      0.05257
+170  rolling2y    hit    pl_global  ≥4歳平場   2184  0.6021  0.08024      0.08018
+171  rolling2y    hit    pl_global     重賞     79  0.6944  0.07516      0.08076
+173  rolling2y    hit  approx_conf    ≤3歳   2928  0.4976  0.05259      0.05257
+174  rolling2y    hit  approx_conf  ≥4歳平場   2184  0.5080  0.08107      0.08018
+175  rolling2y    hit  approx_conf     重賞     79  0.2956  0.08253      0.08076
+177  rolling2y    hit        gap13    ≤3歳   2928  0.4855  0.05265      0.05257
+178  rolling2y    hit        gap13  ≥4歳平場   2184  0.5285  0.08105      0.08018
+179  rolling2y    hit        gap13     重賞     79  0.4315  0.08212      0.08076
+181  rolling2y    hit        gap34    ≤3歳   2928  0.5583  0.05232      0.05257
+182  rolling2y    hit        gap34  ≥4歳平場   2184  0.5593  0.08084      0.08018
+183  rolling2y    hit        gap34     重賞     79  0.6726  0.08129      0.08076
+185  rolling2y    hit       negent    ≤3歳   2928  0.5095  0.05263      0.05257
+186  rolling2y    hit       negent  ≥4歳平場   2184  0.5474  0.08105      0.08018
+187  rolling2y    hit       negent     重賞     79  0.4325  0.08207      0.08076
+189  rolling2y    hit    composite    ≤3歳   2928  0.5302  0.05263      0.05257
+190  rolling2y    hit    composite  ≥4歳平場   2184  0.5618  0.08084      0.08018
+191  rolling2y    hit    composite     重賞     79  0.6409  0.08107      0.08076
+193  rolling2y   zero        logit    ≤3歳   2928  0.5498  0.10523      0.10499
+194  rolling2y   zero        logit  ≥4歳平場   2184  0.5854  0.07537      0.07562
+195  rolling2y   zero        logit     重賞     79  0.7412  0.03567      0.03653
+197  rolling2y   zero  layer_logit    ≤3歳   2928  0.5593  0.10489      0.10499
+198  rolling2y   zero  layer_logit  ≥4歳平場   2184  0.5597  0.07620      0.07562
+199  rolling2y   zero  layer_logit     重賞     79  0.7412  0.03567      0.03653
+201  rolling2y   zero         gbdt    ≤3歳   2928  0.5539  0.10589      0.10499
+202  rolling2y   zero         gbdt  ≥4歳平場   2184  0.5767  0.07566      0.07562
+203  rolling2y   zero         gbdt     重賞     79  0.7895  0.03529      0.03653
+205  rolling2y   zero           pl    ≤3歳   2928  0.5373  0.10552      0.10499
+206  rolling2y   zero           pl  ≥4歳平場   2184  0.6104  0.07485      0.07562
+207  rolling2y   zero           pl     重賞     79  0.9079  0.03454      0.03653
+209  rolling2y   zero    pl_global    ≤3歳   2928  0.5421  0.10583      0.10499
+210  rolling2y   zero    pl_global  ≥4歳平場   2184  0.6104  0.07471      0.07562
+211  rolling2y   zero    pl_global     重賞     79  0.8991  0.03675      0.03653
+213  rolling2y   zero  approx_conf    ≤3歳   2928  0.5005  0.10554      0.10499
+214  rolling2y   zero  approx_conf  ≥4歳平場   2184  0.4664  0.07602      0.07562
+215  rolling2y   zero  approx_conf     重賞     79  0.6140  0.03947      0.03653
+217  rolling2y   zero        gap13    ≤3歳   2928  0.5031  0.10551      0.10499
+218  rolling2y   zero        gap13  ≥4歳平場   2184  0.5020  0.07591      0.07562
+219  rolling2y   zero        gap13     重賞     79  0.7719  0.03982      0.03653
+221  rolling2y   zero        gap34    ≤3歳   2928  0.5062  0.10557      0.10499
+222  rolling2y   zero        gap34  ≥4歳平場   2184  0.4778  0.07607      0.07562
+223  rolling2y   zero        gap34     重賞     79  0.5614  0.04003      0.03653
+225  rolling2y   zero       negent    ≤3歳   2928  0.5231  0.10547      0.10499
+226  rolling2y   zero       negent  ≥4歳平場   2184  0.5395  0.07579      0.07562
+227  rolling2y   zero       negent     重賞     79  0.8202  0.03955      0.03653
+229  rolling2y   zero    composite    ≤3歳   2928  0.5182  0.10551      0.10499
+230  rolling2y   zero    composite  ≥4歳平場   2184  0.5275  0.07584      0.07562
+231  rolling2y   zero    composite     重賞     79  0.9386  0.03877      0.03653
+        scheme target        model  year  races     auc    brier  brier_const
+0       frozen    hit        logit  2024   1788  0.6148  0.04711      0.04830
+1       frozen    hit        logit  2025   1656  0.6132  0.07365      0.07386
+2       frozen    hit        logit  2026   1747  0.6056  0.07307      0.07275
+3       frozen    hit  layer_logit  2024   1788  0.6064  0.04710      0.04830
+4       frozen    hit  layer_logit  2025   1656  0.6146  0.07387      0.07386
+5       frozen    hit  layer_logit  2026   1747  0.6056  0.07297      0.07275
+6       frozen    hit         gbdt  2024   1788  0.5999  0.04765      0.04830
+7       frozen    hit         gbdt  2025   1656  0.5643  0.07372      0.07386
+8       frozen    hit         gbdt  2026   1747  0.5975  0.07286      0.07275
+9       frozen    hit           pl  2024   1788  0.6015  0.04760      0.04830
+10      frozen    hit           pl  2025   1656  0.6250  0.07342      0.07386
+11      frozen    hit           pl  2026   1747  0.5920  0.07296      0.07275
+12      frozen    hit  approx_conf  2024   1788  0.4948  0.04840      0.04830
+13      frozen    hit  approx_conf  2025   1656  0.5152  0.07425      0.07386
+14      frozen    hit  approx_conf  2026   1747  0.5076  0.07308      0.07275
+15      frozen    hit        gap13  2024   1788  0.5402  0.04839      0.04830
+16      frozen    hit        gap13  2025   1656  0.5046  0.07425      0.07386
+17      frozen    hit        gap13  2026   1747  0.4693  0.07312      0.07275
+18      frozen    hit        gap34  2024   1788  0.5550  0.04834      0.04830
+19      frozen    hit        gap34  2025   1656  0.5660  0.07394      0.07386
+20      frozen    hit        gap34  2026   1747  0.5626  0.07274      0.07275
+21      frozen    hit       negent  2024   1788  0.5597  0.04837      0.04830
+22      frozen    hit       negent  2025   1656  0.5502  0.07418      0.07386
+23      frozen    hit       negent  2026   1747  0.5145  0.07314      0.07275
+24      frozen    hit    composite  2024   1788  0.5735  0.04826      0.04830
+25      frozen    hit    composite  2025   1656  0.5590  0.07407      0.07386
+26      frozen    hit    composite  2026   1747  0.5177  0.07312      0.07275
+27      frozen   zero        logit  2024   1788  0.6035  0.09414      0.09497
+28      frozen   zero        logit  2025   1656  0.6100  0.09058      0.09164
+29      frozen   zero        logit  2026   1747  0.5992  0.08787      0.08922
+30      frozen   zero  layer_logit  2024   1788  0.5886  0.09432      0.09497
+31      frozen   zero  layer_logit  2025   1656  0.6155  0.09078      0.09164
+32      frozen   zero  layer_logit  2026   1747  0.5778  0.08845      0.08922
+33      frozen   zero         gbdt  2024   1788  0.6042  0.09458      0.09497
+34      frozen   zero         gbdt  2025   1656  0.6087  0.09063      0.09164
+35      frozen   zero         gbdt  2026   1747  0.5504  0.08950      0.08922
+36      frozen   zero           pl  2024   1788  0.6068  0.09412      0.09497
+37      frozen   zero           pl  2025   1656  0.5799  0.09137      0.09164
+38      frozen   zero           pl  2026   1747  0.5376  0.08939      0.08922
+39      frozen   zero  approx_conf  2024   1788  0.5065  0.09534      0.09497
+40      frozen   zero  approx_conf  2025   1656  0.5000  0.09193      0.09164
+41      frozen   zero  approx_conf  2026   1747  0.5120  0.08936      0.08922
+42      frozen   zero        gap13  2024   1788  0.5464  0.09515      0.09497
+43      frozen   zero        gap13  2025   1656  0.4693  0.09196      0.09164
+44      frozen   zero        gap13  2026   1747  0.5364  0.08925      0.08922
+45      frozen   zero        gap34  2024   1788  0.4889  0.09543      0.09497
+46      frozen   zero        gap34  2025   1656  0.5161  0.09175      0.09164
+47      frozen   zero        gap34  2026   1747  0.5035  0.08933      0.08922
+48      frozen   zero       negent  2024   1788  0.5619  0.09501      0.09497
+49      frozen   zero       negent  2025   1656  0.4940  0.09199      0.09164
+50      frozen   zero       negent  2026   1747  0.5455  0.08916      0.08922
+51      frozen   zero    composite  2024   1788  0.5454  0.09502      0.09497
+52      frozen   zero    composite  2025   1656  0.4947  0.09208      0.09164
+53      frozen   zero    composite  2026   1747  0.5370  0.08918      0.08922
+54   expanding    hit        logit  2024   1788  0.6148  0.04711      0.04830
+55   expanding    hit        logit  2025   1656  0.6145  0.07368      0.07386
+56   expanding    hit        logit  2026   1747  0.6072  0.07248      0.07275
+57   expanding    hit  layer_logit  2024   1788  0.6064  0.04710      0.04830
+58   expanding    hit  layer_logit  2025   1656  0.6141  0.07396      0.07386
+59   expanding    hit  layer_logit  2026   1747  0.6113  0.07263      0.07275
+60   expanding    hit         gbdt  2024   1788  0.5999  0.04765      0.04830
+61   expanding    hit         gbdt  2025   1656  0.5901  0.07346      0.07386
+62   expanding    hit         gbdt  2026   1747  0.6234  0.07202      0.07275
+63   expanding    hit           pl  2024   1788  0.6015  0.04760      0.04830
+64   expanding    hit           pl  2025   1656  0.6250  0.07342      0.07386
+65   expanding    hit           pl  2026   1747  0.6146  0.07204      0.07275
+66   expanding    hit    pl_global  2024   1788  0.6071  0.04764      0.04830
+67   expanding    hit    pl_global  2025   1656  0.6224  0.07352      0.07386
+68   expanding    hit    pl_global  2026   1747  0.5941  0.07286      0.07275
+69   expanding    hit  approx_conf  2024   1788  0.4948  0.04840      0.04830
+70   expanding    hit  approx_conf  2025   1656  0.5152  0.07433      0.07386
+71   expanding    hit  approx_conf  2026   1747  0.5076  0.07303      0.07275
+72   expanding    hit        gap13  2024   1788  0.5402  0.04839      0.04830
+73   expanding    hit        gap13  2025   1656  0.5046  0.07433      0.07386
+74   expanding    hit        gap13  2026   1747  0.4693  0.07309      0.07275
+75   expanding    hit        gap34  2024   1788  0.5550  0.04834      0.04830
+76   expanding    hit        gap34  2025   1656  0.5660  0.07403      0.07386
+77   expanding    hit        gap34  2026   1747  0.5626  0.07267      0.07275
+78   expanding    hit       negent  2024   1788  0.5597  0.04837      0.04830
+79   expanding    hit       negent  2025   1656  0.5502  0.07426      0.07386
+80   expanding    hit       negent  2026   1747  0.5145  0.07315      0.07275
+81   expanding    hit    composite  2024   1788  0.5735  0.04826      0.04830
+82   expanding    hit    composite  2025   1656  0.5590  0.07415      0.07386
+83   expanding    hit    composite  2026   1747  0.5177  0.07308      0.07275
+84   expanding   zero        logit  2024   1788  0.6035  0.09414      0.09497
+85   expanding   zero        logit  2025   1656  0.6120  0.09059      0.09164
+86   expanding   zero        logit  2026   1747  0.5910  0.08807      0.08922
+87   expanding   zero  layer_logit  2024   1788  0.5886  0.09432      0.09497
+88   expanding   zero  layer_logit  2025   1656  0.6155  0.09066      0.09164
+89   expanding   zero  layer_logit  2026   1747  0.5795  0.08838      0.08922
+90   expanding   zero         gbdt  2024   1788  0.6042  0.09458      0.09497
+91   expanding   zero         gbdt  2025   1656  0.6059  0.09080      0.09164
+92   expanding   zero         gbdt  2026   1747  0.5790  0.08848      0.08922
+93   expanding   zero           pl  2024   1788  0.6068  0.09412      0.09497
+94   expanding   zero           pl  2025   1656  0.5799  0.09137      0.09164
+95   expanding   zero           pl  2026   1747  0.5744  0.08956      0.08922
+96   expanding   zero    pl_global  2024   1788  0.6039  0.09416      0.09497
+97   expanding   zero    pl_global  2025   1656  0.5771  0.09140      0.09164
+98   expanding   zero    pl_global  2026   1747  0.5327  0.08943      0.08922
+99   expanding   zero  approx_conf  2024   1788  0.5065  0.09534      0.09497
+100  expanding   zero  approx_conf  2025   1656  0.5000  0.09182      0.09164
+101  expanding   zero  approx_conf  2026   1747  0.5120  0.08924      0.08922
+102  expanding   zero        gap13  2024   1788  0.5464  0.09515      0.09497
+103  expanding   zero        gap13  2025   1656  0.4693  0.09193      0.09164
+104  expanding   zero        gap13  2026   1747  0.5364  0.08917      0.08922
+105  expanding   zero        gap34  2024   1788  0.4889  0.09543      0.09497
+106  expanding   zero        gap34  2025   1656  0.5161  0.09166      0.09164
+107  expanding   zero        gap34  2026   1747  0.5035  0.08924      0.08922
+108  expanding   zero       negent  2024   1788  0.5619  0.09501      0.09497
+109  expanding   zero       negent  2025   1656  0.4940  0.09194      0.09164
+110  expanding   zero       negent  2026   1747  0.5455  0.08908      0.08922
+111  expanding   zero    composite  2024   1788  0.5454  0.09502      0.09497
+112  expanding   zero    composite  2025   1656  0.4947  0.09201      0.09164
+113  expanding   zero    composite  2026   1747  0.5370  0.08910      0.08922
+114  rolling2y    hit        logit  2024   1788  0.6298  0.04736      0.04830
+115  rolling2y    hit        logit  2025   1656  0.5852  0.07501      0.07386
+116  rolling2y    hit        logit  2026   1747  0.6010  0.07270      0.07275
+117  rolling2y    hit  layer_logit  2024   1788  0.5831  0.04773      0.04830
+118  rolling2y    hit  layer_logit  2025   1656  0.5808  0.07557      0.07386
+119  rolling2y    hit  layer_logit  2026   1747  0.5925  0.07310      0.07275
+120  rolling2y    hit         gbdt  2024   1788  0.6214  0.04804      0.04830
+121  rolling2y    hit         gbdt  2025   1656  0.5418  0.07563      0.07386
+122  rolling2y    hit         gbdt  2026   1747  0.5574  0.07439      0.07275
+123  rolling2y    hit           pl  2024   1788  0.6015  0.04760      0.04830
+124  rolling2y    hit           pl  2025   1656  0.6218  0.07403      0.07386
+125  rolling2y    hit           pl  2026   1747  0.6146  0.07204      0.07275
+126  rolling2y    hit    pl_global  2024   1788  0.6071  0.04764      0.04830
+127  rolling2y    hit    pl_global  2025   1656  0.6224  0.07352      0.07386
+128  rolling2y    hit    pl_global  2026   1747  0.5941  0.07286      0.07275
+129  rolling2y    hit  approx_conf  2024   1788  0.5052  0.04833      0.04830
+130  rolling2y    hit  approx_conf  2025   1656  0.4848  0.07470      0.07386
+131  rolling2y    hit  approx_conf  2026   1747  0.5076  0.07294      0.07275
+132  rolling2y    hit        gap13  2024   1788  0.5402  0.04832      0.04830
+133  rolling2y    hit        gap13  2025   1656  0.5046  0.07467      0.07386
+134  rolling2y    hit        gap13  2026   1747  0.4693  0.07304      0.07275
+135  rolling2y    hit        gap34  2024   1788  0.5550  0.04827      0.04830
+136  rolling2y    hit        gap34  2025   1656  0.5660  0.07436      0.07386
+137  rolling2y    hit        gap34  2026   1747  0.5626  0.07253      0.07275
+138  rolling2y    hit       negent  2024   1788  0.5597  0.04831      0.04830
+139  rolling2y    hit       negent  2025   1656  0.5502  0.07459      0.07386
+140  rolling2y    hit       negent  2026   1747  0.5145  0.07309      0.07275
+141  rolling2y    hit    composite  2024   1788  0.5735  0.04820      0.04830
+142  rolling2y    hit    composite  2025   1656  0.5590  0.07447      0.07386
+143  rolling2y    hit    composite  2026   1747  0.5177  0.07301      0.07275
+144  rolling2y   zero        logit  2024   1788  0.5790  0.09426      0.09497
+145  rolling2y   zero        logit  2025   1656  0.5905  0.09151      0.09164
+146  rolling2y   zero        logit  2026   1747  0.5718  0.08899      0.08922
+147  rolling2y   zero  layer_logit  2024   1788  0.5795  0.09445      0.09497
+148  rolling2y   zero  layer_logit  2025   1656  0.5835  0.09173      0.09164
+149  rolling2y   zero  layer_logit  2026   1747  0.5733  0.08906      0.08922
+150  rolling2y   zero         gbdt  2024   1788  0.5999  0.09410      0.09497
+151  rolling2y   zero         gbdt  2025   1656  0.5926  0.09194      0.09164
+152  rolling2y   zero         gbdt  2026   1747  0.5578  0.09020      0.08922
+153  rolling2y   zero           pl  2024   1788  0.6068  0.09412      0.09497
+154  rolling2y   zero           pl  2025   1656  0.5937  0.09083      0.09164
+155  rolling2y   zero           pl  2026   1747  0.5744  0.08956      0.08922
+156  rolling2y   zero    pl_global  2024   1788  0.6039  0.09416      0.09497
+157  rolling2y   zero    pl_global  2025   1656  0.5771  0.09140      0.09164
+158  rolling2y   zero    pl_global  2026   1747  0.5327  0.08943      0.08922
+159  rolling2y   zero  approx_conf  2024   1788  0.5065  0.09527      0.09497
+160  rolling2y   zero  approx_conf  2025   1656  0.5000  0.09170      0.09164
+161  rolling2y   zero  approx_conf  2026   1747  0.4880  0.08928      0.08922
+162  rolling2y   zero        gap13  2024   1788  0.5464  0.09501      0.09497
+163  rolling2y   zero        gap13  2025   1656  0.4693  0.09190      0.09164
+164  rolling2y   zero        gap13  2026   1747  0.5364  0.08919      0.08922
+165  rolling2y   zero        gap34  2024   1788  0.4889  0.09556      0.09497
+166  rolling2y   zero        gap34  2025   1656  0.5161  0.09159      0.09164
+167  rolling2y   zero        gap34  2026   1747  0.5035  0.08923      0.08922
+168  rolling2y   zero       negent  2024   1788  0.5619  0.09484      0.09497
+169  rolling2y   zero       negent  2025   1656  0.4940  0.09193      0.09164
+170  rolling2y   zero       negent  2026   1747  0.5455  0.08910      0.08922
+171  rolling2y   zero    composite  2024   1788  0.5454  0.09490      0.09497
+172  rolling2y   zero    composite  2025   1656  0.4947  0.09193      0.09164
+173  rolling2y   zero    composite  2026   1747  0.5370  0.08913      0.08922
+        scheme target        model layer  quartile  races  mean_pred  hit_rate  hits     roi  zero_rate  mean_n_in
+0       frozen    hit        logit    全体         1   1298     0.0272      4.24    55  133.23      14.71      1.290
+4       frozen    hit        logit    全体         2   1298     0.0439      5.32    69   71.35      11.40      1.386
+8       frozen    hit        logit    全体         3   1297     0.0610      7.79   101   91.17       9.41      1.472
+12      frozen    hit        logit    全体         4   1298     0.1036     10.55   137   90.62       5.47      1.618
+16      frozen    hit  layer_logit    全体         1   1298     0.0256      4.39    57  132.14      14.41      1.291
+20      frozen    hit  layer_logit    全体         2   1298     0.0449      5.47    71   69.81      10.48      1.418
+24      frozen    hit  layer_logit    全体         3   1297     0.0619      7.09    92   83.18       9.79      1.454
+28      frozen    hit  layer_logit    全体         4   1298     0.1045     10.94   142  101.23       6.32      1.602
+32      frozen    hit         gbdt    全体         1   1298     0.0257      4.93    64  133.00      14.71      1.310
+36      frozen    hit         gbdt    全体         2   1298     0.0422      5.24    68   75.61       9.63      1.409
+40      frozen    hit         gbdt    全体         3   1297     0.0617      8.33   108   94.22       9.48      1.476
+44      frozen    hit         gbdt    全体         4   1298     0.1121      9.40   122   83.54       7.16      1.570
+48      frozen    hit           pl    全体         1   1298     0.0351      3.93    51   81.74      13.87      1.323
+52      frozen    hit           pl    全体         2   1298     0.0449      6.32    82   80.67      10.17      1.406
+56      frozen    hit           pl    全体         3   1297     0.0540      7.40    96  111.49       9.10      1.476
+60      frozen    hit           pl    全体         4   1298     0.0804     10.25   133  112.49       7.86      1.561
+64      frozen    hit  approx_conf    全体         1   1298     0.0601      5.16    67   83.76      10.94      1.415
+68      frozen    hit  approx_conf    全体         2   1298     0.0601      7.24    94   82.12      10.02      1.448
+72      frozen    hit  approx_conf    全体         3   1297     0.0601      8.48   110  131.07      10.10      1.447
+76      frozen    hit  approx_conf    全体         4   1298     0.0620      7.01    91   89.46       9.94      1.455
+80      frozen    hit        gap13    全体         1   1298     0.0592      6.55    85  101.68      11.71      1.421
+84      frozen    hit        gap13    全体         2   1298     0.0600      7.16    93   77.14       9.24      1.445
+88      frozen    hit        gap13    全体         3   1297     0.0607      7.94   103  117.66       9.87      1.466
+92      frozen    hit        gap13    全体         4   1298     0.0620      6.24    81   89.91      10.17      1.433
+96      frozen    hit        gap34    全体         1   1298     0.0500      5.62    73  117.32       9.78      1.406
+100     frozen    hit        gap34    全体         2   1298     0.0541      5.62    73   85.09      10.63      1.407
+104     frozen    hit        gap34    全体         3   1297     0.0603      6.86    89   78.15      11.57      1.429
+108     frozen    hit        gap34    全体         4   1298     0.0761      9.78   127  105.81       9.01      1.523
+112     frozen    hit       negent    全体         1   1298     0.0558      5.32    69   87.56      12.48      1.363
+116     frozen    hit       negent    全体         2   1298     0.0584      6.70    87   80.62       9.63      1.453
+120     frozen    hit       negent    全体         3   1297     0.0608      8.48   110  124.86       9.48      1.475
+124     frozen    hit       negent    全体         4   1298     0.0668      7.40    96   93.36       9.40      1.475
+128     frozen    hit    composite    全体         1   1298     0.0469      5.16    67   92.72      11.71      1.367
+132     frozen    hit    composite    全体         2   1298     0.0558      6.86    89  103.13      10.55      1.445
+136     frozen    hit    composite    全体         3   1297     0.0640      8.02   104   85.95       8.94      1.476
+140     frozen    hit    composite    全体         4   1298     0.0746      7.86   102  104.57       9.78      1.477
+144     frozen   zero        logit    全体         1   1298     0.0499     10.94   142   96.93       6.32      1.607
+148     frozen   zero        logit    全体         2   1298     0.0788      6.09    79   73.39       8.86      1.455
+152     frozen   zero        logit    全体         3   1297     0.0987      5.86    76   92.19      11.41      1.392
+156     frozen   zero        logit    全体         4   1298     0.1408      5.01    65  123.86      14.41      1.312
+160     frozen   zero  layer_logit    全体         1   1298     0.0492     11.17   145  106.75       6.55      1.583
+164     frozen   zero  layer_logit    全体         2   1298     0.0750      6.09    79   67.97       9.94      1.446
+168     frozen   zero  layer_logit    全体         3   1297     0.0957      6.25    81   98.81      10.02      1.437
+172     frozen   zero  layer_logit    全体         4   1298     0.1452      4.39    57  112.84      14.48      1.299
+176     frozen   zero         gbdt    全体         1   1298     0.0466     10.02   130  109.96       6.39      1.589
+180     frozen   zero         gbdt    全体         2   1298     0.0716      7.40    96   91.33       9.55      1.452
+184     frozen   zero         gbdt    全体         3   1297     0.0929      5.63    73   65.08      11.64      1.396
+188     frozen   zero         gbdt    全体         4   1298     0.1484      4.85    63  119.98      13.41      1.328
+192     frozen   zero           pl    全体         1   1298     0.0496     10.25   133  104.94       6.93      1.576
+196     frozen   zero           pl    全体         2   1298     0.0772      7.16    93  114.60      10.02      1.459
+200     frozen   zero           pl    全体         3   1297     0.0939      6.32    82   82.45       9.64      1.418
+204     frozen   zero           pl    全体         4   1298     0.1189      4.16    54   84.37      14.41      1.313
+208     frozen   zero  approx_conf    全体         1   1298     0.0781      7.70   100   98.37      10.32      1.468
+212     frozen   zero  approx_conf    全体         2   1298     0.0916      4.70    61   81.21      10.17      1.408
+216     frozen   zero  approx_conf    全体         3   1297     0.0916      7.63    99   84.87      10.25      1.453
+220     frozen   zero  approx_conf    全体         4   1298     0.0916      7.86   102  121.91      10.25      1.435
+224     frozen   zero        gap13    全体         1   1298     0.0810      6.24    81   89.91      10.17      1.433
+228     frozen   zero        gap13    全体         2   1298     0.0870      7.94   103  117.57       9.86      1.466
+232     frozen   zero        gap13    全体         3   1297     0.0907      7.17    93   77.20       9.25      1.445
+236     frozen   zero        gap13    全体         4   1298     0.0947      6.55    85  101.68      11.71      1.421
+240     frozen   zero        gap34    全体         1   1298     0.0760      9.78   127  105.81       9.01      1.523
+244     frozen   zero        gap34    全体         2   1298     0.0874      6.86    89   78.09      11.56      1.430
+248     frozen   zero        gap34    全体         3   1297     0.0934      5.63    73   85.15      10.64      1.406
+252     frozen   zero        gap34    全体         4   1298     0.0981      5.62    73  117.32       9.78      1.406
+256     frozen   zero       negent    全体         1   1298     0.0751      7.40    96   93.36       9.40      1.475
+260     frozen   zero       negent    全体         2   1298     0.0868      8.47   110  124.77       9.48      1.475
+264     frozen   zero       negent    全体         3   1297     0.0926      6.71    87   80.68       9.64      1.453
+268     frozen   zero       negent    全体         4   1298     0.0995      5.32    69   87.56      12.48      1.363
+272     frozen   zero    composite    全体         1   1298     0.0730      7.86   102  104.57       9.78      1.477
+276     frozen   zero    composite    全体         2   1298     0.0827      8.01   104   85.89       8.94      1.475
+280     frozen   zero    composite    全体         3   1297     0.0925      6.86    89  103.21      10.56      1.446
+284     frozen   zero    composite    全体         4   1298     0.1063      5.16    67   92.72      11.71      1.367
+288  expanding    hit        logit    全体         1   1298     0.0284      4.24    55  129.51      14.48      1.294
+292  expanding    hit        logit    全体         2   1298     0.0443      5.32    69   76.81      11.63      1.380
+296  expanding    hit        logit    全体         3   1297     0.0607      7.79   101   88.59       9.33      1.471
+300  expanding    hit        logit    全体         4   1298     0.1022     10.55   137   91.46       5.55      1.620
+304  expanding    hit  layer_logit    全体         1   1298     0.0274      4.39    57  102.96      14.79      1.290
+308  expanding    hit  layer_logit    全体         2   1298     0.0448      5.32    69   94.18       9.78      1.421
+312  expanding    hit  layer_logit    全体         3   1297     0.0607      7.94   103  101.21      10.02      1.450
+316  expanding    hit  layer_logit    全体         4   1298     0.1023     10.25   133   88.02       6.39      1.603
+320  expanding    hit         gbdt    全体         1   1298     0.0290      4.24    55  124.65      14.33      1.307
+324  expanding    hit         gbdt    全体         2   1298     0.0448      5.39    70   78.82      10.94      1.404
+328  expanding    hit         gbdt    全体         3   1297     0.0626      8.40   109   94.06       8.71      1.476
+332  expanding    hit         gbdt    全体         4   1298     0.1026      9.86   128   88.85       7.01      1.579
+336  expanding    hit           pl    全体         1   1298     0.0360      3.62    47   75.76      14.79      1.294
+340  expanding    hit           pl    全体         2   1298     0.0467      6.32    82   89.04       9.63      1.428
+344  expanding    hit           pl    全体         3   1297     0.0579      7.02    91  119.38       9.48      1.454
+348  expanding    hit           pl    全体         4   1298     0.0923     10.94   142  102.21       7.09      1.589
+352  expanding    hit    pl_global    全体         1   1298     0.0350      3.85    50   79.68      13.64      1.327
+356  expanding    hit    pl_global    全体         2   1298     0.0447      6.32    82   79.55      10.17      1.405
+360  expanding    hit    pl_global    全体         3   1297     0.0537      7.25    94  110.94       8.87      1.479
+364  expanding    hit    pl_global    全体         4   1298     0.0787     10.48   136  116.22       8.32      1.555
+368  expanding    hit  approx_conf    全体         1   1298     0.0584      7.78   101   88.32      10.17      1.461
+372  expanding    hit  approx_conf    全体         2   1298     0.0599      6.78    88   99.15      11.56      1.431
+376  expanding    hit  approx_conf    全体         3   1297     0.0609      6.25    81   94.62       8.87      1.439
+380  expanding    hit  approx_conf    全体         4   1298     0.0625      7.09    92  104.28      10.40      1.435
+384  expanding    hit        gap13    全体         1   1298     0.0578      7.86   102  104.67      11.17      1.449
+388  expanding    hit        gap13    全体         2   1298     0.0597      5.55    72   73.77      10.55      1.417
+392  expanding    hit        gap13    全体         3   1297     0.0609      7.40    96   82.45      10.02      1.438
+396  expanding    hit        gap13    全体         4   1298     0.0631      7.09    92  125.48       9.24      1.461
+400  expanding    hit        gap34    全体         1   1298     0.0497      5.86    76  123.07       9.71      1.419
+404  expanding    hit        gap34    全体         2   1298     0.0540      4.85    63   70.12      11.17      1.378
+408  expanding    hit        gap34    全体         3   1297     0.0603      7.40    96   82.65      10.72      1.450
+412  expanding    hit        gap34    全体         4   1298     0.0763      9.78   127  110.52       9.40      1.518
+416  expanding    hit       negent    全体         1   1298     0.0546      5.24    68   81.17      12.25      1.363
+420  expanding    hit       negent    全体         2   1298     0.0578      7.32    95   92.29      10.25      1.453
+424  expanding    hit       negent    全体         3   1297     0.0607      7.79   101  118.88       8.56      1.485
+428  expanding    hit       negent    全体         4   1298     0.0683      7.55    98   94.05       9.94      1.465
+432  expanding    hit    composite    全体         1   1298     0.0463      4.93    64   80.54      11.33      1.375
+436  expanding    hit    composite    全体         2   1298     0.0555      7.09    92  113.48      11.25      1.433
+440  expanding    hit    composite    全体         3   1297     0.0640      8.10   105   99.86       8.79      1.476
+444  expanding    hit    composite    全体         4   1298     0.0752      7.78   101   92.51       9.63      1.482
+448  expanding   zero        logit    全体         1   1298     0.0512     10.86   141  100.60       6.01      1.608
+452  expanding   zero        logit    全体         2   1298     0.0810      6.55    85   81.41       9.71      1.454
+456  expanding   zero        logit    全体         3   1297     0.1025      5.86    76   84.44      10.87      1.410
+460  expanding   zero        logit    全体         4   1298     0.1446      4.62    60  119.91      14.41      1.294
+464  expanding   zero  layer_logit    全体         1   1298     0.0503     10.55   137  103.90       5.93      1.586
+468  expanding   zero  layer_logit    全体         2   1298     0.0784      6.78    88   73.07      10.17      1.449
+472  expanding   zero  layer_logit    全体         3   1297     0.1002      6.17    80   92.31      10.49      1.431
+476  expanding   zero  layer_logit    全体         4   1298     0.1481      4.39    57  117.09      14.41      1.300
+480  expanding   zero         gbdt    全体         1   1298     0.0530     10.09   131  100.92       5.62      1.605
+484  expanding   zero         gbdt    全体         2   1298     0.0778      7.32    95   99.64       9.78      1.449
+488  expanding   zero         gbdt    全体         3   1297     0.0985      5.71    74   61.37      11.41      1.396
+492  expanding   zero         gbdt    全体         4   1298     0.1450      4.78    62  124.43      14.18      1.316
+496  expanding   zero           pl    全体         1   1298     0.0407     11.09   144  109.23       7.09      1.589
+500  expanding   zero           pl    全体         2   1298     0.0710      6.39    83  106.80       9.86      1.448
+504  expanding   zero           pl    全体         3   1297     0.0902      6.63    86   88.68      10.02      1.417
+508  expanding   zero           pl    全体         4   1298     0.1165      3.78    49   81.66      14.02      1.312
+512  expanding   zero    pl_global    全体         1   1298     0.0505     10.25   133  106.02       7.24      1.567
+516  expanding   zero    pl_global    全体         2   1298     0.0778      7.01    91  113.33      10.09      1.458
+520  expanding   zero    pl_global    全体         3   1297     0.0944      6.40    83   82.17       9.33      1.426
+524  expanding   zero    pl_global    全体         4   1298     0.1191      4.24    55   84.84      14.33      1.314
+528  expanding   zero  approx_conf    全体         1   1298     0.0834      7.40    96   92.04      10.71      1.457
+532  expanding   zero  approx_conf    全体         2   1298     0.0918      5.01    65   87.54       9.78      1.421
+536  expanding   zero  approx_conf    全体         3   1297     0.0945      7.63    99   84.87      10.25      1.452
+540  expanding   zero  approx_conf    全体         4   1298     0.0954      7.86   102  121.91      10.25      1.435
+544  expanding   zero        gap13    全体         1   1298     0.0829      6.63    86   83.72      10.09      1.440
+548  expanding   zero        gap13    全体         2   1298     0.0896      6.47    84   93.87       9.78      1.438
+552  expanding   zero        gap13    全体         3   1297     0.0939      7.02    91   96.07      10.18      1.460
+556  expanding   zero        gap13    全体         4   1298     0.0987      7.78   101  112.72      10.94      1.428
+560  expanding   zero        gap34    全体         1   1298     0.0805      8.71   113   94.21      10.02      1.504
+564  expanding   zero        gap34    全体         2   1298     0.0907      7.24    94  100.85       9.86      1.447
+568  expanding   zero        gap34    全体         3   1297     0.0956      5.78    75   76.04      11.57      1.405
+572  expanding   zero        gap34    全体         4   1298     0.0995      6.16    80  115.25       9.55      1.410
+576  expanding   zero       negent    全体         1   1298     0.0774      7.24    94   92.24       9.32      1.472
+580  expanding   zero       negent    全体         2   1298     0.0895      8.01   104   90.93       9.09      1.477
+584  expanding   zero       negent    全体         3   1297     0.0956      6.94    90  121.81      10.02      1.460
+588  expanding   zero       negent    全体         4   1298     0.1030      5.70    74   81.41      12.56      1.356
+592  expanding   zero    composite    全体         1   1298     0.0760      7.78   101   91.23       9.55      1.475
+596  expanding   zero    composite    全体         2   1298     0.0861      7.70   100   97.44       9.01      1.477
+600  expanding   zero    composite    全体         3   1297     0.0953      7.02    91  105.75      11.18      1.436
+604  expanding   zero    composite    全体         4   1298     0.1083      5.39    70   91.97      11.25      1.378
+608  rolling2y    hit        logit    全体         1   1298     0.0267      4.62    60  101.98      13.64      1.328
+612  rolling2y    hit        logit    全体         2   1298     0.0432      4.62    60   63.11       9.71      1.405
+616  rolling2y    hit        logit    全体         3   1297     0.0598      9.10   118  130.13      11.18      1.454
+620  rolling2y    hit        logit    全体         4   1298     0.1074      9.55   124   91.19       6.47      1.578
+624  rolling2y    hit  layer_logit    全体         1   1298     0.0244      4.55    59   97.02      13.25      1.337
+628  rolling2y    hit  layer_logit    全体         2   1298     0.0419      6.47    84   89.16       9.94      1.432
+632  rolling2y    hit  layer_logit    全体         3   1297     0.0584      8.10   105  119.55      10.41      1.448
+636  rolling2y    hit  layer_logit    全体         4   1298     0.1111      8.78   114   80.67       7.40      1.549
+640  rolling2y    hit         gbdt    全体         1   1298     0.0189      5.16    67  127.53      12.79      1.345
+644  rolling2y    hit         gbdt    全体         2   1298     0.0347      5.78    75   83.17      11.94      1.401
+648  rolling2y    hit         gbdt    全体         3   1297     0.0557      7.86   102   88.03       8.79      1.473
+652  rolling2y    hit         gbdt    全体         4   1298     0.1184      9.09   118   87.64       7.47      1.545
+656  rolling2y    hit           pl    全体         1   1298     0.0303      4.31    56   83.16      14.02      1.307
+660  rolling2y    hit           pl    全体         2   1298     0.0433      5.78    75   82.22      10.94      1.399
+664  rolling2y    hit           pl    全体         3   1297     0.0556      7.48    97  129.64       8.87      1.481
+668  rolling2y    hit           pl    全体         4   1298     0.0906     10.32   134   91.39       7.16      1.578
+672  rolling2y    hit    pl_global    全体         1   1298     0.0350      3.85    50   79.68      13.64      1.327
+676  rolling2y    hit    pl_global    全体         2   1298     0.0447      6.32    82   79.55      10.17      1.405
+680  rolling2y    hit    pl_global    全体         3   1297     0.0537      7.25    94  110.94       8.87      1.479
+684  rolling2y    hit    pl_global    全体         4   1298     0.0787     10.48   136  116.22       8.32      1.555
+688  rolling2y    hit  approx_conf    全体         1   1298     0.0514      8.09   105   87.71       9.40      1.478
+692  rolling2y    hit  approx_conf    全体         2   1298     0.0551      6.55    85   92.01      12.10      1.419
+696  rolling2y    hit  approx_conf    全体         3   1297     0.0596      5.40    70   63.19       9.02      1.434
+700  rolling2y    hit  approx_conf    全体         4   1298     0.0653      7.86   102  143.43      10.48      1.434
+704  rolling2y    hit        gap13    全体         1   1298     0.0500      7.24    94   86.63      11.02      1.448
+708  rolling2y    hit        gap13    全体         2   1298     0.0546      5.93    77   70.70       9.71      1.443
+712  rolling2y    hit        gap13    全体         3   1297     0.0601      7.32    95  110.09      11.41      1.410
+716  rolling2y    hit        gap13    全体         4   1298     0.0668      7.40    96  118.96       8.86      1.465
+720  rolling2y    hit        gap34    全体         1   1298     0.0452      5.70    74   87.89      10.63      1.406
+724  rolling2y    hit        gap34    全体         2   1298     0.0518      5.24    68  108.16       9.94      1.409
+728  rolling2y    hit        gap34    全体         3   1297     0.0584      8.56   111   93.14      10.49      1.476
+732  rolling2y    hit        gap34    全体         4   1298     0.0754      8.40   109   97.18       9.94      1.474
+736  rolling2y    hit       negent    全体         1   1298     0.0498      6.09    79   76.06      11.71      1.401
+740  rolling2y    hit       negent    全体         2   1298     0.0542      6.63    86   94.23       9.63      1.449
+744  rolling2y    hit       negent    全体         3   1297     0.0585      7.25    94   90.84      10.87      1.438
+748  rolling2y    hit       negent    全体         4   1298     0.0690      7.94   103  125.24       8.78      1.478
+752  rolling2y    hit    composite    全体         1   1298     0.0417      4.47    58   73.20      11.56      1.369
+756  rolling2y    hit    composite    全体         2   1298     0.0524      7.01    91   85.23      10.40      1.442
+760  rolling2y    hit    composite    全体         3   1297     0.0618      8.79   114  137.59       9.18      1.493
+764  rolling2y    hit    composite    全体         4   1298     0.0756      7.63    99   90.38       9.86      1.461
+768  rolling2y   zero        logit    全体         1   1298     0.0521     10.25   133   94.51       6.47      1.592
+772  rolling2y   zero        logit    全体         2   1298     0.0843      6.55    85   82.47      10.17      1.435
+776  rolling2y   zero        logit    全体         3   1297     0.1094      6.17    80   73.53      10.64      1.428
+780  rolling2y   zero        logit    全体         4   1298     0.1551      4.93    64  135.85      13.71      1.310
+784  rolling2y   zero  layer_logit    全体         1   1298     0.0470     10.25   133   88.99       6.16      1.598
+788  rolling2y   zero  layer_logit    全体         2   1298     0.0809      6.63    86   89.32      11.17      1.413
+792  rolling2y   zero  layer_logit    全体         3   1297     0.1085      5.01    65   68.37       9.41      1.430
+796  rolling2y   zero  layer_logit    全体         4   1298     0.1602      6.01    78  139.68      14.25      1.324
+800  rolling2y   zero         gbdt    全体         1   1298     0.0436      9.48   123   84.26       7.47      1.564
+804  rolling2y   zero         gbdt    全体         2   1298     0.0741      7.24    94   99.45       8.32      1.466
+808  rolling2y   zero         gbdt    全体         3   1297     0.1042      5.86    76   75.51      11.26      1.393
+812  rolling2y   zero         gbdt    全体         4   1298     0.1674      5.32    69  127.14      13.94      1.342
+816  rolling2y   zero           pl    全体         1   1298     0.0420     10.48   136   95.23       6.55      1.585
+820  rolling2y   zero           pl    全体         2   1298     0.0744      7.47    97  123.46       9.78      1.475
+824  rolling2y   zero           pl    全体         3   1297     0.0974      5.40    70   90.86      11.03      1.382
+828  rolling2y   zero           pl    全体         4   1298     0.1359      4.55    59   76.82      13.64      1.324
+832  rolling2y   zero    pl_global    全体         1   1298     0.0505     10.25   133  106.02       7.24      1.567
+836  rolling2y   zero    pl_global    全体         2   1298     0.0778      7.01    91  113.33      10.09      1.458
+840  rolling2y   zero    pl_global    全体         3   1297     0.0944      6.40    83   82.17       9.33      1.426
+844  rolling2y   zero    pl_global    全体         4   1298     0.1191      4.24    55   84.84      14.33      1.314
+848  rolling2y   zero  approx_conf    全体         1   1298     0.0893      6.32    82   90.39      11.56      1.424
+852  rolling2y   zero  approx_conf    全体         2   1298     0.0966      6.09    79   67.59       8.24      1.466
+856  rolling2y   zero  approx_conf    全体         3   1297     0.1004      7.63    99   84.96      10.72      1.442
+860  rolling2y   zero  approx_conf    全体         4   1298     0.1052      7.86   102  143.43      10.48      1.434
+864  rolling2y   zero        gap13    全体         1   1298     0.0852      6.63    86   88.48      10.40      1.431
+868  rolling2y   zero        gap13    全体         2   1298     0.0960      6.09    79   82.18       9.63      1.450
+872  rolling2y   zero        gap13    全体         3   1297     0.1022      6.71    87  102.55      10.87      1.437
+876  rolling2y   zero        gap13    全体         4   1298     0.1072      8.47   110  113.17      10.09      1.447
+880  rolling2y   zero        gap34    全体         1   1298     0.0829      8.47   110   80.98      10.25      1.498
+884  rolling2y   zero        gap34    全体         2   1298     0.0987      6.86    89  102.98      10.32      1.435
+888  rolling2y   zero        gap34    全体         3   1297     0.1032      6.78    88   88.00      10.33      1.436
+892  rolling2y   zero        gap34    全体         4   1298     0.1072      5.78    75  114.41      10.09      1.396
+896  rolling2y   zero       negent    全体         1   1298     0.0797      7.24    94   87.60       9.78      1.466
+900  rolling2y   zero       negent    全体         2   1298     0.0955      7.24    94   89.28       8.78      1.478
+904  rolling2y   zero       negent    全体         3   1297     0.1037      7.56    98  122.03       9.64      1.463
+908  rolling2y   zero       negent    全体         4   1298     0.1115      5.86    76   87.48      12.79      1.358
+912  rolling2y   zero    composite    全体         1   1298     0.0782      7.63    99   99.07       9.63      1.471
+916  rolling2y   zero    composite    全体         2   1298     0.0945      7.16    93   75.50       9.40      1.478
+920  rolling2y   zero    composite    全体         3   1297     0.1034      7.71   100  117.77      10.79      1.441
+924  rolling2y   zero    composite    全体         4   1298     0.1149      5.39    70   94.05      11.17      1.376
+        scheme target        model  decile  races  mean_pred  actual_rate  base_hits  base_roi
+0       frozen    hit        logit       1    520     0.0203       0.0365         19    196.86
+1       frozen    hit        logit       2    519     0.0301       0.0424         22     73.56
+2       frozen    hit        logit       3    519     0.0366       0.0655         34    112.96
+3       frozen    hit        logit       4    519     0.0425       0.0501         26     69.25
+4       frozen    hit        logit       5    519     0.0483       0.0443         23     58.64
+5       frozen    hit        logit       6    519     0.0550       0.0520         27     62.68
+6       frozen    hit        logit       7    519     0.0628       0.1118         58    137.96
+7       frozen    hit        logit       8    519     0.0726       0.0597         31     50.47
+8       frozen    hit        logit       9    519     0.0863       0.1079         56    119.74
+9       frozen    hit        logit      10    519     0.1349       0.1272         66     83.64
+30      frozen    hit           pl       1    520     0.0309       0.0385         20     86.58
+31      frozen    hit           pl       2    519     0.0370       0.0424         22     91.16
+32      frozen    hit           pl       3    519     0.0407       0.0462         24     66.95
+33      frozen    hit           pl       4    519     0.0441       0.0597         31     65.24
+34      frozen    hit           pl       5    519     0.0474       0.0694         36     96.06
+35      frozen    hit           pl       6    519     0.0508       0.0713         37     85.36
+36      frozen    hit           pl       7    519     0.0548       0.0771         40    153.86
+37      frozen    hit           pl       8    519     0.0605       0.0906         47    121.43
+38      frozen    hit           pl       9    519     0.0695       0.0732         38     74.02
+39      frozen    hit           pl      10    519     0.1003       0.1291         67    125.29
+40      frozen    hit  approx_conf       1    520     0.0601       0.0731         38    103.65
+41      frozen    hit  approx_conf       2    519     0.0601       0.0424         22     92.88
+42      frozen    hit  approx_conf       3    519     0.0601       0.0443         23     56.26
+43      frozen    hit  approx_conf       4    519     0.0601       0.0848         44     77.29
+44      frozen    hit  approx_conf       5    519     0.0601       0.0655         34     84.57
+45      frozen    hit  approx_conf       6    519     0.0601       0.0809         42     78.41
+46      frozen    hit  approx_conf       7    519     0.0601       0.0809         42    180.49
+47      frozen    hit  approx_conf       8    519     0.0602       0.0771         40    109.98
+48      frozen    hit  approx_conf       9    519     0.0617       0.0694         36     70.35
+49      frozen    hit  approx_conf      10    519     0.0631       0.0790         41    112.04
+90      frozen   zero        logit       1    520     0.0343       0.0442         65    105.04
+91      frozen   zero        logit       2    519     0.0572       0.0713         50     82.21
+92      frozen   zero        logit       3    519     0.0687       0.0751         49    108.64
+93      frozen   zero        logit       4    519     0.0769       0.0848         26     43.62
+94      frozen   zero        logit       5    519     0.0845       0.1040         31     86.25
+95      frozen   zero        logit       6    519     0.0926       0.1040         39    145.04
+96      frozen   zero        logit       7    519     0.1006       0.1137         25     55.64
+97      frozen   zero        logit       8    519     0.1103       0.1272         30    100.06
+98      frozen   zero        logit       9    519     0.1244       0.1156         26     58.73
+99      frozen   zero        logit      10    519     0.1709       0.1850         21    180.70
+120     frozen   zero           pl       1    520     0.0352       0.0712         67    120.55
+121     frozen   zero           pl       2    519     0.0566       0.0636         44    104.41
+122     frozen   zero           pl       3    519     0.0670       0.0848         35     83.76
+123     frozen   zero           pl       4    519     0.0757       0.1098         33    139.91
+124     frozen   zero           pl       5    519     0.0826       0.0944         47    100.19
+125     frozen   zero           pl       6    519     0.0887       0.0829         37     92.27
+126     frozen   zero           pl       7    519     0.0953       0.1175         29     82.75
+127     frozen   zero           pl       8    519     0.1034       0.1195         25     53.28
+128     frozen   zero           pl       9    519     0.1128       0.1272         24     86.41
+129     frozen   zero           pl      10    519     0.1317       0.1541         21    102.36
+130     frozen   zero  approx_conf       1    520     0.0700       0.1038         41    111.83
+131     frozen   zero  approx_conf       2    519     0.0798       0.0925         34     65.33
+132     frozen   zero  approx_conf       3    519     0.0912       0.1233         42    129.16
+133     frozen   zero  approx_conf       4    519     0.0916       0.1060         26    101.16
+134     frozen   zero  approx_conf       5    519     0.0916       0.0867         18     41.44
+135     frozen   zero  approx_conf       6    519     0.0916       0.0751         43     68.60
+136     frozen   zero  approx_conf       7    519     0.0916       0.1156         33     96.62
+137     frozen   zero  approx_conf       8    519     0.0916       0.1079         49     86.86
+138     frozen   zero  approx_conf       9    519     0.0916       0.1060         41    175.70
+139     frozen   zero  approx_conf      10    519     0.0916       0.1079         35     89.22
+180  expanding    hit        logit       1    520     0.0216       0.0404         21    137.78
+181  expanding    hit        logit       2    519     0.0313       0.0405         21     90.86
+182  expanding    hit        logit       3    519     0.0375       0.0520         27    125.72
+183  expanding    hit        logit       4    519     0.0428       0.0482         25     87.11
+184  expanding    hit        logit       5    519     0.0484       0.0578         30     74.27
+185  expanding    hit        logit       6    519     0.0549       0.0636         33     66.60
+186  expanding    hit        logit       7    519     0.0622       0.1021         53    127.63
+187  expanding    hit        logit       8    519     0.0717       0.0694         36     57.16
+188  expanding    hit        logit       9    519     0.0848       0.0944         49    109.55
+189  expanding    hit        logit      10    519     0.1335       0.1291         67     89.18
+210  expanding    hit           pl       1    520     0.0316       0.0365         19     98.38
+211  expanding    hit           pl       2    519     0.0380       0.0366         19     71.60
+212  expanding    hit           pl       3    519     0.0420       0.0462         24     64.72
+213  expanding    hit           pl       4    519     0.0458       0.0636         33     96.78
+214  expanding    hit           pl       5    519     0.0495       0.0655         34     80.49
+215  expanding    hit           pl       6    519     0.0536       0.0482         25    125.98
+216  expanding    hit           pl       7    519     0.0590       0.0790         41    101.05
+217  expanding    hit           pl       8    519     0.0669       0.1021         53    126.53
+218  expanding    hit           pl       9    519     0.0789       0.0983         51    100.04
+219  expanding    hit           pl      10    519     0.1172       0.1214         63    100.37
+230  expanding    hit  approx_conf       1    520     0.0584       0.0827         43     68.46
+231  expanding    hit  approx_conf       2    519     0.0584       0.0636         33     96.62
+232  expanding    hit  approx_conf       3    519     0.0587       0.0925         48     85.98
+233  expanding    hit  approx_conf       4    519     0.0600       0.0790         41    118.82
+234  expanding    hit  approx_conf       5    519     0.0601       0.0462         24     98.84
+235  expanding    hit  approx_conf       6    519     0.0601       0.0385         20     50.26
+236  expanding    hit  approx_conf       7    519     0.0615       0.0790         41     63.15
+237  expanding    hit  approx_conf       8    519     0.0616       0.0809         42    178.36
+238  expanding    hit  approx_conf       9    519     0.0617       0.0617         32    105.85
+239  expanding    hit  approx_conf      10    519     0.0638       0.0732         38     99.65
+280  expanding   zero        logit       1    520     0.0363       0.0519         67    105.12
+281  expanding   zero        logit       2    519     0.0580       0.0636         51     93.20
+282  expanding   zero        logit       3    519     0.0697       0.0771         43     93.24
+283  expanding   zero        logit       4    519     0.0790       0.0867         31     60.90
+284  expanding   zero        logit       5    519     0.0873       0.1137         34    102.56
+285  expanding   zero        logit       6    519     0.0959       0.1040         31     91.27
+286  expanding   zero        logit       7    519     0.1044       0.0983         28     75.38
+287  expanding   zero        logit       8    519     0.1146       0.1368         25     74.95
+288  expanding   zero        logit       9    519     0.1291       0.1214         27     67.07
+289  expanding   zero        logit      10    519     0.1739       0.1715         25    202.25
+310  expanding   zero           pl       1    520     0.0272       0.0481         63     94.59
+311  expanding   zero           pl       2    519     0.0465       0.0886         57    117.08
+312  expanding   zero           pl       3    519     0.0591       0.0674         45    103.58
+313  expanding   zero           pl       4    519     0.0688       0.1002         34     93.42
+314  expanding   zero           pl       5    519     0.0777       0.1195         28    131.43
+315  expanding   zero           pl       6    519     0.0849       0.0867         37     84.37
+316  expanding   zero           pl       7    519     0.0918       0.1002         36    100.39
+317  expanding   zero           pl       8    519     0.1003       0.1118         23     61.38
+318  expanding   zero           pl       9    519     0.1104       0.1464         20     81.59
+319  expanding   zero           pl      10    519     0.1296       0.1561         19     98.13
+330  expanding   zero  approx_conf       1    520     0.0763       0.1212         32     76.62
+331  expanding   zero  approx_conf       2    519     0.0864       0.0790         45    114.07
+332  expanding   zero  approx_conf       3    519     0.0916       0.1233         34     95.04
+333  expanding   zero  approx_conf       4    519     0.0916       0.1079         22     92.88
+334  expanding   zero  approx_conf       5    519     0.0921       0.0809         28     70.37
+335  expanding   zero  approx_conf       6    519     0.0945       0.0751         43     68.60
+336  expanding   zero  approx_conf       7    519     0.0945       0.1156         33     96.62
+337  expanding   zero  approx_conf       8    519     0.0950       0.1079         49     86.86
+338  expanding   zero  approx_conf       9    519     0.0954       0.1060         41    175.70
+339  expanding   zero  approx_conf      10    519     0.0954       0.1079         35     89.22
+380  rolling2y    hit        logit       1    520     0.0193       0.0442         23    128.77
+381  rolling2y    hit        logit       2    519     0.0299       0.0443         23     70.31
+382  rolling2y    hit        logit       3    519     0.0364       0.0443         23     72.10
+383  rolling2y    hit        logit       4    519     0.0417       0.0443         23     60.98
+384  rolling2y    hit        logit       5    519     0.0473       0.0539         28     80.48
+385  rolling2y    hit        logit       6    519     0.0537       0.0925         48    116.18
+386  rolling2y    hit        logit       7    519     0.0615       0.0925         48     97.68
+387  rolling2y    hit        logit       8    519     0.0713       0.0694         36    142.40
+388  rolling2y    hit        logit       9    519     0.0860       0.0925         48    108.41
+389  rolling2y    hit        logit      10    519     0.1456       0.1195         62     88.57
+410  rolling2y    hit           pl       1    520     0.0253       0.0423         22     91.82
+411  rolling2y    hit           pl       2    519     0.0322       0.0405         21     58.58
+412  rolling2y    hit           pl       3    519     0.0376       0.0501         26     86.78
+413  rolling2y    hit           pl       4    519     0.0422       0.0520         27     73.77
+414  rolling2y    hit           pl       5    519     0.0467       0.0674         35    102.47
+415  rolling2y    hit           pl       6    519     0.0512       0.0732         38     87.66
+416  rolling2y    hit           pl       7    519     0.0567       0.0559         29    150.72
+417  rolling2y    hit           pl       8    519     0.0649       0.0944         49    134.10
+418  rolling2y    hit           pl       9    519     0.0775       0.0983         51     77.12
+419  rolling2y    hit           pl      10    519     0.1154       0.1233         64    102.92
+430  rolling2y    hit  approx_conf       1    520     0.0497       0.0865         45     92.64
+431  rolling2y    hit  approx_conf       2    519     0.0525       0.0848         44     72.19
+432  rolling2y    hit  approx_conf       3    519     0.0525       0.0694         36     97.40
+433  rolling2y    hit  approx_conf       4    519     0.0544       0.0674         35     80.08
+434  rolling2y    hit  approx_conf       5    519     0.0570       0.0578         30    107.00
+435  rolling2y    hit  approx_conf       6    519     0.0570       0.0385         20     65.04
+436  rolling2y    hit  approx_conf       7    519     0.0598       0.0539         28     59.19
+437  rolling2y    hit  approx_conf       8    519     0.0645       0.0867         45    161.80
+438  rolling2y    hit  approx_conf       9    519     0.0645       0.0771         40    113.65
+439  rolling2y    hit  approx_conf      10    519     0.0665       0.0751         39    116.95
+480  rolling2y   zero        logit       1    520     0.0368       0.0596         62    108.97
+481  rolling2y   zero        logit       2    519     0.0592       0.0655         54     88.14
+482  rolling2y   zero        logit       3    519     0.0717       0.0848         43    100.42
+483  rolling2y   zero        logit       4    519     0.0818       0.1040         32     54.19
+484  rolling2y   zero        logit       5    519     0.0917       0.1021         27     90.67
+485  rolling2y   zero        logit       6    519     0.1015       0.1079         38     68.46
+486  rolling2y   zero        logit       7    519     0.1118       0.0963         31     86.02
+487  rolling2y   zero        logit       8    519     0.1241       0.1175         19     60.84
+488  rolling2y   zero        logit       9    519     0.1403       0.1426         28    107.78
+489  rolling2y   zero        logit      10    519     0.1836       0.1445         28    200.41
+510  rolling2y   zero           pl       1    520     0.0280       0.0442         61     88.97
+511  rolling2y   zero           pl       2    519     0.0477       0.0848         55    109.93
+512  rolling2y   zero           pl       3    519     0.0614       0.0790         45     81.93
+513  rolling2y   zero           pl       4    519     0.0723       0.1060         32    179.33
+514  rolling2y   zero           pl       5    519     0.0815       0.0944         40     86.60
+515  rolling2y   zero           pl       6    519     0.0898       0.0848         32    100.27
+516  rolling2y   zero           pl       7    519     0.0997       0.1118         29     78.37
+517  rolling2y   zero           pl       8    519     0.1109       0.1329         22     72.69
+518  rolling2y   zero           pl       9    519     0.1273       0.1464         23     82.25
+519  rolling2y   zero           pl      10    519     0.1556       0.1407         23     85.61
+530  rolling2y   zero  approx_conf       1    520     0.0809       0.1135         34     69.87
+531  rolling2y   zero  approx_conf       2    519     0.0948       0.1252         39    112.84
+532  rolling2y   zero  approx_conf       3    519     0.0952       0.1021         23     97.73
+533  rolling2y   zero  approx_conf       4    519     0.0952       0.0867         20     41.82
+534  rolling2y   zero  approx_conf       5    519     0.0987       0.0674         45     72.72
+535  rolling2y   zero  approx_conf       6    519     0.0989       0.1137         35     96.54
+536  rolling2y   zero  approx_conf       7    519     0.1004       0.1060         42     82.08
+537  rolling2y   zero  approx_conf       8    519     0.1031       0.1118         45    161.80
+538  rolling2y   zero  approx_conf       9    519     0.1031       0.1060         40    113.65
+539  rolling2y   zero  approx_conf      10    519     0.1083       0.0925         39    116.95

@@ -1,0 +1,41 @@
+---
+pid: 396205
+cwd: "/workspace/banma_results_20261206_publish/raw"
+command: "cd /workspace/banma_results_20261206_publish/raw; \ncurl -s -m 30 -D nar/refund_2026-12-06.hdr -o nar/refund_2026-12-06.html \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_raceDate=2026%2f12%2f06&k_babaCode=3\"; ls -la nar/refund*; head -1 nar/refund_2026-12-06.hdr\nfor r in $(seq 1 12); do n=$(printf %02d $r); curl -s -m 30 -A \"Mozilla/5.0\" -D sportsnavi/20261206_r$n.hdr -o sportsnavi/20261206_r$n.html \"https://sports.yahoo.co.jp/keiba_local/race/result/202612060303$n\"; done; ls -la sportsnavi | head -20\nfor p in 1792 1793; do for part in res1 res2; do curl -s -m 30 -D pdf/0000${p}_$part.hdr -o pdf/0000${p}_$part.pdf \"https://banei-keiba.or.jp/data/shpdf/000000/17/000000$p/$part.pdf\"; head -2 pdf/0000${p}_$part.hdr|tr '\\n' ' '; file pdf/0000${p}_$part.pdf; done; done"
+status: succeeded
+started_at: 2026-12-06T09:19:14.989Z
+running_for_ms: 30533    
+---
+-rw-r--r-- 1 box box   1232 Dec  6 18:19 nar/refund_2026-12-06.hdr
+-rw-r--r-- 1 box box 183320 Dec  6 18:19 nar/refund_2026-12-06.html
+HTTP/2 200 
+total 1684
+drwxr-xr-x 2 box box   4096 Dec  6 18:19 .
+drwxr-xr-x 6 box box   4096 Dec  6 18:18 ..
+-rw-r--r-- 1 box box    555 Dec  6 18:19 20261206_r01.hdr
+-rw-r--r-- 1 box box 146735 Dec  6 18:19 20261206_r01.html
+-rw-r--r-- 1 box box    555 Dec  6 18:19 20261206_r02.hdr
+-rw-r--r-- 1 box box 142471 Dec  6 18:19 20261206_r02.html
+-rw-r--r-- 1 box box    555 Dec  6 18:19 20261206_r03.hdr
+-rw-r--r-- 1 box box 144767 Dec  6 18:19 20261206_r03.html
+-rw-r--r-- 1 box box    555 Dec  6 18:19 20261206_r04.hdr
+-rw-r--r-- 1 box box 146994 Dec  6 18:19 20261206_r04.html
+-rw-r--r-- 1 box box    555 Dec  6 18:19 20261206_r05.hdr
+-rw-r--r-- 1 box box 146643 Dec  6 18:19 20261206_r05.html
+-rw-r--r-- 1 box box    555 Dec  6 18:19 20261206_r06.hdr
+-rw-r--r-- 1 box box 146534 Dec  6 18:19 20261206_r06.html
+-rw-r--r-- 1 box box    555 Dec  6 18:19 20261206_r07.hdr
+-rw-r--r-- 1 box box 146478 Dec  6 18:19 20261206_r07.html
+-rw-r--r-- 1 box box    555 Dec  6 18:19 20261206_r08.hdr
+-rw-r--r-- 1 box box 144649 Dec  6 18:19 20261206_r08.html
+-rw-r--r-- 1 box box    555 Dec  6 18:19 20261206_r09.hdr
+HTTP/2 302  server: nginx pdf/00001792_res1.pdf: HTML document, ASCII text
+HTTP/2 302  server: nginx pdf/00001792_res2.pdf: HTML document, ASCII text
+HTTP/2 302  server: nginx pdf/00001793_res1.pdf: HTML document, ASCII text
+HTTP/2 302  server: nginx pdf/00001793_res2.pdf: HTML document, ASCII text
+
+---
+exit_code: 0
+elapsed_ms: 30532
+ended_at: 2026-12-06T09:19:45.521Z
+---

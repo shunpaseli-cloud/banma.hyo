@@ -1,0 +1,16 @@
+---
+pid: 210999
+cwd: "/workspace/banma-confidence-dates/frontend"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('/workspace/verify-shared-banma.mjs');s=p.read_text();old=\"if(!pastHtml.includes('事後再計算')||!pastHtml.includes('事前成績に含めません'))throw new Error('Past-race warning missing')\";new=\"await fs.writeFile('/workspace/banma-verified-postrace-ssr.html',pastHtml);if(!pastHtml.includes('事後再計算')||!pastHtml.includes('参考'))throw new Error('Visible past-race warning missing')\"\nassert old in s;s=s.replace(old,new);p.write_text(s)\nPY\nnode /workspace/verify-shared-banma.mjs"
+title: "Correct a verifier-only assumption: expanded disclosure text is intentionally absent from collapsed SSR; verify visible post-race/reference labels plus immutable timing/history, then rerun all production checks"
+status: succeeded
+started_at: 2026-11-07T22:30:01.761Z
+running_for_ms: 3611     
+---
+{"version":"pred-20261108T064209JST-5e5a68d2cf47","routes":["https://shunpaseli-cloud.github.io/banma.hyo/?view=confidence-results&date=2026-11-08&_snapshot=pred-20261108T064209JST-5e5a68d2cf47","https://shunpaseli-cloud.github.io/banma.hyo/?view=confidence&date=2026-11-08&_snapshot=pred-20261108T064209JST-5e5a68d2cf47","https://shunpaseli-cloud.github.io/banma.hyo/?date=2026-11-08&_snapshot=pred-20261108T064209JST-5e5a68d2cf47","https://shunpaseli-cloud.github.io/banma.hyo/index.html","https://shunpaseli-cloud.github.io/banma.hyo/404.html"],"asset_count":10,"archive_count":31,"protected_json_unchanged":["moisture_prediction_log.json","verified-results.json","results.json","feedback-inputs.json"],"race4":{"top3":"4-10-8","confidence":0.744,"tickets":[[4,10,8],[4,8,10],[10,4,8],[10,8,4],[8,4,10],[8,10,4]],"status":"current","last_checked":"2026-11-08T07:30:05.245+09:00"},"ssr_screens":{"normal":{"top3":"4-10-8","confidence":0.744,"version":"pred-20261108T064209JST-5e5a68d2cf47"},"confidence":{"top3":"4-10-8","confidence":0.744,"version":"pred-20261108T064209JST-5e5a68d2cf47"},"confidence-results":{"top3":"4-10-8","confidence":0.744,"version":"pred-20261108T064209JST-5e5a68d2cf47"}},"old_prestart":{"races":7,"hits":0,"stake_yen":4200,"return_yen":0}}
+
+---
+exit_code: 0
+elapsed_ms: 3611
+ended_at: 2026-11-07T22:30:05.372Z
+---

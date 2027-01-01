@@ -1,0 +1,4 @@
+import { members } from "bot/lsp";
+const m=await members({module:"bot/support"}); console.log(m.map(e=>e.signature).join("\n"));
+import { checkSubscriptionUsage } from "bot/support";
+console.log(JSON.stringify(await checkSubscriptionUsage({} as any)).slice(0,800));

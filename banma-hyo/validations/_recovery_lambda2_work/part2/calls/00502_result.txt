@@ -1,0 +1,34 @@
+2027-01-01T20:55:54+09:00
+<cursor_untrusted_data_redacted source="TS">
+{
+ "coef": [
+  0.7770628077596384,
+  0.48529863341640816,
+  0.3223385080660951
+ ],
+ "names": [
+  "const",
+  "L_prev_meeting_last",
+  "log1p_P0_prevday"
+ ],
+ "fit_rows": "selection (<=2024-12-31) & P0 point-in-time (>=2024-01-20)"
+}
+10:2. dump_features.mjs（/workspace/anauma/chaos_lambda、本番 learnCore.js をそのまま import）→ horse_rows.json（29特徴。est_moist は「同じ日の前のレースの公式水分」＝LAG、同日の馬の履歴は開催日の後に更新）
+12:4. engine_rr.run_pool の B_cur（/workspace/banma_rain_review_20261206）: 開催日ごとの前向きリッジ。減衰 0.92/開催日、ridge 1、学習はY層の過去行のみ、ウォームアップ10開催日。雨モデル（学習行 OWN≥1.8、切替 LAG≥1.8）、高水分交互作用モデル（学習 [x, x·(OWN≥3.0)]、ゲート S2≥3.0）→ _wf_models.npz（feature29_importance_20261227）
+15:≥4歳平場: kit の凍結フレーム上で /workspace/banma_seasonal_v3_20261214/outputs/o_base.npz の O_H50 ＋ class_up 補正（o_boxes.pkl の PROD−base）、Plackett-Luce で3頭（age4_pl）。
+24:- horse_arrays_ext.npz / horse_index_ext.csv: X29・Xex・y・層など **既存と全列完全一致**。parse_class も10月〜11月7日の204Rで races_unified と一致。新規 2,527行（Y 177R、≥4歳平場 83R、重賞 4R）。
+25:- moisture_sources_ext.npz: LAG・OWN は既存と一致。新規分の S1/S2 は本番の水分ログ（moisture_prediction_log.json の v2.stage1/stage2）から。朝の水分 MORN = S1、無ければ前開催日最終の公式（新規264Rで S1 あり156R、代替108R）。
+26:- 朝の水分版の特徴量 horse_rows_ext_morn.json / horse_arrays_ext_morn.npz も作成（est_moist・交互作用・水分バケット・雨×昇級を朝の値で再計算）。
+30:- 原因の見当: 元の OWN は2022年の行が空（62,883行のみ）なのに、延長版は全行に公式水分を入れたため、雨・高水分モデルの学習行が変わった。wf_ext.py に修正を入れた（元の OWN に揃える）が、**修正版は停止指示で中断し、未実行**。
+32:- 11月7日以前の馬ごと一致率・日別/月別の≤3歳BOX一致・朝の水分版の2024〜2026年成績（362的中・96.59% と 349的中・86.76% との比較）は、まだ出ていない。
+35:- ≥4歳平場（O_H50 季節モデル＋class_up）と重賞（graded5）の延長
+37:- ≥4歳平場の減点案の影（shadow_records/shadow_age4flat_h2m_minus/）
+44:| 朝の水分版 | morn で再学習し、2024〜2026年の層別成績を362・349と比較 | 1時間 |
+45:| ≥4歳平場・重賞 | O_H50 季節モデルと graded5 を新しい日付まで延長（または本番コードで代用し、その旨を明記） | 3〜5時間（代用なら0.5時間） |
+46:| 毎朝のスクリプト | 当日の出走表（月次ZIPに未来のレースは無いので、本番と同じ RaceList/出馬表ページから取得）、朝のS1、前日までの履歴で H とBOXを出す。1月2日分の試し出し | 2〜3時間 |
+47:| 減点案の影 | 本番コードの≥4歳平場スコアに H2M＋減点を載せる版の作成、1月2日分の保存、夜の精算への足し方 | 1〜1.5時間 |
+51:- **朝の水分版の特徴量も用意済み**: 学習から朝の水分に揃えた H（今までの「特徴量だけ置換」の349的中・86.76% とは別物）を、すぐ回せる。
+53:- 11月8日以降の本番の水分ログには、朝のS1が無いレースが264Rのうち108Rある（missed_prestart）。毎朝の仕組みでは、S1が取れなかったときの代替（前開催日最終）を決めておく必要がある。
+[kept] r
+[cells[21]]
+</cursor_untrusted_data_redacted>

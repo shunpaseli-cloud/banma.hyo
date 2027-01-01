@@ -1,0 +1,146 @@
+---
+pid: 287893
+cwd: "/workspace"
+command: "set -e\nOUT=/workspace/banma_moisture_recalc_20261206/raw\nUA='Mozilla/5.0 (compatible; BanmaHyoMoistureLog/1.0; +https://shunpaseli-cloud.github.io/banma.hyo/)'\nfetch_one() {\n  local url=\"$1\" dest=\"$2\"\n  local tmp=\"${dest}.tmp\"\n  # save headers+body separately; follow redirects; fail on HTTP errors after checking code\n  code=$(curl -sS -L --compressed \\\n    -A \"$UA\" \\\n    -H 'Accept: text/html,application/xhtml+xml;q=0.9,*/*;q=0.8' \\\n    -H 'Accept-Language: ja,en;q=0.8' \\\n    -D \"${dest}.hdr\" \\\n    -o \"$tmp\" \\\n    -w '%{http_code} %{url_effective}' \\\n    --max-time 30 \\\n    \"$url\")\n  echo \"$code\"\n  if [ -f \"$tmp\" ]; then\n    mv \"$tmp\" \"$dest\"\n  fi\n}\n\necho \"===== RaceList =====\"\nfor d in 2026/12/04 2026/12/05; do\n  day=${d//\\//-}\n  url=\"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=${d//\\//%2f}&k_babaCode=3\"\n  echo \"FETCH $url\"\n  fetch_one \"$url\" \"$OUT/${day}/racelist.html\"\n  # record meta\n  python3 - \"$url\" \"$OUT/${day}/racelist.html\" << 'PY'\nimport sys,hashlib,pathlib,datetime\nfrom datetime import timezone, timedelta\nJST=timezone(timedelta(hours=9))\nurl,path=sys.argv[1],pathlib.Path(sys.argv[2])\nb=path.read_bytes()\nprint('  bytes',len(b),'sha256',hashlib.sha256(b).hexdigest(),'now',datetime.datetime.now(JST).isoformat())\nprint('  url',url)\nPY\n  sleep 0.4\ndone\n\necho \"===== RaceMarkTable =====\"\nfor d in 2026/12/04 2026/12/05; do\n  day=${d//\\//-}\n  for r in $(seq 1 12); do\n    url=\"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=${d//\\//%2f}&k_babaCode=3&k_raceNo=${r}\"\n    dest=\"$OUT/${day}/r$(printf '%02d' $r)_mark.html\"\n    echo \"FETCH $url\"\n    fetch_one \"$url\" \"$dest\"\n    python3 - \"$url\" \"$dest\" << 'PY'\nimport sys,hashlib,pathlib,datetime,re\nfrom datetime import timezone, timedelta\nJST=timezone(timedelta(hours=9))\nurl,path=sys.argv[1],pathlib.Path(sys.argv[2])\nb=path.read_bytes()\nt=b.decode('utf-8','replace')\nm=re.search(r'馬場：\\s*([0-9]+(?:\\.[0-9]+)?)', t)\nw=re.search(r'天候：\\s*(\\S+)', t)\nst=re.search(r'(\\d{1,2}:\\d{2})\\s*発走', t) or re.search(r'発走[^0-9]{0,10}(\\d{1,2}:\\d{2})', t)\nprint('  bytes',len(b),'sha256',hashlib.sha256(b).hexdigest())\nprint('  馬場', m.group(1) if m else 'NOT_FOUND', '天候', w.group(1) if w else 'NOT_FOUND', 'start?', st.group(0) if st else 'no')\n# HTTP date from hdr\nhdr=path.with_suffix('.html.hdr').read_text(errors='replace') if path.with_suffix('.html.hdr').exists() else path.with_name(path.name+'.hdr').read_text(errors='replace')\nhd=re.search(r'(?im)^date:\\s*(.+)$', hdr)\nprint('  http_date', hd.group(1).strip() if hd else None, 'now', datetime.datetime.now(JST).isoformat())\nPY\n    sleep 0.35\n  done\ndone\necho DONE\n"
+title: "Fetch official NAR RaceList and RaceMarkTable pages"
+status: succeeded
+started_at: 2026-12-06T01:23:31.821Z
+running_for_ms: 45955    
+---
+===== RaceList =====
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f04&k_babaCode=3
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f04&k_babaCode=3
+  bytes 67756 sha256 a33296cbac6c30fc936c7b2d4264a39861ec42fb75085d7b687a44b25ebd960a now 2026-12-06T10:23:33.251053+09:00
+  url https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f04&k_babaCode=3
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f05&k_babaCode=3
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f05&k_babaCode=3
+  bytes 67464 sha256 faa778479d92207bc098ae30c97fcd1a1fa1ca94c845549ae4461ce069ad5578 now 2026-12-06T10:23:34.822136+09:00
+  url https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f05&k_babaCode=3
+===== RaceMarkTable =====
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=1
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=1
+  bytes 72856 sha256 64f7a435854c3ba2dfd13a80f68b3a3b9bb59091198bc5e470b752afb4e9c4a6
+  馬場 4.2 天候 晴 start? no
+  http_date Sun, 06 Dec 2026 01:23:36 GMT now 2026-12-06T10:23:36.955229+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=2
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=2
+  bytes 68137 sha256 2bce4a1de87750fb685925a93a2b8318f723f5151ae4a991b5c9f559aabf47cb
+  馬場 4.2 天候 晴 start? no
+  http_date Sun, 06 Dec 2026 01:23:38 GMT now 2026-12-06T10:23:38.713992+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=3
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=3
+  bytes 68110 sha256 2b23d1d2ed6c08b407381b742b1e015de7a9c0b0e2722e01318117b776d4b8ff
+  馬場 4.2 天候 曇 start? no
+  http_date Sun, 06 Dec 2026 01:23:39 GMT now 2026-12-06T10:23:40.424880+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=4
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=4
+  bytes 72191 sha256 11723dae771b3367567bb644f1b027eadccb07fe20240aa4c357ef821b4773b4
+  馬場 4.2 天候 曇 start? no
+  http_date Sun, 06 Dec 2026 01:23:41 GMT now 2026-12-06T10:23:42.271985+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=5
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=5
+  bytes 72421 sha256 a0a4d9e45a1fdc4f1df0a727c412b0157883bb04c630246a7f9f122a0cf3aa60
+  馬場 4.1 天候 曇 start? no
+  http_date Sun, 06 Dec 2026 01:23:43 GMT now 2026-12-06T10:23:44.184720+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=6
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=6
+  bytes 71668 sha256 711bb0086825db186bbfc6e55e73be327587aab902fd26ef7bdbc80a003564e0
+  馬場 4.1 天候 曇 start? no
+  http_date Sun, 06 Dec 2026 01:23:45 GMT now 2026-12-06T10:23:46.022637+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=7
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=7
+  bytes 72324 sha256 2778ff19f7b9571d9d769dabe09123977dab38a5d1724cb20bdfae29b0a8e9cb
+  馬場 4.0 天候 曇 start? no
+  http_date Sun, 06 Dec 2026 01:23:47 GMT now 2026-12-06T10:23:47.668189+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=8
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=8
+  bytes 72132 sha256 ae179ed716f13b1db297375980ed861d67c09d40ade72f3df010c21255d6c06b
+  馬場 4.0 天候 曇 start? no
+  http_date Sun, 06 Dec 2026 01:23:48 GMT now 2026-12-06T10:23:49.434625+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=9
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=9
+  bytes 72284 sha256 d3d9148134029382c6bbce4a614e7c46acd50dc168f7808dc8b488ffa20eeae1
+  馬場 4.0 天候 曇 start? no
+  http_date Sun, 06 Dec 2026 01:23:50 GMT now 2026-12-06T10:23:51.356863+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=10
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=10
+  bytes 72843 sha256 cbf2b72f89ed2d493cb81ff161da770b4c261fc42c40532be757c407d4bd07d2
+  馬場 4.0 天候 曇 start? no
+  http_date Sun, 06 Dec 2026 01:23:52 GMT now 2026-12-06T10:23:53.016906+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=11
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=11
+  bytes 72397 sha256 35d2c7d29932a7aa7c80aa8f61880c3f5733ed81a57023a5710a41aa5354bfb3
+  馬場 3.9 天候 曇 start? no
+  http_date Sun, 06 Dec 2026 01:23:54 GMT now 2026-12-06T10:23:54.696652+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=12
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f04&k_babaCode=3&k_raceNo=12
+  bytes 74527 sha256 86a26c63ace9c8675dc941696d387168503eeeb35ba7ce839f46334e628379a8
+  馬場 3.9 天候 曇 start? no
+  http_date Sun, 06 Dec 2026 01:23:56 GMT now 2026-12-06T10:23:56.494361+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=1
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=1
+  bytes 72047 sha256 13fac09631e9307769407519a318b575c5f10189a4a3d8b57784ee49977b2926
+  馬場 4.0 天候 晴 start? no
+  http_date Sun, 06 Dec 2026 01:23:57 GMT now 2026-12-06T10:23:58.009141+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=2
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=2
+  bytes 68435 sha256 6c38ad235e3fc0f8e51bbe779359910513a69cd17d8e6202fecdacfcc2133dca
+  馬場 4.0 天候 晴 start? no
+  http_date Sun, 06 Dec 2026 01:23:59 GMT now 2026-12-06T10:23:59.651162+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=3
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=3
+  bytes 67823 sha256 4b1b3b7347c5b330d87282dacf817db3f3b36ec2dcd0761865adfba596825a0a
+  馬場 3.9 天候 晴 start? no
+  http_date Sun, 06 Dec 2026 01:24:00 GMT now 2026-12-06T10:24:01.385105+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=4
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=4
+  bytes 71974 sha256 51483597ac64f8d499cd35f6004593e44005941c1b5966aec056fcb26fa63318
+  馬場 3.9 天候 晴 start? no
+  http_date Sun, 06 Dec 2026 01:24:02 GMT now 2026-12-06T10:24:03.018249+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=5
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=5
+  bytes 71998 sha256 7f7dafe9393fbc1fb368afe16a5186048abae07c7e6cb167bab3e4b6b4e09f01
+  馬場 3.9 天候 晴 start? no
+  http_date Sun, 06 Dec 2026 01:24:04 GMT now 2026-12-06T10:24:04.745854+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=6
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=6
+  bytes 71314 sha256 421cfd0f0e26771fe1b66d90d4904c0f37f628972e20fa19290ad5d9ff682bca
+  馬場 3.9 天候 晴 start? no
+  http_date Sun, 06 Dec 2026 01:24:05 GMT now 2026-12-06T10:24:06.343697+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=7
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=7
+  bytes 72013 sha256 ec7f9ddc8fc4081e533354bb40b165a4fef1db5eb5443d32b7414e27fc3bd696
+  馬場 3.8 天候 晴 start? no
+  http_date Sun, 06 Dec 2026 01:24:07 GMT now 2026-12-06T10:24:08.081258+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=8
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=8
+  bytes 71390 sha256 d4b017ace4f16ee5728cd90c27249531c092fd431fd1123986a02e5932f587cc
+  馬場 3.8 天候 晴 start? no
+  http_date Sun, 06 Dec 2026 01:24:09 GMT now 2026-12-06T10:24:09.995945+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=9
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=9
+  bytes 71932 sha256 13f9462c272705efd4b0af1d3b171c9e6c6896f8e1d061a1be91f33095ad708f
+  馬場 3.8 天候 晴 start? no
+  http_date Sun, 06 Dec 2026 01:24:11 GMT now 2026-12-06T10:24:11.804859+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=10
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=10
+  bytes 72000 sha256 d363c8c68226938c1c8be744302bdd02b741eac441a5e96aa46dd8d43401fe43
+  馬場 3.8 天候 晴 start? no
+  http_date Sun, 06 Dec 2026 01:24:13 GMT now 2026-12-06T10:24:14.107247+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=11
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=11
+  bytes 68503 sha256 87eaf37a53ef43a489365dd4bf13e03215aeac41f7df3a59271366274da87535
+  馬場 3.7 天候 晴 start? no
+  http_date Sun, 06 Dec 2026 01:24:15 GMT now 2026-12-06T10:24:15.769263+09:00
+FETCH https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=12
+200 https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f05&k_babaCode=3&k_raceNo=12
+  bytes 71947 sha256 3fae0348e47e216d0f679d850d48192a75fc9c5304764d4638b8c130b330dedf
+  馬場 3.7 天候 晴 start? no
+  http_date Sun, 06 Dec 2026 01:24:16 GMT now 2026-12-06T10:24:17.409702+09:00
+DONE
+
+---
+exit_code: 0
+elapsed_ms: 45955
+ended_at: 2026-12-06T01:24:17.776Z
+---

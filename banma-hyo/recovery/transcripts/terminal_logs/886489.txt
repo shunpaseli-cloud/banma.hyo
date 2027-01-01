@@ -1,0 +1,41 @@
+---
+pid: 452230
+cwd: "/workspace/banma-confidence-dates"
+command: "# Fetch sportsnavi denma pages for 11/29 and 11/30\nset -e\nfetch() {\n  local url=\"$1\" out=\"$2\" hdr=\"$3\"\n  curl -sS -D \"$hdr\" -o \"$out\" -L -A \"Mozilla/5.0\" \"$url\"\n  echo \"$(head -1 \"$hdr\" | tr -d '\\r') $(wc -c < \"$out\") $url\"\n}\n\n# also get local keiba top for calendar if useful\nfetch \"https://sports.yahoo.co.jp/keiba_local\" \\\n  /workspace/banma_pred_20261129/raw/sportsnavi/keiba_local_top.html \\\n  /workspace/banma_pred_20261129/raw/sportsnavi/keiba_local_top.hdr || true\n\nfor day in 20261129 20261130; do\n  if [ \"$day\" = 20261129 ]; then outdir=/workspace/banma_pred_20261129/raw/sportsnavi\n  else outdir=/workspace/banma_pred_20261130/raw/sportsnavi\n  fi\n  mkdir -p \"$outdir\"\n  for i in $(seq 1 12); do\n    n=$(printf '%02d' $i)\n    id=\"${day}0304${n}\"\n    fetch \"https://sports.yahoo.co.jp/keiba_local/race/denma/${id}\" \\\n      \"$outdir/${id}.html\" \"$outdir/${id}.hdr\"\n  done\ndone\necho DONE_SN\n"
+title: "Fetch Sportsnavi denma pages for 11/29-30"
+status: succeeded
+started_at: 2026-11-29T02:43:12.758Z
+running_for_ms: 35230    
+---
+HTTP/2 200  241573 https://sports.yahoo.co.jp/keiba_local
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261129030401
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261129030402
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261129030403
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261129030404
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261129030405
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261129030406
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261129030407
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261129030408
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261129030409
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261129030410
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261129030411
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261129030412
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261130030401
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261130030402
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261130030403
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261130030404
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261130030405
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261130030406
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261130030407
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261130030408
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261130030409
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261130030410
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261130030411
+HTTP/2 307  8659 https://sports.yahoo.co.jp/keiba_local/race/denma/20261130030412
+DONE_SN
+
+---
+exit_code: 0
+elapsed_ms: 35230
+ended_at: 2026-11-29T02:43:47.988Z
+---

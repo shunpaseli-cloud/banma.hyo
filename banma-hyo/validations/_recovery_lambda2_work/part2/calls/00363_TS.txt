@@ -1,0 +1,12 @@
+import { read, writeFile, shell } from "bot/box";
+const fsrc=(await read({path:O+"/stageB_features_a22.py",limit:1000})).content;
+const psrc=(await read({path:O+"/stageB_patch_a22.py",limit:1000})).content;
+for (const [tag,anc,ja] of [["a20","2020-01-02","2020年1月2日"],["a21","2021-01-02","2021年1月2日"]]) {
+  const hdr=`# 段階9(c) 用の写し: stageB_*_a22.py の「a22」を「${tag}」、起点 2022-01-02 を ${anc} に置き換えただけ（既存ファイルは上書きしない）\n`;
+  const f=fsrc.split("a22").join(tag).split("2022-01-02").join(anc).split("2022年1月2日").join(ja).replace("# -*- coding: utf-8 -*-\n","# -*- coding: utf-8 -*-\n"+hdr);
+  const p=psrc.split("a22").join(tag).split("2022-01-02").join(anc).split("2022年1月2日").join(ja).replace("# -*- coding: utf-8 -*-\n","# -*- coding: utf-8 -*-\n"+hdr);
+  await writeFile({path:`${O}/stageB_features_${tag}.py`,contents:f});
+  await writeFile({path:`${O}/stageB_patch_${tag}.py`,contents:p});
+}
+const r=await shell({command:`cd ${O}; grep -c "a22\\|2022-01-02" stageB_features_a20.py stageB_patch_a21.py; ls B_feat_v3mb_a2[01].pkl 2>/dev/null; (for t in a20 a21; do (PYTHONDONTWRITEBYTECODE=1 python3 stageB_features_$t.py > s9_build_$t.log 2>&1 && PYTHONDONTWRITEBYTECODE=1 python3 stageB_patch_$t.py >> s9_build_$t.log 2>&1; echo "exit $?" >> s9_build_$t.log) & done; wait); tail -3 s9_build_a20.log s9_build_a21.log`,block_until_ms:780000});
+console.log(r.stdout.slice(-3000), r.status);

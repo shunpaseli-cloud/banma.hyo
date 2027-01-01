@@ -1,0 +1,63 @@
+2027-01-01T16:46:47+09:00
+<cursor_untrusted_data_redacted source="TS">
+/workspace/banma_seasonal_v3_20261214/:
+outputs
+preregistration.json
+preregistration.sha256
+report.md
+scripts
+
+/workspace/banma_seasonal_v3_20261214/outputs:
+confirm_results.json
+confirm_results_scr.json
+leak_check.json
+log_eval.txt
+log_eval_scr.txt
+log_o.txt
+log_o_scr.txt
+log_y_PROD.txt
+log_y_Y_H25.txt
+log_y_Y_H25_scr.txt
+log_y_Y_H50.txt
+log_y_Y_H50_scr.txt
+log_y_Y_S0.txt
+log_y_Y_S0_scr.txt
+log_y_Y_S1.txt
+log_y_Y_S1_scr.txt
+o_base.npz
+o_base_scr.npz
+o_walk_info.json
+o_walk_info_scr.json
+per_race_hits.pkl
+protected_after.txt
+protected_before.txt
+seasonal_hits.png
+selection.json
+y_raw_PROD.npz
+y_raw_Y_H25.npz
+y_raw_Y_H25_scr.npz
+y_raw_Y_H50.npz
+y_raw_Y_H50_scr.npz
+y_raw_Y_S0.npz
+y_raw_Y_S0_scr.npz
+y_raw_Y_S1.npz
+y_raw_Y_S1_scr.npz
+
+/workspace/banma_seasonal_v3_20261214/scripts:
+01_y_walk.py
+02_o_walk.py
+03_eval.py
+04_leak.py
+05_chart.py
+/workspace/banma_seasonal_v3_20261214/scripts/02_o_walk.py
+/workspace/banma_seasonal_v3_20261214/scripts/03_eval.py
+/workspace/banma_seasonal_v3_20261214/scripts/04_leak.py
+/workspace/banma_seasonal_v3_20261214/scripts/02_o_walk.py:21:        wf = {"O_H50": 0.5, "O_H25": 0.25}.get(variant)
+/workspace/banma_seasonal_v3_20261214/scripts/02_o_walk.py:40:    for v in ["PROD", "O_S0", "O_H50", "O_H25"]:
+/workspace/banma_seasonal_v3_20261214/scripts/03_eval.py:38:YV = ["PROD", "Y_S0", "Y_S1", "Y_H50", "Y_H25"]; OV = ["PROD", "O_S0", "O_H50", "O_H25"]
+/workspace/banma_seasonal_v3_20261214/scripts/03_eval.py:50:COMBOS = {"PROD": ("PROD", "PROD"), "SEL_PICK": (PICK["Y"], PICK["O"]), "V_STRICT": ("Y_S0", "O_S0"), "V_STRICT_SD": ("Y_S1", "O_S0"), "V_H50": ("Y_H50", "O_H50"), "V_H25": ("Y_H25", "O_H25")}
+/workspace/banma_seasonal_v3_20261214/scripts/05_chart.py:9:ax.set_title("Seasonal v3 variants vs production 257 (SEL_PICK = Y PROD + O_H50, chosen on 2023-24)"); ax.legend(loc="lower right"); plt.xticks(rotation=35, ha="right"); plt.tight_layout()
+/workspace/banma_seasonal_v3_20261214/scripts/04_leak.py:19:for v in ["O_S0", "O_H50", "O_H25"]:
+[kept] r
+[cells[2]]
+</cursor_untrusted_data_redacted>

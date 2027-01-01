@@ -1,0 +1,18 @@
+---
+pid: 304850
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,zipfile,datetime\nO=Path('/workspace/banma_lambda_confidence_experiment');assert hashlib.sha256((O/'manifest.json').read_bytes()).hexdigest()=='23447b857b77bd47e03c955cb6b37b18042124f3f03869efd10e3c826b397e0e'\nfor p,h in json.loads((O/'protected_before.json').read_text()).items():assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==h,p\nr=json.loads((O/'final_results.json').read_text());r['bootstrap_fixed_seed_reproducibility']=json.loads((O/'bootstrap_replay_check.json').read_text());r['final_guard_JST']=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat();(O/'final_results.json').write_text(json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False))\nq=next(x for x in r['summary'] if x['year']=='ALL' and x['scope']=='main_usable_recommended' and x['band']=='ALL');assert (q['races'],q['hits'],q['stake_yen'],q['return_yen'])==(736,26,441600,292790)\nfor scope in ['main_all_strict','main_lambda_gate','main_usable_recommended']:\n rows=[x for x in r['summary'] if x['scope']==scope];total=next(x for x in rows if x['year']=='ALL' and x['band']=='ALL')\n for key in ['races','hits','stake_yen','return_yen']:\n  assert sum(x[key] for x in rows if x['year']=='ALL' and x['band']!='ALL')==total[key]\n  assert sum(x[key] for x in rows if x['year']!='ALL' and x['band']=='ALL')==total[key]\nfiles=[p for p in O.rglob('*') if p.is_file() and p.suffix!='.zip' and '__pycache__' not in p.parts];h={str(p.relative_to(O)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files};(O/'artifact_sha256.json').write_text(json.dumps(h,ensure_ascii=False,indent=2));files.append(O/'artifact_sha256.json');P=O/'banma_lambda_confidence_experiment.zip'\nwith zipfile.ZipFile(P,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:\n for p in files:z.write(p,str(p.relative_to(O)))\nwith zipfile.ZipFile(P) as z:assert z.testzip() is None\nprint('COMPLETE',P,'bytes',P.stat().st_size(),'files',len(files));print('Manifest unchanged; source85/85 unchanged; all annual and band sums exact; bootstrap reproducible.')\nPY"
+title: "Package the frozen-design experiment, monthly models, all band results, bootstrap draws, and leak-audit evidence"
+status: failed   
+started_at: 2026-11-08T03:44:41.931Z
+running_for_ms: 1699     
+---
+Traceback (most recent call last):
+  File "<stdin>", line 16, in <module>
+TypeError: 'int' object is not callable
+
+---
+exit_code: 1
+elapsed_ms: 1699
+ended_at: 2026-11-08T03:44:43.630Z
+---

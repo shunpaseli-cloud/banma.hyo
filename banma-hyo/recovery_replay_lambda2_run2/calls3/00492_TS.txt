@@ -1,0 +1,5 @@
+import { shell } from "bot/box";
+const r=await shell({command:`K=/workspace/banma_band_winner_profiles/prevday_v2/kit; ls $K; grep -n "class_up\\|YH\\|moist\\|def \\|base\\b" $K/lib_frame.py | head -60; python3 -c "
+import pandas as pd; F=pd.read_csv('$K/features.csv.gz',nrows=3); print(F.columns.tolist())"; python3 -c "
+import pandas as pd; X=pd.read_csv('/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/s7_o_stage.csv'); print(X.groupby('year')[['delta_eq_v4d','delta_eq_a22','sanity_final_eq_baseline']].mean())"`});
+console.log(r.stdout.slice(0,8000), r.stderr.slice(-800));

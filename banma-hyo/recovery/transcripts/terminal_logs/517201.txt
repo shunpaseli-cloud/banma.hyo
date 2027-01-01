@@ -1,0 +1,22 @@
+---
+pid: 88672
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\np='/workspace/banma_wet_weight_analysis/analyze.py'\ns=open(p).read().replace(\"name=unicodedata.normalize('NFKC',name)\",\"name=unicodedata.normalize('NFKC',name or '')\")\nopen(p,'w').write(s)\nPY\npython3 /workspace/banma_wet_weight_analysis/analyze.py > /workspace/banma_wet_weight_analysis/run_output.json"
+title: "Handle missing class metadata and rerun analysis"
+status: failed   
+started_at: 2026-11-07T09:14:43.352Z
+running_for_ms: 1593     
+---
+Traceback (most recent call last):
+  File "/workspace/banma_wet_weight_analysis/analyze.py", line 84, in <module>
+    add(rid,r['馬場水分%'],E,p,r['競走名'],r['source_url'],r.get('距離m'))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/banma_wet_weight_analysis/analyze.py", line 46, in add
+    raise ValueError(('unknown finish',rid,e))
+ValueError: ('unknown finish', '20261106-R09', {'umaban': 5, 'name': 'アソノリキ', 'sex': '牡', 'age': 5, 'sled_weight': 660, 'finish': None, 'status': ''})
+
+---
+exit_code: 1
+elapsed_ms: 1593
+ended_at: 2026-11-07T09:14:44.945Z
+---

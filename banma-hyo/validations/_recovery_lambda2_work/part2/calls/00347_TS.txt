@@ -1,0 +1,20 @@
+import { writeFile, shell } from "bot/box";
+let p2=py.replace("box_str=G['box_str']; F=G['F']","box_str=G['box_str']; F=G['G']['F']; AR=G['G']['AR']; nkf=G['G']['nk']")
+.replace("A4=A[A.date.astype(str)>='2023-01-02']",
+`import re
+print('status',A.status.value_counts().to_dict(),'starter',A.groupby('status').starter.mean().round(2).to_dict())
+DNF=A.status.astype(str).str.contains('not_finish|disq|中止|失格|DNF|dnf',regex=True)
+A['st2']=A.starter|DNF
+A['gbg']=[bool(re.search(r'BG[123]',nkf(AR.name.get(r,'')))) for r in A.rid]
+print('BG名の重賞(2023年〜,4歳以上の出走あり)',A[(A.date.astype(str)>='2023-01-02')&A.gbg].rid.nunique(),'うち4月30日〜',A[(A.date.astype(str)>='2023-04-30')&A.gbg].rid.nunique(),'最初',A[(A.date.astype(str)>='2023-01-02')&A.gbg].rid.min())
+OPT=dict(st='st2',gr='gbg')
+A4=A[A.date.astype(str)>='2023-01-02']`)
+.replace("for k,g in A4[A4.starter].sort_values","for k,g in A4[A4[OPT['st']]].sort_values")
+.replace("hist[k]=(g.date.values,fin,ok,np.where(ok,(fin-1)/np.maximum(g.n.values-1,1),np.nan),g.gr.values)","hist[k]=(g.date.values,fin,ok,np.where(ok,(fin-1)/np.maximum(g.n.values-1,1),np.nan),g[OPT['gr']].values)")
+.replace("P=A4[A4.starter & A4.gr & (A4.age>=4)].copy()","P=A4[A4[OPT['st']] & A4[OPT['gr']] & (A4.age>=4)].copy()")
+.replace(/d=dict\(rid=rid,u=int\(u\),fitted=bool\(r.model_fitted\),le=/,"d=dict(rid=rid,u=int(u),fitted=bool(r.model_fitted),lex=")
+.replace("s.le.corr(s.l4a),4),'4b',round(s.le.corr(s.l4b)","s.lex.corr(s.l4a),4),'4b',round(s.lex.corr(s.l4b)");
+// also norm: field size n from all starters incl DNF — leave
+await writeFile({path:O+"/s8b_graded.py",contents:p2});
+const r=await shell({command:`cd ${O}; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s8b_graded.py 2>&1 | grep -v Warning | tail -25`,block_until_ms:780000});
+console.log(r.stdout.slice(-5000),r.stderr.slice(-1500));

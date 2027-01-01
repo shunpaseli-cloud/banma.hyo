@@ -1,0 +1,58 @@
+---
+pid: 1005281
+cwd: "/tmp/nt"
+command: "python3 <<'PY'\n# Point estimate only: prod config, confidence>=0.8, holdout\nimport json, sys\nimport numpy as np\nsys.path.insert(0,'/tmp')\nsrc=open('/tmp/lambda_box_shift.py').read().split('# ---- Grid')[0]\nns={}\nexec(compile(src,'/tmp/lambda_box_shift.py','exec'),ns)\nbuild,rank_race,fill_ordered,pick_box,STAKE,HOLD=ns['build'],ns['rank_race'],ns['fill_ordered'],ns['pick_box'],ns['STAKE'],ns['HOLD']\n\n# load confidence helpers from by_confidence script\ncode=open('/tmp/box_bootstrap_by_confidence.py').read()\n# exec only defs we need - easier to import functions by exec full until CONFIGS then run manually\nns2={}\n# Execute up to but not including main\nparts=code.split(\"if __name__\")\nexec(compile(parts[0],'bc','exec'),ns2)\n\nby=build(['jz','h','j'])\nrows=[]\nfor rid,v in by.items():\n    d=v[0]['d']\n    if not (HOLD[0]<=d<=HOLD[1]): continue\n    ranked=rank_race(v,0.05)\n    if not ranked: continue\n    # pf filter axis\n    axis=ranked[0]\n    # past_form index - check how pf extracted in shift\n    # use same buy logic as eval_one in bootstrap script\nPY\n# Just run the point-estimate section by executing script with N_BOOT=0 hack\ncd /tmp && python3 - <<'PY'\nimport json,sys,numpy as np\n# Monkeypatch: run build_buys and summarize without boot\nexec(open('/tmp/box_bootstrap_by_confidence.py').read().replace('N_BOOT = 1000','N_BOOT = 0').replace(\n'''def bootstrap_rois(rets, n_boot=N_BOOT, seed=SEED):\n    rng = np.random.default_rng(seed)\n    n = len(rets)\n    if n == 0:\n        return np.array([])\n    idx = rng.integers(0, n, size=(n_boot, n))\n    return rets[idx].sum(axis=1) / (n * STAKE) * 100.0''',\n'''def bootstrap_rois(rets, n_boot=N_BOOT, seed=SEED):\n    return np.array([])'''))\nPY\n"
+title: "Compute conf≥0.8 point estimates"
+status: failed   
+started_at: 2026-11-06T10:26:46.668Z
+running_for_ms: 99273    
+---
+Building feature caches...
+build([]): races_with_tf=1787 skipped_no_tf=0 memrobo=12
+build(['jz', 'h', 'j']): races_with_tf=1787 skipped_no_tf=0 memrobo=12
+  user_named_no_rho / ge_0_8: N=28 pointROI=87.1% med=77.74 CI=[0.0, 219.82] P(>120%)=0.259 caveat=N=28 is small; bootstrap CI is wide / unstable
+  user_named_no_rho / 0_7_to_0_8: N=16 pointROI=0.0% med=0.0 CI=[0.0, 0.0] P(>120%)=0.0 caveat=N=16 is small; bootstrap CI is wide / unstable
+  prod_deployed / ge_0_8: N=31 pointROI=226.2% med=218.58 CI=[28.98, 469.49] P(>120%)=0.836 caveat=N=31 moderate; interpret P(>120%) with caution
+  prod_deployed / 0_7_to_0_8: N=89 pointROI=407.5% med=377.71 CI=[96.55, 826.74] P(>120%)=0.955 caveat=None
+  baseline_BOX123 / ge_0_8: N=680 pointROI=84.6% med=82.36 CI=[43.78, 136.5] P(>120%)=0.073 caveat=None
+  baseline_BOX123 / 0_7_to_0_8: N=87 pointROI=87.5% med=83.86 CI=[21.46, 180.49] P(>120%)=0.217 caveat=None
+Wrote /tmp/box_bootstrap_by_confidence.{json,md}
+DONE
+build(['jz', 'h', 'j']): races_with_tf=1787 skipped_no_tf=0 memrobo=12
+Traceback (most recent call last):
+  File "<stdin>", line 20, in <module>
+AttributeError: 'list' object has no attribute 'items'
+Building feature caches...
+build([]): races_with_tf=1787 skipped_no_tf=0 memrobo=12
+build(['jz', 'h', 'j']): races_with_tf=1787 skipped_no_tf=0 memrobo=12
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "<string>", line 279, in <module>
+  File "<string>", line 222, in bootstrap_roi
+  File "/usr/local/lib/python3.13/dist-packages/numpy/lib/_function_base_impl.py", line 4259, in percentile
+    return _quantile_unchecked(
+        a, q, axis, out, overwrite_input, method, keepdims, weights, weak_q)
+  File "/usr/local/lib/python3.13/dist-packages/numpy/lib/_function_base_impl.py", line 4523, in _quantile_unchecked
+    return _ureduce(a,
+                    func=_quantile_ureduce_func,
+    ...<6 lines>...
+                    method=method,
+                    weak_q=weak_q)
+  File "/usr/local/lib/python3.13/dist-packages/numpy/lib/_function_base_impl.py", line 3893, in _ureduce
+    r = func(a, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/numpy/lib/_function_base_impl.py", line 4682, in _quantile_ureduce_func
+    result = _quantile(arr,
+                       quantiles=q,
+    ...<3 lines>...
+                       weights=wgt,
+                       weak_q=weak_q)
+  File "/usr/local/lib/python3.13/dist-packages/numpy/lib/_function_base_impl.py", line 4806, in _quantile
+    slices_having_nans = np.isnan(arr[-1, ...])
+                                  ~~~^^^^^^^^^
+IndexError: index -1 is out of bounds for axis 0 with size 0
+
+---
+exit_code: 1
+elapsed_ms: 99273
+ended_at: 2026-11-06T10:28:25.941Z
+---

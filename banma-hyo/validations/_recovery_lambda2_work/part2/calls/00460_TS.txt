@@ -1,0 +1,5 @@
+import { read, writeFile } from "bot/box";
+const c=(await read({path:N+"/report_season_near.md",limit:5000})).content;
+const bad="- **O2:** 2026年は 137 / 126.69 で、v4e と H_prev_all3 の両方を上回った。選択期間は下回る。";
+console.log(c.includes(bad));
+await writeFile({path:N+"/report_season_near.md",contents:c.replace(bad,"- **O2:** 2026年は 137 / 126.69。v4e（135 / 121.92）を上回ったが、H_prev_all3（138 / 123.57）には的中数で1本届かない（回収率は上回る）。選択期間は下回る。")});

@@ -1,0 +1,10 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${O}; python3 -c "
+import pandas as pd,numpy as np
+X=pd.read_csv('s8_graded_logit_compare.csv')
+for f in ['n_prior_starts','prior_graded_count','career_win_rate_before','last5_mean_norm_finish']:
+    d=X[[f+'_exist',f+'_v4e',f+'_a22']].dropna()
+    print(f); print(d.head(6).to_string()); print('diff v4e-exist', (d[f+'_v4e']-d[f+'_exist']).describe()[['mean','min','50%','max']].round(3).to_dict(), 'ratio', (d[f+'_v4e']/d[f+'_exist'].replace(0,np.nan)).median())
+"
+head -c 600 /workspace/banma_age4_graded_analysis/graded_walkforward_predictions.csv; echo; ls /workspace/banma_age4_graded_analysis/ | head -30; grep -n "prior_starts\\|prior_graded\\|career_win\\|norm_finish" /workspace/banma_age4_graded_analysis/*.py | head -30`,block_until_ms:120000});
+console.log(r.stdout.slice(-6000),r.stderr.slice(-800));

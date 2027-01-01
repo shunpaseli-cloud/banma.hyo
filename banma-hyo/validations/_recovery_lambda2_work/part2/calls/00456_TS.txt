@@ -1,0 +1,8 @@
+import { writeFile, shell } from "bot/box";
+let e4=e3.replace("gl=(C.layer.values=='重賞')","gl=(C.rid.map(RR.layer).values=='重賞'); print('C.layer の値',sorted(pd.unique(C.layer.astype(str)))[:6],' 重賞レースの行',int(gl.sum()),' うちY行',int((gl&yl).sum()))")
+ .replace(/season_near_v2_(results|race_level|selection)\./g,"season_near_v3_$1.")
+ .replace("# 重賞は v4e のまま（v2 で修正）","# 重賞は v4e のまま（v3: レースの層を RR から取る）")
+ .replace("出力: season_near_v2_results.csv, season_near_v2_race_level.csv, season_near_v2_selection.json（新規名）。v1 は","出力: season_near_v3_results.csv, season_near_v3_race_level.csv, season_near_v3_selection.json（新規名）。v2 は行の layer で重賞を判定して効かなかったため、レースの層で判定し直した。v1 は");
+await writeFile({path:N+"/season_near_evaluate_v3.py",contents:e4});
+const r=await shell({command:`cd ${N}; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 season_near_evaluate_v3.py 2>&1 | grep -v Warn | grep -v "^O[1-4] .*20[0-9][0-9]-" | tail -22`,block_until_ms:780000});
+console.log(r.stdout.slice(-7000));

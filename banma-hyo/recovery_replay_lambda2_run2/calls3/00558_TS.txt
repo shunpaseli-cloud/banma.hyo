@@ -1,0 +1,7 @@
+import { shell } from "bot/box";
+const r=await shell({command:`python3 - <<'EOF'
+import json
+j=json.load(open('/workspace/banma_results_20261228_publish/live/moisture_prediction_log.json'))
+R=j['races']; k=sorted(R)[-1]; print(list(j)[:10]); print(k, json.dumps(R[k],ensure_ascii=False)[:1500])
+EOF`});
+console.log(r.stdout.slice(0,2500));

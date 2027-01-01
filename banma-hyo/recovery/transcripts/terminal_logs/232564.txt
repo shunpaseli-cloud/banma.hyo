@@ -1,0 +1,26 @@
+---
+pid: 330597
+cwd: "/home/workdir/banma-hyo/validations/pipeline_deploy_20261228/repo"
+command: "cd /home/workdir/banma-hyo/validations && rg -l \"H_prev_all3\" . 2>/dev/null | head; rg -l \"prev_all3\" /home/workdir /workspace /tmp 2>/dev/null | head -20"
+title: "Find T-144 H_prev_all3 artifacts"
+status: succeeded
+started_at: 2026-12-28T02:47:01.112Z
+running_for_ms: 33848    
+---
+./gap_2vs5_decomposition_20261228/hit_diff_summary.csv
+./gap_2vs5_decomposition_20261228/hit_diff_races.csv
+./gap_2vs5_decomposition_20261228/decompose_2vs5.py
+./gap_2vs5_decomposition_20261228/run.log
+./gap_2vs5_decomposition_20261228/hybrid_counterfactual_metrics.csv
+/home/workdir/banma-hyo/validations/gap_2vs5_decomposition_20261228/hit_diff_summary.csv
+/home/workdir/banma-hyo/validations/gap_2vs5_decomposition_20261228/hit_diff_races.csv
+/home/workdir/banma-hyo/validations/gap_2vs5_decomposition_20261228/decompose_2vs5.py
+/home/workdir/banma-hyo/validations/gap_2vs5_decomposition_20261228/run.log
+/home/workdir/banma-hyo/validations/gap_2vs5_decomposition_20261228/hybrid_counterfactual_metrics.csv
+/tmp/probe3.py
+
+---
+exit_code: 0
+elapsed_ms: 33847
+ended_at: 2026-12-28T02:47:34.960Z
+---

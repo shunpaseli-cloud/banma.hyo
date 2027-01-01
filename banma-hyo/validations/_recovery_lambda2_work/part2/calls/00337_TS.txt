@@ -1,0 +1,3 @@
+import { read, grep } from "bot/box";
+const [a,b]=await Promise.all([read({path:"/workspace/banma_age4_graded_analysis/analyze_graded.py",offset:180,limit:125}), grep({pattern:"HIST|history_truncated|lookback|WINDOW|since|start_date|cutoff",path:"/workspace/banma_age4_graded_analysis/analyze_graded.py"})]);
+console.log(a.content); console.log(b.lines.map(l=>l.line+": "+l.text).join("\n"));

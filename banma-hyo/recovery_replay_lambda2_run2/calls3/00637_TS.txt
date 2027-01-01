@@ -1,0 +1,22 @@
+import { writeFile, shell } from "bot/box";
+const G=(globalThis as any).G;
+const V="/workspace/banma-hyo/validations", MB=V+"/moisture_backfill_2019_2022_lambda2", RW=V+"/recency_weighted_20270101", DD="/workspace/banma-hyo/data_dig_lambda2";
+const map:[number[],string,string][]=[
+ [[65,73,80],DD,"README_v2.md"],[[180,187,201],DD,"README_v4.md"],
+ [[233],MB,"report_v3_baseline_backfill_FROM_RECORD.md"],
+ [[285],MB,"report.md"],[[320],MB,"report_v4b.md"],[[333],MB,"report_v4c.md"],[[356],MB,"report_v4d_diag.md"],[[384],MB,"report_v4e_diag.md"],[[401,415],MB,"report_v4f_diag.md"],[[426],MB,"report_longhist_age4_diag.md"],[[444],MB,"report_elo_mix_histlen.md"],[[463],MB,"report_elo_tune.md"],
+ [[482],RW,"report.md"],[[499],RW,"report_ydecay.md"],[[516],RW,"report_ydecay2.md"],[[533],RW,"report_o_half.md"],[[555],RW,"report_season_near.md"],[[571],RW,"report_boot_o3o4.md"],[[582],RW,"report_mde.md"]];
+const HDR=(f:string)=>`> **復元版（記録からの写し。再計算ではありません）**
+> 元のファイル ${f} は、1月1日21:30ごろ（JST）に /home/workdir と一緒に消えました。
+> このファイルは、ラムダ2の会話記録（/workspace/banma-hyo/recovery/transcripts/lambda2.jsonl）に残っていた依頼文と結果報告を、そのまま写したものです。元のレポートの全文・全表は、記録に残っていないため含まれていません。
+> 数値は、記録に書かれているものだけです。推測で埋めた値はありません。作成：1月1日（JST）、ラムダ2の復旧作業。
+
+`;
+let n=0;
+for(const [ps,dir,name] of map){ let t=HDR(name);
+ for(const p of ps){ const g=G[p]; t+=`\n## 依頼（記録の位置 ${p}：${g.desc}）\n\n${g.brief}\n`; for(const m of g.msgs){ if(m[1]==="FromLambda") continue; t+=`\n## ${m[1]==="SendToAgent"?"ラムダへの結果報告":"ユーザーへの報告"}（記録の位置 ${m[0]}）\n\n${m[2]}\n`; } }
+ if(!t.includes("## salvage候補")) t+=`\n## salvage候補\n- 元のレポート末尾の salvage候補は、上の結果報告に書かれている範囲でしか残っていません。それ以外の記録はありません。\n`;
+ else t+=`\n## salvage候補\n- 上の結果報告の「salvage候補」の記述を参照してください（記録の写し）。\n`;
+ await writeFile({path:`${dir}/${name}`,contents:t}); n++; }
+const r=await shell({command:`tail -3 ${DD}/official/fetch.log; ls ${DD}/official/*.json | wc -l`});
+console.log(n, r.stdout);

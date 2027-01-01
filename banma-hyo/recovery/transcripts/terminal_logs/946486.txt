@@ -1,0 +1,62 @@
+---
+pid: 96325
+cwd: "/workspace/banma_prod_change_20261213_4band/repo/frontend"
+command: "cd /workspace/banma_exp_age3_heavy_prevday/repo/frontend && for t in shared-snapshot moisture-v2 age4-classup-prevday; do echo \"BASE $t: $(node tests/$t.mjs 2>&1 | grep -m1 -E '^PASS|Error' | cut -c1-120) exit=$?\"; done; cd /workspace/banma_prod_change_20261213_4band/repo/frontend; node tests/shared-snapshot.mjs 2>&1 | head -30 | cut -c1-300; node tests/age4-classup-prevday.mjs 2>&1 | grep -B2 -A12 AssertionError | cut -c1-200 | head -30"
+status: succeeded
+started_at: 2026-12-13T00:56:18.100Z
+running_for_ms: 31599    
+---
+BASE shared-snapshot: PASS shared snapshot: 192R (36 preserved + 24 Nov15-16 + 24 Nov21-22 + 12 Nov23 + 12 Nov28 + 12 Nov29 + 12 Nov30 + 12 De exit=0
+BASE moisture-v2: AssertionError [ERR_ASSERTION]: log unavailable + same weather -> original kept, v1 only exit=0
+BASE age4-classup-prevday: PASS age4-classup-prevday: config/flag, band store, gate paths, z parity (max 1.3e-15), race-level parity 1192R, con 48- exit=0
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: dec13-14 calculator replay 20261214-R09 selection_meta
++ actual - expected
+... Skipped lines
+
+  {
+    age4_classup_wet: {
+      applied: false,
+      band: {
+        band_source: 'prevday',
+...
+      reason: 'band_moisture_unavailable',
++     version: 'age4-classup-wet-v3-prevday-tiered',
+-     version: 'age4-classup-wet-v2-prevday',
+      w: 0.25
+    },
+    age4_elo_box: {
+      scores: [
+        {
+
+    at file:///workspace/banma_prod_change_20261213_4band/repo/frontend/tests/shared-snapshot.mjs:53:174 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: {
+    recommended: false,
+    confidence: 0.25,
+    confidence_label: '低',
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'age4-classup-wet-v3-prevday-tiered'
+- 'age4-classup-wet-v2-prevday'
+                     ^
+
+    at file:///workspace/banma_prod_change_20261213_4band/repo/frontend/tests/age4-classup-prevday.mjs:52:57 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'age4-classup-wet-v3-prevday-tiered',
+  expected: 'age4-classup-wet-v2-prevday',
+  operator: 'strictEqual',
+
+---
+exit_code: 0
+elapsed_ms: 31598
+ended_at: 2026-12-13T00:56:49.698Z
+---

@@ -1,0 +1,69 @@
+0f9799c4 45 three_way_settle.py 24663 ok 20:00 import { writeFile } from "bot/box"; | const script = String.raw`#!/usr/bin/env py
+0f9799c4 47 prod/settle.py,run_shadow_settle.sh,three_way_settle.py 2719 ok 20:01 import { writeFile as wf } from "bot/box"; | const prep = String.raw`import sys, o
+0f9799c4 49 three_way_settle.py 6686 ERR  20:01 const verify = String.raw`import csv,json,pathlib,subprocess,hashlib,shutil,os,s
+0f9799c4 55 run_shadow_settle.sh,three_way_settle.py 1450 ERR  20:01 const integ=await shell({command:`cd /home/workdir/banma-hyo && python3 - <<'PY'
+0f9799c4 57 run_shadow_settle.sh,three_way_settle.py 1611 ok 20:01 import { writeFile as w5, shell as sh5 } from "bot/box"; | const patch = String.ra
+0f9799c4 59 run_shadow_settle.sh,three_way_settle.py 3651 ok 20:01 const wt = String.raw`import sys, json, shutil, pathlib, subprocess, os, importl
+0f9799c4 103 prod/settle.py,run_shadow_settle.sh,three_way_settle.py 1634 ok 20:47 import { shell } from "bot/box"; | const s=await shell({command:String.raw`cd /hom
+0f9799c4 111 three_way_settle.py 9541 ok 20:48 import { writeFile } from "bot/box"; |  | const addition = String.raw`REFERENCE = LI
+0f9799c4 113 three_way_settle.py 959 ok 20:48 import { shell } from "bot/box"; | const r=await shell({command:String.raw`cd /hom
+0f9799c4 115 three_way_settle.py 3599 ok 20:48 import { writeFile, shell } from "bot/box"; | const test=String.raw`import csv,jso
+26de54b2 91 run_prod_prediction_save.sh,run_shadow_settle.sh 1509 ok 11:35 import { shell } from "bot/box"; | const a = await shell({command:`cd /home/workdi
+26de54b2 114 prod/settle.py,run_prod_prediction_save.sh,run_shadow_settle.sh 2571 ERR  11:38 import { shell } from "bot/box"; | const a = await shell({command:`cd /home/workdi
+26de54b2 116 prod/settle.py,run_prod_prediction_save.sh,run_shadow_settle.sh 2800 ERR  11:38 import { writeFile, shell } from "bot/box"; | const patch = String.raw`from pathli
+26de54b2 118 prod/settle.py,run_prod_prediction_save.sh,run_shadow_settle.sh 2881 ok 11:38 import { writeFile, shell } from "bot/box"; | const script = String.raw`from pathl
+26de54b2 122 run_prod_prediction_save.sh 7725 ERR  11:39 import { writeFile, shell } from "bot/box"; | const code=String.raw`import sys, js
+43a49258 46 prod/settle.py,run_prod_prediction_save.sh,run_shadow_settle.sh 1114 ok 16:12 import { shell } from "bot/box"; | const s = await shell({ command: "cd /home/work
+43a49258 48 graded_p4_apply.py 9298 ok 16:13 import { writeFile } from "bot/box"; | const code = `#!/usr/bin/env python3 | """本番予
+43a49258 50 graded_p4_apply.py,run_prod_prediction_save.sh 1079 ok 16:13 import { shell } from "bot/box"; | const s = await shell({ command: "cd /home/work
+43a49258 52 run_prod_prediction_save.sh 551 ERR  16:13 import { shell } from "bot/box"; | const s = await shell({ command: "cd /home/work
+43a49258 54 prod/settle.py 1358 ok 16:14 import { shell } from "bot/box"; | const s = await shell({ command: "cd /home/work
+43a49258 56 graded_p4_apply.py,run_prod_prediction_save.sh 1136 ok 16:14 import { shell } from "bot/box"; | const s = await shell({ command: "cd /home/work
+43a49258 58 graded_p4_apply.py 2163 ERR  16:14 import { shell } from "bot/box"; | const s = await shell({ command: "cd /home/work
+43a49258 60 graded_p4_apply.py 2266 ok 16:14 import { writeFile, shell } from "bot/box"; | const script = `#!/bin/bash | cd /home
+43a49258 62 graded_p4_apply.py 1675 ok 16:14 import { shell } from "bot/box"; | const s = await shell({ command: "cd /home/work
+43a49258 72 graded_p4_apply.py 1539 ok 16:16 import { shell } from "bot/box"; | const s = await shell({ command: "cd /home/work
+43a49258 78 graded_p4_apply.py,prod/settle.py,run_prod_prediction_save.sh 1841 ok 16:16 import { writeFile } from "bot/box"; | const r = await writeFile({ path: "/home/wo
+43a49258 92 graded_p4_apply.py,prod/settle.py,run_prod_prediction_save.sh 857 ok 16:18 import { shell } from "bot/box"; | const s = await shell({ command: "cd /home/work
+43a49258 94 graded_p4_apply.py 8846 ok 16:19 import { shell } from "bot/box"; | const s = await shell({ command: "cd /home/work
+43a49258 102 graded_p4_apply.py,run_prod_prediction_save.sh 1473 ok 16:19 import { shell } from "bot/box"; | const s = await shell({ command: "cd /home/work
+43a49258 104 graded_p4_apply.py 3027 ok 16:20 import { writeFile, shell } from "bot/box"; | const script = `#!/bin/bash | cd /home
+43a49258 128 graded_p4_apply.py 2563 ok 16:21 import { shell } from "bot/box"; | import { checkSubscriptionUsage } from "bot/sup
+43a49258 130 graded_p4_apply.py,run_prod_prediction_save.sh 1544 ok 16:22 import { writeFile } from "bot/box"; | const r = await writeFile({ path: "/home/wo
+4cfd21dc 109 run_prod_prediction_save.sh,run_shadow_settle.sh 1505 ok 16:07 import { shell } from "bot/box"; | const r = await shell({ command: "cd /home/work
+79008c1d 55 graded_p4_apply.py,prod/settle.py,run_prod_prediction_save.sh,run_shadow_settle.sh 1062 ERR  19:39 import { shell } from "bot/box"; | const r = await shell({command:`cd ${B}; set -e
+79008c1d 57 graded_p4_apply.py 13298 ok 19:40 import { writeFile } from "bot/box"; | const cfg = { |   enabled: true, |   start_date
+79008c1d 63 prod/settle.py,run_prod_prediction_save.sh,run_shadow_settle.sh 11501 ok 19:41 import { writeFile, shell } from "bot/box"; | const py = String.raw`#!/usr/bin/env
+79008c1d 117 graded_p4_apply.py,run_prod_prediction_save.sh 2291 ok 19:56 import { shell, writeFile, read } from "bot/box"; | import { checkSubscriptionUsag
+79008c1d 119 prod/settle.py,run_prod_prediction_save.sh,run_shadow_settle.sh 6167 ok 19:56 import { writeFile } from "bot/box"; | const rep = `# 雨帯合議BOXの本番反映とロールバック（2027年1月1
+a83e6543 32 prod/settle.py,run_prod_prediction_save.sh,run_shadow_settle.sh 1431 ok 13:17 const r5 = await shell({command:`cd /home/workdir/banma-hyo | set -e | mkdir ops/add
+a83e6543 44 run_prod_prediction_save.sh 3700 ERR  13:18 const patch1 = String.raw`from pathlib import Path | root=Path('/home/workdir/banm
+a83e6543 48 run_prod_prediction_save.sh 3974 ERR  13:18 import { writeFile as wf3 } from "bot/box"; | const saveEdits: [string,string][] =
+a83e6543 50 run_shadow_settle.sh 4920 ok 13:18 import { writeFile as wf4 } from "bot/box"; |  | const settleEdits: [string,string][
+a83e6543 54 prod/settle.py,run_prod_prediction_save.sh,run_shadow_settle.sh 8125 ok 13:19 import { writeFile as wf5 } from "bot/box"; | const verify = String.raw`import sys
+a83e6543 73 run_prod_prediction_save.sh,run_shadow_settle.sh 568 ERR  13:20 const q5=await shell({command:`cd /home/workdir/banma-hyo | mkdir -p ops/added_sha
+a83e6543 77 run_prod_prediction_save.sh,run_shadow_settle.sh 4625 ok 13:20 import { writeFile as wf2 } from "bot/box"; |  | const saveE: [string,string][] = [ | 
+a83e6543 83 run_prod_prediction_save.sh,run_shadow_settle.sh 1263 ok 13:21 import { checkSubscriptionUsage } from "bot/support"; | import { shell, writeFile 
+a83e6543 85 run_prod_prediction_save.sh,run_shadow_settle.sh 1146 ok 13:21 import { writeFile } from "bot/box"; | const doc=`# H2減点2種と≥4歳平場の斤量差見送り（2027年1月1日 
+b31151c6 169 graded_p4_apply.py,run_prod_prediction_save.sh 11570 ok 21:01 import { shell, writeFile } from "bot/box"; | const OPS="/home/workdir/banma-hyo/o
+b31151c6 188 prod/settle.py,run_prod_prediction_save.sh,run_shadow_settle.sh 2995 ERR  21:03 import { shell } from "bot/box"; | const O="/home/workdir/banma-hyo/ops"; | const r 
+b31151c6 190 prod/settle.py,run_prod_prediction_save.sh 3069 ok 21:03 import { shell, writeFile } from "bot/box"; | const O="/home/workdir/banma-hyo/ops
+b31151c6 232 prod/settle.py 1464 ok 21:07 import { shell } from "bot/box"; | const S="/home/workdir/banma-hyo/shadow_records
+b31151c6 234 prod/settle.py 1131 ok 21:07 import { shell } from "bot/box"; | const S="/home/workdir/banma-hyo/shadow_records
+b31151c6 246 run_prod_prediction_save.sh 514 ok 21:09 import { shell, writeFile } from "bot/box"; | const W="/home/workdir/banma-hyo/val
+b31151c6 250 three_way_settle.py 3673 ok 21:10 import { shell, writeFile } from "bot/box"; | const W="/home/workdir/banma-hyo/val
+b31151c6 331 prod/settle.py,run_prod_prediction_save.sh,run_shadow_settle.sh 4050 ok 21:19 import { shell, writeFile } from "bot/box"; | await writeFile({path:"/home/workdir
+b31151c6 361 prod/settle.py 1253 ok 21:22 import { shell } from "bot/box"; | const B="/home/workdir/banma-hyo"; | const r = aw
+b31151c6 363 prod/settle.py 1176 ok 21:22 import { shell } from "bot/box"; | const S="/home/workdir/banma-hyo/shadow_records
+b31151c6 365 run_prod_prediction_save.sh,run_shadow_settle.sh 5300 ok 21:23 import { shell, writeFile } from "bot/box"; | const B="/home/workdir/banma-hyo"; | a
+b31151c6 373 run_prod_prediction_save.sh,run_shadow_settle.sh 1655 ok 21:24 import { shell, writeFile } from "bot/box"; | const B="/home/workdir/banma-hyo"; | a
+b31151c6 411 prod/settle.py 1368 ok 21:30 import { shell, writeFile } from "bot/box"; | const Bm="/home/workdir/banma-hyo"; | 
+b31151c6 417 prod/settle.py 1877 ok 21:30 import { shell, writeFile } from "bot/box"; | const Bm="/home/workdir/banma-hyo", 
+b31151c6 419 run_prod_prediction_save.sh,run_shadow_settle.sh 3211 ok 21:30 import { shell, writeFile } from "bot/box"; | const Bm="/home/workdir/banma-hyo"; | 
+b7b15eb2 141 prod/settle.py,run_prod_prediction_save.sh,run_shadow_settle.sh 10566 ERR  09:30 const settle = String.raw`#!/usr/bin/env python3 | """開催日の夜の答え合わせ: 保存済みの本番予想・B1シャド
+b7b15eb2 143 prod/settle.py,run_prod_prediction_save.sh,run_shadow_settle.sh 2336 ok 09:30 import { writeFile, shell } from "bot/box"; | const OPS = "/home/workdir/banma-hyo
+b7b15eb2 145 prod/settle.py,run_prod_prediction_save.sh,run_shadow_settle.sh 8462 ok 09:31 const settle = String.raw`#!/usr/bin/env python3 | """開催日の夜の答え合わせ: 保存済みの本番予想・B1シャド
+b7b15eb2 170 run_prod_prediction_save.sh,run_shadow_settle.sh 5727 ok 09:54 const box = await import("bot/box"); | const O = "/home/workdir/banma-hyo/ops/"; | c
+e54f389e 41 graded_p4_apply.py 4245 ok 20:52 import { writeFile } from "bot/box"; | const py = `#!/usr/bin/env python3 | """構成A（実
+e54f389e 65 graded_p4_apply.py 1690 ok 20:55 const r15 = await shell({command:`cd /home/workdir/banma-hyo/validations/prod_fu
+e54f389e 73 graded_p4_apply.py 10760 ok 20:57 const rep = `# 本番構成の2026年通しバックテスト（構成A・構成B・基準H） |  | - 作成: 2027年1月1日 20時台（日本時間）。場所 \`

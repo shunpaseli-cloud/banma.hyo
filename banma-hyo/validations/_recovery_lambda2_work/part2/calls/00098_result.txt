@@ -1,0 +1,76 @@
+2027-01-01T13:53:04+09:00
+<cursor_untrusted_data_redacted source="TS">
+01_repro.py
+02_retrain_eval.py
+03_eval.py
+04_overlay_bands.py
+05_prod_repro.py
+06_leak_check.py
+07_adoption.py
+08_report.py
+common.py
+lib_eval.py
+22 common.py
+import sys, json, os
+os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+sys.path.insert(0, "/workspace/banma_band_winner_profiles/shared")
+sys.path.insert(0, "/workspace/banma_heavy_track/explore_loop_20261201/scripts")
+sys.path.insert(0, "/workspace/banma_fieldlevel/scripts")
+sys.path.insert(0, "/workspace/banma_card_horse_score_experiment")
+import numpy as np
+import o_engine as OE            # read-only reuse of the production-equivalent walk-forward PL code
+import pipeline as P
+import fl_features as F
+from eval import Kit
+OUT = "/workspace/banma_exp_age4_retrain/outputs"
+FEATS_ELO = list(P.F1) + F.colnames("R5_elo")
+FEATS_CARD = list(P.F1)
+def load_frame():
+    fr, _ = OE.load()
+    G = json.load(open("/workspace/banma_fieldlevel/outputs/fl_card_real.json"))
+    cols = [c for cand in F.CANDS for c in F.colnames(cand)]
+    for r in fr:
+        for x in r["rows"]:
+            for k, v in zip(cols, G[f"{r['rid']}|{x['no']}"]): x["f"][k] = v
+    return fr
+====
+01_recompute_params.py
+02_boxes.py
+03_diff_races.py
+04_season.py
+05_point3.py
+06_scores_margins.py
+07_sweep_cross.py
+/workspace/banma_seasonal_why_20261214/scripts/01_recompute_params.py:1:"""Read-only re-computation of O_normal walk-forward for PROD / O_S0 / O_H50 / O_H25, saving per-month mu, sd, beta (same code as seasonal trial)."""
+/workspace/banma_seasonal_why_20261214/scripts/01_recompute_params.py:34:for v in ["PROD", "O_S0", "O_H50", "O_H25"]:
+/workspace/banma_seasonal_why_20261214/scripts/01_recompute_params.py:48:print("saved", list(FEATS_ELO), sorted(allp["PROD"])[:3], sorted(allp["PROD"])[-2:])
+/workspace/banma_seasonal_why_20261214/scripts/02_boxes.py:25:for v in ["PROD", "O_S0", "O_H50", "O_H25"]:
+/workspace/banma_seasonal_why_20261214/scripts/02_boxes.py:26:    nb = SL.BASE0 if v == "PROD" else np.where(np.isfinite(OB[v]), OB[v], SL.BASE0)
+/workspace/banma_seasonal_why_20261214/scripts/03_diff_races.py:13:hp, hs = B["PROD"], B["O_H50"]
+/workspace/banma_seasonal_why_20261214/scripts/03_diff_races.py:27:    mo = rid[:4] + "-" + rid[4:6]; pp, ph = P["PROD"][mo], P["O_H50"][mo]
+/workspace/banma_seasonal_why_20261214/scripts/03_diff_races.py:51:                     fin=x.get("finish"), sled_weight=float(sled[j]), class_up=float(f.class_up.values[j]), rank_prod=int(rk_p[j]), rank_sel=int(rk_s[j]),
+/workspace/banma_seasonal_why_20261214/scripts/04_season.py:12:assert len(Yh["PROD"][0]) == int((layer == "Y").sum())
+/workspace/banma_seasonal_why_20261214/scripts/04_season.py:22:PROD = arrays(("PROD", "PROD")); SEL = arrays(("PROD", "O_H50")); S0 = arrays(("Y_S0", "O_S0"))
+/workspace/banma_seasonal_why_20261214/scripts/04_season.py:23:print("prod con total", PROD[0][per == "con"].sum(), "sel-pick con total", SEL[0][per == "con"].sum(), "strict con", S0[0][per == "con"].sum())
+/workspace/banma_seasonal_why_20261214/scripts/04_season.py:36:            for nm, (h, p) in [("prod", PROD), ("sel", SEL), ("strict", S0)]:
+/workspace/banma_seasonal_why_20261214/scripts/04_season.py:38:            ci, pv, nd = boot(date[m], (SEL[0] - PROD[0])[m]); r["sel_minus_prod"] = r["sel_hits"] - r["prod_hits"]; r["boot_ci_lo"], r["boot_ci_hi"] = ci; r["boot_p_one_sided"] = pv
+/workspace/banma_seasonal_why_20261214/scripts/04_season.py:39:            ci, pv, nd = boot(date[m], (S0[0] - PROD[0])[m]); r["strict_minus_prod"] = r["strict_hits"] - r["prod_hits"]; r["strict_ci_lo"], r["strict_ci_hi"] = ci
+/workspace/banma_seasonal_why_20261214/scripts/04_season.py:51:            ch = m & (B[v]["box"] != B["PROD"]["box"]).any(1); dh = m & (B[v]["hit"] != B["PROD"]["hit"])
+/workspace/banma_seasonal_why_20261214/scripts/04_season.py:53:                           box_changed_no_hit_change=int((ch & ~dh).sum()), gained=int((m & (B[v]["hit"] > B["PROD"]["hit"])).sum()), lost=int((m & (B[v]["hit"] < B["PROD"]["hit"])).sum())))
+/workspace/banma_seasonal_why_20261214/scripts/05_point3.py:9:months = sorted(P["PROD"])
+/workspace/banma_seasonal_why_20261214/scripts/05_point3.py:13:    for v in ["PROD", "O_S0", "O_H50", "O_H25"]:
+/workspace/banma_seasonal_why_20261214/scripts/05_point3.py:24:    for v in ["PROD", "O_S0", "O_H50", "O_H25"]:
+/workspace/banma_seasonal_why_20261214/scripts/05_point3.py:29:        d[f"{v}_minus_PROD_mean"] = (x[v] - x["PROD"]).mean(); d[f"{v}_abs_minus_PROD_mean"] = (x[v] - x["PROD"]).abs().mean()
+/workspace/banma_seasonal_why_20261214/scripts/05_point3.py:31:    for v in ["PROD", "O_S0", "O_H50"]:
+/workspace/banma_seasonal_why_20261214/scripts/05_point3.py:37:# overall distance of beta vectors (euclidean) from PROD, averaged over months
+/workspace/banma_seasonal_why_20261214/scripts/05_point3.py:41:        ds.append(np.linalg.norm(P[v][mo]["beta"] - P["PROD"][mo]["beta"]) / np.linalg.norm(P["PROD"][mo]["beta"]))
+/workspace/banma_seasonal_why_20261214/scripts/05_point3.py:42:    dsc = [np.linalg.norm(P[v][mo]["beta"] - P["PROD"][mo]["beta"]) / np.linalg.norm(P["PROD"][mo]["beta"]) for mo in cm]
+/workspace/banma_seasonal_why_20261214/scripts/05_point3.py:43:    print(v, "relative L2 distance of beta from PROD: all months mean", round(float(np.mean(ds)), 4), "con months mean", round(float(np.mean(dsc)), 4))
+/workspace/banma_seasonal_why_20261214/scripts/05_point3.py:44:# H50 as interpolation: for each month, least-squares alpha where beta_H50 ~ (1-a) beta_PROD + a beta_S0
+/workspace/banma_seasonal_why_20261214/scripts/05_point3.py:47:    a = P["O_S0"][mo]["beta"] - P["PROD"][mo]["beta"]; b = P["O_H50"][mo]["beta"] - P["PROD"][mo]["beta"]
+/workspace/banma_seasonal_why_20261214/scripts/05_point3.py:48:    al.append(dict(month=mo, season=P["PROD"][mo]["season"], alpha=float(a @ b / (a @ a)), corr_ab=float(np.corrcoef(a, b)[0, 1])))
+/workspace/banma_seasonal_why_20261214/scripts/05_point3.py:50:print("alpha (0=PROD, 1=S0): mean", round(A.alpha.mean(), 3), "median", round(A.alpha.median(), 3), "winter mean", round(A[A.season=='winter'].alpha.mean(), 3), "ss mean", round(A[A.season=='spring_summer'].alpha.mean(), 3), "corr mean", round(A.corr_ab.mean(), 3))
+/workspace/banma_seasonal_why_20261214/scripts/05_point3.py:54:    for v in ["PROD", "O_S0", "O_H50"]:
+[kept] r
+[cells[14]]
+</cursor_untrusted_data_redacted>

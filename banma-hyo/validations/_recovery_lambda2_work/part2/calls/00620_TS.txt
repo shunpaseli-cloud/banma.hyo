@@ -1,0 +1,2 @@
+const M=(globalThis as any).M;
+for (const m of M){ if(m.position<60) continue; for(const c of m.content||[]){ if(m.role==="user"&&c.type==="text"){ const t=c.text; const k=t.indexOf("</timestamp>"); console.log(m.position, t.length, t.slice(k+12,k+200).replace(/\s+/g," ")); } } }

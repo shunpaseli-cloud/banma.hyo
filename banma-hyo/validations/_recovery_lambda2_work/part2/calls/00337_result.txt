@@ -1,0 +1,144 @@
+2027-01-01T17:00:28+09:00
+<cursor_untrusted_data_redacted source="TS">
+        grade_by_year[y][g if g is not None else "null"] += 1
+        type_counts[m.get("race_type_raw")] += 1
+        if m.get("race_type_raw") == "重賞" and g not in GRADES:
+            missing_grade_but_jushou.append(
+                {
+                    "date": r.get("date"),
+                    "canonical_id": r.get("canonical_id"),
+                    "race_name": m.get("race_name_official"),
+                    "age_condition_raw": m.get("age_condition_raw"),
+                }
+            )
+
+    # Build all age>=4 starter rows with history index
+    # First pass: collect chronological starts per horse (all age>=4 + also age<=3 for history? 
+    # Brief: features from that horse's starts strictly before race date.
+    # Should we include age<=3 starts in history for prediction of graded age>=4?
+    # Yes - pre-race form should include all prior starts of the horse in the window,
+    # but the TARGET graded starts are age>=4 only. History can include younger starts
+    # since it's the same horse's past performance.
+    all_starts_by_horse = defaultdict(list)  # chronological all actual starters any age
+    age4_rows = []  # analysis rows
+
+    for r in races:
+        if r.get("status") != "final":
+            continue
+        m = r.get("metadata") or {}
+        g = m.get("grade")
+        is_graded = g in GRADES
+        is_graded_ext = is_graded or (m.get("race_type_raw") == "重賞")
+        date_s = r.get("date")
+        starters = [
+            h
+            for h in r.get("horses") or []
+            if h.get("status") in STARTER
+        ]
+        # field size: all actual starters (any age) for normalization fairness within race
+        field_size_all = len(starters)
+        field_size_age4 = sum(1 for h in starters if (h.get("age") or 0) >= 4)
+
+        for h in starters:
+            hid = h.get("derived_horse_identity")
+            age = h.get("age")
+            finish = h.get("finish") if h.get("status") == "finished" else None
+            rec = {
+                "date": date_s,
+                "canonical_id": r.get("canonical_id"),
+                "race_no": r.get("race_no"),
+                "race_name": m.get("race_name_official"),
+                "grade": g,
+                "race_type_raw": m.get("race_type_raw"),
+                "is_graded": is_graded,
+                "is_graded_ext": is_graded_ext,
+                "horse_id": hid,
+                "name": h.get("name"),
+                "age": age,
+                "status": h.get("status"),
+                "finish": finish,
+                "field_size": field_size_all,
+                "field_size_age4": field_size_age4,
+                "norm_finish": norm_finish(finish, field_size_all),
+                "sled_weight_kg": h.get("sled_weight_kg"),
+                "win": 1 if finish == 1 else 0,
+                "top3": 1 if finish is not None and finish <= 3 else 0,
+            }
+            all_starts_by_horse[hid].append(rec)
+            if age is not None and age >= 4:
+                age4_rows.append(rec)
+
+    # sort each horse history
+    for hid in all_starts_by_horse:
+        all_starts_by_horse[hid].sort(key=lambda x: (x["date"], x["race_no"] or 0, x["canonical_id"] or ""))
+
+    # Attach pre-race features for graded age4 starts (and all age4 for convenience)
+    feature_rows = []
+    leak_flags = []
+    for row in age4_rows:
+        hist = all_starts_by_horse[row["horse_id"]]
+        prior = [s for s in hist if (s["date"] < row["date"])]
+        # same-day other races: exclude (strictly before date, not same day)
+        same_day = [s for s in hist if s["date"] == row["date"] and s["canonical_id"] != row["canonical_id"]]
+        future = [s for s in hist if s["date"] > row["date"]]
+        # leak check: prior must not include same-day or future
+        for s in prior:
+            if s["date"] >= row["date"]:
+                leak_flags.append(("prior_not_before", row["canonical_id"], row["horse_id"]))
+
+        finished_prior = [s for s in prior if s["status"] == "finished" and s["finish"] is not None]
+        last5 = finished_prior[-5:]
+        n_last5 = len(last5)
+        last5_mean_finish = float(np.mean([s["finish"] for s in last5])) if last5 else None
+        last5_mean_norm = float(np.mean([s["norm_finish"] for s in last5 if s["norm_finish"] is not None])) if last5 else None
+        last5_wins = sum(1 for s in last5 if s["finish"] == 1)
+        last5_win_rate = (last5_wins / n_last5) if n_last5 else None
+        career_n = len(prior)
+        career_wins = sum(1 for s in prior if s["finish"] == 1 and s["status"] == "finished")
+        career_win_rate = (career_wins / career_n) if career_n else None
+        last_start = finished_prior[-1] if finished_prior else None
+        last_finish = last_start["finish"] if last_start else None
+        days_since = (parse_date(row["date"]) - parse_date(last_start["date"])).days if last_start else None
+        prior_graded = sum(1 for s in prior if s["is_graded"])
+        prior_graded_ext = sum(1 for s in prior if s["is_graded_ext"])
+        # truncated history flag: fewer than 5 finished priors OR race in first 60 days of window
+        truncated = n_last5 < 5 or row["date"] < "2023-03-01"
+
+        feat = {
+            **row,
+            "n_prior_starts": career_n,
+            "n_last5_finished": n_last5,
+            "last5_mean_finish": last5_mean_finish,
+            "last5_mean_norm_finish": last5_mean_norm,
+            "last5_win_rate": last5_win_rate,
+            "career_win_rate_before": career_win_rate,
+            "last_start_finish": last_finish,
+            "days_since_last": days_since,
+            "prior_graded_count": prior_graded,
+            "prior_graded_ext_count": prior_graded_ext,
+            "history_truncated": truncated,
+            "lookback_window_start": "2023-01-02",
+            "same_day_other_starts": len(same_day),
+        }
+        # prediction scores (higher better): invert finishes
+        if last5_mean_finish is not None:
+            feat["score_last5_inv"] = -last5_mean_finish
+        else:
+            feat["score_last5_inv"] = None
+198:     # since it's the same horse's past performance.
+278:         days_since = (parse_date(row["date"]) - parse_date(last_start["date"])).days if last_start else None
+293:             "days_since_last": days_since,
+296:             "history_truncated": truncated,
+297:             "lookback_window_start": "2023-01-02",
+463:         "days_since_last",
+500:                         **{k: r[k] for k in ("date", "canonical_id", "horse_id", "name", "finish", "win", "top3", "field_size", "grade", "history_truncated")},
+541:                     **{k: r[k] for k in ("date", "canonical_id", "horse_id", "name", "finish", "win", "top3", "field_size", "grade", "history_truncated")},
+664:     # additional: count how many graded feats have history_truncated
+665:     n_trunc = sum(1 for r in graded_feat if r["history_truncated"])
+694:         "days_since_last",
+696:         "history_truncated",
+697:         "lookback_window_start",
+724:                 "history_truncated",
+[kept] a, b
+[cells[18]]
+</cursor_untrusted_data_redacted>

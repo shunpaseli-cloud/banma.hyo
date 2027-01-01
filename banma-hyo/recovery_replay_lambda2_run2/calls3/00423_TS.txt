@@ -1,0 +1,41 @@
+import { writeFile, shell, read } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+let ev=(await read({path:N+"/evaluate_v2.py"})).content;
+const head=`#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""ydecay 評価（preregistered_ydecay.json）。evaluate_v2.py の写し。evaluate は s9_eval.py のものに BOX 出力だけ足した版。
+出力: ydecay_results.csv, ydecay_race_level.csv, ydecay_selection.json, ydecay_box_agreement.csv（新規名）"""
+import os, json, numpy as np, pandas as pd
+N=os.path.dirname(os.path.abspath(__file__)); OLD='/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2'; V='/home/workdir/banma-hyo/validations'
+src=open(f'{OLD}/s9_eval.py',encoding='utf-8').read().split('VAR={')[0]
+_k="zero=int((not hp) and (not dh) and len(bb&t3)==0))"
+assert src.count(_k)==1
+src=src.replace(_k,"zero=int((not hp) and (not dh) and len(bb&t3)==0),box='-'.join(map(str,sorted(bb)))))")
+G={'__file__':f'{OLD}/s9_eval.py','__name__':'ydE'}; exec(compile(src,'s9_defs','exec'),G)
+`;
+let body=ev.split("exec(compile(src,'s9_defs','exec'),G)\n")[1];
+body=body.replace("yb=Y('Y_base'); ob=Oo('O_base'); m=(d>='2021-01-01')\nprint('確認 Y_base vs v4e ≤3歳 最大差',np.nanmax(np.abs(yb[m&yl]-base[m&yl])),'O_base vs v4e O 最大差',np.nanmax(np.abs(ob[m&~yl]-base[m&~yl])))",
+`m=(d>='2021-01-01')
+for nm in ['ydecay_Y_d092','ydecay_Y_d090','ydecay_Y_d088']: print('確認',nm,'vs v4e ≤3歳 最大差',np.nanmax(np.abs(Y(nm)[m&yl]-base[m&yl])))
+print('確認 ydecay_Y_d092 vs Y_base 最大差',np.nanmax(np.abs(Y('ydecay_Y_d092')[m&yl]-Y('Y_base')[m&yl])))`);
+body=body.replace(/M=\{'v4e相当'[\s\S]*?\}\n/,`M={'v4e相当':('Y_base','O_base'),'D092（確認用 0.92^n）':('ydecay_Y_d092','O_base'),'D090（0.90^n）':('ydecay_Y_d090','O_base'),'D088（0.88^n）':('ydecay_Y_d088','O_base')}\nCAND=['D090（0.90^n）','D088（0.88^n）']\n`);
+body=body.replace("RL.append(BR[['rid','date','layer','band','hit','pay','zero','version','missing']])",
+`RL.append(BR[['rid','date','layer','band','hit','pay','zero','version','missing','box']])
+HB=BR[BR.layer=='≤3歳'].set_index('rid').box
+AG=[]
+for X in RL[:-1]:
+    x=X[(X.layer=='≤3歳')&(X.date>='2023-01-02')&(X.date<='2026-12-21')&X.rid.isin(HB.index)].copy()
+    x['agree']=(x.box.values==HB.reindex(x.rid).values); x['year']=x.date.astype(str).str[:4]
+    row=dict(version=x.version.iloc[0],races=len(x),agree_pct=round(x.agree.mean()*100,1))
+    for yy,g in x.groupby('year'): row[yy]=round(g.agree.mean()*100,1)
+    AG.append(row)
+AG=pd.DataFrame(AG); AG.to_csv(f'{N}/ydecay_box_agreement.csv',index=False,encoding='utf-8-sig'); print(AG.to_string())
+# D092 と v4e の買い目一致
+a=RL[0].set_index('rid').box; b=RL[1].set_index('rid').box; print('D092 vs v4e 買い目一致',int((a==b.reindex(a.index)).sum()),'/',len(a))`);
+body=body.replace("f'{N}/race_level.csv'","f'{N}/ydecay_race_level.csv'").replace("f'{N}/results.csv'","f'{N}/ydecay_results.csv'").replace("f'{N}/selection.json'","f'{N}/ydecay_selection.json'");
+body=body.replace(/for vn in M:\n    if vn=='v4e相当': continue\n    x=T.loc\[\(vn,'2021-2023（選択）'\)\]\n    if/,"for vn in CAND:\n    x=T.loc[(vn,'2021-2023（選択）')]\n    if");
+const code=head+body;
+for(const k of ["ydecay_results.csv","ydecay_race_level.csv","ydecay_selection.json","CAND=","ydecay_Y_d092','ydecay_Y_d090","for vn in CAND"]) if(!code.includes(k)) console.log("MISSING",k);
+await writeFile({path:N+"/ydecay_evaluate.py",contents:code});
+const [r,u]=await Promise.all([shell({command:`cd ${N}; ls ydecay_results.csv 2>/dev/null && echo EXISTS; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 ydecay_evaluate.py 2>&1 | grep -v Warn | tail -30`,block_until_ms:780000}),checkSubscriptionUsage({} as any)]);
+console.log(r.stdout.slice(-6000), JSON.stringify(u).match(/[\d.]+% used/)?.[0]);

@@ -1,0 +1,28 @@
+2027-01-01T15:54:26+09:00
+<cursor_untrusted_data_redacted source="TS">
+{'rain': 1.8, 'tr_rain': 'OWNTR', 'sw': 'LAG', 'heavy': 3.0, 'hmode': 'int', 'hgate': 'S2'}
+3:  normal ridge (lam 0.92/day, ridge 1) + rain model (train rows: OWN official >= 1.8, switch: LAG >= 1.8)
+4:  + heavy interaction model (train: [x, x*(OWN>=3.0)] on all Y rows; gate: pre-race S2 >= 3.0 overrides).
+5:Point-in-time: prediction-row switches use LAG (previous official reading) / S2 (v2 stage2 pre-race forecast,
+6:falls back to LAG before 2024-01-20). OWN (the race's own official) is used ONLY for training-row labels of
+19:import datetime
+20:from pathlib import Path
+21:import numpy as np
+22:import engine_base as B
+33:        L = self.src["LAG"]
+34:        self.src["OWNTR"] = np.where(np.isfinite(self.src["OWN"]), self.src["OWN"], L)
+35:        self.ord = np.array([datetime.date.fromisoformat(d).toordinal() for d in self.days])
+39:    def ms(self, name):
+40:        L = self.src["LAG"]
+41:        if name == "LAG": return L
+42:        if name in ("OWN", "OWNTR"): return self.src["OWNTR"]
+46:    def feats(self, fs, msrc):
+48:        if msrc != "LAG":
+57:def _subs_has(D, mask):
+74:    X = D.feats(cfg.get("feats", ["29", "ex"]), cfg.get("msrc", "LAG"))
+75:    msw = D.ms(cfg.get("sw", "LAG")); mtr = D.ms(cfg.get("tr_rain", "OWNTR"))
+78:    hgate = D.ms(cfg.get("hgate", "S2")) if heavy else None
+79:    htr = D.ms("OWNTR")
+[kept] r
+[cells[2]]
+</cursor_untrusted_data_redacted>

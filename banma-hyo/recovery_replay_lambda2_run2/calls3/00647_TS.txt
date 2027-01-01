@@ -1,0 +1,4 @@
+import { httpFetch } from "bot/http";
+const u="https://www.data.jma.go.jp/stats/etrn/view/10min_s1.php?prec_no=20&block_no=47417&year=2023&month=1&day=2&view=p1";
+const r=await httpFetch(u,{timeoutMs:30000});
+console.log(r.status, r.body.length, r.body.replace(/<[^>]+>/g," ").replace(/\s+/g," ").slice(0,1500));

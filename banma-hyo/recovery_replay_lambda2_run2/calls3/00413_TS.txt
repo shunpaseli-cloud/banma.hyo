@@ -1,0 +1,2 @@
+for(const v of vers) for(const per of ["2024-2026（確認）","2024","2025","2026"]){const x=R.find((r:any)=>r.version===v&&r.period===per&&r.slice==="≥4歳平場"); if(x) console.log(v,per,x.hits,x.roi,x.roi_ex_top3,x.zero);}
+for(const v of vers){const x=R.find((r:any)=>r.version===v&&r.period==="2024-2026（確認）"&&r.slice==="全体"); console.log(v,"確認全体",x?.hits,x?.roi,x?.roi_ex_top3,x?.zero)}

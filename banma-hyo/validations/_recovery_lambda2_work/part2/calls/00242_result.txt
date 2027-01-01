@@ -1,0 +1,55 @@
+2027-01-01T15:58:25+09:00
+<cursor_untrusted_data_redacted source="TS">
+[note] `box.shell` waits at most 780000 ms (13 minutes) in one call, so block_until_ms 860000 was taken as 780000.
+"Plan: Super\nWeekly usage limit: 20.5% used. This limit is shared with the other apps on their plan, so it isn't only Grok Bot.\nThe weekly usage limit resets Friday, Jan 8 at 07:23 their local time (in 6d 15h).\nAdditional usage credits left: $0. Once included usage runs out, Grok Bot stops working until they add credits in Settings > Usage > On-demand usage."
+V0 v4b のまま（基点） done 90.3 s
+V1 学習開始を2022年1月2日に（既存のデータ開始と同じ） done 30.2 s
+V2 V1＋2022年の学習行の水分ラベルを LAG に（既存は2022年に公式水分が無い） done 30.4 s
+V3 重馬場の切替を既存の S2（2024年1月20日から）に done 83.5 s
+V4 標準化を直近365日の行だけで done 78.5 s
+V5 学習の窓を直近365日に done 35.5 s
+V6 重み 0.90^n done 84.7 s
+V7 重み 0.94^n done 75.0 s
+V8 正則化 ridge 0.3 done 80.2 s
+V9 正則化 ridge 3 done 80.8 s
+{'variant': '参照: C_y_raw_v5mb（v4b の実物）', 'races': 3946, 'box_same': 2945, 'box_same_rate': np.float64(74.6), 'mean_rank_corr': np.float64(0.936), 'submodel_row_agree': np.float64(99.1)}
+{'variant': 'V0', 'races': 3946, 'box_same': 2945, 'box_same_rate': np.float64(74.6), 'mean_rank_corr': np.float64(0.936), 'submodel_row_agree': np.float64(99.1)}
+{'variant': 'V1', 'races': 3946, 'box_same': 2948, 'box_same_rate': np.float64(74.7), 'mean_rank_corr': np.float64(0.936), 'submodel_row_agree': np.float64(99.1)}
+{'variant': 'V2', 'races': 3946, 'box_same': 2948, 'box_same_rate': np.float64(74.7), 'mean_rank_corr': np.float64(0.936), 'submodel_row_agree': np.float64(99.1)}
+{'variant': 'V3', 'races': 3946, 'box_same': 2962, 'box_same_rate': np.float64(75.1), 'mean_rank_corr': np.float64(0.94), 'submodel_row_agree': np.float64(100.0)}
+{'variant': 'V4', 'races': 3946, 'box_same': 2945, 'box_same_rate': np.float64(74.6), 'mean_rank_corr': np.float64(0.936), 'submodel_row_agree': np.float64(99.1)}
+{'variant': 'V5', 'races': 3946, 'box_same': 2945, 'box_same_rate': np.float64(74.6), 'mean_rank_corr': np.float64(0.936), 'submodel_row_agree': np.float64(99.1)}
+{'variant': 'V6', 'races': 3946, 'box_same': 2832, 'box_same_rate': np.float64(71.8), 'mean_rank_corr': np.float64(0.93), 'submodel_row_agree': np.float64(99.1)}
+{'variant': 'V7', 'races': 3946, 'box_same': 2792, 'box_same_rate': np.float64(70.8), 'mean_rank_corr': np.float64(0.929), 'submodel_row_agree': np.float64(99.1)}
+{'variant': 'V8', 'races': 3946, 'box_same': 2942, 'box_same_rate': np.float64(74.6), 'mean_rank_corr': np.float64(0.935), 'submodel_row_agree': np.float64(99.1)}
+{'variant': 'V9', 'races': 3946, 'box_same': 2912, 'box_same_rate': np.float64(73.8), 'mean_rank_corr': np.float64(0.935), 'submodel_row_agree': np.float64(99.1)}
+year                       2023  2024  2025  2026
+variant                                          
+V0                         75.3  78.9  74.3  69.8
+V1                         75.4  79.1  74.4  69.7
+V2                         75.5  79.1  74.3  69.7
+V3                         75.3  79.2  75.5  70.1
+V4                         75.5  79.1  74.2  69.5
+V5                         75.5  79.1  74.2  69.5
+V6                         73.1  75.8  71.9  66.1
+V7                         71.8  74.7  68.8  67.3
+V8                         75.6  78.4  74.5  69.5
+V9                         75.0  78.5  72.5  68.8
+参照: C_y_raw_v5mb（v4b の実物）  75.3  78.9  74.3  69.8
+existing_submodel            hi     n     r  なし(保存スナップショット等)
+variant                                                     
+V0                         67.3  77.0  78.5             11.3
+V1                         68.4  77.0  78.5             11.3
+V2                         69.0  77.0  78.5             11.3
+V3                         70.8  77.0  79.1             11.3
+V4                         67.3  77.0  78.5             11.3
+V5                         67.3  77.0  78.5             11.3
+V6                         65.5  74.1  75.3              9.9
+V7                         63.2  73.5  73.7             10.6
+V8                         67.3  77.0  78.2             11.3
+V9                         67.3  76.0  77.6             11.3
+参照: C_y_raw_v5mb（v4b の実物）  67.3  77.0  78.5             11.3
+{'hi': 171, 'n': 2018, 'r': 1606, 'なし(保存スナップショット等)': 151}
+[kept] r
+[cells[9]]
+</cursor_untrusted_data_redacted>

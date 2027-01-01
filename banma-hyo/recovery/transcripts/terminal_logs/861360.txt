@@ -1,0 +1,48 @@
+---
+pid: 883841
+cwd: "/workspace/banma_winter_temp_moisture_20261214/outputs/jma_raw"
+command: "cd /home/workdir/banma-hyo/data_dig_lambda2; cat > scripts/wait_download.py <<'EOF'\nimport time, subprocess, sys\nlog='/home/workdir/banma-hyo/data_dig_lambda2/logs/download_monthly.log'\nwhile True:\n    txt=open(log).read()\n    alive=subprocess.run(['pgrep','-f','download_monthly.py'],capture_output=True).stdout.strip()\n    if 'DONE' in txt or 'REFUSED' in txt or not alive:\n        print(txt[-3000:]); print('alive', bool(alive)); sys.exit(0)\n    time.sleep(10)\nEOF\npython3 scripts/wait_download.py"
+title: "Wait for monthly download to finish"
+status: succeeded
+started_at: 2027-01-01T00:09:22.413Z
+running_for_ms: 180319   
+---
+racelist.csv', '202108_payback.csv', '202108_horselist.csv'] None
+2021 9 downloaded 1298719 ['202109_racelist.csv', '202109_payback.csv', '202109_horselist.csv'] None
+2021 10 downloaded 1327653 ['202110_racelist.csv', '202110_payback.csv', '202110_horselist.csv'] None
+2021 11 downloaded 1238246 ['202111_racelist.csv', '202111_payback.csv', '202111_horselist.csv'] None
+2021 12 downloaded 1206852 ['202112_racelist.csv', '202112_payback.csv', '202112_horselist.csv'] None
+2024 1 cached 1061092 ['202401_racelist.csv', '202401_payback.csv', '202401_horselist.csv'] None
+2024 2 downloaded 989054 ['202402_racelist.csv', '202402_payback.csv', '202402_horselist.csv'] None
+2024 3 downloaded 1111564 ['202403_racelist.csv', '202403_payback.csv', '202403_horselist.csv'] None
+2024 4 downloaded 1223169 ['202404_racelist.csv', '202404_payback.csv', '202404_horselist.csv'] None
+2024 5 downloaded 1313171 ['202405_racelist.csv', '202405_payback.csv', '202405_horselist.csv'] None
+2024 6 downloaded 1310361 ['202406_racelist.csv', '202406_payback.csv', '202406_horselist.csv'] None
+2024 7 downloaded 1359530 ['202407_racelist.csv', '202407_payback.csv', '202407_horselist.csv'] None
+2024 8 downloaded 1191409 ['202408_racelist.csv', '202408_payback.csv', '202408_horselist.csv'] None
+2024 9 downloaded 1284270 ['202409_racelist.csv', '202409_payback.csv', '202409_horselist.csv'] None
+2024 10 downloaded 1376249 ['202410_racelist.csv', '202410_payback.csv', '202410_horselist.csv'] None
+2024 11 downloaded 1251638 ['202411_racelist.csv', '202411_payback.csv', '202411_horselist.csv'] None
+2024 12 downloaded 1340706 ['202412_racelist.csv', '202412_payback.csv', '202412_horselist.csv'] None
+2025 1 cached 1110135 ['202501_racelist.csv', '202501_payback.csv', '202501_horselist.csv'] None
+2025 2 downloaded 943736 ['202502_racelist.csv', '202502_payback.csv', '202502_horselist.csv'] None
+2025 3 downloaded 1172720 ['202503_racelist.csv', '202503_payback.csv', '202503_horselist.csv'] None
+2025 4 downloaded 1165538 ['202504_racelist.csv', '202504_payback.csv', '202504_horselist.csv'] None
+2025 5 downloaded 1273529 ['202505_racelist.csv', '202505_payback.csv', '202505_horselist.csv'] None
+2025 6 downloaded 1321842 ['202506_racelist.csv', '202506_payback.csv', '202506_horselist.csv'] None
+2025 7 downloaded 1261231 ['202507_racelist.csv', '202507_payback.csv', '202507_horselist.csv'] None
+2025 8 downloaded 1100309 ['202508_racelist.csv', '202508_payback.csv', '202508_horselist.csv'] None
+2025 9 downloaded 1322983 ['202509_racelist.csv', '202509_payback.csv', '202509_horselist.csv'] None
+2025 10 downloaded 1404534 ['202510_racelist.csv', '202510_payback.csv', '202510_horselist.csv'] None
+2025 11 downloaded 1272919 ['202511_racelist.csv', '202511_payback.csv', '202511_horselist.csv'] None
+2025 12 downloaded 1305598 ['202512_racelist.csv', '202512_payback.csv', '202512_horselist.csv'] None
+2026 12 downloaded 1372275 ['202612_racelist.csv', '202612_payback.csv', '202612_horselist.csv'] None
+DONE
+
+alive False
+
+---
+exit_code: 0
+elapsed_ms: 180319
+ended_at: 2027-01-01T00:12:22.732Z
+---

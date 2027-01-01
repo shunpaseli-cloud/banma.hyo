@@ -1,0 +1,40 @@
+---
+pid: 226309
+cwd: "/home/workdir/banma-hyo/validations/proposal1_prod_20261227"
+command: "cd /home/workdir/banma-hyo/validations/proposal1_prod_20261227 && ls -la && cd repo && git fetch origin 2>&1|tail -1; git status --short | grep -v 'frontend/dist'; git log --oneline -1; git rev-parse origin/main origin/gh-pages; git ls-remote origin main gh-pages; sha256sum frontend/src/data/learned_model.json frontend/src/data/learned_model_y_signals_p9.json frontend/src/data/learned_model_rain.json; cd ../ghp && git status --short | head; git log --oneline -1; sha256sum moisture_prediction_log.json /workspace/banma-moisture-state/moisture_prediction_log.json"
+status: succeeded
+started_at: 2026-12-27T12:35:55.120Z
+running_for_ms: 34926    
+---
+total 600
+drwxr-xr-x  4 box box   4096 Dec 27 21:35 .
+drwxr-xr-x 11 box box   4096 Dec 27 21:33 ..
+-rw-r--r--  1 box box  11263 Dec 27 21:34 boxSelection.after.js
+drwxr-xr-x  6 box box   4096 Dec 27 21:31 ghp
+-rw-r--r--  1 box box   2684 Dec 27 21:34 npm_test_after.log
+-rw-r--r--  1 box box   2684 Dec 27 21:35 npm_test_before.log
+-rw-r--r--  1 box box 285506 Dec 27 21:33 pred_after_raw.json
+-rw-r--r--  1 box box 277645 Dec 27 21:34 pred_before_raw.json
+-rw-r--r--  1 box box   5093 Dec 27 21:33 prevBigLossBoostAge4.js
+drwxr-xr-x  6 box box   4096 Dec 27 21:31 repo
+-rw-r--r--  1 box box   1441 Dec 27 21:33 run_calc.mjs
+ M frontend/src/boxSelection.js
+?? frontend/run_calc_local.mjs
+?? frontend/src/prevBigLossBoostAge4.js
+6c468e3 Production: jockey-penalty-age3-v1 — ≤3歳のみ、予測BOX内3着内率が低い3騎手（中山直樹・松本秀克・村上章）の騎乗馬を 0.05×レース内スコアSD 減点, effective 2026-12-28; メムロボブサップは免除; ≥4歳平場・重賞は不変; 本番再現リプレイ 2026 test 139→140, 通算 462→463（≤3歳 210→211）, train 2023-25 323→323; learned_model*.json unchanged
+6c468e35986466d09277477c81a6cd82bdbefac3
+2230c5d5cd915ecb3932cc4d515a59ee066f7270
+2230c5d5cd915ecb3932cc4d515a59ee066f7270	refs/heads/gh-pages
+6c468e35986466d09277477c81a6cd82bdbefac3	refs/heads/main
+e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893  frontend/src/data/learned_model.json
+5194e13b06009d7527f4bde7bffa3ec7765c66ada4b689f324290566e0851ca3  frontend/src/data/learned_model_y_signals_p9.json
+470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b  frontend/src/data/learned_model_rain.json
+2230c5d Deploy 6c468e3: jockey-penalty-age3-v1 (≤3歳 only, -0.05×within-race SD for 中山直樹・松本秀克・村上章, effective 2026-12-28, メムロボブサップ exempt); moisture_prediction_log.json preserved
+b3819886e0bbe7b87b4a2d7c7638122e865ef221b069779ccf18dd70e841d49b  moisture_prediction_log.json
+b3819886e0bbe7b87b4a2d7c7638122e865ef221b069779ccf18dd70e841d49b  /workspace/banma-moisture-state/moisture_prediction_log.json
+
+---
+exit_code: 0
+elapsed_ms: 34926
+ended_at: 2026-12-27T12:36:30.046Z
+---

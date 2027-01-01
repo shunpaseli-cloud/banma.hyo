@@ -1,0 +1,69 @@
+---
+pid: 162010
+cwd: "/workspace/banma-confidence-dates/frontend"
+command: "cat > /workspace/banma-confidence-dates/frontend/tests/official-finishes.mjs <<'JS'\nimport assert from 'node:assert/strict'\nimport { readFile, mkdtemp, writeFile, rm } from 'node:fs/promises'\nimport { tmpdir } from 'node:os'\nimport path from 'node:path'\nimport { execFileSync } from 'node:child_process'\nimport { createElement } from 'react'\nimport { renderToStaticMarkup } from 'react-dom/server'\nimport { createServer } from 'vite'\nconst memory=new Map()\nglobalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}\nconst server=await createServer({server:{middlewareMode:true}})\nconst temp=await mkdtemp(path.join(tmpdir(),'banma-finish-style-'))\ntry {\n  const {default:OfficialFinishes}=await server.ssrLoadModule('/src/components/OfficialFinishes.jsx')\n  const {default:View}=await server.ssrLoadModule('/src/components/ConfidenceResults.jsx')\n  const {default:RaceDetail}=await server.ssrLoadModule('/src/components/RaceDetail.jsx')\n  const {dayInfo}=await server.ssrLoadModule('/src/lib/paginate.js')\n  const {predict}=await server.ssrLoadModule('/src/feedback.js')\n  const {resultForRace}=await server.ssrLoadModule('/src/raceResults.js')\n  const css=await readFile(new URL('../src/styles/theme.css',import.meta.url),'utf8')\n  const race=dayInfo('2026-11-06').races[0]\n  const finishes=resultForRace(race).finishes\n  const before=JSON.stringify(finishes)\n  const official=renderToStaticMarkup(createElement(OfficialFinishes,{finishes}))\n  assert.equal(JSON.stringify(finishes),before,'presentation must not mutate results')\n  assert.equal((official.match(/official-finish-podium/g)||[]).length,3)\n  assert.ok(official.includes('1着')&&official.includes('2着')&&official.includes('3着'))\n  assert.equal(renderToStaticMarkup(createElement(OfficialFinishes,{finishes:[]})),'')\n  const detail=renderToStaticMarkup(createElement(RaceDetail,{race,preds:predict(race)}))\n  assert.ok(detail.includes('公式実着順'))\n  const confidence=renderToStaticMarkup(createElement(View,{date:'2026-11-06'}))\n  const stress=renderToStaticMarkup(createElement(OfficialFinishes,{finishes:[{finish:1,umaban:10,name:'非常に長い馬名LongUnbrokenHorseName'.repeat(10)}]}))\n  const escape=s=>s.replaceAll('&','&amp;').replaceAll('\"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')\n  let frames=''\n  for(const width of [320,375,880])for(const [screen,markup] of [['confidence-results',confidence],['race-detail',`<article class=\"card\">${detail}</article>`]]){\n    const inner=`<!doctype html><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>${css}</style><main class=\"app\"><p class=\"meta baseline-finish\">実着順: 1着 3番フジベンケイ</p><ol class=\"trio-list unchanged-ticket\"><li>3−4−8</li></ol>${markup}<article class=\"card\">${stress}</article></main>`\n    frames+=`<iframe data-screen=\"${screen}\" data-width=\"${width}\" style=\"width:${width}px;height:1000px;border:0\" srcdoc=\"${escape(inner)}\"></iframe>`\n  }\n  const measure=`window.addEventListener('load',()=>{\n    const reports=[...document.querySelectorAll('iframe')].map(frame=>{\n      const doc=frame.contentDocument,win=frame.contentWindow;\n      const podium=doc.querySelector('.official-finish-podium');\n      const style=selector=>win.getComputedStyle(podium.querySelector(selector));\n      return {screen:frame.dataset.screen,width:win.innerWidth,baselinePx:parseFloat(win.getComputedStyle(doc.querySelector('.baseline-finish')).fontSize),\n        rankPx:parseFloat(style('.official-finish-rank').fontSize),numberPx:parseFloat(style('.official-finish-number').fontSize),namePx:parseFloat(style('.official-finish-name').fontSize),\n        rankWeight:style('.official-finish-rank').fontWeight,nameWeight:style('.official-finish-name').fontWeight,\n        rankColor:style('.official-finish-rank').color,nameColor:style('.official-finish-name').color,background:win.getComputedStyle(podium).backgroundColor,\n        ticketPx:parseFloat(win.getComputedStyle(doc.querySelector('.unchanged-ticket')).fontSize),\n        noFinishOverflow:[...doc.querySelectorAll('.official-finishes,.official-finish,.official-finish-horse,.official-finish-name')].every(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().right<=win.innerWidth+1)};\n    });const report=document.createElement('pre');report.id='measurements';report.textContent=JSON.stringify(reports);document.body.appendChild(report);\n  });`\n  const file=path.join(temp,'render.html')\n  await writeFile(file,`<!doctype html><meta charset=\"utf-8\">${frames}<script>${measure}</script>`)\n  // Offline, noninteractive headless render only; no desktop or signed-in browser session.\n  const output=execFileSync('/usr/bin/google-chrome',['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--disable-background-networking',`--user-data-dir=${path.join(temp,'profile')}`,'--no-first-run','--no-default-browser-check','--virtual-time-budget=5000','--dump-dom',`file://${file}`],{encoding:'utf8',timeout:30000,maxBuffer:20*1024*1024,stdio:['ignore','pipe','pipe']})\n  const match=output.match(/<pre id=\"measurements\">([\\s\\S]*?)<\\/pre>/)\n  assert.ok(match,'headless renderer must report computed styles')\n  const reports=JSON.parse(match[1]);assert.equal(reports.length,6)\n  const luminance=color=>{\n    const rgb=color.match(/[\\d.]+/g).slice(0,3).map(Number).map(n=>n/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4)\n    return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722\n  }\n  for(const r of reports){\n    assert.ok([320,375,880].includes(r.width));assert.equal(r.baselinePx,13.6)\n    assert.ok(r.rankPx>=24&&r.rankPx<=32);assert.ok(r.numberPx>=20&&r.numberPx<=24)\n    assert.ok(r.namePx>=18&&r.namePx<=22);assert.ok(+r.rankWeight>=800&&+r.nameWeight>=700)\n    assert.equal(r.ticketPx,13.6,'prediction ticket font must not change')\n    assert.ok(r.noFinishOverflow,`${r.screen} ${r.width}px: official results must wrap even with long names`)\n    for(const color of [r.rankColor,r.nameColor]){\n      const values=[luminance(color),luminance(r.background)].sort((a,b)=>b-a)\n      assert.ok((values[0]+.05)/(values[1]+.05)>=4.5,'result text contrast must meet 4.5:1')\n    }\n  }\n  console.log('PASS offline headless Chrome: actual confidence-results and race detail, 320/375/880px, long-name wrap/no finish overflow, >=4.5:1 contrast, unchanged ticket font.')\n  console.log(JSON.stringify(reports.map(({screen,width,baselinePx,rankPx,numberPx,namePx,ticketPx})=>({screen,width,baselinePx,rankPx,numberPx,namePx,ticketPx}))))\n}finally{await server.close();await rm(temp,{recursive:true,force:true})}\nJS\nnode tests/official-finishes.mjs"
+title: "Run offline headless computed-style and mobile wrap tests on both target screens"
+status: failed   
+started_at: 2026-11-07T20:55:17.709Z
+running_for_ms: 32086    
+---
+node:internal/child_process:1191
+    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
+                   ^
+
+<ref *1> Error: spawnSync /usr/bin/google-chrome ETIMEDOUT
+    at Object.spawnSync (node:internal/child_process:1191:20)
+    at spawnSync (node:child_process:929:24)
+    at execFileSync (node:child_process:972:15)
+    at file:///workspace/banma-confidence-dates/frontend/tests/official-finishes.mjs:55:16 {
+  errno: -110,
+  code: 'ETIMEDOUT',
+  syscall: 'spawnSync /usr/bin/google-chrome',
+  path: '/usr/bin/google-chrome',
+  spawnargs: [
+    '--headless',
+    '--no-sandbox',
+    '--disable-gpu',
+    '--disable-dev-shm-usage',
+    '--disable-background-networking',
+    '--user-data-dir=/tmp/banma-finish-style-IZVNw9/profile',
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--virtual-time-budget=5000',
+    '--dump-dom',
+    'file:///tmp/banma-finish-style-IZVNw9/render.html'
+  ],
+  error: [Circular *1],
+  status: 0,
+  signal: null,
+  output: [
+    null,
+    '',
+    '[162048:162071:1108/055518.856693:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n' +
+      '[162048:162071:1108/055521.510398:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n' +
+      '[162048:162071:1108/055521.510469:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n' +
+      '[162048:162071:1108/055521.510484:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n' +
+      '[162048:162071:1108/055522.185515:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n' +
+      '[162048:162071:1108/055522.185559:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n' +
+      '[162048:162048:1108/055522.251153:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: \n' +
+      'Created TensorFlow Lite XNNPACK delegate for CPU.\n'
+  ],
+  pid: 162048,
+  stdout: '',
+  stderr: '[162048:162071:1108/055518.856693:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n' +
+    '[162048:162071:1108/055521.510398:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n' +
+    '[162048:162071:1108/055521.510469:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n' +
+    '[162048:162071:1108/055521.510484:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n' +
+    '[162048:162071:1108/055522.185515:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n' +
+    '[162048:162071:1108/055522.185559:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n' +
+    '[162048:162048:1108/055522.251153:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: \n' +
+    'Created TensorFlow Lite XNNPACK delegate for CPU.\n'
+}
+
+Node.js v24.22.1
+
+---
+exit_code: 1
+elapsed_ms: 32085
+ended_at: 2026-11-07T20:55:49.794Z
+---

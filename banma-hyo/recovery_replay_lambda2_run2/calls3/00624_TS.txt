@@ -1,0 +1,4 @@
+const C=(globalThis as any).C, Bm=(globalThis as any).Bm;
+import { read } from "bot/box";
+const A=(await read({path:"/workspace/banma-hyo/validations/_recovery_lambda2_work/tx_datadig.txt",limit:100000})).content; (globalThis as any).A=A;
+for (const [n,s] of [["A",A],["B",Bm],["C",C]] as any){ const h=[...s.matchAll(/[0-9a-f]{64}/g)].map((m:any)=>[m[0].slice(0,12), s.slice(Math.max(0,m.index-160),m.index).replace(/\s+/g," ").slice(-160)]); console.log(n, h.length); for(const x of h.slice(0,30)) console.log(x[0],"|",x[1]); }

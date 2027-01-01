@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd ${O}; sed -i 's/使用量は22.7% → 22.9%（途中22.9%）でした。/使用量は22.7% → 23.3%（途中22.9%）でした。/' report_v4e_diag.md; grep -c "23.3%" report_v4e_diag.md`});
+console.log(r.stdout);

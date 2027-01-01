@@ -1,0 +1,290 @@
+<cursor_untrusted_data_redacted source="TS">
+### shadow_records/_dryrun/prod/20261228/races.csv
+race_id,race_no,post_time,race_name,layer,field_size,box,box_rank_order,recommended,confidence,status,model_kind,model_which,moisture_model_pct,moisture_source,v2_stage,bw_prev_official,bw_missing,is_grade,memrobo_axis
+20261228-R01,1,13:50,帯広1R りずな生誕記念Ｃ１－６,≤3歳,9,1-5-9,9-1-5,False,0.25,available,final,rain,2.8,moisture_v2,stage1,9,0,False,False
+20261228-R02,2,14:20,帯広2R 石油じゃぶじゃぶ同好会杯２歳Ｄ－４,≤3歳,10,4-6-8,8-4-6,False,0.25,available,final,rain,2.8,moisture_v2,stage1,10,0,False,False
+### shadow_records/_dryrun/settle/ledger.csv
+date,system,race_id,layer,box,stake_yen,hit,pay,zero,n_in_top3
+2026-12-28,prod_H_prev_all3,20261228-R01,≤3歳,1-5-9,600,1,7140,0,3
+2026-12-28,prod_H_prev_all3,20261228-R02,≤3歳,4-6-8,600,0,0,0,2
+### shadow_records/prod_backfill_20261228_30/race_top3.csv
+race_id,date,layer,post_time,box,box_rank_order,model_kind,moisture_model_pct,v2_stage,b1_box,add4_box4
+20261228-R01,2026-12-28,≤3歳,13:50,1-5-9,9-1-5,final,2.8,stage1,1-7-9,
+20261228-R02,2026-12-28,≤3歳,14:20,4-6-8,8-4-6,final,2.8,stage1,4-6-8,
+### shadow_records/prod_preview_20270102/prod/20270102/graded_p4_boxes_publish.csv
+race_id,box,prod_orig_box,box_source,reason
+20270102-R01,6-7-9,6-7-9,prod,重賞以外：本番のまま
+20270102-R02,2-4-9,2-4-9,prod,重賞以外：本番のまま
+### /home/workdir/banma-v2-rebuild/share_for_lambda/results_races_20261228_20261230.csv
+﻿rid,date,race_no,post_time,weather,moisture_pct_postrace,n_listed,trifecta_combos,trifecta_yen_per_100,source_url
+20261228-R01,2026-12-28,1,13:50,曇,3.1,9,5-9-1,7140,https://banei-keiba.or.jp/data/shpdf/000000/18/0000001801/res2.pdf
+20261228-R02,2026-12-28,2,14:20,曇,3.1,10,8-4-5,3280,https://banei-keiba.or.jp/data/shpdf/000000/18/0000001801/res2.pdf
+### official
+{
+ "meta": {
+  "date": "2026-12-28",
+  "venue": "帯広ばんえい",
+  "primary_source": "NAR公式 keiba.go.jp",
+  "list_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f28&k_babaCode=3",
+  "list_取得時刻JST": "2027-01-01T09:33:44+09:00",
+  "最終R発走": "19:55",
+  "total_R": 12,
+  "確定R": 12,
+  "未確定R": [],
+  "raw_dir": "/tmp/banma_raw_2026-12-28",
+  "note": "払戻は100円あたり。未確定はnull。予測特徴には使わない。",
+  "validation_ng": []
+ },
+ "races": [
+  {
+   "race_id": "20261228-03-01",
+   "date": "2026-12-28",
+   "race_no": 1,
+   "発走時刻": "13:50",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f28&k_babaCode=3&k_raceNo=1",
+   "status": "確定",
+   "取得時刻JST": "2027-01-01T09:33:46+09:00",
+   "競走名": "りずな生誕記念Ｃ１－６",
+   "天候": "曇",
+   "馬場水分%": 3.1,
+   "頭数": 9,
+   "top3": [
+    {
+     "着順": 1,
+     "馬番": 5,
+     "馬名": "ハートキング"
+    },
+    {
+     "着順": 2,
+     "馬番": 9,
+     "馬名": "ヒメトラマリア"
+    },
+    {
+     "着順": 3,
+     "馬番": 1,
+     "馬名": "キタサカエクオン"
+    }
+   ],
+   "三連複": [
+    {
+     "組合せ": "1-5-9",
+     "払戻円": 840,
+     "人気": 2
+    }
+   ],
+   "三連単": [
+    {
+     "組合せ": "5-9-1",
+     "払戻円": 7140,
+     "人気": 22
+    }
+   ],
+   "validation": {
+    "上位3そろう": true,
+    "着順重複なし": true,
+    "三連単一致": true,
+    "三連複一致": true
+   }
+  },
+  {
+   "race_id": "20261228-03-02",
+   "date": "2026-12-28",
+   "race_no": 2,
+   "発走時刻": "14:20",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f28&k_babaCode=3&k_raceNo=2",
+   "status": "確定",
+   "取得時刻JST": "2027-01-01T09:33:48+09:00",
+   "競走名": "石油じゃぶじゃぶ同好会杯２歳Ｄ－４",
+   "天候": "曇",
+   "馬場水分%": 3.1,
+   "頭数": 10,
+   "top3": [
+    {
+     "着順": 1,
+     "馬番": 8,
+     "馬名": "サクライブキ"
+    },
+    {
+     "着順": 2,
+     "馬番": 4,
+     "馬名": "コトブキエルダー"
+    },
+    {
+     "着順": 3,
+     "馬番": 5,
+     "馬名": "コマサンブロッサム"
+    }
+   ],
+   "三連複": [
+    {
+     "組合せ": "4-5-8",
+     "払戻円": 720,
+     "人気": 1
+    }
+   ],
+   "三連単": [
+    {
+     "組合せ": "8-4-5",
+     "払戻円": 3280,
+     "人気": 2
+    }
+   ],
+   "validation": {
+    "上位3そろう": true,
+    "着順重複なし": true,
+    "三連単一致": true,
+    "三連複一致": true
+   }
+  },
+  {
+   "race_id": "20261228-03-03",
+   "date": "2026-12-28",
+   "race_no": 3,
+   "発走時刻": "14:50",
+   "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f28&k_babaCode=3&k_raceNo=3",
+   "status": "確定",
+   "取得時刻JST": "2027-01-01T09:33:51+09:00",
+   "競走名": "ＡＰＰＬＥＣＵＰＲＡＣＥ杯２歳Ｃ－１",
+   "天候": "曇",
+   "馬場水分%": 3.1,
+   "頭数": 10,
+   "top3": [
+    {
+     "着順": 1,
+     "馬番": 9,
+     "馬名": "フクマルペガサス"
+    },
+    {
+     "着順": 2,
+     "馬番": 5,
+     "馬名": "ホクセイサチコ"
+    },
+    {
+     "着順": 3,
+     "馬番": 6,
+     "馬名": "ジェイマット"
+    }
+   ],
+   "三連複": [
+    {
+     "組合せ": "5-6-9",
+     "払戻円": 5640,
+     "人
+### rebuild readme
+1:# ラムダ共有用
+5:## 1. phase4_time_components.csv.gz
+20:## 2. weight_reduction_marks_from_lambda.csv
+25:## 3. body_weight_20261228_20261230.csv
+32:## 4. results_races_20261228_20261230.csv
+36:## 5. racecard_20270102.csv
+44:## 3. phase5_rebuild/（2027年1月1日追加）
+45:固定候補 P4_layer_rule の入力特徴量を、生の走歴から作り直す処理と、その検証結果。
+58:## 6. history_2019_2021.csv
+66:## 7. history_races_2019_2021.csv
+70:## phase5_young/（2027年1月1日追加・≤3歳検証）
+81:## ability_test/（能力検査の結果）
+85:- 並行再建の第5ラウンドで特徴量として試したが、採用基準を満たさず不採用（P4_layer_rule比 OOS −0.76pt）。
+87:## pedigree（血統）
+/home/workdir/banma-v2-rebuild/experiments:
+__pycache__
+_bench.py
+_p2peek.py
+_p2peek2.py
+_p5_chk.py
+_p5_chk2.py
+_p5_chk3.py
+_p5_chk4.py
+_p5_chk5.py
+_p5_cols.py
+_p5_cols2.py
+_p5_cols3.py
+_p5_cols4.py
+_p5_edit.py
+_p5_edit2.py
+_p5_edit3.py
+_peek.py
+_peek10.py
+_peek11.py
+_peek12.py
+_peek13.py
+_peek14.py
+_peek15.py
+_peek16.py
+_peek17.py
+_peek18.py
+_peek19.py
+_peek2.py
+_peek3.py
+_peek4.py
+_peek5.py
+_peek6.py
+_peek7.py
+_peek8.py
+_peek9.py
+audit_data.py
+build_report_phase1.py
+compare_forward_v1_v2.py
+eval_harness.py
+eval_phase2_quick.py
+evaluate_phase1.py
+evaluate_phase2.py
+evaluate_phase3.py
+evaluate_phase4.py
+features.py
+features_phase2.py
+features_phase3.py
+features_phase4_time.py
+features_phase5_at.py
+features_phase5_nk.py
+features_phase5_young.py
+freeze_phase4.py
+frozen_candidate
+frozen_candidate_graded
+frozen_scoring.py
+outputs
+p5y5b_age_breakdown.py
+p5y_age2_year.py
+p5y_concentration.py
+p5y_diffpicks.py
+p5y_gapsplit.py
+p5y_peek.py
+p5y_peek2.py
+p5y_show.py
+phase10
+phase11
+phase12
+phase2_blend_layers.py
+phase2_fixed_blends.py
+phase2_gate.py
+phase2_gate_bag.py
+phase2_overlap_reference.py
+phase2_rank_analysis.py
+phase2_swap34_reference.py
+phase2_third_horse_profile.py
+phase3_gate.py
+phase3_h2h_swap.py
+phase3_highpay_analysis.py
+phase3_layer_gate.py
+phase3_swap_profile.py
+phase4_rules.py
+phase4_time_rule.py
+phase5_young_rules.py
+phase5_young_rules2.py
+phase5_young_rules3.py
+phase5_young_rules4.py
+phase5_young_rules5.py
+phase5_young_rules5b.py
+phase6
+phase7
+phase8
+phase9
+prod_compare.py
+prod_compare_v1.py
+rebuild_features.py
+rebuild_impact.py
+report_head.md
+report_tail.md
+run_forward_eval.py
+[kept] o6
+[cells[10]]
+</cursor_untrusted_data_redacted>

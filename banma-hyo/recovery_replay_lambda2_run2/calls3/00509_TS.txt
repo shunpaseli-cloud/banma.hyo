@@ -1,0 +1,12 @@
+import { shell, writeFile } from "bot/box";
+await writeFile({path:W+"/t6.py",contents:`import pandas as pd, numpy as np
+O=pd.read_csv('t3_w.csv'); R=pd.read_csv('/workspace/banma_band_winner_profiles/prevday_v2/kit/races.csv').set_index('rid')
+O['yh']=O.rid.map(R.pred_prevday_moisture)
+wf=lambda m: np.where(m>=2.5,0.5,np.where(m>=1.8,0.25,0.0))
+O['ok']=wf(np.nan_to_num(O.yh.values))==O.w.values
+print('一致',O.ok.mean(), O.groupby(O.date.str[:4]).ok.mean().round(4).to_dict())
+print(O[~O.ok][['rid','yh','w']].head(10).to_string())
+print(R.columns.tolist())
+`});
+const r=await shell({command:`cd ${W}; python3 t6.py 2>&1 | tail -20`});
+console.log(r.stdout.slice(0,4000));

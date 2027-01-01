@@ -1,0 +1,94 @@
+import { writeFile, shell } from "bot/box";
+await writeFile({path:W+"/s4_jan.py",contents:`#!/usr/bin/env python3
+"""(a) class_up 再実装を 11/8〜12/30 で Lambda の Xex[:,3] と照合、(b) 1月2日・1月3日の出走表から暫定スコア。"""
+import sys, json, pickle, itertools, unicodedata, math, urllib.request, collections
+import numpy as np, pandas as pd
+sys.path.insert(0, "/workspace/banma_exp_age4_retrain/scripts")
+from common import *
+sys.path.insert(0, "/workspace/banma_fieldlevel/scripts"); import fl_features as FL
+OUT = "/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2"; H = "/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101"
+src = open(f"{OUT}/s1_extend.py").read(); exec(src.split("# ---- features")[0].split("t0 = time.time()")[1].replace("print(", "(lambda *a, **k: None)("))  # N, parse_class, U, new, ALL
+def class_up_map(races):
+    """age4ClassUpWet.js 定義: 前走(同系統ctype)より今回cvalが小さい=1, 同じか降級=0, 前走なし/系統違い=NaN。前走は当日より前の開催日。"""
+    last = {}; out = {}; byd = collections.defaultdict(list)
+    for r in races: byd[r['date']].append(r)
+    for d in sorted(byd):
+        for r in byd[d]:
+            for h in r['horses']:
+                if not h['starter']: continue
+                L = last.get(h['key'])
+                out[(r['rid'], h['no'])] = (np.nan if (L is None or not r['ctype'] or L[0] != r['ctype']) else (1.0 if r['cval'] < L[1] else 0.0))
+        for r in byd[d]:
+            for h in r['horses']:
+                if h['starter'] and h.get('w') is not None and h.get('age') is not None: last[h['key']] = (r['ctype'], r['cval'])
+    return out
+CU = class_up_map(ALL)
+I = pd.read_csv(f"{H}/horse_index_ext.csv"); Z = np.load(f"{H}/horse_arrays_ext.npz")
+m = I.rid >= "20261001"; a = Z["Xex"][m.values, 3]; b = np.array([CU.get((r, int(u)), -9) for r, u in zip(I.rid[m], I.u[m])])
+print("class_up reimpl vs Xex (Oct-Dec rows)", int(m.sum()), "一致率", float(np.mean(np.isclose(a, b, equal_nan=True))))
+# ---- January cards
+hist_birth = collections.defaultdict(set)
+for r in ALL:
+    for h in r['horses']: hist_birth[N(h['key'].split('|')[0])].add(h['birth'])
+MJ = json.load(open(f"{OUT}/frozen_model_oct_nov2026.json")); mu, sd, beta = (np.array(MJ["2026-11"][k]) for k in ("mu", "sd", "beta"))
+exec(open(f"{OUT}/s2_score.py").read().split("PERM = list")[1].split("# ---------- (1)")[0].join(["PERM = list", ""]) if False else "")
+PERM = list(itertools.permutations(range(3)))
+def plbox(s):
+    s = np.asarray(s, float); p = np.exp(s - s.max()); p /= p.sum(); best = None; bv = -1
+    for c in itertools.combinations(range(len(s)), 3):
+        t = sum(p[c[x]] * p[c[y]] / (1 - p[c[x]]) * p[c[z]] / (1 - p[c[x]] - p[c[y]]) for x, y, z in PERM)
+        if t > bv: bv = t; best = c
+    return best
+def zin(v):
+    v = np.asarray(v, float); ok = np.isfinite(v)
+    if ok.sum() < 2: return np.zeros(len(v))
+    mm = v[ok].mean(); s = v[ok].std(); return np.where(ok, (v - mm) / s, 0.0) if s > 0 else np.zeros(len(v))
+def wv(x): return 0.5 if x >= 2.5 else (0.25 if x >= 1.8 else 0.0)
+def p0(day):
+    u = f'https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.917397&longitude=143.1454&hourly=precipitation_previous_day1&timezone=Asia%2FTokyo&start_date={day}&end_date={day}'
+    try:
+        j = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'banma-hyo-band-prevday'}), timeout=30))
+        vals = [v for t, v in zip(j['hourly']['time'], j['hourly']['precipitation_previous_day1']) if t[:10] == day]
+        return round(sum(vals), 4) if len(vals) == 24 and all(v is not None for v in vals) else None
+    except Exception as e: return None
+E = json.load(open(f"{H}/canonical_races_ext.json")); lastoff = {}
+for r in sorted(E, key=lambda r: (r['date'], r['race_no'])):
+    if r.get('moisture') is not None: lastoff[r['date']] = r['moisture']
+out = []; info = {}
+for day, tag in (("2027-01-02", "20270102"), ("2027-01-03", "20270103")):
+    C = pd.read_csv(f"{H}/racecard_grokbot/test_{tag}/entries_{tag}.csv")
+    info[day] = dict(change_info=C.change_info.dropna().unique().tolist()[:10], rows=len(C))
+    C = C[C.change_info.isna() | ~C.change_info.astype(str).str.contains("取消|除外|取り消し")]
+    races = []; nob = 0; amb = 0
+    for rid, g in C.groupby("rid", sort=True):
+        hs = []
+        for _, e in g.iterrows():
+            nm = N(e['name']); bs = hist_birth.get(nm, set())
+            if len(bs) == 1: birth = next(iter(bs))
+            else: birth = "None"; nob += len(bs) == 0; amb += len(bs) > 1
+            hs.append(dict(no=int(e.umaban), key=nm + '|' + birth, age=int(e.age), sex=e.sex, birth=birth, w=float(e.sled_weight), jockey=e.jockey, finish=None, status='finished', starter=True, popularity=None))
+        ct, cv, craw = parse_class(g.race_name.iloc[0])
+        races.append(dict(rid=rid, date=day, name=g.race_name.iloc[0], ctype=ct, cval=cv, craw=craw, horses=hs, trifecta=[], tri_yen=[], pdf_verified=None, src='racecard', layer=g.layer.iloc[0]))
+    AL = sorted(ALL + races, key=lambda x: (x['date'], x['rid']))
+    fe = [r for r in P.build_features(AL) if r['date'] == day]; base, rel = FL.build(AL); cu = class_up_map(AL)
+    cols = [c for cand in FL.CANDS for c in FL.colnames(cand)]
+    prev = max(d for d in lastoff if d < day); L = lastoff[prev]; P0 = p0(day)
+    yh = (0.7770628077596384 + 0.48529863341640816 * L + 0.3223385080660951 * math.log1p(P0)) if P0 is not None else float(L)
+    info[day].update(no_birth_match=nob, ambiguous_birth=amb, prev_meeting=prev, L=L, P0_mm=P0, yhat=yh, provisional=(day == "2027-01-03"))
+    lay = {r['rid']: r['layer'] for r in races}
+    for r in fe:
+        if lay[r['rid']] != 'O_normal' or r['rtype'] != 'pure_O': continue
+        for x in r['rows']:
+            d = rel[(r['rid'], int(x['no']))]
+            for k, v in zip(cols, [v for cand in FL.CANDS for v in d[cand]]): x['f'][k] = v
+        u = [x['no'] for x in r['rows']]; sc = ((np.array([[x['f'][k] for k in FEATS_ELO] for x in r['rows']]) - mu) / sd) @ beta
+        c = np.array([cu[(r['rid'], no)] for no in u]); z = zin(c); w = wv(yh); fin = sc - 0.605 * w * z; bx = sorted(u[j] for j in plbox(fin)); rk = np.argsort(-fin).argsort() + 1
+        for j, no in enumerate(u):
+            out.append(dict(日付=day, レース=r['rid'], 馬=no, スコア=round(float(fin[j]), 6), 順位=int(rk[j]), BOXの3頭="-".join(map(str, bx)), O_H50基礎=round(float(sc[j]), 6), class_up=c[j],
+                            水分_前日帯yhat=round(yh, 4), 補正重み=w, 暫定=("1月2日の結果未反映・水分未確定の暫定" if day == "2027-01-03" else "")))
+J = pd.DataFrame(out); J.to_csv(f"{OUT}/age4flat_scores_20270102_20270103_provisional.csv", index=False, encoding="utf-8-sig")
+print(json.dumps(info, ensure_ascii=False, indent=1)); print(J.groupby("日付").レース.nunique().to_dict(), len(J))
+json.dump(info, open(f"{OUT}/jan_info.json", "w"), ensure_ascii=False, indent=1)
+`});
+const r=await shell({command:`cd ${W}; timeout 700 python3 s4_jan.py 2>&1 | tail -40`, block_until_ms:720000});
+console.log(r.stdout.slice(-5000), r.stderr?.slice(-1500));

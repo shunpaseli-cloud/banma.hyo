@@ -1,0 +1,18 @@
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd ${O}; wc -l stageB_features_v3mb.py stageB_patch_v4mb.py stageB_patch_v5mb.py; grep -n "to_pickle\\|read_pickle\\|read_csv\\|body_weight\\|prev_bw\\|2019\\|2022" stageB_features_v3mb.py | head -40; grep -n "to_pickle\\|read_pickle\\|jockey_count\\|body" stageB_patch_v4mb.py stageB_patch_v5mb.py | head -30; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import numpy as np, pandas as pd
+Z=np.load('s6_aligned.npz'); XE=Z['XE']; j=Z['j']
+F=pd.read_pickle('B_feat_v5mb.pkl'); A=pd.read_pickle('/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/A_horses.pkl')
+A['bw']=pd.to_numeric(A.body_weight,errors='coerce'); bw={(r,int(u)):v for r,u,v in zip(A.rid,A.umaban,A.bw)}
+PP=np.load('/home/workdir/banma-hyo/validations/retrain_prevweight_jockey_20261228/_wf_prev_jkhist.npz',allow_pickle=True)
+ok=j>=0; Fj=F.iloc[j[ok]]
+same=np.array([bw.get((r,int(u)),np.nan) for r,u in zip(Fj.rid,Fj.umaban)])
+e=XE[:,2]; m=Fj.body_weight.values
+def eq(a,b): k=np.isfinite(a)&np.isfinite(b); return round(float(np.mean(np.abs(a[k]-b[k])<1e-6)),4), int(k.sum())
+print('existing body vs same-day A_horses', eq(e,same)); print('mine body vs same-day', eq(m,same)); print('existing vs mine',eq(e,m))
+pd_=PP['design'][:,2]; mm=PP['model_of_row']>=0 if 'model_of_row' in PP.files else np.isfinite(pd_)
+print('PP keys',PP.files); print('prev-weight design vs mine (rows with design)', eq(pd_[mm], m[mm]), 'vs existing', eq(pd_[mm],e[mm]))
+jc=PP['design'][:,10]; print('PP jockey_count vs existing', eq(jc[mm],XE[mm,10]), 'vs mine', eq(jc[mm],Fj.jockey_count.values[mm]))
+E`,block_until_ms:120000});
+console.log(r.stdout.slice(-6000),r.stderr.slice(-800));

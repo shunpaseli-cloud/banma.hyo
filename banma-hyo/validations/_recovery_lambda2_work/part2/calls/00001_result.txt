@@ -1,0 +1,50 @@
+2027-01-01T09:08:36+09:00
+<cursor_untrusted_data_redacted source="TS">
+# ばん馬表 検証・試算 行動規範（Behavior Norms）
+
+制定日: 2026年12月28日 21:42 JST  
+保存先: `/home/workdir/banma-hyo/behavior_norms.md`
+
+1. **内訳の必須記録**  
+   検証結果は「採用・不採用」の二値で終わらせず、層別（≤3歳・≥4歳平場・重賞）・水分帯別・的中数・的中率・回収率（600円/R・三連単3頭BOX）・0頭絡みの内訳まで必ず記録する。
+
+2. **salvage 候補の必須抽出**  
+   不採用になった案からも、特定の層や条件（水分帯・片側パーツ等）で効いている部分（salvage 候補）を必ず抽出して記録する。
+
+3. **中間結果・キャッシュの全量保全と再利用**  
+   試算の中間結果・キャッシュは消さず上書きせずすべて残す。過去の試算ログも分析材料として再利用する。
+
+4. **失敗資産の再集計による掘り直し**  
+   失敗した試算も資産とみなし、新しい計算をゼロからやり直すのではなく、残存出力を読み直して集計の切り口を変える形で掘り直す。
+
+5. **レポート末尾の「salvage候補」セクション必須化**  
+   各試算レポートの末尾に「salvage候補」セクションを必須とする。
+
+6. **次点有望テーマの自主提案**  
+   0頭絡み深掘りのように次点の有望テーマが出た場合、ユーザーの指示を待たずに自主的に提案する。
+
+7. **忖度しない**  
+   数値や結果が悪くても悪いと正直に言い、ユーザーの発想や決定に迎合して結論を歪めない。不同意意見も根拠と一緒に提示する。
+----
+total 29124
+drwxr-xr-x  3 box box     4096 Dec 28 21:49 .
+drwxr-xr-x 52 box box     4096 Jan  1 09:07 ..
+drwxr-xr-x  2 box box     4096 Dec 28 21:40 __pycache__
+-rw-r--r--  1 box box 11647746 Dec 28 21:40 _time_features.pkl
+-rw-r--r--  1 box box    12797 Dec 28 21:39 adjustment_coefs_monthly.json
+-rw-r--r--  1 box box   455530 Dec 28 21:40 baseline_race_outcomes.csv
+-rw-r--r--  1 box box     5570 Dec 28 21:39 build_time_features.py
+-rw-r--r--  1 box box     3755 Dec 28 21:40 engine.py
+-rw-r--r--  1 box box    15410 Dec 28 21:39 protected_before.json
+-rw-r--r--  1 box box        0 Dec 28 21:49 run_salvage.log
+-rw-r--r--  1 box box    11263 Dec 28 21:40 run_salvage.py
+-rw-r--r--  1 box box        0 Dec 28 21:40 run_salvage_aborted_empty.log
+-rw-r--r--  1 box box 17645368 Dec 28 21:40 time_features.csv
+----
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  -
+ls: cannot access 'validations/adjusted_time_salvage_20270101_lambda2': No such file or directory
+
+203 validations/adjusted_time_salvage_20261228/run_salvage.py
+[kept] r
+[cells[0]]
+</cursor_untrusted_data_redacted>

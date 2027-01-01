@@ -1,0 +1,121 @@
+---
+pid: 806947
+cwd: "/workspace"
+command: "cd /workspace\nls banma_relative_weight_2024_2025 | head -50\nls banma_official_pdf_audit_2023_onward | grep obihiro\necho === deba caches\nfind /workspace /home/workdir -type d \\( -iname '*deba*' -o -iname '*racecard*' -o -iname '*shutsuba*' \\) -not -path '*/node_modules/*' 2>/dev/null | head -30\necho === html counts\nfor d in $(find /workspace /home/workdir -type d -iname '*deba*' -not -path '*/node_modules/*' 2>/dev/null); do echo $d $(find $d -type f | wc -l); done\necho === files with 減量/騎手\nrg -l \"減量/騎手\" /workspace /home/workdir -g '!node_modules' 2>/dev/null | sed 's#/[^/]*$##' | sort | uniq -c | sort -rn | head -30\n"
+status: succeeded
+started_at: 2026-12-31T22:30:24.625Z
+running_for_ms: 57718    
+---
+README_METHOD.md
+adjusted_group_effects.csv
+analysis_progress.txt
+analyze.py
+annual_coverage.csv
+annual_summary.csv
+bootstrap.csv
+cache
+cmh.csv
+coverage.json
+download_manifest.json
+download_progress.txt
+fetch_official_monthly.py
+hash_validation.json
+make_report.py
+normalize_official.py
+normalize_progress.txt
+obihiro_2024_01.json
+obihiro_2024_02.json
+obihiro_2024_03.json
+obihiro_2024_04.json
+obihiro_2024_05.json
+obihiro_2024_06.json
+obihiro_2024_07.json
+obihiro_2024_08.json
+obihiro_2024_09.json
+obihiro_2024_10.json
+obihiro_2024_11.json
+obihiro_2024_12.json
+obihiro_2025_01.json
+obihiro_2025_02.json
+obihiro_2025_03.json
+obihiro_2025_04.json
+obihiro_2025_05.json
+obihiro_2025_06.json
+obihiro_2025_07.json
+obihiro_2025_08.json
+obihiro_2025_09.json
+obihiro_2025_10.json
+obihiro_2025_11.json
+obihiro_2025_12.json
+official_horse_rows.csv
+official_race_audit.csv
+race_extremes.csv
+race_selection.csv
+report_progress.txt
+requirements.txt
+selected_horse_rows.csv
+summary.csv
+tests.csv
+obihiro_2026_11.json
+=== deba caches
+/workspace/banma-ghp-moisture-stage2-20261204/wt/racecards
+/workspace/banma_src_nov21_results/frontend/src/data/racecards
+/workspace/banma_src_nov21_results/frontend/public/racecards
+/workspace/banma_src_recent_form/frontend/src/data/racecards
+/workspace/banma_src_recent_form/frontend/public/racecards
+/workspace/banma_racecards_20261114_15
+/workspace/banma_pred_20261204/verify/copy_2026-11-30/frontend/src/data/racecards
+/workspace/banma_pred_20261204/verify/copy_2026-11-28/frontend/src/data/racecards
+/workspace/banma_pred_20261204/verify/copy_2026-11-29/frontend/src/data/racecards
+/workspace/banma_pred_20261204/pristine/frontend/src/data/racecards
+/workspace/banma_pred_20261204/pristine/frontend/public/racecards
+/workspace/banma_src_oldprod_1204/frontend/src/data/racecards
+/workspace/banma_src_oldprod_1204/frontend/public/racecards
+/workspace/banma_pred_20261115_16/worktree/frontend/src/data/racecards
+/workspace/banma_pred_20261115_16/worktree/frontend/public/racecards
+/workspace/banma_pred_20261115_16/racecard_1116
+/workspace/banma_src_nov16_results/frontend/src/data/racecards
+/workspace/banma_src_nov16_results/frontend/public/racecards
+/workspace/banma_results_20261228_publish/repo/frontend/dist/racecards
+/workspace/banma_results_20261228_publish/repo/frontend/src/data/racecards
+/workspace/banma_results_20261228_publish/repo/frontend/public/racecards
+/workspace/banma_results_20261228_publish/ghp/racecards
+/workspace/banma-moisture-run-20261204/ghp/racecards
+/workspace/banma_shadow_diff_20261214/work/y_ctl/frontend/src/data/racecards
+/workspace/banma_shadow_diff_20261214/work/y_ctl/frontend/public/racecards
+/workspace/banma_shadow_diff_20261214/work/y_shd/frontend/src/data/racecards
+/workspace/banma_shadow_diff_20261214/work/y_shd/frontend/public/racecards
+/workspace/banma_shadow_diff_20261214/work/prod_e671225/frontend/src/data/racecards
+/workspace/banma_shadow_diff_20261214/work/prod_e671225/frontend/public/racecards
+/workspace/banma_src_nov28_pred/frontend/src/data/racecards
+=== html counts
+=== files with 減量/騎手
+    228 /home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/nar_html/cards
+     25 /workspace/banma_racecards_20261114_15/raw
+     24 /workspace/banma_pred_20261121_23/raw/official
+     24 /workspace/banma_pred_20261115_16_v2/raw/official
+     24 /home/workdir/banma-hyo/validations/pred_20261228_draft/raw/nar
+     24 /home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/nar_html/live
+     24 /home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/nar_html
+     12 /workspace/banma_update_20261212_14/d14/raw/nar
+     12 /workspace/banma_update_20261212_14/d13/raw/nar
+     12 /workspace/banma_update_20261212_14/d12/raw/nar
+     12 /workspace/banma_pred_20261206/raw/nar
+     12 /workspace/banma_pred_20261205/raw/nar
+     12 /workspace/banma_pred_20261204/raw/nar
+     12 /workspace/banma_pred_20261130/raw/nar
+     12 /workspace/banma_pred_20261129/raw/nar
+     12 /workspace/banma_pred_20261128_recheck/raw/nar
+     12 /workspace/banma_pred_20261128/raw/nar
+     12 /workspace/banma_pred_20261123/raw/nar
+     12 /workspace/banma_pred_20261115_16/racecard_1116/raw
+     12 /home/workdir/banma-hyo/validations/pipeline_deploy_20261228/day_weights/html
+      1 /workspace/banma_stamina_data_survey_20261214/samples
+      1 /workspace/banma_scratch_20261206/raw
+      1 /workspace/banma_cushion/raw
+
+---
+exit_code: 0
+elapsed_ms: 57718
+ended_at: 2026-12-31T22:31:22.342Z
+---

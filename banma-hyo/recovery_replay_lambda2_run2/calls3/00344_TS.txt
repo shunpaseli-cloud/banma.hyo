@@ -1,0 +1,4 @@
+import { writeFile, shell } from "bot/box";
+await writeFile({path:O+"/s8b_graded.py",contents:py.replace("box_str=G['box_str']; F=G['F']","box_str=G['box_str']; F=G['G']['F']")});
+const r=await shell({command:`cd ${O}; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s8b_graded.py 2>&1 | grep -v Warning | tail -25`,block_until_ms:780000});
+console.log(r.stdout.slice(-5000),r.stderr.slice(-1500));

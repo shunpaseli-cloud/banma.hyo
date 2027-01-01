@@ -1,0 +1,99 @@
+2027-01-01T13:54:40+09:00
+<cursor_untrusted_data_redacted source="TS">
+README_shadow.md
+__pycache__
+baseline_reproduction.csv
+bootstrap_meeting_day.csv
+check_zscale.py
+common.py
+eval_once.py
+forward_eval.lock
+forward_horse_scores.csv.gz
+forward_race_level.csv.gz
+forward_summary.csv
+frozen_rule.json
+leak_and_reference.py
+leak_check.csv
+posthoc_grid_forward_reference.csv
+preregistration.md
+protected_after.sha256
+protected_after_shadow.sha256
+protected_before.sha256
+report.md
+select_freeze.py
+selection_grid_2023.csv
+selftest_shadow.csv
+selftest_shadow.py
+shadow_out
+shadow_rule.py
+source_selections_H2.csv
+# shadow_rule.py（H2 減点のみ 固定ルールの影の記録）
+
+作成: 1月1日 13:40 JST ごろ（Grok Bot）。本番の仕組みには組み込んでいない。
+
+## 使い方
+
+```
+cd /home/workdir/banma-hyo/validations/h2_penalty_frozen_20270101_grokbot/
+python3 shadow_rule.py 2027-01-02                  # 強さ0.5（固定ルール、既定）
+python3 shadow_rule.py 2027-01-02 --strength 0.25  # 強さ0.25（事後参考の別シャドー）
+python3 shadow_rule.py 2027-01-02 --strength 0     # 補正なし＝本番BOXの再現確認
+python3 shadow_rule.py 2027-01-02 --prod-dir <本番保存フォルダ>   # 入力の場所を明示
+python3 shadow_rule.py 2027-01-02 --out <親フォルダ>              # 出力先を明示（このフォルダの外はこのときだけ可）
+```
+
+- lam=100 と係数（2023年で学習）は `frozen_rule.json` から読むだけで、変えない。強さは 0.5 / 0.25 / 0 だけ選べる。
+- 入力（読み取りだけ）: 本番予想の保存一式 `horses.csv`・`races.csv`・`rows.json`・`manifest.json`。`--prod-dir` を省略すると次の順に探す: `shadow_records/prod/<YYYYMMDD>` → `shadow_records/prod_backfill_20261228_30/days/<YYYYMMDD>/prod` → `shadow_records/_dryrun/prod/<YYYYMMDD>` → `shadow_records/_dryrun/live_test_20270101/prod/<YYYYMMDD>`。見つからなければ `status: missing_input` を出して終了コード2で止まる。
+- 2019〜2021年走歴: `data_dig_lambda2/outputs/a_history_2019_2022_v2.csv` の2022年より前の行だけ。馬名で引き、同名が複数なら「生年＝開催年−年齢」で絞る。12月28日以降のレース結果は使わないので、結果を読む手順はない。
+- 補正を当てるスコアは、本番がBOXを決めているスコア: ≥4歳平場（age4_elo）は `age4_elo_box.scores[].u` を PL で3頭、重賞（graded5_card_combined）は `graded_box.scores[].combined` の上位3頭（メムロボ強制あり）、それ以外（y_signals）は `predictions[].score` の上位3頭。
+- 出力: 既定は `shadow_out/<YYYYMMDD>/s<強さ>/` に `boxes.csv`・`boxes.json`（入力ファイルのsha256、frozen_rule のsha256、生成時刻つき）・`horses.csv`（馬ごとの補正）。既にファイルがあるフォルダには書かない（上書きしない）。`shadow_records/`、本番、gh-pages を含む出力先は `--out` で指定しても拒否する。
+- `boxes.csv` の `reproduced_at_s0` が1なら、補正0で本番BOXを再現できたレース。0のレースは参考値として扱う。
+- 部品の確認は `selftest_shadow.py`（2026年の16,443頭で、馬名で引いたH2特徴と補正値が eval_once.py の値と全件一致）。
+
+## テスト（1月1日）
+
+| 日付 | 入力 | R | 補正0で本番BOX再現 | 減点がついたR | BOXが変わったR（強さ0.5） | 同（強さ0.25） |
+|---|---|---:|---:|---:|---|---|
+| 12月28日 | prod_backfill（dryrun） | 12 | 12 | 4 | 1（11R 2-3-4→2-4-8） | 0 |
+| 12月29日 | prod_backfill（dryrun） | 12 | 12 | 3 | 1（9R 2-6-9→6-7-9） | 1（同じ） |
+| 12月30日 | prod_backfill（dryrun） | 12 | 12 | 3 | 2（8R 2-6-7→2-5-6、10R 3-6-7→6-7-8） | 2（同じ） |
+| 1月2日 | _dryrun/live_test_20270101（live、1月1日 9:53 JST保存） | 12 | 12 | 3 | 1（8R 重賞 4-5-6→3-4-5、メムロボ5番は残る） | 0 |
+
+## 注意
+
+- 係数は研究用の基準スコア（H_prev_all3）のレース内zで学習した。本番アプリのスコア（age4_elo の u、graded の combined、y_signals の score）はそれと同じではないので、補正の効き方は前向き検証と完全には同じにならない。
+- 2019〜2021年走歴を持つ馬は1日115〜117頭中12〜22頭だけで、補正がつくのは主に≥4歳平場。
+- 1月2日の入力は live_test の保存（1月1日 9:53 JST）で、1月2日朝の正式な保存ではない。
+1:# H2 減点のみ 固定ルールの前向き再評価（1月1日、Grok Bot）
+5:元検証: `history2019_ability_test_20270101/`（H2 減点のみ：拡大型365的中・98.69%、移動窓363的中・99.98%）
+38:元検証の選択との比較（`source_selections_H2.csv`）: 学習期間が同じ2023年の拡大型2024年前半は lam=1・強さ0.25（全体の補正で選んだもの）。その後の拡大型は lam=100・強さ0.1（4半期）と lam=10・0.1。移動窓は強さ0〜0.5 で半期ごとにばらばら。今回の lam=100・強さ0.5 は、元検証のどの半期より強い補正。
+71:- 2019〜2021年走歴の最終日付は2021年12月30日。基準レースは2023年1月2日から。各馬のH2特徴は全期間で1つの値しか取らない（レース後の情報で更新されていない）。
+73:- 使ったのは本番スコアとH2の3特徴（＋欠損フラグ）だけ。オッズ、人気、当日馬体重、当日の公式水分は特徴に使っていない（公式水分は参考の集計区分だけ）。
+88:`preregistration.md`、`common.py`、`select_freeze.py`、`frozen_rule.json`、`selection_grid_2023.csv`、`baseline_reproduction.csv`、`eval_once.py`、`forward_eval.lock`、`forward_summary.csv`、`forward_race_level.csv.gz`、`forward_horse_scores.csv.gz`、`bootstrap_meeting_day.csv`、`leak_and_reference.py`、`leak_check.csv`、`source_selections_H2.csv`、`posthoc_grid_forward_reference.csv`
+94:1. **H2 減点のみ 固定 lam100・強さ0.5（本評価）。** 360的中（−2）・98.67%（+2.08pt）、上位3R除外87.38%（+2.08pt）、0頭絡み535（+3）。ブートストラップの回収率差は −0.82〜+5.36pt。事前登録どおりの一発評価なので、salvageの中で一番信頼できる数字。
+       競走年月日                 レース名 競走種類名称          条件
+10  20190101        ニューイヤーカップＡ１混合     特別  混合　4歳以上 規定
+20  20190102  第４１回 帯広記念４歳以上オープン別定     重賞  混合　4歳以上 別定
+32  20190103     第１２回 天馬賞５歳オープン定量     重賞  混合　5歳以上 定量
+43  20190104             新雪特別Ａ２－１     特別  混合　4歳以上 規定
+54  20190105       ばんえい十勝金杯オープン混合    準重賞  混合　4歳以上 規定
+       競走年月日                レース名 競走種類名称          条件
+10  20210301           うお座特別Ｂ１－１     特別  混合　4歳以上 規定
+21  20210306  第２回とかちえぞまつ特別オープン－１     特別  混合　4歳以上 規定
+32  20210307          弥生特別Ａ２－１混合     特別  混合　4歳以上 規定
+44  20210308    アクアマリン特別オープン－２混合     特別  混合　4歳以上 規定
+56  20210312        花月特別Ｂ１－１・２決勝     特別  混合　4歳以上 規定
+       競走年月日                  レース名 競走種類名称          条件
+9   20220305            弥生特別オープン－２     特別  混合　4歳以上 規定
+21  20220306  第１２回スピードスター賞４歳以上選抜定量    準重賞  混合　4歳以上 定量
+33  20220307               うお座特別Ａ１     特別  混合　4歳以上 規定
+44  20220312      第２回とかちえぞまつ特別オープン     特別  混合　4歳以上 規定
+56  20220313   第４３回 ポプラ賞４・５歳オープン別定     重賞  混合　4歳以上 別定
+Counter({'普通': 367, '特別': 35, '重賞': 8, '準重賞': 3})
+calendar_2022_01.html
+calendar_2022_02.html
+calendar_2022_03.html
+70
+[kept] r
+[cells[27]]
+</cursor_untrusted_data_redacted>

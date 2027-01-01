@@ -1,0 +1,165 @@
+2027-01-01T13:53:39+09:00
+<cursor_untrusted_data_redacted source="TS">
+for x in clean['races']:
+    if x['status'] != 'final': continue
+    rid = f"{x['date'].replace('-', '')}-R{x['race_no']:02d}"
+    RNAME[rid] = x['metadata'].get('race_name_official')
+    FULL[rid] = [dict(name=h['name'], finish=h.get('finish') if h.get('status') == 'finished' else None,
+                      sled_weight=h.get('sled_weight_kg'), body_weight=h.get('body_weight_kg'), jockey=h.get('jockey'),
+                      starter=bool(h.get('actual_starter'))) for h in x['horses']]
+ver = json.load(open(f'{DATA}/verified_results.json'))['races']
+card_by_id = {}
+for f in sorted(glob.glob(f'{DATA}/racecards/racecard_*.json')):
+    for r in json.load(open(f))['races']:
+        card_by_id[r['race_id']] = r
+for r in cards:
+    card_by_id.setdefault(r['race_id'], r)
+for r in json.load(open(f'{V}/pred_20261228_draft/repro/races_20261221.json')):
+    card_by_id.setdefault(r['race_id'], r)
+PDFP = {}
+for f in sorted(glob.glob('/workspace/banma_shadow/data/pdf_cache/*parsed*.json')):
+    for rid, rows in json.load(open(f))['races'].items():
+        PDFP[rid] = {int(e['umaban']): e for e in rows}
+for rid, v in ver.items():
+    if rid in FULL: continue
+    rc = card_by_id.get(rid)
+    RNAME[rid] = v.get('race_name') or (rc or {}).get('race_name') or (rc or {}).get('name')
+    ent = {int(e['umaban']): e for e in (rc or {}).get('entries', [])}
+    rows = []
+    for f in v['finishes']:
+        u = int(f['umaban'])
+        if f.get('status') in ('cancelled', 'withdrawn', 'excluded', 'canceled'): continue
+        p = PDFP.get(rid, {}).get(u, {})
+        e = ent.get(u, {})
+        rows.append(dict(name=f['name'], finish=f.get('finish') if f.get('status') == 'finished' else None,
+                         sled_weight=p.get('sled_weight', e.get('sled_weight')), body_weight=p.get('body_weight'),
+                         jockey=e.get('jockey'), starter=True))
+    FULL[rid] = rows
+
+def build_hist_index(results, jkmap):
+    idx = {}
+    for rid, rows in results.items():
+        n = len(rows)
+        for r in rows:
+            if not r.get('name'): continue
+            jk = jkmap.get(f"{rid}|{r['name']}") if jkmap is not None else r.get('jockey')
+            idx.setdefault(r['name'], []).append(dict(rid=rid, finish=r.get('finish'), field=n, jk=jk or None,
+                                                     sled_weight=r.get('sled_weight'), body_weight=r.get('body_weight')))
+    for k in idx: idx[k].sort(key=lambda q: q['rid'], reverse=True)
+    return idx
+
+def prior_finishes(idx, name, rid):
+    return [q for q in idx.get(name, []) if q['rid'] < rid and isnum(q['finish']) and q['finish'] >= 1 and q['field'] >= 1]
+def prev_finish(idx, name, rid):
+    for q in idx.get(name, []):
+        if q['rid'] < rid: return q
+    return None
+def N(v):
+    if v is None or v == '': return np.nan
+    try:
+        f = float(v); return f
+    except Exception: return np.nan
+def win_streak(flags):
+    s = 0
+    for f in reversed(flags):
+        if f: s += 1
+        else: break
+    return s
+def win_rate(flags, last):
+    a = flags[-last:] if last else flags
+    if not a: return np.nan
+    return sum(1 for f in a if f) / len(a)
+
+def compute(entries_df, variant):
+    mode = 'prod' if variant == 'prod' else 'archive'
+    if variant in ('prod', 'archive'):
+        idx = build_hist_index(RP, JK_prod)
+        def jcount(jk, rid):
+            if not jk: return 0
+            return sum(1 for r in cards if r.get('race_id') and r['race_id'] < rid for e in (r.get('entries') or []) if e.get('jockey') == jk)
+        def jwins(jk, rid):
+            if not jk: return []
+            out = []
+            for r in cards:
+                if not r.get('race_id') or r['race_id'] >= rid: continue
+                for e in r.get('entries') or []:
+                    if e.get('jockey') == jk and isinstance(e.get('finish'), int) and not isinstance(e.get('finish'), bool):
+                        out.append(e['finish'] == 1)
+            return out
+        jk_of = lambda rid, name, row: JK_prod.get(f'{rid}|{name}')
+    else:
+        idx = build_hist_index(FULL, None)
+        from bisect import bisect_left
+        byj = {}
+        for rid in sorted(FULL):
+            for r in FULL[rid]:
+                if r.get('starter') and r.get('jockey'):
+                    byj.setdefault(r['jockey'], []).append((rid, r.get('finish')))
+        keys = {jk: [q[0] for q in L] for jk, L in byj.items()}
+        def jcount(jk, rid):
+            if not jk: return 0
+            return bisect_left(keys.get(jk, []), rid)
+        def jwins(jk, rid):
+            if not jk: return []
+            return [fin == 1 for r0, fin in byj.get(jk, []) if r0 < rid and isnum(fin) and float(fin).is_integer()]
+        jk_of = lambda rid, name, row: row.jockey if isinstance(row.jockey, str) else None
+    rows_out = []
+    for rid, g in entries_df.groupby('race_id', sort=True):
+        n = len(g)
+        date = date_of(rid)
+        mo = feature_moist(date, mode)
+        nm = nameOf.get(rid) or RNAME.get(rid) or g.race_name.iloc[0]
+        gflag = is_grade(rid, nm)
+        for row in g.itertuples():
+            pf = prior_finishes(idx, row.horse, rid)
+            hist = []
+            for q in reversed(pf):
+                y = fin_score(q['finish'], q['field'])
+                mhq = feature_moist(date_of(q['rid']), mode)
+                sl = q['sled_weight']
+                hist.append(dict(y=y, jk=q['jk'], mb=moist_bucket(mhq), sl=None if sl is None or sl == '' or (isinstance(sl, float) and math.isnan(sl)) else float(sl)))
+            bw = row.body_weight
+            if not isnum(bw):
+                p = prev_finish(idx, row.horse, rid)
+                bw = p['body_weight'] if p else None
+            jk = jk_of(rid, row.horse, row)
+            ys = [q['y'] for q in hist]
+            mean = lambda a: sum(a) / len(a) if a else np.nan
+            l5 = ys[-5:]; m5 = mean(l5)
+            sj = [q['y'] for q in hist if jk and q['jk'] == jk]
+            mbk = moist_bucket(mo)
+            sm = [q['y'] for q in hist if q['mb'] == mbk]
+            sls = [q['sl'] for q in hist[-3:] if q['sl']]
+            sl = N(row.sled); bwv = N(bw)
+            has = (not np.isnan(sl)) and sl and len(sls) > 0
+            hw = [y == 1 for y in ys]
+            jw = jwins(jk, rid)
+            hr = win_rate(hw, 10); jr = win_rate(jw, 100)
+            x = [mo, sl, bwv, N(row.age), 1 if row.sex == '牡' else 0, 1 if row.sex == 'セ' else 0,
+                 n, int(rid.split('-R')[1]), N(row.gate), N(row.umaban), jcount(jk, rid), len(hist), mean(ys) if hist else 0.5,
+                 mo * bwv, mo * sl, bwv * sl,
+                 math.sqrt(mean([(v - m5) ** 2 for v in l5])) if len(l5) >= 2 else np.nan, m5 if l5 else np.nan,
+                 len(sj), mean(sj) if sj else np.nan, len(sm), mean(sm) if sm else np.nan,
+                 sl - sls[-1] if has else np.nan, sl - mean(sls) if has else np.nan,
+                 win_streak(hw), hr, win_streak(jw), jr, gflag]
+            rows_out.append([rid, int(row.umaban)] + [float(v) for v in x] + [bwv, jk or ''])
+    return pd.DataFrame(rows_out, columns=['race_id', 'umaban'] + FEATS + ['bw_used', 'jk_used'])
+
+def load_entries():
+    rep = pd.read_csv(f'{V}/jockey_penalty_prod_20261227/replay_horse_scores.csv', encoding='utf-8-sig')
+    H = pd.read_csv(f'{V}/zero_hit_deep_dive_20261227/_horse_level.csv', usecols=['race_id', 'umaban', 'gate', 'age', 'sex', 'sled', 'status', 'body_weight'])
+    d = rep.merge(H, on=['race_id', 'umaban'], how='left')
+    rn = {rid: x.get('race_name') for rid, x in saved.items()}
+    d['race_name'] = [rn.get(r) or RNAME.get(r) for r in d.race_id]
+    return d
+
+if __name__ == '__main__':
+    d = load_entries()
+    print('entries', len(d), 'races', d.race_id.nunique())
+    for variant in sys.argv[1:] or ['prod', 'archive', 'full']:
+        F = compute(d, variant)
+        F.to_pickle(f'{OUT}/_features29_{variant}.pkl')
+        print(variant, F.shape, 'est_moist unique', sorted(F.est_moist.unique())[:15])
+[kept] r
+[cells[18]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,19 @@
+---
+pid: 1085794
+cwd: "/workspace/banma_gate_review"
+command: "cd /workspace/banma_gate_review && cat > scripts/walkforward_moisture.py <<'EOF'\n\"\"\"Walk-forward 29-feature Lambda (port of anauma/chaos_lambda/lambda_walkforward.py) with moisture input scenarios.\nModels are fitted ONLY on days < target, training rows use official measured moisture (xa, rain subset by ma>=1.8).\nTarget-day rows are scored with scenario input x (xl lag / xf formula / xa actual) and the rain/normal switch by scenario moisture.\"\"\"\nimport json,numpy as np,pandas as pd\nO='/workspace/banma_gate_review'\nD=json.load(open(f'{O}/inputs/moisture_scenario_rows.json'));R=D['rows'];LAM=D['lambda'];RAIN=1.8;K=0.05;WARM=10\narr=lambda k:np.array([[np.nan if v is None else v for v in r[k]] for r in R])\nXA,XL,XF=arr('xa'),arr('xl'),arr('xf');Y=np.array([np.nan if r['y'] is None else r['y'] for r in R])\ndays=sorted({r['d'] for r in R});di={d:i for i,d in enumerate(days)};DN=np.array([di[r['d']] for r in R])\nMA=np.array([r['ma'] for r in R]);ML=np.array([r['ml'] for r in R]);MF=np.array([r['mf'] for r in R])\ndef wfit(Xa,ya,w,lam=1.):\n ok=~np.isnan(ya);Xa,ya,w=Xa[ok],ya[ok],w[ok]\n mu=np.array([np.nanmean(c) if np.isfinite(c).any() else 0. for c in Xa.T]);Xf=np.where(np.isnan(Xa),mu,Xa)\n sd=np.sqrt(((Xf-mu)**2).mean(0))+1e-9;Z=np.hstack([np.ones((len(Xf),1)),(Xf-mu)/sd])\n A=(Z*w[:,None]).T@Z;A[np.arange(1,A.shape[0]),np.arange(1,A.shape[0])]+=lam;b=np.linalg.solve(A,(Z*w[:,None]).T@ya)\n return mu,sd,b\ndef apply(m,Xa):mu,sd,b=m;Xf=np.where(np.isnan(Xa),mu,Xa);return b[0]+((Xf-mu)/np.maximum(sd,1e-9))@b[1:]\nSC={'lag':(XL,ML),'formula':(XF,MF),'actual':(XA,MA)}\nscore={s:np.full(len(R),np.nan) for s in SC};model={s:np.array(['']*len(R),dtype=object) for s in SC}\nrain_keep=MA>=RAIN;kd=set();maxtrain=[]\nfor i,d in enumerate(days):\n  cur=DN==i;past=DN<i\n  if i>=WARM:\n    w=LAM**(i-1-DN[past]);mn=wfit(XA[past],Y[past],w);maxtrain.append((d,days[DN[past].max()]))\n    mr=None\n    if len(kd)>=WARM:\n      pr=past&rain_keep;wr=LAM**(i-1-DN[pr]);mr=wfit(XA[pr],Y[pr],wr)\n    for s,(X,M) in SC.items():\n      score[s][cur]=apply(mn,X[cur]);model[s][cur]='normal'\n      if mr is not None:\n        rc=cur&(M>=RAIN);score[s][rc]=apply(mr,X[rc]);model[s][rc]='rain'\n  kd|={d} if rain_keep[cur].any() else set()\nassert all(t<d for d,t in maxtrain)\nout={}\nbase=pd.DataFrame(dict(rid=[r['rid'] for r in R],date=[r['d'] for r in R],u=[r['u'] for r in R],mem=[r['mem'] for r in R],hs=[r['hs'] for r in R],\n    pf_l=XL[:,12],pf_a=XA[:,12],ma=MA,ml=ML,mf=MF))\nfor s in SC:\n  df=base.copy();df['raw']=score[s];df['model']=model[s]\n  df['adj']=np.maximum(df.raw,.001)-np.where(df.mem==1,0,K*np.minimum(df.hs,3))\n  res={}\n  for rid,g in df.groupby('rid',sort=True):\n    if g.raw.isna().any():continue\n    g=g.sort_values(['adj','u'],ascending=[False,True],kind='stable')\n    if g.mem.any():g=pd.concat([g[g.mem==1],g[g.mem==0]])\n    res[rid]=dict(box=[int(v) for v in g.u.values[:3]],model=g.model.iloc[0],axis_pf=float(g.pf_a.iloc[0]),m=float({'lag':g.ml,'formula':g.mf,'actual':g.ma}[s].iloc[0]),\n                  ma=float(g.ma.iloc[0]),mem=int(g.mem.any()),n=len(g))\n  out[s]=res\njson.dump(out,open(f'{O}/inputs/moisture_scenario_boxes.json','w'))\nprint({s:len(v) for s,v in out.items()})\nEOF\ntime python3 scripts/walkforward_moisture.py"
+status: succeeded
+started_at: 2026-11-16T06:37:22.186Z
+running_for_ms: 50623    
+---
+{'lag': 8366, 'formula': 8366, 'actual': 8366}
+
+real	0m50.596s
+user	4m24.896s
+sys	0m7.798s
+
+---
+exit_code: 0
+elapsed_ms: 50623
+ended_at: 2026-11-16T06:38:12.809Z
+---

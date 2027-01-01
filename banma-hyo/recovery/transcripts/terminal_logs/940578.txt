@@ -1,0 +1,82 @@
+---
+pid: 187509
+cwd: "/workspace/banma-confidence-dates"
+command: "rg -n 'predict\\(|buildRaceRecommendation|loadForecast|TrioPayout|forecastReady' frontend/src --glob '!data/**' --glob '!*.json' && python3 -m py_compile frontend/scripts/materialize_confidence_results.py && cd frontend && npm test && npm run build -- --base=/banma.hyo/ --manifest && node tests/measure-ui.mjs dist /workspace/banma-shared-snapshot-size.json"
+title: "Audit that primary routes have no independent prediction path, then run complete regression/build/size validation"
+status: failed   
+started_at: 2026-11-07T21:39:11.141Z
+running_for_ms: 8541     
+---
+frontend/src/feedback.js:74:export function predict(race, save = false) {
+frontend/src/moisture.js:30:export async function loadForecast() {
+frontend/src/calculateSnapshot.js:3:import {buildRaceRecommendation} from './selectionReason.js'
+frontend/src/calculateSnapshot.js:12:  const predictions=predict(race,false),rec=buildRaceRecommendation(race,predictions),[a,b,c]=rec.selection_meta.top3.map(h=>h.umaban)
+frontend/src/selectionReason.js:128:export function buildRaceRecommendation(race, preds, r = rules) {
+frontend/src/forecastReady.js:2:export function forecastReady() {
+frontend/src/forecastReady.js:5:  ready ||= import('./moisture.js').then(({loadForecast})=>Promise.race([
+frontend/src/forecastReady.js:6:    loadForecast(),new Promise(resolve=>setTimeout(resolve,4000)),
+frontend/src/trioPayout.jsx:8:import { buildRaceRecommendation } from './selectionReason.js'
+frontend/src/trioPayout.jsx:37:export function TrioPayout({ race, preds, rec: suppliedRec, showReason = true }) {
+frontend/src/trioPayout.jsx:40:  const rec = suppliedRec || buildRaceRecommendation(race, preds || [])
+
+> banma-hyo-frontend@0.1.0 test
+> node tests/confidence-date.mjs && node tests/race-results.mjs && node tests/confidence-results.mjs && node tests/official-finishes.mjs && node tests/readable-ui.mjs && node tests/shared-snapshot.mjs && python3 -m unittest discover -s tests -p test_moisture_log.py
+
+PASS: 8 available dates plus empty date; 9 recommendations, date isolation, confidence order, shared date picker and URL date.
+PASS: 24R official results/payout consistency; unknown states remain unavailable; saved BOX settlement; missing/refunds/cancelled/partial; no training writes.
+REFERENCE snapshot settlement (not actual purchases or proven pre-race): {"recommended":8,"hit":0,"miss":8,"unavailable":0,"stake":4800,"return":0,"learningHorses":230}
+PASS: common current recommendation version, exact metadata/tickets, postrace-only reference, unknown future returns, bytewise legacy archive and independent old prestart 7R/0 hits.
+PASS official finishes: both target component markups, unchanged data, shared classes, scoped wrapping CSS and responsive clamp calculations (not browser-computed styles).
+[{"width":320,"baselinePx":13.6,"rankPx":24,"numberPx":20,"namePx":18.4},{"width":375,"baselinePx":13.6,"rankPx":25.1,"numberPx":20,"namePx":18.95},{"width":880,"baselinePx":13.6,"rankPx":32,"numberPx":24,"namePx":22}]
+PASS readable UI: 15 frozen comments, no numeric rationale, confidence/6 tickets/payouts retained, lazy disclosure open/close, top3/all finishes, post-start/pending separation, single result section, route/date preservation, unchanged model.
+PASS shared snapshot: all36 exact CLI replay; normal/confidence/results/detail same version/top3/score/confidence/6 tickets; Nov8 R4 4-10-8/.744; one concurrent calculation; stable load order; latest-input refresh; immutable history; stale/version mismatch/missing weather; strict prestart boundary; no auto learning.
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.057s
+
+OK
+
+> banma-hyo-frontend@0.1.0 build
+> vite build --base=/banma.hyo/ --manifest
+
+vite v5.4.21 building for production...
+transforming...
+✓ 88 modules transformed.
+rendering chunks...
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) /workspace/banma-confidence-dates/frontend/src/data/races_from_pdf.json is dynamically imported by /workspace/banma-confidence-dates/frontend/src/predictionSnapshot.js but also statically imported by /workspace/banma-confidence-dates/frontend/src/dataSource.js, dynamic import will not move module into another chunk.
+
+computing gzip size...
+dist/index.html                                 0.38 kB │ gzip:   0.29 kB
+dist/.vite/manifest.json                        2.48 kB │ gzip:   0.49 kB
+dist/assets/index-DPQ5Wd_F.css                  7.27 kB │ gzip:   2.16 kB
+dist/assets/ConfidenceRank-9EzcAz8I.js          1.00 kB │ gzip:   0.70 kB
+dist/assets/RaceLearning-CRRqueCk.js            1.32 kB │ gzip:   0.91 kB
+dist/assets/ConfidenceResults-CJEpXMco.js       2.08 kB │ gzip:   1.30 kB
+dist/assets/RaceList-5GbtAXsb.js                3.56 kB │ gzip:   1.88 kB
+dist/assets/RaceListTools-COL37Yu_.js           6.32 kB │ gzip:   3.63 kB
+dist/assets/calculateSnapshot-DN7ozowj.js      12.80 kB │ gzip:   5.15 kB
+dist/assets/RecommendationCard-CB55QZcn.js     51.90 kB │ gzip:  12.63 kB
+dist/assets/index-m6vGr4ki.js                 811.10 kB │ gzip: 136.60 kB
+dist/assets/feedback-Bn-ia5zM.js            1,433.09 kB │ gzip: 273.29 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.68s
+file:///workspace/banma-confidence-dates/frontend/tests/measure-ui.mjs:35
+   const visit=key=>{if(included.has(key))return;included.add(key);for(const dep of manifest[key].imports||[])visit(dep)}
+                                                                                                  ^
+
+TypeError: Cannot read properties of undefined (reading 'imports')
+    at visit (file:///workspace/banma-confidence-dates/frontend/tests/measure-ui.mjs:35:99)
+    at file:///workspace/banma-confidence-dates/frontend/tests/measure-ui.mjs:36:39
+
+Node.js v24.22.1
+
+---
+exit_code: 1
+elapsed_ms: 8541
+ended_at: 2026-11-07T21:39:19.682Z
+---

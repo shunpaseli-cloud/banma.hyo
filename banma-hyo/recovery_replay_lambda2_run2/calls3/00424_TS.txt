@@ -1,0 +1,6 @@
+import { writeFile, shell } from "bot/box";
+const code2=code.replace("box='-'.join(map(str,sorted(bb))))))\")","box='-'.join(map(str,sorted(bb)))))\")");
+console.log(code2!==code);
+await writeFile({path:N+"/ydecay_evaluate.py",contents:code2});
+const r=await shell({command:`cd ${N}; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 ydecay_evaluate.py 2>&1 | grep -v Warn | tail -30`,block_until_ms:780000});
+console.log(r.stdout.slice(-6000));

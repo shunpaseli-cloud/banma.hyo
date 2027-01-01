@@ -1,0 +1,31 @@
+---
+pid: 171943
+cwd: "/workspace/banma-confidence-dates"
+command: "git -c user.name='Grok Bot' -c user.email='bot@users.noreply.github.com' commit -m \"Simplify recommendation UI and defer prediction-only bundles\" && git push -u origin feat/readable-light-ui"
+title: "Create the UI commit with existing bot attribution and push its branch once"
+status: succeeded
+started_at: 2026-11-07T21:10:11.139Z
+running_for_ms: 1285     
+---
+[feat/readable-light-ui 5596ad4] Simplify recommendation UI and defer prediction-only bundles
+ 24 files changed, 476 insertions(+), 431 deletions(-)
+ create mode 100644 frontend/src/components/Disclosure.jsx
+ create mode 100644 frontend/src/components/RecommendationCard.jsx
+ create mode 100644 frontend/src/components/SelectionComment.jsx
+ create mode 100644 frontend/src/forecastReady.js
+ create mode 100644 frontend/tests/measure-ui.mjs
+ create mode 100644 frontend/tests/readable-ui.mjs
+ create mode 100644 frontend/tests/render-resolved.mjs
+remote: 
+remote: Create a pull request for 'feat/readable-light-ui' on GitHub by visiting:        
+remote:      https://github.com/shunpaseli-cloud/banma.hyo/pull/new/feat/readable-light-ui        
+remote: 
+To https://github.com/shunpaseli-cloud/banma.hyo.git
+ * [new branch]      feat/readable-light-ui -> feat/readable-light-ui
+branch 'feat/readable-light-ui' set up to track 'origin/feat/readable-light-ui'.
+
+---
+exit_code: 0
+elapsed_ms: 1285
+ended_at: 2026-11-07T21:10:12.424Z
+---

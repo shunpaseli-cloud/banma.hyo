@@ -1,0 +1,18 @@
+import { shell, writeFile } from "bot/box";
+const W="/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2";
+await shell({command:`mkdir -p ${W}; cp /home/workdir/banma-hyo/validations/recency_weighted_20270101/protected_before.sha256 ${W}/protected_before.sha256 2>/dev/null; date > ${W}/started.time; ls ${W}`});
+await writeFile({path:W+"/t1_delta.py",contents:`import sys, pickle, json, numpy as np, pandas as pd
+sys.path.insert(0,'/workspace/banma_band_winner_profiles/prevday_v2/kit'); import lib_frame as LF
+K=LF.Frame(); R=pd.DataFrame(K.races)
+print(R.columns.tolist()[:40])
+print(K.cols[:12], len(K.cols))
+bx=pickle.load(open('/workspace/banma_seasonal_why_20261214/outputs/o_boxes.pkl','rb'))
+d=bx['PROD']['score']-bx['PROD']['base']
+ON=np.isin(K.ri,np.where((R.layer=='O_normal').values)[0])
+print('ON rows',ON.sum(),'delta nonzero',int((np.abs(d[ON])>1e-9).sum()))
+zc=K.zcol('class_up') if 'class_up' in K.cols else None
+print('has class_up col', 'class_up' in K.cols)
+import inspect; print(inspect.getsource(LF.Frame.z)); print(inspect.getsource(LF.Frame.zcol)); print(inspect.getsource(LF.Frame.__init__))
+`});
+const r=await shell({command:`cd ${W}; python3 t1_delta.py 2>&1 | tail -40`});
+console.log(r.stdout.slice(0,6000));

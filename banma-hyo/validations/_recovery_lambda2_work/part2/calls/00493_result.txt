@@ -1,0 +1,39 @@
+2027-01-01T20:54:20+09:00
+<cursor_untrusted_data_redacted source="TS">
+['rid', 'date', 'layer', 'field', 'own', 'lag', 's1', 's2', 's2_real', 'race_no', 'rain', 'rain_prev', 'top3', 'pays', 't3', 'pay', 'b_own', 'b_s2', 'b_s1', 'per']
+[np.str_('race'), np.str_('u'), np.str_('base'), np.str_('mem'), np.str_('fin'), np.str_('form_last1'), np.str_('last5_fin_mean'), np.str_('horse_prev_fin_mean'), np.str_('horse_win_rate_10'), np.str_('top3_streak'), np.str_('form_slope'), np.str_('last5_fin_std')] 27
+ON rows 26332 delta nonzero 8692
+has class_up col True
+    def z(self, v):
+        """within-race z, NaN -> 0"""
+        out = np.zeros(len(v))
+        for i in range(len(self.races)):
+            s, e = self.start[i], self.end[i]; x = v[s:e]; ok = np.isfinite(x)
+            if ok.sum() < 2: continue
+            m = x[ok].mean(); sd = x[ok].std()
+            if sd > 0: out[s:e] = np.where(ok, (x - m) / sd, 0.0)
+        return out
+
+    def zcol(self, c):
+        if c not in self.zc: self.zc[c] = self.z(self.col(c))
+        return self.zc[c]
+
+    def __init__(self):
+        Z = np.load(OUT / "frame.npz"); self.A = Z["A"]; self.cols = list(Z["cols"])
+        self.races = list(csv.DictReader(open(OUT / "races.csv")))
+        for r in self.races:
+            for k in ("own", "lag", "s1", "s2", "rain", "rain_prev"): r[k] = float(r[k])
+            r["t3"] = frozenset(int(x) for x in r["top3"].split("-")) if r["top3"] else frozenset()
+            r["pay"] = {frozenset(int(x) for x in k.split("-")): int(v) for k, v in (p.split(":") for p in r["pays"].split(";") if p)}
+            r["b_own"] = band(r["own"]); r["b_s2"] = band(r["s2"]); r["b_s1"] = band(r["s1"])
+            r["per"] = "sel" if r["date"] <= SEL[1] else "con"
+        ri = self.A[:, 0].astype(int); self.ri = ri
+        self.start = np.searchsorted(ri, np.arange(len(self.races))); self.end = np.searchsorted(ri, np.arange(len(self.races)), side="right")
+        self.u = self.A[:, 1].astype(int); self.base = self.A[:, 2]; self.mem = self.A[:, 3]
+        self.layer = np.array([r["layer"] for r in self.races]); self.date = np.array([r["date"] for r in self.races])
+        self.per = np.array([r["per"] for r in self.races]); self.bown = np.array([r["b_own"] for r in self.races])
+        self.bs2 = np.array([r["b_s2"] for r in self.races]); self.bs1 = np.array([r["b_s1"] for r in self.races])
+        self.zc = {}
+[kept] W, r
+[cells[12]]
+</cursor_untrusted_data_redacted>

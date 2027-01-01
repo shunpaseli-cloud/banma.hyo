@@ -1,0 +1,30 @@
+---
+pid: 885729
+cwd: "/workspace/anauma"
+command: "python3 - <<'PY'\nimport csv,json,collections,hashlib\nfrom pathlib import Path\nroot=Path('/workspace/anauma'); rows=list(csv.DictReader(open(root/'enum_sanrenpuku1_results.csv',encoding='utf-8-sig')))\nassert len(rows)==93\nfor tag in ['selection','judgement','all']:\n print(tag,'ROI',round(min(float(x[tag+'_roi_pct']) for x in rows),2),round(max(float(x[tag+'_roi_pct']) for x in rows),2),'hits',min(int(x[tag+'_hits']) for x in rows),max(int(x[tag+'_hits']) for x in rows))\nprint('FIRST9')\nfor r in rows[:9]: print(r['id'],r['condition'],[(t,r[t+'_hits'],round(float(r[t+'_hit_pct']),2),round(float(r[t+'_roi_pct']),1),round(float(r[t+'_daily_profit_sd_yen']))) for t in ['selection','judgement','all']])\n# Independent reconstruction of hit counts and returns directly from ticket audit CSV + source payouts.\nR={}\nfor p in [root/'umanity_2023_snapshot.json',Path('/home/workdir/banma-hyo/frontend/src/data/umanity_2024_01_2025_10.json'),Path('/home/workdir/banma-hyo/frontend/src/data/umanity_year_2025_11_2026_10.json')]:\n for k,v in json.load(open(p))['races'].items():R[k[:8]+'-R'+k[-2:]]=v\ncount=collections.Counter();wins=collections.Counter();money=collections.Counter();digests={r['id']:hashlib.sha256() for r in rows}\nfor row in csv.DictReader(open(root/'enum_sanrenpuku1_tickets.csv',encoding='utf-8-sig')):\n k=row['race'];cid=row['condition_id'];r=R[k];ticket=tuple(map(int,row['ticket'].split('-')))\n active={e['umaban'] for e in r['entries'] if e.get('status') not in ['取消','除外']}\n assert len(set(ticket))==3 and set(ticket)<=active\n hit=tuple(sorted(r['payouts']['trio']['combo']))==ticket\n count[cid]+=1;wins[cid]+=hit;money[cid]+=r['payouts']['trio']['yen']*hit\n digests[cid].update((k+':'+row['ticket']+';').encode())\nfor row in rows:\n cid=row['id'];assert count[cid]==6703 and wins[cid]==int(row['all_hits']);assert abs(money[cid]/6703-float(row['all_roi_pct']))<1e-9\nunique=len(set(x.hexdigest() for x in digests.values()))\nprint('AUDIT passed; ticket rows',sum(count.values()),'unique complete prediction patterns',unique)\ninfo={'checked_ticket_rows':sum(count.values()),'unique_prediction_patterns':unique,'passed':True,'conditions':len(rows)}\n(root/'enum_sanrenpuku1_audit.json').write_text(json.dumps(info,indent=2))\nprint('BIAS',json.load(open(root/'enum_sanrenpuku1_bias.json'))['bias'])\nPY"
+title: "全購入票と的中・払戻の独立再照合"
+status: succeeded
+started_at: 2026-11-06T04:34:51.069Z
+running_for_ms: 2590     
+---
+selection ROI 43.34 67.52 hits 76 117
+judgement ROI 40.03 64.09 hits 67 104
+all ROI 46.68 61.26 hits 145 218
+FIRST9
+E000 基準(スコア4位) [('selection', '114', 3.19, 51.3, 1484), ('judgement', '93', 2.97, 57.3, 2225), ('all', '207', 3.09, 54.1, 1867)]
+E001 近5走平均着順>=6 [('selection', '76', 2.13, 58.4, 2303), ('judgement', '69', 2.21, 52.0, 1889), ('all', '145', 2.16, 55.4, 2118)]
+E002 近5走着順SD>=2 [('selection', '96', 2.68, 51.1, 1737), ('judgement', '87', 2.78, 58.0, 2278), ('all', '183', 2.73, 54.3, 2007)]
+E003 近5走全て6着以下(3走以上) [('selection', '85', 2.38, 43.3, 1466), ('judgement', '74', 2.37, 60.9, 2422), ('all', '159', 2.37, 51.5, 1973)]
+E004 馬齢<=4 [('selection', '114', 3.19, 61.0, 1881), ('judgement', '104', 3.33, 61.5, 2241), ('all', '218', 3.25, 61.3, 2056)]
+E005 斤量/馬体重<=当該レース平均 [('selection', '99', 2.77, 51.6, 1747), ('judgement', '86', 2.75, 52.5, 1601), ('all', '185', 2.76, 52.0, 1678)]
+E006 馬体重<=当該レース平均 [('selection', '87', 2.43, 52.5, 1894), ('judgement', '86', 2.75, 64.1, 2354), ('all', '173', 2.58, 57.9, 2121)]
+E007 騎手過去勝率>=10%(20騎乗以上) [('selection', '109', 3.05, 53.0, 1715), ('judgement', '96', 3.07, 49.1, 1557), ('all', '205', 3.06, 51.2, 1641)]
+E008 馬の直前連勝数>=1 [('selection', '110', 3.08, 52.6, 1562), ('judgement', '84', 2.69, 44.0, 1343), ('all', '194', 2.89, 48.6, 1463)]
+AUDIT passed; ticket rows 623379 unique complete prediction patterns 74
+BIAS {'selection': {'R': 3576, 'days': 298, 'actual_configs_roi_over100': 0, 'actual_fraction_over100': 0.0, 'bonferroni_significant_configs': 0, 'maxT_significant_configs': 0, 'bootstrap_resolution': 0.00024993751562109475, 'bonferroni_min_possible_p': 0.02324418895276181, 'uniform_null_mean_roi': 55.268823458661096, 'uniform_null_fraction_config_roi_over100': 0.010720430107526881, 'uniform_null_fraction_any_roi_over100': 0.147, 'uniform_null_max_roi_median': 82.09032438478746, 'uniform_null_max_roi_p95': 115.3287192393736, 'uniform_null_search_p_for_observed_max': 0.8321678321678322}, 'judgement': {'R': 3127, 'days': 262, 'actual_configs_roi_over100': 0, 'actual_fraction_over100': 0.0, 'bonferroni_significant_configs': 0, 'maxT_significant_configs': 0, 'bootstrap_resolution': 0.00024993751562109475, 'bonferroni_min_possible_p': 0.02324418895276181, 'uniform_null_mean_roi': 54.983803329310106, 'uniform_null_fraction_config_roi_over100': 0.013956989247311829, 'uniform_null_fraction_any_roi_over100': 0.174, 'uniform_null_max_roi_median': 83.6408698433003, 'uniform_null_max_roi_p95': 114.89078989446753, 'uniform_null_search_p_for_observed_max': 0.9200799200799201}, 'all': {'R': 6703, 'days': 560, 'actual_configs_roi_over100': 0, 'actual_fraction_over100': 0.0, 'bonferroni_significant_configs': 0, 'maxT_significant_configs': 0, 'bootstrap_resolution': 0.00024993751562109475, 'bonferroni_min_possible_p': 0.02324418895276181, 'uniform_null_mean_roi': 55.17383290101206, 'uniform_null_fraction_config_roi_over100': 0.0014623655913978495, 'uniform_null_fraction_any_roi_over100': 0.031, 'uniform_null_max_roi_median': 74.30255109652394, 'uniform_null_max_roi_p95': 96.32052812173653, 'uniform_null_search_p_for_observed_max': 0.9020979020979021}}
+
+---
+exit_code: 0
+elapsed_ms: 2590
+ended_at: 2026-11-06T04:34:53.659Z
+---

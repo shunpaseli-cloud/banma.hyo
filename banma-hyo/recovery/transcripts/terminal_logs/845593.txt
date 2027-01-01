@@ -1,0 +1,65 @@
+---
+pid: 913789
+cwd: "/home/workdir/banma-hyo/validations/dug_data_effect_20270101"
+command: "python3 - << 'PY'\nimport pandas as pd, numpy as np, os\npd.set_option(\"display.width\", 240)\npd.set_option(\"display.max_rows\", 200)\nOUT=\"/home/workdir/banma-hyo/validations/dug_data_effect_20270101/\"\nfwd=pd.read_csv(OUT+\"forward_race_level.csv\")\nrng=np.random.default_rng(20270101)\nboot_rows=[]\nfor (scope, ef), d in fwd.groupby([\"scope\",\"eval_feature\"]):\n    days=d.date.unique()\n    by={day: sub for day, sub in d.groupby(\"date\")}\n    dh, dr, dz = [], [], []\n    for b in range(1000):\n        samp=rng.choice(days, size=len(days), replace=True)\n        ss=pd.concat([by[x] for x in samp], ignore_index=True)\n        n=len(ss)\n        dh.append(ss.hit.sum()-ss.base_hit_re.sum())\n        dr.append(ss.pay.sum()/(600*n)*100 - ss.base_pay_re.sum()/(600*n)*100)\n        dz.append(ss.zero.sum()-ss.base_zero_re.sum())\n    dh, dr, dz = map(np.array, (dh, dr, dz))\n    boot_rows.append(dict(scope=scope, feature=ef,\n        d_hits_mean=round(float(dh.mean()),2), d_hits_p025=float(np.quantile(dh,0.025)), d_hits_p975=float(np.quantile(dh,0.975)), p_hits_gt0=round(float((dh>0).mean()),3),\n        d_roi_mean=round(float(dr.mean()),2), d_roi_p025=round(float(np.quantile(dr,0.025)),2), d_roi_p975=round(float(np.quantile(dr,0.975)),2), p_roi_gt0=round(float((dr>0).mean()),3),\n        d_zero_mean=round(float(dz.mean()),2), p_zero_lt0=round(float((dz<0).mean()),3)))\nboot=pd.DataFrame(boot_rows)\npath=OUT+\"bootstrap_by_meeting_day.csv\"\nif not os.path.exists(path):\n    boot.to_csv(path, index=False)\nprint(boot.sort_values(\"d_hits_mean\", ascending=False).to_string(index=False))\n\n# owner <=3 bootstrap\no=fwd[(fwd.scope==\"feature\")&(fwd.eval_feature==\"owner_top3_rate\")&(fwd.layer==\"≤3歳\")]\ndays=o.date.unique(); by={day: sub for day, sub in o.groupby(\"date\")}\ndh=[]; dr=[]\nfor b in range(1000):\n    samp=rng.choice(days, size=len(days), replace=True)\n    ss=pd.concat([by[x] for x in samp], ignore_index=True)\n    n=len(ss)\n    dh.append(ss.hit.sum()-ss.base_hit_re.sum())\n    dr.append(ss.pay.sum()/(600*n)*100 - ss.base_pay_re.sum()/(600*n)*100)\ndh=np.array(dh); dr=np.array(dr)\nprint(\"owner <=3 d_hits\", dh.mean(), np.quantile(dh,[0.025,0.975]), \"p>0\", (dh>0).mean(), \"d_roi\", dr.mean(), np.quantile(dr,[0.025,0.975]), \"p>0\", (dr>0).mean())\n\nc=fwd[(fwd.scope==\"feature\")&(fwd.eval_feature==\"career_top3_rate\")&(fwd.layer==\"≤3歳\")]\ndays=c.date.unique(); by={day: sub for day, sub in c.groupby(\"date\")}\ndh=[]; dr=[]\nfor b in range(1000):\n    samp=rng.choice(days, size=len(days), replace=True)\n    ss=pd.concat([by[x] for x in samp], ignore_index=True)\n    n=len(ss)\n    dh.append(ss.hit.sum()-ss.base_hit_re.sum())\n    dr.append(ss.pay.sum()/(600*n)*100 - ss.base_pay_re.sum()/(600*n)*100)\ndh=np.array(dh); dr=np.array(dr)\nprint(\"career <=3 d_hits\", dh.mean(), np.quantile(dh,[0.025,0.975]), \"p>0\", (dh>0).mean(), \"d_roi\", dr.mean(), np.quantile(dr,[0.025,0.975]), \"p>0\", (dr>0).mean())\n\nr47=pd.read_csv(OUT+\"rank4_7_top2_placed.csv\")\nprint(r47[[\"feature\",\"direction\",\"n_top2\",\"placed_rate_top2\",\"rate_2023\",\"rate_2024\",\"rate_2025\",\"rate_2026\",\"placed_rate_47\"]].round(3).sort_values(\"placed_rate_top2\", ascending=False).to_string(index=False))\nPY"
+title: "Bootstrap forward deltas and rank 4-7 yearly rates"
+status: succeeded
+started_at: 2027-01-01T00:29:08.116Z
+running_for_ms: 325255   
+---
+  scope           feature  d_hits_mean  d_hits_p025  d_hits_p975  p_hits_gt0  d_roi_mean  d_roi_p025  d_roi_p975  p_roi_gt0  d_zero_mean  p_zero_lt0
+feature    sire_top3_rate         0.00        0.000        0.000       0.000        0.00        0.00        0.00      0.000         0.00       0.000
+feature trainer_top3_rate         0.00        0.000        0.000       0.000        0.00        0.00        0.00      0.000         0.00       0.000
+feature   owner_top3_rate        -0.95      -18.000       17.000       0.430       -3.13      -12.06        4.02      0.208       -16.70       0.944
+feature  career_top3_rate        -1.87      -16.000       12.000       0.375       -0.14       -3.88        3.37      0.469        -1.35       0.547
+feature     hist_win_rate        -1.98       -7.000        3.000       0.150       -1.89       -5.54        0.93      0.115        -0.06       0.410
+feature          apt_wind        -2.81      -10.000        4.000       0.180       -0.20       -1.90        1.48      0.417         0.94       0.330
+feature      jockey_rides        -2.94       -8.000        1.000       0.046       -2.29       -5.97       -0.09      0.010         1.89       0.151
+feature            apt_rh        -3.82      -14.000        7.000       0.219       -1.38       -5.07        2.25      0.218        -6.92       0.876
+feature   jockey_win_rate        -3.89      -10.000        2.025       0.084       -1.64       -3.66       -0.08      0.017        -1.95       0.662
+feature damsire_top3_rate        -3.90       -9.000        1.000       0.026       -0.82       -2.17        0.07      0.043        -3.87       0.849
+feature       hist_starts        -4.07      -10.000        1.000       0.051        0.13       -1.43        1.90      0.547        -1.89       0.685
+feature    hist_last_time        -4.91      -15.025        6.000       0.147       -4.13       -9.46        0.16      0.034        -0.08       0.476
+feature   career_win_rate        -5.12      -13.000        2.000       0.055       -2.85       -6.86        0.29      0.044        -2.11       0.680
+feature breeder_top3_rate        -5.78      -20.000        9.000       0.199       -0.94       -7.51        5.56      0.404         5.62       0.232
+feature     career_starts        -5.87      -13.000        1.000       0.030       -0.56       -3.02        1.86      0.305        -4.20       0.812
+feature      apt_pressure        -5.95      -17.000        4.000       0.111       -1.46       -4.60        1.19      0.166        -0.08       0.452
+feature    hist_top3_rate        -5.99      -15.000        3.000       0.076       -1.42       -3.77        0.75      0.111         3.31       0.212
+feature    hist_mean_time        -6.88      -16.000        2.025       0.054       -2.42       -6.31        0.67      0.087         2.17       0.311
+feature     dam_top3_rate        -6.95      -14.000        0.000       0.012       -3.53       -7.99       -0.59      0.004       -10.09       0.992
+feature    hist_best_time        -7.30      -20.000        6.000       0.113       -2.50       -6.09        1.11      0.103        -3.92       0.693
+feature  jockey_top3_rate        -7.37      -19.000        4.000       0.086       -5.07      -11.65       -0.39      0.014         6.83       0.173
+ global            GLOBAL        -8.78      -22.000        4.000       0.093       -3.98       -8.88        1.05      0.067         7.83       0.135
+feature career_top3_count       -11.13      -29.000        7.000       0.113       -6.35      -16.04        2.88      0.093         5.03       0.288
+owner <=3 d_hits 10.87 [-2. 24.] p>0 0.941 d_roi 0.5766411750230662 [-11.95088118  12.41501471] p>0 0.537
+career <=3 d_hits 4.954 [-6.    15.025] p>0 0.81 d_roi 1.5222621976018496 [-4.13852181  7.29160555] p>0 0.703
+          feature direction  n_top2  placed_rate_top2  rate_2023  rate_2024  rate_2025  rate_2026  placed_rate_47
+     pt_prev_time     lower    5031             0.427      0.452      0.441      0.409      0.403           0.296
+ career_top3_rate    higher    5668             0.345      0.336      0.357      0.346      0.343           0.296
+           apt_rh    higher    5428             0.335      0.339      0.330      0.336      0.336           0.296
+ jockey_top3_rate    higher    5966             0.334      0.340      0.342      0.321      0.334           0.296
+  career_win_rate    higher    7614             0.331      0.333      0.339      0.308      0.342           0.296
+         apt_wind    higher    5346             0.330      0.341      0.328      0.312      0.339           0.296
+  jockey_win_rate    higher    7443             0.329      0.319      0.346      0.307      0.344           0.296
+  owner_top3_rate    higher    5795             0.328      0.333      0.324      0.319      0.334           0.296
+     apt_pressure    higher    5323             0.324      0.322      0.330      0.326      0.316           0.296
+    dam_top3_rate    higher    5492             0.320      0.317      0.325      0.323      0.313           0.296
+   hist_best_time     lower    3377             0.319      0.348      0.317      0.279      0.311           0.296
+   hist_top3_rate    higher    3331             0.318      0.322      0.336      0.300      0.303           0.296
+breeder_top3_rate    higher    5942             0.318      0.326      0.337      0.306      0.300           0.296
+    hist_win_rate    higher    3433             0.317      0.347      0.315      0.273      0.309           0.296
+    career_starts     lower    6867             0.316      0.333      0.312      0.294      0.324           0.296
+   hist_mean_time     lower    3313             0.316      0.368      0.305      0.252      0.310           0.296
+   hist_last_time     lower    3404             0.315      0.348      0.322      0.263      0.302           0.296
+career_top3_count    higher    8369             0.313      0.318      0.319      0.311      0.304           0.296
+trainer_top3_rate    higher    6580             0.312      0.305      0.321      0.304      0.318           0.296
+   sire_top3_rate    higher    6455             0.308      0.314      0.310      0.307      0.302           0.296
+     jockey_rides    higher    7284             0.308      0.306      0.315      0.311      0.299           0.296
+      hist_starts     lower   16557             0.299      0.315      0.302      0.294      0.291           0.296
+damsire_top3_rate    higher    6036             0.299      0.312      0.303      0.283      0.296           0.296
+
+---
+exit_code: 0
+elapsed_ms: 325255
+ended_at: 2027-01-01T00:34:33.371Z
+---

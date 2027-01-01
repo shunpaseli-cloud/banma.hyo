@@ -1,0 +1,63 @@
+---
+pid: 191094
+cwd: "/workspace/banma-confidence-date-pages"
+command: "python3 - <<'PY'\nfrom pathlib import Path\nimport subprocess,json,hashlib\nroot=Path('/workspace/banma-confidence-date-pages');artifact=Path('/workspace/banma-shared-snapshot-build');protected=json.loads(Path('/workspace/banma-shared-deploy-protected.json').read_text());assert protected=={name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in protected}\nfiles=['index.html','404.html','prediction-snapshot.json','prediction-version.json','recommendations.json','confidence-results.json']+[str(Path('assets')/p.name) for p in (artifact/'assets').iterdir() if p.suffix in ('.js','.css')]+[str(Path('prediction-history')/p.relative_to(artifact/'prediction-history')) for p in (artifact/'prediction-history').rglob('*') if p.is_file()]\nsubprocess.run(['git','add',*files],cwd=root,check=True)\nchanged=subprocess.check_output(['git','diff','--cached','--name-only'],cwd=root,text=True).splitlines();assert not(set(changed)&set(protected))\nprint('Authorized prediction/UI/history deploy files:',len(changed))\nPY\ngit diff --cached --check && git -c user.name='Grok Bot' -c user.email='bot@users.noreply.github.com' commit -m 'Deploy shared latest-input prediction store from source 668801e; preserve models and moisture/results' && git push origin HEAD:gh-pages"
+title: "Deploy the common latest prediction UI, replacement prediction JSON and immutable archives, preserving live moisture/results/feedback JSON"
+status: succeeded
+started_at: 2026-11-07T21:44:38.723Z
+running_for_ms: 1798     
+---
+Authorized prediction/UI/history deploy files: 47
+[deploy/confidence-by-date 1e17047] Deploy shared latest-input prediction store from source 668801e; preserve models and moisture/results
+ 47 files changed, 235536 insertions(+), 4750 deletions(-)
+ create mode 100644 assets/ConfidenceRank-Sdgx-CYA.js
+ create mode 100644 assets/ConfidenceResults-DeT4AIaM.js
+ create mode 100644 assets/RaceLearning-BwVVVY0T.js
+ create mode 100644 assets/RaceList-DSBNIgWL.js
+ create mode 100644 assets/RaceListTools-OcD04uQJ.js
+ create mode 100644 assets/RecommendationCard-DWZVug-p.js
+ create mode 100644 assets/calculateSnapshot-C0ygHhc1.js
+ create mode 100644 assets/feedback-DMvLabaL.js
+ create mode 100644 assets/index-DG5VxDfa.js
+ create mode 100644 assets/index-DPQ5Wd_F.css
+ create mode 100644 prediction-history/legacy-20261106T190648/confidence-results.json
+ create mode 100644 prediction-history/legacy-20261106T190648/feedback-inputs.json
+ create mode 100644 prediction-history/legacy-20261106T190648/manifest.json
+ create mode 100644 prediction-history/legacy-20261106T190648/recommendations.json
+ create mode 100644 prediction-history/legacy-20261106T190648/reconciled-results.json
+ create mode 100644 prediction-history/legacy-20261106T190648/result-source-audit.json
+ create mode 100644 prediction-history/legacy-20261106T190648/results.json
+ create mode 100644 prediction-history/legacy-20261106T190648/verified-results.json
+ create mode 100644 prediction-history/pred-20261108T063010JST-b488130ba974/confidence-results.json
+ create mode 100644 prediction-history/pred-20261108T063010JST-b488130ba974/feedback-inputs.json
+ create mode 100644 prediction-history/pred-20261108T063010JST-b488130ba974/manifest.json
+ create mode 100644 prediction-history/pred-20261108T063010JST-b488130ba974/prediction-snapshot.json
+ create mode 100644 prediction-history/pred-20261108T063010JST-b488130ba974/prediction-version.json
+ create mode 100644 prediction-history/pred-20261108T063010JST-b488130ba974/recommendations.json
+ create mode 100644 prediction-history/pred-20261108T063010JST-b488130ba974/results.json
+ create mode 100644 prediction-history/pred-20261108T063010JST-b488130ba974/verified-results.json
+ create mode 100644 prediction-history/pred-20261108T063010JST-b488130ba974/weather.json
+ create mode 100644 prediction-history/pred-20261108T064040JST-7b54ee8ddc00/confidence-results.json
+ create mode 100644 prediction-history/pred-20261108T064040JST-7b54ee8ddc00/feedback-inputs.json
+ create mode 100644 prediction-history/pred-20261108T064040JST-7b54ee8ddc00/manifest.json
+ create mode 100644 prediction-history/pred-20261108T064040JST-7b54ee8ddc00/prediction-snapshot.json
+ create mode 100644 prediction-history/pred-20261108T064040JST-7b54ee8ddc00/prediction-version.json
+ create mode 100644 prediction-history/pred-20261108T064040JST-7b54ee8ddc00/recommendations.json
+ create mode 100644 prediction-history/pred-20261108T064040JST-7b54ee8ddc00/results.json
+ create mode 100644 prediction-history/pred-20261108T064040JST-7b54ee8ddc00/verified-results.json
+ create mode 100644 prediction-history/pred-20261108T064040JST-7b54ee8ddc00/weather.json
+ create mode 100644 prediction-history/pred-20261108T064209JST-5e5a68d2cf47/confidence-results.json
+ create mode 100644 prediction-history/pred-20261108T064209JST-5e5a68d2cf47/prediction-snapshot.json
+ create mode 100644 prediction-history/pred-20261108T064209JST-5e5a68d2cf47/prediction-version.json
+ create mode 100644 prediction-history/pred-20261108T064209JST-5e5a68d2cf47/recommendations.json
+ create mode 100644 prediction-history/pred-20261108T064209JST-5e5a68d2cf47/weather.json
+ create mode 100644 prediction-snapshot.json
+ create mode 100644 prediction-version.json
+To https://github.com/shunpaseli-cloud/banma.hyo.git
+   a7962f3..1e17047  HEAD -> gh-pages
+
+---
+exit_code: 0
+elapsed_ms: 1797
+ended_at: 2026-11-07T21:44:40.520Z
+---

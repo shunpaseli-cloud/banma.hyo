@@ -1,0 +1,15 @@
+---
+pid: 37449
+cwd: "/tmp"
+command: "F=/workspace/banma-hyo/t211_transcript.txt; grep -o -E '## マイルストーン1.{0,3500}' $F | head -c 5000; echo; grep -o -E '(engine_path|continuous_moisture_feature_20261228|retrain_prevweight_jockey_20261228)[^\"\\\\ ]{0,120}' $F | sort -u | head -20; ls /workspace | head -80"
+title: "Extract ≤3 frozen definition details"
+status: failed   
+started_at: 2027-01-01T13:01:55.048Z
+running_for_ms: 663161   
+---
+
+---
+exit_code: unknown
+elapsed_ms: 663161
+ended_at: 2027-01-01T13:12:58.209Z
+---

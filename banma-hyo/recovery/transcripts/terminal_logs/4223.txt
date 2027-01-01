@@ -1,0 +1,16 @@
+---
+pid: 538696
+cwd: "/workspace/banma_band_winner_profiles/prevday_v2"
+command: "cd /workspace/banma_band_winner_profiles/prevday_v2; for i in $(seq 1 25); do grep -q \"^rows\" outputs/select.log && break; sleep 2; done; tail -2 outputs/select.log"
+status: succeeded
+started_at: 2026-12-06T14:09:19.554Z
+running_for_ms: 40124    
+---
+16000 140
+rows 1557120 sec 156
+
+---
+exit_code: 0
+elapsed_ms: 40124
+ended_at: 2026-12-06T14:09:59.678Z
+---

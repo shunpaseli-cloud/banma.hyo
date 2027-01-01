@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /home/workdir/banma-hyo/validations; sed -n '/def evaluate/,/^def [a-z]/p' moisture_backfill_2019_2022_lambda2/s9_eval.py | head -60; head -3 one_hit_vs_zero_hit_20261228/_baseline_race.csv; grep -rln "74.6" --include=*.md . | head; `});
+console.log(r.stdout.slice(0,6000));

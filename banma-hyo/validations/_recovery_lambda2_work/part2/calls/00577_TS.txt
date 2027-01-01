@@ -1,0 +1,9 @@
+import { read } from "bot/box";
+const f=await read({path:"/workspace/banma-hyo/t211_transcript.txt", limit:1000});
+const lines=f.content.split("\n").filter(Boolean);
+console.log(lines.length, f.totalLines);
+// find mentions
+const keys=["continuous_moisture_feature_20261228","retrain_prevweight_jockey_20261228","feature29_importance_20261227","h_static_y","wf_ext.py","929","model 926"];
+const hits:Record<string,number[]>={};
+lines.forEach((l,i)=>{for(const k of keys){ if(l.includes(k)) (hits[k]??=[]).push(i);}});
+console.log(JSON.stringify(Object.fromEntries(Object.entries(hits).map(([k,v])=>[k,v.length+" : "+v.slice(0,30).join(",")]))));

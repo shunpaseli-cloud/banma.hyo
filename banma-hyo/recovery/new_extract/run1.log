@@ -1,0 +1,60 @@
+main_session_full.txt jobs 0 cmds 810 records 8
+003ebc82.txt jobs 56 cmds 0 records 10
+019378c8.txt jobs 60 cmds 0 records 13
+02bacc61.txt jobs 53 cmds 0 records 20
+061c81f4.txt jobs 18 cmds 0 records 21
+067917f5.txt jobs 32 cmds 0 records 25
+071fc6c0.txt jobs 65 cmds 0 records 26
+09dc5af5.txt jobs 37 cmds 0 records 30
+0f181ecd.txt jobs 71 cmds 0 records 40
+0f9799c4.txt jobs 53 cmds 0 records 44
+1271eda6.txt jobs 42 cmds 0 records 50
+129096da.txt jobs 50 cmds 0 records 54
+12ab6d2f.txt jobs 79 cmds 0 records 59
+1576b9d5.txt jobs 29 cmds 0 records 61
+15971a62.txt jobs 62 cmds 0 records 65
+16e73a24.txt jobs 47 cmds 0 records 69
+18759ce9.txt jobs 30 cmds 0 records 69
+1bc0c835.txt jobs 46 cmds 0 records 74
+1cccbdf2.txt jobs 53 cmds 0 records 76
+1e5a25ad.txt jobs 79 cmds 0 records 110
+1f2624d8.txt jobs 55 cmds 0 records 112
+264f62d4.txt jobs 63 cmds 0 records 115
+26de54b2.txt jobs 65 cmds 0 records 120
+286c1df7.txt jobs 60 cmds 0 records 127
+28bc861e.txt jobs 21 cmds 0 records 128
+33357c03.txt jobs 57 cmds 0 records 129
+35bbc828.txt jobs 29 cmds 0 records 132
+360b3aca.txt jobs 64 cmds 0 records 144
+364655e9.txt jobs 33 cmds 0 records 144
+3663b4d2.txt jobs 111 cmds 0 records 153
+383a222d.txt jobs 42 cmds 0 records 161
+3a07cea3.txt jobs 58 cmds 0 records 166
+3ecc9423.txt jobs 56 cmds 0 records 170
+40e1d9e9.txt jobs 241 cmds 0 records 176
+416fe22c.txt jobs 49 cmds 0 records 184
+43a49258.txt jobs 61 cmds 0 records 190
+47cf5cb5.txt jobs 82 cmds 0 records 193
+485cc2cf.txt jobs 62 cmds 0 records 195
+49037332.txt jobs 28 cmds 0 records 197
+4b4f0f6d.txt jobs 30 cmds 0 records 200
+4b73e607.txt jobs 34 cmds 0 records 202
+4bb2fa10.txt jobs 56 cmds 0 records 204
+4cfd21dc.txt jobs 63 cmds 0 records 213
+4d621279.txt jobs 23 cmds 0 records 214
+4f8d6156.txt jobs 41 cmds 0 records 214
+540551d7.txt jobs 44 cmds 0 records 225
+54608cde.txt jobs 59 cmds 0 records 231
+Traceback (most recent call last):
+  File "/workspace/banma-hyo/recovery/scripts/extract_new.py", line 111, in <module>
+    o = json.loads(line)
+  File "/usr/lib/python3.13/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 144 (char 143)

@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`tail -2 /workspace/banma-hyo/data_dig_lambda2/official/fetch.log; ls /workspace/banma-hyo/data_dig_lambda2/official/obihiro_*.json | wc -l`});
+console.log(r.stdout);

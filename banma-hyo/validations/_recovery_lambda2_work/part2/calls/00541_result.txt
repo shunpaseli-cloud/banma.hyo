@@ -1,0 +1,67 @@
+2027-01-01T21:11:43+09:00
+<cursor_untrusted_data_redacted source="TS">
+      1 20270102-R11 初夢特別Ｂ１－１ 4 牝
+      2 20270102-R11 初夢特別Ｂ１－１ 5 牝
+      2 20270102-R11 初夢特別Ｂ１－１ 5 牡
+      3 20270102-R11 初夢特別Ｂ１－１ 6 牡
+      2 20270102-R11 初夢特別Ｂ１－１ 7 牡
+      3 20270102-R12 ばんえい記念まであと７８日Ｂ３－３ 5 牡
+      3 20270102-R12 ばんえい記念まであと７８日Ｂ３－３ 6 牡
+      1 20270102-R12 ばんえい記念まであと７８日Ｂ３－３ 8 牡
+      2 20270102-R12 ばんえい記念まであと７８日Ｂ３－３ 9 牡
+      1 20270103-R11 第２０回 天馬賞５歳オープン定量 5 牝
+      9 20270103-R11 第２０回 天馬賞５歳オープン定量 5 牡
+      1 20270103-R12 ばんえい記念まであと７７日Ａ２－２ 10 セン
+      2 20270103-R12 ばんえい記念まであと７７日Ａ２－２ 10 牡
+      1 20270103-R12 ばんえい記念まであと７７日Ａ２－２ 6 牝
+      3 20270103-R12 ばんえい記念まであと７７日Ａ２－２ 6 牡
+      2 20270103-R12 ばんえい記念まであと７７日Ａ２－２ 7 牡
+      1 20270103-R12 ばんえい記念まであと７７日Ａ２－２ 9 牡
+#!/usr/bin/env python3
+# 公式月次ZIP（keiba.go.jp、既存 fetch_official_monthly.py と同じ取得元・同じ形式）を 2026年11月・12月分だけ新しい場所に取得する。既存キャッシュは触らない。
+import sys, importlib.util, pathlib
+OUT = pathlib.Path(__file__).resolve().parent / 'official'
+OUT.mkdir(exist_ok=True); (OUT/'cache').mkdir(exist_ok=True)
+spec = importlib.util.spec_from_file_location('fom', '/workspace/banma_confidence_backtest_2023_2026/fetch_official_monthly.py')
+src = open(spec.origin).read().split("if __name__=='__main__':")[0]
+g = {'__file__': str(OUT/'fetch_official_monthly.py')}
+exec(compile(src, 'fom', 'exec'), g)
+for y, m in [(2026, 11), (2026, 12)]:
+    print(g['month'](y, m))
+===
+#!/usr/bin/env python3
+# 既存 canonical_races.json（〜2026年11月7日、読み取りのみ）に、公式月次ZIPの2026年11月8日〜12月30日分を
+# normalize.py と同じ規則で足した延長版を作る。11月1日〜7日は新旧の一致を検査する。
+from pathlib import Path
+import json,re,unicodedata,collections,datetime
+HERE=Path(__file__).resolve().parent
+NOW=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+num=lambda s:float(re.sub(r'^[☆★△▲◇]\s*','',unicodedata.normalize('NFKC',str(s)))) if re.fullmatch(r'[☆★△▲◇]?\s*\d+(?:\.\d+)?',unicodedata.normalize('NFKC',str(s))) else None
+def key(r):return r['競走年月日']+f"-R{int(r['レース番号']):02d}"
+R={};H=collections.defaultdict(dict);P=collections.defaultdict(list)
+for path in [HERE/'official/obihiro_2026_11.json',HERE/'official/obihiro_2026_12.json']:
+ d=json.loads(path.read_text())
+ for r in d['tables']['racelist']:R[key(r)]=r
+ for e in d['tables']['horselist']:H[key(e)][int(e['馬番'])]=e
+ for p in d['tables']['payback']:P[key(p)].append(p)
+new=[];status=collections.Counter()
+for rid,r in sorted(R.items()):
+ date=rid[:4]+'-'+rid[4:6]+'-'+rid[6:8];start=date+'T'+r['発走時刻'][:2]+':'+r['発走時刻'][2:]+':00+09:00';future=datetime.datetime.fromisoformat(start)>NOW
+ entries=[];statuses=collections.Counter();unknown=[]
+ for n,e in sorted(H[rid].items()):
+  f=int(e['着順']) if e['着順'].isdigit() else None;st='finished' if f is not None else e['着差'].strip()
+  statuses[st]+=1
+  if st in ['出走取消','競走除外','競走取止め']:continue
+  if st not in ['finished','競走中止','失格']:unknown.append(st);continue
+  entries.append(dict(horse_id=rid+f'-{n:02d}',name=e['馬名'],birth_date=e['生年月日'],umaban=n,gate=num(e['枠番']),sex={'セン':'セ'}.get(e['性'],e['性']),age=num(e['齢']),sled_weight=num(e['負担重量']),body_weight=num(e['馬体重']),jockey=e['騎手名'],finish=f,status=st))
+ pays={}
+ for p in P[rid]:
+  c=[num(p[f'３連単組番馬番{i}']) for i in [1,2,3]];a=num(p['３連単払戻金（円）'])
+  if all(v is not None for v in c) and a is not None:pays[tuple(map(int,c))]=a
+ m=num(r['馬場']);wins=sum(e['finish']==1 for e in entries);tops=sum(e['finish'] is not None and e['finish']<=3 for e in entries)
+cache
+obihiro_2026_11.json
+obihiro_2026_12.json
+[kept] r
+[cells[1]]
+</cursor_untrusted_data_redacted>

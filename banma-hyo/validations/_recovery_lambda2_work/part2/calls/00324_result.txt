@@ -1,0 +1,33 @@
+2027-01-01T16:55:21+09:00
+<cursor_untrusted_data_redacted source="TS">
+/workspace/banma_exp_band_feature_sweep:
+outputs
+report.md
+scripts
+
+/workspace/banma_exp_band_feature_sweep/scripts:
+00_prereg.py
+01_build.py
+02_remove.py
+03_sweep.py
+04_confirm.py
+05_band_model.py
+06_summarize.py
+07_feature_table.py
+check_prod.py
+lib.py
+/workspace/banma_exp_band_feature_sweep/scripts/05_band_model.py:112:# overall (Y + O_normal + graded prod) per recipe x mode, con
+/workspace/banma_exp_band_feature_sweep/scripts/05_band_model.py:114:gidx = np.array([i for i in LIDX["O_graded"]])
+/workspace/banma_exp_band_feature_sweep/scripts/07_feature_table.py:7:for L in ["Y", "O_normal", "O_graded"]:
+/workspace/banma_exp_band_feature_sweep/scripts/07_feature_table.py:21:for L in ["Y", "O_normal", "O_graded"]:
+/workspace/banma_exp_band_feature_sweep/scripts/00_prereg.py:17:                      O_graded="graded5 = banma_age_models candidate_orders keep_current order; base score = -rank (utilities not stored)"),
+/workspace/banma_exp_band_feature_sweep/scripts/00_prereg.py:20: add_sweep=dict(features=ADD, weights=W, form="score' = base + w * s_L * z_race(feature) (s_L = median within-race SD of base in select period; NaN -> race mean); Y/graded box = top3 (Memuro forced), O_normal box = plbox",
+/workspace/banma_exp_band_feature_sweep/scripts/00_prereg.py:23: remove_sweep=dict(Y="walk-forward refit of B_cur with one of the 36 columns removed (36 runs)", O_normal="walk-forward PL refit with one of 19 features removed (19 runs)", O_graded="not done (only ~60 races; utilities not stored)"),
+/workspace/banma_exp_band_feature_sweep/scripts/01_build.py:12:races = [r for r in D.races if r["layer"] in ("Y", "O_normal", "O_graded")]
+/workspace/banma_exp_band_feature_sweep/scripts/lib.py:7:LAYERS = ["Y", "O_normal", "O_graded"]; LJA = {"Y": "≤3歳", "O_normal": "≥4歳平場", "O_graded": "重賞"}
+11:- **高水分帯の専用モデルや帯別モデル分離は、現データでは勧めません。** 本番の現行（≤3歳 +9案、≥4歳平場 age4_elo、重賞 graded5）のままが妥当です。
+16:- 本番の再現（ベース）: ≤3歳＝+9案（`banma_rain_review_20261206` の B_cur 生スコア、本番とビット一致）、≥4歳平場＝age4_elo（`banma_fieldlevel` R5_elo の月次ウォークフォワード、BOXは本番と同じPL質量最大3頭）、重賞＝graded5（`banma_age_models` keep_current の順位）。再現値は既存検証と完全一致（確認期間 121 / 123 / 4 的中、計248、回収率91.2%）。除外1本ずつの再学習でも、除外なしの再実行は保存済みスコアと max|diff|=0。
+127:帯別モデルの片側p（Holm補正、層×方式×切替の20検定）: O_normal|base_plus_selected|own p=0.120→Holm 1.00, O_normal|base_plus_selected|s2 p=0.097→Holm 1.00, O_normal|base_plus_selected|s1 p=0.158→Holm 1.00, O_normal|base_plus_selected|soft p=0.105→Holm 1.00
+[kept] r
+[cells[5]]
+</cursor_untrusted_data_redacted>

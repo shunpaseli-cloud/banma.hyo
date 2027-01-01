@@ -1,0 +1,70 @@
+2027-01-01T16:15:39+09:00
+<cursor_untrusted_data_redacted source="TS">
+"""Rain-model review engine (2026-12-06). Extends the explore-loop / heavy-track Y-layer walk-forward engine.
+Baseline cfg (B_cur) reproduces production y_signals_p9 (= explore_loop T2_int_s2_trown):
+  normal ridge (lam 0.92/day, ridge 1) + rain model (train rows: OWN official >= 1.8, switch: LAG >= 1.8)
+  + heavy interaction model (train: [x, x*(OWN>=3.0)] on all Y rows; gate: pre-race S2 >= 3.0 overrides).
+Point-in-time: prediction-row switches use LAG (previous official reading) / S2 (v2 stage2 pre-race forecast,
+falls back to LAG before 2024-01-20). OWN (the race's own official) is used ONLY for training-row labels of
+past races (known after those races), never on prediction rows.
+Extra options (all default off = baseline):
+  heavy_lab   training-label threshold for heavy rows (default = heavy gate)
+  h_win_days  heavy fit uses only rows within N calendar days before the day (uniform weights if h_lam==1)
+  h_lam       decay per meeting day for the heavy fit (default = lam)
+  h_wet_races int: heavy-labelled rows only from the most recent N heavy-labelled races (older heavy rows dropped)
+              sep: heavy fit on rows of the most recent N heavy-labelled races
+  h_ridge     ridge lambda for the heavy fit (default 1)
+  h_int_cols  list of feature names that get the interaction term (default all)
+  h_trfeat_own  training rows of the heavy fit use the race's OWN official moisture in est_moist & products
+  r_win_days / r_lam  same for the 1.8% rain model
+"""
+import datetime
+from pathlib import Path
+import numpy as np
+import engine_base as B
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "outputs"; INP = ROOT / "inputs"
+WARM = B.WARM
+
+
+class Data(B.Data):
+    def __init__(self):
+        super().__init__()
+        s = np.load(INP / "moisture_sources.npz")
+        self.src = {k: s[k] for k in s.files}
+        L = self.src["LAG"]
+        self.src["OWNTR"] = np.where(np.isfinite(self.src["OWN"]), self.src["OWN"], L)
+        self.ord = np.array([datetime.date.fromisoformat(d).toordinal() for d in self.days])
+        self.ex_names = ["form_last1", "form_slope", "top3_streak", "class_up", "class_down", "wet_x", "sled_rel"]
+        self.names = list(self.f29) + self.ex_names
+
+    def ms(self, name):
+        L = self.src["LAG"]
+        if name == "LAG": return L
+        if name in ("OWN", "OWNTR"): return self.src["OWNTR"]
+        v = self.src[name]
+        return np.where(np.isfinite(v), v, L)
+
+    def feats(self, fs, msrc):
+        X29 = self.X29.copy()
+        if msrc != "LAG":
+            mm = self.ms(msrc)
+            X29[:, self.ci["est_moist"]] = mm
+            X29[:, self.ci["moist_x_body"]] = mm * X29[:, self.ci["body_weight"]]
+            X29[:, self.ci["moist_x_sled"]] = mm * X29[:, self.ci["sled_weight"]]
+        parts = {"29": X29, "ex": self.Xex}
+        return np.hstack([parts[p] for p in fs])
+
+
+def _subs_has(D, mask):
+    h = np.zeros(len(D.days), bool); h[np.unique(D.DN[mask])] = True; return np.cumsum(h) - h
+
+
+(128302, 63)
+['rid', 'umaban', 'key', 'name', 'age', 'jockey', 'finish', 'dnf', 'est_moist', 'sled_weight', 'body_weight', 'sex_male', 'sex_gelding', 'field', 'race_no', 'gate', 'jockey_count', 'horse_starts', 'horse_prev_fin_mean', 'moist_x_body', 'moist_x_sled', 'body_x_sled', 'last5_fin_std', 'last5_fin_mean', 'same_jockey_n', 'same_jockey_fin_mean', 'same_moist_bucket_n', 'same_moist_bucket_fin_mean', 'sled_change_prev', 'sled_change_vs_last3mean', 'horse_win_streak', 'horse_win_rate_10', 'jockey_win_streak', 'jockey_win_rate_100', 'is_grade', 'lowj', 'mem', 'form_last1', 'form_slope', 'top3_streak', 'class_up', 'class_down', 'wet_x_class_up', 'sled_rel_band', 'w_rel', 'w_delta_prev', 'w_minus_best_top3', 'best_top3_missing', 'female', 'age_months', 'c_form_last1', 'form_avg3', 'win_rate5', 'top3_rate5', 'log_starts', 'log_days_since', 'no_history', 'last_dnf', 'class_change', 'class_unknown_or_switch', 'scratch_hist', 'elo_0', 'elo_1']
+13:F29=["est_moist","sled_weight","body_weight","age","sex_male","sex_gelding","field","race_no","gate","umaban","jockey_count","horse_starts","horse_prev_fin_mean","moist_x_body","moist_x_sled","body_x_sled","last5_fin_std","last5_fin_mean","same_jockey_n","same_jockey_fin_mean","same_moist_bucket_n","same_moist_bucket_fin_mean","sled_change_prev","sled_change_vs_last3mean","horse_win_streak","horse_win_rate_10","jockey_win_streak","jockey_win_rate_100","is_grade"]
+14:EX7=["form_last1","form_slope","top3_streak","class_up","class_down","wet_x_class_up","sled_rel_band"]
+15:X0=F[F29+EX7].values.astype(float); n=len(F)
+[kept] r, s
+[cells[5]]
+</cursor_untrusted_data_redacted>

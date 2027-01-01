@@ -1,0 +1,7 @@
+import { writeFile, shell } from "bot/box";
+const B="/workspace/banma-hyo/validations/h_pipeline_extend_20270101/h_base_jan02/y_rebuild";
+await shell({command:`mkdir -p ${B}`});
+await writeFile({path:B+"/capture_walkforward_models.py",contents:CAP.endsWith("\n")?CAP:CAP+"\n"});
+await writeFile({path:B+"/baseline_check.py",contents:BC});
+const r=await shell({command:`cd ${B}; timeout 760 python3 capture_walkforward_models.py 2>&1 | tail -8; ls -la`, block_until_ms:770000});
+console.log(r.stdout.slice(-2500));

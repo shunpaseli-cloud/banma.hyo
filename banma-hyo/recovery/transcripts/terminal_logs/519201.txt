@@ -1,0 +1,209 @@
+---
+pid: 319805
+cwd: "/workspace"
+command: "python3 /workspace/banma_split_axes/scripts/02_walkforward.py"
+title: "Run walk-forward cell model scoring"
+status: succeeded
+started_at: 2026-11-30T23:42:11.053Z
+running_for_ms: 602397   
+---
+{
+ "n_races": 6751,
+ "n_pools": 34,
+ "boxes_changed_vs_current": {
+  "axis_class": 6626,
+  "axis_sled": 6680,
+  "axis_field": 6569,
+  "axis_sex": 5612,
+  "axis_moist": 4668,
+  "y_x_class": 3823,
+  "y_x_sled": 3830,
+  "y_x_field": 3825,
+  "y_x_sex": 3810,
+  "y_x_moist": 3816
+ },
+ "y_boxes_changed_vs_ysig": {
+  "y_x_class": 3691,
+  "y_x_sled": 3684,
+  "y_x_field": 3725,
+  "y_x_sex": 2173,
+  "y_x_moist": 1878
+ },
+ "fallback_counts": {
+  "axis_class:graded:fallback": 82,
+  "axis_sex:all_female:fallback": 49,
+  "axis_sex:all_male_gelding:fallback": 13,
+  "y_x_class:A:fallback": 18,
+  "y_x_class:graded:fallback": 37,
+  "y_x_class:other:fallback": 45,
+  "y_x_sex:all_female:fallback": 22,
+  "y_x_sex:all_male_gelding:fallback": 75,
+  "y_x_sled:heavy:fallback": 58
+ },
+ "first_ready": {
+  "axis_class:A": {
+   "date": "2022-09-19",
+   "past_races": 100,
+   "past_days": 74
+  },
+  "y_x_class:A": {
+   "date": "2023-05-29",
+   "past_races": 100,
+   "past_days": 95
+  },
+  "axis_class:B": {
+   "date": "2022-02-05",
+   "past_races": 100,
+   "past_days": 15
+  },
+  "y_x_class:B": {
+   "date": "2022-07-10",
+   "past_races": 101,
+   "past_days": 59
+  },
+  "axis_class:C": {
+   "date": "2022-04-30",
+   "past_races": 103,
+   "past_days": 40
+  },
+  "y_x_class:C": {
+   "date": "2022-05-22",
+   "past_races": 101,
+   "past_days": 50
+  },
+  "axis_class:D": {
+   "date": "2022-10-03",
+   "past_races": 100,
+   "past_days": 79
+  },
+  "y_x_class:D": {
+   "date": "2022-10-03",
+   "past_races": 100,
+   "past_days": 79
+  },
+  "axis_class:graded": {
+   "date": "2026-01-03",
+   "past_races": 100,
+   "past_days": 100
+  },
+  "y_x_class:graded": null,
+  "axis_class:other": {
+   "date": "2022-12-28",
+   "past_races": 100,
+   "past_days": 74
+  },
+  "y_x_class:other": {
+   "date": "2024-05-06",
+   "past_races": 100,
+   "past_days": 70
+  },
+  "axis_sled:heavy": {
+   "date": "2022-02-07",
+   "past_races": 100,
+   "past_days": 17
+  },
+  "y_x_sled:heavy": {
+   "date": "2024-08-26",
+   "past_races": 100,
+   "past_days": 82
+  },
+  "axis_sled:light": {
+   "date": "2022-05-22",
+   "past_races": 100,
+   "past_days": 40
+  },
+  "y_x_sled:light": {
+   "date": "2022-05-23",
+   "past_races": 102,
+   "past_days": 41
+  },
+  "axis_sled:mid": {
+   "date": "2022-04-23",
+   "past_races": 102,
+   "past_days": 36
+  },
+  "y_x_sled:mid": {
+   "date": "2022-05-07",
+   "past_races": 102,
+   "past_days": 37
+  },
+  "axis_field:10": {
+   "date": "2022-02-14",
+   "past_races": 100,
+   "past_days": 20
+  },
+  "y_x_field:10": {
+   "date": "2022-05-30",
+   "past_races": 104,
+   "past_days": 49
+  },
+  "axis_field:9": {
+   "date": "2022-02-19",
+   "past_races": 101,
+   "past_days": 21
+  },
+  "y_x_field:9": {
+   "date": "2022-05-28",
+   "past_races": 100,
+   "past_days": 46
+  },
+  "axis_field:le8": {
+   "date": "2022-04-26",
+   "past_races": 105,
+   "past_days": 39
+  },
+  "y_x_field:le8": {
+   "date": "2022-09-03",
+   "past_races": 100,
+   "past_days": 59
+  },
+  "axis_sex:all_female": null,
+  "y_x_sex:all_female": null,
+  "axis_sex:all_male_gelding": {
+   "date": "2023-01-29",
+   "past_races": 100,
+   "past_days": 74
+  },
+  "y_x_sex:all_male_gelding": {
+   "date": "2024-07-01",
+   "past_races": 100,
+   "past_days": 93
+  },
+  "axis_sex:mixed": {
+   "date": "2022-01-23",
+   "past_races": 118,
+   "past_days": 10
+  },
+  "y_x_sex:mixed": {
+   "date": "2022-02-27",
+   "past_races": 100,
+   "past_days": 25
+  },
+  "axis_moist:dry": {
+   "date": "2022-05-09",
+   "past_races": 110,
+   "past_days": 11
+  },
+  "y_x_moist:dry": {
+   "date": "2022-06-05",
+   "past_races": 104,
+   "past_days": 18
+  },
+  "axis_moist:wet": {
+   "date": "2022-01-23",
+   "past_races": 119,
+   "past_days": 10
+  },
+  "y_x_moist:wet": {
+   "date": "2022-02-27",
+   "past_races": 102,
+   "past_days": 25
+  }
+ }
+}
+
+---
+exit_code: 0
+elapsed_ms: 602397
+ended_at: 2026-11-30T23:52:13.450Z
+---

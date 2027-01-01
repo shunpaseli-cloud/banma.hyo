@@ -1,0 +1,5 @@
+const M=(globalThis as any).M;
+const S:any[]=[];
+for(const m of M){ if(m.position<60) continue; for(const c of m.content||[]){ if(c.type==="tool_use"&&(c.name==="SendToAgent")) S.push([m.position,c.input.message]); } }
+(globalThis as any).S=S;
+console.log(S.length, S.map(x=>x[0]+":"+x[1].length).join(" "));

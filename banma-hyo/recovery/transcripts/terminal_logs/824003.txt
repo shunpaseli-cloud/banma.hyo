@@ -1,0 +1,24 @@
+---
+pid: 421200
+cwd: "/workspace/banma_results_20261214_publish/raw"
+command: "cd /workspace/banma_results_20261214_publish && cat > fetch.sh <<'EOF'\n#!/bin/bash\ncd /workspace/banma_results_20261214_publish/raw\nD=2026-12-14\ncurl -s -m 30 -D racelist/$D.hdr -o racelist/$D.html \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f14&k_babaCode=3\"\ncurl -s -m 30 -D nar/refund_$D.hdr -o nar/refund_$D.html \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_raceDate=2026%2f12%2f14&k_babaCode=3\"\nfor r in $(seq 1 12); do n=$(printf %02d $r)\n curl -s -m 30 -D nar/${D}_r$n.hdr -o nar/${D}_r$n.html \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f14&k_babaCode=3&k_raceNo=$r\"\n curl -s -m 30 -A \"Mozilla/5.0\" -D sportsnavi/20261214_r$n.hdr -o sportsnavi/20261214_r$n.html \"https://sports.yahoo.co.jp/keiba_local/race/result/202612140306$n\"\ndone\nfor id in 0000001793 0000001795; do for part in res1 res2; do curl -s -m 30 -D pdf/${id}_$part.hdr -o pdf/${id}_$part.pdf \"https://banei-keiba.or.jp/data/shpdf/000000/17/$id/$part.pdf\"; done; done\nfor f in pdf/*.hdr; do echo $f $(head -1 $f); done\ndate +%FT%T%z\nEOF\nchmod +x fetch.sh; ./fetch.sh; cd raw; python3 - <<'PY'\nimport re\nfrom bs4 import BeautifulSoup\nfor n in ['01','12']:\n  t=BeautifulSoup(open(f'sportsnavi/20261214_r{n}.html','rb').read(),'lxml').get_text(' ')\n  print(n,re.sub(r'\\s+',' ',t)[:300])\nPY\npdftotext -layout pdf/0000001793_res1.pdf - 2>/dev/null | head -3"
+status: succeeded
+started_at: 2026-12-14T10:16:06.173Z
+running_for_ms: 61422    
+---
+pdf/0000001793_res1.hdr HTTP/2 200 
+pdf/0000001793_res2.hdr HTTP/2 200 
+pdf/0000001795_res1.hdr HTTP/2 302 
+pdf/0000001795_res2.hdr HTTP/2 302 
+2026-12-14T19:17:07+0900
+01  地方競馬 - 2026年フェント211発売記念杯！ 結果 - スポーツナビ スポーツナビ 特集 競輪注目レース予想/PR 欧州サッカー序盤の焦点 SVリーグに無料招待 種目 プロ野球 MLB 高校野球 大学野球 独立リーグ 侍ジャパン Jリーグ 海外サッカー サッカー代表 高校年代 競馬 地方競馬 ボートレース 大相撲 フィギュア カーリング 格闘技 ゴルフ テニス 卓球 バドミントン F1 バレーボール ラグビー 陸上 Bリーグ NBA バスケ代表 学生バスケ NFL 他競技 Doスポーツ サービス toto コンテンツ 動画 ニュース コラム 公式情報 ライブ配信 今日の予定 現在Jav
+12  地方競馬 - 2026年とかち白鳥賞 結果 - スポーツナビ スポーツナビ 特集 競輪注目レース予想/PR 欧州サッカー序盤の焦点 SVリーグに無料招待 種目 プロ野球 MLB 高校野球 大学野球 独立リーグ 侍ジャパン Jリーグ 海外サッカー サッカー代表 高校年代 競馬 地方競馬 ボートレース 大相撲 フィギュア カーリング 格闘技 ゴルフ テニス 卓球 バドミントン F1 バレーボール ラグビー 陸上 Bリーグ NBA バスケ代表 学生バスケ NFL 他競技 Doスポーツ サービス toto コンテンツ 動画 ニュース コラム 公式情報 ライブ配信 今日の予定 現在JavaScript
+  ❹ 令和8年度 帯広市 第18回 ばんえい競馬 4日目 成績表
+                                                                                                                2026年12月12日(土) 主催 帯 広 市
+着枠馬                         性 馬 ばん                                                着枠馬                        性 馬 ばん                                                着枠馬                        性 馬 ばん                                                着枠馬                        性 馬 ばん
+
+---
+exit_code: 0
+elapsed_ms: 61422
+ended_at: 2026-12-14T10:17:07.594Z
+---

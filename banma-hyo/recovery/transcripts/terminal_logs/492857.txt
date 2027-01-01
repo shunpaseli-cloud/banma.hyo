@@ -1,0 +1,66 @@
+---
+pid: 1274297
+cwd: "/workspace/banma-moisture-state"
+command: "mkdir -p /home/workdir/banma-hyo/validations/moisture_night_20261221 && cd /home/workdir/banma-hyo/validations/moisture_night_20261221 && python3 /workspace/banma_scripts/fetch_banei_results.py 2026-12-21 actuals_20261221.json; python3 /workspace/banma_scripts/fetch_banei_results.py 2026-12-19 actuals_20261219.json; sed -n 85,110p /workspace/banma-confidence-dates/frontend/scripts/moisture_log.py"
+status: succeeded
+started_at: 2026-12-21T12:57:29.298Z
+running_for_ms: 54936    
+---
+{"date": "2026-12-21", "venue": "帯広ばんえい", "primary_source": "NAR公式 keiba.go.jp", "list_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f21&k_babaCode=3", "list_取得時刻JST": "2026-12-21T21:57:31+09:00", "最終R発走": "20:10", "total_R": 12, "確定R": 12, "未確定R": [], "raw_dir": "/tmp/banma_raw_2026-12-21", "note": "払戻は100円あたり。未確定はnull。予測特徴には使わない。", "validation_ng": []}
+1 13:55 2.1 [(3, 'ヒメトラダイア'), (6, 'クリスタルクロリス'), (8, 'マオノビクトリー')] [('3-6-8', 2060)] [('3-6-8', 10550)]
+2 14:25 2.1 [(7, 'ジェイカイン'), (8, 'ヴルールシュクセ'), (9, 'ファンタジスタ')] [('7-8-9', 1620)] [('7-8-9', 13590)]
+3 15:05 2.1 [(3, 'ヒノクニゴールド'), (5, 'ポップコーン'), (9, 'サンシルク')] [('3-5-9', 1730)] [('3-5-9', 13770)]
+4 15:40 2.1 [(3, 'サカノブラック'), (1, 'ロイヤルノチカラ'), (5, 'キタサカエアイ')] [('1-3-5', 760)] [('3-1-5', 7520)]
+5 16:15 2.1 [(6, 'アオノメビウス'), (9, 'ヒゴサクラ'), (1, 'スーパーサンセイ')] [('1-6-9', 3640)] [('6-9-1', 12920)]
+6 16:50 2.1 [(2, 'クリスタルティアラ'), (7, 'ミライニツヅケ'), (4, 'ホクセイミドリコ')] [('2-4-7', 2560)] [('2-7-4', 16410)]
+7 17:25 2.1 [(6, 'サカノキンショウ'), (7, 'ホウショウ'), (9, 'アオタイショウ')] [('6-7-9', 580)] [('6-7-9', 3340)]
+8 18:00 2.1 [(6, 'バニラ'), (10, 'カイウンセンショウ'), (9, 'ツカサエンゼル')] [('6-9-10', 2540)] [('6-10-9', 11570)]
+9 18:35 2.1 [(2, 'キメツノココロ'), (9, 'マサムネ'), (8, 'カイセキングオー')] [('2-8-9', 7090)] [('2-9-8', 45170)]
+10 19:10 2.1 [(4, 'キタノトップエース'), (6, 'イワキボブ'), (1, 'アアモンドノサップ')] [('1-4-6', 4910)] [('4-6-1', 21080)]
+11 19:40 2.1 [(1, 'ジェイホース'), (8, 'ホクセイハリアー'), (6, 'アオノソルテ')] [('1-6-8', 3780)] [('1-8-6', 12450)]
+12 20:10 2.1 [(3, 'ホクショウサクラ'), (2, 'エクレール'), (8, 'アシュラダイマオー')] [('2-3-8', 33290)] [('3-2-8', 335730)]
+{"date": "2026-12-19", "venue": "帯広ばんえい", "primary_source": "NAR公式 keiba.go.jp", "list_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f19&k_babaCode=3", "list_取得時刻JST": "2026-12-21T21:57:59+09:00", "最終R発走": "20:00", "total_R": 12, "確定R": 12, "未確定R": [], "raw_dir": "/tmp/banma_raw_2026-12-19", "note": "払戻は100円あたり。未確定はnull。予測特徴には使わない。", "validation_ng": [10]}
+1 14:05 2.4 [(6, 'ブラックシンバ'), (1, 'カワノチャタロウ'), (5, 'アアモンドサン')] [('1-5-6', 9670)] [('6-1-5', 47940)]
+2 14:40 2.4 [(1, 'キタノキボウ'), (9, 'ハゴロモジョイア'), (7, 'キタデタイショウ')] [('1-7-9', 930)] [('1-9-7', 3480)]
+3 15:10 2.4 [(10, 'スピードシンデレラ'), (8, 'シャインクィーン'), (6, 'イワキフィニティー')] [('6-8-10', 750)] [('10-8-6', 3130)]
+4 15:40 2.4 [(7, 'アアモンドドキドキ'), (10, 'ハゴロモトレジャー'), (4, 'メオトコトブキ')] [('4-7-10', 4850)] [('7-10-4', 29060)]
+5 16:15 2.4 [(2, 'クラウンワン'), (9, 'テンノキズナ'), (4, 'ジェットクイーン')] [('2-4-9', 4630)] [('2-9-4', 15680)]
+6 16:50 2.4 [(8, 'テツオ'), (6, 'プリンセスニコ'), (2, 'サクセスドリーム')] [('2-6-8', 1850)] [('8-6-2', 6210)]
+7 17:25 2.4 [(3, 'ハゴロモライルズ'), (9, 'マスタークィン'), (6, 'マルホンポナ')] [('3-6-9', 1620)] [('3-9-6', 8630)]
+8 17:55 2.4 [(4, 'スズノチカラ'), (3, 'ブレイブハート'), (9, 'トヨミヒラリ')] [('3-4-9', 1930)] [('4-3-9', 7900)]
+9 18:25 2.4 [(5, 'アアモンドクリン'), (6, 'スズカゼ'), (1, 'ナナイロ')] [('1-5-6', 7230)] [('5-6-1', 33350)]
+10 18:55 2.4 [(4, 'ジェイオージョ'), (1, 'リアンドノール'), (10, 'ハゴロモグルービー')] [('1-4-10', 27230)] [('4-1-10', 60980), ('4-10-1', 68870)]
+11 19:25 2.4 [(8, 'レイリーキング'), (6, 'ココロノニダイメ'), (2, 'アヤノダイマオー')] [('2-6-8', 5250)] [('8-6-2', 31010)]
+12 20:00 2.4 [(1, 'メムロボブサップ'), (8, 'タカラキングダム'), (4, 'スーパーシン')] [('1-4-8', 1320)] [('1-8-4', 2220)]
+def initial():
+    return {'schema_version': 1, 'timezone': 'Asia/Tokyo', 'unit': 'percentage point',
+            'prediction_policy': 'first successful forecast saved strictly before scheduled start; immutable; no retrospective prediction',
+            'daily_scope': 'Same date-level weather formula for all races; not a per-race weather model',
+            'formula': FORMULA, 'formula_sha256': digest(FORMULA), 'forecasts': {}, 'races': {}}
+
+def apply_predictions(log, races, evidence, now, failure=None):
+    if now.tzinfo is None: raise ValueError('Timezone required')
+    now = now.astimezone(JST)
+    for race in races:
+        rid = race['race_id']; start = parse(race['scheduled_start_at'])
+        row = log['races'].setdefault(rid, {**race, 'predicted_moisture': None,
+              'prediction_saved_at': None, 'prediction_status': 'missing', 'attempts': [],
+              'actual_moisture': None, 'actual_observed_at': None, 'actual_history': []})
+        if row['scheduled_start_at'] != race['scheduled_start_at']:
+            raise ValueError(f'Schedule changed for {rid}; manual audit required, snapshot not overwritten')
+        if row['prediction_saved_at'] is not None or row['prediction_status'] == 'missed_prestart':
+            continue
+        if now >= start:
+            row['prediction_status'] = 'missed_prestart'
+            continue
+        try:
+            if failure: raise ValueError(failure)
+            value, inputs = forecast_inputs(evidence, race['date'], now)
+            key = digest(evidence)
+            log['forecasts'].setdefault(key, evidence)
+
+---
+exit_code: 0
+elapsed_ms: 54936
+ended_at: 2026-12-21T12:58:24.233Z
+---

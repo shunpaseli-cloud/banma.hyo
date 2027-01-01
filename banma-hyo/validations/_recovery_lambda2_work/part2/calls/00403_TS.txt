@@ -1,0 +1,6 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const N="/home/workdir/banma-hyo/validations/recency_weighted_20270101";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const [r,u]=await Promise.all([shell({command:`ls -d ${N} 2>&1; mkdir ${N} && cd /home/workdir/banma-hyo && B=${O}/protected_after_etune.sha256 && sha256sum -c $B --quiet && echo CHECK_OK && awk '{print $2}' $B | xargs sha256sum > ${N}/protected_before.sha256 && wc -l < ${N}/protected_before.sha256; head -c 400 /home/workdir/banma-hyo/validations/one_hit_vs_zero_hit_20261228/_baseline_race.csv; echo; grep -n "def yrun" -A3 ${O}/s9_longhist2.py | head -5`}), checkSubscriptionUsage({})]);
+console.log(r.stdout, r.stderr.slice(-300)); console.log(u.slice(0,100));

@@ -1,0 +1,58 @@
+== 2027-01-01 22:13:13 JST run_prod_prediction_save date=2027-01-02 rule=kakutei dir=/workspace/banma-hyo/ops/work/day_20270102_20270101_221313
+保護3ファイル OK
+worktree /workspace/banma-hyo/ops/work/day_20270102_20270101_221313/wt at a9802a1
+{"status": "ok", "date": "2027-01-02", "n_races": 12, "n_horses": 115, "horses_per_race": {"1": 10, "2": 10, "3": 10, "4": 10, "5": 10, "6": 10, "7": 10, "8": 7, "9": 10, "10": 9, "11": 10, "12": 9}, "out": "/workspace/banma-hyo/ops/work/day_20270102_20270101_221313/racecard/nar/races_20270102.csv"}
+OK 12 races (2027-01-02)
+{"out": "/workspace/banma-hyo/ops/work/day_20270102_20270101_221313/racecard/races_20270102.json", "races": 12, "horses": 115, "notes": []}
+{"stage": "stage1", "date": "2027-01-02", "result": [["20270102-R01", "saved"], ["20270102-R02", "saved"], ["20270102-R03", "saved"], ["20270102-R04", "saved"], ["20270102-R05", "saved"], ["20270102-R06", "saved"], ["20270102-R07", "saved"], ["20270102-R08", "saved"], ["20270102-R09", "saved"], ["20270102-R10", "saved"], ["20270102-R11", "saved"], ["20270102-R12", "saved"]]}
+{"date":"2027-01-02","races":12,"stages":["stage1"],"values":{"20270102-R01":2.8,"20270102-R02":2.8,"20270102-R03":2.8,"20270102-R04":2.8,"20270102-R05":2.8,"20270102-R06":2.8,"20270102-R07":2.7,"20270102-R08":2.7,"20270102-R09":2.7,"20270102-R10":2.7,"20270102-R11":2.7,"20270102-R12":2.7}}
+{"out":"/workspace/banma-hyo/ops/work/day_20270102_20270101_221313/prod_app","races":12,"available":12,"protected":{"learned_model.json":"e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893","learned_model_y_signals_p9.json":"5194e13b06009d7527f4bde7bffa3ec7765c66ada4b689f324290566e0851ca3","learned_model_rain.json":"470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b"}}
+20270102-R01 ≥4歳平場 雨帯 9-7-10 -> 9-7-10 base 合議相手 未着のため基準HBOX（なし）
+20270102-R02 ≤3歳 雨帯 4-9-2 -> 4-9-2 base 合議相手 未着のため本番アプリBOX（なし）
+20270102-R03 ≤3歳 雨帯 9-6-4 -> 9-6-4 base 合議相手 未着のため本番アプリBOX（なし）
+20270102-R04 ≤3歳 雨帯 7-10-1 -> 7-10-1 base 合議相手 未着のため本番アプリBOX（なし）
+20270102-R05 ≥4歳平場 雨帯 9-2-5 -> 9-2-5 base 合議相手 未着のため基準HBOX（なし）
+20270102-R06 ≤3歳 雨帯 3-10-9 -> 3-10-9 base 合議相手 未着のため本番アプリBOX（なし）
+20270102-R07 ≥4歳平場 雨帯 6-1-4 -> 6-1-4 base 合議相手 未着のため基準HBOX（なし）
+20270102-R08 重賞 雨帯 5-4-6 -> 5-3-4 rebuild_p4_graded 
+20270102-R09 ≥4歳平場 雨帯 8-9-4 -> 8-9-4 base 合議相手 未着のため基準HBOX（なし）
+20270102-R10 ≥4歳平場 雨帯 1-8-4 -> 1-8-4 base 合議相手 未着のため基準HBOX（なし）
+20270102-R11 ≥4歳平場 雨帯 2-10-3 -> 2-10-3 base 合議相手 未着のため基準HBOX（なし）
+20270102-R12 ≥4歳平場 雨帯 1-3-5 -> 1-3-5 base 合議相手 未着のため基準HBOX（なし）
+コラム（editorial）未更新で BOX が変わるレース: ['20270102-R01', '20270102-R03', '20270102-R04', '20270102-R06', '20270102-R07', '20270102-R09', '20270102-R10', '20270102-R11', '20270102-R12']
+{"previous": "pred-20270101T194536JST-65f585763a18", "version": "pred-20270101T221450JST-cc309b7a3f1b", "generated": "2027-01-01T22:14:50+09:00", "changed": [{"race_id": "20270102-R01", "old": [9, 6, 7], "new": [9, 7, 10]}, {"race_id": "20270102-R03", "old": [9, 4, 8], "new": [9, 6, 4]}, {"race_id": "20270102-R04", "old": [1, 3, 10], "new": [7, 10, 1]}, {"race_id": "20270102-R06", "old": [3, 9, 2], "new": [3, 10, 9]}, {"race_id": "20270102-R07", "old": [6, 1, 8], "new": [6, 1, 4]}, {"race_id": "20270102-R09", "old": [4, 8, 6], "new": [8, 9, 4]}, {"race_id": "20270102-R10", "old": [1, 5, 8], "new": [1, 8, 4]}, {"race_id": "20270102-R11", "old": [2, 4, 10], "new": [2, 10, 3]}, {"race_id": "20270102-R12", "old": [1, 3, 8], "new": [1, 3, 5]}], "dry_run": false}
+PASS confidence-date
+PASS race-results
+PASS confidence-results
+PASS official-finishes
+FAIL(known) readable-ui
+FAIL(known) shared-snapshot
+PASS test_moisture_log
+FAIL(known) short-comments
+FAIL(known) original-confidence-table
+PASS prediction-persistence
+PASS results-no-scroll
+PASS card-score-age4
+PASS graded5-age4
+PASS racecard-view
+PASS recent-form
+PASS posthoc-results
+FAIL(known) moisture-v2
+PASS y-signals-model
+PASS plus9-age4-elo
+PASS age4-classup-wet
+PASS age4-classup-prevday
+PASS age4-classup-tiered
+PASS age4-elo-h50
+FAIL(known) age3-heavy-classup
+PASS test_moisture_v2
+PASS default-results-view
+PASS date-persistence
+pass=21 known_fail=6 unexpected_fail=0
+{"latest_saved_date": "2027-01-02", "bundled_racecard_dates_tail": ["2026-12-20", "2026-12-21", "2026-12-28"], "conflict": []}
+main ブランチ: release-main-20270101_221453 (9edac8e)  gh-pages worktree: /workspace/banma-hyo/ops/work/day_20270102_20270101_221313/release_20270101_221453/ghp (245b174)
+公開はユーザー承認後に手動で（この2行。push URL はクローンで無効化済みなので先に戻す）:
+  git -C /workspace/banma-hyo/ops/work/day_20270102_20270101_221313/wt remote set-url --push origin https://github.com/shunpaseli-cloud/banma.hyo.git
+  git -C /workspace/banma-hyo/ops/work/day_20270102_20270101_221313/wt push origin release-main-20270101_221453:main && git -C /workspace/banma-hyo/ops/work/day_20270102_20270101_221313/release_20270101_221453/ghp push origin HEAD:gh-pages
+ビルド後の公開JSONとBOXの照合: OK 全R一致
+== done 2027-01-01 22:17:45 JST dir=/workspace/banma-hyo/ops/work/day_20270102_20270101_221313

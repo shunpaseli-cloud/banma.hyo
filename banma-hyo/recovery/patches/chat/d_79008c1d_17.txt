@@ -1,0 +1,207 @@
+<cursor_untrusted_data_redacted source="TS">
+204
+#!/usr/bin/env python3
+"""基準 H_prev_all3 × 再建 P4_layer_rule 合議BOX検証。事前登録 preregistered_rules.json に従う。入力は読み取り専用。"""
+import ast, json
+import numpy as np, pandas as pd
+OUT = '/home/workdir/banma-hyo/validations/consensus_box_20270101/'
+HYO = '/home/workdir/banma-hyo/'
+RB = '/home/workdir/banma-v2-rebuild/experiments/'
+STAKE = 600
+LAYERS = ['≤3歳', '≥4歳平場', '重賞']
+RULES = ['R1', 'R2', 'R3', 'R4']
+
+def judge_box(box, plist, t3, dh):
+    b = set(int(x) for x in str(box).split('-'))
+    assert len(b) == 3, box
+    h, p = 0, 0.0
+    for combo, yen in plist:
+        if set(combo) == b:
+            h = 1; p += float(yen)
+    k = len(b & t3)
+    z = int(k == 0 and not bool(dh))
+    return h, p, z, k
+
+def fmt(s):
+    return '-'.join(map(str, sorted(int(x) for x in s)))
+
+# ---------- データ ----------
+H = pd.read_pickle(HYO + 'validations/missed_horse_profile_20270101/horse_dataset.pkl')
+H = H[['rid', 'date', 'layer', 'umaban', 'score', 'model_rank', 'in_box']].rename(columns={'score': 'score_b', 'model_rank': 'mr_b'})
+R = pd.read_csv(HYO + 'validations/missed_horse_profile_20270101/race_dataset.csv')
+R['pays_p'] = R['pays'].apply(ast.literal_eval)
+R['t3'] = R['top3set'].apply(lambda s: set(ast.literal_eval(s)))
+
+p4 = pd.read_csv(RB + 'outputs/phase4_scores.csv.gz')
+p4 = p4[(p4.model == 'P4_layer_rule') & p4.split.isin(['Split3_Fold2024', 'Split3_Fold2025', 'Split3_Fold2026'])]
+p7 = pd.read_csv(RB + 'phase7/phase7_rule_scores.csv.gz')
+p7 = p7[(p7.model == 'P4_layer_rule') & (p7.split == 'Split3_Fold2024_innerSel2023H2')]
+P = pd.concat([p4, p7])[['rid', 'umaban', 'score', 'split']].rename(columns={'score': 'score_p'})
+assert not P.duplicated(['rid', 'umaban']).any()
+
+M = H.merge(P, on=['rid', 'umaban'], how='inner')
+cnt_h = H.groupby('rid').size(); cnt_m = M.groupby('rid').size()
+bad = [r for r in cnt_m.index if cnt_h[r] != cnt_m[r]]
+print('races with P4', M.rid.nunique(), 'runner-count mismatch races', len(bad))
+M = M[~M.rid.isin(bad)].copy()
+
+# 順位
+M = M.sort_values(['rid', 'mr_b', 'umaban']).copy()
+M['rb'] = M.groupby('rid').cumcount() + 1
+M = M.sort_values(['rid', 'score_p', 'umaban'], ascending=[True, False, True]).copy()
+M['rp'] = M.groupby('rid').cumcount() + 1
+M['borda'] = M.rb + M.rp
+def z(s):
+    sd = s.std(ddof=0)
+    return (s - s.mean()) / sd if sd > 0 else s * 0.0
+M['zb'] = M.groupby('rid').score_b.transform(z)
+M['zp'] = M.groupby('rid').score_p.transform(z)
+M['zavg'] = (M.zb + M.zp) / 2
+
+base_set = M[M.in_box == 1].groupby('rid').umaban.apply(set)
+p4_set = M[M.rp <= 3].groupby('rid').umaban.apply(set)
+
+def pick(g, keys, asc, locked=()):
+    chosen = list(locked)
+    rest = g[~g.umaban.isin(chosen)].sort_values(keys + ['rb', 'umaban'], ascending=asc + [True, True])
+    chosen += list(rest.umaban.head(3 - len(chosen)))
+    assert len(chosen) == 3
+    return set(int(x) for x in chosen)
+
+rows = []
+for rid, g in M.groupby('rid'):
+    bs, ps = base_set[rid], p4_set[rid]
+    inter = bs & ps
+    rows.append(dict(rid=rid, box_base=fmt(bs), box_p4=fmt(ps), overlap=len(inter),
+                     box_R1=fmt(pick(g, ['borda'], [True])),
+                     box_R2=fmt(pick(g, ['borda'], [True], inter)),
+                     box_R3=fmt(pick(g, ['zavg'], [False])),
+                     box_R4=fmt(pick(g, ['rb'], [True], inter))))
+BX = pd.DataFrame(rows)
+
+D = R[['rid', 'date', 'layer', 'year', 'half', 'band_prerace', 'box', 'hit', 'pay', 'zero', 'pays_p', 't3', 'deadheat']].merge(BX, on='rid', how='inner')
+print('baseline stored box == recomputed base set', (D.box == D.box_base).mean(), (D.box != D.box_base).sum())
+D['agree'] = np.where(D.overlap == 3, '一致', '食い違い')
+
+def ev(df, col):
+    out = [judge_box(b, pl, t3, dh) for b, pl, t3, dh in zip(df[col], df.pays_p, df.t3, df.deadheat)]
+    return pd.DataFrame(out, columns=['h', 'p', 'z', 'k'], index=df.index)
+
+for name, col in [('base', 'box_base'), ('p4', 'box_p4')] + [(r, 'box_' + r) for r in RULES]:
+    e = ev(D, col)
+    for c in e.columns:
+        D[f'{name}_{c}'] = e[c]
+print('baseline stored hit/pay/zero reproduced', (D.base_h == D.hit).mean(), np.isclose(D.base_p, D.pay).mean(), (D.base_z == D.zero).mean())
+D.drop(columns=['pays_p', 't3']).to_csv(OUT + 'race_level_consensus.csv', index=False)
+
+def met(g, pre):
+    n = len(g)
+    if n == 0: return dict(races=0, hits=0, roi=None, roi_ex_top3=None, zero=0)
+    Pv = g[pre + '_p'].values; top = np.sort(Pv)[::-1][:3]
+    return dict(races=n, hits=int(g[pre + '_h'].sum()), roi=round(Pv.sum() / (n * STAKE) * 100, 2),
+                roi_ex_top3=round((Pv.sum() - top.sum()) / ((n - 3) * STAKE) * 100, 2) if n > 3 else None,
+                zero=int(g[pre + '_z'].sum()))
+
+MODELS = [('基準', 'base'), ('P4', 'p4')] + [(r, r) for r in RULES]
+
+def table(df, groups):
+    rows = []
+    for gname, g in groups(df):
+        bm = met(g, 'base')
+        for mname, pre in MODELS:
+            m = met(g, pre)
+            rows.append(dict(group=gname, model=mname, **m,
+                             d_hits=m['hits'] - bm['hits'],
+                             d_roi=round(m['roi'] - bm['roi'], 2) if m['roi'] is not None else None,
+                             changed_vs_base=int((g['box_' + pre] != g.box_base).sum()) if pre not in ('base',) else 0))
+    return pd.DataFrame(rows)
+
+F = D[(D.date >= '2024-01-01') & (D.date <= '2026-12-21')].copy()
+print('eval races', len(F))
+
+S = table(F, lambda df: [('全体', df)] + [(L, df[df.layer == L]) for L in LAYERS])
+S.to_csv(OUT + 'summary_overall_layers.csv', index=False)
+pd.set_option('display.width', 250); pd.set_option('display.max_rows', 500)
+print(S.to_string())
+
+rows = []
+for dim, col in [('年', 'year'), ('半期', 'half'), ('水分帯(発走前)', 'band_prerace')]:
+    t = table(F, lambda df: [(str(k), g) for k, g in df.groupby(col)])
+    t.insert(0, 'dim', dim); rows.append(t)
+    for L in LAYERS:
+        t = table(F[F.layer == L], lambda df: [(str(k), g) for k, g in df.groupby(col)])
+        t.insert(0, 'dim', dim); t.insert(1, 'layer', L); rows.append(t)
+BD = pd.concat(rows)
+BD.to_csv(OUT + 'breakdown_year_half_moisture.csv', index=False)
+print(BD[BD.layer.isna()].to_string())
+
+AG = table(F, lambda df: [(k, g) for k, g in df.groupby('agree')] + [(f'重なり{k}頭', g) for k, g in df.groupby('overlap')])
+AG2 = []
+for L in LAYERS:
+    t = table(F[F.layer == L], lambda df: [(k, g) for k, g in df.groupby('agree')]); t.insert(0, 'layer', L); AG2.append(t)
+AG = pd.concat([AG] + AG2)
+AG.to_csv(OUT + 'agreement_overlap_breakdown.csv', index=False)
+print(AG.to_string())
+print('overlap distribution', F.overlap.value_counts().sort_index().to_dict())
+print('overlap by layer', pd.crosstab(F.layer, F.overlap).to_dict())
+
+# ---------- ブートストラップ ----------
+def boot(df, pre, B=2000, seed=42):
+    ud, inv = np.unique(df.date.values, return_inverse=True)
+    nd = len(ud)
+    dh = np.bincount(inv, weights=(df[pre + '_h'] - df.base_h).astype(float), minlength=nd)
+    dp = np.bincount(inv, weights=(df[pre + '_p'] - df.base_p).astype(float), minlength=nd)
+    n_d = np.bincount(inv, minlength=nd).astype(float)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, nd, size=(B, nd))
+    hits = dh[idx].sum(1)
+    rr = dp[idx].sum(1) / (n_d[idx].sum(1) * STAKE) * 100
+    return dict(meeting_days=nd, d_hits=int((df[pre + '_h'] - df.base_h).sum()),
+                d_hits_lo=float(np.percentile(hits, 2.5)), d_hits_hi=float(np.percentile(hits, 97.5)),
+                d_roi=round(float((df[pre + '_p'] - df.base_p).sum() / (len(df) * STAKE) * 100), 2),
+                d_roi_lo=round(float(np.percentile(rr, 2.5)), 2), d_roi_hi=round(float(np.percentile(rr, 97.5)), 2),
+                p_both_ge=float(((hits >= 0) & (rr >= 0)).mean()))
+rows = []
+for mname, pre in MODELS[1:]:
+    for gname, g in [('全体', F)] + [(L, F[F.layer == L]) for L in LAYERS] + [('食い違い', F[F.agree == '食い違い'])]:
+        rows.append(dict(model=mname, group=gname, **boot(g, pre)))
+BO = pd.DataFrame(rows)
+BO.to_csv(OUT + 'bootstrap_meeting_day.csv', index=False)
+print(BO.round(3).to_string())
+
+# ---------- 判定 ----------
+yr = BD[(BD.dim == '年') & BD.layer.isna()]
+jud = []
+for r in RULES:
+    o = S[(S.group == '全体') & (S.model == r)].iloc[0]
+    y = yr[yr.model == r]
+    yrs_ok = int(((y.d_hits >= 0) & (y.d_roi >= 0)).sum())
+    champ = bool(o.d_hits >= 0 and o.d_roi >= 0 and yrs_ok >= 2)
+    roi_only = bool(o.d_roi > 0 and o.d_hits < 0)
+    jud.append(dict(rule=r, hits=int(o.hits), roi=o.roi, d_hits=int(o.d_hits), d_roi=o.d_roi, years_both_ge=yrs_ok,
+                    year_detail='; '.join(f"{a.group}:{a.d_hits:+d}/{a.d_roi:+.2f}pt" for a in y.itertuples()),
+                    champion=champ, roi_only_improved=roi_only))
+J = pd.DataFrame(jud)
+J.to_csv(OUT + 'judgement.csv', index=False)
+print(J.to_string())
+
+# ---------- 上位3レース寄与 ----------
+rows = []
+for r in RULES:
+    d = F[r + '_p'].sum() - F.base_p.sum()
+    top = F.assign(dp=F[r + '_p'] - F.base_p).sort_values('dp', ascending=False).head(3)
+    rows.append(dict(rule=r, net_pay_diff=float(d), top3_gain_sum=float(top.dp.sum()),
+                     top3_races=';'.join(f"{a.rid}:{int(a.dp)}" for a in top.itertuples()),
+                     share_top3=round(float(top.dp.sum() / d), 3) if d > 0 else None,
+                     gained_hits=int(((F[r + '_h'] == 1) & (F.base_h == 0)).sum()),
+                     lost_hits=int(((F[r + '_h'] == 0) & (F.base_h == 1)).sum())))
+TC = pd.DataFrame(rows); TC.to_csv(OUT + 'top3_contribution.csv', index=False); print(TC.to_string())
+
+# ---------- 参考：2023年後半 ----------
+G = D[(D.date >= '2023-07-01') & (D.date <= '2023-12-31')].copy()
+REF = table(G, lambda df: [('全体', df)] + [(L, df[df.layer == L]) for L in LAYERS] + [(k, g) for k, g in df.groupby('agree')])
+REF.to_csv(OUT + 'reference_2023H2.csv', index=False)
+print('2023H2 races', len(G), G.date.min(), G.date.max())
+print(REF.to_string())
+[cells[5]]
+</cursor_untrusted_data_redacted>

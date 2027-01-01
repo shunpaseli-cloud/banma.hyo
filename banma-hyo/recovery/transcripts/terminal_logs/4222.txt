@@ -1,0 +1,18 @@
+---
+pid: 537419
+cwd: "/workspace/banma_band_winner_profiles"
+command: "cd /workspace/banma_band_winner_profiles/prevday_v2; cat > scripts/11_select.py <<'E'\n\"\"\"Stage 1 (selection 2023-24 only) for ALL terms (single, 2-way, 3-way) x layer(Y,O_normal) x sign x w, under BOTH bandings (band_prev = previous-day, band_off = official).\nOne pass per (term, layer, sign, w) over all selection races of the layer; per-unit stats are subsets (races are independent).\"\"\"\nimport sys, time, numpy as np, pandas as pd\nfrom multiprocessing import Pool\nsys.path.insert(0, \"/workspace/banma_band_winner_profiles/prevday_v2/kit\")\nfrom eval import Kit, STAKE\nfrom candidate_space import singles, twoway, threeway, SIGNS, WS, UNITS\nK = Kit(); T = [(1, t) for t in singles()] + [(2, t) for t in twoway()] + [(3, t) for t in threeway()]\nSEL = K.period == \"sel\"; LM = {L: (K.layer == L) & SEL for L in (\"Y\", \"O_normal\")}\nBC = {\"prev\": K.races.band_prev.values, \"off\": K.races.band_off.values}\nUM = {(bk, L, b): LM[L] & (np.isin(BC[bk], [\"rain\", \"heavy\"]) if b == \"wet\" else (BC[bk] == b)) for bk in BC for (L, b) in UNITS}\nPH, PP = K.prod\ndef work(ti):\n    order, items = T[ti]; out = []\n    for L in (\"Y\", \"O_normal\"):\n        base = K.adjustment(list(items), L, 1, 1.0)\n        for s in SIGNS:\n            for w in WS:\n                h, p = K.run(s * w * base, LM[L])\n                for (bk, LL, b), m in UM.items():\n                    if LL != L: continue\n                    n = int(m.sum()); out.append((ti, order, bk, L, b, s, w, n, int(h[m].sum()), int(PH[m].sum()), float(p[m].sum() / (n * STAKE)), float(PP[m].sum() / (n * STAKE)), int(((h[m] != PH[m]) | (p[m] != PP[m])).sum())))\n    return out\nif __name__ == \"__main__\":\n    print(\"terms\", len(T), {o: sum(1 for x in T if x[0] == o) for o in (1, 2, 3)}, flush=True); t0 = time.time(); rows = []\n    with Pool(8) as pool:\n        for k, r in enumerate(pool.imap_unordered(work, range(len(T)), chunksize=40)):\n            rows.extend(r)\n            if k % 2000 == 0: print(k, round(time.time() - t0), flush=True)\n    df = pd.DataFrame(rows, columns=[\"ti\", \"order\", \"banding\", \"layer\", \"band\", \"sign\", \"w\", \"sel_races\", \"sel_hits\", \"sel_prod_hits\", \"sel_roi\", \"sel_prod_roi\", \"boxes_changed\"])\n    df[\"features\"] = df.ti.map(lambda i: \"×\".join(T[i][1])); df.sort_values([\"banding\", \"ti\", \"layer\", \"band\", \"sign\", \"w\"]).to_csv(\"outputs/selection_all.csv.gz\", index=False)\n    print(\"rows\", len(df), \"sec\", round(time.time() - t0))\nE\nnohup python3 scripts/11_select.py > outputs/select.log 2>&1 &\nsleep 45; cat outputs/select.log"
+status: succeeded
+started_at: 2026-12-06T14:07:19.680Z
+running_for_ms: 45070    
+---
+terms 16220 {1: 40, 2: 1020, 3: 15160}
+0 2
+2000 18
+4000 36
+
+---
+exit_code: 0
+elapsed_ms: 45070
+ended_at: 2026-12-06T14:08:04.750Z
+---

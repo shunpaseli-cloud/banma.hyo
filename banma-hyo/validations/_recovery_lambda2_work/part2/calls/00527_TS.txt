@@ -1,0 +1,116 @@
+import { writeFile, shell } from "bot/box";
+await writeFile({path:W+"/s2_score.py",contents:`#!/usr/bin/env python3
+import sys, json, pickle, itertools, urllib.request, math, time
+import numpy as np, pandas as pd
+sys.path.insert(0, "/workspace/banma_exp_age4_retrain/scripts")
+from common import *
+sys.path.insert(0,'/workspace/banma_band_winner_profiles/prevday_v2/kit'); import lib_frame as LF
+OUT = "/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2"
+H = "/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101"
+D = pickle.load(open(f"{OUT}/fe_from_oct.pkl", "rb")); fe = {r["rid"]: r for r in D["fe_new"]}
+MJ = json.load(open(f"{OUT}/frozen_model_oct_nov2026.json"))
+MOD = {mo: (np.array(v["mu"]), np.array(v["sd"]), np.array(v["beta"])) for mo, v in MJ.items()}
+def score(r, mo): mu, sd, beta = MOD[mo]; Z = (np.array([[x['f'][k] for k in FEATS_ELO] for x in r['rows']]) - mu) / sd; return Z @ beta
+ob = np.load("/workspace/banma_seasonal_v3_20261214/outputs/o_base.npz"); K = Kit(); LK = LF.Frame(); assert len(K.feat) == len(LK.u)
+bx = pickle.load(open('/workspace/banma_seasonal_why_20261214/outputs/o_boxes.pkl', 'rb'))
+KR = pd.read_csv('/workspace/banma_band_winner_profiles/prevday_v2/kit/races.csv')
+zc_kit = LK.zcol('class_up')
+def wv(m): return 0.5 if m >= 2.5 else (0.25 if m >= 1.8 else 0.0)
+def zin(v):
+    v = np.asarray(v, float); ok = np.isfinite(v)
+    if ok.sum() < 2: return np.zeros(len(v))
+    m = v[ok].mean(); sd = v[ok].std(); return np.where(ok, (v - m) / sd, 0.0) if sd > 0 else np.zeros(len(v))
+PERM = list(itertools.permutations(range(3)))
+def plbox(s):
+    s = np.asarray(s, float); p = np.exp(s - s.max()); p /= p.sum(); best = None; bv = -1
+    for c in itertools.combinations(range(len(s)), 3):
+        t = 0.0
+        for a, b, cc in PERM:
+            pa, pb, pc = p[c[a]], p[c[b]], p[c[cc]]; t += pa * pb / (1 - pa) * pc / (1 - pa - pb)
+        if t > bv: bv = t; best = c
+    return best
+# ---------- (1) agreement on last meetings <= Nov 7 (Oct + Nov 1-7 O_normal kit races)
+rows = []; rraces = []
+for i, rid in enumerate(K.races.rid.values):
+    d = K.date[i]
+    if K.layer[i] != "O_normal" or d < "2026-10-01": continue
+    s_, e_ = K.start[i], K.end[i]; r = fe[rid]; u = list(K.u[s_:e_])
+    assert u == [x["no"] for x in r["rows"]], rid
+    sc = score(r, d[:7]); fz = ob["O_H50"][s_:e_]
+    yh = float(KR.set_index("rid").pred_prevday_moisture[rid]); w = wv(yh)
+    # class_up from ext arrays (same source as kit) and z within race
+    cu = LK.col('class_up')[s_:e_]; z = zin(cu)
+    fin_ext = sc - 0.605 * w * z; fin_frz = bx['PROD']['score'][s_:e_]
+    b_ext = sorted(u[j] for j in plbox(fin_ext)); b_frz = sorted(int(x) for x in bx['PROD']['box'][i])
+    b_frz2 = sorted(u[j] for j in plbox(fin_frz))
+    for j, no in enumerate(u): rows.append(dict(date=d, rid=rid, no=no, ext_base=sc[j], frozen_base=fz[j], ext_final=fin_ext[j], frozen_final=fin_frz[j], kit_z_class_up=zc_kit[s_ + j], ext_z_class_up=z[j]))
+    rraces.append(dict(date=d, rid=rid, yhat=yh, w=w, box_ext="-".join(map(str, b_ext)), box_frozen_pkl="-".join(map(str, b_frz)), box_frozen_recomp="-".join(map(str, b_frz2)), same=b_ext == b_frz))
+A = pd.DataFrame(rows); AR = pd.DataFrame(rraces)
+A.to_csv(f"{OUT}/agree_horse_oct_nov7.csv", index=False); AR.to_csv(f"{OUT}/agree_race_oct_nov7.csv", index=False)
+def agr(a, ar):
+    return dict(races=len(ar), horses=len(a), corr_base=float(np.corrcoef(a.ext_base, a.frozen_base)[0, 1]), maxdiff_base=float((a.ext_base - a.frozen_base).abs().max()),
+                corr_final=float(np.corrcoef(a.ext_final, a.frozen_final)[0, 1]), maxdiff_final=float((a.ext_final - a.frozen_final).abs().max()),
+                box_agree=float(ar.same.mean()), box_pkl_vs_recomp=float((ar.box_frozen_pkl == ar.box_frozen_recomp).mean()), zdiff=float((a.kit_z_class_up - a.ext_z_class_up).abs().max()))
+AG = {"Nov1-7": agr(A[A.date >= "2026-11-01"], AR[AR.date >= "2026-11-01"]), "Oct": agr(A[A.date < "2026-11-01"], AR[AR.date < "2026-11-01"]),
+      "Nov1-7_dates": sorted(AR[AR.date >= "2026-11-01"].date.unique().tolist())}
+print(json.dumps(AG, indent=1), flush=True)
+# ---------- moisture for new dates: L (prev meeting last official), P0 (Open-Meteo previous_day1), MORN (S1 / prev final)
+E = json.load(open(f"{H}/canonical_races_ext.json")); MORN = json.load(open(f"{H}/morning_moisture_by_race.json"))
+off = {}; 
+for r in E: off[r["race_id"]] = (r["date"], r["race_no"], r.get("moisture"))
+last = {}
+for rid, (d, n, m) in sorted(off.items(), key=lambda x: (x[1][0], x[1][1])):
+    if m is not None: last[d] = m
+dates_all = sorted(last)
+I = pd.read_csv(f"{H}/horse_index_ext.csv"); Z = np.load(f"{H}/horse_arrays_ext.npz"); key = {(r, int(u)): i for i, (r, u) in enumerate(zip(I.rid, I.u))}
+lay = I.groupby("rid").layer.first()
+newr = sorted([rid for rid in fe if rid >= "20261108" and lay.get(rid) == "O_normal" and fe[rid]["rtype"] == "pure_O"])
+ndates = sorted({fe[r]["date"] for r in newr})
+def p0(day):
+    u = f'https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.917397&longitude=143.1454&hourly=precipitation_previous_day1&timezone=Asia%2FTokyo&start_date={day}&end_date={day}'
+    j = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'banma-hyo-band-prevday'}), timeout=30))
+    vals = [v for t, v in zip(j['hourly']['time'], j['hourly']['precipitation_previous_day1']) if t[:10] == day]
+    return round(sum(vals), 4) if len(vals) == 24 and all(v is not None for v in vals) else None
+# P0 check vs kit for Nov 1-7 dates
+chk = {}
+for d in AG["Nov1-7_dates"]:
+    try: chk[d] = dict(fetched=p0(d), kit=float(KR[KR.date == d].fc_prevday_P0_mm.iloc[0]))
+    except Exception as e: chk[d] = dict(err=str(e))
+print("P0 check", chk, flush=True)
+DAY = {}
+for d in ndates:
+    prev = [x for x in dates_all if x < d]; L = last[prev[-1]] if prev else None
+    try: P0 = p0(d)
+    except Exception as e: P0 = None
+    c = [0.7770628077596384, 0.48529863341640816, 0.3223385080660951]
+    yh = (c[0] + c[1] * L + c[2] * math.log1p(P0)) if (L is not None and P0 is not None) else (float(L) if L is not None else None)
+    DAY[d] = dict(prev_meeting=prev[-1] if prev else None, L=L, P0_mm=P0, yhat=yh, formula="const+b*L+c*log1p(P0)" if P0 is not None else "L_only")
+json.dump(dict(agree=AG, p0_check=chk, days=DAY), open(f"{OUT}/moisture_and_agree.json", "w"), indent=1, ensure_ascii=False)
+out = []; rsum = []
+for rid in newr:
+    r = fe[rid]; d = r["date"]; u = [x["no"] for x in r["rows"]]
+    sc = score(r, "2026-11")
+    cu = np.array([Z["Xex"][key[(rid, no)], 3] if (rid, no) in key else np.nan for no in u]); z = zin(cu)
+    res = {}
+    for tag, m in (("yhat", DAY[d]["yhat"]), ("morn", MORN.get(rid))):
+        w = wv(m) if m is not None else 0.0; fin = sc - 0.605 * w * z; b = sorted(u[j] for j in plbox(fin)); res[tag] = (m, w, fin, b)
+    rk = np.argsort(-res["yhat"][2]).argsort() + 1
+    for j, no in enumerate(u):
+        out.append(dict(日付=d, レース=rid, 馬=no, スコア=round(float(res["yhat"][2][j]), 6), 順位=int(rk[j]), BOXの3頭="-".join(map(str, res["yhat"][3])),
+                        O_H50基礎=round(float(sc[j]), 6), class_up=cu[j], 水分_前日帯yhat=round(res["yhat"][0], 4), 補正重み=res["yhat"][1],
+                        スコア_朝水分版=round(float(res["morn"][2][j]), 6), BOX_朝水分版="-".join(map(str, res["morn"][3])), 朝水分=res["morn"][0]))
+    f = set(int(x) for x in r["trifecta"][0]) if r["trifecta"] else set()
+    t3 = set(x["no"] for x in r["rows"] if x["finish"] in (1, 2, 3))
+    pay = sum(y for c_, y in zip(r["trifecta"], r["tri_yen"]) if set(c_) == set(res["yhat"][3]))
+    paym = sum(y for c_, y in zip(r["trifecta"], r["tri_yen"]) if set(c_) == set(res["morn"][3]))
+    rsum.append(dict(date=d, rid=rid, n=len(u), box=res["yhat"][3], box_morn=res["morn"][3], w=res["yhat"][1], w_morn=res["morn"][1], hit=int(pay > 0), pay=pay, hit_morn=int(paym > 0), pay_morn=paym,
+                     inbox_top3=len(set(res["yhat"][3]) & t3)))
+C = pd.DataFrame(out); C.to_csv(f"{OUT}/age4flat_scores_20261108_20261230.csv", index=False, encoding="utf-8-sig")
+S = pd.DataFrame(rsum); S.to_csv(f"{OUT}/age4flat_race_summary_20261108_20261230.csv", index=False)
+print("CSV rows", len(C), "races", len(S), "dates", S.date.min(), S.date.max(), S.date.nunique())
+print("hits", S.hit.sum(), "roi", S.pay.sum() / 600 / len(S), "| morn hits", S.hit_morn.sum(), "roi", S.pay_morn.sum() / 600 / len(S), "box differ", int((S.box.astype(str) != S.box_morn.astype(str)).sum()))
+print("0頭絡み", int((S.inbox_top3 == 0).sum()), S.inbox_top3.value_counts().to_dict())
+print(json.dumps(DAY, ensure_ascii=False))
+`});
+const r=await shell({command:`cd ${W}; timeout 700 python3 s2_score.py 2>&1 | tail -70`, block_until_ms:720000});
+console.log(r.stdout.slice(-9000));

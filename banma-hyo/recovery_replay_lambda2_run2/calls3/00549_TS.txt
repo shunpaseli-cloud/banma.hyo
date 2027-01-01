@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`ls -la /workspace/banma-hyo | head -30; ls /workspace/banma-hyo/validations 2>&1 | head; ls /workspace/banma-hyo/ops 2>&1 | head; echo ===PROT; find / \\( -path /proc -o -path /sys \\) -prune -o \\( -name learned_model.json -o -name learned_model_y_signals_p9.json -o -name learned_model_rain.json -o -name behavior_norms.md \\) -print 2>/dev/null | head -60; echo ===ML; find /workspace -name moisture_prediction_log.json 2>/dev/null | head; echo ===OFF; find /workspace -name "obihiro_2026_1[12]*" 2>/dev/null | head; find /workspace -name "*2027010[23]*" 2>/dev/null | head -20`, block_until_ms:300000});
+console.log(r.stdout.slice(0,8000));

@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace; ls -d banma_raw* banma_rebuild* banma_seasonal_v3_20261214 2>/dev/null; du -sh banma_raw banma_rebuild 2>/dev/null; ls banma_raw | head -30; ls banma_rebuild | head -30; find / -path /proc -prune -o -type f \\( -name '*2019*' -o -name '*201901*' \\) -print 2>/dev/null | grep -v recovery | head -30`, block_until_ms:120000});
+console.log(r.stdout.slice(0,5000));

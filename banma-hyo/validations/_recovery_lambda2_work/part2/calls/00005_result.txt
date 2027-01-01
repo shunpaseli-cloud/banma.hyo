@@ -1,0 +1,75 @@
+2027-01-01T09:09:08+09:00
+<cursor_untrusted_data_redacted source="TS">
+40
+66
+/home/workdir/banma-hyo/results_20261228_21/repo/frontend/src/data/learned_model.json e657cd397ecc
+/home/workdir/banma-hyo/results_20261228_21/repo/frontend/src/data/learned_model_rain.json 470165d1cbf0
+/home/workdir/banma-hyo/results_20261228_21/repo/frontend/src/data/learned_model_y_signals_p9.json 5194e13b0600
+/home/workdir/banma-hyo/validations/age3_gate2_prod_20261228/repo/frontend/src/data/learned_model.json e657cd397ecc
+/home/workdir/banma-hyo/validations/age3_gate2_prod_20261228/repo/frontend/src/data/learned_model_rain.json 470165d1cbf0
+/home/workdir/banma-hyo/validations/age3_gate2_prod_20261228/repo/frontend/src/data/learned_model_y_signals_p9.json 5194e13b0600
+/home/workdir/banma-hyo/validations/default_results_view_20261228/baseline/frontend/src/data/learned_model.json e657cd397ecc
+/home/workdir/banma-hyo/validations/default_results_view_20261228/baseline/frontend/src/data/learned_model_rain.json 470165d1cbf0
+/home/workdir/banma-hyo/validations/default_results_view_20261228/baseline/frontend/src/data/learned_model_y_signals_p9.json 5194e13b0600
+/home/workdir/banma-hyo/validations/default_results_view_20261228/repo/frontend/src/data/learned_model.json e657cd397ecc
+/home/workdir/banma-hyo/validations/default_results_view_20261228/repo/frontend/src/data/learned_model_rain.json 470165d1cbf0
+/home/workdir/banma-hyo/validations/default_results_view_20261228/repo/frontend/src/data/learned_model_y_signals_p9.json 5194e13b0600
+3:import json, itertools
+4:import numpy as np, pandas as pd
+12:def plbox(u, must=None):
+23:def load_races():
+47:def box_idx(rc,s):
+55:def outcome(rc,bidx):
+63:def evaluate(races, scores):
+71:def base_scores(races):
+74:def summary(D):
+build_dataset.py
+existing_files_before.tsv
+feature_compare.py
+feature_compare_placed_vs_not.csv
+forward_race_level.csv
+forward_select.py
+forward_selections.csv
+forward_vs_reference_metrics.csv
+horse_dataset.pkl
+horse_dataset_rr.pkl
+protected_after.sha256
+protected_before.sha256
+race_dataset.csv
+rank_placed_rates.csv
+rank_tables.py
+report.md
+swap_bootstrap_ci.csv
+swap_conditional_posthoc_race_level.csv
+swap_layer_officialband_by_year.csv
+swap_layer_preraceband_by_year.csv
+swap_metrics_by_slice.csv
+swap_metrics_by_slice_officialzero.csv
+swap_race_level.csv
+swap_race_level_zero_placedset.csv
+swap_sim.py
+type_placed_rates_rank4_7.csv
+# 取りこぼし馬の型分析（モデル順位4〜10位）
+
+作成: 2027年1月1日 08:50 JST
+対象: 本番 `H_prev_all3`、2023年1月2日〜2026年12月21日、6,979R
+方法: 保存済み出力の結合と集計のみ。学習・モデル再推論はしていない。
+
+## 結論
+
+**4〜10位から3着内に来る馬には、年をまたいで再現する型がある。ただし、その型の馬をBOXの3頭目と入れ替えても、的中も回収率も上がらない。**
+
+- 型として一番はっきりしているのは「前走の走破タイム（補正なし）が同じレースの出走馬の中で上位」と「穴馬探索の水分補正タイム指数（前走）が上位」。4〜7位のBOX外の馬で、前走走破タイムがレース内1〜2位なら3着内率は42.7%、4〜7位全体は29.6%。4年とも同じ向きで、差は+11〜+15pt。
+- しかし入れ替え試算では、23通りの型すべてで通算の的中が基準を下回った。一番ましな「クラス降級」でも−11的中、前走走破タイム1〜2位は−17的中・回収率−15.6pt。前向きに型を選び直した版は、評価期間6,163Rで386的中（基準412）、回収率78.65%（基準90.97%）。
+- 理由は、入れ替えで外すBOXの3頭目のほうが、まだ強いから。前走走破タイム上位の4〜7位を入れた場合、入る馬の3着内率は43.2%だが、押し出されるBOX3頭目も40.1%ある。差が小さいうえ、三連単は3頭そろわないと当たらないので、片方だけ当たっても的中にならない。
+- 入れ替えで一貫して動くのは0頭絡みの減少だけ（前走走破タイム1〜2位で696→640）。回収率は下がるので、買い目を変える材料ではなく、荒れにくさの補助指標どまり。
+
+## データの確認
+
+- 馬単位スコアは `one_hit_vs_zero_hit_20261228/_horse_level_h_prev_all3.csv`（65,068行）を使った。`in_box` は基準 `baseline_race_outcomes.csv` のBOXと6,979Rすべてで一致した。
+- スコア上位3頭とBOXが違うのは1レースだけ（2026年12月19日12R。BOXは1-6-10で、スコア3位の7番ではなく4位の1番が入っている）。このレースの1番はBOX内なので、取りこぼしには数えていない。
+- `_horses_enriched2.pkl` は5行欠けている（2026年11月23日4Rなど）。スコアは一致するので、特徴の結合にだけ使った。
+- 基準の的中456・回収率89.21
+[kept] r3
+[cells[4]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# 開催日の夜: 保存済みの本番予想・B1シャドー・4頭目シャドー・並行ベース再建BOX（daily_<YYYYMMDD>/box.csv、読むだけ）を
+# NAR公式の確定着順・三連単払戻と突き合わせ、層別の的中・回収率・0頭絡み、4頭目の追加投資あたり払戻を記録する。
+# usage: run_shadow_settle.sh [YYYY-MM-DD]   （既定=今日）。未確定レースは集計外で、再実行すれば台帳に追記される。
+set -uo pipefail
+export TZ=Asia/Tokyo
+OPS=/home/workdir/banma-hyo/ops
+D=${1:-$(date +%F)}
+python3 "$OPS/lib/nar_schedule.py" "$D" /tmp/banma_settle_sched_$$.json >/dev/null 2>&1; rc=$?; rm -f /tmp/banma_settle_sched_$$.json
+if [ $rc -eq 3 ]; then echo "{\"status\":\"no_races\",\"date\":\"$D\"}"; exit 0; fi
+mkdir -p "$OPS/locks"; exec 9>"$OPS/locks/settle.lock"; flock -w 600 9 || { echo '{"status":"lock_timeout"}'; exit 11; }
+python3 "$OPS/prod/settle.py" --date "$D" ${BANMA_SETTLE_EXTRA:-}

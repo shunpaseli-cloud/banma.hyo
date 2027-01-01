@@ -1,0 +1,20 @@
+---
+pid: 29306
+cwd: "/workspace/banma_shadow/node_deps"
+command: "cd /workspace/banma_shadow && ./run_pre.sh"
+title: "Retry pre-race shadow save after installing node_deps"
+status: failed   
+started_at: 2026-12-04T03:33:55.556Z
+running_for_ms: 83269    
+---
+== part 1: +9 shadow (shadow_pre.py)
+hook anchor not found exactly once in ySignalsScore.js (production code changed) - stop
+== part 2: age4 shadow (age4_pre.py)
+{"status": "saved", "file": "/workspace/banma_shadow/snapshots/20261204_age4.json", "races": 12, "control_matches_production": 12, "eligible_flat_ge4": 3, "flat_ge4_total": 3, "saved_before_post": 12, "history_through": "2026-11-30", "history_complete": true}
+exit_codes: plus9=1 age4=0
+
+---
+exit_code: 1
+elapsed_ms: 83269
+ended_at: 2026-12-04T03:35:18.825Z
+---

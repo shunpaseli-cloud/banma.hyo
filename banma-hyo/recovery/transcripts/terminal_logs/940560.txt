@@ -1,0 +1,29 @@
+---
+pid: 172221
+cwd: "/workspace/banma-confidence-date-pages"
+command: "python3 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,subprocess\nroot=Path('/workspace/banma-confidence-date-pages');before=json.loads(Path('/workspace/banma-ui-live-data-before.json').read_text())\nassert before=={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in root.glob('*.json')}\nassets=[str(Path('assets')/p.name) for p in Path('/workspace/banma-readable-light-ui-build/assets').iterdir() if p.suffix in ('.js','.css')]\nsubprocess.run(['git','add','index.html','404.html',*assets],cwd=root,check=True)\nchanged=subprocess.check_output(['git','diff','--cached','--name-only'],cwd=root,text=True).splitlines();assert all(p in ['index.html','404.html'] or (p.startswith('assets/') and p.endswith(('.js','.css'))) for p in changed)\nprint('Publish only:',changed)\nPY\ngit diff --cached --check && git -c user.name='Grok Bot' -c user.email='bot@users.noreply.github.com' commit -m 'Deploy readable lightweight UI from source 5596ad4 (preserve live JSON)' && git push origin HEAD:gh-pages"
+title: "Publish only the UI HTML/JS/CSS through the existing gh-pages branch, leaving all public JSON untouched"
+status: succeeded
+started_at: 2026-11-07T21:10:37.352Z
+running_for_ms: 1634     
+---
+Publish only: ['404.html', 'assets/ConfidenceRank-BZ7MjFDP.js', 'assets/ConfidenceResults-CTkGpUXT.js', 'assets/RaceList-D_4CpNTv.js', 'assets/RaceResult-gJWMHbkC.js', 'assets/RecommendationCard-D5UWmV7f.js', 'assets/index-07BaJkyE.css', 'assets/index-C5lScj_5.js', 'assets/moisture-BowexZgg.js', 'assets/trioPayout-D1wAloeq.js', 'index.html']
+[deploy/confidence-by-date a7962f3] Deploy readable lightweight UI from source 5596ad4 (preserve live JSON)
+ 11 files changed, 53 insertions(+), 4 deletions(-)
+ create mode 100644 assets/ConfidenceRank-BZ7MjFDP.js
+ create mode 100644 assets/ConfidenceResults-CTkGpUXT.js
+ create mode 100644 assets/RaceList-D_4CpNTv.js
+ create mode 100644 assets/RaceResult-gJWMHbkC.js
+ create mode 100644 assets/RecommendationCard-D5UWmV7f.js
+ create mode 100644 assets/index-07BaJkyE.css
+ create mode 100644 assets/index-C5lScj_5.js
+ create mode 100644 assets/moisture-BowexZgg.js
+ create mode 100644 assets/trioPayout-D1wAloeq.js
+To https://github.com/shunpaseli-cloud/banma.hyo.git
+   100a92b..a7962f3  HEAD -> gh-pages
+
+---
+exit_code: 0
+elapsed_ms: 1634
+ended_at: 2026-11-07T21:10:38.986Z
+---

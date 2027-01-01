@@ -1,0 +1,100 @@
+---
+pid: 93591
+cwd: "/workspace/banma_src_nov23_pred"
+command: "cd /workspace/banma_src_nov23_pred\ngit log -1 --format='%an %ae'\ngit config user.name\ngit config user.email\n# commit\ngit commit -m \"$(cat <<'EOF'\nNov 23 official results (NAR + official PDF + sportsnavi, 12R final) on Results; saved same-day predictions/model unchanged\nEOF\n)\"\ngit log -1 --format='%H %s'\n# run tests with node_modules workaround\ncd frontend\nOLD_LINK=$(readlink node_modules)\nrm -f node_modules\nln -s /workspace/banma_node_deps/node_modules node_modules\nnpm test\nSTATUS=$?\nrm -f node_modules\nln -s \"$OLD_LINK\" node_modules\nexit $STATUS\n"
+title: "Commit verified results and run frontend test suite"
+status: succeeded
+started_at: 2026-11-24T11:41:56.195Z
+running_for_ms: 39267    
+---
+shunpaseli-cloud shunpaseli-cloud@users.noreply.github.com
+shunpaseli-cloud
+shunpaseli-cloud@users.noreply.github.com
+[data/nov23-results-20261124 318f976] Nov 23 official results (NAR + official PDF + sportsnavi, 12R final) on Results; saved same-day predictions/model unchanged
+ 2 files changed, 3472 insertions(+), 6 deletions(-)
+318f976ecb51ae56a4661f81d05432b125727e25 Nov 23 official results (NAR + official PDF + sportsnavi, 12R final) on Results; saved same-day predictions/model unchanged
+
+> banma-hyo-frontend@0.1.0 pretest
+> node scripts/sync_comment_style.mjs
+
+Comment metadata synced; predictive payload unchanged: 47e29f8011c9bdacff680905667ba567f0ee240d12eabf2935e049f6498514d8
+
+> banma-hyo-frontend@0.1.0 test
+> node tests/confidence-date.mjs && node tests/race-results.mjs && node tests/confidence-results.mjs && node tests/official-finishes.mjs && node tests/readable-ui.mjs && node tests/shared-snapshot.mjs && python3 -m unittest discover -s tests -p test_moisture_log.py && node tests/short-comments.mjs && node tests/original-confidence-table.mjs && node tests/prediction-persistence.mjs && node tests/results-no-scroll.mjs && node tests/card-score-age4.mjs && node tests/graded5-age4.mjs && node tests/racecard-view.mjs && node tests/posthoc-results.mjs && node tests/moisture-v2.mjs && python3 -m unittest discover -s tests -p test_moisture_v2.py
+
+PASS: 13 available dates plus empty date; 36 recommendations, date isolation, confidence order, shared date picker and URL date.
+PASS: 24R official results/payout consistency; unknown states remain unavailable; saved BOX settlement; missing/refunds/cancelled/partial; no training writes.
+REFERENCE snapshot settlement (not actual purchases or proven pre-race): {"recommended":8,"hit":0,"miss":8,"unavailable":0,"stake":4800,"return":0,"learningHorses":230}
+PASS: common current recommendation version, exact metadata/tickets, postrace-only reference, unknown future returns, bytewise legacy archive and independent old prestart 7R/0 hits.
+PASS official finishes: both target component markups, unchanged data, shared classes, scoped wrapping CSS and responsive clamp calculations (not browser-computed styles).
+[{"width":320,"baselinePx":13.6,"rankPx":24,"numberPx":20,"namePx":18.4},{"width":375,"baselinePx":13.6,"rankPx":25.1,"numberPx":20,"namePx":18.95},{"width":880,"baselinePx":13.6,"rankPx":32,"numberPx":24,"namePx":22}]
+PASS readable UI: current shared comments, no numeric rationale, confidence/6 tickets/payouts retained, lazy disclosure open/close, top3/all finishes, post-start/pending separation, single result section, route/date preservation, unchanged predictive model data (comment metadata allowed).
+PASS shared snapshot: 96R (36 preserved + 24 Nov15-16 + 24 Nov21-22 + 12 Nov23) exact CLI replay; normal/confidence/results/detail same version/top3/score/confidence/6 tickets; Nov8 R4 4-10-8/.744 original table; one concurrent calculation; stable load order; latest-input refresh; immutable history; stale/version mismatch/missing weather; strict prestart boundary; no auto learning.
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.064s
+
+OK
+{
+  "pass": "short newspaper capsules, model metadata only, all36 exact replay, all4 shared views, no numerical rationale/fabrication, fallback/skip/negative-evidence guards",
+  "notes": 288,
+  "unique": 33,
+  "max_characters": 41,
+  "model_before": "47e29f8011c9bdacff680905667ba567f0ee240d12eabf2935e049f6498514d8",
+  "model_after": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
+  "numeric_parameters_sha256": "3b20528d5641cf6e96eeac8df244afee7411c2c408ce873c55af409040b5f3b8",
+  "same_input_36_sha256": "f79c8c0788dd7b0393216496e79a8214e648c1b9c4bd9c59bab38255c2a9bce0",
+  "example": [
+    {
+      "umaban": 4,
+      "name": "フジノメグミ",
+      "score": 0.5817,
+      "past_form": 0.6677,
+      "role": "axis",
+      "text": "近走の評価が後押しする。軸に据え、組合せの中心として期待する。",
+      "evidence_feature": "horse_prev_fin_mean",
+      "evidence_source": "saved_positive_contribution"
+    },
+    {
+      "umaban": 10,
+      "name": "イワキエスポワール",
+      "score": 0.5639,
+      "past_form": 0.3518,
+      "role": "partner",
+      "text": "馬体の評価を手掛かりにしたい。軸に続く相手として、組合せに加えたい。",
+      "evidence_feature": "body_weight",
+      "evidence_source": "saved_positive_contribution"
+    },
+    {
+      "umaban": 8,
+      "name": "キングジョー",
+      "score": 0.5081,
+      "past_form": 0.4672,
+      "role": "cover",
+      "text": "馬体の要素も選定の支えになる。上位評価の一角として、相手に押さえる。",
+      "evidence_feature": "body_weight",
+      "evidence_source": "saved_positive_contribution"
+    }
+  ]
+}
+{"pass":"exact original source/table; lookup fallback and old corrections parity; original R4 .744; all36 saved/current-input rankings/scores/BOX/gates/comments unchanged;29features and original model payload unchanged; no nearest runtime/assets; stable shared-store/persistence retained","lookup_cases":1452,"fallback_modes":["baseline","coarse","joint","pf_only"],"correction_cases":192,"table_sha256":"1406e81faaf37601bca1fc93734c1d9b9d796165ea7753a21bf3924f7dfab254","sample":{"confidence":0.744,"source":"065_070|ge10|wet|normal","stats":{"N":62,"hit_pct":4.839,"ROI_pct":304.73}},"baseline_current_generated_jst":"2026-11-08T14:50:38.138+09:00"}
+{"pass":"stable input/result/day content versions; no unused-day churn; minimal immutable records; original timestamps retained; quota fallback/no-history-deletion; honest total failure; malformed record guard; desktop container/table geometry","full_snapshot_bytes":1454550,"compact_record_bytes":63668,"reduction_pct":95.62283867862914}
+{"pass":"compact Results3 BOX numbers beside ordered actual3; visible 三連複/三連単 payouts under each race for all result dates; all36 unchanged records/12R order; default no6-ticket/name clutter; full details/tickets/comments preserved; no clip/scroll/sticky CSS; old redirect; static320/375/1280 width budget","widths":[{"viewport":320,"table":294,"numberCell":91,"numeralSlot":26.333333333333332,"r":48,"verdict":64},{"viewport":375,"table":349,"numberCell":118.5,"numeralSlot":35.5,"r":48,"verdict":64},{"viewport":1280,"table":846,"numberCell":367,"numeralSlot":118.33333333333333,"r":48,"verdict":64}]}
+{"class_missing":1,"parity_races":150,"box_identical":150,"max_feature_diff":0,"max_utility_diff":1.3322676295501878e-15,"no_history_age_fallbacks":0,"future_counterfactual_pure_O":11,"box_changed_vs_model29":11}
+card-score-age4 ok
+{"nCard":10,"nComb":1,"n29":25,"graded_box":[10,9,4],"graded_version":"graded5-age4-v1"}
+graded5-age4 ok
+{"pass":"racecard view: 6 dates x 12R, head counts, all horses rendered, no-scroll CSS, learned_model unchanged"}
+{"pass":"11/14 post-hoc predictions labelled 事後生成, 12R results, 2 hits, separate from saved snapshot; 11/8 unchanged; model sha unchanged"}
+moisture-v2 ok { parity_cases: 4, r2_box_v1: [ 6, 9, 2 ], r2_box_v2: [ 6, 2, 8 ] }
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.081s
+
+OK
+
+---
+exit_code: 0
+elapsed_ms: 39267
+ended_at: 2026-11-24T11:42:35.463Z
+---

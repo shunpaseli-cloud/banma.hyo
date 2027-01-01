@@ -1,0 +1,8 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${O}; python3 -c "
+import pandas as pd
+F=pd.read_pickle('B_feat_v5mb.pkl'); print([c for c in ['elo_0','elo_1','w_rel','horse_win_streak','class_up','finish'] if c in F.columns], len(F))
+R=pd.read_pickle('B_race_v3mb.pkl'); print(R.columns.tolist()[:30]); print(R['sub'].value_counts().to_dict())
+C=pd.read_pickle('C_horse_scores_v5e.pkl'); print(len(C), C.columns.tolist()); print((C.rid.values==F.rid.values).all(), (C.umaban.values==F.umaban.values).all())
+"; grep -n "^F=\\|^y=\\|^pred=\\|^is_y=\\|^own\\|^lag\\|^S2" s5_y_variants.py | head`});
+console.log(r.stdout,r.stderr.slice(-500));

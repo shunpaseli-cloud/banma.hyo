@@ -1,0 +1,73 @@
+---
+pid: 232899
+cwd: "/home/workdir/banma-hyo/validations/zero_hit_deep_dive_20261227"
+command: "cd /home/workdir/banma-hyo/validations/zero_hit_deep_dive_20261227 && python3 - <<'EOF'\nimport pandas as pd, numpy as np\nR=pd.read_csv('_race_level.csv'); H=pd.read_csv('_horse_level.csv', low_memory=False)\nA=pd.read_csv('race_archetypes.csv')\nZ=R[R.zero_label==1]\n# box composition\nrows=[]\nfor _,z in R.iterrows():\n    g=H[H.race_id==z.race_id]\n    b=g[g.in_box==1]\n    rows.append(dict(race_id=z.race_id, box_prevbad=b.prev_bad.sum(), box_prevgood=(b.prev_finish<=3).sum(), box_last5=b.last5_mean.mean(), box_topj=b.topj.sum(), box_lowj=b.lowj.sum(), box_shallow=b.shallow.sum(), box_bwgain=(b.bw_change>=10).sum(), box_bwloss=(b.bw_change<=-10).sum(), box_jc=b.jockey_change.sum(),\n        r4_prevbad=g[g.model_rank==4].prev_bad.max(), out46_prevbad=g[g.model_rank.between(4,6)].prev_bad.sum(), out46_topj=g[g.model_rank.between(4,6)].topj.sum(), out_topj=g[(g.in_box==0)].topj.sum()))\nX=pd.DataFrame(rows).merge(R[['race_id','layer','zero_label','zero','field','gap14_sd']],on='race_id')\nfor c in ['box_prevbad','box_prevgood','box_last5','box_topj','box_lowj','box_shallow','box_bwgain','box_bwloss','box_jc','out46_prevbad','out46_topj','out_topj']:\n    a=X[X.zero_label==1][c]; b=X[X.zero==0][c]\n    print(c, 'zero', round(a.mean(),3), 'nonzero', round(b.mean(),3))\nprint('zero rate by box_prevgood count')\nprint(X.groupby('box_prevgood').zero_label.agg(['mean','sum','count']).round(3))\nprint('zero rate by box_topj')\nprint(X.groupby('box_topj').zero_label.agg(['mean','sum','count']).round(3))\nprint('zero rate by out_topj (outside topj count)')\nprint(X.groupby('out_topj').zero_label.agg(['mean','sum','count']).round(3))\nprint('zero rate by box_shallow')\nprint(X.groupby('box_shallow').zero_label.agg(['mean','sum','count']).round(3))\nprint('zero rate by box_bwloss')\nprint(X.groupby('box_bwloss').zero_label.agg(['mean','sum','count']).round(3))\n# popularity alignment\npa=[]\nfor rid,g in H.groupby('race_id'):\n    if g.popularity.notna().sum()<len(g)-1: continue\n    b=g[g.in_box==1]\n    pa.append(dict(race_id=rid, box_pop_mean=b.popularity.mean(), box_pop_le3=(b.popularity<=3).sum(), fav_in_box=int((g.popularity==1).any() and g[g.popularity==1].in_box.sum()>0)))\nP=pd.DataFrame(pa).merge(R[['race_id','zero_label','zero','layer','k_in_top3']],on='race_id')\nprint('box pop mean zero', P[P.zero_label==1].box_pop_mean.mean(), 'nonzero', P[P.zero==0].box_pop_mean.mean())\nprint(P.groupby('box_pop_le3').agg(zero_rate=('zero_label','mean'), n=('zero_label','size'), zero=('zero_label','sum')).round(3))\nprint('fav in box zero rate', P.groupby('fav_in_box').zero_label.agg(['mean','sum','count']).round(3))\n# k distribution of market\nEOF"
+title: "Compare BOX composition in zero vs other races"
+status: succeeded
+started_at: 2026-12-27T12:38:47.807Z
+running_for_ms: 58789    
+---
+box_prevbad zero 0.712 nonzero 0.634
+box_prevgood zero 1.299 nonzero 1.435
+box_last5 zero 4.555 nonzero 4.426
+box_topj zero 0.566 nonzero 0.564
+box_lowj zero 0.165 nonzero 0.166
+box_shallow zero 0.338 nonzero 0.25
+box_bwgain zero 0.668 nonzero 0.731
+box_bwloss zero 0.385 nonzero 0.351
+box_jc zero 0.982 nonzero 0.922
+out46_prevbad zero 1.248 nonzero 1.318
+out46_topj zero 0.417 nonzero 0.407
+out_topj zero 0.771 nonzero 0.727
+zero rate by box_prevgood count
+               mean  sum  count
+box_prevgood                   
+0             0.119  164   1381
+1             0.101  227   2242
+2             0.087  207   2386
+3             0.082   80    970
+zero rate by box_topj
+           mean  sum  count
+box_topj                   
+0         0.098  342   3496
+1         0.095  288   3035
+2         0.109   48    441
+3         0.000    0      7
+zero rate by out_topj (outside topj count)
+           mean  sum  count
+out_topj                   
+0         0.092  261   2846
+1         0.099  317   3204
+2         0.107   94    882
+3         0.128    6     47
+zero rate by box_shallow
+              mean  sum  count
+box_shallow                   
+0            0.093  580   6215
+1            0.131   26    199
+2            0.146   13     89
+3            0.124   59    476
+zero rate by box_bwloss
+             mean  sum  count
+box_bwloss                   
+0           0.094  460   4868
+1           0.101  180   1774
+2           0.106   33    312
+3           0.200    5     25
+box pop mean zero 4.128008192524322 nonzero 3.2797336389935046
+             zero_rate     n  zero
+box_pop_le3                       
+0                0.302   202    61
+1                0.158  1891   298
+2                0.070  3675   259
+3                0.033   995    33
+fav in box zero rate              mean  sum  count
+fav_in_box                   
+0           0.167  330   1973
+1           0.067  321   4790
+
+---
+exit_code: 0
+elapsed_ms: 58789
+ended_at: 2026-12-27T12:39:46.596Z
+---

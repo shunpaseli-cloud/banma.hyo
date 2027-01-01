@@ -1,0 +1,17 @@
+---
+pid: 440020
+cwd: "/workspace/banma-confidence-dates"
+command: "gh run watch 42475604427 --exit-status --interval 10 && node /workspace/verify-banma-nov8-results.mjs"
+title: "Wait for the existing Pages deployment to complete, then verify live assets, new results, protected data and three-day SSR rows"
+status: succeeded
+started_at: 2026-11-08T11:25:00.895Z
+running_for_ms: 6645     
+---
+Run pages-build-deployment (42475604427) has already completed with 'success'
+{"checked_at_jst":"2026-11-08T20:25:01.319+09:00","source":"0ad1894","deploy":"879aac0","assets":15,"protected":71,"results":{"2026-11-06":{"rows":12,"confirmed":12,"pending":[],"r_order":true,"box_and_result_side_by_side":true},"2026-11-07":{"rows":12,"confirmed":12,"pending":[],"r_order":true,"box_and_result_side_by_side":true},"2026-11-08":{"rows":12,"confirmed":11,"pending":[12],"r_order":true,"box_and_result_side_by_side":true}},"model_sha256":"f50896e88bffe77475904d32d12280178b150f6c3cc18a5eeea5ad71dc57250f","saved_prediction_version":"table-20261108T145054JST-e8d6fcc0eb3a","saved_r4":{"top3":[4,10,8],"confidence":0.744}}
+
+---
+exit_code: 0
+elapsed_ms: 6644
+ended_at: 2026-11-08T11:25:07.539Z
+---

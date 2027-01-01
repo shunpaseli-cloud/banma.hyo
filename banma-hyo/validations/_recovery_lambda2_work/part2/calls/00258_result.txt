@@ -1,0 +1,16 @@
+2027-01-01T16:15:35+09:00
+<cursor_untrusted_data_redacted source="TS">
+141 engine_rr.py
+28:class Data(B.Data):
+29:    def __init__(self):
+39:    def ms(self, name):
+46:    def feats(self, fs, msrc):
+57:def _subs_has(D, mask):
+61:def _recent_races(D, mask, n):
+73:def run_pool(D, cfg, train_mask, pred_mask):
+dict_keys(['features29', 'extra_names', 'n_rows', 'n_eval_races', 'eval_subtypes', 'eval_layers', 'warmup_2022_subtypes', 'missing_card_races', 'y_other_eval', 'form_last1_non_nan', 'class_up_non_nan', 'no_popularity_in_29'])
+['est_moist', 'sled_weight', 'body_weight', 'age', 'sex_male', 'sex_gelding', 'field', 'race_no', 'gate', 'umaban', 'jockey_count', 'horse_starts', 'horse_prev_fin_mean', 'moist_x_body', 'moist_x_sled', 'body_x_sled', 'last5_fin_std', 'last5_fin_mean', 'same_jockey_n', 'same_jockey_fin_mean', 'same_moist_bucket_n', 'same_moist_bucket_fin_mean', 'sled_change_prev', 'sled_change_vs_last3mean', 'horse_win_streak', 'horse_win_rate_10', 'jockey_win_streak', 'jockey_win_rate_100', 'is_grade']
+{'extra_names': ['form_last1', 'form_slope', 'top3_streak', 'class_up', 'class_down', 'wet_x_class_up', 'sled_rel_band'], 'n_rows': 78909, 'n_eval_races': 6751, 'eval_subtypes': {'pure_O': 2919, 'pure_3': 1041, 'mixed_3_4plus': 1380, 'pure_2': 1411}, 'eval_layers': {'O_normal': 2859, 'Y': 3832, 'O_graded': 60}, 'warmup_2022_subtypes': {'pure_O': 707, 'pure_3': 245, 'mixed_3_4plus': 399, 'pure_2': 384}, 'missing_card_races': 0, 'y_other_eval': [], 'form_last1_non_nan': 76416, 'class_up_non_nan': 74409, 'no_popularity_in_29': True}
+[kept] s
+[cells[4]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,38 @@
+---
+pid: 276888
+cwd: "/workspace/banma_prevday_1214"
+command: "cd /workspace/banma_prevday_1214; sleep 45; B=https://shunpaseli-cloud.github.io/banma.hyo; curl -s -w ' [%{http_code}]\\n' $B/prediction-version.json | head -c 400; curl -s $B/band_prevday.json | python3 -c \"import sys,json;d=json.load(sys.stdin);x=d.get('days',{}).get('2026-12-14');print(x and (x['L'],x['P0_mm'],x['yhat'],x['band']))\"; curl -s $B/prediction-snapshot.json | sha256sum; sha256sum repo/frontend/public/prediction-snapshot.json; git -C ghp ls-files | grep learned; git -C repo diff --stat 43f0460 HEAD -- frontend/src/data | grep learned; sha256sum repo/frontend/src/data/learned_model.json repo/frontend/src/data/learned_model_y_signals_p9.json repo/frontend/src/data/learned_model_rain.json | cut -c1-10\npython3 - <<'PY'\nimport json\nd=json.load(open('repo/frontend/public/prediction-snapshot.json'))\nfor r in d['races']:\n    if r['race_date']!='2026-12-14': continue\n    m=r['selection_meta'];cw=m.get('age4_classup_wet') or {}\n    c=r.get('confidence'); \n    print(r['race_no'] if 'race_no' in r else r['race_id'][-3:], r.get('recommended') if not isinstance(r.get('recommended'),dict) else json.dumps(r['recommended'],ensure_ascii=False)[:60], json.dumps(c,ensure_ascii=False)[:80], m.get('box_method'), cw.get('applied'), ' / '.join(m['box_horses']))\nPY"
+status: succeeded
+started_at: 2026-12-13T13:02:37.677Z
+running_for_ms: 45573    
+---
+{
+ "version": "pred-20261213T220113JST-6568a226db24",
+ "generated_at_asia_tokyo": "2026-12-13T22:01:13+09:00",
+ "models": {
+  "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
+  "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b",
+  "learned_weights.json": "8a2a3030cf474bd9f48ec62fd4492a611547fca72e2b9a3ca60e5f1d94b5(2.8, 0.0, 2.135899, 'rain')
+a8739f993313a39fec35030af4a5f8080b129929568e4269b84ddc71692aadfd  -
+a8739f993313a39fec35030af4a5f8080b129929568e4269b84ddc71692aadfd  repo/frontend/public/prediction-snapshot.json
+e657cd397e
+5194e13b06
+470165d1cb
+1 False 0.25 y_signals None 6番タカラムサシ / 3番ジェイノアオイ / 8番ツガルノキンヒメ
+2 False 0.25 y_signals None 6番テンテイ / 8番ヤマノレガシー / 4番ヨシノブチコ
+3 True 0.286 y_signals None 7番キタサカエアイ / 5番ミスアショロ / 1番ファーストヒロイン
+4 False 0.25 y_signals None 10番モカ / 9番ホリセンダイヤ / 3番マツノゴウリキ
+5 False 0.25 y_signals None 10番トップエミー / 7番タカラジーザス / 5番ヒメトラマリア
+6 True 0.286 y_signals None 6番シンゲキノハルキ / 9番ポプコ / 2番パリスウンカイ
+7 False 0.25 y_signals None 9番ドウナンリュウホオ / 2番ハゴロモミニョン / 10番モンスターオウキ
+8 False 0.25 model29 None 7番ホクセイシンザン / 6番キタノトップエース / 9番サカノキヨマル
+9 False 0.25 age4_elo True 7番トカチヒロ / 1番ビックボス / 8番オーカンペガサス
+10 False 0.25 y_signals None 6番ヤマトタイコー / 3番サカノダイヤ / 7番ユーフォリア
+11 True 0.744 age4_elo True 1番レイリーキング / 7番マルホントーマス / 3番ブラックウンカイ
+12 False 0.25 age4_elo True 3番ホクセイサクラオー / 10番ハゴロモビクトリー / 8番ディーホワイト
+
+---
+exit_code: 0
+elapsed_ms: 45573
+ended_at: 2026-12-13T13:03:23.250Z
+---

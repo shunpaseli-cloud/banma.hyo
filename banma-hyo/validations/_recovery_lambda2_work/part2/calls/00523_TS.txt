@@ -1,0 +1,18 @@
+import { shell, writeFile } from "bot/box";
+await writeFile({path:W+"/t9.py",contents:`import json, numpy as np, pandas as pd, sys
+H='${H}'
+sys.path.insert(0,'/workspace/banma_band_winner_profiles/prevday_v2/kit'); import lib_frame as LF
+K=LF.Frame(); R=pd.DataFrame(K.races)
+Z=np.load(H+'/horse_arrays_ext.npz'); I=pd.read_csv(H+'/horse_index_ext.csv')
+key={(r,int(u)):i for i,(r,u) in enumerate(zip(I.rid,I.u))}
+cu=K.col('class_up'); rows=[(R.rid[K.ri[j]],int(K.u[j])) for j in range(len(cu))]
+idx=np.array([key.get(k,-1) for k in rows]); print('miss',(idx<0).sum())
+ok=idx>=0
+for c in range(7):
+    v=Z['Xex'][idx[ok],c]; print('Xex',c, np.mean(np.isclose(v,cu[ok],equal_nan=True)))
+for c in range(29):
+    v=Z['X29'][idx[ok],c]
+    if np.mean(np.isclose(v,cu[ok],equal_nan=True))>0.9: print('X29',c)
+`});
+const r=await shell({command:`cd ${W}; python3 t9.py 2>&1 | tail -12; ls -la ${H}/racecard_grokbot/test_20270102 | head; `});
+console.log(r.stdout.slice(0,5000));

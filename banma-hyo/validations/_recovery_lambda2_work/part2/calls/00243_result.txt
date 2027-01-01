@@ -1,0 +1,30 @@
+2027-01-01T16:07:36+09:00
+<cursor_untrusted_data_redacted source="TS">
+84:VARIANTS={
+85- 'V0 v4b のまま（基点）':{},
+86- 'V1 学習開始を2022年1月2日に（既存のデータ開始と同じ）':{'start':'2022-01-02'},
+87- 'V2 V1＋2022年の学習行の水分ラベルを LAG に（既存は2022年に公式水分が無い）':{'start':'2022-01-02','own2022lag':True},
+88- 'V3 重馬場の切替を既存の S2（2024年1月20日から）に':{'hgate':'S2'},
+89- 'V4 標準化を直近365日の行だけで':{'std_days':365},
+90- 'V5 学習の窓を直近365日に':{'win_days':365},
+91- 'V6 重み 0.90^n':{'decay':0.90},
+92- 'V7 重み 0.94^n':{'decay':0.94},
+93- 'V8 正則化 ridge 0.3':{'ridge':0.3},
+94- 'V9 正則化 ridge 3':{'ridge':3.0},
+95-}
+96-only=sys.argv[1:] 
+97-res={}
+98:for name,o in VARIANTS.items():
+99-    if only and not any(name.startswith(x) for x in only): continue
+100-    p=f'{C}/'+name.split()[0]+'.npz'
+101-    if os.path.exists(p): continue
+102-    t=time.time(); raw,used=run_y(o); np.savez(p,raw=raw,used=used); print(name,'done',round(time.time()-t,1),'s',flush=True)
+41:    start_for=o.get('start_rule')  # None / 'anchor2022'
+43:    segs=[(None,'9999')] if start_for!='anchor2022' else [('2019-01-01','2022-12-31'),('2022-01-02','9999')]
+47:        # 予測対象: このセグメントの期間（anchor2022 は 2022年以前の予測を2019年起点、2023年以降を2022年起点で）
+48:        predseg=pred&keep&((dates<='2022-12-31') if seg_end=='2022-12-31' else ((dates>='2023-01-01') if start_for=='anchor2022' else np.ones(n,bool)))
+96:only=sys.argv[1:] 
+i,rid,date,u,layer,subtype,used,raw,model_of_row
+[kept] r
+[cells[10]]
+</cursor_untrusted_data_redacted>

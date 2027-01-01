@@ -1,0 +1,16 @@
+---
+pid: 527083
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\nimport urllib.request,urllib.error,datetime,json,hashlib,subprocess\nO=Path('/workspace/banma_official_pdf_audit_2023_onward');p=O/'nov8_pdf_provenance.json';r=json.loads(p.read_text());url='https://www.keiba.go.jp/seisekipdf/20261108/03/20261108_obihiro.pdf';r['known_template_single_check_at_JST']=datetime.datetime.now().astimezone().isoformat();r['known_template_basis']='Same official daily path independently validated for528 actual race days; one check for known Nov8 actual開催date, not a mass guessed crawl';r['url']=url\ntry:\n with urllib.request.urlopen(url,timeout=40) as x:b=x.read();r['http']=x.status\n assert b.startswith(b'%PDF');q=O/'cache/20261108_obihiro.pdf';q.write_bytes(b);subprocess.run(['pdftotext','-layout',str(q),str(q.with_suffix('.txt'))],check=True);r.update(status='downloaded',retrieved_at_JST=datetime.datetime.now().astimezone().isoformat(),sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),path=str(q.relative_to(O)),pages=q.with_suffix('.txt').read_text().count('\\f'))\nexcept urllib.error.HTTPError as e:r.update(status='PDF_not_published_at_known_path',http=e.code,error=str(e),no_retries=True)\nexcept Exception as e:r.update(status='single_public_PDF_check_error',error=repr(e),no_retries=True)\np.write_text(json.dumps(r,ensure_ascii=False,indent=2));print(r)\nPY"
+title: "Check the known official daily PDF path once for November 8 so an absent HTML link alone is not mistaken for proof the PDF is unavailable"
+status: succeeded
+started_at: 2026-11-09T00:36:24.648Z
+running_for_ms: 1128     
+---
+{'date': '2026-11-08', 'discovery_page': 'https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_babaCode=3&k_raceDate=2026%2F11%2F08', 'checked_at_JST': '2026-11-09T09:32:19.630557+09:00', 'status': 'downloaded', 'matching_links': 0, 'known_template_single_check_at_JST': '2026-11-09T09:36:24.705538+09:00', 'known_template_basis': 'Same official daily path independently validated for528 actual race days; one check for known Nov8 actual開催date, not a mass guessed crawl', 'url': 'https://www.keiba.go.jp/seisekipdf/20261108/03/20261108_obihiro.pdf', 'http': 200, 'retrieved_at_JST': '2026-11-09T09:36:25.753566+09:00', 'sha256': '70c49e8505ea6eacbf18ab06ccb16367d40e2046954636a710f6d2e9cb4ff218', 'bytes': 290412, 'path': 'cache/20261108_obihiro.pdf', 'pages': 47}
+
+---
+exit_code: 0
+elapsed_ms: 1128
+ended_at: 2026-11-09T00:36:25.776Z
+---

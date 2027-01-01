@@ -1,0 +1,16 @@
+---
+pid: 1020041
+cwd: "/home/workdir/banma-v2-rebuild"
+command: "while kill -0 968625 2>/dev/null || kill -0 968626 2>/dev/null; do sleep 15; done; tail -2 /home/workdir/banma-v2-rebuild/experiments/phase6/train_A2*_v2.log"
+title: "Wait for Phase 6 training to finish"
+status: failed   
+started_at: 2027-01-01T03:04:18.182Z
+running_for_ms: 1095153  
+---
+tail: option used in invalid context -- 2
+
+---
+exit_code: 1
+elapsed_ms: 1095152
+ended_at: 2027-01-01T03:22:33.335Z
+---

@@ -1,0 +1,53 @@
+2027-01-01T22:15:58+09:00
+<cursor_untrusted_data_redacted source="TS">
+#!/usr/bin/env python3
+"""Official documented monthly race ZIPs + calendars, one download/file cached.
+Only24 monthly files (not thousands of page scrapes). Max2 workers, >=0.6s
+between HTTP requests globally. Stop on403/429; no bypass or alternate host.
+"""
+import pathlib,json,datetime,time,threading,urllib.request,urllib.error,urllib.parse,zipfile,io,csv,hashlib,concurrent.futures
+from bs4 import BeautifulSoup
+O=pathlib.Path(__file__).resolve().parent;C=O/'cache';C.mkdir(exist_ok=True)
+lock=threading.Lock();last=[0.];stop=threading.Event()
+now=lambda:datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+def fetch(url,p):
+ if p.exists():return p.read_bytes(),'cached'
+ if stop.is_set():raise RuntimeError('Stopped after remote refusal')
+ with lock:
+  pause=max(0,.6-(time.monotonic()-last[0]));time.sleep(pause);last[0]=time.monotonic()
+ try:
+  with urllib.request.urlopen(url,timeout=45) as r:b=r.read()
+ except urllib.error.HTTPError as e:
+  if e.code in [403,429]:stop.set()
+  raise
+ tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_bytes(b);tmp.replace(p);return b,'downloaded'
+def month(y,m):
+ tag=f'{y}_{m:02d}';cu=f'https://www.keiba.go.jp/KeibaWeb/MonthlyConveneInfo/MonthlyConveneInfoTop?k_year={y}&k_month={m}';zu=f'https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year={y}&k_month={m}'
+ html,cs=fetch(cu,C/f'calendar_{tag}.html');s=BeautifulSoup(html,'html.parser');matches=[tr for tr in s.find_all('tr') if (tr.find(['td','th']) and tr.find(['td','th']).get_text(strip=True)=='帯広ば')]
+ assert len(matches)==1,(tag,len(matches))
+ dates=[]
+ for a in matches[0].find_all('a',href=True):
+  q=urllib.parse.parse_qs(urllib.parse.urlparse(a['href']).query)
+  if q.get('k_babaCode')==['3'] and q.get('k_raceDate'):dates.append(q['k_raceDate'][0].replace('/','-'))
+ data,zs=fetch(zu,C/f'races_{tag}.download');z=zipfile.ZipFile(io.BytesIO(data));tables={}
+ for name in z.namelist():
+  if name.endswith('.csv'):
+   rows=list(csv.DictReader(io.StringIO(z.read(name).decode('utf-8-sig'))));tables[name.split('_')[-1][:-4]]=[r for r in rows if r.get('競馬場')=='帯広ば']
+ assert set(tables)=={'racelist','horselist','payback'},(tag,tables.keys())
+ out=dict(year=y,month=m,calendar_url=cu,download_url=zu,retrieved_at_jst=now(),calendar_status=cs,zip_status=zs,zip_bytes=len(data),zip_sha256=hashlib.sha256(data).hexdigest(),calendar_dates=sorted(set(dates)),counts={k:len(v) for k,v in tables.items()},tables=tables)
+ p=O/f'obihiro_{tag}.json';p.write_text(json.dumps(out,ensure_ascii=False,indent=1));print(tag,out['counts'],'dates',len(dates),flush=True);return {k:v for k,v in out.items() if k!='tables'}
+if __name__=='__main__':
+ good=[];errors=[]
+ with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+  jobs={ex.submit(month,y,m):(y,m) for y in [2022,2023,2026] for m in range(1,12 if y==2026 else 13)}
+  for fut in concurrent.futures.as_completed(jobs):
+   try:good.append(fut.result())
+   except Exception as e:errors.append(dict(year=jobs[fut][0],month=jobs[fut][1],error=str(e)));print('ERROR',jobs[fut],repr(e),flush=True)
+ manifest=dict(completed_at_jst=now(),months=sorted(good,key=lambda z:(z['year'],z['month'])),errors=errors,method='Public documented monthly ZIP export from official calendar. One download per monthly file, cached/resumable, two workers and global600ms request spacing.',documentation_url='https://www.keiba.go.jp/pdf/manual/data_pdf_manual.pdf')
+ (O/'download_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2));print('COMPLETE',len(good),'ERRORS',errors,flush=True)
+cache
+obihiro_2026_11.json
+obihiro_2026_12.json
+[kept] r
+[cells[16]]
+</cursor_untrusted_data_redacted>

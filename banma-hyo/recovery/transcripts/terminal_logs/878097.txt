@@ -1,0 +1,18 @@
+---
+pid: 471257
+cwd: "/workspace/banma_moisture_sensitivity"
+command: "cd /workspace/banma_moisture_sensitivity/scripts; pkill -f \"python3 02_run.py\"; sleep 1; rm -f ../outputs/scenarios.json; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1; nohup python3 02_run.py > ../outputs/run.log 2>&1 & sleep 40; tail -4 /workspace/banma_moisture_sensitivity/outputs/run.log"
+status: succeeded
+started_at: 2026-12-06T12:37:39.832Z
+running_for_ms: 41101    
+---
+('CTRL', 'harness', 'SHIFT_+0.3') 15.3
+('CTRL', 'harness', 'FIX_ge3.0') 30.5
+('CTRL', 'harness', 'SHIFT_-0.3') 12.9
+('CTRL', 'harness', 'SHIFT_-0.5') 12.5
+
+---
+exit_code: 0
+elapsed_ms: 41101
+ended_at: 2026-12-06T12:38:20.933Z
+---

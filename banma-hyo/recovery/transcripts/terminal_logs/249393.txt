@@ -1,0 +1,98 @@
+---
+pid: 194683
+cwd: "/workspace/banma_ghp_1130_r411"
+command: "cd /workspace/banma_ghp_1130_r411\ngit status --short | head -40\n# list new assets only\ngit status --short --untracked-files=all | rg '^\\?\\?' \n# fetch immediately before commit\ngit -C /workspace/banma-confidence-dates fetch origin gh-pages\ntest \"$(git -C /workspace/banma-confidence-dates rev-parse origin/gh-pages)\" = \"$(git rev-parse HEAD)\" || { echo 'HEAD moved, abort'; git -C /workspace/banma-confidence-dates log -3 --oneline origin/gh-pages; exit 1; }\necho 'still FF-able onto 14afc1f'\n\n# add changed + new hashed assets\ngit add index.html verified-results.json confidence-results.json moisture_prediction_log.json\ngit add assets/ --ignore-errors 2>/dev/null || true\n# only add new/modified assets; don't add unchanged\ngit add $(git ls-files -o --exclude-standard assets)\ngit status --short\ngit diff --cached --name-only | rg 'moisture_model|prediction-snapshot|prediction-version|learned_model' || echo 'immutable files not staged (good)'\ngit commit -m \"$(cat <<'EOF'\nDeploy bec4829 Nov 30 official results through 11R + official moisture actuals 4-11R; 12R still unpublished; saved predictions/model unchanged\nEOF\n)\"\ngit log -1 --oneline\ngit push origin HEAD:gh-pages\necho PUSH_OK\ngit -C /workspace/banma-confidence-dates fetch origin '+refs/heads/gh-pages:refs/remotes/origin/gh-pages'\ngit -C /workspace/banma-confidence-dates log -3 --oneline origin/gh-pages\ngh -R shunpaseli-cloud/banma.hyo pr view 32 --json state,url,commits --jq '{state,url,commits:[.commits[] | .oid[0:7]+\" \"+.messageHeadline]}'\n"
+title: "Commit gh-pages deploy and fast-forward push"
+status: succeeded
+started_at: 2026-11-30T11:05:24.745Z
+running_for_ms: 59419    
+---
+ M confidence-results.json
+ M index.html
+ M moisture_prediction_log.json
+ M verified-results.json
+?? assets/ConfidenceRank-BPAMMLbN.js
+?? assets/ConfidenceResults-CEf3S9A8.js
+?? assets/RaceCardsView-Co0pLwnZ.js
+?? assets/RaceLearning-D2HMCFvq.js
+?? assets/RaceList-DwG_qRCF.js
+?? assets/RaceListTools-C4Tkrcqs.js
+?? assets/RecentFormBody-BqSe4MxA.js
+?? assets/RecentFormInline-C28Sd8eV.js
+?? assets/RecommendationCard-mHH91mBb.js
+?? assets/calculateSnapshot-DFrC6AZU.js
+?? assets/confidenceTable-KggUODwO.js
+?? assets/feedback-C46Axkxf.js
+?? assets/index-WjdPVqiW.js
+?? assets/raceResults-BeCLzlfB.js
+?? assets/ConfidenceRank-BPAMMLbN.js
+?? assets/ConfidenceResults-CEf3S9A8.js
+?? assets/RaceCardsView-Co0pLwnZ.js
+?? assets/RaceLearning-D2HMCFvq.js
+?? assets/RaceList-DwG_qRCF.js
+?? assets/RaceListTools-C4Tkrcqs.js
+?? assets/RecentFormBody-BqSe4MxA.js
+?? assets/RecentFormInline-C28Sd8eV.js
+?? assets/RecommendationCard-mHH91mBb.js
+?? assets/calculateSnapshot-DFrC6AZU.js
+?? assets/confidenceTable-KggUODwO.js
+?? assets/feedback-C46Axkxf.js
+?? assets/index-WjdPVqiW.js
+?? assets/raceResults-BeCLzlfB.js
+From https://github.com/shunpaseli-cloud/banma.hyo
+ * branch            gh-pages   -> FETCH_HEAD
+still FF-able onto 14afc1f
+Nothing specified, nothing added.
+hint: Maybe you wanted to say 'git add .'?
+hint: Disable this message with "git config advice.addEmptyPathspec false"
+A  assets/ConfidenceRank-BPAMMLbN.js
+A  assets/ConfidenceResults-CEf3S9A8.js
+A  assets/RaceCardsView-Co0pLwnZ.js
+A  assets/RaceLearning-D2HMCFvq.js
+A  assets/RaceList-DwG_qRCF.js
+A  assets/RaceListTools-C4Tkrcqs.js
+A  assets/RecentFormBody-BqSe4MxA.js
+A  assets/RecentFormInline-C28Sd8eV.js
+A  assets/RecommendationCard-mHH91mBb.js
+A  assets/calculateSnapshot-DFrC6AZU.js
+A  assets/confidenceTable-KggUODwO.js
+A  assets/feedback-C46Axkxf.js
+A  assets/index-WjdPVqiW.js
+A  assets/raceResults-BeCLzlfB.js
+M  confidence-results.json
+M  index.html
+M  moisture_prediction_log.json
+M  verified-results.json
+immutable files not staged (good)
+[detached HEAD 303aaa4] Deploy bec4829 Nov 30 official results through 11R + official moisture actuals 4-11R; 12R still unpublished; saved predictions/model unchanged
+ 18 files changed, 2168 insertions(+), 204 deletions(-)
+ create mode 100644 assets/ConfidenceRank-BPAMMLbN.js
+ create mode 100644 assets/ConfidenceResults-CEf3S9A8.js
+ create mode 100644 assets/RaceCardsView-Co0pLwnZ.js
+ create mode 100644 assets/RaceLearning-D2HMCFvq.js
+ create mode 100644 assets/RaceList-DwG_qRCF.js
+ create mode 100644 assets/RaceListTools-C4Tkrcqs.js
+ create mode 100644 assets/RecentFormBody-BqSe4MxA.js
+ create mode 100644 assets/RecentFormInline-C28Sd8eV.js
+ create mode 100644 assets/RecommendationCard-mHH91mBb.js
+ create mode 100644 assets/calculateSnapshot-DFrC6AZU.js
+ create mode 100644 assets/confidenceTable-KggUODwO.js
+ create mode 100644 assets/feedback-C46Axkxf.js
+ create mode 100644 assets/index-WjdPVqiW.js
+ create mode 100644 assets/raceResults-BeCLzlfB.js
+303aaa4 Deploy bec4829 Nov 30 official results through 11R + official moisture actuals 4-11R; 12R still unpublished; saved predictions/model unchanged
+To https://github.com/shunpaseli-cloud/banma.hyo.git
+   14afc1f..303aaa4  HEAD -> gh-pages
+PUSH_OK
+From https://github.com/shunpaseli-cloud/banma.hyo
+   14afc1f..303aaa4  gh-pages   -> origin/gh-pages
+303aaa4 Deploy bec4829 Nov 30 official results through 11R + official moisture actuals 4-11R; 12R still unpublished; saved predictions/model unchanged
+14afc1f Deploy a4faf56 Nov 29 official results 12R final (NAR + official PDF + sportsnavi) and Nov 30 official results through 3R + official moisture actuals 11/29 12R and 11/30 1-3R; 4-12R still unpublished; saved predictions/model unchanged
+6081369 moisture log: save 2026-11-30 v2 stage2 correction (1R official 2.7% before 2R); existing v1/stage1 unchanged
+{"commits":["2e199dd Nov 28 official results (NAR + official PDF + sportsnavi, 12R final) …","02b6f71 Nov 29 official results through 11R (NAR + sportsnavi); 12R still unp…","a4faf56 Nov 29 official results 12R final (NAR + official PDF + sportsnavi) a…","bec4829 Nov 30 official results through 11R (NAR + sportsnavi); 12R still unp…"],"state":"OPEN","url":"https://github.com/shunpaseli-cloud/banma.hyo/pull/32"}
+
+---
+exit_code: 0
+elapsed_ms: 59419
+ended_at: 2026-11-30T11:06:24.164Z
+---

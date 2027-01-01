@@ -1,0 +1,32 @@
+PASS confidence-date
+PASS race-results
+PASS confidence-results
+PASS official-finishes
+FAIL(known) readable-ui
+FAIL(known) shared-snapshot
+PASS test_moisture_log
+FAIL(known) short-comments
+FAIL(known) original-confidence-table
+PASS prediction-persistence
+PASS results-no-scroll
+PASS card-score-age4
+PASS graded5-age4
+PASS racecard-view
+PASS recent-form
+PASS posthoc-results
+FAIL(known) moisture-v2
+PASS y-signals-model
+PASS plus9-age4-elo
+PASS age4-classup-wet
+PASS age4-classup-prevday
+PASS age4-classup-tiered
+PASS age4-elo-h50
+FAIL(known) age3-heavy-classup
+PASS test_moisture_v2
+PASS default-results-view
+pass=20 known_fail=6 unexpected_fail=0
+main: 変更なし
+main ブランチ: release-main-20270101_220043 (none)  gh-pages worktree: /workspace/banma-hyo/ops/work/release_20270101_220043/ghp (45f6992)
+公開はユーザー承認後に手動で（この2行。push URL はクローンで無効化済みなので先に戻す）:
+  git -C /workspace/banma-hyo/app remote set-url --push origin https://github.com/shunpaseli-cloud/banma.hyo.git
+  git -C /workspace/banma-hyo/app push origin release-main-20270101_220043:main && git -C /workspace/banma-hyo/ops/work/release_20270101_220043/ghp push origin HEAD:gh-pages

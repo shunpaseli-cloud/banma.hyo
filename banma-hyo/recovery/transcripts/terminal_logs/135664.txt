@@ -1,0 +1,79 @@
+---
+pid: 211487
+cwd: "/workspace"
+command: "cd /workspace/banma_pred_20261206/raw; UA=\"Mozilla/5.0 banma-hyo\"\nfor i in $(seq 1 12); do n=$(printf %02d $i); curl -sS -A \"$UA\" -D nar/deba_R$n.hdr -o nar/deba_R$n.html \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2026%2F12%2F06&k_raceNo=$i&k_babaCode=3\"; curl -sS -A \"$UA\" -D sportsnavi/2026120603$(printf 02)$n.hdr -o sportsnavi/2026120603$(printf 02)$n.html \"https://sports.yahoo.co.jp/keiba_local/race/denma/2026120603$(printf 02)$n\" ; sleep 0.5; done\ncurl -sS -A \"$UA\" -D official/1792_run1.pdf.hdr -o official/1792_run1.pdf https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/run1.pdf\ncurl -sS -A \"$UA\" -D official/1792_run2.pdf.hdr -o official/1792_run2.pdf https://banei-keiba.or.jp/data/shpdf/000000/17/0000001792/run2.pdf\nls -la nar sportsnavi official | head -60; head -1 nar/deba_R12.hdr sportsnavi/20261206030212.hdr"
+status: succeeded
+started_at: 2026-12-05T19:07:49.115Z
+running_for_ms: 56712    
+---
+nar:
+total 2424
+drwxr-xr-x 2 box box   4096 Dec  6 04:08 .
+drwxr-xr-x 7 box box   4096 Dec  6 04:07 ..
+-rw-r--r-- 1 box box    340 Dec  6 04:07 deba_R01.hdr
+-rw-r--r-- 1 box box 201921 Dec  6 04:07 deba_R01.html
+-rw-r--r-- 1 box box    340 Dec  6 04:07 deba_R02.hdr
+-rw-r--r-- 1 box box 166070 Dec  6 04:07 deba_R02.html
+-rw-r--r-- 1 box box    340 Dec  6 04:07 deba_R03.hdr
+-rw-r--r-- 1 box box 183882 Dec  6 04:08 deba_R03.html
+-rw-r--r-- 1 box box    340 Dec  6 04:08 deba_R04.hdr
+-rw-r--r-- 1 box box 199948 Dec  6 04:08 deba_R04.html
+-rw-r--r-- 1 box box    340 Dec  6 04:08 deba_R05.hdr
+-rw-r--r-- 1 box box 201401 Dec  6 04:08 deba_R05.html
+-rw-r--r-- 1 box box    340 Dec  6 04:08 deba_R06.hdr
+-rw-r--r-- 1 box box 201779 Dec  6 04:08 deba_R06.html
+-rw-r--r-- 1 box box    340 Dec  6 04:08 deba_R07.hdr
+-rw-r--r-- 1 box box 201564 Dec  6 04:08 deba_R07.html
+-rw-r--r-- 1 box box   1231 Dec  6 04:08 deba_R08.hdr
+-rw-r--r-- 1 box box 183935 Dec  6 04:08 deba_R08.html
+-rw-r--r-- 1 box box    340 Dec  6 04:08 deba_R09.hdr
+-rw-r--r-- 1 box box 201715 Dec  6 04:08 deba_R09.html
+-rw-r--r-- 1 box box    340 Dec  6 04:08 deba_R10.hdr
+-rw-r--r-- 1 box box 201830 Dec  6 04:08 deba_R10.html
+-rw-r--r-- 1 box box    340 Dec  6 04:08 deba_R11.hdr
+-rw-r--r-- 1 box box 201533 Dec  6 04:08 deba_R11.html
+-rw-r--r-- 1 box box   1232 Dec  6 04:08 deba_R12.hdr
+-rw-r--r-- 1 box box 183644 Dec  6 04:08 deba_R12.html
+-rw-r--r-- 1 box box    340 Dec  6 04:07 racelist.hdr
+-rw-r--r-- 1 box box  61972 Dec  6 04:07 racelist.html
+
+official:
+total 1520
+drwxr-xr-x 2 box box   4096 Dec  6 04:08 .
+drwxr-xr-x 7 box box   4096 Dec  6 04:07 ..
+-rw-r--r-- 1 box box 766448 Dec  6 04:08 1792_run1.pdf
+-rw-r--r-- 1 box box    219 Dec  6 04:08 1792_run1.pdf.hdr
+-rw-r--r-- 1 box box 766010 Dec  6 04:08 1792_run2.pdf
+-rw-r--r-- 1 box box    219 Dec  6 04:08 1792_run2.pdf.hdr
+
+sportsnavi:
+total 56
+drwxr-xr-x 2 box box 4096 Dec  6 04:08 .
+drwxr-xr-x 7 box box 4096 Dec  6 04:07 ..
+-rw-r--r-- 1 box box  585 Dec  6 04:07 20261206030201.hdr
+-rw-r--r-- 1 box box    0 Dec  6 04:07 20261206030201.html
+-rw-r--r-- 1 box box  585 Dec  6 04:07 20261206030202.hdr
+-rw-r--r-- 1 box box    0 Dec  6 04:07 20261206030202.html
+-rw-r--r-- 1 box box  585 Dec  6 04:08 20261206030203.hdr
+-rw-r--r-- 1 box box    0 Dec  6 04:08 20261206030203.html
+-rw-r--r-- 1 box box  585 Dec  6 04:08 20261206030204.hdr
+-rw-r--r-- 1 box box    0 Dec  6 04:08 20261206030204.html
+-rw-r--r-- 1 box box  585 Dec  6 04:08 20261206030205.hdr
+-rw-r--r-- 1 box box    0 Dec  6 04:08 20261206030205.html
+-rw-r--r-- 1 box box  585 Dec  6 04:08 20261206030206.hdr
+-rw-r--r-- 1 box box    0 Dec  6 04:08 20261206030206.html
+-rw-r--r-- 1 box box  585 Dec  6 04:08 20261206030207.hdr
+-rw-r--r-- 1 box box    0 Dec  6 04:08 20261206030207.html
+-rw-r--r-- 1 box box  585 Dec  6 04:08 20261206030208.hdr
+-rw-r--r-- 1 box box    0 Dec  6 04:08 20261206030208.html
+==> nar/deba_R12.hdr <==
+HTTP/2 200 
+
+==> sportsnavi/20261206030212.hdr <==
+HTTP/2 307 
+
+---
+exit_code: 0
+elapsed_ms: 56711
+ended_at: 2026-12-05T19:08:45.827Z
+---

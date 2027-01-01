@@ -1,0 +1,93 @@
+---
+pid: 468809
+cwd: "/workspace/banma_exp_high_moisture"
+command: "cd /workspace/banma_exp_high_moisture && python3 - <<'EOF'\np='scripts/02_study.py'; s=open(p).read()\ns=s.replace(\"            byd = defaultdict(lambda: np.zeros(4))\\n            for r, dd_, h, rho in per:\",\"            if not per: o[fn] = dict(n_high=0, n_low=0, rho_high=None, rho_low=None, rho_diff=None, rho_diff_ci=[None, None], logit_b_low=None, logit_b_int=None, se_int=None, p_int=float('nan')); continue\\n            byd = defaultdict(lambda: np.zeros(4))\\n            for r, dd_, h, rho in per:\")\ns=s.replace(\"rho_low=float(TT[3] / TT[2]),\",\"rho_low=float(TT[3] / TT[2]) if TT[2] else None,\")\ns=s.replace(\"if TT[0] else None, rho_diff_ci\",\"if TT[0] and TT[2] else None, rho_diff_ci\")\ns=s.replace(\"ps = np.array([o[f][\\\"p_int\\\"] for f in FEATS])\",\"ps = np.array([o[f][\\\"p_int\\\"] for f in FEATS], float)\")\ns=s.replace(\"\"\"        x = fs[\"3.5\"][k][f]; print(\"\"\",\"\"\"        x = fs[\"3.5\"][k][f]\n        if x['rho_diff'] is None: continue\n        print(\"\"\")\nopen(p,'w').write(s)\nEOF\ntime python3 scripts/02_study.py 2>&1 | tail -90"
+status: succeeded
+started_at: 2026-12-06T12:35:23.005Z
+running_for_ms: 40784    
+---
+feature study T 3.0 done
+feature study T 3.5 done
+feature study T 4.0 done
+3.0 {'all': {'high': 200, 'low': 2975}, 'Y': {'high': 120, 'low': 1646}, 'O_normal': {'high': 78, 'low': 1299}, 'O_graded': {'high': 2, 'low': 30}, 'days': {'total': 266, 'any_high': 31, 'all_high': 4, 'mixed': 27}, 'gate_vs_actual': {'both_high': 166, 'gate_high_actual_low': 17, 'gate_low_actual_high': 34, 'both_low': 2958, 'r1_only': '{(False, False): 249, (True, True): 2, (False, True): 14, (True, False): 1}'}, 'by_year_high': {'2025': 72, '2026': 128}}
+  box Y {'races': 120, 'hits': 11, 'hit_rate': 0.09166666666666666, 'roi': 2.3606944444444444} {'races': 1646, 'hits': 109, 'hit_rate': 0.06622114216281895, 'roi': 0.9989469420818144} {'races': 102, 'hits': 7, 'hit_rate': 0.06862745098039216, 'roi': 2.3965686274509803} [-3.4768990986081327, 9.825024706105722]
+  box O_normal {'races': 78, 'hits': 4, 'hit_rate': 0.05128205128205128, 'roi': 0.27158119658119656} {'races': 1299, 'hits': 96, 'hit_rate': 0.07390300230946882, 'roi': 0.9477803438542468} {'races': 80, 'hits': 3, 'hit_rate': 0.0375, 'roi': 0.298125} [-6.5224157284274495, 3.9989456577572287]
+  box all {'races': 200, 'hits': 15, 'hit_rate': 0.075, 'roi': 1.5223333333333333} {'races': 2975, 'hits': 209, 'hit_rate': 0.07025210084033613, 'roi': 0.9697927170868348} {'races': 183, 'hits': 10, 'hit_rate': 0.0546448087431694, 'roi': 1.466120218579235} [-3.18028058022178, 5.179398807509673]
+3.5 {'all': {'high': 66, 'low': 3109}, 'Y': {'high': 30, 'low': 1736}, 'O_normal': {'high': 35, 'low': 1342}, 'O_graded': {'high': 1, 'low': 31}, 'days': {'total': 266, 'any_high': 16, 'all_high': 0, 'mixed': 16}, 'gate_vs_actual': {'both_high': 36, 'gate_high_actual_low': 8, 'gate_low_actual_high': 30, 'both_low': 3101, 'r1_only': '{(False, False): 258, (True, True): 1, (False, True): 7}'}, 'by_year_high': {'2025': 14, '2026': 52}}
+  box Y {'races': 30, 'hits': 2, 'hit_rate': 0.06666666666666667, 'roi': 0.605} {'races': 1736, 'hits': 118, 'hit_rate': 0.06797235023041474, 'roi': 1.0998847926267281} {'races': 18, 'hits': 1, 'hit_rate': 0.05555555555555555, 'roi': 0.8768518518518519} [-7.026187600387789, 11.773000081217084]
+  box O_normal {'races': 35, 'hits': 0, 'hit_rate': 0.0, 'roi': 0.0} {'races': 1342, 'hits': 100, 'hit_rate': 0.07451564828614009, 'roi': 0.9331967213114755} {'races': 26, 'hits': 0, 'hit_rate': 0.0, 'roi': 0.0} [-8.797770330028396, -6.165011724039235]
+  box all {'races': 66, 'hits': 2, 'hit_rate': 0.030303030303030304, 'roi': 0.275} {'races': 3109, 'hits': 222, 'hit_rate': 0.07140559665487295, 'roi': 1.0200868446445803} {'races': 44, 'hits': 1, 'hit_rate': 0.022727272727272728, 'roi': 0.3587121212121212} [-7.428576002927588, 1.3571382271917007]
+4.0 {'all': {'high': 8, 'low': 3167}, 'Y': {'high': 4, 'low': 1762}, 'O_normal': {'high': 4, 'low': 1373}, 'O_graded': {'high': 0, 'low': 32}, 'days': {'total': 266, 'any_high': 1, 'all_high': 0, 'mixed': 1}, 'gate_vs_actual': {'both_high': 8, 'gate_high_actual_low': 7, 'gate_low_actual_high': 0, 'both_low': 3160, 'r1_only': '{(False, False): 266}'}, 'by_year_high': {'2026': 8}}
+  box Y {'races': 4, 'hits': 0, 'hit_rate': 0.0, 'roi': 0.0} {'races': 1762, 'hits': 120, 'hit_rate': 0.0681044267877412, 'roi': 1.093955732122588} {'races': 5, 'hits': 0, 'hit_rate': 0.0, 'roi': 0.0} [-7.991977924312881, -5.608625168356804]
+  box O_normal {'races': 4, 'hits': 0, 'hit_rate': 0.0, 'roi': 0.0} {'races': 1373, 'hits': 100, 'hit_rate': 0.07283321194464676, 'roi': 0.9121267297887837} {'races': 10, 'hits': 0, 'hit_rate': 0.0, 'roi': 0.0} [-8.572139525684133, -6.013263707904954]
+  box all {'races': 8, 'hits': 0, 'hit_rate': 0.0, 'roi': 0.0} {'races': 3167, 'hits': 224, 'hit_rate': 0.07072939690558888, 'roi': 1.007136090937796} {'races': 15, 'hits': 0, 'hit_rate': 0.0, 'roi': 0.0} [-7.946470527033698, -6.189411165555109]
+== 3.5 Y
+  prank                        hi -0.208 lo -0.293 diff +0.085 [-0.053,+0.206] int +0.072±0.136 p 0.5948 holm 1.000
+  elo                          hi +0.256 lo +0.252 diff +0.004 [-0.146,+0.123] int -0.128±0.130 p 0.3229 holm 1.000
+  last5_fin_mean               hi +0.206 lo +0.195 diff +0.012 [-0.136,+0.174] int -0.054±0.133 p 0.6869 holm 1.000
+  form_last1                   hi +0.213 lo +0.176 diff +0.037 [-0.075,+0.160] int +0.088±0.122 p 0.4734 holm 1.000
+  horse_prev_fin_mean          hi +0.193 lo +0.217 diff -0.024 [-0.177,+0.083] int -0.083±0.130 p 0.5239 holm 1.000
+  horse_win_rate_10            hi +0.112 lo -0.066 diff +0.179 [+0.070,+0.273] int +0.337±0.114 p 0.0031 holm 0.059
+  top3_streak                  hi +0.214 lo +0.115 diff +0.099 [-0.071,+0.270] int +0.265±0.125 p 0.0335 holm 0.569
+  form_slope                   hi +0.140 lo +0.095 diff +0.045 [-0.061,+0.154] int +0.147±0.131 p 0.2612 holm 1.000
+  class_up                     hi +0.036 lo -0.040 diff +0.076 [-0.050,+0.226] int +0.158±0.131 p 0.2300 holm 1.000
+  class_down                   hi -0.083 lo +0.011 diff -0.094 [-0.215,+0.002] int -0.306±0.106 p 0.0040 holm 0.072
+  sled_weight                  hi +0.031 lo -0.028 diff +0.059 [-0.090,+0.219] int +0.082±0.219 p 0.7081 holm 1.000
+  body_weight                  hi +0.046 lo +0.100 diff -0.054 [-0.187,+0.128] int -0.140±0.161 p 0.3833 holm 1.000
+  sled_rel                     hi +0.055 lo -0.025 diff +0.079 [-0.086,+0.242] int +0.112±0.227 p 0.6206 holm 1.000
+  sled_change_prev             hi +0.039 lo -0.068 diff +0.107 [+0.015,+0.218] int +0.076±0.127 p 0.5507 holm 1.000
+  same_moist_bucket_fin_mean   hi +0.064 lo +0.162 diff -0.098 [-0.194,-0.014] int -0.134±0.086 p 0.1181 holm 1.000
+  APT                          hi +0.062 lo +0.005 diff +0.058 [-0.125,+0.220] int +0.062±0.123 p 0.6129 holm 1.000
+  NHI                          hi -0.035 lo -0.042 diff +0.006 [-0.263,+0.177] int +0.207±0.161 p 0.1972 holm 1.000
+  umaban                       hi +0.131 lo +0.007 diff +0.124 [-0.022,+0.229] int +0.184±0.145 p 0.2045 holm 1.000
+  age                          hi -0.100 lo -0.068 diff -0.032 [-0.281,+0.239] int -0.282±0.214 p 0.1870 holm 1.000
+== 3.5 O_normal
+  prank                        hi -0.312 lo -0.359 diff +0.048 [-0.071,+0.137] int +0.146±0.066 p 0.0275 holm 0.522
+  elo                          hi +0.267 lo +0.308 diff -0.041 [-0.176,+0.078] int -0.114±0.159 p 0.4749 holm 1.000
+  last5_fin_mean               hi +0.200 lo +0.272 diff -0.072 [-0.196,+0.096] int -0.091±0.113 p 0.4232 holm 1.000
+  form_last1                   hi +0.194 lo +0.260 diff -0.066 [-0.191,+0.046] int -0.125±0.115 p 0.2773 holm 1.000
+  horse_prev_fin_mean          hi +0.203 lo +0.229 diff -0.026 [-0.221,+0.134] int +0.051±0.180 p 0.7779 holm 1.000
+  horse_win_rate_10            hi -0.012 lo +0.011 diff -0.023 [-0.114,+0.086] int +0.031±0.124 p 0.8011 holm 1.000
+  top3_streak                  hi +0.186 lo +0.214 diff -0.028 [-0.127,+0.045] int -0.049±0.084 p 0.5605 holm 1.000
+  form_slope                   hi +0.110 lo +0.132 diff -0.021 [-0.188,+0.117] int -0.089±0.122 p 0.4642 holm 1.000
+  class_up                     hi -0.018 lo -0.049 diff +0.031 [-0.185,+0.254] int +0.019±0.217 p 0.9305 holm 1.000
+  class_down                   hi +0.015 lo +0.067 diff -0.052 [-0.193,+0.082] int -0.121±0.138 p 0.3825 holm 1.000
+  sled_weight                  hi -0.042 lo -0.084 diff +0.042 [-0.056,+0.156] int +0.091±0.071 p 0.2037 holm 1.000
+  body_weight                  hi -0.033 lo +0.032 diff -0.066 [-0.241,+0.081] int -0.066±0.132 p 0.6149 holm 1.000
+  sled_rel                     hi -0.042 lo -0.084 diff +0.042 [-0.056,+0.156] int +0.091±0.071 p 0.2037 holm 1.000
+  sled_change_prev             hi -0.007 lo -0.090 diff +0.083 [+0.006,+0.151] int +0.212±0.128 p 0.0961 holm 1.000
+  same_moist_bucket_fin_mean   hi +0.188 lo +0.190 diff -0.002 [-0.137,+0.146] int +0.180±0.148 p 0.2227 holm 1.000
+  APT                          hi +0.039 lo +0.010 diff +0.030 [-0.060,+0.124] int +0.108±0.068 p 0.1142 holm 1.000
+  NHI                          hi -0.098 lo -0.043 diff -0.055 [-0.170,+0.063] int -0.134±0.131 p 0.3057 holm 1.000
+  umaban                       hi -0.030 lo -0.024 diff -0.006 [-0.155,+0.118] int -0.019±0.120 p 0.8754 holm 1.000
+  age                          hi -0.177 lo -0.091 diff -0.086 [-0.158,-0.004] int -0.147±0.081 p 0.0703 holm 1.000
+== 3.5 all
+  prank                        hi -0.266 lo -0.324 diff +0.057 [-0.032,+0.127] int +0.104±0.079 p 0.1867 holm 1.000
+  elo                          hi +0.267 lo +0.278 diff -0.011 [-0.110,+0.076] int -0.105±0.093 p 0.2585 holm 1.000
+  last5_fin_mean               hi +0.205 lo +0.230 diff -0.025 [-0.126,+0.107] int -0.067±0.092 p 0.4649 holm 1.000
+  form_last1                   hi +0.204 lo +0.215 diff -0.010 [-0.077,+0.052] int -0.028±0.079 p 0.7227 holm 1.000
+  horse_prev_fin_mean          hi +0.203 lo +0.223 diff -0.020 [-0.129,+0.070] int +0.000±0.087 p 0.9977 holm 1.000
+  horse_win_rate_10            hi +0.043 lo -0.027 diff +0.070 [-0.003,+0.159] int +0.160±0.098 p 0.1006 holm 1.000
+  top3_streak                  hi +0.202 lo +0.163 diff +0.039 [-0.033,+0.106] int +0.097±0.088 p 0.2720 holm 1.000
+  form_slope                   hi +0.124 lo +0.112 diff +0.012 [-0.073,+0.082] int +0.012±0.080 p 0.8772 holm 1.000
+  class_up                     hi +0.003 lo -0.044 diff +0.048 [-0.058,+0.178] int +0.064±0.120 p 0.5946 holm 1.000
+  class_down                   hi -0.036 lo +0.034 diff -0.070 [-0.153,+0.014] int -0.213±0.088 p 0.0155 holm 0.294
+  sled_weight                  hi -0.003 lo -0.051 diff +0.048 [-0.040,+0.140] int +0.091±0.111 p 0.4119 holm 1.000
+  body_weight                  hi +0.009 lo +0.071 diff -0.062 [-0.151,+0.025] int -0.101±0.072 p 0.1644 holm 1.000
+  sled_rel                     hi +0.008 lo -0.048 diff +0.057 [-0.033,+0.165] int +0.105±0.114 p 0.3575 holm 1.000
+  sled_change_prev             hi +0.011 lo -0.078 diff +0.089 [+0.025,+0.130] int +0.120±0.052 p 0.0206 holm 0.370
+  same_moist_bucket_fin_mean   hi +0.133 lo +0.175 diff -0.042 [-0.132,+0.063] int +0.036±0.086 p 0.6781 holm 1.000
+  APT                          hi +0.045 lo +0.009 diff +0.036 [-0.062,+0.123] int +0.076±0.049 p 0.1204 holm 1.000
+  NHI                          hi -0.078 lo -0.038 diff -0.040 [-0.160,+0.070] int -0.057±0.130 p 0.6639 holm 1.000
+  umaban                       hi +0.045 lo -0.007 diff +0.052 [-0.049,+0.131] int +0.089±0.096 p 0.3519 holm 1.000
+  age                          hi -0.158 lo -0.080 diff -0.078 [-0.157,+0.027] int -0.189±0.083 p 0.0226 holm 0.384
+
+real	0m40.643s
+user	0m37.600s
+sys	0m0.024s
+
+---
+exit_code: 0
+elapsed_ms: 40784
+ended_at: 2026-12-06T12:36:03.790Z
+---

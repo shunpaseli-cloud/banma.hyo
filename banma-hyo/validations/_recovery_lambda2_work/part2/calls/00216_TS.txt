@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${"/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2"}; sed -n 30,200p log_D.txt | grep -v "^ *20[12][0-9] *水分帯 unk"; echo; tail -12 log_ablation.txt`});
+console.log(r.stdout.slice(-9000));

@@ -1,0 +1,17 @@
+<cursor_untrusted_data_redacted source="TS">
+16:| body_weight | 3.91 | 9.14kg | 0.989 | 定義: 既存の学習行は当日の公式体重（A_horses と100%一致）。私のは前走の公式体重（本番の予測時の設計 _wf_prev_jkhist と100%一致） | 3.88（学習行を当日体重にして解消） |
+17:| moist_x_body | 3.91 | 18.2 | 0.994 | body_weight から派生 | 同上 |
+18:| body_x_sled | 3.91 | 5120 | 0.997 | body_weight から派生 | 同上 |
+41:| body_weight だけ / moist_x_body だけ / body_x_sled だけ | 70.7 / 70.5 / 66.0 | −177 / −185 / −361（1列だけ替えると3列の整合が崩れて悪化する） |
+----
+11:- **次の一手の提案:** 馬体重3特徴の入力・倍率はこのまま据え置き、特徴の入れ替え探索は馬体重以外（例: 騎手履歴5特徴の扱い、近走フォーム系 EX7 信号の追加可否）へ移すのが妥当。馬体重側で続けるなら、欠損馬を「補完」ではなく「欠損フラグ特徴」として扱う案、または prev_bw と過去3走中央値の差分（体重増減）を新特徴として追加する案が候補。ただし今回の結果からは優先度は低い。
+17:- 発走前情報のみ: 代替馬体重はすべて「当該レース日より前（strict <）」の公式レース結果の計量馬体重から構築。再構築した prev_bw は既存キャッシュ `_wf_prev_jkhist.npz` の body_weight と modeled 36,022行で完全一致。当日計量馬体重は特徴量に不使用。
+
+moisture_backfill_2019_2022_lambda2/s7_o_feat_compare.py:10:FO=['w_rel','w_delta_prev','w_minus_best_top3','best_top3_missing','female','age_months','c_form_last1','form_avg3','win_rate5','top3_rate5','log_starts','log_days_since','no_history','last_dnf','class_change','class_unknown_or_switch','scratch_hist','elo_0','elo_1']
+moisture_backfill_2019_2022_lambda2/s9_longhist.py:50:FO=['w_rel','w_delta_prev','w_minus_best_top3','best_top3_missing','female','age_months','c_form_last1','form_avg3','win_rate5','top3_rate5','log_starts','log_days_since','no_history','last_dnf','class_change','class_unknown_or_switch','scratch_hist','elo_0','elo_1']
+moisture_backfill_2019_2022_lambda2/s9_longhist2.py:50:FO=['w_rel','w_delta_prev','w_minus_best_top3','best_top3_missing','female','age_months','c_form_last1','form_avg3','win_rate5','top3_rate5','log_starts','log_days_since','no_history','last_dnf','class_change','class_unknown_or_switch','scratch_hist','elo_0','elo_1']
+moisture_backfill_2019_2022_lambda2/stageB_features_a20.py:115:            x['w_rel']=sl-np.nanmean(same); x['w_delta_prev']=(sl-last['sl']) if last and last['sl']==last['sl'] else 0.0
+moisture_backfill_2019_2022_lambda2/s8_graded.py:24:F1=['w_rel','w_delta_prev','w_minus_best_top3','best_top3_missing','female','age_months','c_form_last1','form_avg3','win_rate5','top3_rate5','log_starts','log_days_since','no_history','last_dnf','class_change','class_unknown_or_switch','scratch_hist']
+[kept] r
+[cells[9]]
+</cursor_untrusted_data_redacted>

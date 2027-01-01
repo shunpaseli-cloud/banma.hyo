@@ -1,0 +1,12 @@
+2027-01-01T15:16:49+09:00
+<cursor_untrusted_data_redacted source="TS">
+4:const {featureVec,finScore,moistBucket,winStreak,isGradeRace,FEATURE_NAMES,LAMBDA}=await import(E+'learnCore.js');
+6:const {setMeasuredMoisture}=await import(E+'moisture.js');
+12:const dayMed={};{const t={};for(const r of races)(t[r.date]||=[]).push(r.moisture);for(const[k,v]of Object.entries(t)){v.sort((a,b)=>a-b);dayMed[k]=v[Math.floor(v.length/2)]}}
+19:  const mpre=MMODE==='daymed'?dayMed[d]:MMODE==='first'?byDay[d][0].moisture:(lastM??1.6);  // prestart: previous race's published measured moisture (first race ever: production default 1.6)
+24:   out.push({rid:r.race_id,d,u:e.umaban,mem:isMemrobo(e)?1:0,x:x.map(v=>Number.isNaN(v)?null:v),y:Number.isInteger(finish)?finScore(finish,n):null,fin:Number.isInteger(finish)?finish:null,hs:winStreak(h.map(v=>v.y===1)),pf:h.length?x[12]:null,m:mpre});
+25:   if(Number.isInteger(finish))pend.push({k:key(e),jk,y:finScore(finish,n),mb:moistBucket(mpre),sl:e.sled_weight,w:finish===1?1:0});
+27:  lastM=r.moisture;
+[kept] r
+[cells[14]]
+</cursor_untrusted_data_redacted>

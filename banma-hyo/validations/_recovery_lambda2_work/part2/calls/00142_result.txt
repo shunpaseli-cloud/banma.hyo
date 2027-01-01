@@ -1,0 +1,62 @@
+2027-01-01T14:39:56+09:00
+<cursor_untrusted_data_redacted source="TS">
+written /home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/h2_lam1_shadow/frozen_rule_lam1.json {'≤3歳': 7, '≥4歳平場': 7, '重賞': 7}
+2c2,3
+< """H2 減点のみ 固定ルール（frozen_rule.json: lam=100、2023年で学習した係数）の影の記録用判定スクリプト。
+---
+> """H2 減点のみ lam1・強さ0.5（frozen_rule_lam1.json: 2020〜2023年で学習した係数）の影の記録用判定スクリプト。
+> 元: validations/h2_penalty_frozen_20270101_grokbot/shadow_rule.py（Grok Bot 版）。入出力（引数・入力・出力の列と形式）は同じで、係数ファイルと lam だけが違う。
+17c18
+< RULE=os.path.join(HERE,'frozen_rule.json')
+---
+> RULE=os.path.join(HERE,'frozen_rule_lam1.json')
+152c153
+<     ap=argparse.ArgumentParser(description='H2 減点のみ 固定ルールの影の記録（本番には組み込まない）')
+---
+>     ap=argparse.ArgumentParser(description='H2 減点のみ lam1 固定ルールの影の記録（本番には組み込まない）')
+154c155
+<     ap.add_argument('--strength',type=float,default=0.5,choices=[0.5,0.25,0.0],help='強さ。0.5=固定ルール（既定）、0.25=事後参考の別シャドー、0=本番再現の確認用')
+---
+>     ap.add_argument('--strength',type=float,default=0.5,choices=[0.5,0.25,0.0],help='強さ。0.5=固定ルール（既定）、0.25=参考、0=本番再現の確認用')
+159c160
+<     rule=json.load(open(RULE)); assert rule['lam']==100.0
+---
+>     rule=json.load(open(RULE)); assert rule['lam']==1.0
+186c187
+<     meta=dict(kind='h2_penalty_only_shadow',date=d10,strength=a.strength,lam=rule['lam'],frozen_rule_sha256=sha(RULE),frozen_at=rule['frozen_at'],
+---
+>     meta=dict(kind='h2_penalty_only_shadow_lam1',date=d10,strength=a.strength,lam=rule['lam'],frozen_rule_sha256=sha(RULE),frozen_at=rule['frozen_at'],
+{"date": "2026-12-28", "strength": 0.5, "status": "ok", "out": "/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/h2_lam1_shadow/shadow_out/20261228/s0.5", "races": 12, "changed": 1, "not_reproduced": 0, "prod_dir": "/home/workdir/banma-hyo/shadow_records/prod_backfill_20261228_30/days/20261228/prod", "prod_mode": "dryrun"}
+exit=0
+{"date": "2026-12-28", "strength": 0.0, "status": "ok", "out": "/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/h2_lam1_shadow/shadow_out/20261228/s0", "races": 12, "changed": 0, "not_reproduced": 0, "prod_dir": "/home/workdir/banma-hyo/shadow_records/prod_backfill_20261228_30/days/20261228/prod", "prod_mode": "dryrun"}
+exit=0
+{"date": "2026-12-29", "strength": 0.5, "status": "ok", "out": "/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/h2_lam1_shadow/shadow_out/20261229/s0.5", "races": 12, "changed": 1, "not_reproduced": 0, "prod_dir": "/home/workdir/banma-hyo/shadow_records/prod_backfill_20261228_30/days/20261229/prod", "prod_mode": "dryrun"}
+exit=0
+{"date": "2026-12-29", "strength": 0.0, "status": "ok", "out": "/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/h2_lam1_shadow/shadow_out/20261229/s0", "races": 12, "changed": 0, "not_reproduced": 0, "prod_dir": "/home/workdir/banma-hyo/shadow_records/prod_backfill_20261228_30/days/20261229/prod", "prod_mode": "dryrun"}
+exit=0
+{"date": "2026-12-30", "strength": 0.5, "status": "ok", "out": "/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/h2_lam1_shadow/shadow_out/20261230/s0.5", "races": 12, "changed": 1, "not_reproduced": 0, "prod_dir": "/home/workdir/banma-hyo/shadow_records/prod_backfill_20261228_30/days/20261230/prod", "prod_mode": "dryrun"}
+exit=0
+{"date": "2026-12-30", "strength": 0.0, "status": "ok", "out": "/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/h2_lam1_shadow/shadow_out/20261230/s0", "races": 12, "changed": 0, "not_reproduced": 0, "prod_dir": "/home/workdir/banma-hyo/shadow_records/prod_backfill_20261228_30/days/20261230/prod", "prod_mode": "dryrun"}
+exit=0
+{"date": "2027-01-02", "strength": 0.5, "status": "ok", "out": "/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/h2_lam1_shadow/shadow_out/20270102/s0.5", "races": 12, "changed": 1, "not_reproduced": 0, "prod_dir": "/home/workdir/banma-hyo/shadow_records/_dryrun/live_test_20270101/prod/20270102", "prod_mode": "live"}
+exit=0
+{"date": "2027-01-02", "strength": 0.0, "status": "ok", "out": "/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/h2_lam1_shadow/shadow_out/20270102/s0", "races": 12, "changed": 0, "not_reproduced": 0, "prod_dir": "/home/workdir/banma-hyo/shadow_records/_dryrun/live_test_20270101/prod/20270102", "prod_mode": "live"}
+exit=0
+/home/workdir/banma-hyo/validations/h2_penalty_frozen_20270101_grokbot/shadow_out/20261228:
+s0.25
+s0.5
+
+/home/workdir/banma-hyo/validations/h2_penalty_frozen_20270101_grokbot/shadow_out/20261229:
+s0.25
+s0.5
+
+/home/workdir/banma-hyo/validations/h2_penalty_frozen_20270101_grokbot/shadow_out/20261230:
+s0.25
+s0.5
+
+/home/workdir/banma-hyo/validations/h2_penalty_frozen_20270101_grokbot/shadow_out/20270102:
+s0.25
+s0.5
+[kept] O, S, mk, src, r
+[cells[1]]
+</cursor_untrusted_data_redacted>

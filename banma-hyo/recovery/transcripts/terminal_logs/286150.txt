@@ -1,0 +1,15 @@
+---
+pid: 528683
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('/workspace/banma_official_pdf_audit_2023_onward/audit_results.py');s=p.read_text();old=\"change(k,'official_result_completed_from_old_pending_snapshot' if was_pending else 'official_result_source_revision',field,before,after,oldproof,proof(k,'finish' if field=='raw_official_horse_records' else 'payout'),'Original acquired before final publication; preserved unchanged. Clean version includes newly available official result.')\";new=\"change(k,'official_result_completed_from_old_pending_snapshot' if was_pending else 'official_result_source_revision',field,before,after,oldproof,{**RP[k],'table':'horselist' if field=='raw_official_horse_records' else 'payback'},'Official full CSV row revision; pedigree/farm metadata are CSV-only. Related result fields separately cross-checked with actualPDF. Originals preserved.')\\n corrections[-1]['related_result_PDF_evidence']=proof(k,'finish' if field=='raw_official_horse_records' else 'payout')\";assert old in s;s=s.replace(old,new);p.write_text(s)\np=Path('/workspace/banma_official_pdf_audit_2023_onward/make_report.py');s=p.read_text().replace(\"中止41Rの賞金0も発走前公表賞金の証明とはせず別扱い。\", \"賞金は公式CSVの予定公表額を保持し、中止馬が実際に獲得した賞金とは混同しない。\")\ns=s.replace(\"f\\\"|公式CSVの旧未確定馬行・配当を更新|\", \"f\\\"|公式月次メタデータの版差分|{ncat('official_monthly_revision')}|{rcat('official_monthly_revision')}|\\\",f\\\"|確定済CSVの付帯情報版差分（タイム欠測/牧場名）|{ncat('official_result_source_revision')}|{rcat('official_result_source_revision')}|\\\",f\\\"|公式CSVの旧未確定馬行・配当を更新|\")\ns=s.replace(\"'- 原JSON内部の重複R\", \"'- 付帯情報の追加修正:2026/11/7R4の競走中止2頭のタイム0→欠測（null）。同日5R分8頭の生産牧場名の切れを新しい公式CSV表記へ更新。これらを着順や配当の不一致には数えていない。', '- 原JSON内部の重複R\")\np.write_text(s)\nPY\npython3 -m py_compile /workspace/banma_official_pdf_audit_2023_onward/audit_results.py /workspace/banma_official_pdf_audit_2023_onward/make_report.py && python3 /workspace/banma_official_pdf_audit_2023_onward/audit_results.py > /workspace/banma_official_pdf_audit_2023_onward/audit.log 2> /workspace/banma_official_pdf_audit_2023_onward/audit_errors.log && python3 /workspace/banma_official_pdf_audit_2023_onward/make_report.py > /workspace/banma_official_pdf_audit_2023_onward/report_build.log 2> /workspace/banma_official_pdf_audit_2023_onward/report_errors.log && python3 /workspace/banma_official_pdf_audit_2023_onward/package_audit.py > /workspace/banma_official_pdf_audit_2023_onward/package.log"
+title: "Correct field-level evidence for CSV-only farm metadata and finalize the report's full revision counts without overstating canceled-race prize changes"
+status: succeeded
+started_at: 2026-11-09T00:39:32.727Z
+running_for_ms: 32242    
+---
+
+---
+exit_code: 0
+elapsed_ms: 32242
+ended_at: 2026-11-09T00:40:04.969Z
+---

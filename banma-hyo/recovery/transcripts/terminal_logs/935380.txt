@@ -1,0 +1,17 @@
+---
+pid: 154783
+cwd: "/workspace"
+command: "/tmp/inpvenv/bin/python - << 'PY'\nimport rembg, inspect\nprint('rembg', rembg.__file__)\nprint([n for n in dir(rembg) if not n.startswith('_')])\nPY\n"
+title: "Inspect rembg API after install"
+status: succeeded
+started_at: 2026-11-26T07:29:44.843Z
+running_for_ms: 30921    
+---
+rembg /tmp/inpvenv/lib/python3.13/site-packages/rembg/__init__.py
+['PackageNotFoundError', 'bg', 'matting', 'new_session', 'remove', 'session_factory', 'sessions', 'version']
+
+---
+exit_code: 0
+elapsed_ms: 30920
+ended_at: 2026-11-26T07:30:15.764Z
+---

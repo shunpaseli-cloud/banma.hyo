@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+const D="/workspace/banma-hyo/data_dig_lambda2";
+const r=await shell({command:`cd ${D}/official; ls -la; ps aux | grep fetch_2019 | grep -v grep | head -3`});
+console.log(r.stdout, r.stderr);

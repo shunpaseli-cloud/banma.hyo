@@ -1,0 +1,66 @@
+{
+ "prod/added_shadows_save.py": [
+  [
+   "--only graded|rain|h2|h2_050|h2_025",
+   "--only graded|rain|h2|h2_050|h2_025|wtdiff"
+  ],
+  [
+   "choices=['graded','rain','h2','h2_050','h2_025']",
+   "choices=['graded','rain','h2','h2_050','h2_025','wtdiff']"
+  ],
+  [
+   "a.only in ('h2','h2_050','h2_025')",
+   "a.only in ('h2','h2_050','h2_025','wtdiff')"
+  ],
+  [
+   "'h2_025':['h2_penalty_s025']}",
+   "'h2_025':['h2_penalty_s025'], 'wtdiff':['age4_wtdiff30_skip']}"
+  ],
+  [
+   "'h2_penalty_s050','h2_penalty_s025']\n    log_error",
+   "'h2_penalty_s050','h2_penalty_s025','age4_wtdiff30_skip']\n    log_error"
+  ],
+  [
+   "if not any(k.startswith('h2_') for k in kinds): raise",
+   "if not any(k.startswith('h2_') or k=='age4_wtdiff30_skip' for k in kinds): raise"
+  ],
+  [
+   "                else:\n                    if log_error is not None: raise log_error",
+   "                elif k == 'age4_wtdiff30_skip':\n                    from age4_wtdiff30_shadow import save_weight\n                    out[k] = save_weight(c)\n                else:\n                    if log_error is not None: raise log_error"
+  ]
+ ],
+ "prod/added_shadows_settle.py": [
+  [
+   "'h2_penalty_s025':'shadow_h2_penalty_s025'}",
+   "'h2_penalty_s025':'shadow_h2_penalty_s025',\n         'age4_wtdiff30_skip':'shadow_age4_wtdiff30_skip'}"
+  ],
+  [
+   "        else:\n            row.update(slow=r['slow'],add4=r['add4'],add_umaban=r['add_umaban'])",
+   "        elif kind=='age4_wtdiff30_skip':\n            if r['decision']=='見送り':\n                if st!=0 or b or r['layer']!='≥4歳平場': raise ValueError(f'{rid}: invalid weight-difference skip')\n            elif b!=pb or st!=600: raise ValueError(f'{rid}: weight-difference shadow differs from production')\n            row.update(sled_min_kg=r['sled_min_kg'],sled_max_kg=r['sled_max_kg'],sled_spread_kg=r['sled_spread_kg'])\n        else:\n            row.update(slow=r['slow'],add4=r['add4'],add_umaban=r['add_umaban'])"
+  ],
+  [
+   "                if k in H2KINDS:\n                    sm=",
+   "                if k in H2KINDS or k=='age4_wtdiff30_skip':\n                    sm="
+  ],
+  [
+   "                doc['systems'][k]={'summary':summarize(rows),'pending_races':pending,'ledger_appended':added,'races':rows}",
+   "                doc['systems'][k]={'summary':summarize(rows),'pending_races':pending,'ledger_appended':added,'races':rows}\n                if k=='age4_wtdiff30_skip':\n                    from age4_wtdiff30_shadow import append_layers\n                    doc['systems'][k]['layer_ledger_appended']=append_layers(root,D,KINDS[k],pending,agg)\n                    doc['systems'][k]['bought_and_skipped']={\n                        '購入':{'shadow':agg([r for r in rows if r['decision']!='見送り']),'prod_same_races':agg([r for r in rows if r['decision']!='見送り'],'prod_')},\n                        '見送り':{'shadow':agg([r for r in rows if r['decision']=='見送り']),'prod_same_races':agg([r for r in rows if r['decision']=='見送り'],'prod_')}}"
+  ],
+  [
+   "                md.append(f\"- {r['race_id']}：z差 {float(r['score_gap_z']):.4f}。本番BOXは的中{r['prod_hit']}・払戻{r['prod_pay']}円・0頭絡み{r['prod_zero']}。\")",
+   "                why=(f\"斤量差 {float(r['sled_spread_kg']):g}kg\" if r['system']==KINDS['age4_wtdiff30_skip'] else f\"z差 {float(r['score_gap_z']):.4f}\")\n                md.append(f\"- {r['system']} {r['race_id']}：{why}。本番BOXは的中{r['prod_hit']}・払戻{r['prod_pay']}円・0頭絡み{r['prod_zero']}。\")"
+  ]
+ ],
+ "run_prod_prediction_save.sh": [
+  [
+   "  # H2減点のみ（強さ0.5・0.25）も同じ処理で保存する。",
+   "  # H2減点のみ（強さ0.5・0.25）と≥4歳平場の斤量差見送りも同じ処理で保存する。"
+  ]
+ ],
+ "run_shadow_settle.sh": [
+  [
+   "# H2減点のみ（強さ0.5・0.25）も精算し、",
+   "# ≥4歳平場の斤量差見送りも精算し、settle/ledger.csv と settle/age4_wtdiff30_skip_layer_ledger.csv に追記する。\n# H2減点のみ（強さ0.5・0.25）も精算し、"
+  ]
+ ]
+}

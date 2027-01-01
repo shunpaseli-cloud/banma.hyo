@@ -1,0 +1,172 @@
+---
+pid: 169310
+cwd: "/workspace/banma-confidence-dates/frontend"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('src/components/ConfidenceRank.jsx');s=p.read_text().replace(\"import rules from '../data/skip_rules.json' with { type: 'json' }\\n\",'').replace('rows, label, emptyText','rows, emptyText')\na=s.index('      const meta = rec.selection_meta');b=s.index('\\n    }',a);s=s[:a]+'      out.push({race,rec,box})'+s[b:]\na=s.index('  const label =');b=s.index('  const total =',a);s=s[:a]+s[b:];s=s.replace('        label={label}\\n','');s=s.replace(\"borderBottom: '2px solid #2A6B3C'\",\"borderBottom: '1px solid #b9c3ca'\")\np.write_text(s)\np=Path('src/components/RaceList.jsx');s=p.read_text().replace('accuracyReport, getWeights, resetModel','accuracyReport, resetModel').replace(\"import RaceCard from './RaceCard.jsx'\",\"import RaceCard from './RaceCard.jsx'\\nimport Disclosure from './Disclosure.jsx'\").replace('const acc = accuracyReport(), w = getWeights()','const acc = accuracyReport()')\ns=s.replace('<div className=\"stats\">学習件数','<Disclosure label=\"結果取得・学習ツール\"><div className=\"stats\">学習件数');s=s.replace('        <br />重み: 牽引力 {w.weight_pull.toFixed(3)} / 近走3走 {(w.recent_form_3 ?? 0).toFixed(3)} / 近走5走 {(w.recent_form_5 ?? 0).toFixed(3)} / 枠 {w.gate.toFixed(3)} / 騎手 {w.jockey.toFixed(3)}\\n','\\n');s=s.replace('学習をリセット</button></div>','学習をリセット</button></div></Disclosure>');p.write_text(s)\np=Path('src/App.jsx');s=p.read_text().replace('上の「データあり」','上の「データのある開催日を選ぶ」');p.write_text(s)\np=Path('src/styles/theme.css');s=p.read_text();official=s[s.index('/* Official actual'):];s='''/* Readable, restrained UI. Numeric model internals stay in the data, not the screen. */\n:root { --ink:#202b34; --muted:#52616d; --paper:#fff; --page:#eef1f4; --line:#d7dfe5; --accent:#194f69; }\n* { box-sizing:border-box; }\nbody { margin:0; background:var(--page); color:var(--ink); font-family:\"Hiragino Kaku Gothic ProN\",\"Noto Sans JP\",\"Yu Gothic\",sans-serif; line-height:1.65; }\nbutton,input { font:inherit; }\nbutton,summary,a { -webkit-tap-highlight-color:transparent; }\nbutton,summary { touch-action:manipulation; }\nbutton { cursor:pointer; }\nbutton:disabled { opacity:.5; cursor:default; }\na,.link { color:var(--accent); text-underline-offset:3px; }\na { overflow-wrap:anywhere; }\n:focus-visible { outline:3px solid #146b9b; outline-offset:3px; }\n.app { max-width:880px; margin:auto; padding:24px 16px 48px; }\n.masthead { margin-bottom:24px; }\n.masthead h1 { margin:0; font-size:1.9rem; letter-spacing:.08em; }\n.masthead>p { margin:4px 0 12px; color:var(--muted); }\n.masthead .auto-note { font-size:.875rem; }\n.nav { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 10px; }\n.nav button { min-height:44px; padding:8px 14px; border:1px solid #8c9da8; border-radius:6px; background:var(--paper); color:var(--ink); }\n.nav button.on { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:700; }\n.datepick { margin:12px 0; }\n.daterow { display:flex; gap:8px; align-items:center; max-width:440px; }\n.daterow input[type=date] { min-width:0; flex:1 1 auto; width:150px; min-height:44px; padding:6px; border:1px solid #8c9da8; border-radius:6px; background:#fff; color:var(--ink); font-size:1rem; }\n.date-shortcuts,.date-chips { display:flex; flex-wrap:wrap; gap:8px; }\n.chip { min-height:44px; padding:6px 12px; border:1px solid #8c9da8; border-radius:6px; background:white; color:var(--ink); }\n.chip.on { background:var(--accent); color:#fff; }\n.link { margin:0; padding:8px 4px; min-height:44px; background:none; border:0; text-decoration:underline; }\n.daterow .link { flex:0 0 auto; white-space:nowrap; }\n.count,.meta,.muted,.eyebrow,.foot,.end { color:var(--muted); }\n.count,.meta,.foot,.eyebrow { font-size:.875rem; }\n.count { margin:12px 0; }\n.foot,.end { text-align:center; padding:12px 0; }\n.card { min-width:0; margin:18px 0; background:var(--paper); border:1px solid var(--line); border-radius:10px; overflow-wrap:anywhere; }\n.recommendation-head { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:start; justify-content:space-between; padding:20px 20px 0; }\n.recommendation-head>div { flex:1 1 240px; min-width:0; }\n.recommendation-head h2 { margin:0; font-size:1.35rem; line-height:1.5; }\n.race-title { font-size:1rem; font-weight:600; }\n.eyebrow { margin:0 0 4px; }\n.confidence-score { margin:0; font-size:.875rem; white-space:nowrap; color:var(--muted); }\n.confidence-score strong { display:inline-block; font-size:1.25rem; color:var(--accent); }\n.recommendation-body,.race-recommendation { padding:12px 20px 0; }\n.horse-picks { margin:4px 0 16px; }\n.horse-picks p { display:flex; gap:12px; margin:8px 0; align-items:baseline; }\n.horse-picks span { flex:0 0 2em; font-size:.875rem; color:var(--muted); }\n.horse-picks b { min-width:0; font-size:1.125rem; }\n.selection-comment h3 { margin:0 0 4px; font-size:.875rem; color:var(--muted); }\n.selection-comment p { margin:0 0 12px; line-height:1.8; }\n.disclosure { margin:8px 0; min-width:0; }\n.disclosure>summary { min-height:44px; padding:10px 0; color:var(--accent); font-weight:600; cursor:pointer; overflow-wrap:anywhere; }\n.disclosure[open]>summary { border-bottom:1px solid var(--line); }\n.disclosure-body { padding:8px 0; }\n.disclosure-body p { margin:8px 0; }\n.ticket-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; list-style:none; padding:0; margin:8px 0; }\n.ticket-grid li { padding:8px; background:var(--page); border-radius:4px; font-weight:700; }\n.ticket-grid small { font-weight:400; color:var(--muted); }\n.race-result { margin-top:16px; padding:16px 20px; border-top:1px solid var(--line); }\n.race-recommendation>.race-result { margin-left:-20px; margin-right:-20px; }\n.result-status-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }\n.result-status-row h3 { margin:0; font-size:1rem; }\n.status-badge { font-weight:700; font-size:.875rem; color:#24563a; background:#e9f3ed; padding:4px 8px; border-radius:4px; }\n.status-badge.pending { color:#684d14; background:#fff3ce; }\n.notice { color:#6d4017; background:#fff5e4; padding:10px 12px; border-radius:4px; line-height:1.7; }\n.race-card>.notice { margin:12px 20px; }\n.official-payouts p { margin:8px 0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; }\n.official-payouts span { color:var(--muted); }\n.official-payouts b { font-size:1rem; }\n.settlement-total { font-size:.875rem; margin:12px 0; }\n.view-heading h2 { margin:0; font-size:1.3rem; }\n.view-heading h2 span { font-size:1rem; font-weight:500; white-space:nowrap; }\n.view-heading p { color:var(--muted); margin:4px 0; }\n.view-status { margin:12px 0; }\n.conf-band-title span { font-size:.875rem; }\n.race-tools { padding:8px 20px; }\n.fb { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; }\n.race-detail { margin:12px 0; }\n.race-detail>h3 { margin:0 0 8px; font-size:1rem; }\n.more { display:block; width:100%; min-height:44px; padding:12px; border:0; border-radius:6px; background:var(--accent); color:#fff; font-weight:700; }\n.more.small { width:auto; }\n.msg { color:#24563a; }\n.stats { font-size:.875rem; }\n.stats .more { margin:12px 0; }\n.src-ok { color:var(--muted); font-size:.875rem; margin:12px 0; }\n.warn-banner { padding:12px; background:#fff3ce; color:#684d14; margin:12px 0; }\n.warn-banner strong { display:block; }\n.participants-scroll { overflow-x:auto; }\n.horses { width:100%; border-collapse:collapse; font-size:.875rem; }\n.horses th,.horses td { padding:8px 6px; text-align:left; border-bottom:1px solid var(--line); }\n.horses td:first-child { min-width:7em; }\n.horses tr.top td:first-child { font-weight:700; }\n.fin { width:3.5em; min-height:44px; border:1px solid #8c9da8; border-radius:4px; }\n.mark-in { margin-left:4px; color:var(--accent); }\n.warn,.error { color:#8b3517; }\n.loading { padding:24px 0; color:var(--muted); }\n@media(max-width:480px) {\n  .app { padding:16px 12px 32px; }\n  .recommendation-head { padding:16px 16px 0; gap:8px; }\n  .recommendation-head>div { flex-basis:100%; }\n  .recommendation-body,.race-recommendation { padding:12px 16px 0; }\n  .race-result { padding:16px; }\n  .race-recommendation>.race-result { margin-left:-16px; margin-right:-16px; }\n  .race-tools { padding:8px 16px; }\n  .nav button { padding:8px 10px; font-size:.875rem; }\n  .ticket-grid small { display:block; }\n}\n\n'''+official\n# Simplify podium rows without shrinking their established responsive type scale.\ns=s.replace('margin: 0 0 8px; padding: 10px; border: 1px solid #C9B8A0;\\n  border-left: 4px solid #C9B8A0; border-radius: 4px;', 'margin: 0; padding: 8px 0; border: 0;\\n  border-bottom: 1px solid var(--line);')\ns=s.replace('background: #F3EEE4;', 'background: #fff;').replace('.official-finish-podium { border-left-color: #2A6B3C; }','')\ns=s.replace('min-width: 2.5em;','min-width: 2.2em;');p.write_text(s)\nPY\ncat > tests/render-resolved.mjs <<'JS'\nimport { renderToPipeableStream } from 'react-dom/server'\nimport { PassThrough } from 'node:stream'\nexport function renderResolved(element) {\n  return new Promise((resolve,reject)=>{\n    const output=new PassThrough();let html=''\n    output.on('data',chunk=>{html+=chunk});output.on('end',()=>resolve(html));output.on('error',reject)\n    const stream=renderToPipeableStream(element,{onAllReady(){stream.pipe(output)},onError(error){reject(error)}})\n  })\n}\nJS\npython3 - <<'PY'\nfrom pathlib import Path\np=Path('tests/confidence-date.mjs');s=p.read_text().replace(\"import assert\", \"import {renderResolved} from './render-resolved.mjs'\\nimport assert\",1)\ns=s.replace('`${date} ${expected[i].race.race_no}R`','`${expected[i].race.race_no}R`')\ns=s.replace(\"assert.ok(card[2].includes(`${expected[i].race.race_no}R`), date)\",\"assert.ok(card[2].includes(`${expected[i].race.race_no}R`)&&card[2].includes(date),date)\")\ns=s.replace('const app = render(ui.App)','const app = await renderResolved(createElement(ui.App))').replace('type=\"date\" value=', 'type=\"date\" value=')\ns=s.replace('const legacy = render(ui.App)','const legacy = await renderResolved(createElement(ui.App))').replace(\"legacy.includes('class=\\\"horses\\\"')\", \"legacy.includes('race-card')\")\np.write_text(s)\np=Path('tests/confidence-results.mjs');s=p.read_text().replace(\"import assert\", \"import {renderResolved} from './render-resolved.mjs'\\nimport assert\",1)\ns=s.replace(\"assert.equal((html.match(/（100円）/g)||[]).length,rows.length*6)\",\"assert.equal((html.match(/BOX6券を見る/g)||[]).length,rows.length)\\n    assert.ok(!html.includes('class=\\\"ticket-grid\\\"'),'ticket DOM is deferred until expanded')\")\ns=s.replace(\"html.includes('選定理由comment（保存原文）')\", \"html.includes('選定理由')\")\ns=s.replace(\"html.includes('公式確定発表時刻')\", \"html.includes('照合の根拠・出典・学習用入力')\")\ns=s.replace('const app=renderToStaticMarkup(createElement(App))','const app=await renderResolved(createElement(App))');p.write_text(s)\np=Path('tests/race-results.mjs');s=p.read_text().replace(\"conf.includes('実結果・保存予想との照合')\",\"conf.includes('公式結果')\");p.write_text(s)\np=Path('tests/official-finishes.mjs');s=p.read_text().replace(\"const {default:RaceDetail}=await server.ssrLoadModule('/src/components/RaceDetail.jsx')\",\"const {default:RaceCard}=await server.ssrLoadModule('/src/components/RaceCard.jsx')\").replace('createElement(RaceDetail,{race,preds:predict(race)})','createElement(RaceCard,{race})');p.write_text(s)\nPY\nnpm test"
+title: "Apply responsive restrained styling, hide numeric weight summaries and update SSR tests for lazy routes/disclosures"
+status: failed   
+started_at: 2026-11-07T21:06:33.647Z
+running_for_ms: 1524     
+---
+
+> banma-hyo-frontend@0.1.0 test
+> node tests/confidence-date.mjs && node tests/race-results.mjs && node tests/confidence-results.mjs && node tests/official-finishes.mjs && python3 -m unittest discover -s tests -p test_moisture_log.py
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: App forwards selected date 2026-10-25
+    at file:///workspace/banma-confidence-dates/frontend/tests/confidence-date.mjs:44:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+fatal error: all goroutines are asleep - deadlock!
+
+goroutine 1 [chan receive]:
+github.com/evanw/esbuild/internal/helpers.(*ThreadSafeWaitGroup).Wait(...)
+	github.com/evanw/esbuild/internal/helpers/waitgroup.go:36
+main.runService.func2()
+	github.com/evanw/esbuild/cmd/esbuild/service.go:114 +0x59
+main.runService(0x1)
+	github.com/evanw/esbuild/cmd/esbuild/service.go:160 +0x4ed
+main.main()
+	github.com/evanw/esbuild/cmd/esbuild/main.go:241 +0xa29
+
+goroutine 6 [chan receive]:
+main.runService.func1()
+	github.com/evanw/esbuild/cmd/esbuild/service.go:98 +0x4a
+created by main.runService
+	github.com/evanw/esbuild/cmd/esbuild/service.go:97 +0x1e5
+
+goroutine 7 [chan receive]:
+main.(*serviceType).sendRequest(0xc0000fc060, {0x94bc00, 0xc0004de6f0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.runService.func3()
+	github.com/evanw/esbuild/cmd/esbuild/service.go:125 +0x39
+created by main.runService
+	github.com/evanw/esbuild/cmd/esbuild/service.go:122 +0x31c
+
+goroutine 227 [chan receive]:
+main.(*serviceType).sendRequest(0xc0000fc060, {0x94bc00, 0xc000445c80})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.(*serviceType).convertPlugins.func2.4({{0xc0003e00c0, 0x3e}, {0x9bd552, 0x4}, {0x0, 0x0}, {0x0, 0x0}, 0x0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:1076 +0x831
+github.com/evanw/esbuild/pkg/api.(*pluginImpl).onLoad.func1({{0x0, 0x0}, {{0xc0003e00c0, 0x3e}, {0x9bd552, 0x4}, {0x0, 0x0}, {{0x0, 0x0}}, ...}})
+	github.com/evanw/esbuild/pkg/api/api_impl.go:1944 +0x1b0
+github.com/evanw/esbuild/internal/bundler.runOnLoadPlugins({0xc0001d8b00?, 0x2, 0x0?}, {0xab5890?, 0xc00043c240?}, 0x0?, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, ...}, ...)
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1054 +0xe95
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc00043c240}, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, 0x6, 0xc00045d050}, 0xc00009f200, 0xc0001aa180, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:144 +0x232
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+goroutine 176 [chan receive]:
+main.(*serviceType).sendRequest(0xc0000fc060, {0x94bc00, 0xc0004c6de0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.(*serviceType).convertPlugins.func2.4({{0xc00018cc00, 0x3f}, {0x9bd552, 0x4}, {0x0, 0x0}, {0x0, 0x0}, 0x0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:1076 +0x831
+github.com/evanw/esbuild/pkg/api.(*pluginImpl).onLoad.func1({{0x0, 0x0}, {{0xc00018cc00, 0x3f}, {0x9bd552, 0x4}, {0x0, 0x0}, {{0x0, 0x0}}, ...}})
+	github.com/evanw/esbuild/pkg/api/api_impl.go:1944 +0x1b0
+github.com/evanw/esbuild/internal/bundler.runOnLoadPlugins({0xc0001d8b00?, 0x2, 0x0?}, {0xab5890?, 0xc00043c240?}, 0x0?, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, ...}, ...)
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1054 +0xe95
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc00043c240}, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, 0x6, 0xc00045d050}, 0xc00009f200, 0xc0001aa180, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:144 +0x232
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+goroutine 225 [chan receive]:
+main.(*serviceType).sendRequest(0xc0000fc060, {0x94bc00, 0xc0004c6d80})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.(*serviceType).convertPlugins.func2.4({{0xc000194190, 0x48}, {0x9bd552, 0x4}, {0x0, 0x0}, {0x0, 0x0}, 0x0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:1076 +0x831
+github.com/evanw/esbuild/pkg/api.(*pluginImpl).onLoad.func1({{0x0, 0x0}, {{0xc000194190, 0x48}, {0x9bd552, 0x4}, {0x0, 0x0}, {{0x0, 0x0}}, ...}})
+	github.com/evanw/esbuild/pkg/api/api_impl.go:1944 +0x1b0
+github.com/evanw/esbuild/internal/bundler.runOnLoadPlugins({0xc0001d8b00?, 0x2, 0x0?}, {0xab5890?, 0xc00043c240?}, 0x0?, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, ...}, ...)
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1054 +0xe95
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc00043c240}, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, 0x6, 0xc00045d050}, 0xc00009f200, 0xc0001aa180, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:144 +0x232
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+goroutine 226 [chan receive]:
+main.(*serviceType).sendRequest(0xc0000fc060, {0x94bc00, 0xc000445c20})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.(*serviceType).convertPlugins.func2.4({{0xc0005201e0, 0x48}, {0x9bd552, 0x4}, {0x0, 0x0}, {0x0, 0x0}, 0x0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:1076 +0x831
+github.com/evanw/esbuild/pkg/api.(*pluginImpl).onLoad.func1({{0x0, 0x0}, {{0xc0005201e0, 0x48}, {0x9bd552, 0x4}, {0x0, 0x0}, {{0x0, 0x0}}, ...}})
+	github.com/evanw/esbuild/pkg/api/api_impl.go:1944 +0x1b0
+github.com/evanw/esbuild/internal/bundler.runOnLoadPlugins({0xc0001d8b00?, 0x2, 0x0?}, {0xab5890?, 0xc00043c240?}, 0x0?, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, ...}, ...)
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1054 +0xe95
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc00043c240}, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, 0x6, 0xc00045d050}, 0xc00009f200, 0xc0001aa180, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:144 +0x232
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+goroutine 228 [chan receive]:
+main.(*serviceType).sendRequest(0xc0000fc060, {0x94bc00, 0xc000445ce0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.(*serviceType).convertPlugins.func2.4({{0xc00018c000, 0x3c}, {0x9bd552, 0x4}, {0x0, 0x0}, {0x0, 0x0}, 0x0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:1076 +0x831
+github.com/evanw/esbuild/pkg/api.(*pluginImpl).onLoad.func1({{0x0, 0x0}, {{0xc00018c000, 0x3c}, {0x9bd552, 0x4}, {0x0, 0x0}, {{0x0, 0x0}}, ...}})
+	github.com/evanw/esbuild/pkg/api/api_impl.go:1944 +0x1b0
+github.com/evanw/esbuild/internal/bundler.runOnLoadPlugins({0xc0001d8b00?, 0x2, 0x0?}, {0xab5890?, 0xc00043c240?}, 0x0?, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, ...}, ...)
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1054 +0xe95
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc00043c240}, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, 0x6, 0xc00045d050}, 0xc00009f200, 0xc0001aa180, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:144 +0x232
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+goroutine 229 [chan receive]:
+main.(*serviceType).sendRequest(0xc0000fc060, {0x94bc00, 0xc000445da0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.(*serviceType).convertPlugins.func2.4({{0xc000194000, 0x46}, {0x9bd552, 0x4}, {0x0, 0x0}, {0x0, 0x0}, 0x0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:1076 +0x831
+github.com/evanw/esbuild/pkg/api.(*pluginImpl).onLoad.func1({{0x0, 0x0}, {{0xc000194000, 0x46}, {0x9bd552, 0x4}, {0x0, 0x0}, {{0x0, 0x0}}, ...}})
+	github.com/evanw/esbuild/pkg/api/api_impl.go:1944 +0x1b0
+github.com/evanw/esbuild/internal/bundler.runOnLoadPlugins({0xc0001d8b00?, 0x2, 0x0?}, {0xab5890?, 0xc00043c240?}, 0x0?, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, ...}, ...)
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1054 +0xe95
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc00043c240}, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, 0x6, 0xc00045d050}, 0xc00009f200, 0xc0001aa180, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:144 +0x232
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+goroutine 230 [chan receive]:
+main.(*serviceType).sendRequest(0xc0000fc060, {0x94bc00, 0xc0004c6e40})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.(*serviceType).convertPlugins.func2.4({{0xc000194050, 0x4c}, {0x9bd552, 0x4}, {0x0, 0x0}, {0x0, 0x0}, 0x0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:1076 +0x831
+github.com/evanw/esbuild/pkg/api.(*pluginImpl).onLoad.func1({{0x0, 0x0}, {{0xc000194050, 0x4c}, {0x9bd552, 0x4}, {0x0, 0x0}, {{0x0, 0x0}}, ...}})
+	github.com/evanw/esbuild/pkg/api/api_impl.go:1944 +0x1b0
+github.com/evanw/esbuild/internal/bundler.runOnLoadPlugins({0xc0001d8b00?, 0x2, 0x0?}, {0xab5890?, 0xc00043c240?}, 0x0?, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, ...}, ...)
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1054 +0xe95
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc00043c240}, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, 0x6, 0xc00045d050}, 0xc00009f200, 0xc0001aa180, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:144 +0x232
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+goroutine 231 [chan receive]:
+main.(*serviceType).sendRequest(0xc0000fc060, {0x94bc00, 0xc000445d40})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.(*serviceType).convertPlugins.func2.4({{0xc0001940a0, 0x4f}, {0x9bd552, 0x4}, {0x0, 0x0}, {0x0, 0x0}, 0x0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:1076 +0x831
+github.com/evanw/esbuild/pkg/api.(*pluginImpl).onLoad.func1({{0x0, 0x0}, {{0xc0001940a0, 0x4f}, {0x9bd552, 0x4}, {0x0, 0x0}, {{0x0, 0x0}}, ...}})
+	github.com/evanw/esbuild/pkg/api/api_impl.go:1944 +0x1b0
+github.com/evanw/esbuild/internal/bundler.runOnLoadPlugins({0xc0001d8b00?, 0x2, 0x0?}, {0xab5890?, 0xc00043c240?}, 0x0?, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, ...}, ...)
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1054 +0xe95
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc00043c240}, {0xc000138000, 0xc0004c0120, 0xc0004c0138, 0xc00043c140, 0x6, 0xc00045d050}, 0xc00009f200, 0xc0001aa180, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:144 +0x232
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+---
+exit_code: 1
+elapsed_ms: 1523
+ended_at: 2026-11-07T21:06:35.170Z
+---

@@ -1,0 +1,17 @@
+---
+pid: 472949
+cwd: "/workspace/banma_src_dec6_pred/frontend/src"
+command: "cd /workspace/banma_src_dec6_pred/frontend/src; python3 - <<'E'\nimport json\nd=json.load(open('data/learned_model.json'))\ndef find(o,p=''):\n    if isinstance(o,dict):\n        for k,v in o.items():\n            if k=='excluded_from_score': print(p+'/'+k, v)\n            find(v,p+'/'+k)\nfind(d)\na=json.load(open('data/learned_model_age4_elo.json')); find(a)\nE\nsleep 60; tail -1 /workspace/banma_moisture_sensitivity/outputs/run.log; ls /workspace/banma_moisture_sensitivity/outputs/raw | wc -l"
+status: succeeded
+started_at: 2026-12-06T12:38:57.038Z
+running_for_ms: 60043    
+---
+/card_score_age4/feature_definitions/excluded_from_score ['same-day body weight', 'measured moisture', 'popularity/odds', 'same-race finish/time', 'official assigned-class membership tables (t262 actual membership; not used)']
+('A', 'gatewet', 'SHIFT_+0.3') 14.3
+55
+
+---
+exit_code: 0
+elapsed_ms: 60043
+ended_at: 2026-12-06T12:39:57.081Z
+---

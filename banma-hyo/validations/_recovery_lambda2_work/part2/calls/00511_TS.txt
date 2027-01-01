@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`f=/workspace/banma_band_winner_profiles/scripts/02_build_kit.py; sed -n 1,100p $f | grep -n "class\\|def \\|read\\|load\\|json" | head -40`});
+console.log(r.stdout.slice(0,5000));

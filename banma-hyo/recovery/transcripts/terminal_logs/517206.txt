@@ -1,0 +1,16 @@
+---
+pid: 93472
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\nimport json,collections\nD=json.load(open('/workspace/banma_relative_weight_analysis/march7_official.json'));print('supplement',len(D['races']),sum(len(r['entries']) for r in D['races']),collections.Counter(e['status'] for r in D['races'] for e in r['entries']))\np='/workspace/banma_relative_weight_analysis/analyze.py';s=open(p).read()\ns=s.replace(\"df=pd.read_csv(P);df['band']=\", \"supplement_path=O/'march7_official.json'\\nsupplement=json.load(open(supplement_path))\\nextra=pd.DataFrame([e for r in supplement['races'] for e in r['entries']])\\nbase=pd.read_csv(P)\\nassert not set(base.race_id)&set(extra.race_id)\\ndf=pd.concat([base,extra],ignore_index=True)\\ndf['band']=\")\ns=s.replace(\"'2024/2025 unavailable;2026 onlyNov6; wet observations all2023; annual wet stability unavailable.'\", \"'2024/2025 unavailable;2026 onlyMar7 andNov6. Mar7 was targeted using existing maximum-moisture metadata, not a representative2026 sample. Annual wet stability not established.'\")\ns=s.replace(\"'No observed moisture>=4%, hence4-5 and>=5 have zero races, not zero rates.'\", \"'4-5% observations are only8 races on2026-Mar7; >=5% has zero observed races. Do not generalize sample zeros to all missing years.'\")\ns=s.replace(\"'Previous analysis used absolute600kg groups. Current1800R input unchanged; main denominator reduces because within-race boundary ties overlap/all-equal races excluded. Do not compare outcome rates as if same selected sample.'\", \"'Previous absolute600kg analysis used1800 races. This relative-weight analysis adds12 official races from2026-Mar7 because existing day-level metadata indicated a rare4.0% day. These are exact race-level values, not day-average imputation. Input now1812R, still not full6703R; selected denominator further reduces due to boundary-tie overlap/all-equal exclusions.'\")\ns=s.replace(\"input_sha256={str(P):sha(P),**original_checks}\", \"supplement=dict(path=str(supplement_path),races=len(supplement['races']),starts=len(extra),retrieved_at_jst=supplement['retrieved_at_jst'],source='NAR official targeted2026-Mar7;8 races4.0%,2 races3.9%,2 races3.8%; no models updated'),input_sha256={str(P):sha(P),str(supplement_path):sha(supplement_path),**original_checks}\")\ns=s.replace(\"'Exclude140 canceled/excluded entries; include79 DNF and22 disqualified starters as non-win/non-top3.'\", \"'Base1800R exclude140 canceled/excluded entries and include79 DNF plus22 disqualifications; officialMar7 parsed similarly. All actual nonfinishers are non-win/non-top3.'\")\nopen(p,'w').write(s)\nPY\npython3 /workspace/banma_relative_weight_analysis/analyze.py > /workspace/banma_relative_weight_analysis/run_output.json"
+title: "Include twelve verified official races without treating them as recovered full-period data"
+status: succeeded
+started_at: 2026-11-07T09:22:21.394Z
+running_for_ms: 17364    
+---
+supplement 12 106 Counter({'finished': 106})
+
+---
+exit_code: 0
+elapsed_ms: 17364
+ended_at: 2026-11-07T09:22:38.758Z
+---

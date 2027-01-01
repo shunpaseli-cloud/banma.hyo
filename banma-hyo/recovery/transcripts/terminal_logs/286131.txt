@@ -1,0 +1,19 @@
+---
+pid: 513846
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('/workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py');s=p.read_text();s=s.replace(\"('失格','disqualified')\",\"('失格','disqualified'),('競走取止め','race_canceled')\");s=s.replace(\"['withdrawn','excluded']\",\"['withdrawn','excluded','race_canceled']\");s=s.replace(\"payout_marker=re.search('払戻金',body);payouts={};payout_raw=None;refund_lines=[]\",\"payout_marker=re.search('払戻金',body);payouts={};refunds={};payout_raw=None;refund_lines=[];canceled=bool(rows) and all(r['status']=='race_canceled' for r in rows)\")\ns=s.replace(\"bet=BET[label.group()];items=[]\", \"bet=BET[label.group()];items=[]\\n    if canceled:\\n     amounts=re.findall(r'(\\\\d[\\\\d,]*)\\\\s*円',part);refunds[bet]={'status':'all_tickets_refunded','yen_per_100':int(amounts[0].replace(',','')) if len(amounts)==1 else None,'raw':part.strip(),'page':page(start+payout_marker.end()+label.end())};payouts[bet]=[];continue\")\ns=s.replace(\"\\\\d+)\\\\s*(?:番\\\\s*)?(\\\\d[\\\\d,]*)\", \"\\\\d+)(?:\\\\s*番\\\\s*|\\\\s+)(\\\\d[\\\\d,]*)\")\ns=s.replace(\"payouts=payouts,payout_raw=payout_raw\", \"payouts=payouts,refunds=refunds,payout_raw=payout_raw\")\np.write_text(s)\nPY\npython3 /workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py && python3 /workspace/banma_official_pdf_audit_2023_onward/compare_pilot.py"
+title: "Separate canceled-race 100-yen all-ticket refunds from winning combinations and recheck the entire acquired PDF corpus"
+status: succeeded
+started_at: 2026-11-09T00:09:15.135Z
+running_for_ms: 8588     
+---
+{'days': 528, 'races': 6336, 'horse_rows': 59603, 'races_with_issues': 8}
+{'races': 6336, 'title_same_main_title_condition_suffix': 5431, 'title_exact_or_format': 900, 'title_meaning_mismatch': 5}
+diffs 5 fields {'title': 5}
+[{'k': '2023-04-23:03:05', 'field': 'title', 'csv': 'ＶＤＢ宮崎冬聖くん生誕記念Ｂ４－１０', 'pdf': 'ＶＤＢ宮﨑冬聖くん生誕記念'}, {'k': '2023-07-02:03:09', 'field': 'title', 'csv': '高橋真由美\u3000還暦記念Ｂ３－５', 'pdf': '髙橋真由美還暦記念'}, {'k': '2023-09-18:03:08', 'field': 'title', 'csv': '東北産馬限定復活祈念２歳Ａ－１', 'pdf': '東北産馬限定競走復活祈念'}, {'k': '2023-10-01:03:02', 'field': 'title', 'csv': '帯広ＹＥ５周年記念杯２歳Ｄ－３', 'pdf': '帯広ＹＥＧ３５周年記念杯'}, {'k': '2024-06-17:03:01', 'field': 'title', 'csv': '松原＆宮崎\u3000さらば北海道！Ｃ２－６', 'pdf': '松原＆宮﨑さらば北海道！'}]
+
+---
+exit_code: 0
+elapsed_ms: 8587
+ended_at: 2026-11-09T00:09:23.722Z
+---

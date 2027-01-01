@@ -1,0 +1,9 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const [r,u]=await Promise.all([shell({command:`cd ${O}; python3 -c "
+import pandas as pd; R=pd.read_csv('s10_results.csv',dtype={'period':str})
+R=R[R.period.isin(['2021-2023','2024-2026'])]
+for _,x in R.iterrows(): print(x.version[:22],x.period,x.slice,int(x.races),int(x.hits),x.hit_rate,x.roi,x.roi_ex_top3,int(x.zero),sep='|')
+" | grep -v "重≥3.0|" | head -80`}), checkSubscriptionUsage({})]);
+console.log(r.stdout); console.log(u.slice(0,110));

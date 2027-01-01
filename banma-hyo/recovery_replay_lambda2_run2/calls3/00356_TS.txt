@@ -1,0 +1,15 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${O}; python3 - <<'EOF'
+import pandas as pd,numpy as np
+F=pd.read_csv('d4f/D3_race_level.csv'); D=pd.read_csv('d4f/D3_race_level_v4e_recalc.csv')
+def agg(x):
+    n=len(x); pp=np.sort(x.pay.values)[::-1]
+    return f"{n}R 的中{int(x.hit.sum())} {x.hit.mean()*100:.2f}% 回収{x.pay.sum()/(n*600)*100:.2f} 除3{(x.pay.sum()-pp[:3].sum())/((n-3)*600)*100:.2f} 0頭{int(x.zero.sum())}"
+for nm,X in [('v4e',D),('v4f',F)]:
+    for per,m in [('2023',X.year==2023),('2023-2026重賞',(X.layer=='重賞')&(X.date>='2023-01-02')),('2023重賞',(X.layer=='重賞')&(X.year==2023)),('2024-2026重賞',(X.layer=='重賞')&(X.date>='2024-01-01')&(X.date<='2026-12-21'))]:
+        print(nm,per,agg(X[m]))
+c=F.merge(D,on='rid',suffixes=('_f','_e')); c=c[c.box_f!=c.box_e]
+print('変更',len(c),'的中 f',int(c.hit_f.sum()),'e',int(c.hit_e.sum()),'払戻 f',c.pay_f.sum(),'e',c.pay_e.sum(),'一致 f',c.box_same_base_f.sum(),'e',c.box_same_base_e.sum())
+print(c[['rid','hit_f','hit_e','pay_f','pay_e','box_same_base_f','box_same_base_e']].to_string(index=False))
+EOF`});
+console.log(r.stdout,r.stderr.slice(-600));

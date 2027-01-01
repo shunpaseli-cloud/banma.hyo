@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+import { searchTranscripts } from "bot/memory";
+const [r,s]=await Promise.all([shell({command:`find / -name "sweeplib*" -not -path "/proc/*" 2>/dev/null | head; rg -n "YH_K|YH_Y" /workspace /home/workdir/banma-hyo -g '*.md' -g '*.json' 2>/dev/null | head -15`, block_until_ms:180000}), searchTranscripts({query:"YH_K 定義 水分 sweeplib", limit:8})]);
+console.log(r.stdout.slice(0,4000)); console.log(JSON.stringify(s.hits.map(h=>h.excerpt.slice(0,300))));

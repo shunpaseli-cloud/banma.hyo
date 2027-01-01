@@ -1,0 +1,22 @@
+import pandas as pd, numpy as np
+from scipy import stats
+pd.set_option('display.width',250); pd.set_option('display.max_rows',100)
+D=pd.read_pickle('_contrib_boxout_le3.pkl')
+FE=[c for c in D.columns if c.startswith('c_')]
+B=D[D.type=='B']
+rows=[]
+for sp,m in [('train',B.year<=2025),('test2026',B.year==2026)]:
+    p=B[m&(B.placed==1)]; n=B[m&(B.placed==0)]
+    for f in FE:
+        u,pv=stats.mannwhitneyu(p[f],n[f])
+        rows.append(dict(split=sp,feature=f[2:],placed=p[f].mean(),unplaced=n[f].mean(),diff=p[f].mean()-n[f].mean(),auc=u/(len(p)*len(n)),p=pv))
+S=pd.DataFrame(rows)
+w=S.pivot(index='feature',columns='split',values=['placed','unplaced','diff','auc','p'])
+w.columns=[f'{a}_{b}' for a,b in w.columns]
+w['rep']=(w.p_train<0.05)&(w.p_test2026<0.05)&(np.sign(w['diff_train'])==np.sign(w['diff_test2026']))
+print(w.sort_values('diff_train').round(4).to_string())
+print(B.groupby([B.year<=2025,'placed']).size())
+# rank distribution of B placed
+I=pd.read_pickle('_intruders.pkl')
+print(I[I.type.str.startswith('B')]['rank'].value_counts().sort_index())
+print(I.groupby([I.type.str[0],'layer']).size())

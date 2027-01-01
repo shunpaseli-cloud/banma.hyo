@@ -1,0 +1,51 @@
+2027-01-01T21:47:31+09:00
+<cursor_untrusted_data_redacted source="TS">
+/workspace/banma-hyo/validations/h_pipeline_extend_20270101:
+total 12
+drwxr-xr-x 3 box box 4096 Jan  1 21:47 .
+drwxr-xr-x 3 box box 4096 Jan  1 21:47 ..
+drwxr-xr-x 7 box box 4096 Jan  1 21:47 racecard_grokbot
+
+/workspace/banma-hyo/validations/h_pipeline_extend_20270101/racecard_grokbot:
+total 72
+drwxr-xr-x 7 box box  4096 Jan  1 21:47 .
+drwxr-xr-x 3 box box  4096 Jan  1 21:47 ..
+drwxr-xr-x 2 box box  4096 Jan  1 21:47 __pycache__
+-rw-r--r-- 1 box box 15043 Jan  1 21:47 fetch_racecard_kit.py
+-rw-r--r-- 1 box box 27989 Jan  1 21:47 protected_before.sha256
+drwxr-xr-x 2 box box  4096 Jan  1 21:47 test_20270102
+drwxr-xr-x 2 box box  4096 Jan  1 21:47 test_20270103
+drwxr-xr-x 2 box box  4096 Jan  1 21:47 test_past_20261107
+drwxr-xr-x 2 box box  4096 Jan  1 21:47 test_unpublished_check
+
+/workspace/banma-hyo/validations/h_pipeline_extend_20270101/racecard_grokbot/__pycache__:
+total 32
+drwxr-xr-x 2 box box  4096 Jan  1 21:47 .
+drwxr-xr-x 7 box box  4096 Jan  1 21:47 ..
+-rw-r--r-- 1 box box 23379 Jan  1 21:47 fetch_racecard_kit.cpython-313.pyc
+
+/workspace/banma-hyo/validations/h_pipeline_extend_20270101/racecard_grokbot/test_20270102:
+total 8
+drwxr-xr-x 2 box box 4096 Jan  1 21:47 .
+drwxr-xr-x 7 box box 4096 Jan  1 21:47 ..
+
+/workspace/banma-hyo/validations/h_pipeline_extend_20270101/racecard_grokbot/test_20270103:
+===
+2:"""Official documented monthly race ZIPs + calendars, one download/file cached.
+6:import pathlib,json,datetime,time,threading,urllib.request,urllib.error,urllib.parse,zipfile,io,csv,hashlib,concurrent.futures
+8:O=pathlib.Path(__file__).resolve().parent;C=O/'cache';C.mkdir(exist_ok=True)
+11:def fetch(url,p):
+12: if p.exists():return p.read_bytes(),'cached'
+17:  with urllib.request.urlopen(url,timeout=45) as r:b=r.read()
+18: except urllib.error.HTTPError as e:
+22:def month(y,m):
+23: tag=f'{y}_{m:02d}';cu=f'https://www.keiba.go.jp/KeibaWeb/MonthlyConveneInfo/MonthlyConveneInfoTop?k_year={y}&k_month={m}';zu=f'https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year={y}&k_month={m}'
+28:  q=urllib.parse.parse_qs(urllib.parse.urlparse(a['href']).query)
+35: out=dict(year=y,month=m,calendar_url=cu,download_url=zu,retrieved_at_jst=now(),calendar_status=cs,zip_status=zs,zip_bytes=len(data),zip_sha256=hashlib.sha256(data).hexdigest(),calendar_dates=sorted(set(dates)),counts={k:len(v) for k,v in tables.items()},tables=tables)
+44: manifest=dict(completed_at_jst=now(),months=sorted(good,key=lambda z:(z['year'],z['month'])),errors=errors,method='Public documented monthly ZIP export from official calendar. One download per monthly file, cached/resumable, two workers and global600ms request spacing.',documentation_url='https://www.keiba.go.jp/pdf/manual/data_pdf_manual.pdf')
+
+/workspace/banma_confidence_backtest_2023_2026/obihiro_2026_11.json 60 20261101 20261108 ['year', 'month', 'calendar_url', 'download_url', 'retrieved_at_jst', 'calendar_status']
+/workspace/banma_official_pdf_audit_2023_onward/obihiro_2026_11.json 60 20261101 20261108 ['year', 'month', 'calendar_url', 'download_url', 'retrieved_at_jst', 'calendar_status']
+[kept] r
+[cells[2]]
+</cursor_untrusted_data_redacted>

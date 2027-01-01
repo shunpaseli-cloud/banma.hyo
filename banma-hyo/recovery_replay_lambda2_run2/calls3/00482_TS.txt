@@ -1,0 +1,3 @@
+import { read, shell } from "bot/box";
+const [a,b,c]=await Promise.all([read({path:H+"/report_paused.md"}), read({path:S+"/scripts/02_o_walk.py"}), shell({command:`ls ${S}/scripts; grep -n "class_up\\|age4_pl\\|def plbox\\|O_H50" ${S}/scripts/03_eval.py | head -40`})]);
+console.log(a.content); console.log("=====02"); console.log(b.content); console.log("=====03"); console.log(c.stdout);

@@ -1,0 +1,53 @@
+2027-01-01T15:05:59+09:00
+<cursor_untrusted_data_redacted source="TS">
+既存NaN・再現あり 40
+   20240624-R06 三宅博晋ＴＡ１２年に感謝杯２歳Ｂ－１ 2歳 101.0
+   20260921-R05 ＫＰＣ１０周年お祝い記念２歳Ｂ－５ 2歳 105.0
+   20260926-R03 霊視鑑定士白龍誕生日記念２歳Ｃ－１ 2歳 201.0
+   20240706-R04 ドラゴンキング還暦祝い２歳Ｂ－３ 2歳 103.0
+   20240707-R03 今年はここからちびゆこ記念２歳Ｂ－２ 2歳 102.0
+   20260927-R04 祝！健太・絵里奈　結婚記念２歳Ｂ－５ 2歳 105.0
+既存あり・再現NaN 1981
+   20230102-R03 中林勝司肝機能良化記念３歳Ｄ－１ 3歳 301.0
+   20230102-R04 今年もよろしく司法書士記念３歳Ｃ－４ 3歳 204.0
+   20230102-R05 第１回　コラソンカップ３歳Ｂ－３ 3歳 103.0
+   20230103-R04 第５回小林千代治商店記念杯３歳Ｃ－３ 3歳 203.0
+   20230103-R06 医療法人彩里会１０周年記念３歳Ｂ－５ 3歳 105.0
+   20230104-R04 まーちゃんようこそ十勝へ３歳Ｂ－１ 3歳 101.0
+両方あり・値違い 1478
+   20240506-R05 プロハンバーグ軍艦ァー記念Ｃ１－１０ 4歳以上 311.0
+   20240728-R01 まお・ゆうなハネムーン記念Ｃ１－１０ 4歳以上 311.0
+   20250526-R01 地上最強の馬力対決Ｃ２－１２ 4歳以上 321.0
+   20250608-R02 はるま入学おめでとうＣ２－１０ 4歳以上 321.0
+   20250630-R06 倉夢ぴこ誕生日記念２０２５Ｃ２－１０ 4歳以上 321.0
+   20260425-R02 有以希実夕湖に幸あれ記念Ｃ２－１１ 4歳以上 321.0
+/workspace/banma_age_models/scripts/01_build_dataset.py
+31:def klass(name):
+32-    s=str(name).translate(FW)
+33-    m=re.search(r'(\d)歳(A|B|C|D|E)(\d)?(?:-(\d))?',s)
+34-    if m: return f'{m.group(1)}歳', 'ABCDE'.index(m.group(2))*100+int(m.group(3) or 0)*10+int(m.group(4) or 0)
+35-    if 'オープン' in s: return '4歳以上', 0
+36-    m=re.search(r'(A|B|C|D)(\d)(?:-(\d))?',s)
+37-    if m: return '4歳以上', ('ABCD'.index(m.group(1))+1)*100+int(m.group(2))*10+int(m.group(3) or 0)
+38-    return None, None
+39-ck=[klass(n) for n in R.name]; R['ctype']=[c[0] for c in ck]; R['cval']=[c[1] for c in ck]
+40-LOWJ={'中山直樹','松本秀克','村上章'}
+41-def fin_score(f,n): return 1-(f-1)/max(n-1,1)
+42-def mb(m): return 0 if m<1.5 else 1 if m<3 else 2
+43-hist=defaultdict(list); jk_hist=defaultdict(list); jk_cnt=defaultdict(int); scr=defaultdict(list)
+44-elo=defaultdict(lambda:1500.0); fl_hist=defaultdict(list); class_last={}
+45-rows=[]; rrows=[]
+46-Hs=H.sort_values(['rid','umaban'])
+47-byday=defaultdict(list)
+48-for rid,g in Hs.groupby('rid',sort=True): byday[R.at[rid,'date']].append((rid,g))
+49-for d in days:
+50-    D=dt.date.fromisoformat(d); todays=[]
+51-    for rid,g in byday.get(d,[]):
+52-        st=g[g.starter]
+53-        n=len(st)
+54-        if n==0: continue
+55-        rc=R.loc[rid]; mo=rc.lag_moist if np.isfinite(rc.lag_moist) else 1.6
+56-        ages=st.age.values
+[kept] s, r
+[cells[8]]
+</cursor_untrusted_data_redacted>

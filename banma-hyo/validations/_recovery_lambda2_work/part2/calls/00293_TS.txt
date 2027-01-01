@@ -1,0 +1,6 @@
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd ${O}; ls horse_scores_2019_2026_v4d.csv C_horse_scores_v5d.pkl stageD_evaluate_v4d.py d4d s5_build_c5d.py 2>&1 | grep -v "No such"; 
+sed -e 's/C_horse_scores_v5c/C_horse_scores_v5d/g' -e "s#s5_cache/V3.npz#s6_cache/W4.npz#" -e 's/v4c 用/v4d 用/' -e 's/s5 V3（重馬場の切替=既存の前日予測ログ S2、2024年1月20日から。それ以前は LAG）/s6 W4（S2切替＋規則1 馬体重・規則2 履歴2022年1月2日起点・規則3 騎手出走数）/' s5_build_c5c.py > s5_build_c5d.py; grep -n "v5d\\|W4\\|v4d" s5_build_c5d.py; PYTHONDONTWRITEBYTECODE=1 python3 s5_build_c5d.py && \
+sed -e 's/C_horse_scores_v5c/C_horse_scores_v5d/g' -e 's/v4c/v4d/g' -e 's/d4c/d4d/g' stageD_evaluate_v4c.py > stageD_evaluate_v4d.py && sed -i '3s/^"""【v4d: v4b の写し。≤3歳だけ C_horse_scores_v5d（s5 V3=重馬場切替を既存の前日予測ログ S2 に）を使う】/"""【v4d: ≤3歳だけ C_horse_scores_v5d（s6 W4 = S2切替＋学習行はその日の馬体重・予測行は前走馬体重＋2023年以降は履歴2022年1月2日起点＋騎手出走数は前開催日までの出走数）を使う。他は v4c と同じ】/' stageD_evaluate_v4d.py; head -4 stageD_evaluate_v4d.py | cut -c1-200; grep -c "v4c\\|d4c\\|v5c" stageD_evaluate_v4d.py; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 stageD_evaluate_v4d.py > log_v4d.txt 2>&1; tail -3 log_v4d.txt; ls -la horse_scores_2019_2026_v4d.csv`,block_until_ms:780000});
+console.log(r.stdout.slice(-3000),r.stderr.slice(-1000));

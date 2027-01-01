@@ -1,0 +1,44 @@
+<cursor_untrusted_data_redacted source="TS">
+26:sys.path.insert(0, str(OPS / 'prod'))
+190:def main():
+192:    ap.add_argument('--date', required=True); ap.add_argument('--mode', choices=['live', 'dryrun'], default='live')
+193:    ap.add_argument('--cutoff'); ap.add_argument('--out-root'); ap.add_argument('--no-refresh', action='store_true')
+194:    ap.add_argument('--no-shadows', action='store_true'); ap.add_argument('--copy-data-ro', action='store_true'); ap.add_argument('--label', default='')
+195:    ap.add_argument('--weather-archive', action='store_true', help='一致率確認専用: 事後の気象アーカイブを使う（dryrun のみ）')
+198:    out_root = pathlib.Path(a.out_root) if a.out_root else (ROOT / 'shadow_records' if a.mode == 'live' else ROOT / 'shadow_records/_dryrun')
+199:    prod_dir = out_root / 'prod' / DN
+--- manifests
+shadow_records/prod_backfill_20261228_30/days/20261228/prod
+horses.csv inputs manifest.json races.csv rows.json 
+{'kind': 'prod_prediction', 'mode': 'dryrun', 'date': '2026-12-28', 'saved_at': '2026-12-28T09:30:00+09:00', 'run_started_at': '2027-01-01T09:31:19+09:00', 'generated_at_engine': '2026-12-28T09:30:00+09:00', 'information_cutoff': '2026-12-28T09:30:00+09:00', 'first_post': '2026-12-28T13:50:00+09:00', 'saved_races': 12, 'policy': 'pre-start info only; body_weight = previous official (learnScore.js), same-day weight/odds/popularity not used; write-once', 'dryrun_note': 'past-day dry run: generated after the fact using only inputs available before the information cutoff; not a live pre-start save'}
+shadow_records/prod_backfill_20261228_30/days/20261229/prod
+horses.csv inputs manifest.json races.csv rows.json 
+{'kind': 'prod_prediction', 'mode': 'dryrun', 'date': '2026-12-29', 'saved_at': '2026-12-29T09:30:00+09:00', 'run_started_at': '2027-01-01T09:32:03+09:00', 'generated_at_engine': '2026-12-29T09:30:00+09:00', 'information_cutoff': '2026-12-29T09:30:00+09:00', 'first_post': '2026-12-29T14:05:00+09:00', 'saved_races': 12, 'policy': 'pre-start info only; body_weight = previous official (learnScore.js), same-day weight/odds/popularity not used; write-once', 'dryrun_note': 'past-day dry run: generated after the fact using only inputs available before the information cutoff; not a live pre-start save'}
+shadow_records/prod_backfill_20261228_30/days/20261230/prod
+horses.csv inputs manifest.json races.csv rows.json 
+{'kind': 'prod_prediction', 'mode': 'dryrun', 'date': '2026-12-30', 'saved_at': '2026-12-30T09:30:00+09:00', 'run_started_at': '2027-01-01T09:32:49+09:00', 'generated_at_engine': '2026-12-30T09:30:00+09:00', 'information_cutoff': '2026-12-30T09:30:00+09:00', 'first_post': '2026-12-30T14:00:00+09:00', 'saved_races': 12, 'policy': 'pre-start info only; body_weight = previous official (learnScore.js), same-day weight/odds/popularity not used; write-once', 'dryrun_note': 'past-day dry run: generated after the fact using only inputs available before the information cutoff; not a live pre-start save'}
+shadow_records/_dryrun/prod/20261228
+horses.csv inputs manifest.json races.csv rows.json 
+{'kind': 'prod_prediction', 'mode': 'dryrun', 'date': '2026-12-28', 'saved_at': '2026-12-28T09:30:00+09:00', 'run_started_at': '2027-01-01T09:31:19+09:00', 'generated_at_engine': '2026-12-28T09:30:00+09:00', 'information_cutoff': '2026-12-28T09:30:00+09:00', 'first_post': '2026-12-28T13:50:00+09:00', 'saved_races': 12, 'policy': 'pre-start info only; body_weight = previous official (learnScore.js), same-day weight/odds/popularity not used; write-once', 'dryrun_note': 'past-day dry run: generated after the fact using only inputs available before the information cutoff; not a live pre-start save'}
+shadow_records/_dryrun/live_test_20270101/prod/20270102
+horses.csv inputs manifest.json races.csv rows.json 
+{'kind': 'prod_prediction', 'mode': 'live', 'date': '2027-01-02', 'saved_at': '2027-01-01T09:53:22+09:00', 'run_started_at': '2027-01-01T09:52:23+09:00', 'generated_at_engine': '2027-01-01T09:53:21+09:00', 'information_cutoff': '2027-01-01T09:52:25+09:00', 'first_post': '2027-01-02T12:45:00+09:00', 'saved_races': 12, 'policy': 'pre-start info only; body_weight = previous official (learnScore.js), same-day weight/odds/popularity not used; write-once'}
+--- results
+shadow_records/_dryrun/added_shadows_20270101/backfill/settle/ledger.csv
+shadow_records/_dryrun/live_test_20270101/settle/20270102/official_results_095322.json
+shadow_records/_dryrun/settle/20261228/official_results_093341.json
+shadow_records/_dryrun/settle/20261229/official_results_093410.json
+shadow_records/_dryrun/settle/20261230/official_results_093439.json
+shadow_records/_dryrun/settle/ledger.csv
+==> shadow_records/prod_backfill_20261228_30/days/20261228/prod/races.csv <==
+race_id,race_no,post_time,race_name,layer,field_size,box,box_rank_order,recommended,confidence,status,model_kind,model_which,moisture_model_pct,moisture_source,v2_stage,bw_prev_official,bw_missing,is_grade,memrobo_axis
+20261228-R01,1,13:50,帯広1R りずな生誕記念Ｃ１－６,≤3歳,9,1-5-9,9-1-5,False,0.25,available,final,rain,2.8,moisture_v2,stage1,9,0,False,False
+20261228-R02,2,14:20,帯広2R 石油じゃぶじゃぶ同好会杯２歳Ｄ－４,≤3歳,10,4-6-8,8-4-6,False,0.25,available,final,rain,2.8,moisture_v2,stage1,10,0,False,False
+
+==> validations/h2_penalty_frozen_20270101_grokbot/shadow_out/20261228/s0.5/boxes.csv <==
+race_id,date,layer,prod_box_method,box_rule,score_source,prod_box,reproduced_at_s0,shadow_box,changed,penalized_horses,h2_matched,field,note,strength,lam
+20261228-R01,2026-12-28,≤3歳,y_signals,top,predictions.score,1-5-9,1,1-5-9,0,0,0,9,,0.5,100.0
+20261228-R02,2026-12-28,≤3歳,y_signals,top,predictions.score,4-6-8,1,4-6-8,0,0,0,10,,0.5,100.0
+[kept] r3
+[cells[10]]
+</cursor_untrusted_data_redacted>

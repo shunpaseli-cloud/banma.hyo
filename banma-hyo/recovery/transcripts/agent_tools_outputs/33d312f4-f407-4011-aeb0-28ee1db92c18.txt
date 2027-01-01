@@ -1,0 +1,389 @@
+total 345988
+drwxr-xr-x  2 box box      4096 Dec 28 20:40 .
+drwxr-xr-x 47 box box      4096 Dec 29 08:58 ..
+-rw-r--r--  1 box box   7320677 Dec 28 20:09 _aux_horses_audit.pkl
+-rw-r--r--  1 box box    768545 Dec 28 20:09 _aux_horses_pdf.pkl
+-rw-r--r--  1 box box   2988788 Dec 28 20:09 _aux_races_audit.pkl
+-rw-r--r--  1 box box 145160248 Dec 28 20:10 _horses_enriched.pkl
+-rw-r--r--  1 box box 160648208 Dec 28 20:12 _horses_enriched2.pkl
+-rw-r--r--  1 box box  10646829 Dec 28 20:15 _race_level_features.pkl
+-rw-r--r--  1 box box  11371459 Dec 28 20:17 _race_signals.pkl
+-rw-r--r--  1 box box   7319626 Dec 28 20:10 _races_enriched.pkl
+-rw-r--r--  1 box box   6185457 Dec 28 20:38 _swap_eval.pkl
+-rw-r--r--  1 box box     21940 Dec 28 20:39 _view.txt
+-rw-r--r--  1 box box      6249 Dec 28 20:10 build.py
+-rw-r--r--  1 box box      1738 Dec 28 20:09 extract_aux.py
+-rw-r--r--  1 box box     18466 Dec 28 20:10 part1.log
+-rw-r--r--  1 box box      4005 Dec 28 20:10 part1.py
+-rw-r--r--  1 box box      6001 Dec 28 20:11 part2.py
+-rw-r--r--  1 box box      8313 Dec 28 20:11 part3.py
+-rw-r--r--  1 box box      3945 Dec 28 20:13 part3b.py
+-rw-r--r--  1 box box      2771 Dec 28 20:15 part3c.py
+-rw-r--r--  1 box box      4801 Dec 28 20:17 part4.py
+-rw-r--r--  1 box box      4569 Dec 28 20:32 part4_eval.py
+-rw-r--r--  1 box box      7102 Dec 28 20:38 part4_skip.py
+-rw-r--r--  1 box box       426 Dec 28 20:39 protected_after.txt
+-rw-r--r--  1 box box       417 Dec 28 20:08 protected_before.txt
+-rw-r--r--  1 box box     25900 Dec 28 20:40 report.md
+-rw-r--r--  1 box box      4335 Dec 28 20:15 signals.py
+-rw-r--r--  1 box box       425 Dec 28 20:10 t1_field.csv
+-rw-r--r--  1 box box      3035 Dec 28 20:10 t1_gate_residual.csv
+-rw-r--r--  1 box box       368 Dec 28 20:10 t1_layer.csv
+-rw-r--r--  1 box box       625 Dec 28 20:10 t1_moisture.csv
+-rw-r--r--  1 box box      1697 Dec 28 20:10 t1_moisture_layer.csv
+-rw-r--r--  1 box box       909 Dec 28 20:10 t1_month.csv
+-rw-r--r--  1 box box       376 Dec 28 20:10 t1_night.csv
+-rw-r--r--  1 box box       406 Dec 28 20:10 t1_precip.csv
+-rw-r--r--  1 box box       426 Dec 28 20:10 t1_rband.csv
+-rw-r--r--  1 box box       436 Dec 28 20:10 t1_scratch.csv
+-rw-r--r--  1 box box       457 Dec 28 20:10 t1_season.csv
+-rw-r--r--  1 box box       610 Dec 28 20:10 t1_temp.csv
+-rw-r--r--  1 box box       536 Dec 28 20:10 t1_weather_txt.csv
+-rw-r--r--  1 box box       417 Dec 28 20:10 t1_year.csv
+-rw-r--r--  1 box box      1031 Dec 28 20:10 t1_year_layer.csv
+-rw-r--r--  1 box box     73193 Dec 28 20:11 t2_box_side_four_group_comparison.csv
+-rw-r--r--  1 box box      3135 Dec 28 20:11 t2_effect_by_scope.csv
+-rw-r--r--  1 box box      2795 Dec 28 20:13 t3_auc_by_scope_zero_races.csv
+-rw-r--r--  1 box box    179047 Dec 28 20:13 t3_boxout_feature_auc.csv
+-rw-r--r--  1 box box   1271625 Dec 28 20:15 t3_zero_race_typology.csv
+-rw-r--r--  1 box box     15319 Dec 28 20:17 t4_prerace_signal_auc.csv
+-rw-r--r--  1 box box      5817 Dec 28 20:39 t4_skip_rule_selection.csv
+(65063, 313)
+['rid', 'date', 'layer', 'modeled', 'umaban', 'score', 'finish', 'lowj', 'mem', 'race_no', 'horse_key', 'horse', 'age', 'status', 'field', 'moisture', 'band', 'top3', 'win', 'sled', 'jockey', 'h_n', 'h_top3', 'h_top3_sh', 'h_fin', 'j_n', 'j_top3_sh', 'same_prev_jockey', 'prev_bw', 'bw_today_ref', 'horse_oh', 'bw_today', 'mem_s', 'model_rank', 'in_box', 'placed', 'cat_', 'prev_bad_ref', 'archetype_code', 'archetype', 'trifecta_pay', 'fin_eff', 'is_top3', 'is_win', 'opp_strength', 'race_mean_sled', 'rel_sled', 'has_prev', 'prev_date', 'prev_rid', 'prev_finish', 'prev_fin_eff', 'prev_field', 'prev_dnf', 'prev_moisture', 'prev_band', 'prev_sled', 'prev_rel_sled', 'prev_jockey', 'prev_j_top3_sh', 'prev_opp_strength', 'prev_layer', 'prev_bw_calc', 'bw_before_prev', 'days_since', 'career_starts', 'career_top3', 'career_win', 'career_mean_fin', 'p25_n', 'p25_top3', 'p25_win', 'p25_mean_fin', 'p25_best_fin', 'before_prev_n', 'before_prev_top3', 'band_n_cur', 'band_top3_cur', 'band_n_prev', 'band_top3_prev', 'prev_margin_sec', 'prev_bad', 'period', 'year', 'moist_diff', 'moist_absdiff', 'prev_extreme_dry', 'prev_extreme_heavy', 'prev_extreme', 'band_changed', 'band_fit_diff', 'sled_diff', 'rel_sled_diff', 'opp_diff', 'jockey_change', 'jockey_upgrade', 'prev_bw_change', 'prev_finish_ratio', 'layer_change', 'rank', 'past_form', 'pf_n', 'hkey', 'sd_race', 'hkey2', 'last5_n', 'last5_fs_mean', 'last5_fs_std', 'prev25_fs_mean', 'career_fs_mean', 'career_n_hist', 'win_streak', 'top3_streak', 'win_rate_10', 'sled_last3_mean', 'form_slope', 'sex', 'j_win_sh', 'j_fin_sh', 'p_n', 'p_top3_sh', 'p_win_sh', 'p_fin_sh', 'p_dtop3_h', 'p_dtop3_j', 'rel_top3_sh', 'rel_n', 'abs_top3_sh', 'h_win_sh', 'h_fin_sh', 'prev_fs', 'no_prev', 'sled_change_vs_last3', 'umaban_rel', 'sex_male', 'sex_gelding', 'is_le3', 'is_graded', 'pair_n', 'prev_bw_rel', 'rel_sled_calc', 'prev_fs__rp', 'prev_fs__z', 'prev_finish_ratio__rp', 'prev_finish_ratio__z', 'last5_fs_mean__rp', 'last5_fs_mean__z', 'last5_fs_std__rp', 'last5_fs_std__z', 'prev25_fs_mean__rp', 'prev25_fs_mean__z', 'career_fs_mean__rp', 'career_fs_mean__z', 'career_top3__rp', 'career_top3__z', 'career_win__rp', 'career_win__z', 'past_form__rp', 'past_form__z', 'win_streak__rp', 'win_streak__z', 'top3_streak__rp', 'top3_streak__z', 'win_rate_10__rp', 'win_rate_10__z', 'form_slope__rp', 'form_slope__z', 'p25_best_fin__rp', 'p25_best_fin__z', 'opp_diff__rp', 'opp_diff__z', 'opp_strength__rp', 'opp_strength__z', 'prev_opp_strength__rp', 'prev_opp_strength__z', 'j_top3_sh__rp', 'j_top3_sh__z', 'j_win_sh__rp', 'j_win_sh__z', 'prev_j_top3_sh__rp', 'prev_j_top3_sh__z', 'jockey_upgrade__rp', 'jockey_upgrade__z', 'jockey_change__rp', 'jockey_change__z', 'same_prev_jockey__rp', 'same_prev_jockey__z', 'p_top3_sh__rp', 'p_top3_sh__z', 'p_win_sh__rp', 'p_win_sh__z', 'pair_n__rp', 'pair_n__z', 'p_dtop3_h__rp', 'p_dtop3_h__z', 'sled__rp', 'sled__z', 'rel_sled_calc__rp', 'rel_sled_calc__z', 'sled_diff__rp', 'sled_diff__z', 'sled_change_vs_last3__rp', 'sled_change_vs_last3__z', 'prev_bw__rp', 'prev_bw__z', 'prev_bw_rel__rp', 'prev_bw_rel__z', 'prev_bw_change__rp', 'prev_bw_change__z', 'age__rp', 'age__z', 'career_starts__rp', 'career_starts__z', 'days_since__rp', 'days_since__z', 'umaban__rp', 'umaban__z', 'umaban_rel__rp', 'umaban_rel__z', 'moist_diff__rp', 'moist_diff__z', 'band_top3_cur__rp', 'band_top3_cur__z', 'band_fit_diff__rp', 'band_fit_diff__z', 'layer_change__rp', 'layer_change__z', 'no_prev__rp', 'no_prev__z', 'sex_male__rp', 'sex_male__z', 'sex_gelding__rp', 'sex_gelding__z', 'n_runners', 't_audit', 'trainer', 'gate', 'status_audit', 't_pdf', 'time_sec', 'win_time', 'margin_sec', 'adj_time', 'adj_time_vs_win', 'hkey_', 'prev_time', 'prev_margin', 'prev_adj_time', 'prev_adj_margin', 'prev_rid_chk', 'best3_adj_time', 'best3_margin', 'prev2_finish', 'prev_adj_time_rank', 'prev_adj_time_rel', 'best3_adj_time_rank', 'best3_adj_time_rel', 'prev_margin_rank', 'prev_margin_rel', 'best3_margin_rank', 'best3_margin_rel', 'prev_adj_margin_rank', 'prev_adj_margin_rel', 'post_time', 'weather_txt', 'race_name', 'race_cond', 'withdrawn', 'excluded', 'meeting_day', 'prize1', 'temp_c', 'post_time_T', 'night', 'post_hour', 'precip_day', 'rh_day', 'sled_per_bw', 'sled_per_bw_rank', 'n_scratch_race', 'adj_scratch', 'placed_', 'cat', 'gate3', 'ryear', 't3', 'trainer_top3_prior', 'trainer_prior_n', 'trainer_30d_n', 'trainer_30d_top3', 'stable_runners', 'trainer_top3_rel', 'trainer_30d_rel', 'score_z', 'short_rotation', 'mid_gap', 'long_gap', 'opp_weaker', 'opp_harder', 'prev_bad_improve', 'prev_dnf_f', 'clock_top3', 'prev_close', 'moist_wetter', 'moist_drier', 'sled_down', 'jock_up', 'no_prev_f', 'thin', 'multi_stable', 'sled_bw_rel', 'h2h_vs_box', 'h2h_beat_box']
+                                                  0                          1                          2
+rid                                    20230102-R01               20230102-R01               20230102-R01
+date                                     2023-01-02                 2023-01-02                 2023-01-02
+layer                                         ≥4歳平場                      ≥4歳平場                      ≥4歳平場
+modeled                                       False                      False                      False
+umaban                                            1                          2                          3
+score                                     -0.198917                  -1.543766                  -1.070268
+finish                                          4.0                        8.0                        6.0
+lowj                                          False                      False                      False
+mem                                           False                      False                      False
+race_no                                           1                          1                          1
+horse_key                          サカノハルヒメ|20160419              オトコギ|20130328          シロガネセンプー|20170302
+horse                                       サカノハルヒメ                       オトコギ                   シロガネセンプー
+age                                             7.0                       10.0                        6.0
+status                                     finished                   finished                   finished
+field                                           9.0                        9.0                        9.0
+moisture                                        1.9                        1.9                        1.9
+band                                            wet                        wet                        wet
+top3                                            0.0                        0.0                        0.0
+win                                             0.0                        0.0                        0.0
+sled                                          640.0                      660.0                      660.0
+jockey                                         船山蔵人                       菊池一樹                       渡来心路
+h_n                                             0.0                        0.0                        0.0
+h_top3                                          NaN                        NaN                        NaN
+h_top3_sh                                       0.3                        0.3                        0.3
+h_fin                                           NaN                        NaN                        NaN
+j_n                                             0.0                        0.0                        0.0
+j_top3_sh                                       0.3                        0.3                        0.3
+same_prev_jockey                                NaN                        NaN                        NaN
+prev_bw                                         NaN                        NaN                        NaN
+bw_today_ref                                 1121.0                     1002.0                     1066.0
+horse_oh                                    サカノハルヒメ                       オトコギ                   シロガネセンプー
+bw_today                                     1121.0                     1002.0                     1066.0
+mem_s                                         False                      False                      False
+model_rank                                      3.0                        9.0                        7.0
+in_box                                         True                      False                      False
+placed                                        False                      False                      False
+cat_                                           0頭絡み                       0頭絡み                       0頭絡み
+prev_bad_ref                                    NaN                        NaN                        NaN
+archetype_code                                    A                          A                          A
+archetype                 A 惜敗境界型（取りこぼしがすべてモデル4〜6位）  A 惜敗境界型（取りこぼしがすべてモデル4〜6位）  A 惜敗境界型（取りこぼしがすべてモデル4〜6位）
+trifecta_pay                                17450.0                    17450.0                    17450.0
+fin_eff                                         4.0                        8.0                        6.0
+is_top3                                         0.0                        0.0                        0.0
+is_win                                          0.0                        0.0                        0.0
+opp_strength                                    0.3                        0.3                        0.3
+race_mean_sled                           655.555556                 655.555556                 655.555556
+rel_sled                                 -15.555556                   4.444444                   4.444444
+has_prev                                        0.0                        0.0                        0.0
+prev_date                                       NaN                        NaN                        NaN
+prev_rid                                        NaN                        NaN                        NaN
+prev_finish                                     NaN                        NaN                        NaN
+prev_fin_eff                                    NaN                        NaN                        NaN
+prev_field                                      NaN                        NaN                        NaN
+prev_dnf                                        NaN                        NaN                        NaN
+prev_moisture                                   NaN                        NaN                        NaN
+prev_band                                       NaN                        NaN                        NaN
+prev_sled                                       NaN                        NaN                        NaN
+prev_rel_sled                                   NaN                        NaN                        NaN
+prev_jockey                                     NaN                        NaN                        NaN
+prev_j_top3_sh                                  NaN                        NaN                        NaN
+prev_opp_strength                               NaN                        NaN                        NaN
+prev_layer                                      NaN                        NaN                        NaN
+prev_bw_calc                                    NaN                        NaN                        NaN
+bw_before_prev                                  NaN                        NaN                        NaN
+days_since                                      NaN                        NaN                        NaN
+career_starts                                   0.0                        0.0                        0.0
+career_top3                                     NaN                        NaN                        NaN
+career_win                                      NaN                        NaN                        NaN
+career_mean_fin                                 NaN                        NaN                        NaN
+p25_n                                           NaN                        NaN                        NaN
+p25_top3                                        NaN                        NaN                        NaN
+p25_win                                         NaN                        NaN                        NaN
+p25_mean_fin                                    NaN                        NaN                        NaN
+p25_best_fin                                    NaN                        NaN                        NaN
+before_prev_n                                   NaN                        NaN                        NaN
+before_prev_top3                                NaN                        NaN                        NaN
+band_n_cur                                      NaN                        NaN                        NaN
+band_top3_cur                                   NaN                        NaN                        NaN
+band_n_prev                                     NaN                        NaN                        NaN
+band_top3_prev                                  NaN                        NaN                        NaN
+prev_margin_sec                                 NaN                        NaN                        NaN
+prev_bad                                        NaN                        NaN                        NaN
+period                                        train                      train                      train
+year                                           2023                       2023                       2023
+moist_diff                                      NaN                        NaN                        NaN
+moist_absdiff                                   NaN                        NaN                        NaN
+prev_extreme_dry                                0.0                        0.0                        0.0
+prev_extreme_heavy                              0.0                        0.0                        0.0
+prev_extreme                                    0.0                        0.0                        0.0
+band_changed                                    1.0                        1.0                        1.0
+band_fit_diff                                   NaN                        NaN                        NaN
+sled_diff                                       NaN                        NaN                        NaN
+rel_sled_diff                                   NaN                        NaN                        NaN
+opp_diff                                        NaN                        NaN                        NaN
+jockey_change                                   NaN                        NaN                        NaN
+jockey_upgrade                                  NaN                        NaN                        NaN
+prev_bw_change                                  NaN                        NaN                        NaN
+prev_finish_ratio                               NaN                        NaN                        NaN
+layer_change                                    NaN                        NaN                        NaN
+rank                                              3                          9                          7
+past_form                                  0.403727                   0.291486                   0.265317
+pf_n                                             23                         22                         25
+hkey                               サカノハルヒメ|20160419              オトコギ|20130328          シロガネセンプー|20170302
+sd_race                                    0.571932                   0.571932                   0.571932
+hkey2                              サカノハルヒメ|20160419              オトコギ|20130328          シロガネセンプー|20170302
+last5_n                                           5                          5                          5
+last5_fs_mean                              0.421429                   0.101587                   0.257143
+last5_fs_std                               0.203791                   0.087863                   0.137674
+prev25_fs_mean                             0.383929                    0.09127                   0.227679
+career_fs_mean                             0.403727                   0.291486                   0.265317
+career_n_hist                                    23                         22                         25
+win_streak                                        0                          0                          0
+top3_streak                                       0                          0                          0
+win_rate_10                                     0.1                        0.1                        0.0
+sled_last3_mean                               630.0                      650.0                 653.333333
+form_slope                                 0.142857                        0.0                     0.0625
+sex                                               牝                          牡                          牡
+j_win_sh                                        0.1                        0.1                        0.1
+j_fin_sh                                        0.5                        0.5                        0.5
+p_n                                             0.0                        0.0                        0.0
+p_top3_sh                                       0.3                        0.3                        0.3
+p_win_sh                                        0.1                        0.1                        0.1
+p_fin_sh                                        0.5                        0.5                        0.5
+p_dtop3_h                                       0.0                        0.0                        0.0
+p_dtop3_j                                       0.0                        0.0                        0.0
+rel_top3_sh                                     0.3                        0.3                        0.3
+rel_n                                           0.0                        0.0                        0.0
+abs_top3_sh                                     0.3                        0.3                        0.3
+h_win_sh                                        0.1                        0.1                        0.1
+h_fin_sh                                        0.5                        0.5                        0.5
+prev_fs                                         NaN                        NaN                        NaN
+no_prev                                           1                          1                          1
+sled_change_vs_last3                           10.0                       10.0                   6.666667
+umaban_rel                                 0.111111                   0.222222                   0.333333
+sex_male                                        0.0                        1.0                        1.0
+sex_gelding                                     0.0                        0.0                        0.0
+is_le3                                            0                          0                          0
+is_graded                                         0                          0                          0
+pair_n                                          0.0                        0.0                        0.0
+prev_bw_rel                                     NaN                        NaN                        NaN
+rel_sled_calc                            -15.555556                   4.444444                   4.444444
+prev_fs__rp                                     NaN                        NaN                        NaN
+prev_fs__z                                      NaN                        NaN                        NaN
+prev_finish_ratio__rp                           NaN                        NaN                        NaN
+prev_finish_ratio__z                            NaN                        NaN                        NaN
+last5_fs_mean__rp                             0.625                        0.0                       0.25
+last5_fs_mean__z                            0.45973                   -1.73948                  -0.669889
+last5_fs_std__rp                                0.5                        0.0                      0.125
+last5_fs_std__z                              0.0091                  -1.427591                  -0.810282
+prev25_fs_mean__rp                             0.75                        0.0                       0.25
+prev25_fs_mean__z                           0.39286                  -1.454214                   -0.59329
+career_fs_mean__rp                            0.625                      0.125                        0.0
+career_fs_mean__z                          0.260856                  -1.149551                  -1.478387
+career_top3__rp                                 NaN                        NaN                        NaN
+career_top3__z                                  NaN                        NaN                        NaN
+career_win__rp                                  NaN                        NaN                        NaN
+career_win__z                                   NaN                        NaN                        NaN
+past_form__rp                                 0.625                      0.125                        0.0
+past_form__z                               0.260856                  -1.149551                  -1.478387
+win_streak__rp                                  0.5                        0.5                        0.5
+win_streak__z                                   NaN                        NaN                        NaN
+top3_streak__rp                               0.375                      0.375                      0.375
+top3_streak__z                            -0.471405                  -0.471405                  -0.471405
+win_rate_10__rp                               0.875                      0.875                     0.3125
+win_rate_10__z                             1.333333                   1.333333                  -0.666667
+form_slope__rp                               0.6875                       0.25                      0.375
+form_slope__z                              0.341389                  -0.586158                  -0.180356
+p25_best_fin__rp                                NaN                        NaN                        NaN
+p25_best_fin__z                                 NaN                        NaN                        NaN
+opp_diff__rp                                    NaN                        NaN                        NaN
+opp_diff__z                                     NaN                        NaN                        NaN
+opp_strength__rp                                0.5                        0.5                        0.5
+opp_strength__z                                 NaN                        NaN                        NaN
+prev_opp_strength__rp                           NaN                        NaN                        NaN
+prev_opp_strength__z                            NaN                        NaN                        NaN
+j_top3_sh__rp                                   0.5                        0.5                        0.5
+j_top3_sh__z                                    NaN                        NaN                        NaN
+j_win_sh__rp                                    0.5                        0.5                        0.5
+j_win_sh__z                                     NaN                        NaN                        NaN
+prev_j_top3_sh__rp                              NaN                        NaN                        NaN
+prev_j_top3_sh__z                               NaN                        NaN                        NaN
+jockey_upgrade__rp                              NaN                        NaN                        NaN
+jockey_upgrade__z                               NaN                        NaN                        NaN
+jockey_change__rp                               NaN                        NaN                        NaN
+jockey_change__z                                NaN                        NaN                        NaN
+same_prev_jockey__rp                            NaN                        NaN                        NaN
+same_prev_jockey__z                             NaN                        NaN                        NaN
+p_top3_sh__rp                                   0.5                        0.5                        0.5
+p_top3_sh__z                                    NaN                        NaN                        NaN
+p_win_sh__rp                                    0.5                        0.5                        0.5
+p_win_sh__z                                     NaN                        NaN                        NaN
+pair_n__rp                                      0.5                        0.5                        0.5
+pair_n__z                                       NaN                        NaN                        NaN
+p_dtop3_h__rp                                   0.5                        0.5                        0.5
+p_dtop3_h__z                                    NaN                        NaN                        NaN
+sled__rp                                     0.0625                      0.625                      0.625
+sled__z                                   -1.763834                   0.503953                   0.503953
+rel_sled_calc__rp                            0.0625                      0.625                      0.625
+rel_sled_calc__z                          -1.763834                   0.503953                   0.503953
+sled_diff__rp                                   NaN                        NaN                        NaN
+sled_diff__z                                    NaN                        NaN                        NaN
+sled_change_vs_last3__rp                     0.4375                     0.4375                     0.0625
+sled_change_vs_last3__z                   -0.467764                  -0.467764                  -0.993999
+prev_bw__rp                                     NaN                        NaN                        NaN
+prev_bw__z                                      NaN                        NaN                        NaN
+prev_bw_rel__rp                                 NaN                        NaN                        NaN
+prev_bw_rel__z                                  NaN                        NaN                        NaN
+prev_bw_change__rp                              NaN                        NaN                        NaN
+prev_bw_change__z                               NaN                        NaN                        NaN
+age__rp                                      0.6875                        1.0                     0.4375
+age__z                                     0.266667                   2.066667                  -0.333333
+career_starts__rp                               0.5                        0.5                        0.5
+career_starts__z                                NaN                        NaN                        NaN
+days_since__rp                                  NaN                        NaN                        NaN
+days_since__z                                   NaN                        NaN                        NaN
+umaban__rp                                      0.0                      0.125                       0.25
+umaban__z                                 -1.460593                  -1.095445                  -0.730297
+umaban_rel__rp                                  0.0                      0.125                       0.25
+umaban_rel__z                             -1.460593                  -1.095445                  -0.730297
+moist_diff__rp                                  NaN                        NaN                        NaN
+moist_diff__z                                   NaN                        NaN                        NaN
+band_top3_cur__rp                               NaN                        NaN                        NaN
+band_top3_cur__z                                NaN                        NaN                        NaN
+band_fit_diff__rp                               NaN                        NaN                        NaN
+band_fit_diff__z                                NaN                        NaN                        NaN
+layer_change__rp                                NaN                        NaN                        NaN
+layer_change__z                                 NaN                        NaN                        NaN
+no_prev__rp                                     0.5                        0.5                        0.5
+no_prev__z                                      NaN                        NaN                        NaN
+sex_male__rp                                 0.0625                      0.625                      0.625
+sex_male__z                               -1.763834                   0.503953                   0.503953
+sex_gelding__rp                                 0.5                        0.5                        0.5
+sex_gelding__z                                  NaN                        NaN                        NaN
+n_runners                                         9                          9                          9
+t_audit                                       122.4                      136.8                      128.6
+trainer                                         村上慎                        西邑春                        久田守
+gate                                            1.0                        2.0                        3.0
+status_audit                               finished                   finished                   finished
+t_pdf                                           NaN                        NaN                        NaN
+time_sec                                      122.4                      136.8                      128.6
+win_time                                      109.7                      109.7                      109.7
+margin_sec                                     12.7                       27.1                       18.9
+adj_time                                  -8.823096                   7.024568                  -1.175432
+adj_time_vs_win                           11.252336                       27.1                       18.9
+hkey_                                       サカノハルヒメ                       オトコギ                   シロガネセンプー
+prev_time                                       NaN                        NaN                        NaN
+prev_margin                                     NaN                        NaN                        NaN
+prev_adj_time                                   NaN                        NaN                        NaN
+prev_adj_margin                                 NaN                        NaN                        NaN
+prev_rid_chk                                    NaN                        NaN                        NaN
+best3_adj_time                                  NaN                        NaN                        NaN
+best3_margin                                    NaN                        NaN                        NaN
+prev2_finish                                    NaN                        NaN                        NaN
+prev_adj_time_rank                              NaN                        NaN                        NaN
+prev_adj_time_rel                               NaN                        NaN                        NaN
+best3_adj_time_rank                             NaN                        NaN                        NaN
+best3_adj_time_rel                              NaN                        NaN                        NaN
+prev_margin_rank                                NaN                        NaN                        NaN
+prev_margin_rel                                 NaN                        NaN                        NaN
+best3_margin_rank                               NaN                        NaN                        NaN
+best3_margin_rel                                NaN                        NaN                        NaN
+prev_adj_margin_rank                            NaN                        NaN                        NaN
+prev_adj_margin_rel                             NaN                        NaN                        NaN
+post_time                                     12:55                      12:55                      12:55
+weather_txt                                       晴                          晴                          晴
+race_name                          ヨシムネの今年もキーン杯Ｂ４－９           ヨシムネの今年もキーン杯Ｂ４－９           ヨシムネの今年もキーン杯Ｂ４－９
+race_cond                                混合　4歳以上 規定                 混合　4歳以上 規定                 混合　4歳以上 規定
+withdrawn                                       0.0                        0.0                        0.0
+excluded                                        0.0                        0.0                        0.0
+meeting_day                                     1.0                        1.0                        1.0
+prize1                                     270000.0                   270000.0                   270000.0
+temp_c                                         -5.8                       -5.8                       -5.8
+post_time_T                                   12:55                      12:55                      12:55
+night                                           0.0                        0.0                        0.0
+post_hour                                      12.0                       12.0                       12.0
+precip_day                                      NaN                        NaN                        NaN
+rh_day                                          NaN                        NaN                        NaN
+sled_per_bw                                     NaN                        NaN                        NaN
+sled_per_bw_rank                                NaN                        NaN                        NaN
+n_scratch_race                                    0                          0                          0
+adj_scratch                                       0                          0                          0
+placed_                                       False                      False                      False
+cat                                            0頭絡み                       0頭絡み                       0頭絡み
+gate3                                         False                      False                      False
+ryear                                          2023                       2023                       2023
+t3                                              0.0                        0.0                        0.0
+trainer_top3_prior                              NaN                        NaN                        NaN
+trainer_prior_n                                 0.0                        0.0                        0.0
+trainer_30d_n                                   0.0                        0.0                        0.0
+trainer_30d_top3                                NaN                        NaN                        NaN
+stable_runners                                  2.0                        1.0                        1.0
+trainer_top3_rel                                NaN                        NaN                        NaN
+trainer_30d_rel                                 NaN                        NaN                        NaN
+score_z                                    0.587141                  -1.764271                  -0.936381
+short_rotation                                  NaN                        NaN                        NaN
+mid_gap                                         NaN                        NaN                        NaN
+long_gap                                        NaN                        NaN                        NaN
+opp_weaker                                      NaN                        NaN                        NaN
+opp_harder                                      NaN                        NaN                        NaN
+prev_bad_improve                                NaN                        NaN                        NaN
+prev_dnf_f                                      NaN                        NaN                        NaN
+clock_top3                                      NaN                        NaN                        NaN
+prev_close                                      NaN                        NaN                        NaN
+moist_wetter                                    NaN                        NaN                        NaN
+moist_drier                                     NaN                        NaN                        NaN
+sled_down                                       NaN                        NaN                        NaN
+jock_up                                         NaN                        NaN                        NaN
+no_prev_f                                       1.0                        1.0                        1.0
+thin                                            1.0                        1.0                        1.0
+multi_stable                                    1.0                        0.0                        0.0
+sled_bw_rel                                     NaN                        NaN                        NaN
+h2h_vs_box                                      NaN                        NaN                        NaN
+h2h_beat_box                                    NaN                        NaN                        NaN
+2023-01-02 2026-12-21 6979
+status
+finished          64614
+did_not_finish      335
+disqualified         96
+dnf                  18
+Name: count, dtype: int64
+count    64502.000000
+mean       133.146493
+std         26.574754
+min         42.200000
+25%        115.300000
+50%        128.850000
+75%        146.500000
+max        405.200000
+Name: time_sec, dtype: float64
+./adjusted_time_salvage_20261228/build_time_features.py
+./zero_hit_structure_deep_dive_20261228/part4.py
+./zero_hit_structure_deep_dive_20261228/part3c.py
+./zero_hit_structure_deep_dive_20261228/signals.py
+./zero_hit_structure_deep_dive_20261228/part3b.py
+./zero_hit_structure_deep_dive_20261228/part3.py
+./zero_hit_structure_deep_dive_20261228/part4_eval.py

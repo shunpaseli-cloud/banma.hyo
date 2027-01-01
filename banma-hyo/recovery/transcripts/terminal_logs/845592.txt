@@ -1,0 +1,123 @@
+---
+pid: 908506
+cwd: "/home/workdir/banma-hyo/validations/dug_data_effect_20270101"
+command: "python3 /home/workdir/banma-hyo/validations/dug_data_effect_20270101/summarize_forward.py"
+title: "Break down forward results and bootstrap"
+status: succeeded
+started_at: 2027-01-01T00:23:42.335Z
+running_for_ms: 330853   
+---
+cols ['rid', 'hit', 'pay', 'zero', 'half_x', 'scope', 'selected_feature', 'eval_feature', 'weight', 'direction', 'date', 'layer', 'half_y', 'band_prerace', 'band_official', 'base_hit', 'base_pay', 'base_zero', 'base_hit_re', 'base_pay_re', 'base_zero_re']
+scope    eval_feature     
+feature  apt_pressure         5191
+         apt_rh               5191
+         apt_wind             5191
+         breeder_top3_rate    5191
+         career_starts        5191
+dtype: int64
+positive slices 46
+ races  hits  hit_rate    roi  zero  base_hits  base_hit_rate  base_roi  base_zero  d_hits  d_roi  d_zero   scope           feature slice_type    slice
+  2928   174      5.94 113.20   337        163           5.57    112.76        353      11   0.45     -16 feature   owner_top3_rate          層      ≤3歳
+   948    46      4.85  72.10    88         40           4.22     65.36         91       6   6.75      -3 feature  career_top3_rate         半期   2024後半
+   948    46      4.85  62.43    91         40           4.22     65.36         91       6  -2.93       0 feature career_top3_count         半期   2024後半
+  2928   168      5.74 114.28   351        163           5.57    112.76        353       5   1.52      -2 feature  career_top3_rate          層      ≤3歳
+   948    44      4.64  67.06    90         40           4.22     65.36         91       4   1.70      -1 feature    hist_last_time         半期   2024後半
+   948    44      4.64  66.55    92         40           4.22     65.36         91       4   1.19       1 feature      apt_pressure         半期   2024後半
+   948    44      4.64  59.63    85         40           4.22     65.36         91       4  -5.73      -6 feature   owner_top3_rate         半期   2024後半
+   744    67      9.01  75.95    61         64           8.60     70.38         62       3   5.58      -1 feature breeder_top3_rate         半期   2025前半
+  3056   206      6.74  90.77   299        203           6.64     89.02        306       3   1.75      -7 feature  career_top3_rate    水分帯_発走前    乾<1.8
+   948    42      4.43  73.50    89         40           4.22     65.36         91       2   8.14      -2 feature breeder_top3_rate         半期   2024後半
+   744    66      8.87  76.21    59         64           8.60     70.38         62       2   5.83      -3 feature   owner_top3_rate         半期   2025前半
+  2928   165      5.64 113.45   353        163           5.57    112.76        353       2   0.69       0 feature breeder_top3_rate          層      ≤3歳
+  2928   165      5.64 111.98   356        163           5.57    112.76        353       2  -0.78       3 feature      apt_pressure          層      ≤3歳
+   840    53      6.31  93.35    88         51           6.07     94.47         99       2  -1.12     -11 feature   owner_top3_rate         半期   2024前半
+   948    42      4.43  61.11    90         40           4.22     65.36         91       2  -4.25      -1 feature    hist_best_time         半期   2024後半
+   948    42      4.43  61.11    90         40           4.22     65.36         91       2  -4.25      -1  global            GLOBAL         半期   2024後半
+   948    41      4.32  68.14    89         40           4.22     65.36         91       1   2.78      -2 feature     career_starts         半期   2024後半
+   895    68      7.60 117.97    91         67           7.49    115.43         90       1   2.54       1 feature            apt_rh         半期   2026後半
+   948    41      4.32  67.05    90         40           4.22     65.36         91       1   1.69      -1 feature       hist_starts         半期   2024後半
+  2928   164      5.60 113.96   351        163           5.57    112.76        353       1   1.20      -2 feature          apt_wind          層      ≤3歳
+   948    41      4.32  66.24    91         40           4.22     65.36         91       1   0.88       0 feature    hist_top3_rate         半期   2024後半
+   744    65      8.74  71.17    63         64           8.60     70.38         62       1   0.80       1 feature     hist_win_rate         半期   2025前半
+  3056   204      6.68  89.76   299        203           6.64     89.02        306       1   0.73      -7 feature            apt_rh    水分帯_発走前    乾<1.8
+  2928   164      5.60 113.31   352        163           5.57    112.76        353       1   0.55      -1 feature       hist_starts          層      ≤3歳
+   948    41      4.32  65.49    92         40           4.22     65.36         91       1   0.13       1 feature   jockey_win_rate         半期   2024後半
+  2928   164      5.60 112.75   350        163           5.57    112.76        353       1  -0.01      -3 feature            apt_rh          層      ≤3歳
+  1992   152      7.63 108.22   212        151           7.58    108.23        208       1  -0.01       4 feature          apt_wind    水分帯_発走前 雨1.8-2.9
+  3056   204      6.68  88.35   303        203           6.64     89.02        306       1  -0.67      -3 feature   jockey_win_rate    水分帯_発走前    乾<1.8
+   948    41      4.32  64.07    91         40           4.22     65.36         91       1  -1.29       0 feature          apt_wind         半期   2024後半
+   840    52      6.19  91.92    95         51           6.07     94.47         99       1  -2.55      -4 feature breeder_top3_rate         半期   2024前半
+   948    41      4.32  55.27    94         40           4.22     65.36         91       1 -10.09       3 feature  jockey_top3_rate         半期   2024後半
+   744    64      8.60  73.92    62         64           8.60     70.38         62       0   3.54       0 feature    hist_top3_rate         半期   2025前半
+   852    71      8.33 134.76    91         71           8.33    132.11         86       0   2.65       5 feature  career_top3_rate         半期   2026前半
+   852    71      8.33 134.76    91         71           8.33    132.11         86       0   2.65       5  global            GLOBAL         半期   2026前半
+   895    67      7.49 117.51    92         67           7.49    115.43         90       0   2.08       2 feature          apt_wind         半期   2026後半
+   895    67      7.49 117.51    89         67           7.49    115.43         90       0   2.08      -1 feature   career_win_rate         半期   2026後半
+   895    67      7.49 117.51    91         67           7.49    115.43         90       0   2.08       1 feature     hist_win_rate         半期   2026後半
+   912    69      7.57 101.83   107         69           7.57    100.74        109       0   1.09      -2 feature      apt_pressure         半期   2025後半
+   143     7      4.90  98.86    22          8           5.59     96.34         23      -1   2.52      -1 feature  career_top3_rate    水分帯_発走前    重≥3.0
+   852    70      8.22 134.27    85         71           8.33    132.11         86      -1   2.15      -1 feature    hist_best_time         半期   2026前半
+  1992   150      7.53 109.65   216        151           7.58    108.23        208      -1   1.43       8 feature breeder_top3_rate    水分帯_発走前 雨1.8-2.9
+   852    69      8.10 136.85    87         71           8.33    132.11         86      -2   4.73       1 feature breeder_top3_rate         半期   2026前半
+  3056   201      6.58  90.04   302        203           6.64     89.02        306      -2   1.01      -4 feature       hist_starts    水分帯_発走前    乾<1.8
+   895    65      7.26 116.20    93         67           7.49    115.43         90      -2   0.77       3 feature  career_top3_rate         半期   2026後半
+   895    65      7.26 116.20    93         67           7.49    115.43         90      -2   0.77       3  global            GLOBAL         半期   2026後半
+  3056   200      6.54  89.62   300        203           6.64     89.02        306      -3   0.60      -6 feature     career_starts    水分帯_発走前    乾<1.8
+  scope           feature  d_hits_mean  d_hits_p025  d_hits_p975  p_hits_gt0  d_roi_mean  d_roi_p025  d_roi_p975  p_roi_gt0  d_zero_mean  d_zero_p025  d_zero_p975  p_zero_lt0
+feature    sire_top3_rate         0.00        0.000        0.000       0.000        0.00        0.00        0.00      0.000         0.00        0.000        0.000       0.000
+feature trainer_top3_rate         0.00        0.000        0.000       0.000        0.00        0.00        0.00      0.000         0.00        0.000        0.000       0.000
+feature   owner_top3_rate        -0.95      -18.000       17.000       0.430       -3.13      -12.06        4.02      0.208       -16.70      -37.000        3.000       0.944
+feature  career_top3_rate        -1.87      -16.000       12.000       0.375       -0.14       -3.88        3.37      0.469        -1.35      -17.000       13.000       0.547
+feature     hist_win_rate        -1.98       -7.000        3.000       0.150       -1.89       -5.54        0.93      0.115        -0.06       -4.000        4.000       0.410
+feature          apt_wind        -2.82      -10.000        4.000       0.180       -0.20       -1.90        1.48      0.417         0.94       -6.000        7.000       0.330
+feature      jockey_rides        -2.94       -8.000        1.000       0.046       -2.29       -5.97       -0.09      0.010         1.89       -2.000        7.000       0.151
+feature            apt_rh        -3.82      -14.000        7.000       0.219       -1.38       -5.07        2.25      0.218        -6.92      -17.000        4.025       0.876
+feature   jockey_win_rate        -3.89      -10.000        2.025       0.084       -1.64       -3.66       -0.08      0.017        -1.95       -9.000        4.025       0.662
+feature damsire_top3_rate        -3.90       -9.000        1.000       0.026       -0.82       -2.17        0.07      0.043        -3.87      -11.000        2.000       0.849
+feature       hist_starts        -4.07      -10.000        1.000       0.051        0.13       -1.43        1.90      0.547        -1.89       -8.000        3.000       0.685
+feature    hist_last_time        -4.91      -15.025        6.000       0.147       -4.13       -9.46        0.16      0.034        -0.08      -12.025       13.000       0.476
+feature   career_win_rate        -5.12      -13.000        2.000       0.055       -2.85       -6.86        0.29      0.044        -2.11       -9.000        5.000       0.680
+feature breeder_top3_rate        -5.78      -20.000        9.000       0.199       -0.94       -7.51        5.56      0.404         5.62       -9.000       22.000       0.232
+feature     career_starts        -5.87      -13.000        1.000       0.030       -0.56       -3.02        1.86      0.305        -4.20      -13.000        4.000       0.812
+feature      apt_pressure        -5.95      -17.000        4.000       0.111       -1.46       -4.60        1.19      0.166        -0.08      -11.000       10.000       0.452
+feature    hist_top3_rate        -5.99      -15.000        3.000       0.076       -1.42       -3.77        0.75      0.111         3.31       -5.000       12.000       0.212
+feature    hist_mean_time        -6.88      -16.000        2.025       0.054       -2.42       -6.31        0.67      0.087         2.16       -8.000       13.000       0.311
+feature     dam_top3_rate        -6.95      -14.000        0.000       0.012       -3.53       -7.99       -0.59      0.004       -10.09      -19.000       -2.000       0.992
+feature    hist_best_time        -7.30      -20.000        6.000       0.113       -2.50       -6.09        1.11      0.103        -3.92      -17.000        9.025       0.693
+feature  jockey_top3_rate        -7.37      -19.000        4.000       0.086       -5.07      -11.65       -0.39      0.014         6.83       -8.000       23.000       0.173
+ global            GLOBAL        -8.78      -22.000        4.000       0.093       -3.98       -8.88        1.05      0.067         7.83       -7.000       23.000       0.135
+feature career_top3_count       -11.13      -29.000        7.000       0.113       -6.35      -16.04        2.88      0.093         5.03      -14.000       24.000       0.288
+---weights---
+test_half                  2024前半  2024後半  2025前半  2025後半  2026前半  2026後半
+scope   feature                                                          
+feature apt_pressure         0.10    0.10    0.10    0.10    0.10    0.05
+        apt_rh               0.20    0.20    0.20    0.00    0.00    0.05
+        apt_wind             0.05    0.05    0.05    0.05    0.00    0.05
+        breeder_top3_rate    0.20    0.20    0.20    0.20    0.20    0.20
+        career_starts        0.10    0.10    0.10    0.00    0.00    0.00
+        career_top3_count    0.40    0.40    0.40    0.40    0.40    0.20
+        career_top3_rate     0.20    0.20    0.20    0.20    0.20    0.20
+        career_win_rate      0.10    0.10    0.05    0.00    0.00    0.05
+        dam_top3_rate        0.20    0.00    0.20    0.00    0.00    0.00
+        damsire_top3_rate    0.20    0.00    0.00    0.00    0.00    0.00
+        hist_best_time       0.40    0.40    0.40    0.40    0.40    0.40
+        hist_last_time       0.40    0.40    0.40    0.40    0.10    0.00
+        hist_mean_time       0.20    0.20    0.40    0.40    0.20    0.00
+        hist_starts          0.10    0.10    0.10    0.00    0.00    0.00
+        hist_top3_rate       0.10    0.10    0.40    0.40    0.05    0.05
+        hist_win_rate        0.10    0.05    0.05    0.05    0.05    0.05
+        jockey_rides         0.10    0.00    0.00    0.00    0.00    0.00
+        jockey_top3_rate     0.00    0.20    0.40    0.40    0.00    0.00
+        jockey_win_rate      0.10    0.05    0.05    0.05    0.00    0.00
+        owner_top3_rate      0.40    0.40    0.40    0.40    0.40    0.00
+        sire_top3_rate       0.00    0.00    0.00    0.00    0.00    0.00
+        trainer_top3_rate    0.00    0.00    0.00    0.00    0.00    0.00
+global  breeder_top3_rate     NaN     NaN     NaN    0.20     NaN     NaN
+        career_top3_rate      NaN     NaN    0.20     NaN    0.20    0.20
+        hist_best_time       0.40    0.40     NaN     NaN     NaN     NaN
+
+---
+exit_code: 0
+elapsed_ms: 330853
+ended_at: 2027-01-01T00:29:13.188Z
+---

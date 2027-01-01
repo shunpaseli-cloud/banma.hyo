@@ -1,0 +1,24 @@
+2027-01-01T20:54:00+09:00
+<cursor_untrusted_data_redacted source="TS">
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""本番再現スコアの馬単位テーブルを作る（読み取り専用入力）。
+- 2023-01-02〜2026-11-07: kit frozen frame（≤3歳・重賞は kit base、≥4歳平場は SEL_PICK O_H50 base + class_up 補正）
+- 2026-11-08〜2026-12-21: 保存予測（production_snapshot / posthoc）の BOX 決定スコア
+"""
+import json, sys, pickle, itertools
+import numpy as np, pandas as pd
+sys.path.insert(0, '/workspace/banma_band_winner_profiles/prevday_v2/kit')
+import lib_frame as LF
+
+OUT = '/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227'
+KIT = '/workspace/banma_band_winner_profiles/prevday_v2/kit/'
+LAY = {'Y': '≤3歳', 'O_normal': '≥4歳平場', 'O_graded': '重賞'}
+
+K = LF.Frame()
+R = pd.DataFrame(K.races)
+F = pd.read_csv(KIT + 'features.csv.gz', usecols=['rid', 'umaban', 'name', 'layer', 'prod_score', 'mem'])
+ob = np.load('/workspace/banma_seasonal_v3_20261214/outputs/o_base.npz')
+bx = pickle.load(open('/workspace/banma_seasonal_wh
+[output trimmed, 7982 bytes — first 1024 bytes kept; re-run TS if needed]
+</cursor_untrusted_data_redacted>

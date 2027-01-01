@@ -1,0 +1,28 @@
+2027-01-01T16:47:10+09:00
+<cursor_untrusted_data_redacted source="TS">
+frame 8498 1.9
+['rid', 'date', 'rtype', 'n', 'rows', 'trifecta', 'tri_yen', 'pdf_verified', 'src', 'ctype']
+['no', 'band', 'finish', 'status', 'pop', 'f']
+{'w_rel': -8.571428571428555, 'w_delta_prev': 0.0, 'w_minus_best_top3': 0.0, 'best_top3_missing': 1.0, 'female': 1.0, 'age_months': 45.170827858081466, 'form_last1': 0.5, 'form_avg3': 0.5, 'win_rate5': 0.12, 'top3_rate5': 0.35, 'log_starts': 0.0, 'log_days_since': 5.902633333401366, 'no_history': 1.0, 'last_dnf': 0.0, 'class_change': 0.0, 'class_unknown_or_switch': 1.0, 'scratch_hist': 0.0, 'jockey_top3_365': 0.3, 'R1_diffmean_0': 0.0, 'R1_diffmean_1': 0.0, 'R1_diffmean_2': 0.0, 'R2_difftop3_0': 0.0, 'R2_difftop3_1': 0.0, 'R2_difftop3_2': 0.0, 'R3_z_0': 0.0, 'R3_z_1': 0.0, 'R3_z_2': 0.0, 'R4_pct_0': 0.5, 'R4_pct_1': 0.5, 'R4_pct_2': 0.5, 'R5_elo_0': 0.0, 'R5_elo_1': 0.0, 'R6_tpr_0': 0.0, 'R6_tpr_1': 0.0}
+FEATS_ELO ['w_rel', 'w_delta_prev', 'w_minus_best_top3', 'best_top3_missing', 'female', 'age_months', 'form_last1', 'form_avg3', 'win_rate5', 'top3_rate5', 'log_starts', 'log_days_since', 'no_history', 'last_dnf', 'class_change', 'class_unknown_or_switch', 'scratch_hist', 'R5_elo_0', 'R5_elo_1']
+dates 2022-01-02 2026-11-08
+Counter({'pure_O': 3630, 'pure_Y': 3087, 'mixed': 1781})
+P.LAMBDA 1.0 ['EVAL_START', 'F1', 'F2', 'LAMBDA', 'band', 'build_features', 'collections', 'd2', 'dt', 'fit', 'itertools', 'json', 'math', 'minimize', 'months', 'np', 'order_of', 'pack', 'pl_negll', 'standardize_stats', 'walk_forward']
+def standardize_stats(rlist,feats,b):
+    A=np.array([[x['f'][k] for k in feats] for r in rlist for x in r['rows'] if x['band']==b])
+    mu=A.mean(0); sd=A.std(0); sd[sd<1e-9]=1.0; return mu,sd
+
+def pack_w(rlist, feats, excl, rwf):
+    """excl(rid, no)->bool drops a horse from the training race; rwf(rid)->race weight"""
+    X = []; M = []; O = []; W = []
+    for r in rlist:
+        rows = [x for x in r['rows'] if x['band'] == 'O' and not excl(r['rid'], x['no'])]
+        o = P.order_of(rows)
+        if len(o) < 3 or len(rows) < 3: continue
+        x = np.zeros((10, len(feats))); m = np.zeros(10, bool)
+        for i, row in enumerate(rows[:10]): x[i] = [row['f'][k] for k in feats]; m[i] = True
+        X.append(x); M.append(m); O.append(o[:3]); W.append(rwf(r['rid']))
+    return np.array(X), np.array(M), np.array(O), np.array(W, float)
+[kept] O, r
+[cells[5]]
+</cursor_untrusted_data_redacted>

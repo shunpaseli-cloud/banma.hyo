@@ -1,0 +1,3 @@
+import { read, shell } from "bot/box";
+const [a,b]=await Promise.all([read({path:"/workspace/banma_seasonal_v3_20261214/scripts/02_o_walk.py"}),shell({command:`cd /home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; wc -l stageC_scores_v5mb.py; grep -n "O\\b\\|elo\\|card\\|F1\\|half\\|0.5\\|fit_pl\\|def \\|O層\\|pure_O\\|wf" stageC_scores_v5mb.py | head -60`})]);
+console.log(a.content); console.log(b.stdout);

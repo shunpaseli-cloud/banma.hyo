@@ -1,0 +1,80 @@
+<cursor_untrusted_data_redacted source="TS">
+graded_p4_apply.py:15:- 2027年1月1日 19:20 ユーザー指示「メムロボブサップは固定で入れといて」: ops/prod/fixed_horses.json の固定馬が、本番の重賞判定レースに出走していて、
+graded_p4_apply.py:17:  3番目は P4 で差し替えたレースなら P4 の umaban3（並び順）、P4 で差し替えなかった重賞なら本番 box_rank_order の3番目。重賞以外は変えない。
+graded_p4_apply.py:28:SHARE = pathlib.Path(os.environ.get('BANMA_REBUILD_SHARE', '/home/workdir/banma-v2-rebuild/share_for_lambda'))
+graded_p4_apply.py:31:DATA_RO = pathlib.Path(os.environ.get('BANMA_DATA_RO', '/home/workdir/banma-v2-rebuild/data_ro'))
+graded_p4_apply.py:33:FIXED_FILE = pathlib.Path(os.environ.get('BANMA_FIXED_HORSES_FILE', str(OPS / 'prod' / 'fixed_horses.json')))
+graded_p4_apply.py:40:    if not FIXED_FILE.is_file(): return set(), set(), 'fixed_horses_missing'
+graded_p4_apply.py:43:        names = {hnorm(x) for x in c.get('fixed_horses', []) if hnorm(x)}
+graded_p4_apply.py:47:        return set(), set(), f'fixed_horses_read_error: {type(e).__name__}: {e}'
+graded_p4_apply.py:53:    """P4 のBOXを並び順（umaban1, umaban2, umaban3）のまま返す。"""
+graded_p4_apply.py:57:            ks = sorted(ks, key=lambda k: int(re.findall(r'\d', k)[-1]))[:3]
+graded_p4_apply.py:84:def log_skip(D, DN, mode, prod, reason, extra=None):
+graded_p4_apply.py:96:            if m: return f'{m[1]}-R{int(m[2]):02d}'
+graded_p4_apply.py:112:            ks = sorted(ks, key=lambda k: int(re.findall(r'\d', k)[-1]))[:3]
+graded_p4_apply.py:174:def main():
+graded_p4_apply.py:215:    race_skips = []
+graded_p4_apply.py:217:        skip_log = log_skip(D, DN, a.mode, prod, why, {'expected': str(p), 'target_model': target, 'graded_races_prod': graded,
+graded_p4_apply.py:235:                race_skips.append({'race_id': rid, 'reason': miss, 'models_for_race': [x['model'] for x in p4.get(rid, [])]})
+graded_p4_apply.py:240:                    reason = '再建BOXが3頭でない：本番のまま'; race_skips.append({'race_id': rid, 'reason': 'invalid_box'})
+graded_p4_apply.py:242:                    reason = '再建BOXに出走馬以外の馬番：本番のまま'; race_skips.append({'race_id': rid, 'reason': 'box_not_in_field'})
+graded_p4_apply.py:255:                third = seq[2]
+graded_p4_apply.py:267:    if race_skips and not why:
+graded_p4_apply.py:268:        skip_log = log_skip(D, DN, a.mode, prod, 'target_model_row_missing_for_some_races', {'expected': str(p), 'target_model': target, 'races': race_skips})
+graded_p4_apply.py:271:           'decision': '2027年1月1日 16:10 ユーザー「重賞は再建のを使おう」、16:12 本番の重賞は P4_basebag+P3rank', 'race_skips': race_skips,
+graded_p4_apply.py:286:                      'target_model': target, 'skip_log': skip_log, 'race_skips': race_skips, 'notes': notes,
+consensus_rain_apply.py:26:SHARE = pathlib.Path(os.environ.get('BANMA_REBUILD_SHARE', '/home/workdir/banma-v2-rebuild/share_for_lambda'))
+consensus_rain_apply.py:27:DATA_RO = pathlib.Path(os.environ.get('BANMA_DATA_RO', '/home/workdir/banma-v2-rebuild/data_ro'))
+consensus_rain_apply.py:28:CONFIG = pathlib.Path(os.environ.get('BANMA_CONSENSUS_CONFIG', str(OPS / 'prod' / 'consensus_rain_prod.json')))
+consensus_rain_apply.py:29:SHADOW_KIND = 'shadow_current_prod'
+consensus_rain_apply.py:111:def main():
+{
+  "fixed_horses": [
+    "メムロボブサップ"
+  ],
+  "layers": [
+    "重賞"
+  ],
+  "match": "馬名を NFKC 正規化して前後の空白を除き、完全一致で判定する",
+  "rule": "本番が重賞と判定したレースで、固定馬が出走していて、差し替え後のBOXに固定馬がいなければ、そのBOXの3番目（P4の umaban3。P4で差し替えなかった重賞は本番 box_rank_order の3番目）を固定馬に替える。重賞以外は変えない。レースは見送らない。",
+  "instruction": {
+    "at": "2027年1月1日 19:20",
+    "text": "メムロボブサップは固定で入れといて"
+  },
+  "applies_to": "ops/prod/graded_p4_apply.py（朝の保存 run_prod_prediction_save.sh から呼ばれる重賞差し替え）",
+  "first_target": "2027年1月2日 8R 帯広記念（5番メムロボブサップ）"
+}
+{
+ "enabled": true,
+ "start_date": "2027-01-02",
+ "rule": "重賞（再建P4差し替え＋固定馬ガード）はそのまま。重賞以外で朝の水分 moisture_model_pct が 1.8 以上 3.0 未満（validations/consensus_box_20270101 の band3『雨1.8-2.9』と同じ境界）のレースは合議BOX R1（Borda）。それ以外は本番アプリのBOX。見送りなし。",
+ "rain_band": {
+  "min_inclusive": 1.8,
+  "max_exclusive": 3
+ },
+ "moisture_field": "moisture_model_pct",
+ "rule_layers": [
+  "≤3歳",
+  "≥4歳平場"
+ ],
+ "disabled_layers": [],
+ "rollback": {
+  "condition": "start_date からの累積で、本番（新）が影 shadow_current_prod（今の本番のやり方）を的中数と回収率の両方で下回ったら戻す。全体で満たせば enabled=false、層（≤3歳・≥4歳平場）で満たせばその層を disabled_layers に入れる。",
+  "min_changed_races": 10,
+  "min_changed_races_note": "BOXが替わったレースがその範囲で10レースたまるまでは判定しない（一致レースは差が出ないため）",
+  "applies_from": "条件を満たした夜の精算で設定を書き換え、翌朝の保存から今の本番のやり方に戻る"
+ },
+ "approval": {
+  "at": "2027年1月1日 19:37",
+  "text": "本番に反映して（条件を固定し、的中と回収率の両方で本番基準を下回ったらすぐ戻す）"
+ },
+ "source_validation": "validations/consensus_box_20270101/（report.md・evaluate.py）",
+ "history": [
+  {
+   "at": "2027-01-01T19:50:00+09:00",
+   "event": "created",
+   "enabled": true
+skip_20270102.jsonl
+[kept] r7
+[cells[6]]
+</cursor_untrusted_data_redacted>

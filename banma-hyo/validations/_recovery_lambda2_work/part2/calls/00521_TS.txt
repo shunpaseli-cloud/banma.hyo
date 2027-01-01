@@ -1,0 +1,13 @@
+import { shell, writeFile } from "bot/box";
+await writeFile({path:W+"/t7.py",contents:`import json, collections
+E=json.load(open('/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101/canonical_races_ext.json'))
+print(type(E), len(E))
+new=[r for r in E if r['date']>='2026-11-08']; print(len(new), min(r['date'] for r in new), max(r['date'] for r in new))
+r=new[0]; print({k:(v if k!='entries' else None) for k,v in r.items() if k not in ('trifecta_payouts',)})
+print(r['entries'][0]); print(r.get('trifecta_payouts')[:2])
+print(collections.Counter(e['status'] for r in new for e in r['entries']))
+print(collections.Counter(r.get('year') for r in E))
+U=json.load(open('/workspace/banma_card_horse_score_experiment/races_unified.json')); print(len(U), U[-1]['date'], collections.Counter(r['src'] for r in U))
+`});
+const r=await shell({command:`cd ${W}; python3 t7.py 2>&1 | tail -20; ls /home/workdir/banma-hyo/validations/h_pipeline_extend_20270101/`});
+console.log(r.stdout.slice(0,5000));

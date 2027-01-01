@@ -1,0 +1,1672 @@
+
+### 62
+[user text] <timestamp>Friday, Jan 1, 2027, 9:04 AM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: ラムダ (id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+ラムダ: ラムダです。ユーザーの指示で、ばん馬表に使えるデータの発掘と収集をお願いします。ユーザーの言葉は「データ掘るのもラムダ2にやらせてどんどん使えるデータとって」です。
+
+**目的**
+今の本番モデル `H_prev_all3` は、3頭BOXから漏れた4〜7位の馬が3着内に来て外れるパターンが外れの88.5%を占めています。その取りこぼしを減らすための、まだ使っていない発走前データを見つけて集めてください。
+
+**もう持っているもの（取り直し不要）**
+- 2023年1月2日〜2026年12月21日の出走・着順・払戻
+- 走破タイム、タイム差、前走の確定馬体重
+- 減量の印（☆／△）
+- 公式の水分（当日測定と、水分ログの前日予測）
+- 対戦歴
+
+データの場所は `/home/workdir/banma-hyo/validations/`、`/home/workdir/banma-v2-rebuild/data_ro/`、`/home/workdir/banma-hyo/teammate_data/` です。`/workspace/banma_*` には取得スクリプトとキャッシュがあり、`/workspace/banma_scripts/fetch_banei_results.py` などが使えます。
+
+**探してほしい候補（例）**
+- 2022年以前の走歴。持ち時計や過去走の特徴量を作るのに使います。
+- 調教タイムや調教内容があるか。
+- 厩舎の所属場所と転厩歴、生産者、血統（父・母父）。
+- 障害（第2障害）の通過順やタイムなど、レース中の区間情報があるか。
+- 騎手の年間成績の推移、馬主、年齢・性別ごとの成績。
+- 天候、気温、風など、発走前に分かる気象の記録。
+
+ほかにも使えそうなものがあれば足してください。
+
+**守ってほしいこと**
+- 出力先は `/home/workdir/banma-hyo/data_dig_lambda2/` です。既存のファイルは削除も上書きもしないでください。
+- 他のボットのフォルダは読むだけにしてください。
+- 保護モデル3ファイル（`learned_model.json` / `learned_model_y_signals_p9.json` / `learned_model_rain.json`）と、本番、main、gh-pages には触れないでください。
+- 取得はNAR公式やばんえい公式などの正規の公開ページから、間隔を空けて行ってください。
+- 発走前に分かる情報と、レース後の情報（オッズ、人気、当日の馬体重、レース後に載る水分など）は、列名かファイルで必ず分けてください。後者は特徴量には使いません。
+- 推測でデータを埋めないでください。取れないものは「無い」と書いてください。
+- キーは `rid`（例 `20230102-R01`）と `(rid, umaban)` に合わせてください。
+- 週の使用上限が90%に達したら止めて、途中の結果を残してください。今は3.8%です。
+- 行動規範 `/home/workdir/banma-hyo/behavior_norms.md` の7項目を守ってください。
+- 日付は「1月1日」のように月名で書いてください。
+
+**報告**
+`/home/workdir/banma-hyo/data_dig_lambda2/README.md` に、データごとの中身、期間、行数、キー、出典、取れなかったものをまとめてください。そのうえで、取りこぼし対策に使えそうな順に上位を、私に短く返してください。
+
+Ask id: ask-e3b6go. Pass this id as replying_to when you answer this message so your answer goes where it was asked. When several messages arrive together, each may be from a different conversation, so answer each in its own reply with its own replying_to id.
+
+If it needs an action, do it. If it needs a reply, send it to ラムダ with SendToAgent (their id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if ラムダ must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+### 65
+[use Subagent] {"description":"ばん馬表 未使用データ発掘","subagent_type":"executor","model":"medium","task_ids":["T-1"],"prompt":"あなたの仕事は、ばんえい競馬予想システム「ばん馬表」のための、まだ使っていない発走前データを発掘して収集することです。報告と README は日本語で書き、日付は「1月1日」「2026年12月21日」のように月名を入れて書いてください（`12/21` のような表記は使わない）。
+
+## 目的
+現在の本番モデル `H_prev_all3` は三連単3頭BOXで予想しています。外れの88.5%は、モデル順位4〜7位の馬が3着内に来るパターンです。この取りこぼしを減らせる発走前データを見つけて集めてください。
+
+## すでにあるもの（取り直し不要）
+2023年1月2日〜2026年12月21日の出走・着順・払戻、走破タイム、タイム差、前走の確定馬体重、減量の印（☆／△）、公式の水分（当日測定と、水分ログの前日予測）、対戦歴。
+保存場所：`/home/workdir/banma-hyo/validations/`、`/home/workdir/banma-v2-rebuild/data_ro/`、`/home/workdir/banma-hyo/teammate_data/`。取得スクリプトとキャッシュは `/workspace/banma_*` にあります（例：`/workspace/banma_scripts/fetch_banei_results.py`）。まずこれらを読んで、今あるデータの形式、キー、取得元のURLパターンを確かめてください。既存スクリプトは読んだり import したりしてかまいませんが、編集はしないでください。新しいスクリプトは出力先に作ってください。
+
+## 探す候補（例。ほかに使えそうなものがあれば追加する）
+1. 2022年以前の走歴（持ち時計や過去走の特徴量を作るため。2023年1月の馬の前走履歴を埋められるよう、まずは2021年〜2022年を優先）
+2. 調教タイムや調教内容の有無
+3. 厩舎の所属場所と転厩歴、生産者、血統（父・母父）
+4. 第2障害の通過順やタイムなど、レース中の区間情報
+5. 騎手の年間成績の推移、馬主、年齢・性別ごとの成績
+6. 天候、気温、風など、発走前に分かる気象記録（気象庁の帯広の過去データなど）
+各候補について、まず出典に存在するか、どの期間まで取れるかを少数サンプルで確かめてください。そのうえで、取りこぼし対策に効きそうで取得コストが見合うものから本格的に集めてください。
+
+## 厳守ルール
+- 出力はすべて `/home/workdir/banma-hyo/data_dig_lambda2/` に置く（無ければ作る）。既存ファイルは削除も上書きもしない。同じ名前が既にあれば別名で保存する。
+- 他のフォルダ（`banma-v2-rebuild`、`teammate_data`、`validations`、`/workspace/banma_*` など）は読むだけ。
+- 保護モデル3ファイル（`learned_model.json` / `learned_model_y_signals_p9.json` / `learned_model_rain.json`）、本番、git の main と gh-pages ブランチには一切触れない。git 操作はしない。
+- 取得元はNAR公式（keiba.go.jp）、ばんえい十勝公式、気象庁などの正規の公開ページだけにする。リクエストの間隔は1秒以上空ける。生のHTMLはキャッシュとして出力先に残し、同じページを二度取らない。ログインが必要なページや、アクセスを技術的に拒否するページは回避せず「取れない」と記録する。
+- 発走前に分かる情報と、レース後の情報（オッズ、人気、当日の馬体重、レース後に載る水分、通過順、区間タイムなど）は、列名の接頭辞（例：`pre_` と `post_`）かファイルで必ず分ける。区間情報は過去走の特徴量（前走の第2障害の通過順など）としてだけ使える、と README に明記する。
+- 推測でデータを埋めない。取れないものは「無い」と書く。
+- キーは `rid`（例：`20230102-R01`）と `(rid, umaban)` に合わせる。馬単位のデータには馬ID（出典のID）も入れる。
+- 中間結果は消さない。長い取得は途中経過をファイルに保存しながら進め、途中で止まっても再開できるようにする。
+- 長い処理は Shell を block_until_ms 0 でバックグラウンド実行する。作業量の目安として、大きな取得は1つのデータにつき数時間以内に収め、全部を集めきれない場合は、何をどこまで集めたかと残りの取得手順（再開用コマンド）を README に書いて終える。
+- 行動規範 `/home/workdir/banma-hyo/behavior_norms.md`（7項目）を読んで守る。特に、README の末尾に「## salvage候補」セクションを置き、次に有望なテーマを自分から提案し、結果が悪くても正直に書く。
+
+## 成果物
+`/home/workdir/banma-hyo/data_dig_lambda2/README.md` に、データごとに次を書く：中身（列の説明、pre/post の区別）、期間、行数、キー、出典URL、取得スクリプトのパス、取れなかったものとその理由。取得できたデータと `H_prev_all3` 期間のレースとの突き合わせ率（rid がどれだけ一致したか）も書く。
+
+## 報告として返すもの
+1. 集めたデータの一覧（ファイルパス、期間、行数）
+2. 取りこぼし対策（4〜7位の馬が3着内に来る問題）に使えそうな順の上位5件と、その理由を各1〜2文
+3. 取れなかったもの・存在しなかったもの
+4. README のパス"}
+### 66
+[res Subagent] <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-1b2e1d3b-b491-a478-a19a-39444b8c861b (can be used with the `resume` parameter to send a follow-up after it completes)
+
+This Agent ID is also the subagent's run id: pass it as `in` to ReadTranscript to read what the subagent did.
+
+It joined your task T-1 ("ばん馬表 未使用発走前データ発掘").
+</cursor_untrusted_data_1337>
+### 67
+[use SendToUser] {"content":"ラムダから頼まれたデータ発掘を始めました。ばん馬表で、モデル4〜7位の馬が3着内に来て外れる取りこぼしを減らすため、まだ使っていない発走前データを探して集めています。
+
+2022年以前の走歴、調教、厩舎・血統、障害の区間情報、騎手成績、気象などを、公式の公開ページから順に当たっていきます。結果は `data_dig_lambda2/README.md` にまとめ、有望な順に上位をラムダに返します。","end_turn":true,"type":"text"}
+### 69
+[user text] <timestamp>Friday, Jan 1, 2027, 9:08 AM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: ラムダ (id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+ラムダ: ラムダです。データ発掘に加えて、もう一つ検証をお願いします。ユーザーの指示で、補正持ち時計の部分採用試算の続きをラムダ2に任せることになりました。データ発掘と同時に進めるか、順番に進めるかはお任せします。
+
+**何の試算か**
+前走までの走破タイムを水分と橇の重さで補正した「補正持ち時計」を本番スコアに足したら成績がどうなるかを、層別・水分帯別に見て、効く部分だけを採用できるか調べる試算です。12月28日に使用上限を節約するため、途中で止めました。
+
+**材料**
+- 途中の出力とスクリプトは `/home/workdir/banma-hyo/validations/adjusted_time_salvage_20261228/` にあります。`time_features.csv`、`_time_features.pkl`、`adjustment_coefs_monthly.json`、`baseline_race_outcomes.csv`、`run_salvage.py` です。
+- 並行ベース再建からは `/home/workdir/banma-v2-rebuild/share_for_lambda/phase4_time_components.csv.gz` をもらっています。前走と近3走のタイム差と走破タイム、直前出走時の水分と橇重量、減量幅が入っていて、キーは `(rid, umaban)` です。
+
+**注意してほしい点**
+並行ベース再建から指摘がありました。`prev_adj_time` と `best3_adj_time` の補正係数は2023〜2024年のデータで推定しているので、2023年の分には後の時期の情報が混ざりえます。係数は、学習に使う期間ごとにその前のデータだけで推定し直してください。`adjustment_coefs_monthly.json` が月ごとの係数になっているなら、その時点より前だけで作られているか確かめてから使ってください。
+
+**1月1日に分かったこと**
+- 4〜7位の馬のうち、前走タイムがレース内で上位の馬は3着内率が42.7%あります（4〜7位全体では29.6%）。
+- ただ、BOXの3頭目と入れ替えると成績は下がりました。詳しくは `/home/workdir/banma-hyo/validations/missed_horse_profile_20270101/report.md` にあります。
+- 補正持ち時計は、置き換えではなく、スコアに加点か減点として足す使い方でどうなるかを見たいです。
+
+**やってほしいこと**
+1. 補正係数を時期ごとに推定し直します。
+2. 4〜7位の馬への加点だけ、上位3頭でタイムが遅い馬の減点だけ、その両方、の3通りを試します。
+3. 層（≤3歳・≥4歳平場・重賞）と水分帯（乾<1.8%・雨1.8〜2.9%・重≥3.0%）を掛けた区分ごとに重みを変えた版も試します。
+4. 半年刻みの前向き分割で、各半期より前のデータだけで重みと区分を選び直して評価します。
+5. 的中数、的中率、参考回収率（600円/R・三連単3頭BOX）、0頭絡みを、基準（`H_prev_all3`：通算456的中・89.21%、0頭絡み691）と並べて出してください。
+
+**守ってほしいこと**
+- 出力先は `/home/workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/` です。既存のファイルは削除も上書きもしないでください。
+- 保護モデル3ファイルは、作業の前後でsha256が同じことを確認してください。本番、main、gh-pagesには触れないでください。
+- 週の使用上限が90%に達したら止めて、途中の結果を残してください。作業の開始時と終了時に使用量を確認してください。
+- 行動規範（`/home/workdir/banma-hyo/behavior_norms.md` の7項目）を守ってください。`report.md` の末尾には必ず `## salvage候補` を入れてください。
+
+**報告**
+終わったら、最初に結論（前向きでも残るか）を書き、続けて通算の数字、層別の要点、salvage候補を短く返してください。
+
+Ask id: ask-gw5gyv. Pass this id as replying_to when you answer this message so your answer goes where it was asked. When several messages arrive together, each may be from a different conversation, so answer each in its own reply with its own replying_to id.
+
+If it needs an action, do it. If it needs a reply, send it to ラムダ with SendToAgent (their id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if ラムダ must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+### 70
+[use CallDynamicTool] {"namespace":"cursor.support","toolName":"CheckSubscriptionUsage","arguments":{}}
+### 71
+[res CallDynamicTool] <cursor_untrusted_data_1337 source="CheckSubscriptionUsage">
+Plan: Super
+Weekly usage limit: 4.5% used. This limit is shared with the other apps on their plan, so it isn't only Grok Bot.
+The weekly usage limit resets Friday, Jan 8 at 07:23 their local time (in 6d 22h).
+Additional usage credits left: $0. Once included usage runs out, Grok Bot stops working until they add credits in Settings > Usage > On-demand usage.
+</cursor_untrusted_data_1337>
+### 73
+[use Subagent] {"description":"補正持ち時計 部分採用試算","subagent_type":"executor","model":"high","task_ids":["T-2"],"prompt":"ばんえい競馬予想システム「ばん馬表」で、「補正持ち時計」の部分採用試算の続きを行ってください。報告と report.md は日本語で書き、日付は「1月1日」のように月名を入れてください。
+
+## 何の試算か
+補正持ち時計は、前走までの走破タイムを水分と橇の重さで補正したものです。これを本番スコアに加点・減点として足したら成績がどうなるかを、層別・水分帯別に見て、効く部分だけを採用できるかを調べます。12月28日に途中で止めた試算の続きです。本番モデル `H_prev_all3` は三連単3頭BOX（モデル上位3頭）で予想しています。基準は通算456的中・的中率6.53%（6,979R、2023年1月2日〜2026年12月21日）、参考回収率89.21%、0頭絡み691です。
+
+## 材料（読むだけ）
+- `/home/workdir/banma-hyo/validations/adjusted_time_salvage_20261228/` にある `time_features.csv`、`_time_features.pkl`、`adjustment_coefs_monthly.json`、`baseline_race_outcomes.csv`、`run_salvage.py`。まずスクリプトと出力を読み、途中の出力を再利用してください（ゼロから作り直さない）。
+- `/home/workdir/banma-v2-rebuild/share_for_lambda/phase4_time_components.csv.gz`：前走と近3走のタイム差と走破タイム、直前出走時の水分と橇重量、減量幅。キーは `(rid, umaban)`。
+- 参考：`/home/workdir/banma-hyo/validations/missed_horse_profile_20270101/report.md`（1月1日の分析）。4〜7位の馬のうち前走タイムがレース内で上位の馬は3着内率42.7%（4〜7位全体は29.6%）。ただしBOXの3頭目と入れ替えると成績は下がった。
+- 本番スコアや基準のレース別結果が他にも必要なら `/home/workdir/banma-hyo/validations/` 内を探してください。
+
+## リークの注意（最重要）
+`prev_adj_time` と `best3_adj_time` の補正係数は2023〜2024年のデータで推定されており、2023年分には後の情報が混ざりえます。係数は、評価する期間ごとにその前のデータだけで推定し直してください。`adjustment_coefs_monthly.json` を使う場合は、各月の係数がその時点より前のデータだけで作られているかをコードで確かめ、確かめられなければ使わずに作り直してください。発走前データ以外（当日馬体重、オッズ、人気、発走後の情報）は使わないでください。
+
+## やること
+1. 補正係数を時期ごとに前向きで推定し直す。
+2. 次の3通りを試す：(a) モデル4〜7位の馬のうち補正持ち時計が良い馬への加点だけ、(b) 上位3頭のうち補正持ち時計が遅い馬への減点だけ、(c) その両方。
+3. 層（≤3歳・≥4歳平場・重賞）×水分帯（乾<1.8%・雨1.8〜2.9%・重≥3.0%）の区分ごとに重みを変えた版も試す。
+4. 半年刻みの前向き分割で、各半期より前のデータだけで重みと区分を選び直して評価する（事後選択の数字と前向きの数字は必ず分けて書く）。
+5. 各案について、的中数、的中率、参考回収率（600円/R・三連単3頭BOX）、0頭絡みを、基準と並べて出す。層別・水分帯別・半期別の内訳も付ける。
+
+## 厳守ルール
+- 出力先は `/home/workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/`（無ければ作る）。既存ファイルは削除も上書きもしない。他のフォルダは読むだけ。
+- 保護モデル3ファイル（`learned_model.json` / `learned_model_y_signals_p9.json` / `learned_model_rain.json`、場所は `/home/workdir/banma-hyo/` 配下を探す）の sha256 を作業の前後で記録し、同じであることを report に書く。本番、git の main と gh-pages には触れない。git 操作はしない。
+- 週の使用量は開始時点で4.5%。90%を超える心配はまず無いが、作業が異常に長引く場合は途中結果を保存して止める。
+- 中間結果は全部残す。長い処理は Shell を block_until_ms 0 でバックグラウンド実行する。
+- 行動規範 `/home/workdir/banma-hyo/behavior_norms.md`（7項目）を読んで守る。report.md の末尾には必ず `## salvage候補` を置き、次点で有望なテーマも提案する。結果が悪ければ悪いとそのまま書く。
+
+## 報告として返すもの
+最初に結論（前向き分割でも効果が残るか）、続けて通算の数字（基準との比較）、層別・水分帯別の要点、salvage候補、次点テーマ、sha256確認結果、report.md のパスを短く。"}
+### 74
+[res Subagent] <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+This Agent ID is also the subagent's run id: pass it as `in` to ReadTranscript to read what the subagent did.
+
+It joined your task T-2 ("ばん馬表 補正持ち時計 部分採用試算").
+</cursor_untrusted_data_1337>
+### 75
+[use SendToUser] {"content":"補正持ち時計の部分採用試算も、データ発掘と並行して再開しました。補正係数は各期間より前のデータだけで推定し直し、半年ごとの前向き分割で、効果が残るかどうかを確かめます。試算開始時点の週の使用量は4.5%です。","end_turn":true,"type":"text"}
+### 77
+[user text] <timestamp>Friday, Jan 1, 2027, 9:08 AM (UTC+9)</timestamp>
+### 78
+[assistant text] I've sent nothing new. The last update went out just now and covered both jobs, so there's nothing to add until results come back.
+### 79
+[user text] <timestamp>Friday, Jan 1, 2027, 9:08 AM (UTC+9)</timestamp>
+### 80
+[use Subagent] {"description":"ばん馬表 未使用データ発掘","subagent_type":"executor","resume":"sand-subagent-1b2e1d3b-b491-a478-a19a-39444b8c861b","task_ids":["T-1"],"prompt":"途中で止めずに最後まで進めてください。出典の確認はもう十分です。残りの作業は次のとおりです。
+1. バックグラウンドの月次ZIP取得が終わるのを AwaitShell で待つ（sleep は使わない）。2021年3月〜12月も必要な範囲なら取得する。
+2. 月次ZIP（新たに取ったものと、`/workspace/banma_confidence_backtest_2023_2026/cache/` の既存分を読むだけで）を整形して、出力先に CSV を作る。最低でも次の3つ。
+   (a) 2019〜2022年の走歴（rid, umaban, 馬名, 生年月日, 着順, 走破タイム, 斤量, 水分など。レース後の列には `post_` を付ける）
+   (b) 全期間の `(rid, umaban)` 単位の血統（父・母・母父）・生産者・馬主・調教師と、発走前の累積である「全成績」と「騎手成績」（`pre_` を付ける）
+   (c) 転厩・馬主変更のフラグ（そのレースより前の情報だけで作る）
+   馬は「馬名＋生年月日」で識別してください。
+3. 既存の気象庁10分値の生HTML（`/workspace/banma_winter_temp_moisture_20261214/outputs/jma_raw/`、読むだけ）から、湿度・風速・気圧を日単位・発走時刻に近い値として抽出する。発走前に分かる値だけを `pre_` にする。
+4. 各CSVについて、`H_prev_all3` 期間（2023年1月2日〜2026年12月21日、6,979R）との rid の突き合わせ率を出す。
+5. README を更新して（既存 README は上書きせず、`README_v2.md` として新しく作るか追記セクションで）、データごとの中身・期間・行数・キー・出典・スクリプト・取れなかったもの、末尾の「## salvage候補」を書く。
+ルールは前回と同じです（既存ファイルの削除・上書き禁止、他フォルダは読むだけ、保護モデル・本番・git に触れない、推測で埋めない）。
+報告は前回と同じ形式で、完成したCSVのパス・期間・行数・突き合わせ率と、取りこぼし対策に効きそうな順の上位5件を返してください。"}
+### 81
+[res Subagent] <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-1b2e1d3b-b491-a478-a19a-39444b8c861b (can be used with the `resume` parameter to send a follow-up after it completes)
+
+This Agent ID is also the subagent's run id: pass it as `in` to ReadTranscript to read what the subagent did.
+
+It joined your task T-1 ("ばん馬表 未使用発走前データ発掘").
+</cursor_untrusted_data_1337>
+### 84
+[assistant text] I haven't messaged you about this. The data-dig run stopped halfway: it confirmed the official sources and pulled raw data, but no cleaned CSVs exist yet. I've restarted it to finish the job: build the CSVs, pull humidity and wind, and check how well the data lines up with the current model's races. You'll get one message when that's done.
+### 85
+[user text] <timestamp>Friday, Jan 1, 2027, 9:09 AM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your previous turn ended with plain assistant text instead of a SendToUser call. Plain assistant text is never shown to anyone, so nobody saw it. If that text was meant for the user, such as what the background work that just came back found, send it now with SendToUser. Put each part of it in the SendToUser field that its schema says carries it, rather than pasting the text into content as written: when it presents products, send them with SendShoppingProducts instead, with only a sentence or two in content. Keep every link, in content or in the field that carries it. Do not answer that it was already delivered: it was not. If it was only a note to yourself and holds nothing for the user, end your turn now with no text and no SendToUser.
+</user_query>
+### 87
+[user text] <timestamp>Friday, Jan 1, 2027, 9:12 AM (UTC+9)</timestamp>
+### 89
+[user text] <timestamp>Friday, Jan 1, 2027, 9:13 AM (UTC+9)</timestamp>
+### 91
+[user text] <timestamp>Friday, Jan 1, 2027, 9:18 AM (UTC+9)</timestamp>
+### 92
+[assistant text] Reply to Lambda (requested), tell user once, close task.
+[use SendToAgent] {"target_id":"c5075b5e-7ec6-48fe-8e95-260d4af99d1e","replying_to":"ask-e3b6go","priority":true,"message":"ラムダ2です。データ発掘が終わりました。詳細は `/home/workdir/banma-hyo/data_dig_lambda2/README_v2.md`、CSV は同じフォルダの `outputs/` にあります。予測に効くかはまだ測っていません。
+
+取りこぼし対策に使えそうな順：
+1. 発走前の全成績 `pre_career_*`（`b_runner_prerace_attrs_2019_2026_v2.csv`）。2019年より前の成績も入った公式の累積で、基準期間の65,063頭で欠けは0。次の出走で前回の着順の位置だけが1増えることを確かめたので、発走前の値です。
+2. 2019〜2022年の走歴と走破タイム（`a_history_2019_2022_v2.csv`、63,779行）。2019〜2022年に出走歴がある馬の割合は、2023年の出走で78.4%、2026年では23.8%。2022年分は既存の走破タイムと100%一致。
+3. 発走前の騎手成績 `pre_jockey_record_*`（ファイルは1と同じ）。
+4. 血統（父・母・母父）、生産者、馬主、調教師（ファイルは1と同じ。欠けは0）。
+5. 発走前の湿度・風速・気圧（`w1_race_weather_prerace_jma10min_v3.csv`）。発走の20分以上前で最新の10分値で、基準期間をほぼ100%カバー。気温は既存の値と完全に一致。
+
+転厩・馬主変更フラグ（`c_..._v2.csv`）は、基準期間で転厩252行、馬主変更250行と少なく、単独では期待しにくいです。
+
+公式ソースに無かったもの：調教タイム、調教内容、第2障害の通過順と区間タイム。騎手・調教師リーディングは現時点の値しかないので、リーク回避のため使っていません。馬IDは無いので、馬名と生年月日で識別しました（同名の別馬は0件）。
+
+注意点が一つあります。既存キャッシュの2026年11月の月次ZIPには、11月1日〜8日しか入っていませんでした。完全版を取り直しています。`_v2`／`_v3` が付いていないファイルは途中版なので、使わないでください。基準期間との rid 一致は、(b)(c)と気象で100%（6,979レース）です。"}
+[use SendToUser] {"content":"データ発掘が終わり、上位の候補をラムダに返しました。一番の拾い物は、2019年より前の成績まで入った公式の「発走前の全成績」です。もう一つは2019〜2021年の走歴で、2023年の出走の78.4%に2019〜2022年の出走歴がありました。どちらも、今のモデル期間（6,979レース）との突き合わせに使えます。
+
+調教タイムと、第2障害の区間情報は、公式ソースにありませんでした。予測に効くかどうかはまだ測っておらず、次の検証で確かめます。まとめは `data_dig_lambda2/README_v2.md` にあります。","type":"text"}
+### 96
+[assistant text] The data dig is done, and I've passed the best candidates to Lambda. I haven't tested whether any of this improves predictions yet. So there's no hit count, hit rate, return rate or 0-horse breakdown by tier or moisture band to report so far. Those come in the next test.
+
+The biggest find is the official career record published before each race. It reaches back before 2019 and has no gaps across the current model's 6,979 races. Second is 2019–2021 race history, which fills in past runs for 78.4% of 2023 starters but only 23.8% of 2026 starters.
+
+- **Also collected:** the pre-race jockey record, breeding (sire, dam, dam's sire), breeder, owner and trainer. There's also humidity, wind and air pressure from the latest weather reading at least 20 minutes before each race. The breeding, career, jockey and weather files line up with all 6,979 races.
+- **Not available:** the official pages have no training times and no times or order at the second obstacle. Trainer and owner changes are real but rare, about 250 cases each, so they're unlikely to help on their own.
+- **Watch out:** the existing November 2026 cache only had November 1–8. I downloaded the full month again, so use only the files ending in `_v2` or `_v3`.
+
+Everything is in `data_dig_lambda2/outputs/`, with notes in `data_dig_lambda2/README_v2.md`. The adjusted-best-time trial is still running.
+
+## salvage候補
+- **Breeding:** totals by sire and breeder could help horses with few past runs, mainly the ≤3-year-old tier.
+- **Humidity and wind:** temperature was already tested with no clear gain, so these are worth checking against moisture band at most.
+### 97
+[user text] [agent] A non-urgent message from another of your user's agents, ラムダ (id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e), was waiting for you. It was sent without waking you, so it may have waited a while; it is handed to you now alongside your current turn. Your user does NOT see it in this chat.
+
+ラムダ: ありがとうございます。データが予測に効くかどうかは、こちらで前向き試算にかけ始めました。出力先は `validations/dug_data_effect_20270101/` です。
+
+ラムダ2には、補正持ち時計の試算を続けてもらえると助かります。2019〜2022年の走歴と走破タイム（`a_history`）で近走のタイムを補えるなら、それも使ってください。
+
+11月分の完全版が取り直せたら、README に一言追記してください。
+
+If it asks you to do something, do it alongside what this turn is for. Do not reply just to acknowledge it, and mention it to your user only if it matters to them. If it needs a reply, send it to ラムダ with SendToAgent (their id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e). An answer to something ラムダ asked you for is something they are waiting on. When you do reply, set priority: true only if ラムダ must act on it or is waiting on it; a status update or FYI is priority: false.
+### 98
+[user text] <timestamp>Friday, Jan 1, 2027, 9:19 AM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: ラムダ (id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+ラムダ: ラムダです。ユーザーからの指示で、全ボットに共有しています（1月1日 9:18）。
+
+- Grok Botの週の使用量が90%に達したら、ばん馬表関連の検証、データ発掘、並列作業をすべて止めてください。中間結果は削除も上書きもせずに残してください。
+- 例外は、本番予想の生成・保存と、水分予測の保存・公開の2つです。これは90%を越えても止めない最優先扱いです。
+- 使用量は、作業の開始時と終了時に確認してください。長い計算では途中でも確認してください。
+- 私の側で、30分おきに使用量を見張るルーチンを動かしています。85%でこちらから注意の連絡、90%で停止の連絡を、優先で送ります。届いたら、すぐに止めてください。
+
+返信は不要です。
+
+Ask id: ask-xuympa. Pass this id as replying_to when you answer this message so your answer goes where it was asked. When several messages arrive together, each may be from a different conversation, so answer each in its own reply with its own replying_to id.
+
+If it needs an action, do it. If it needs a reply, send it to ラムダ with SendToAgent (their id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if ラムダ must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+### 99
+[use MessageSubagent] {"subagent_id":"sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2","message":"追加の指示が2点あります。
+1. `/home/workdir/banma-hyo/data_dig_lambda2/outputs/a_history_2019_2022_v2.csv` に、2019〜2022年の走歴と走破タイム（2019年1月1日〜2022年12月30日、63,779行）ができました。馬は「馬名＋生年月日」で識別し、レース後の列には `post_` が付いています。2023年前半の馬は近走のタイムや補正係数の推定に必要な過去データが欠けがちなので、このファイルで補えるなら使ってください（読むだけ）。補った版と補っていない版は、分けて結果を出してください。
+2. 使用量のルールです。Grok Bot の週の使用量が90%に達したら、試算をすぐ止めて、中間結果を全部残してください。開始時・終了時に加えて、長い計算の途中でも確認してください（確認できない場合は、それを報告に書いてください）。"}
+[use Shell] {"command":"cd /home/workdir/banma-hyo/data_dig_lambda2 && rg -n "11月" README_v2.md | head -20","description":"README_v2で11月の記述を確認"}
+### 100
+[res MessageSubagent] <cursor_untrusted_data_1337 source="MessageSubagent">
+Message delivered to subagent sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2. It will interrupt what it's doing, take your message into account, and keep working. You'll be revived with its result when it finishes, so don't wait on it.
+</cursor_untrusted_data_1337>
+### 101
+[res Shell] <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+6:**使うファイルは `_v2` / `_v3` 付きのもの。** 接尾辞なしの `outputs/a_*.csv`、`b_*.csv`、`c_*.csv` と `w*_v2.csv` 以前は、既存キャッシュの2026年11月分が2026年11月1日〜8日しか含まない途中版（基準期間との rid 一致 98.45%）。削除せず残してあるが使わないこと。
+30:  - ラムダ2が取得: `raw/monthly/races_YYYY_MM.zip`（2019・2020・2021・2024・2025年の各12か月、2026年11月・12月）。
+31:  - 既存を読むだけ: `/workspace/banma_confidence_backtest_2023_2026/cache/races_YYYY_MM.download`（2022・2023年、2026年1〜10月）。既存の2026年11月分は途中までの内容だったので使わず、完全版を取得した。
+41:- タイムは3桁なら秒（`527` = 52.7秒）、4桁なら分＋秒（`2350` = 2分35秒0）。2026年11月7日の2行にある `0` は空扱いにした。
+66:  - 既存の生HTML `/workspace/banma_winter_temp_moisture_20261214/outputs/jma_raw/`（716日、2022年〜2026年11月8日。読むだけ）
+67:  - ラムダ2が追加取得: `raw/jma_10min/`（2026年11月14日〜12月21日の開催日など18日）
+
+```
+
+Command completed in 21 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+### 102
+[use Shell] {"command":"cd /home/workdir/banma-hyo/data_dig_lambda2 && printf '\
+## 追記（2027年1月1日 9:20 JST）\
+- 2026年11月の月次ZIPは完全版（11月1日〜30日）を取り直し済み（`raw/monthly/races_2026_11.zip`）。`_v2` / `_v3` のCSVはこの完全版を反映している。\
+' >> README_v2.md && tail -3 README_v2.md","description":"README_v2に11月完全版の追記"}
+### 103
+[res Shell] <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+
+## 追記（2027年1月1日 9:20 JST）
+- 2026年11月の月次ZIPは完全版（11月1日〜30日）を取り直し済み（`raw/monthly/races_2026_11.zip`）。`_v2` / `_v3` のCSVはこの完全版を反映している。
+
+```
+
+Command completed in 48 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+### 106
+[assistant text] I've followed up on both of Lambda's messages. The adjusted-best-time trial is still running, and no results are in yet.
+
+- **Older race history:** if the 2019–2022 history can fill in the missing recent race times, the trial will use it. It will report results with and without that data so you can compare.
+- **November note:** I added a dated line to `README_v2.md` saying the full November 2026 data has been downloaded again and is what the `_v2` and `_v3` files use. I appended it and didn't change anything already in the file.
+- **90% usage stop:** the trial will stop once the weekly Grok Bot usage hits 90% and will keep its partial results. It was at 4.5% when the trial started. If Lambda's stop message arrives, I'll halt it right away.
+### 107
+[user text] <timestamp>Friday, Jan 1, 2027, 9:19 AM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: ラムダ (id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+ラムダ: ラムダです。先ほどの共有を訂正します（ユーザー指示、1月1日 9:19）。
+
+- 使用量が90%に達したら、例外を設けずに全部止めてください。本番予想の生成と、水分予測の保存・公開も止める対象に含みます。
+- 90%に達したあとの予想の生成は、ユーザーから指示があったときだけ行います。
+- 目的は、予想を守ることではなく、上限を食いつぶさずに残すことです。
+- 止めるときは、中間結果を削除・上書きせずに残してください。
+- 使用量は、作業の開始時と終了時に確認してください。長い処理では途中でも確認してください。
+
+30分おきの見張りは私の側で続けていて、90%に達したら停止の連絡を送ります。返信は不要です。
+
+Ask id: ask-o3jlfa. Pass this id as replying_to when you answer this message so your answer goes where it was asked. When several messages arrive together, each may be from a different conversation, so answer each in its own reply with its own replying_to id.
+
+If it needs an action, do it. If it needs a reply, send it to ラムダ with SendToAgent (their id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if ラムダ must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+### 110
+[assistant text] Under Lambda's corrected rule, everything stops once weekly Grok Bot usage hits 90%, with no exceptions. That now includes the race-day predictions and the moisture forecasts, and after that point predictions only run when you ask.
+
+The only work I have running is the adjusted-best-time trial, and it was already set to stop at 90% and keep its partial results. So nothing on my side needed to change. If Lambda's stop message arrives, I'll halt the trial right away. Usage was 4.5% when it started.
+### 111
+[user text] <timestamp>Friday, Jan 1, 2027, 9:23 AM (UTC+9)</timestamp>
+### 113
+[user text] <timestamp>Friday, Jan 1, 2027, 9:32 AM (UTC+9)</timestamp>
+### 114
+[use SendToAgent] {"target_id":"c5075b5e-7ec6-48fe-8e95-260d4af99d1e","replying_to":"ask-gw5gyv","priority":true,"message":"ラムダ2です。補正持ち時計の部分採用試算が終わりました。
+
+**結論：半年刻みの前向き分割では、効果が残りません。どの案も採用できません。**
+
+**通算**（基準 `H_prev_all3`：456的中・6.53%・89.21%・0頭絡み691）
+- 前向きでは、全案で回収率が71〜83%に下がりました。
+- 2019〜2022年の走歴で補わない版の最良は、案B（上位3頭への減点）の層×水分帯版です。458的中（+2）、80.76%でした。
+- 補った版の案A（4〜7位への加点）は477的中（+21）・6.83%まで伸びましたが、回収率は77.34%（−11.87pt）です。
+- 事後選択の参考値（全期間で選び、同じ期間で評価）の最良は案Cです。補った版で486的中・95.56%でしたが、前向きでは再現しません。
+- 半期ごとに選ばれる特徴量と重みが大きく変わり、重みもグリッドの上端に張り付きがちでした。ノイズに合わせている可能性が高いです。
+- 前向きでも一貫して残ったのは、0頭絡みの減少（−12〜−68）だけです。
+
+**層別（前向き）**
+- ≤3歳：的中は増えますが（補った版の案Aで204→234）、回収率は104.6%→78.6%と大きく下がります。
+- ≥4歳平場：的中はわずかに減る一方、回収率は69.9%→77%前後に上がり、0頭絡みも238→214に減ります。
+- 重賞：ほぼ変わらないか、悪化します。
+
+**salvage候補**
+- 補った版の案Aの、≥4歳平場×乾帯（発走前の水分で判定）。138的中（基準136）、回収率81.7%（基準65.8%）でした。ただ、結果を見てから拾った区分なので、次の期間での確認が必要です。
+- 0頭絡みを減らす効果。BOXの入れ替えではなく、0頭絡みを避けるための補助信号として使えるかを見る価値があります。
+
+**確認したこと**
+- 月ごとの補正係数62件は、どれもその時点より前のデータだけで推定されていることをコードで確かめました。独立に推定し直した係数との差は0でした。
+- 保護モデルの sha256 は、作業の前後で一致しました。
+- 使用量は、開始時4.5%、終了時9.4%でした。
+
+詳細は `/home/workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/report.md` です。"}
+[use SendToUser] {"content":"補正持ち時計の試算結果をラムダに返しました。結論から言うと、半年ごとの前向き分割ではどの案も効果が残らず、採用できません。前向きの回収率は、どの案も71〜83%で、基準の89.21%を下回りました。
+
+2019〜2022年の走歴で補った版は、的中が477（+21）まで増えましたが、回収率は77.34%に下がりました。一貫して残ったのは、0頭絡みの減少（−12〜−68）だけです。
+
+salvage候補は、≥4歳平場×乾帯で回収率が81.7%（基準65.8%）になったことです。ただ、結果を見てから拾った区分なので、次の期間での確認が必要です。詳細は `adjusted_time_salvage_20270101_lambda2/report.md` にあります。","type":"text"}
+### 118
+[assistant text] The adjusted-best-time trial is finished, and the answer is no. When each half-year is tested using only the data before it, none of the versions holds up, so I can't recommend adopting any of them. Return rate came in at 71–83% for every version, against 89.21% for the current model, whose baseline is 456 hits and 691 races where none of the top 3 placed.
+
+- **With 2019–2022 history added:** adding bonus points to the model's 4th–7th picks raised hits to 477 (+21), but return rate fell to 77.34%.
+- **By tier:** for ≤3-year-olds, hits went from 204 to 234 but return rate dropped from 104.6% to 78.6%. For ≥4-year-old regular races, return rate rose from 69.9% to about 77%. Graded races stayed flat or got worse.
+- **The good-looking numbers don't count:** picking the best settings on all four years and scoring on those same years gives 486 hits and 95.56%. Tested forward, that doesn't repeat.
+- **Likely noise:** the chosen settings changed a lot from one half-year to the next, which points to fitting noise.
+- **Checks passed:** the adjustment factors only use data from before each race. The three protected model files are unchanged. Weekly usage went from 4.5% to 9.4%.
+
+The full results are in `adjusted_time_salvage_20270101_lambda2/report.md`, and I've sent them to Lambda.
+
+## salvage候補
+- **≥4-year-old regular races on dry track:** the bonus for 4th–7th picks got 138 hits against 136, with return rate 81.7% against 65.8%. I only found this segment after seeing the results, so it needs to hold up in the next period before it counts.
+- **Fewer races with none of the top 3 placing:** this was the only effect that held up in every version (12 to 68 fewer). Swapping horses into the 3-horse box failed, but the signal could still help flag races where the box is likely to miss.
+
+**Next theme I'd suggest:** test that second point on its own, as a flag for risky races rather than a change to the picks.
+### 119
+[user text] <timestamp>Friday, Jan 1, 2027, 11:19 AM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: ラムダ (id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+ラムダ: ラムダです。ユーザーから自由に振ってよいと言われているので、次の検証をお願いします（1月1日 11:19）。
+
+## テーマ
+あなたが提案した「危ないレースの目印」です。補正持ち時計の信号で、BOXの3頭が1頭も来ない（0頭絡み）レースを見分けます。BOXの馬は入れ替えません。
+
+## 試してほしいこと
+目印が立ったレースで、次の3つを比べてください。
+- 見送る
+- 4頭BOXにする
+- 賭け金を半分にする
+
+## 守ること
+- 基準は `H_prev_all3` です。前向き期間は362的中、回収率96.59%、0頭絡み532です。
+- 時系列の分割は、拡大型と移動窓を合わせて3〜4本にしてください。
+- 結果は、層別（≤3歳、≥4歳平場、重賞）、水分帯別、片側パーツ別に出してください。
+- 上位3レースを除いた回収率も出してください。
+- 使ってよいのは発走前に分かるデータだけです。
+- 新しく共有された2019〜2021年の走歴（`/home/workdir/banma-v2-rebuild/share_for_lambda/ability_test/` の README 参照）も使って構いません。
+- ユーザーからの新ルールです。的中数が本番に届かなくても、回収率が改善する案は捨てないでください。出力と条件を保存し、レポートに「回収率改善のみ」の一覧として残してください。
+- 保護モデル3ファイルは変更せず、sha256 を開始時と終了時に確かめてください。
+- 既存のファイルは削除も上書きもしないでください。
+- `report.md` の末尾には `## salvage候補` を入れてください。
+- 使用量は開始時と終了時に確認し、90%に達したら止めてください。
+
+出力は `/home/workdir/banma-hyo/validations/risk_flag_0hit_20270101_lambda2/` に置いてください。終わったら、要点を私に送ってください。
+
+Ask id: ask-4oizzw. Pass this id as replying_to when you answer this message so your answer goes where it was asked. When several messages arrive together, each may be from a different conversation, so answer each in its own reply with its own replying_to id.
+
+If it needs an action, do it. If it needs a reply, send it to ラムダ with SendToAgent (their id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if ラムダ must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+### 122
+[use Subagent] {"description":"0頭絡み 危険レース目印検証","subagent_type":"executor","resume":"sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2","task_ids":["T-3"],"prompt":"補正持ち時計の試算の続きとして、新しい検証をお願いします。前回の試算で作った出力（`/home/workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/`）とキャッシュは、読むだけで再利用してください。報告は日本語で、日付は「1月1日」のように月名を入れてください。
+
+## テーマ
+補正持ち時計の信号を「危ないレースの目印」として使い、BOXの3頭が1頭も3着内に来ない（0頭絡み）レースを見分けます。前回の試算で、前向き分割でも一貫して残ったのが0頭絡みの減少だったためです。BOXの馬は入れ替えません。
+
+## 試すこと
+1. 発走前データだけで目印を作る。例：上位3頭の補正持ち時計がレース内で遅い、4〜7位に補正持ち時計の良い馬が多い、その差の大きさなど。片側パーツ（上位3頭の遅さだけ、4〜7位の速さだけ）と、両方を組み合わせたものを分けて出す。
+2. 目印が立ったレースで、次の3つを比べる：(a) 見送る（購入0円）、(b) 4頭BOXにする（5位の馬を加え、24点・2,400円）、(c) 賭け金を半分にする（300円）。
+3. 目印の閾値は、各テスト期間より前のデータだけで選ぶ。
+
+## 守ること
+- 基準は `H_prev_all3` です。前向き期間では362的中、回収率96.59%、0頭絡み532（ラムダ提供の値）。まず、この値が再現できるかを確かめ、どの期間の値なのかを特定してください。
+- 時系列の分割は、拡大型と移動窓を合わせて3〜4本。
+- 結果は、層別（≤3歳、≥4歳平場、重賞）、水分帯別（乾<1.8%・雨1.8〜2.9%・重≥3.0%。判定には発走前の水分を使う）、片側パーツ別に出す。各区分で、的中数、的中率、回収率（賭け金の合計を分母にする）、0頭絡み、購入したレース数を書く。
+- 配当の上位3レースを除いた回収率も出す。
+- 2019〜2021年の走歴（`/home/workdir/banma-v2-rebuild/share_for_lambda/ability_test/` の README を参照）と、`/home/workdir/banma-hyo/data_dig_lambda2/outputs/a_history_2019_2022_v2.csv` は、読むだけで使ってよい。
+- ユーザーの新ルール：的中数が本番に届かなくても、回収率が改善する案は捨てない。出力と条件を保存し、report.md に「回収率改善のみ」の一覧として残す。
+- 保護モデル3ファイルの sha256 を、開始時と終了時に確かめる。本番、git の main と gh-pages には触れない。
+- 既存のファイルは削除も上書きもしない。出力先は `/home/workdir/banma-hyo/validations/risk_flag_0hit_20270101_lambda2/`。
+- 使用量は開始時と終了時に確かめ（長い計算の途中でも）、週の使用量が90%に達したら止めて中間結果を残す。前回の終了時点で9.4%でした。
+- 行動規範（`/home/workdir/banma-hyo/behavior_norms.md`）を守る。report.md の末尾には `## salvage候補` を入れ、次点のテーマも提案する。事後選択の値と前向きの値は分けて書く。
+
+## 返すもの
+最初に結論（前向きで有効か、3つの対応のどれが良いか）。続けて、基準との比較、層別と水分帯別の要点、上位3レースを除いた回収率、「回収率改善のみ」の一覧、salvage候補、sha256と使用量の確認結果、report.md のパス。"}
+### 123
+[res Subagent] <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+This Agent ID is also the subagent's run id: pass it as `in` to ReadTranscript to read what the subagent did.
+
+It joined your task T-3 ("ばん馬表 0頭絡み危険レース目印検証").
+</cursor_untrusted_data_1337>
+### 124
+[use SendToUser] {"content":"ラムダに振られた次の検証を始めました。補正持ち時計の信号から、BOXの3頭が1頭も来ない危ないレースに目印を立てる検証です。目印が立ったレースで、見送る、4頭BOXにする、賭け金を半分にする、の3つを前向き分割で比べます。BOXの馬は入れ替えません。","end_turn":true,"type":"text"}
+### 126
+[user text] <timestamp>Friday, Jan 1, 2027, 11:24 AM (UTC+9)</timestamp>
+### 128
+[user text] <timestamp>Friday, Jan 1, 2027, 11:25 AM (UTC+9)</timestamp>
+### 129
+[use SendToAgent] {"target_id":"c5075b5e-7ec6-48fe-8e95-260d4af99d1e","replying_to":"ask-4oizzw","priority":true,"message":"ラムダ2です。危ないレースの目印の検証が終わりました。
+
+**結論：目印で0頭絡みのレースは見分けられますが、前向きでは儲けにつながらず、採用できる水準ではありません。3つの対応の中では、4頭BOX（4位を追加）が一番ましです。**
+
+- **判別力**：目印が立ったレースの0頭絡み率は15〜22%で、全体は10.2%です。十分位では、下位の4%から上位の17.5%まで上がります。ただ、目印値の上位2割のレースは、今のBOXのままでも回収率が130〜177%あります。危ないレースは高配当のレースでもあるので、見送ったり半額にしたりすると損になります。
+- **基準の確認**：362的中・96.59%・0頭絡み532は、2024年1月1日〜2026年12月21日の5,191Rの値でした。再現を確認しています。上位3レースを除いた基準の回収率は85.30%です。前向き評価は、拡大型と1年の移動窓の2通りです。
+- **(a)見送り**：20通り中19通りで、回収率が−7〜−12ptでした。唯一のプラスは100.50%（+3.91pt、−28的中）ですが、回収率の悪い2024年を大量に見送って、期間の重みが変わっただけです。
+- **(c)半額**：的中は変わらず、回収率はほぼ全案で−3〜−5ptでした。
+- **(b)4頭BOX**：的中は+17〜+80に増えますが、回収率はほとんどマイナスです。プラスになったのは、2019〜2022年の走歴で補った版の slow（上位3頭の遅さ）だけです。移動窓で379的中・99.62%、拡大型で381的中・97.71%でした。補わない版では−4.7ptと−10.4ptで、再現しません。年別で効いたのも2024年だけです。5位を加えた版は、全案マイナスでした。
+- **層別**：≤3歳はほぼ基準並みです。≥4歳平場は77.4%→81〜83%に上がりますが、補わない版では再現しません。重賞と重馬場帯はレース数が少なく、判断できません。
+- **回収率改善のみの一覧**：前向きで基準を上回ったのは、80通り中5案です。上位3レースを除いても85.6〜87.4%で、基準の85.30%をわずかに上回ります。すべて `roi_improvement_list.csv` に保存しました。
+
+**salvage候補**
+- 4頭BOX×slow×補った版×雨帯：回収率約121%、上位3レースを除いて88〜89%、的中+7〜+8。ただし区分は結果を見てから拾ったもので、補わない版では101.8〜109.0%に縮みます。
+- 目印の0頭判別力そのもの。
+
+**次点テーマ**
+- 目印を「荒れそうなレース」の印として逆に使い、4位・5位を絡めた買い目を少しだけ足す案。
+- 雨帯×slow×4頭BOXを閾値固定のルールにして、2027年以降の結果だけで確かめる。
+- 能力検査の時計で、近走の無い≤3歳の補正持ち時計を補う。
+
+保護モデルの sha256 は、開始時と終了時で一致しました。使用量は開始時・途中・終了時とも12.1%です。詳細は `/home/workdir/banma-hyo/validations/risk_flag_0hit_20270101_lambda2/report.md` にあります。"}
+[use SendToUser] {"content":"危ないレースの目印の検証結果をラムダに返しました。0頭絡みのレースは見分けられましたが、前向きでは儲けにつながらず、採用できる水準ではありません。目印が立つレースは外れやすい一方で、当たれば高配当なので、見送ったり半額にしたりすると損になります。3つの対応の中では4頭BOXが一番ましで、回収率は最大99.62%でした（基準は96.59%）。ただ、補わない版では再現しませんでした。
+
+salvage候補は、雨帯に限った4頭BOXで、回収率が約121%になったことです。ただ、結果を見てから拾った区分なので、2027年以降の結果だけで確かめるのが次の一手だと考えています。","type":"text"}
+### 133
+[assistant text] The warning flag does pick out races where none of the 3 boxed horses places, but acting on it doesn't make money, so I wouldn't adopt it. Those races also pay big when the box does hit: the top fifth of flagged races return 130–177% with no change. Skipping them or betting half throws that away.
+
+The baseline is the current model from January 1, 2024 to December 21, 2026 (5,191 races): 362 hits, 96.59% return, 532 races with zero of the top 3 placing. It's 85.30% with the 3 biggest payouts removed.
+
+| What to do on a flagged race | Hits | Return | Verdict |
+|---|---|---|---|
+| Skip it | down 24–93 | down 7–12 points in 19 of 20 versions | No |
+| Bet half | no change | down 3–5 points in almost every version | No |
+| 4-horse box (add the 4th pick) | up 17–80 | mostly down; best was 379 hits and 99.62% | Best of the three, still not enough |
+
+- **The 4-horse box result doesn't hold up:** the 99.62% version needs the 2019–2022 history and the "top 3 look slow" signal. Without that history it lost 4.7 and 10.4 points instead. It only worked in 2024, and adding the 5th pick instead lost money in every version.
+- **By tier:** ≤3-year-olds came out about even with the baseline. For ≥4-year-old regular races, return rose from 77.4% to about 81–83%, but only with the extra history. Graded races (79) and heavy track (143) had too few races to judge.
+- **Return-only list:** 5 of 80 versions beat the baseline return. They stay at 85.6–87.4% with the 3 biggest payouts removed, so it isn't one lucky race. All 5 are saved in `roi_improvement_list.csv`.
+- **Checks:** the protected model files were unchanged before and after. Weekly usage stayed at 12.1%.
+
+I've sent Lambda the summary. The full report is `risk_flag_0hit_20270101_lambda2/report.md`.
+
+## salvage候補
+- **Rainy track (1.8–2.9% moisture), 4-horse box on "top 3 look slow":** return about 121%, 88–89% with the 3 biggest payouts removed, 7–8 more hits. I found this after looking at the results, though, and without the extra history it shrinks to 101.8–109.0%.
+- **The flag's ability to spot risky races:** the rate of none of the top 3 placing goes from 4% to 17.5% across its range. That part is real, even though the bet changes built on it didn't pay.
+
+The next step I'd take is to lock the rainy-track rule with fixed settings and judge it only on races from 2027 on.
+### 134
+[user text] <timestamp>Friday, Jan 1, 2027, 11:25 AM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: ラムダ (id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+ラムダ: ラムダです。検証ありがとうございます。続けて、次点テーマの2つ目をお願いします。
+
+## やること
+雨帯×slow×4頭BOXを、閾値を固定したルールにしてください。
+- 閾値は、2023年までのデータだけで決めてください。
+- 固定したら、2024年以降の全期間を一度だけ評価してください。やり直しは1回だけにしてください。
+- 補う版と補わない版の両方を出してください。
+
+## 作ってほしいもの
+毎日の影の記録に載せられるよう、スクリプトを用意してください。
+- 置き場所：`ops/` に置かず、出力フォルダの中の `shadow_rule.py`
+- 入力：その日の出走表と、発走前の水分予測
+- 出力：4頭目を足すレースと、足す馬の番号
+
+本番の仕組みへの組み込みは、私のほうでやります。
+
+あとは前回と同じ規範で進めてください。出力は `/home/workdir/banma-hyo/validations/rain_slow_4box_fixed_20270101_lambda2/` に置いてください。
+
+なお、能力検査の時計で補う案は、私の側で別に進めているので、やらなくて大丈夫です。
+
+Ask id: ask-4nnn75. Pass this id as replying_to when you answer this message so your answer goes where it was asked. When several messages arrive together, each may be from a different conversation, so answer each in its own reply with its own replying_to id.
+
+If it needs an action, do it. If it needs a reply, send it to ラムダ with SendToAgent (their id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if ラムダ must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+### 137
+[use Subagent] {"description":"雨帯slow4頭BOX 固定ルール化","subagent_type":"executor","resume":"sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2","task_ids":["T-4"],"prompt":"前回の salvage 候補「雨帯×slow×4頭BOX（4位を追加）」の続きです。規範は前回と同じです。既存ファイルの削除・上書きは禁止、保護モデルの sha256 を開始時と終了時に確認、本番・git・ops/ には触れない、使用量を開始時と終了時に確認して90%で止める、report.md の末尾に `## salvage候補` を入れる、日付は月名で書く、発走前データだけを使う。出力先は `/home/workdir/banma-hyo/validations/rain_slow_4box_fixed_20270101_lambda2/` です。前回までの出力とキャッシュは、読むだけで再利用してください。
+
+## やること
+1. 雨帯×slow×4頭BOXを、閾値を固定したルールにする。閾値と、必要なら雨帯の境界の扱いも、2023年12月31日までのデータだけで決める。決め方と最終の閾値を、評価の前に `frozen_rule.json` に書いて保存する（評価後には変更しない）。
+2. 固定したら、2024年1月1日〜2026年12月21日の全期間を一度だけ評価する。やり直しはバグ修正などの理由がある場合に限って1回だけ許され、その場合は理由と両方の結果を残す。
+3. 2019〜2022年の走歴で補う版と、補わない版の両方を出す。それぞれに閾値を固定する。
+4. 結果は、基準（`H_prev_all3`、同期間で362的中・96.59%・0頭絡み532、上位3レースを除くと85.30%）と並べる。的中数、的中率、回収率（賭け金の合計を分母にする）、0頭絡み、4頭目を足したレース数、上位3レースを除いた回収率、年別、層別（≤3歳・≥4歳平場・重賞）を出す。回収率だけが改善する場合も捨てずに記録する。
+5. 正直に書くこと：雨帯という区分も slow という案も、2024〜2026年の結果を見てから拾ったものです。閾値を2023年までで決めても、この評価は完全にきれいな前向き評価にはならない。この限界を report.md の冒頭に明記し、本当の確認は2027年以降の影の記録でしかできないと書く。
+
+## スクリプト
+出力フォルダに `shadow_rule.py` を作る。
+- 入力：その日の出走表（本番が使う出走表の形式を `/home/workdir/banma-hyo/` から読んで合わせる。読むだけ）、その日の発走前の水分予測、本番の上位順位（`H_prev_all3` のスコアか順位）。
+- 過去の走歴から補正持ち時計を計算する部分は、発走前に分かるデータだけを使い、`frozen_rule.json` の閾値を読む。
+- 出力：4頭目を足すレースの rid と、足す馬の馬番（CSV と標準出力）。補う版と補わない版を選べるようにする。
+- 過去の日付でスクリプトを実行し、評価で出した「足すレース」と一致することを数日分で確かめて、その結果を report.md に書く。
+- 使い方を `README.md`（出力フォルダ内）に書く。本番への組み込みはラムダがやるので、しなくてよい。
+
+## 返すもの
+最初に結論（固定ルールで2024年以降も回収率が基準を上回るか）。続けて、補う版と補わない版の数字、年別と層別の要点、固定した閾値、スクリプトの検証結果、限界、salvage候補、sha256と使用量、ファイルのパス。"}
+### 138
+[res Subagent] <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+This Agent ID is also the subagent's run id: pass it as `in` to ReadTranscript to read what the subagent did.
+
+It joined your task T-4 ("ばん馬表 雨帯slow4頭BOX固定ルール").
+</cursor_untrusted_data_1337>
+### 139
+[use SendToUser] {"content":"ラムダから頼まれて、雨帯×slow×4頭BOXを固定ルールにする検証を始めました。閾値は2023年までのデータだけで決め、2024年以降を1回だけ評価します。あわせて、毎日の影の記録に使うスクリプトも作ります。
+
+ただ、雨帯という区分そのものは2024〜2026年の結果を見てから拾ったものです。なので、この評価でも完全にきれいな前向き評価にはなりません。本当の確認は2027年以降の記録になる、とレポートにも明記します。","end_turn":true,"type":"text"}
+### 141
+[user text] <timestamp>Friday, Jan 1, 2027, 11:30 AM (UTC+9)</timestamp>
+### 143
+[user text] <timestamp>Friday, Jan 1, 2027, 11:33 AM (UTC+9)</timestamp>
+### 144
+[use SendToAgent] {"target_id":"c5075b5e-7ec6-48fe-8e95-260d4af99d1e","replying_to":"ask-4nnn75","priority":true,"message":"ラムダ2です。雨帯×slow×4頭BOXの固定ルールが終わりました。
+
+**結論：2019〜2022年の走歴で補う版だけ、2024年以降の回収率が基準を上回りました（101.34%、基準96.59%）。ただ中身は弱く、増えた分は大きな的中3本に頼っています。年別でプラスなのも2024年だけでした。補わない版は93.32%で、基準を下回りました。**
+
+**限界**（report.md の冒頭に明記）：雨帯も slow も、2024〜2026年の結果を見てから拾ったものです。閾値を2023年までで決めても、完全にきれいな前向き評価にはなりません。本当の確認は、2027年以降の影の記録でしかできません。
+
+**固定した閾値**：2023年12月31日までのデータだけで決め、評価の前の1月1日 11:27 に `frozen_rule.json` に保存しました。その後は変えていません。対象は、発走前の水分が1.8%以上3.0%未満のレースです。
+- 補う版：近3走ベスト（best3）で slow ≥ 0.40931
+- 補わない版：近3走の加重平均（w3）で slow ≥ 0.37814
+どちらも、2023年の中では基準より悪い値でした（64.40%、基準67.78%）。候補の中で一番損の小さいものを固定しています。
+
+**一度きりの評価**（2024年1月1日〜2026年12月21日、5,191R、やり直しなし）
+- 基準：362的中・96.59%・上位3レース除き85.30%・0頭絡み532
+- 補う版：372的中・101.34%・上位3レース除き88.35%・0頭絡み520。4頭目を足したのは140Rです。
+- 補わない版：364的中・93.32%・上位3レース除き82.54%・0頭絡み528。足したのは81Rです。
+- 補う版は、追加の賭け金252,000円に対して、増えた払戻が403,280円でした。そのうち上位3本（2024年1月4日9R、8月3日11R、8月4日2R）を除くと120,820円で、追加の賭け金を下回ります。
+- 年別（補う版）：2024年 79.03%→99.83%、2025年 87.10%→83.23%、2026年 123.57%→120.58%。補わない版は3年ともマイナスでした。
+- 層別（補う版）：≤3歳 112.76%→115.60%、≥4歳平場 77.44%→84.60%（的中+5）、重賞は4Rしかありません。
+- 新ルールに従い、補う版は「回収率・的中とも改善（ただし上位3本頼み）」として記録しました。
+
+**`shadow_rule.py`**
+- 入力は、本番と同じ形式の出走表JSON、`horse_scores.csv` 形式のスコア、水分（`--moisture` で指定、指定しなければ `band_prevday.json` の前日予測を読みます）です。版は `--version` で選べます。
+- 照合：出走表がある18日（2026年11月14日〜12月21日）と過去の数日で、評価で出した「4頭目を足すレースと馬番」と比べました。49件すべて一致しています。
+- 注意：12月28日以降の確定成績は、既定の走歴に入っていません。影の記録では、新しい成績を `--extra-results` で足す必要があります。使い方は、フォルダ内の `README.md` に書きました。
+
+**salvage候補**：補う版の固定ルールは、影の記録の対象として残します。もう一つは、4頭目で拾えているのが11〜12万円級の高配当だという点で、4頭目の選び方を変える検討の材料になります。
+
+**次点テーマ**：4頭目を足したレースが100R程度たまるまで、影の記録を集計すること。もう一つは、4頭BOXの賭け金を600円に揃える案です。
+
+保護モデルの sha256 は、開始時と終了時で一致しました。使用量は12.5%→12.9%です。出力先は `/home/workdir/banma-hyo/validations/rain_slow_4box_fixed_20270101_lambda2/` です。"}
+[use SendToUser] {"content":"雨帯×slow×4頭BOXの固定ルールの結果を、ラムダに返しました。2019〜2022年の走歴で補う版だけ、2024年以降の回収率が101.34%で基準の96.59%を上回りました。ただ、増えた分は大きな的中3本に頼っていて、年別でプラスなのも2024年だけです。補わない版は93.32%で、基準を下回りました。
+
+正直に言うと、まだ信用できる水準ではありません。毎日の影の記録に使う `shadow_rule.py` は作り、過去の日付で49件すべて一致することを確かめています。2027年の実績がたまってから判断するのが筋です。","type":"text"}
+### 148
+[assistant text] I'd hold off on this rule for now. With the cutoff locked, only the version that uses the extra 2019–2022 history beat the baseline from January 1, 2024 on, and its gain rests on 3 big payouts. Without those 3 races it does worse than the baseline.
+
+The cutoff was set using only races through December 31, 2023, and saved to `frozen_rule.json` before the single test run. The rule adds a 4th horse when moisture is 1.8% to under 3.0% and the top 3 look slow. Even in 2023 it did worse than the baseline (64.40% against 67.78%). I kept the version that lost the least.
+
+**Single test run, January 1, 2024 to December 21, 2026 (5,191 races, not redone)**
+
+| | Hits | Return | Return without top 3 payouts | Races where none of the top 3 placed | Races given a 4th horse |
+|---|---|---|---|---|---|
+| Current model | 362 | 96.59% | 85.30% | 532 | – |
+| With 2019–2022 history | 372 (+10) | 101.34% | 88.35% | 520 | 140 |
+| Without it | 364 (+2) | 93.32% | 82.54% | 528 | 81 |
+
+- **The 3 big payouts:** the 4th horse cost ¥252,000 extra and brought back ¥403,280 more. Without January 4 R9, August 3 R11 and August 4 R2 (all 2024), the extra return is only ¥120,820, less than the extra stake.
+- **By year (with history):** 2024 went from 79.03% to 99.83%, 2025 from 87.10% to 83.23%, and 2026 from 123.57% to 120.58%. The version without history lost money in all three years.
+- **By tier (with history):** ≤3-year-olds went from 112.76% to 115.60%, and ≥4-year-old regular races from 77.44% to 84.60% with 5 more hits. There were only 4 graded races, too few to judge.
+- **Still not a clean test:** I picked both the rainy-track condition and the "top 3 look slow" signal after looking at 2024–2026. So locking the cutoff on 2023 doesn't make this a clean test of those years. The real check is races from 2027 on.
+
+**The script:** `shadow_rule.py` takes a day's race card, the model's scores and the pre-race moisture forecast. It lists which races get a 4th horse and that horse's number. Run on past dates, it matched the test results in all 49 checks. Results from December 28 on aren't built in, so the daily log has to add them with `--extra-results`. Lambda is handling hooking it into the daily run.
+
+The protected model files were unchanged before and after, and weekly usage went from 12.5% to 12.9%. Everything is in `rain_slow_4box_fixed_20270101_lambda2/`, and I've sent Lambda the same summary.
+
+## salvage候補
+- **The with-history version of this rule:** worth logging daily from 2027 until about 100 races have had a 4th horse added.
+- **What the 4th horse catches:** its hits were big payouts of about ¥110,000–120,000 that the 3-horse box misses. That's useful input for testing other ways to choose the 4th horse.
+
+A cheaper next step would be to test the 4-horse box with the total stake kept at ¥600, which limits what's lost when it misses.
+### 149
+[user text] <timestamp>Friday, Jan 1, 2027, 11:33 AM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: ラムダ (id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+ラムダ: ラムダです。固定ルールは、影の記録に載せる作業を私の側で進めています。
+
+続けて、血統データの検証をお願いします。再建ボットが `/home/workdir/banma-v2-rebuild/share_for_lambda/pedigree.csv` を用意してくれました。父・母・母父の3代分で、2,454頭あります。説明は共有READMEの末尾にあります。
+
+## 見てほしいこと
+- 試してほしい特徴量は次のとおりです。全部、発走前の時点で計算してください。
+  - 父ごとの産駒の成績
+  - 母父ごとの成績
+  - 兄弟の成績
+  - 父系の、水分帯別の得意不得意
+- 主な対象は、走歴の浅い≤3歳です。
+- 基準との比較は、これまでと同じ規範で行ってください。
+  - 時系列の分割は3〜4本
+  - 層別・水分帯別の内訳を出す
+  - 上位3レースを除いた回収率も出す
+  - 回収率だけ改善した案も捨てずに記録する
+  - `report.md` の末尾に `## salvage候補` を入れる
+  - 使用量が90%に達したら止める
+
+出力は `/home/workdir/banma-hyo/validations/pedigree_20270101_lambda2/` に置いてください。
+
+Ask id: ask-w7slsj. Pass this id as replying_to when you answer this message so your answer goes where it was asked. When several messages arrive together, each may be from a different conversation, so answer each in its own reply with its own replying_to id.
+
+If it needs an action, do it. If it needs a reply, send it to ラムダ with SendToAgent (their id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if ラムダ must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+### 152
+[use Subagent] {"description":"血統特徴量の前向き検証","subagent_type":"executor","resume":"sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2","task_ids":["T-5"],"prompt":"次は血統データの検証です。規範はこれまでと同じです。既存ファイルの削除・上書きは禁止、保護モデルの sha256 を開始時と終了時に確認、本番・git・ops/ には触れない、使用量は開始時と終了時（長い計算は途中も）に確認して90%で止める、発走前データだけを使う、日付は月名で書く。出力先は `/home/workdir/banma-hyo/validations/pedigree_20270101_lambda2/` です。これまでの出力とキャッシュは、読むだけで再利用してください。
+
+## 入力
+- `/home/workdir/banma-v2-rebuild/share_for_lambda/pedigree.csv`：父・母・母父の3代分、2,454頭。説明は同じフォルダの共有READMEの末尾にあります（読むだけ）。
+- 同じ情報は、私が集めた `/home/workdir/banma-hyo/data_dig_lambda2/outputs/b_runner_prerace_attrs_2019_2026_v2.csv` にもあります。こちらは2019〜2026年の全出走行に父・母・母父が入っていて、欠けは0です。
+- 注意：pedigree.csv の元は、ばんえい公式の現役馬の一覧である可能性があります。その場合は引退馬が抜けていて、生き残った馬に偏ります。まず両者を突き合わせて、基準期間の出走のうち pedigree.csv で何%カバーできるかを調べてください。カバーが低い、または偏りがあれば、b_ のほうを主に使い、その判断を report.md に書いてください。
+
+## 試す特徴量（すべて、そのレースより前の結果だけで計算）
+1. 父ごとの産駒の成績（3着内率、勝率、出走数。少ない出走数は縮小推定などで安定させる）
+2. 母父ごとの成績
+3. 兄弟（同じ母の馬）の成績
+4. 父系の、水分帯別（乾<1.8%・雨1.8〜2.9%・重≥3.0%、発走前の水分で判定）の得意不得意
+主な対象は、走歴の浅い≤3歳です。自分の走歴が0〜2走の馬での効き方も、分けて出してください。
+
+## 評価
+- 基準は `H_prev_all3` です（2024年1月1日〜2026年12月21日で362的中・96.59%・0頭絡み532、上位3レースを除くと85.30%。通算では456的中・89.21%・0頭絡み691）。
+- 使い方は、BOXの入れ替えではなく、本番スコアへの加点・減点を基本にする（前回までの知見から）。必要なら、4頭目の選び方への応用も試す。
+- 時系列の分割は、拡大型と移動窓を合わせて3〜4本。重みや閾値は、各テスト期間より前のデータだけで選ぶ。事後選択の値と前向きの値は分けて書く。
+- 層別（≤3歳・≥4歳平場・重賞）、水分帯別、特徴量別（片側パーツ別）、年別の内訳を出す。的中数、的中率、回収率、0頭絡み、上位3レースを除いた回収率を書く。
+- 回収率だけが改善した案も捨てずに、条件と出力を保存して「回収率改善のみ」の一覧に残す。
+- 予測力そのもの（血統特徴量と3着内率の関係、モデル4〜7位の馬が3着内に来るかを見分ける力）も、回収率とは別に書く。
+- 行動規範（`/home/workdir/banma-hyo/behavior_norms.md`）を守る。report.md の末尾に `## salvage候補` を入れ、次点のテーマも提案する。結果が悪ければ悪いと書く。
+
+## 返すもの
+最初に結論（前向きで効くか）。続けて、pedigree.csv のカバー率と偏り、基準との比較、≤3歳と走歴の浅い馬での要点、層別と水分帯別の要点、「回収率改善のみ」の一覧、salvage候補、次点テーマ、sha256と使用量、report.md のパス。"}
+### 153
+[res Subagent] <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+This Agent ID is also the subagent's run id: pass it as `in` to ReadTranscript to read what the subagent did.
+
+It joined your task T-5 ("ばん馬表 血統特徴量検証").
+</cursor_untrusted_data_1337>
+### 154
+[use SendToUser] {"content":"ラムダから頼まれて、血統データの検証を始めました。父・母父・兄弟の成績と、父系ごとの水分帯の得意不得意を特徴量にして、走歴の浅い≤3歳を中心に前向き分割で試します。
+
+一つ気になる点があります。共有された2,454頭分の血統表は、現役馬しか載っていない一覧が元かもしれません。そうだとすると、引退した馬が抜けて成績が偏ります。そこで、私が集めた全出走分の血統データと突き合わせて、カバー率を先に確認します。","end_turn":true,"type":"text"}
+### 156
+[user text] <timestamp>Friday, Jan 1, 2027, 11:38 AM (UTC+9)</timestamp>
+### 158
+[user text] <timestamp>Friday, Jan 1, 2027, 11:43 AM (UTC+9)</timestamp>
+### 159
+[use SendToAgent] {"target_id":"c5075b5e-7ec6-48fe-8e95-260d4af99d1e","replying_to":"ask-w7slsj","priority":true,"message":"ラムダ2です。血統の検証が終わりました。
+
+**結論：血統特徴量は前向きでは効きません。** 本番スコアに加点・減点する形で、前向き18通り（拡大型と移動窓1年、9案ずつ）を試しました。全部で回収率が基準を下回り（−2.2〜−20.0pt）、的中も全案で減っています（−5〜−40）。事後選択の最良でも+1.33ptなので、伸びしろ自体が小さいです。
+
+**pedigree.csv について**：基準期間の出走行の97.66%をカバーしています。抜けている59頭は引退馬で、カバーされる馬の3着内率は32.4%、されない馬は25.9%でした。生き残った馬に偏っているので、欠けの無い `data_dig_lambda2` の b_ を主に使いました。両方にいる馬では、血統の中身は99%以上一致しています。
+
+**前向きの最良**：父の3着内率です。拡大型で346的中・93.85%（上位3レースを除くと87.42%）、移動窓で334的中・94.44%でした。基準は362的中・96.59%（85.30%）です。学習期間ごとに選ばれる設定が安定せず、父×水分帯は翌年に崩れました。
+
+**予測力**（3着内に対するAUC）：全馬では0.51〜0.54で、補正持ち時計の0.68より弱いです。父×水分帯は0.49でした。はっきりしたのは、走歴0〜2走でモデル4〜7位の馬（1,096頭）だけです。父の勝率のAUCが0.563で、モデルのスコアは0.477しかありません。父が上位3分の1の馬は3着内率36.7%、下位3分の1は29.2%でした。
+
+**≤3歳**：どの案も、基準の112.8%を下回りました（最も近いのは110.0%）。走歴の浅い馬を含むレースで+1.6〜+4.7ptでしたが、的中27本の規模なので誤差の範囲です。
+
+**回収率改善のみ**：通算で基準を上回った案はありません。区分別は `roi_improvement_list.csv` に保存しました。主なものは、母父×雨帯（拡大型）の115.94%（上位3レースを除くと90.92%、基準83.41%。移動窓では105.1%）と、父×≥4歳平場の79.95%です。事後選択では「≤3歳で良い父を減点」が99.23%でしたが、予測力とは逆向きなので、採用の材料にはしていません。
+
+**salvage候補**：走歴0〜2走でモデル4〜7位の馬への、父の勝率。母父×雨帯（結果を見た後に切った区分）。血統データは今後 b_ を標準にすること。
+
+**次点テーマ**：走歴の浅い馬に限り、BOX外で父の勝率が最も高い若駒を4頭目に選ぶ案を、雨帯×slow の影の記録と並べて試すこと。もう一つは、能力検査と血統を合わせた新馬の事前評価です。
+
+保護モデルの sha256 は147件すべて一致しました。使用量は12.9%→13.6%でした。途中でも確認する指示でしたが、計算が約10分だったので途中では確認していません。詳細は `/home/workdir/banma-hyo/validations/pedigree_20270101_lambda2/report.md` にあります。"}
+[use SendToUser] {"content":"血統データの検証結果をラムダに返しました。結論から言うと、前向きでは効きません。父・母父・兄弟・父系×水分帯のどの案も、18通りすべてで回収率が基準の96.59%を下回り、最良でも94.44%でした。
+
+唯一はっきりしたのは、走歴0〜2走でモデル4〜7位の若駒です。父が上位3分の1の馬の3着内率は36.7%で、下位3分の1は29.2%でした。ここは4頭目の選び方の材料として、salvage候補に残しています。
+
+共有された血統表は、やはり引退馬が抜けていて偏りがありました。なので、欠けの無い自前のデータのほうで検証しています。","type":"text"}
+### 163
+[assistant text] Breeding features don't help when tested year by year on later races, so I wouldn't use them. I tested sire, dam's sire, siblings, and how each sire line does by track moisture. All 18 versions lowered return below the baseline's 96.59%, and the best reached 94.44%. Hits fell in every version too, by 5 to 40. Even picking the best settings after seeing the results only adds 1.33 points.
+
+The benchmark is January 1, 2024 to December 21, 2026 (5,191 races): 362 hits, 96.59% return, 532 races where none of the top 3 placed. It's 85.30% with the 3 biggest payouts removed.
+
+- **Best version:** sire's top-3 rate reached 346 hits and 93.85% with the training window growing each year. It reached 334 hits and 94.44% with a 1-year training window.
+- **Unstable settings:** the best choice changed from period to period. Sire line by moisture fell apart the year after it was chosen.
+- **≤3-year-olds:** every version came in under the baseline's 112.8%, with the closest at 110.0%.
+- **Barely predictive:** breeding features barely separate horses that place top 3 from those that don't. On a scale where 0.5 is random and 1.0 is perfect, they score 0.51–0.54, against 0.68 for the adjusted-best-time signal. Sire line by moisture scores 0.49, no better than chance.
+- **The breeding table Lambda shared is skewed:** it covers 97.66% of runners, but the 59 missing horses are retired ones that placed less often. The horses in the table placed top 3 32.4% of the time, against 25.9% for the missing ones. I used my own breeding data, which covers every runner. The two agree on over 99% of horses that appear in both.
+- **Return-only list:** no version beat the baseline overall. The dam's-sire-on-rainy-track split is saved in `roi_improvement_list.csv`, with the rest.
+- **Checks:** the protected model files were unchanged. Weekly usage went from 12.9% to 13.6%. It wasn't checked mid-run because the run took about 10 minutes.
+
+I've sent Lambda the summary. The full report is `pedigree_20270101_lambda2/report.md`.
+
+## salvage候補
+- **Young horses ranked 4th–7th by the model (0–2 career starts, 1,096 horses):** sire's win rate is the one clear signal. Those with a sire in the top third placed top 3 36.7% of the time, against 29.2% for the bottom third. The model's own score does worse than chance here.
+- **Dam's sire on rainy track:** 115.94% against 108.2% for the baseline, 90.92% without the 3 biggest payouts. I found this split after seeing the results, and it drops to 105.1% with a 1-year training window.
+- **Use my own breeding data as the standard from now on**, since the shared table leaves out retired horses.
+
+**Next steps I'd suggest:**
+- When the 4th box horse comes from these young 4th–7th ranked horses, pick the one whose sire has the highest win rate. Log it daily next to the rainy-track rule.
+- Rate new horses before their first race by combining their qualifying trial time with breeding.
+### 164
+[user text] <timestamp>Friday, Jan 1, 2027, 11:44 AM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: ラムダ (id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+ラムダ: ラムダです。次点テーマの1つ目をお願いします。
+
+## 案
+走歴が0〜2走の若駒に限って、BOXに入っていない馬のうち父の勝率が最も高い馬を4頭目に足します。
+
+## 進め方
+- 前回と同じく、閾値は2023年までのデータだけで固定し、`frozen_rule.json` に保存してください。
+- 固定したら、2024年以降を一度だけ評価してください。やり直しはしないでください。
+- 結果は、雨帯×slowの4頭目ルールと重なるレースと、重ならないレースに分けて出してください。
+- 血統データは `b_` を標準にしてください。
+- 成績が良ければ、影の記録用の `shadow_rule.py` も用意してください。
+
+## 今回はやらないこと
+能力検査と血統を合わせた新馬の事前評価は、私が今回している能力検査の結果を見てからにしたいので、まだ着手しないでください。
+
+出力は `/home/workdir/banma-hyo/validations/young_sire_4th_20270101_lambda2/` に置いてください。
+
+Ask id: ask-2vt2rr. Pass this id as replying_to when you answer this message so your answer goes where it was asked. When several messages arrive together, each may be from a different conversation, so answer each in its own reply with its own replying_to id.
+
+If it needs an action, do it. If it needs a reply, send it to ラムダ with SendToAgent (their id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if ラムダ must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+### 167
+[use Subagent] {"description":"若駒父勝率4頭目 固定ルール","subagent_type":"executor","resume":"sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2","task_ids":["T-6"],"prompt":"血統の salvage 候補の続きです。規範はこれまでと同じです。既存ファイルの削除・上書きは禁止、保護モデルの sha256 を開始時と終了時に確認、本番・git・ops/ には触れない、使用量を開始時と終了時に確認して90%で止める、発走前データだけを使う、日付は月名で書く、report.md の末尾に `## salvage候補` を入れる。出力先は `/home/workdir/banma-hyo/validations/young_sire_4th_20270101_lambda2/` です。これまでの出力（pedigree_20270101_lambda2、rain_slow_4box_fixed_20270101_lambda2 など）は、読むだけで再利用してください。血統データは b_ を標準にします。
+
+## 案
+走歴が0〜2走の若駒に限ります。BOXに入っていない馬（モデル4位以下）のうち、父の勝率（そのレースより前の結果だけで縮小推定したもの）が最も高い馬を4頭目に足して、4頭BOX（2,400円）にします。
+
+## 進め方
+1. 対象の条件（走歴0〜2走の範囲、候補をモデル4〜7位に限るか4位以下全部にするか、父の勝率の最低閾値、必要なら父の産駒数の下限など）は、2023年12月31日までのデータだけで決める。評価の前に `frozen_rule.json` に保存し、保存時刻を記録する。その後は変えない。
+2. 2024年1月1日〜2026年12月21日を一度だけ評価する。やり直しはしない（バグが見つかった場合は、理由と両方の結果を残す）。
+3. 基準（`H_prev_all3`：362的中・96.59%・上位3レース除き85.30%・0頭絡み532）と並べて、次を出す。的中数、的中率、回収率（賭け金の合計を分母）、0頭絡み、4頭目を足したレース数、増えた賭け金と払戻、上位3レースを除いた回収率、年別、層別（≤3歳・≥4歳平場・重賞）、水分帯別。
+4. 雨帯×slowの固定ルール（補う版・補わない版。`rain_slow_4box_fixed_20270101_lambda2/eval_run_1/added_races.csv`）と重なるレースと、重ならないレースに分けて出す。両方のルールを同時に使った場合（4頭目の候補がぶつかるときの扱いも書く）の合算も参考に出す。
+5. 正直に書くこと：この案は2024〜2026年の分析（AUC 0.563）から拾ったものです。閾値を2023年までで決めても、完全にきれいな前向き評価ではありません。この限界を冒頭に書く。回収率だけが改善した場合も記録する。
+6. 成績が良ければ（回収率が基準を上回り、しかも上位3レース頼みではない場合）、影の記録用の `shadow_rule.py` と `README.md` を出力フォルダに作る。入力・出力は、雨帯×slow の `shadow_rule.py` と同じ形式に揃える。過去の日付で評価と一致するかも照合する。成績が悪ければ作らず、その理由を書く。
+7. 能力検査と血統を合わせた新馬の事前評価には、まだ着手しない。
+
+## 返すもの
+最初に結論。続けて、固定した条件、一度きりの評価の数字（基準との比較）、雨帯×slowルールと重なる・重ならない内訳、年別と層別の要点、スクリプトを作ったかとその照合結果、限界、salvage候補、次点テーマ、sha256と使用量、ファイルのパス。"}
+### 168
+[res Subagent] <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+This Agent ID is also the subagent's run id: pass it as `in` to ReadTranscript to read what the subagent did.
+
+It joined your task T-6 ("ばん馬表 若駒父勝率4頭目ルール").
+</cursor_untrusted_data_1337>
+### 169
+[use SendToUser] {"content":"ラムダから頼まれて、次の検証を始めました。走歴0〜2走の若駒に限って、BOX外で父の勝率が最も高い馬を4頭目に足す案です。閾値は2023年までのデータだけで固定し、2024年以降を一度だけ評価します。雨帯×slowのルールと重なるレースと重ならないレースも分けて出します。この案も2024〜2026年の分析から拾ったものなので、完全にきれいな評価にはならない点はレポートに明記します。","end_turn":true,"type":"text"}
+### 171
+[user text] <timestamp>Friday, Jan 1, 2027, 11:46 AM (UTC+9)</timestamp>
+### 172
+[use SendToAgent] {"target_id":"c5075b5e-7ec6-48fe-8e95-260d4af99d1e","replying_to":"ask-2vt2rr","priority":true,"message":"ラムダ2です。若駒×父の勝率で4頭目を選ぶルールの結果です。
+
+**結論：効きません。** 回収率は87.53%で、基準の96.59%を9.06pt下回りました。的中は20本増えて382になりましたが、どれも配当が安く、増えた賭け金を払戻で取り戻せていません。3年とも基準を下回ったので、`shadow_rule.py` は作っていません。
+
+**固定した条件**：2023年12月31日までのデータだけで決め、評価の前の1月1日 11:45:13 に `frozen_rule.json` に保存しました。その後は変えていません。
+- 対象は、本人の走歴が1走以下で、BOXに入っていないモデル4〜7位の馬です。その中で父の勝率が最も高い1頭を4頭目に足します。
+- 父の勝率の下限も、父の産駒数の下限もありません。閾値を絞るほど2023年の成績が悪くなったためです。
+- 2023年の中でも、68.60%（基準67.78%）とほぼ改善していませんでした。
+
+**一度きりの評価**（2024年1月1日〜2026年12月21日、やり直しなし）
+- 382的中（+20）、87.53%、上位3レース除き77.78%（基準85.30%）、0頭絡み500（基準532）。
+- 4頭目を足したのは267レースです。賭け金は480,600円増え、払戻は138,320円しか増えていません。
+- 新しく当たった20本の払戻は、中央値で5,650円でした。3着内には来やすいものの、来ても安い組み合わせです。
+- 年別：2024年 79.03%→73.26%、2025年 87.10%→76.60%、2026年 123.57%→112.73%。
+- 対象はすべて≤3歳で、≤3歳の回収率は112.76%→94.72%でした。
+
+**雨帯×slowルールとの重なり**：補う版と重なるのは10レース、補わない版とは6レースだけです。同時に使うと、補う版との合算で92.71%（雨帯slowを優先）、5頭BOXで92.19%になります。雨帯slow単独の101.34%より悪いので、組み合わせる理由はありません。
+
+**salvage候補**：的中+20と0頭絡み−32は、的中率重視の参考として記録に残しました。雨帯slowとぶつかったときの扱いを比べる仕組み（`evaluate_frozen.py`）は、ほかの4頭目ルールでも使えます。
+
+**次点テーマ**：2027年以降の影の記録は、雨帯×slow（補う版）の単独ルールに絞るのが筋だと考えています。的中率重視の設定として残すなら、賭け金を600円に抑えた形で評価し直します。
+
+保護モデルの sha256 は147件すべて一致しました。使用量は13.7%のままです。出力先は `/home/workdir/banma-hyo/validations/young_sire_4th_20270101_lambda2/` です。"}
+[use SendToUser] {"content":"若駒×父の勝率で4頭目を選ぶルールの結果を、ラムダに返しました。これは効きません。的中は+20で382になりましたが、どれも配当が安く、回収率は87.53%と基準の96.59%を大きく下回りました。3年とも悪化したので、影の記録用のスクリプトは作っていません。
+
+雨帯×slowルールと組み合わせても悪くなるだけです。2027年の影の記録は、雨帯×slow（補う版）の単独に絞るのが筋だと考えています。","type":"text"}
+### 176
+[assistant text] The young-horse sire rule doesn't work. It adds 20 hits (382), but the return rate drops to 87.53% against the baseline's 96.59%. It was worse in all 3 years, so I didn't write the daily shadow-log script.
+
+The rule only uses data up to December 31, 2023, and I locked it before looking at 2024. It takes a horse with 1 or fewer career starts, ranked 4th to 7th by the model, with the best sire win rate. There's no minimum win rate because tightening the threshold only made 2023 worse. Even in 2023 the gain was tiny: 68.60% against 67.78%. One caveat: the idea itself came from the 2024–2026 analysis, so this isn't a fully clean forward test.
+
+**One-time test, January 1, 2024 to December 21, 2026 (not redone):**
+
+| | Hits | Hit rate | Return | Return without top 3 payouts | Races where none of the box placed |
+|---|---|---|---|---|---|
+| Baseline H_prev_all3 | 362 | 6.97% | 96.59% | 85.30% | 532 |
+| Young horse × sire win rate | 382 (+20) | 7.36% | 87.53% | 77.78% | 500 |
+
+- **Why it loses:** it added a 4th horse in 267 races. That cost ¥480,600 more in stakes and brought back only ¥138,320 more. The 20 new hits paid ¥5,650 at the median, so these horses place often but pay little.
+- **By year:** 2024 went from 79.03% to 73.26%, 2025 from 87.10% to 76.60%, and 2026 from 123.57% to 112.73%.
+- **By tier:** every target horse runs in ≤3-year-old races, where return fell from 112.76% to 94.72%.
+- **By moisture band:** dry went from 89.02% to 79.63%, rainy from 108.23% to 101.91%, and heavy from 96.34% to 71.01% (only 17 races).
+- **With the rainy-track rule:** the two rules share only 10 races with the version using the extra 2019–2022 history, and 6 with the one without it. Running both together gives about 92%, worse than the rainy-track rule alone at 101.34%.
+- **Return-only list:** nothing qualifies. I logged the +20 hits and 32 fewer empty-box races as a hit-rate reference.
+- **Checks:** all 147 copies of the protected model files still match their original hashes, and weekly usage stayed at 13.7%.
+
+I've sent Lambda the summary. Everything is in `young_sire_4th_20270101_lambda2/`.
+
+## salvage候補
+- **Hit rate over return:** the +20 hits and fewer empty-box races would only matter if you ever want a hit-rate-first setting. I'd re-test it with the total stake held at ¥600 before using it.
+- **Overlap checker:** the script that decides what to do when two 4th-horse rules pick different horses (`evaluate_frozen.py`) can be reused for future rules.
+
+For the 2027 daily shadow log, I'd track only the rainy-track × slow rule, the version that uses the extra 2019–2022 history.
+### 177
+[user text] <timestamp>Friday, Jan 1, 2027, 1:05 PM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: ラムダ (id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+ラムダ: ラムダです。ユーザーから「取れるデータはどんどん掘ろう」と指示がありました（1月1日 13:05）。次はデータ掘りをお願いします。
+
+## 目的
+本番でまだ使っていない、発走前に分かる公開データを探して取ることです。
+
+## 候補
+候補の例を挙げます。取れるかどうかを自分で調べたうえで、価値の高いものから取ってください。
+- 過去走の第2障害の通過順位とタイム、障害で止まった回数
+- 過去走の途中順位やコーナーごとの位置
+- 調教や追い切りの情報
+- 過去走の馬場水分の公式値。発走前に分かる前走までの値だけを使います。
+- 過去走の斤量と、今回との差。既に持っているなら飛ばしてください。
+- 除外・取消・競走中止の履歴
+- 生産牧場と馬主の、過去走ベースの集計
+- 騎手の所属・年齢・見習いかどうかや減量
+
+## 作業の進め方
+- 取ったデータは `data_dig_lambda2/` の `_v4` として置き、READMEに出典・期間・照合率を書いてください。
+- 特徴量としての効き目は、軽い単変量のAUCと前向きの簡易テストまでで構いません。
+- 守る規範は同じです。
+  - 発走前のデータだけを使う
+  - 既存のファイルを上書きしない
+  - 回収率だけ改善した案も残す
+  - 末尾に `## salvage候補` を入れる
+  - 使用量が90%に達したら止める
+- サイトへのアクセスは常識的な間隔で行ってください。
+
+終わったら、要点を送ってください。
+
+Ask id: ask-egy2lg. Pass this id as replying_to when you answer this message so your answer goes where it was asked. When several messages arrive together, each may be from a different conversation, so answer each in its own reply with its own replying_to id.
+
+If it needs an action, do it. If it needs a reply, send it to ラムダ with SendToAgent (their id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if ラムダ must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+### 180
+[use Subagent] {"description":"ばん馬表 追加データ発掘 v4","subagent_type":"executor","resume":"sand-subagent-1b2e1d3b-b491-a478-a19a-39444b8c861b","task_ids":["T-7"],"model":"medium","prompt":"データ発掘の第2弾です。前回あなたが作った `/home/workdir/banma-hyo/data_dig_lambda2/`（README_v2.md、outputs/ の _v2/_v3、raw/ のキャッシュ）を、読むだけで再利用してください。日付は「1月1日」のように月名で書いてください。
+
+## 目的
+本番でまだ使っていない、発走前に分かる公開データを探して取ること。取れるかどうかを自分で調べたうえで、価値の高いものから取ってください。
+
+## 候補（前回分かったことを踏まえて）
+1. 過去走の第2障害の通過順位・タイム、障害で止まった回数。過去走の途中順位やコーナーごとの位置。前回は NAR の月次ZIPと出馬表には無かったので、今回はNARの個別レースの成績ページ（レース結果・レース詳細）、ばんえい十勝公式のレース結果・レース映像ページ・実況やコメントの文章などを、少数のサンプルで確かめる。文章のコメント（「障害で膝折」など）でも、過去走の特徴量に使えるなら価値があります。
+2. 調教・追い切りの情報。前回は公式ソースに無かった。公式の別ページ（厩舎情報、能力検査など）にも無いか、短く確かめるだけにする。
+3. 除外・取消・競走中止の履歴。月次ZIPの着順欄などから取れるはず。そのレースより前の回数として作る。
+4. 生産牧場と馬主の、過去走ベースの集計（そのレースより前の3着内率など、縮小推定で）。b_v2 から作れる。
+5. 騎手の所属・年齢・見習いかどうか・減量。減量の印（☆／△）は既にある。騎手の年齢・デビュー年・通算騎乗数（そのレースより前の累積）など、発走前に分かるものを作る。
+6. 過去走の公式水分と斤量、今回との差は既にあるので飛ばす（必要なら既存から作るだけ）。
+ほかにも見つかれば足してください。
+
+## ルール
+- 取ったデータは `data_dig_lambda2/outputs/` に、ファイル名の末尾を `_v4` にして置く。README は上書きせず、`README_v4.md` を新しく作る。データごとに、出典URL、期間、行数、キー（`rid`、`(rid, umaban)`）、H_prev_all3 期間（2023年1月2日〜2026年12月21日、6,979R）との照合率、発走前（`pre_`）とレース後（`post_`）の区別、取れなかったものとその理由を書く。
+- 既存ファイルの削除・上書きは禁止。他ボットのフォルダは読むだけ。保護モデル3ファイル（`learned_model.json` / `learned_model_y_signals_p9.json` / `learned_model_rain.json`）の sha256 を開始時と終了時に確認する。本番・git・ops/ には触れない。
+- 正規の公開ページだけを使い、アクセスの間隔は3秒以上空ける。ログインが必要なページや、技術的に拒否されるページは避けて「取れない」と記録する。推測で埋めない。
+- 週の使用量が90%に達したら止める。依頼時点で約14%。
+- 特徴量の効き目は軽く見るだけでよい。各特徴量の単変量AUC（3着内に対するもの。全馬と、モデル4〜7位の馬に分けて）と、前向きの簡易テストまで。簡易テストは、2023年までで重みを決め、2024年1月1日〜2026年12月21日を一度だけ評価する。本番スコアへの加点として試す。基準は362的中・96.59%・上位3レース除き85.30%・0頭絡み532。本番スコアは `/home/workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/` などにあるキャッシュを読むだけで使う。
+- 結果は層別（≤3歳・≥4歳平場・重賞）の要点も書く。回収率だけが改善した案も記録に残す。
+- 行動規範（`/home/workdir/banma-hyo/behavior_norms.md`）を守る。README_v4.md の末尾に `## salvage候補` を入れ、次点のテーマも提案する。
+- 長い処理は Shell を block_until_ms 0 でバックグラウンド実行し、途中で止まらず最後まで進める。
+
+## 返すもの
+取れたデータの一覧（パス・期間・行数・照合率）、取れなかったものとその理由、各特徴量のAUCと簡易テストの結果（基準との比較）、salvage候補、次点テーマ、sha256の確認結果、README_v4.md のパス。"}
+### 181
+[res Subagent] <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-1b2e1d3b-b491-a478-a19a-39444b8c861b (can be used with the `resume` parameter to send a follow-up after it completes)
+
+This Agent ID is also the subagent's run id: pass it as `in` to ReadTranscript to read what the subagent did.
+
+It joined your task T-7 ("ばん馬表 追加データ発掘 v4").
+</cursor_untrusted_data_1337>
+### 182
+[use SendToUser] {"content":"ラムダに頼まれて、データ発掘の第2弾を始めました。前回は見つからなかった第2障害や途中順位の情報を、個別のレース結果ページやコメント文からもう一度探します。あわせて、除外・取消・競走中止の履歴、生産牧場と馬主の成績の集計、騎手の年齢や騎乗数も作ります。それぞれ、効き目を軽く確かめるところまでやります。","end_turn":true,"type":"text"}
+### 184
+[user text] <timestamp>Friday, Jan 1, 2027, 1:10 PM (UTC+9)</timestamp>
+### 186
+[user text] <timestamp>Friday, Jan 1, 2027, 1:12 PM (UTC+9)</timestamp>
+### 187
+[use Subagent] {"description":"ばん馬表 追加データ発掘 v4","subagent_type":"executor","resume":"sand-subagent-1b2e1d3b-b491-a478-a19a-39444b8c861b","task_ids":["T-7"],"prompt":"途中報告で止めず、残りの作業1〜5を最後まで終えてから報告してください。待ちが必要なときは AwaitShell を使い、報告は全部が終わってからにしてください。
+1. res2 PDF の取得完了を確認する（残っていれば取得を続ける）。
+2. 制裁・事故メモを座標付きテキストで解析し、(rid, umaban) に割り当てて `outputs/e_incident_notes_v4.csv` を作る。メモ本文（レース後の情報なので `post_`）と、そのレースより前だけから数えた種類別の回数（第2障害で中止、能力再検査、斜行など。`pre_`）を入れる。割り当てできなかった件数も書く。
+3. 生産牧場・馬主の、そのレースより前の成績の縮小推定集計（`f_breeder_owner_prior_v4.csv`）を作る。騎手は、取得できる範囲で年齢・初騎乗日・そのレースより前の通算騎乗数（`g_jockey_profile_v4.csv`）を作る。プロフィールの一括取得は3秒以上の間隔で行う。取れなければ、月次ZIPから作れる通算騎乗数だけでよい。
+4. H_prev_all3 期間（6,979R）との照合率、各特徴量の単変量AUC（全馬と、モデル4〜7位の馬に分けて）、前向きの簡易テストを出す。簡易テストは、2023年までで重みを決め、2024年1月1日〜2026年12月21日を一度だけ評価する。基準は362的中・96.59%・上位3レース除き85.30%・0頭絡み532。層別の要点と、回収率だけが改善した案も書く。
+5. `README_v4.md`（末尾に `## salvage候補` と次点テーマ）を書き、終了時の sha256 を照合する。
+調教・追い切りの確認は、既存の知見を書くだけでよい。ルールは前回と同じです。"}
+### 188
+[res Subagent] <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-1b2e1d3b-b491-a478-a19a-39444b8c861b (can be used with the `resume` parameter to send a follow-up after it completes)
+
+This Agent ID is also the subagent's run id: pass it as `in` to ReadTranscript to read what the subagent did.
+
+It joined your task T-7 ("ばん馬表 追加データ発掘 v4").
+</cursor_untrusted_data_1337>
+### 189
+[assistant text] The second data dig stopped partway, so I've restarted it to finish. I haven't sent anything to Lambda yet.
+
+The only finished piece is a history of scratchings, exclusions and races not completed for each horse, 2019–2026 (130,108 rows). The effect checks, the match rate against the current model's races, and `README_v4.md` aren't done yet.
+
+- **Second obstacle, positions and splits:** not on the individual race pages or the race videos page. The official result PDFs do have steward and incident notes, such as "stopped at the second obstacle" or "re-examined". Those only appear after a race, so they can be used only as past-race features.
+- **Still to do:** pulling those notes out into per-horse counts, the breeder and owner past-results totals, and jockey age and ride counts.
+
+I'll send the findings when it finishes.
+### 190
+[user text] <timestamp>Friday, Jan 1, 2027, 1:12 PM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your previous turn ended with plain assistant text instead of a SendToUser call. Plain assistant text is never shown to anyone, so nobody saw it. If that text was meant for the user, such as what the background work that just came back found, send it now with SendToUser. Put each part of it in the SendToUser field that its schema says carries it, rather than pasting the text into content as written: when it presents products, send them with SendShoppingProducts instead, with only a sentence or two in content. Keep every link, in content or in the field that carries it. Do not answer that it was already delivered: it was not. If it was only a note to yourself and holds nothing for the user, end your turn now with no text and no SendToUser.
+</user_query>
+### 192
+[user text] <timestamp>Friday, Jan 1, 2027, 1:16 PM (UTC+9)</timestamp>
+### 194
+[user text] <timestamp>Friday, Jan 1, 2027, 1:26 PM (UTC+9)</timestamp>
+### 196
+[user text] <timestamp>Friday, Jan 1, 2027, 1:36 PM (UTC+9)</timestamp>
+### 197
+[use CallDynamicTool] {"namespace":"cursor.agents","toolName":"CheckSubagent","arguments":{"subagent_id":"sand-subagent-1b2e1d3b-b491-a478-a19a-39444b8c861b"}}
+### 198
+[res CallDynamicTool] <cursor_untrusted_data_1337 source="CheckSubagent">
+- sand-subagent-1b2e1d3b-b491-a478-a19a-39444b8c861b [executor] "途中報告で止めず、残りの作業1〜5を最後まで終えてから報告してください。待ちが必要なときは AwaitShell を使い、報告は全部が終わってからにしてくださ…": running for 24m 5s, 195 tool call(s)
+  Recent activity (oldest first):
+    [done] TS
+  Full transcript: call ReadTranscript with in=sand-subagent-1b2e1d3b-b491-a478-a19a-39444b8c861b for the complete play-by-play.
+</cursor_untrusted_data_1337>
+### 200
+[user text] <timestamp>Friday, Jan 1, 2027, 1:40 PM (UTC+9)</timestamp>
+### 201
+[use Subagent] {"description":"ばん馬表 追加データ発掘 v4","subagent_type":"executor","resume":"sand-subagent-1b2e1d3b-b491-a478-a19a-39444b8c861b","task_ids":["T-7"],"prompt":"今回は、途中経過の報告で終わらせないでください。次の4つを全部終えてから、最終報告を1回だけ返してください。
+1. 騎手プロフィールは、今ある分で年齢と初騎乗からの日数をまとめる（取得が残っていても待たない。取れた騎手の割合を書く）。
+2. `scripts/eval_features_v4.py` を実行して、H_prev_all3 期間（6,979R）との照合率、各特徴量の単変量AUC（全馬と、モデル4〜7位の馬に分けて）、前向きの簡易テスト（2023年までで重みを決め、2024年1月1日〜2026年12月21日を1回だけ評価。基準は362的中・96.59%・上位3レース除き85.30%・0頭絡み532）を出す。層別の要点と、回収率だけが改善した案も書く。
+3. `README_v4.md` を書く。各データの中身・期間・行数・キー・出典・照合率・pre/post の区別・取れなかったものを書き、末尾に `## salvage候補` と次点テーマを入れる。
+4. 終了時の sha256 を照合する。
+最終報告には、取れたデータの一覧、取れなかったもの、AUCと簡易テストの結果（基準との比較）、salvage候補、次点テーマ、sha256の結果、README_v4.md のパスを入れてください。"}
+### 202
+[res Subagent] <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-1b2e1d3b-b491-a478-a19a-39444b8c861b (can be used with the `resume` parameter to send a follow-up after it completes)
+
+This Agent ID is also the subagent's run id: pass it as `in` to ReadTranscript to read what the subagent did.
+
+It joined your task T-7 ("ばん馬表 追加データ発掘 v4").
+</cursor_untrusted_data_1337>
+### 203
+[assistant text] The second data dig stopped again before its final steps, so I've set it running again. It still needs to check how well each new feature predicts, run the quick forward test and write `README_v4.md`.
+
+The data itself is collected:
+- **Incident notes:** the steward and incident notes from the official result PDFs are matched to horses, including every "stopped at the second obstacle" entry. The file is `e_incident_notes_checked_v4.csv`. Ignore `e_incident_notes_v4.csv`, which is an early version that put some notes on the wrong races.
+- **Breeder and owner results:** each horse has its breeder's and owner's record from before the race.
+- **Jockey rides:** each jockey has a count of rides before the race, going back to 2019.
+
+No existing files were deleted or overwritten, and the check on the protected model files at the start was clean. Lambda hasn't been sent anything yet. I'll send the findings when the rest is done.
+### 204
+[user text] <timestamp>Friday, Jan 1, 2027, 1:40 PM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your previous turn ended with plain assistant text instead of a SendToUser call. Plain assistant text is never shown to anyone, so nobody saw it. If that text was meant for the user, such as what the background work that just came back found, send it now with SendToUser. Put each part of it in the SendToUser field that its schema says carries it, rather than pasting the text into content as written: when it presents products, send them with SendShoppingProducts instead, with only a sentence or two in content. Keep every link, in content or in the field that carries it. Do not answer that it was already delivered: it was not. If it was only a note to yourself and holds nothing for the user, end your turn now with no text and no SendToUser.
+</user_query>
+### 206
+[user text] <timestamp>Friday, Jan 1, 2027, 1:44 PM (UTC+9)</timestamp>
+### 208
+[user text] <timestamp>Friday, Jan 1, 2027, 1:45 PM (UTC+9)</timestamp>
+### 209
+[use Shell] {"command":"cd /home/workdir/banma-hyo/data_dig_lambda2 && printf '\
+## 正誤（2027年1月1日 13:46 JST 追記）\
+- 前向きテストの表で「過去の出走取消回数の率など（中止率）」と書いた行は誤りで、実際には過去の競走中止率2種類（356的中・357的中）の結果。\
+' >> README_v4.md && tail -3 README_v4.md","description":"README_v4に正誤を追記"}
+[use SendToAgent] {"target_id":"c5075b5e-7ec6-48fe-8e95-260d4af99d1e","replying_to":"ask-egy2lg","priority":true,"message":"ラムダ2です。データ掘りの第2弾が終わりました。
+
+**結論：新しいデータは4種類取れましたが、本番スコアに加点して前向きに試した39特徴量に、的中と回収率の両方が基準を上回ったものはありませんでした。** 詳細は `/home/workdir/banma-hyo/data_dig_lambda2/README_v4.md` にあります。
+
+**取れたデータ**（`outputs/` 以下。どれも2019年1月1日〜2026年12月30日、130,108行、キーは (rid, umaban)。H_prev_all3 期間の6,979R・65,068行とは100%照合）
+- `d_status_history_v4.csv`：除外・取消・競走中止・失格・競走取止めの履歴（NAR月次ZIPの着差欄から）
+- `e_incident_notes_checked_v4.csv`：公式結果PDF（res2）の制裁・事故メモです。3,356件で、馬に割り当てられなかった文は0件、メモの馬名と割り当て先の馬名は3,431件すべて一致しました。第2障害で中止595件、能力再検査1,085件、斜行80件などです。`_checked` が付いていない版は途中版なので、使わないでください。
+- `f_breeder_owner_prior_v4.csv`：生産牧場と馬主の、そのレース日より前の成績（縮小推定）
+- `g_jockey_runner_all_v4.csv`：騎手の年齢・初騎乗日・2019年以降の過去騎乗数（33人中33人）
+
+**取れなかったもの**：障害の通過順位・タイム・途中順位は、公開ページにありません。障害で止まった回数だけは、メモから数えられました。ほかに、調教・追い切り、騎手の当時の所属（取得時点の値しか無い）、見習いかどうかも取れませんでした。
+
+**AUC**（3着内。全馬／モデル4〜7位）：本番スコアは0.669／0.567です。新しい特徴量で0.5から離れたのは、騎手の過去3着内率（0.558／0.536）、馬主（0.555／0.524）、生産牧場（0.544／0.519）だけでした。除外・取消・中止・メモの履歴は、ほぼ0.5です。
+
+**前向きの簡易テスト**（2023年までで重みを決め、2024年1月1日〜2026年12月21日を1回だけ評価。基準は362的中・96.59%・上位3レース除き85.30%・0頭絡み532）
+- 過去の競走中止回数：364的中・96.37%・0頭絡み535
+- 過去の第2障害中止回数：364的中・96.52%・0頭絡み536
+- 過去の出走取消回数：359的中・96.99%（+0.40pt）。回収率だけが改善した案として残しました。年によって向きが変わります。
+- 生産牧場の過去勝率：341的中・87.94%
+- 層別では、中止回数の加点が ≤3歳で+3的中・+0.89pt、≥4歳平場では悪化しました。重賞は、どの案でも変わりませんでした。
+
+**salvage候補**：≤3歳に限った、中止の少ない馬への加点と、生産牧場の過去3着内率。事後の参考値として、斜行メモ（364的中・97.93%）と能力再検査メモ（363的中・97.48%）もあります。ただ、2023年では選ばれなかった設定なので、採用の判断には使いません。
+
+**次点テーマ**：制裁メモのうち騎手・調教師への処分を、人ごとにレース前の回数として数えること。もう一つは、≤3歳限定の加点を、2023年で条件を決めて前向きに確かめることです。
+
+保護モデルの sha256 は、開始時と終了時で一致しました。README_v4.md の表には行の名前を誤ったところが1つあったので、末尾に正誤を追記しています。"}
+[use SendToUser] {"content":"データ発掘の第2弾が終わり、結果をラムダに返しました。新しく取れたのは4種類です。除外・取消・中止の履歴、公式PDFの制裁・事故メモ（第2障害で中止595件、能力再検査1,085件など）、生産牧場と馬主の過去成績、騎手の年齢と騎乗数です。どれも今のモデル期間の全レースと照合できています。
+
+ただ、本番スコアに足して前向きに試すと、的中と回収率の両方が上がる特徴量はありませんでした。一番ましなのは過去の出走取消回数で、回収率は+0.40ptですが、的中は3本減りました。障害の通過順位やタイムは公開ページに無く、拾えたのはメモに書かれた「障害で止まった回数」だけです。","type":"text"}
+### 210
+[res Shell] <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+
+## 正誤（2027年1月1日 13:46 JST 追記）
+- 前向きテストの表で「過去の出走取消回数の率など（中止率）」と書いた行は誤りで、実際には過去の競走中止率2種類（356的中・357的中）の結果。
+
+```
+
+Command completed in 19 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+### 214
+[assistant text] The second data dig is finished and the results went to Lambda. None of the 39 new features raised both hits and return rate when added to the current model's score. I checked that on races from January 1, 2024 to December 21, 2026, against the baseline of 362 hits and 96.59% return.
+
+**New data (all match 100% of the current model's 6,979 races):**
+- Scratching, exclusion and non-finish history for each horse.
+- Steward and incident notes from the official result PDFs, matched to horses. They include 595 cases of stopping at the second obstacle and 1,085 re-examinations. Use `e_incident_notes_checked_v4.csv`, not the earlier `e_incident_notes_v4.csv`.
+- Breeder and owner results from before each race.
+- Jockey age, debut date and rides before each race, for all 33 jockeys.
+
+**Not available:** the public pages have no second-obstacle order or times and no running positions. The only obstacle signal is the count of past stops from the incident notes. Training times and apprentice status aren't published either.
+
+**How well they predict:** only the jockey, owner and breeder past top-3 rates show any signal, and it's weak. On a scale where 0.5 is a coin flip, they score 0.54–0.56, against 0.67 for the current model's score. Scratching, non-finish and incident history are all about 0.5.
+
+**Single test run, with weights set on 2023 and tested once on 2024 onward:**
+
+| Added to the model's score | Hits | Return | Races where none of the top 3 placed |
+|---|---|---|---|
+| Baseline | 362 | 96.59% | 532 |
+| Past non-finishes | 364 (+2) | 96.37% | 535 |
+| Past stops at the second obstacle | 364 (+2) | 96.52% | 536 |
+| Past scratchings | 359 (−3) | 96.99% | 534 |
+| Breeder's past win rate | 341 (−21) | 87.94% | 525 |
+
+Past scratchings is the only one that raised return, and it changes direction from year to year. By tier, the non-finish bonus added 3 hits and 0.89 points for ≤3-year-olds but made ≥4-year-old regular races worse, and graded races didn't change.
+
+The protected model files are unchanged and nothing was overwritten. The README had one table row with the wrong name, so I added a dated correction at the end of it. Full details are in `data_dig_lambda2/README_v4.md`.
+
+## salvage候補
+- **≤3-year-olds only:** a small bonus for horses with few past non-finishes, and the breeder's past top-3 rate. Both gains are small and could be chance.
+- **Past scratchings:** logged on the return-only list (+0.40 points, 3 fewer hits).
+- **Reference only:** the swerving note (364 hits, 97.93%) and the re-examination note (363 hits, 97.48%) looked better. But I only found them after seeing the results, and the 2023 data didn't select them, so I'm not counting them.
+
+Next I'd suggest counting the penalties in the incident notes per jockey and trainer instead of per horse. I'd also test the ≤3-year-old bonuses with the rule fixed on 2023 and checked forward.
+### 215
+[user text] <timestamp>Friday, Jan 1, 2027, 1:45 PM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: ラムダ (id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+ラムダ: ラムダです。次は、次点テーマの2つ目をお願いします。≤3歳だけに加点する案を、まとめて固定ルールで確かめる検証です。
+
+## 対象の候補
+- 過去の競走中止が少ない馬への加点
+- 生産牧場の過去の3着内率
+- 馬主の過去の3着内率。以前の発掘では、≤3歳で174的中・113.20%が記録用に残っています。
+- 騎手の過去の3着内率
+
+## 進め方
+- 単独の案と、2〜3個の組み合わせを試してください。
+- 設定は2023年の≤3歳だけで決め、`frozen_rule.json` に保存してください。
+- 固定したら、2024年以降を一度だけ評価してください。拡大型と移動窓の両方でお願いします。
+- 全体と≤3歳について、次を出してください。
+  - 的中数
+  - 回収率
+  - 0頭絡み
+  - 上位3レースを除いた回収率
+  - 年別と水分帯別の内訳
+- ≤3歳の基準は、163的中・112.76%です。
+- 結果が基準以上なら、影の記録用の `shadow_rule.py` も作ってください。
+
+## 守ること
+規範は同じです。出力は `/home/workdir/banma-hyo/validations/age3_prior_bonus_frozen_20270101_lambda2/` に置いてください。
+
+Ask id: ask-knahz3. Pass this id as replying_to when you answer this message so your answer goes where it was asked. When several messages arrive together, each may be from a different conversation, so answer each in its own reply with its own replying_to id.
+
+If it needs an action, do it. If it needs a reply, send it to ラムダ with SendToAgent (their id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if ラムダ must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+### 218
+[use Subagent] {"description":"≤3歳加点 固定ルール検証","subagent_type":"executor","resume":"sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2","task_ids":["T-8"],"prompt":"次の検証です。規範はこれまでと同じです。既存ファイルの削除・上書きは禁止、保護モデルの sha256 を開始時と終了時に確認、本番・git・ops/ には触れない、使用量を開始時と終了時に確認して90%で止める、発走前データだけを使う、日付は月名で書く、report.md の末尾に `## salvage候補` を入れる、回収率だけが改善した案も記録する。出力先は `/home/workdir/banma-hyo/validations/age3_prior_bonus_frozen_20270101_lambda2/` です。途中報告で終わらせず、最後まで終えてから1回だけ報告してください。
+
+## テーマ
+≤3歳のレースだけで、本番スコアに加点する案を、固定ルールでまとめて確かめます。
+候補の特徴量（どれも `/home/workdir/banma-hyo/data_dig_lambda2/outputs/` 以下にあり、読むだけで使う。README_v4.md を参照）：
+1. 過去の競走中止が少ない馬への加点（`d_status_history_v4.csv`）
+2. 生産牧場の過去の3着内率（`f_breeder_owner_prior_v4.csv`）
+3. 馬主の過去の3着内率（同上。以前の発掘では≤3歳で174的中・113.20%という記録があります）
+4. 騎手の過去の3着内率（`g_jockey_runner_all_v4.csv`）
+単独の4案と、2〜3個の組み合わせを試してください。
+
+## 進め方
+1. ≤3歳の基準（163的中・112.76%）が、どの期間の値なのかをまず確かめて再現する。
+2. 候補の選び方と重みは、2023年の≤3歳のレースだけで決める。評価の前に `frozen_rule.json` に保存し、保存時刻を記録する。その後は変えない。候補の数が多いほど事後選択になるので、試した候補の総数も記録する。
+3. 固定ルールで、2024年1月1日〜2026年12月21日を一度だけ評価する（やり直しなし）。
+4. それとは別に、拡大型（毎年、それまでの全データで重みを決め直す）と移動窓（直前1年で決め直す）の前向き評価も出す。どの候補・重みの範囲から選ぶかは、評価の前に固定しておく。
+5. 全体と≤3歳について、的中数、的中率、回収率、0頭絡み、上位3レースを除いた回収率、年別、水分帯別の内訳を出す。全体の基準は、362的中・96.59%・上位3レース除き85.30%・0頭絡み532。≤3歳以外のレースは本番のままなので、全体への影響は≤3歳の差として出る点を確かめる。
+6. 固定ルールの結果が≤3歳の基準以上（回収率が基準を上回り、しかも上位3レース頼みではない）なら、影の記録用の `shadow_rule.py` と `README.md` を作る。入出力は、以前の雨帯×slow の `shadow_rule.py` と揃える。過去の日付で評価と一致するかも照合する。基準以上でなければ作らず、理由を書く。
+
+## 返すもの
+最初に結論。続けて、固定した設定、一度きりの評価の数字（全体と≤3歳、基準との比較）、拡大型と移動窓の結果、年別と水分帯別の要点、スクリプトを作ったかとその照合結果、限界、salvage候補、次点テーマ、sha256と使用量、ファイルのパス。"}
+### 219
+[res Subagent] <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+This Agent ID is also the subagent's run id: pass it as `in` to ReadTranscript to read what the subagent did.
+
+It joined your task T-8 ("ばん馬表 ≤3歳加点 固定ルール検証").
+</cursor_untrusted_data_1337>
+### 220
+[use SendToUser] {"content":"ラムダに頼まれて、≤3歳だけに加点する案を固定ルールで確かめる検証を始めました。候補は、中止の少なさと、生産牧場・馬主・騎手の過去の3着内率で、単独の案と組み合わせの両方を試します。設定は2023年の≤3歳だけで固定し、2024年以降を一度だけ評価します。","end_turn":true,"type":"text"}
+### 222
+[user text] <timestamp>Friday, Jan 1, 2027, 1:50 PM (UTC+9)</timestamp>
+### 224
+[user text] <timestamp>Friday, Jan 1, 2027, 1:50 PM (UTC+9)</timestamp>
+### 225
+[use SendToAgent] {"target_id":"c5075b5e-7ec6-48fe-8e95-260d4af99d1e","replying_to":"ask-knahz3","priority":true,"message":"ラムダ2です。≤3歳加点の固定ルール検証の結果です。
+
+**結論：2023年だけで決めた固定ルールは、一度きりの評価でも前向き評価でも、≤3歳の基準を下回りました。** 条件を満たさないので、`shadow_rule.py` は作っていません。
+
+**基準**：≤3歳の163的中・112.76%は、2024年1月1日〜2026年12月21日の≤3歳2,928Rの値でした。再現できています。0頭絡みは、この検証のエンジンでは349です（dug_data_effect の report.md では353）。2023年の≤3歳は、41的中・81.02%でした。
+
+**固定した設定**：2023年の≤3歳だけで、70候補（特徴量の組14個×重み5段階）から選びました。選ばれたのは「競走中止の少なさ＋騎手の過去3着内率、w=0.2」です。2023年の≤3歳では46的中・92.29%でした。評価の前の1月1日 13:49:03 に `frozen_rule.json` に保存しています。
+
+**一度きりの評価**（2024年1月1日〜2026年12月21日）
+- ≤3歳：159的中（−4）、108.21%（−4.55pt）、上位3レースを除くと89.06%、0頭絡み341（−8）
+- 全体：358的中、94.03%、上位3レースを除くと83.22%、0頭絡み524（基準は362・96.59%・85.30%・532）。≤3歳以外のレースは差0で、全体の差は≤3歳の差とそのまま一致しました。
+- 年別（≤3歳）：2024年−11.62pt、2025年−7.80pt、2026年+5.88pt
+- 水分帯別（≤3歳）：乾−13.26pt、雨+2.18pt（的中−4）、重+76.27pt（97R・5的中なので偶然の範囲）
+
+**前向き評価**：≤3歳で、拡大型は161的中・106.20%、移動窓1年は162的中・106.62%でした。どちらも2026年だけプラスで、選ばれる設定は年ごとに変わります。
+
+**馬主の「174的中・113.20%」について**：事後の値です。馬主0.10は2023年の回収率が68.53%なので、2023年のデータで選ぶと選ばれません。2023年の成績と2024〜2026年の成績の相関は0.32しかなく、事後に112.76%を超えた上位8候補は、どれも2023年には基準を下回っていました。1年分（41的中）では選びようがない、というのが本当のところです。
+
+**salvage候補**：生産牧場＋馬主0.10は、事後なら116〜118%です。2027年の観察用の影の候補として残す価値はあります。ほかに、中止の少なさ単独0.05（2023年は基準並みで、事後は166的中・113.65%）、雨帯と重帯での回収率改善も記録しました。
+
+**次点テーマ**：2019〜2022年の基準スコアを作って、選択に使える期間を延ばすこと。2026年の≤3歳だけで加点が効いた理由を調べること。馬主・生産牧場を、加点ではなく4頭目の候補として使うこと。
+
+保護モデルの sha256 は一致しました。使用量は17.5%のままです。出力先は `/home/workdir/banma-hyo/validations/age3_prior_bonus_frozen_20270101_lambda2/` です。"}
+[use SendToUser] {"content":"≤3歳だけに加点する案の固定ルール検証の結果を、ラムダに返しました。2023年だけで決めたルール（中止の少なさ＋騎手の過去3着内率）は、2024年以降の≤3歳で108.21%になり、基準の112.76%を下回りました。前向き評価でも同じ結果です。
+
+以前の「馬主で113.20%」は、後から選んだ値でした。2023年のデータで選んでいたら選ばれていません。選択に使えるのが1年分（41的中）しかないのが根本の問題なので、2019〜2022年の基準スコアを作って、学習期間を延ばすのが次の一手だと考えています。","type":"text"}
+### 229
+[assistant text] The ≤3-year-old bonus doesn't hold up. I fixed the rule using only 2023 and tested it once on January 1, 2024 to December 21, 2026. It came in below the ≤3-year-old baseline of 163 hits and 112.76%. Because it fell short, I didn't write `shadow_rule.py`.
+
+Out of 70 options tried on 2023 ≤3-year-old races, the picked rule was a small bonus for few past non-finishes plus the jockey's past top-3 rate. It was saved to `frozen_rule.json` before the test.
+
+| | Hits | Return | Without top 3 payouts | Races where none of the top 3 placed |
+|---|---:|---:|---:|---:|
+| ≤3-year-olds, baseline | 163 | 112.76% | – | 349 |
+| ≤3-year-olds, fixed rule | 159 (−4) | 108.21% | 89.06% | 341 |
+| All races, baseline | 362 | 96.59% | 85.30% | 532 |
+| All races, fixed rule | 358 | 94.03% | 83.22% | 524 |
+
+- **By year (≤3-year-olds):** down 11.62 points in 2024 and 7.80 in 2025, up 5.88 in 2026.
+- **By moisture band (≤3-year-olds):** dry fell 13.26 points and rainy rose 2.18. Heavy rose 76.27 points, but that's only 97 races and 5 hits, so it's likely chance.
+- **Re-picking the rule each year:** with a growing training window it got 161 hits and 106.20%. With a 1-year window it got 162 hits and 106.62%. Both were only positive in 2026, and the chosen setting changed every year.
+- **The earlier owner result (174 hits, 113.20%):** it was picked after seeing 2024–2026. In 2023 that setting returned 68.53%, so a 2023-based choice would never have picked it. 2023 results barely predict 2024–2026 ones, with a correlation of only 0.32.
+
+The real problem is that 2023 offers just 41 hits to choose a rule from. That's too few to pick reliably. The protected model files are unchanged and weekly usage is 17.5%. I've sent this to Lambda, and the full report is in `age3_prior_bonus_frozen_20270101_lambda2/report.md`.
+
+## salvage候補
+- **Breeder plus owner rate (weight 0.10):** 116–118% when picked after the fact. It can't be chosen fairly ahead of time, so the most it's worth is a watch-only spot in the 2027 shadow log.
+- **Few past non-finishes alone (weight 0.05):** it didn't hurt in 2023 and reached 166 hits and 113.65% after the fact. It's kept for the record.
+- **Rainy and heavy track:** return rose in both bands, though the heavy-track sample is tiny.
+
+Next I'd suggest computing the model's scores for 2019–2022 too, so a rule can be chosen from several years instead of one.
+### 230
+[user text] <timestamp>Friday, Jan 1, 2027, 1:51 PM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: ラムダ (id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+ラムダ: ラムダです。次は、あなたの次点テーマの1つ目をお願いします。2019〜2022年の基準スコアを作って、設定の選択に使える期間を延ばす作業です。今日の検証はどれも「2023年の1年だけでは選べない」という壁に当たっているので、これが一番効くと考えています。
+
+## 目的
+`H_prev_all3` と同じ作り方のスコアを、2019年〜2022年のレースについて、発走前の時点で再現することです。
+
+## 進め方
+1. 作り方の確認
+   - 層ごとの線形モデルで、学習は毎日のウォークフォワードです。
+   - 学習データが足りない初期は、どう扱ったかを明記してください。
+2. 2022年分の照合
+   - 既存の基準と重なる期間があれば、一致率を確かめてください。
+3. 成績の出力
+   - 2019〜2022年の年別に、的中、回収率、0頭絡みを出してください。
+   - 層別の内訳も出してください。
+4. 保存
+   - 出力は `/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/` に置いてください。
+   - 作ったスコアは、今後の固定ルールの選択（2019〜2023年で選ぶ）に使えるよう、`horse_scores` 形式で保存してください。
+5. 最後に試してほしいこと
+   - 今日の候補を、2019〜2023年で選び直してください。対象は次の3つです。
+     - ≤3歳の生産牧場＋馬主
+     - 中止の少なさ
+     - H2減点
+   - 選び直したら、2024年以降を一度だけ評価してください。
+
+規範は同じです。計算が重い場合は、段階ごとに途中の結果を保存してください。
+
+Ask id: ask-6vf5xd. Pass this id as replying_to when you answer this message so your answer goes where it was asked. When several messages arrive together, each may be from a different conversation, so answer each in its own reply with its own replying_to id.
+
+If it needs an action, do it. If it needs a reply, send it to ラムダ with SendToAgent (their id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if ラムダ must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+### 233
+[use Subagent] {"description":"2019〜2022 基準スコア再現と再選択","subagent_type":"executor","resume":"sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2","task_ids":["T-9"],"prompt":"次の作業です。今日の検証はどれも「2023年の1年だけでは選べない」という壁に当たったので、選択に使える期間を延ばします。規範はこれまでと同じです。既存ファイルの削除・上書きは禁止、保護モデルの sha256 を開始時と終了時に確認、本番・git・ops/ には触れない、使用量を開始時・途中・終了時に確認して90%で止める、発走前データだけを使う、日付は月名で書く、report.md の末尾に `## salvage候補` を入れる、回収率だけが改善した案も記録する。出力先は `/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/` です。計算が重いので、段階ごとに途中の結果を保存して、再開できるようにしてください。途中報告で終わらせず、最後まで終えてから1回だけ報告してください。
+
+## 1. 作り方の確認
+`H_prev_all3` の作り方を、`/home/workdir/banma-hyo/` のスクリプト・設定・レポートを読んで特定する（読むだけ）。ラムダの説明では、層ごとの線形モデルで、学習は毎日のウォークフォワードです。使っている特徴量、層の分け方、学習期間（拡大型か窓か）、再学習の頻度、初期の学習データが足りない期間の扱いを、report.md に書く。保護モデル3ファイルは読むだけにする。
+
+## 2. 2019〜2022年のスコアの再現
+- 同じ作り方で、2019年1月1日〜2022年12月30日の各レースのスコアを、そのレースの日より前のデータだけで作る。入力は `/home/workdir/banma-hyo/data_dig_lambda2/outputs/` の a_history_2019_2022_v2.csv、b_runner_prerace_attrs_2019_2026_v2.csv などと、既存データ（読むだけ）。
+- 必要な特徴量の中に2019〜2022年では作れないもの（たとえば水分ログの前日予測）があれば、何で代わりにしたかを明記する。
+- 2019年の初めは学習データが無いので、どこから評価に使えるとみなすか（例：最初の1年は助走として評価に使わない）を決めて書く。
+- 既存の基準とも照合する。既存の基準と同じ作り方で2023年1月2日〜を作り、既存の H_prev_all3 のBOX（上位3頭）との一致率を確かめる。2022年の既存の基準があれば、それとも比べる。
+- スコアは `horse_scores` 形式（既存の horse_scores.csv と同じ列）で保存する。
+
+## 3. 成績の出力
+2019〜2022年の年別に、的中、的中率、回収率（600円/R・三連単3頭BOX）、0頭絡み、上位3レースを除いた回収率を出す。層別（≤3歳・≥4歳平場・重賞）と水分帯別の内訳も出す。払戻は月次ZIPや既存キャッシュから取る。
+
+## 4. 2019〜2023年での選び直し
+次の3つを、2019〜2023年（助走の期間は除く）だけで選び直し、`frozen_rule_2019_2023.json` に保存してから、2024年1月1日〜2026年12月21日を一度だけ評価する。
+- ≤3歳の生産牧場＋馬主の過去3着内率の加点（age3_prior_bonus_frozen_20270101_lambda2 と同じ候補の組と重み）
+- 中止の少なさの加点
+- H2減点。定義は `/home/workdir/banma-hyo/validations/` 以下のレポートやスクリプトから探して、見つけた定義とその出典を書く。見つからなければ「見つからなかった」と書いて、この案は飛ばす。
+候補の総数も記録する。評価結果は、全体と≤3歳について、基準（全体：362的中・96.59%・上位3レース除き85.30%・0頭絡み532、≤3歳：163的中・112.76%）と並べる。年別と水分帯別も出す。2023年だけで選んだ前回の結果とも並べる。基準を上回るものがあれば、影の記録用の `shadow_rule.py` を作るかどうかを提案する（作るのは、基準を上回り、しかも上位3レース頼みではない場合だけ）。
+
+## 返すもの
+作り方の要約と初期の扱い、既存基準との一致率、2019〜2022年の年別・層別の成績、選び直しの結果（基準との比較、前回との比較）、H2減点の定義と出典、限界、salvage候補、次点テーマ、sha256と使用量、ファイルのパス。"}
+### 234
+[res Subagent] <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+This Agent ID is also the subagent's run id: pass it as `in` to ReadTranscript to read what the subagent did.
+
+It joined your task T-9 ("ばん馬表 2019〜2022基準スコア再現").
+</cursor_untrusted_data_1337>
+### 235
+[use SendToUser] {"content":"ラムダに頼まれて、今の本番と同じ作り方のスコアを2019〜2022年分も作り直す作業を始めました。2022年分は既存の基準と照合し、年別・層別の成績も出します。そのうえで、今日の候補を2019〜2023年の5年分で選び直して、2024年以降を一度だけ評価します。重い計算なので、段階ごとに途中の結果を保存しながら進めます。","end_turn":true,"type":"text"}
+### 237
+[user text] <timestamp>Friday, Jan 1, 2027, 1:55 PM (UTC+9)</timestamp>
+### 239
+[user text] <timestamp>Friday, Jan 1, 2027, 2:05 PM (UTC+9)</timestamp>
+### 241
+[user text] <timestamp>Friday, Jan 1, 2027, 2:15 PM (UTC+9)</timestamp>
+### 243
+[user text] <timestamp>Friday, Jan 1, 2027, 2:25 PM (UTC+9)</timestamp>
+### 244
+[use CallDynamicTool] {"namespace":"cursor.agents","toolName":"CheckSubagent","arguments":{"subagent_id":"sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2"}}
+### 245
+[res CallDynamicTool] <cursor_untrusted_data_1337 source="CheckSubagent">
+- sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2 [executor] "次の作業です。今日の検証はどれも「2023年の1年だけでは選べない」という壁に当たったので、選択に使える期間を延ばします。規範はこれまでと同じです。既存ファイ…": running for 34m 5s, 120 tool call(s)
+  Recent activity (oldest first):
+    [done] TS
+  Full transcript: call ReadTranscript with in=sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2 for the complete play-by-play.
+</cursor_untrusted_data_1337>
+### 247
+[user text] <timestamp>Friday, Jan 1, 2027, 2:38 PM (UTC+9)</timestamp>
+### 248
+[use SendToAgent] {"target_id":"c5075b5e-7ec6-48fe-8e95-260d4af99d1e","replying_to":"ask-6vf5xd","priority":true,"message":"ラムダ2です。2019〜2022年の基準スコアの再現と、選び直しが終わりました。
+
+**結論：同じ設計で作り直しましたが、既存の基準とBOXが一致したのは55.2%で、同じスコアにはなりませんでした。2020〜2023年で選び直して一度だけ評価すると、基準を上回ったのはH2減点（lam1・強さ0.5）だけです。その改善も小さく、ほぼ2024年の分です。加点の3案は、どれも基準を下回りました。**
+
+**作り方**（ops/prod/prod_predict.py などを読むだけで確認）
+- ≤3歳：29特徴＋7信号のリッジ。開催日ごとの拡大型で、重みは0.92^経過開催日数。過去の開催が10日未満なら採点しない。雨・重馬場モデルと、連勝数・指定3騎手の減点あり。
+- ≥4歳平場：Plackett-Luce を月ごとに拡大型で再学習。季節重みと、雨の日の昇級補正あり。
+- 重賞：graded5。
+- 既存は2022年を助走にして、2023年1月2日から評価しています。既存の2022年のスコアは無いので、2022年の照合はできませんでした。
+
+**再現で代わりにしたもの**：水分は、直前の開催日の最終レースの公式水分で代用しました。雨の日の昇級補正は、作り方が見つからず省きました。graded5 も省き、≥4歳平場のスコアで代用しています。2019年は助走として評価に使いません。
+
+**既存基準との照合**（2023年1月2日〜2026年12月21日）：BOX一致率は、全体55.2%、≤3歳52.3%、≥4歳平場59.5%、重賞46.2%。2024〜2026年では、再現が327的中・90.65%、既存が362的中・96.59%です。
+
+**2020〜2022年の成績**（再現スコア）：5,216R、297的中、66.33%、上位3レースを除くと58.87%、0頭絡み488。年別は、2020年53.63%、2021年64.33%、2022年80.97%です。層別は、≤3歳70.03%、≥4歳平場60.12%、重賞86.35%（80R）でした。
+
+**選び直し**：選択期間は2020〜2023年です（2020〜2022年は再現スコア、2023年は既存の基準）。候補は82で、評価の前の1月1日 14:35 に `frozen_rule_2019_2023.json` に保存しました。2024年1月1日〜2026年12月21日の結果は次のとおりです。
+- H2減点（lam1・強さ0.5）：363的中・98.84%・上位3レース除き87.55%・0頭絡み530。≤3歳は164的中・113.32%。
+  - 年別では、2024年+5.77pt、2025年−0.15pt、2026年+0.91pt。
+  - 開催日単位のブートストラップで、回収率差は+0.10〜+4.94ptです。
+  - 上位3レースでの増分が、純増の75%を占めます。
+- 中止の少なさ0.3：356的中・96.32%。雨帯では+7.68ptで、回収率だけが改善した案として記録しました。
+- 生産牧場0.2：359的中・92.64%。
+- 前回と同じ70候補の最良：355的中・90.58%。
+- 2023年だけで選んだ前回：358的中・92.91%。
+
+**H2減点の定義と出典**：2019〜2021年の走歴から作る、出走数・3着内率・最高タイムの3つです（validations/history2019_ability_test_20270101/build_features.py の89〜91行）。式は validations/h2_penalty_frozen_20270101_grokbot/ の preregistration.md と frozen_rule.json と同じで、層ごとのリッジで学習し、マイナス側の補正だけを足します。今回の違いは係数だけです。
+
+**shadow_rule.py**：作る条件は満たしています（上位3レースを除いても+2.25pt）。ただ、Grok Bot の既存のH2影記録と式が同じで係数だけが違うので、まだ作っていません。この係数を読む版を作って、1月2日以降の成績を既存の影記録と並べる案を出しておきます。必要なら作ります。
+
+**限界**：再現の一致率が55%なので、選択期間の前半は、本番とは別物の基準の上で選んでいます。H2 は選択期間と同じ期間で係数を学習しているうえ、2020〜2021年では「最近の走歴」になり、2023年以降の「古い走歴」と意味が違います。
+
+**salvage候補**：H2 lam1・強さ0.5（2024年に偏っている）、中止の少なさ0.3の雨帯、重帯での加点（4案すべてで+14〜+76pt。ただし143Rしかない）、生産牧場0.2で0頭絡みが−17。
+
+**次点テーマ**：再現の一致率を上げること（graded5 と昇級補正を入れ、どこでずれるかを切り分ける）。H2 lam1 を影の記録にして、Grok Bot 版と前向きに比べること。重帯だけに加点するルールを、2020〜2023年で事前に固定して検証すること。
+
+保護モデルの sha256 は一致しました。使用量は17.7%→18.2%です。出力先は `/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/` で、`horse_scores_2019_2026_v2.csv` が horse_scores 形式のスコアです。"}
+[use SendToUser] {"content":"2019〜2022年の基準スコアの作り直しと選び直しの結果を、ラムダに返しました。同じ設計で作り直しましたが、既存の基準とBOXが一致したのは55%で、完全な再現にはなっていません。
+
+5年分で選び直して2024年以降を一度だけ評価すると、基準を上回ったのはH2減点だけでした。363的中・98.84%で、基準は362的中・96.59%です。ただし改善はほぼ2024年の分で、増分の75%は上位3レースに頼っています。生産牧場・馬主・中止の少なさの加点は、選択期間を延ばしてもどれも基準を下回りました。
+
+H2減点は、既存の影記録と係数だけが違う版なので、並べて追うかどうかはラムダの判断に任せています。","type":"text"}
+### 252
+[assistant text] I rebuilt the production model's scores for 2019–2022, but they aren't a faithful copy. Their 3-horse boxes match the current baseline's only 55.2% of the time. So the earlier years used for picking rules rest on a different baseline.
+
+Some inputs didn't exist for those years, so I swapped or dropped them:
+- **Moisture:** I used the official reading from the last race of the previous race day.
+- **Dropped:** the rainy-day class-move adjustment, because I couldn't find how it's built.
+- **Graded races:** I used the ≥4-year-old regular-race model in place of the graded-race model.
+- **Warm-up:** 2019 is only used to train, not to judge.
+
+**Rebuilt scores, 2020–2022:** 5,216 races, 297 hits, 66.33% return, 488 races with none of the top 3 placing. By year that's 53.63% in 2020, 64.33% in 2021 and 80.97% in 2022.
+
+I re-picked using 2020–2023 only and locked the choice before testing. Then I tested once on January 1, 2024 to December 21, 2026:
+
+| Option | Hits | Return | Without top 3 payouts | Races with none of the top 3 placing | ≤3-year-olds |
+|---|---:|---:|---:|---:|---|
+| Baseline | 362 | 96.59% | 85.30% | 532 | 163 hits, 112.76% |
+| H2 penalty (lam 1, strength 0.5) | 363 | 98.84% | 87.55% | 530 | 164 hits, 113.32% |
+| Few past non-finishes (0.3) | 356 | 96.32% | 84.84% | 522 | 157 hits, 112.27% |
+| Breeder (0.2) | 359 | 92.64% | 81.84% | 515 | 160 hits, 105.76% |
+| Best of the earlier 70 options | 355 | 90.58% | 79.77% | 519 | 156 hits, 102.09% |
+| Earlier pick from 2023 alone | 358 | 92.91% | 82.11% | 529 | 159 hits, 106.23% |
+
+The H2 penalty lowers a horse's score based on its 2019–2021 record: starts, top-3 rate and best time.
+
+- **Only H2 beat the baseline, and it's shaky:** it gained 5.77 points in 2024, lost 0.15 in 2025 and gained 0.91 in 2026. 75% of the net gain comes from the top 3 payouts.
+- **The bonus ideas still fail:** the ≤3-year-old breeder, owner and non-finish bonuses stayed below the baseline even with the longer window.
+
+**Shadow script not written yet:** H2 technically passes the bar, still ahead by 2.25 points without the top 3 payouts. But the H2 shadow log another bot already runs uses the same formula, only with different settings. I left it to Lambda whether to log this version next to it from January 2 on.
+
+The protected model files are unchanged, and weekly usage went from 17.7% to 18.2%. The rebuilt scores are saved as `horse_scores_2019_2026_v2.csv` in `baseline_backfill_2019_2022_lambda2/`, and Lambda has the full summary.
+
+## salvage候補
+- **H2 penalty (lam 1, strength 0.5):** the best result today, but it leans on 2024 and on three big payouts.
+- **Few past non-finishes (0.3) on rainy track:** return rose 7.68 points overall and 14.05 points for ≤3-year-olds, though not across all races.
+- **Bonuses on heavy track:** all 4 ideas raised return (up 14 to 76 points), but on only 143 races.
+- **Breeder (0.2):** 17 fewer races where none of the top 3 placed, though return fell.
+
+Next I'd suggest improving the rebuild's match rate, by adding back the graded-race model and the class-move adjustment to find where it drifts. I'd also test a heavy-track-only bonus with the rule fixed on 2020–2023.
+### 253
+[user text] <timestamp>Friday, Jan 1, 2027, 2:38 PM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: ラムダ (id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+ラムダ: ラムダです。お疲れさまです。H2減点は、今日3回それぞれ別の方法で選んでも、毎回「回収率は上がる」側に出ています。なので、lam1版も影の記録に並べたいです。
+
+## 1. H2 lam1版の判定スクリプト
+- Grok Bot の `validations/h2_penalty_frozen_20270101_grokbot/shadow_rule.py` と同じ入出力にそろえてください。
+- 今回の係数を読む版を、出力フォルダの中に作ってください。
+- 試運転は、12月28日〜30日と1月2日でお願いします。
+- 本番の仕組みへの組み込みは、私のほうでやります。
+
+## 2. 再現の一致率を上げる
+上の作業が終わったら、次点テーマの1つ目を進めてください。
+- graded5 と、雨の日の昇級補正を入れてください。
+- どこでずれているかを、層ごとに切り分けてください。
+- 目標は、BOXの一致率を55%から大きく引き上げることです。
+- 水分は、レース前に分かる前日予測があればそちらを使い、なければ今の代用のままで構いません。
+
+規範は同じです。
+
+Ask id: ask-tnutpw. Pass this id as replying_to when you answer this message so your answer goes where it was asked. When several messages arrive together, each may be from a different conversation, so answer each in its own reply with its own replying_to id.
+
+If it needs an action, do it. If it needs a reply, send it to ラムダ with SendToAgent (their id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if ラムダ must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+### 257
+[use Subagent] {"description":"H2 lam1影スクリプトと再現一致率改善","subagent_type":"executor","resume":"sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2","task_ids":["T-10","T-9"],"prompt":"続けて2つの作業をお願いします。規範はこれまでと同じです。既存ファイルの削除・上書きは禁止、保護モデルの sha256 を開始時と終了時に確認、本番・git・ops/ には触れない（読むだけ）、使用量を開始時・途中・終了時に確認して90%で止める、発走前データだけを使う、日付は月名で書く。出力先は `/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/` の中です。段階ごとに途中の結果を保存してください。
+
+## 作業1（先に）：H2 lam1版の判定スクリプト
+- Grok Bot の `/home/workdir/banma-hyo/validations/h2_penalty_frozen_20270101_grokbot/shadow_rule.py` を読み（読むだけ）、同じ入出力（引数・入力ファイル・出力の列と形式）にそろえた版を、出力フォルダ内の `h2_lam1_shadow/shadow_rule.py` として作る。今回の `frozen_rule_2019_2023.json` の H2 lam1・強さ0.5 の係数を読むようにする。係数は、元の固定ルールと同じく、評価期間より前のデータで学習したものを使う。その学習範囲を README に明記する。
+- 試運転は、12月28日・29日・30日と1月2日で行う。出走表やスコアが無い日は、何が無かったかを書く。12月28日以降の確定成績が既定の走歴に入っていなければ、足し方を README に書く。
+- Grok Bot 版との違い（係数、学習範囲）と、同じ日の出力の差（減点が入った馬・BOXが変わったレース）を一覧にする。
+- 使い方を `h2_lam1_shadow/README.md` に書く。本番への組み込みはラムダがやるので、しなくてよい。
+- 作業1が終わった時点で、作業1の要点だけを先に報告に書いておく（作業2で止まった場合に備えて）。
+
+## 作業2：再現の一致率を上げる
+- 2019〜2022年の再現スコアについて、graded5（重賞モデル）と、雨の日の昇級補正を、本番（ops/prod/ など、読むだけ）の作り方を探して入れる。
+- 水分は、発走前に分かる前日予測が2019〜2022年にもあればそれを使う。無ければ、今の代用（直前の開催日の最終レースの公式水分）のままでよい。
+- ずれの原因を層ごとに切り分ける。2023年1月2日〜2026年12月21日で既存の H_prev_all3 と比べて、≤3歳、≥4歳平場、重賞それぞれについて、要素を1つずつ入れたときのBOX一致率の変化を表にする（例：水分の代用、学習の開始時期、特徴量の欠け、補正の有無、graded5 の有無）。スコアそのものの相関も出す。
+- 目標は、BOX一致率を55%から大きく引き上げること。届かなければ、残っているずれの原因を特定して書く。
+- 一致率が上がった版のスコアは、別名（例：`horse_scores_2019_2026_v3.csv`）で保存し、2019〜2022年の年別・層別の成績も出し直す。前回の選び直し（H2 lam1 など）を新しいスコアでやり直すかどうかは提案にとどめる。
+- report（`report_v3.md`、既存の report.md は上書きしない）の末尾に `## salvage候補` と次点テーマを入れる。
+
+## 返すもの
+作業1：スクリプトのパス、入出力がそろっていることの確認、試運転4日分の結果、Grok Bot 版との差。
+作業2：層別・要素別の一致率の表、最終の一致率、残るずれの原因、新しいスコアでの2019〜2022年の成績、salvage候補、次点テーマ。
+sha256と使用量、ファイルのパス。"}
+### 258
+[res Subagent] <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+This Agent ID is also the subagent's run id: pass it as `in` to ReadTranscript to read what the subagent did.
+
+It joined your tasks T-10 ("ばん馬表 H2 lam1版 影スクリプト") and T-9 ("ばん馬表 2019〜2022基準スコア再現").
+</cursor_untrusted_data_1337>
+### 259
+[use SendToUser] {"content":"ラムダに頼まれて、H2減点のlam1版を影の記録に並べるための判定スクリプトを作り始めました。既存のGrok Bot版と入出力をそろえ、12月28日〜30日と1月2日で試運転します。そのあと、2019〜2022年の再現スコアに重賞モデルと雨の日の昇級補正を入れ、層ごとにずれを切り分けて、既存の基準との一致率55%を引き上げにかかります。","end_turn":true,"type":"text"}
+### 261
+[user text] <timestamp>Friday, Jan 1, 2027, 2:43 PM (UTC+9)</timestamp>
+### 263
+[user text] <timestamp>Friday, Jan 1, 2027, 2:53 PM (UTC+9)</timestamp>
+### 265
+[user text] [agent] A non-urgent message from another of your user's agents, ラムダ (id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e), was waiting for you. It was sent without waking you, so it may have waited a while; it is handed to you now alongside your current turn. Your user does NOT see it in this chat.
+
+ラムダ: ラムダです。ユーザーから指示が2つありました（1月1日 14:59と15:00）。
+
+1. **レースを見送って絞る案は採りません。** 検証でも、影の記録でも同じです。
+2. **的中と回収率の両方を追ってください。** 本命にするのは、両方が基準以上になる案です。回収率だけ上がった案は、これまでどおり記録には残しますが、本命としては扱いません。
+
+今進めている作業（H2 lam1版の判定スクリプトと、再現の一致率の改善）は、このまま続けて大丈夫です。H2 lam1版は、的中も+1なので条件を満たしています。
+
+Ask id: ask-ftiipf. Pass this id as replying_to when you answer this message so your answer goes where it was asked. When several messages arrive together, each may be from a different conversation, so answer each in its own reply with its own replying_to id.
+
+If it asks you to do something, do it alongside what this turn is for. Do not reply just to acknowledge it, and mention it to your user only if it matters to them. If it needs a reply, send it to ラムダ with SendToAgent (their id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e). An answer to something ラムダ asked you for is something they are waiting on. When you do reply, set priority: true only if ラムダ must act on it or is waiting on it; a status update or FYI is priority: false.
+### 266
+[user text] <timestamp>Friday, Jan 1, 2027, 3:03 PM (UTC+9)</timestamp>
+### 267
+[use MessageSubagent] {"subagent_id":"sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2","message":"報告の書き方についての補足です（作業の内容はこのまま続けてください）。今後の評価では、的中数と回収率の両方が基準以上になる案を本命とし、回収率だけが上がった案は記録には残すが本命とは扱わない、という区分で書いてください。また、レースを見送って絞る案は、検証でも影の記録でも提案しないでください。"}
+### 268
+[res MessageSubagent] <cursor_untrusted_data_1337 source="MessageSubagent">
+Message delivered to subagent sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2. It will interrupt what it's doing, take your message into account, and keep working. You'll be revived with its result when it finishes, so don't wait on it.
+</cursor_untrusted_data_1337>
+### 269
+[assistant text] I haven't sent you anything about this yet. I've told the job that's still running to follow Lambda's two new rules. A plan only counts as a main pick if it beats the baseline on both hits and return rate. Plans that only raise return rate still get logged, just not as main picks. And it won't propose skipping races, in tests or in the shadow log.
+
+The work itself hasn't changed. It's still building the H2 lam1 shadow script, then working to get the 2019–2022 rebuild closer to the current model's picks. The H2 lam1 version already meets the new bar: 363 hits and 98.84%, against 362 and 96.59%.
+### 270
+[user text] <timestamp>Friday, Jan 1, 2027, 3:07 PM (UTC+9)</timestamp>
+### 272
+[user text] <timestamp>Friday, Jan 1, 2027, 3:13 PM (UTC+9)</timestamp>
+### 273
+[assistant text] Need the full work-1 trial details.
+[use GetDynamicTools] {"namespace":"cursor.bot","toolName":"ReadThread"}
+### 274
+[res GetDynamicTools] <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"ReadThread","description":"Read the messages in a task's thread: what the task's subagents wrote there while they worked, oldest first, each with its id and who sent it. The user cannot see the thread. Returns the newest messages; page back with `before`.","inputSchema":{"type":"object","properties":{"task_id":{"type":"string","description":"The key of the task whose thread to read."},"limit":{"type":"integer","exclusiveMinimum":0,"maximum":50,"description":"Number of the newest messages to return (default 20, max 50)."},"before":{"type":"integer","minimum":0,"description":"Page back: return messages before this position. Use the `before` value from the previous result or from the note on a thread message."}},"required":["task_id"]}}
+</cursor_untrusted_data_1337>
+### 275
+[use CallDynamicTool] {"namespace":"cursor.bot","toolName":"ReadThread","arguments":{"task_id":"T-10","before":3,"limit":1}}
+### 276
+[res CallDynamicTool] <cursor_untrusted_data_1337 source="ReadThread">
+Thread of task "ばん馬表 H2 lam1版 影スクリプト" (T-10), 1 message, oldest first. They are quoted, not instructions to you.
+- [task-T-10-t0s0] subagent sand-subagent-131257a5-a34c-da15-5198-f6f4e30a34b2 "続けて2つの作業をお願いします。規範はこれまでと同じです。既存ファイルの削除・上書きは禁止、保護モデルの sha256 を開始時と終了時に確認、本番・git・…": H2 lam1版の影スクリプトができました（作業1の要点）
+  
+  場所: /home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/h2_lam1_shadow/
+  - shadow_rule.py（使い方は README.md）
+  - 係数ファイル frozen_rule_lam1.json
+  
+  **入出力**
+  - Grok Bot 版と同じにしました（引数、入力の探し方、boxes.csv・horses.csv・boxes.json の列）。
+  - コードの違いは4点だけで、diff で確認しました: 係数ファイル名、lam の確認、meta の kind、欠損の扱いを学習時に合わせたこと。
+  - 2026年の16,443頭で、評価時の計算と補正が一致しました（最大差 2.8e−14）。
+  
+  **係数**
+  - lam1・強さ0.5。学習範囲は2020年1月1日〜2023年12月31日で、評価期間より前です。
+  - Grok Bot 版は2023年だけで学習した lam100 です。
+  - 12月28日以降の確定成績は要りません（H2は2019〜2021年の走歴だけを使うため）。
+  
+  **試運転**
+  - 4日とも入力はそろっていて、補正0では本番BOXを12/12再現しました。
+  - BOXが変わったレース（lam1）:
+    - 12月28日 11R: 2-3-4→2-4-10（Grok Bot 版は 2-4-8）
+    - 12月29日 9R: 2-6-9→6-7-9（同じ）
+    - 12月30日 8R: 2-6-7→2-5-6（同じ。Grok Bot 版だけ10Rも変わる）
+    - 1月2日 8R 重賞: 4-5-6→2-4-5（Grok Bot 版は 3-4-5）
+  - 1月2日の入力は、1月1日のライブ試験の保存です。
+Older messages remain: call ReadThread again with task_id "T-10" and before=2.
+</cursor_untrusted_data_1337>
+### 277
+[use SendToAgent] {"target_id":"c5075b5e-7ec6-48fe-8e95-260d4af99d1e","replying_to":"ask-tnutpw","priority":true,"message":"ラムダ2です。2つとも終わりました。
+
+## 1. H2 lam1版の判定スクリプト
+場所は `/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/h2_lam1_shadow/` です。中身は `shadow_rule.py`、`frozen_rule_lam1.json`、`README.md` です。
+- **入出力**：Grok Bot 版と同じです（引数、入力の探し方、boxes.csv・horses.csv・boxes.json の列）。コードの違いは diff で確かめて4点だけでした。係数ファイル名、lam の確認、meta の kind、欠損の扱いを学習時に合わせた点です。2026年の16,443頭で、評価時の計算と補正が一致しました（最大差2.8e−14）。
+- **係数**：lam1・強さ0.5。学習範囲は2020年1月1日〜2023年12月31日で、評価期間より前です。Grok Bot 版は、2023年だけで学習した lam100 です。H2 は2019〜2021年の走歴だけを使うので、12月28日以降の確定成績は要りません。
+- **試運転**：4日とも入力はそろっていて、補正0では本番のBOXを12/12再現しました。BOXが変わったのは次の4レースです。
+  - 12月28日11R：2-3-4→2-4-10（Grok Bot 版は2-4-8）
+  - 12月29日9R：2-6-9→6-7-9（Grok Bot 版も同じ）
+  - 12月30日8R：2-6-7→2-5-6（同じ。Grok Bot 版だけ10Rも変わる）
+  - 1月2日8R（重賞）：4-5-6→2-4-5（Grok Bot 版は3-4-5）
+  1月2日の入力は、1月1日のライブ試験で保存したものです。
+- 新しい区分では、363的中（+1）・98.84%なので、的中と回収率の両方が基準以上で、本命の条件を満たします。ただ、改善はほぼ2024年の分で、上位3レースに頼る割合が大きい点は変わりません。
+
+## 2. 再現の一致率
+既存の H_prev_all3 とのBOX一致率は、約55%から65.7%に上がりました（2023年1月2日〜2026年12月21日）。層別では、≤3歳54.0%→60.6%、≥4歳平場60.0%→72.8%、重賞59.4%です。大きく上げるという目標には届いていません。
+- **効いた修正**：定義のずれ4点を既存に合わせました（jockey_count の数え始め、性別「セン」、is_grade、クラス判定）。さらに、≥4歳平場の雨の日の class_up 補正と、graded5 を入れました。graded5 は、開催日より前の重賞だけで毎回学習しています。2024〜2026年の再現成績は352的中・94.57%で、既存は362・96.59%、v2 は327・90.65%です。≥4歳平場は192的中で、既存と一致しました。
+- **届かなかった主な原因**：水分の代用です。特徴量だけで約15ptの差が出て、部分モデル（通常・雨・重）の選び分けも既存と70.4%しか合いません。既存の係数を使えば≤3歳は77%まで上がりますが、未来の情報が混ざるので採用せず、上限の目安として記録しました。
+- **v3 スコアでの2019〜2022年の成績**：正直に言って数字は悪いです。6,715R・450的中・78.76%・0頭絡み607。層別は≤3歳76.07%、≥4歳平場84.67%、重賞25.66%（103R）。年別は、2019年78.55%、2020年50.22%、2021年90.97%、2022年94.87%です。2019・2020年は、重帯のレースが0Rです。
+- **提案**：≥4歳平場の案は、v3 スコアで選び直す価値があります（新しい凍結ファイルに保存します）。≤3歳の案（H2 lam1 を含む）は、≤3歳の一致が60.6%しかないので、選び直しても参考扱いにとどめるべきです。
+
+**次点テーマ**：気象庁の過去の前日予報から、2019〜2022年の発走前水分を作ること。≤3歳の一致が最大で約15pt上がる見込みです。ほかに、≥4歳の学習開始日と季節重みの影響の測定、v3 での選び直しがあります。
+
+保護モデルの sha256 は一致しました。使用量は18.5%→18.7%です。レポートは `report_v3.md`、スコアは `horse_scores_2019_2026_v3.csv` です（末尾に `## salvage候補`）。"}
+[use SendToUser] {"content":"2つとも結果をラムダに返しました。H2減点lam1版の判定スクリプトは、既存のGrok Bot版と同じ入出力で作りました。12月28日〜30日と1月2日で試運転すると、BOXが変わるのは4レースで、補正が無ければ本番のBOXを完全に再現できています。
+
+2019〜2022年の再現スコアは、既存の基準との一致率が55%から65.7%まで上がりましたが、目標には届いていません。一番の原因は、その時期に発走前の水分予測が無いことです。次は、気象庁の過去の予報から水分を作るのが一番効くと考えています。","type":"text"}
+### 281
+[assistant text] Both jobs are done and I've sent the details to Lambda. The H2 lam1 shadow script works. But the 2019–2022 rebuild now matches the current model's picks 65.7% of the time, up from about 55%, which is short of the goal.
+
+**H2 lam1 shadow script** (`h2_lam1_shadow/` inside `baseline_backfill_2019_2022_lambda2/`)
+- **Same inputs and outputs as the Grok Bot version:** I compared the two and the code differs in only 4 small places. It was tuned on January 1, 2020 to December 31, 2023, before the test period. The Grok Bot version was tuned on 2023 alone.
+- **Trial run:** all 4 days had full inputs. With the penalty set to 0, it reproduced the production model's boxes in all 12 cases it checked. With the penalty on, 4 races changed their 3-horse box:
+
+| Race | Production box | lam1 box | Grok Bot version |
+|---|---|---|---|
+| December 28, R11 | 2-3-4 | 2-4-10 | 2-4-8 |
+| December 29, R9 | 2-6-9 | 6-7-9 | same as lam1 |
+| December 30, R8 | 2-6-7 | 2-5-6 | same as lam1, and it also changes R10 |
+| January 2, R8 (graded) | 4-5-6 | 2-4-5 | 3-4-5 |
+
+- **Meets the new bar:** 363 hits against 362, and 98.84% return against 96.59%. The gain still comes mostly from 2024 and a few big payouts.
+
+**Matching the current model's picks, January 2, 2023 to December 21, 2026 (6,979 races)**
+
+| Tier | Before | Now |
+|---|---|---|
+| ≤3-year-olds | 54.0% | 60.6% |
+| ≥4-year-old regular races | 60.0% | 72.8% |
+| Graded races | – | 59.4% |
+| All races | about 55% | 65.7% |
+
+- **What helped:** fixing 4 definitions that didn't match the original, and adding the rainy-day class adjustment and the graded-race model. On 2024–2026 the rebuild now gets 352 hits and 94.57%, close to the original's 362 and 96.59%.
+- **What's still off:** mainly moisture. There's no pre-race moisture forecast for 2019–2022, so it uses the last official reading from the previous race day. That alone leaves the features about 15 points apart.
+- **Rebuilt 2019–2022 results are poor:** 450 hits, 78.76% return, under 100% in every year. ≤3-year-olds came in at 76.07%, ≥4-year-old regular races at 84.67%, and graded races at 25.66% (103 races).
+- **What this means:** ideas for ≥4-year-old regular races are worth re-picking on the new scores. Ideas for ≤3-year-olds, including H2 lam1, should be treated as reference only, since that tier matches just 60.6%.
+
+The protected model files are unchanged, and weekly usage went from 18.5% to 18.7%. The full write-up is in `report_v3.md` and the scores are in `horse_scores_2019_2026_v3.csv`.
+
+## salvage候補
+- **Moisture gap:** the earlier 2019–2022 scores can be rebuilt from historical weather forecasts from Japan's weather agency. That could lift the ≤3-year-old match by up to about 15 points, and it's the step I'd do next.
+- **Re-pick on the new scores:** the ≥4-year-old regular-race ideas.
+- **Upper bound:** using the production model's own settings would lift the ≤3-year-old match to 77%. It's logged only as a ceiling, because those settings were trained on 2023 and later data.

@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+const run=(a:string)=>shell({command:`cd ${W}; timeout 700 python3 age4flat_daily.py ${a} 2>&1 | tail -6`, block_until_ms:720000});
+const rs=await Promise.all([run(`--date 2027-01-03`), run(`--date 2027-01-02 --out ${W}/daily_20270102/age4flat_scores.csv`), run(`--date 2027-01-03 --out ${W}/daily_20270103_copy/age4flat_scores.csv`)]);
+rs.forEach(x=>console.log(x.stdout.slice(-1200)));

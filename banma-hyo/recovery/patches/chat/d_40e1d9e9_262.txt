@@ -1,0 +1,97 @@
+<cursor_untrusted_data_redacted source="TS">
+#!/usr/bin/env python3
+"""基準 H_prev_all3 × 再建 P4_layer_rule 合議BOX検証。事前登録 preregistered_rules.json に従う。入力は読み取り専用。"""
+import ast, json
+import numpy as np, pandas as pd
+OUT = '/home/workdir/banma-hyo/validations/consensus_box_20270101/'
+HYO = '/home/workdir/banma-hyo/'
+RB = '/home/workdir/banma-v2-rebuild/experiments/'
+STAKE = 600
+LAYERS = ['≤3歳', '≥4歳平場', '重賞']
+RULES = ['R1', 'R2', 'R3', 'R4']
+
+def judge_box(box, plist, t3, dh):
+    b = set(int(x) for x in str(box).split('-'))
+    assert len(b) == 3, box
+    h, p = 0, 0.0
+    for combo, yen in plist:
+        if set(combo) == b:
+            h = 1; p += float(yen)
+    k = len(b & t3)
+    z = int(k == 0 and not bool(dh))
+    return h, p, z, k
+
+def fmt(s):
+    return '-'.join(map(str, sorted(int(x) for x in s)))
+
+# ---------- データ ----------
+H = pd.read_pickle(HYO + 'validations/missed_horse_profile_20270101/horse_dataset.pkl')
+H = H[['rid', 'date', 'layer', 'umaban', 'score', 'model_rank', 'in_box']].rename(columns={'score': 'score_b', 'model_rank': 'mr_b'})
+R = pd.read_csv(HYO + 'validations/missed_horse_profile_20270101/race_dataset.csv')
+R['pays_p'] = R['pays'].apply(ast.literal_eval)
+R['t3'] = R['top3set'].apply(lambda s: set(ast.literal_eval(s)))
+
+p4 = pd.read_csv(RB + 'outputs/phase4_scores.csv.gz')
+p4 = p4[(p4.model == 'P4_layer_rule') & p4.split.isin(['Split3_Fold2024', 'Split3_Fold2025', 'Split3_Fold2026'])]
+p7 = pd.read_csv(RB + 'phase7/phase7_rule_scores.csv.gz')
+p7 = p7[(p7.model == 'P4_layer_rule') & (p7.split == 'Split3_Fold2024_innerSel2023H2')]
+P = pd.concat([p4, p7])[['rid', 'umaban', 'score', 'split']].rename(columns={'score': 'score_p'})
+assert not P.duplicated(['rid', 'umaban']).any()
+
+M = H.merge(P, on=['rid', 'umaban'], how='inner')
+cnt_h = H.groupby('rid').size(); cnt_m = M.groupby('rid').size()
+bad = [r for r in cnt_m.index if cnt_h[r] != cnt_m[r]]
+print('races with P4', M.rid.nunique(), 'runner-count mismatch races', len(bad))
+M = M[~M.rid.isin(bad)].copy()
+
+# 順位
+M = M.sort_values(['rid', 'mr_b', 'umaban']).copy()
+M['rb'] = M.groupby('rid').cumcount() + 1
+M = M.sort_values(['rid', 'score_p', 'umaban'], ascending=[True, False, True]).copy()
+M['rp'] = M.groupby('rid').cumcount() + 1
+M['borda'] = M.rb + M.rp
+def z(s):
+    sd = s.std(ddof=0)
+    return (s - s.mean()) / sd if sd > 0 else s * 0.0
+M['zb'] = M.groupby('rid').score_b.transform(z)
+M['zp'] = M.groupby('rid').score_p.transform(z)
+M['zavg'] = (M.zb + M.zp) / 2
+
+base_set = M[M.in_box == 1].groupby('rid').umaban.apply(set)
+p4_set = M[M.rp <= 3].groupby('rid').umaban.apply(set)
+
+def pick(g, keys, asc, locked=()):
+    chosen = list(locked)
+    rest = g[~g.umaban.isin(chosen)].sort_values(keys + ['rb', 'umaban'], ascending=asc + [True, True])
+    chosen += list(rest.umaban.head(3 - len(chosen)))
+    assert len(chosen) == 3
+    return set(int(x) for x in chosen)
+
+rows = []
+for rid, g in M.groupby('rid'):
+    bs, ps = base_set[rid], p4_set[rid]
+    inter = bs & ps
+    rows.append(dict(rid=rid, box_base=fmt(bs), box_p4=fmt(ps), overlap=len(inter),
+                     box_R1=fmt(pick(g, ['borda'], [True])),
+                     box_R2=fmt(pick(g, ['borda'], [True], inter)),
+                     box_R3=fmt(pick(g, ['zavg'], [False])),
+                     box_R4=fmt(pick(g, ['rb'], [True], inter))))
+BX = pd.DataFrame(rows)
+
+D = R[['rid', 'date', 'layer', 'year', 'half', 'band_prerace', 'box', 'hit', 'pay', 'zero', 'pays_p', 't3', 'deadheat']].merge(BX, on='rid', how='inner')
+print('baseline stored box == recomputed base set', (D.box == D.box_base).mean(), (D.box != D.box_base).sum())
+D['agree'] = np.where(D.overlap == 3, '一致', '食い違い')
+
+def ev(df, col):
+    out = [judge_box(b, pl, t3, dh) for b, pl, t3, dh in zip(df[col], df.pays_p, df.t3, df.deadheat)]
+    return pd.DataFrame(out, columns=['h', 'p', 'z', 'k'], index=df.index)
+
+for name, col in [('base', 'box_base'), ('p4', 'box_p4')] + [(r, 'box_' + r) for r in RULES]:
+    e = ev(D, col)
+    for c in e.columns:
+===== README =====
+README.md:8:- summary_overall_layers.csv、breakdown_year_half_moisture.csv、agreement_overlap_breakdown.csv、bootstrap_meeting_day.csv、judgement.csv、top3_contribution.csv、reference_2023H2.csv
+preregistered_rules.json:33:      "水分帯別（発走前 band_prerace）",
+[kept] r
+[cells[3]]
+</cursor_untrusted_data_redacted>

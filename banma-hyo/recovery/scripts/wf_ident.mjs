@@ -1,0 +1,11 @@
+import fs from 'fs';
+const [file, lineNo, ident, out] = process.argv.slice(2);
+const o = JSON.parse(fs.readFileSync(file,'utf8').split('\n')[Number(lineNo)-1]);
+let code='';
+for (const c of o.message.content) if (c.type==='tool_use') code += (c.input.code||'')+'\n';
+code = code.replace(/^\s*import\s[^;]*?from\s+['"][^'"]+['"];?/gm, '');
+const cut = code.indexOf('await writeFile');
+const src = code.slice(0, cut) + `\n;globalThis.__out = ${ident};`;
+const AsyncFunction = Object.getPrototypeOf(async function(){}).constructor;
+await new AsyncFunction(src)();
+fs.writeFileSync(out, globalThis.__out); console.log(globalThis.__out.length);

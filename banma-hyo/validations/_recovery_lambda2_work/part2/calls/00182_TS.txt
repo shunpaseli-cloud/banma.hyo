@@ -1,0 +1,3 @@
+import { read, shell } from "bot/box";
+const [a]=await Promise.all([read({path:"/workspace/banma-moisture-v2-runtime/frontend/scripts/moisture_v2.py"})]);
+console.log(a.content.slice(0,22000));

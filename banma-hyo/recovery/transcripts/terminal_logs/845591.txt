@@ -1,0 +1,115 @@
+---
+pid: 809719
+cwd: "/tmp/lambda_t172/nar"
+command: "mkdir -p /tmp/lambda_t172/nar && cd /tmp/lambda_t172/nar\nfor d in 2026-12-28 2026-12-29 2026-12-30 2027-01-02; do\n  dd=$(echo $d | sed 's/-/%2f/g')\n  for r in $(seq 1 12); do\n    rr=$(printf %02d $r)\n    curl -s -L -A \"Mozilla/5.0\" -o mark_${d}_r${rr}.html \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=${dd}&k_babaCode=3&k_raceNo=${r}\"\n    curl -s -L -A \"Mozilla/5.0\" -o deba_${d}_r${rr}.html \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=${dd}&k_babaCode=3&k_raceNo=${r}\"\n  done\n  curl -s -L -A \"Mozilla/5.0\" -o refund_${d}.html \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_raceDate=${dd}&k_babaCode=3\"\ndone\nls | wc -l\npython3 - <<'EOF'\nimport re,glob\nfrom bs4 import BeautifulSoup\nfor f in sorted(glob.glob(\"mark_*.html\"))+sorted(glob.glob(\"deba_*.html\"))+sorted(glob.glob(\"refund_*.html\")):\n    t=re.sub(r'\\s+',' ',BeautifulSoup(open(f,encoding='utf-8',errors='replace').read(),'html.parser').get_text(' '))\n    print(f, len(t), \"成績\" if \"競走成績\" in t else \"-\", \"出馬表\" if \"出馬表\" in t else \"-\", \"err\" if \"情報がありません\" in t else \"\", \"三連単\" if \"三連単\" in t else \"\")\nEOF"
+status: succeeded
+started_at: 2026-12-31T22:33:12.098Z
+running_for_ms: 261969   
+---
+111
+mark_2026-12-28_r01.html 2062 成績 出馬表  三連単
+mark_2026-12-28_r02.html 2122 成績 出馬表  三連単
+mark_2026-12-28_r03.html 2143 成績 出馬表  三連単
+mark_2026-12-28_r04.html 2081 成績 出馬表  三連単
+mark_2026-12-28_r05.html 2153 成績 出馬表  三連単
+mark_2026-12-28_r06.html 2132 成績 出馬表  三連単
+mark_2026-12-28_r07.html 2155 成績 出馬表  三連単
+mark_2026-12-28_r08.html 2110 成績 出馬表  三連単
+mark_2026-12-28_r09.html 2161 成績 出馬表  三連単
+mark_2026-12-28_r10.html 2176 成績 出馬表  三連単
+mark_2026-12-28_r11.html 2146 成績 出馬表  三連単
+mark_2026-12-28_r12.html 2064 成績 出馬表  三連単
+mark_2026-12-29_r01.html 2177 成績 出馬表  三連単
+mark_2026-12-29_r02.html 2160 成績 出馬表  三連単
+mark_2026-12-29_r03.html 1981 成績 出馬表  三連単
+mark_2026-12-29_r04.html 2078 成績 出馬表  三連単
+mark_2026-12-29_r05.html 2132 成績 出馬表  三連単
+mark_2026-12-29_r06.html 2059 成績 出馬表  三連単
+mark_2026-12-29_r07.html 2167 成績 出馬表  三連単
+mark_2026-12-29_r08.html 2151 成績 出馬表  三連単
+mark_2026-12-29_r09.html 2153 成績 出馬表  三連単
+mark_2026-12-29_r10.html 2072 成績 出馬表  三連単
+mark_2026-12-29_r11.html 2167 成績 出馬表  三連単
+mark_2026-12-29_r12.html 2180 成績 出馬表  三連単
+mark_2026-12-30_r01.html 2063 成績 出馬表  三連単
+mark_2026-12-30_r02.html 2065 成績 出馬表  三連単
+mark_2026-12-30_r03.html 2144 成績 出馬表  三連単
+mark_2026-12-30_r04.html 2156 成績 出馬表  三連単
+mark_2026-12-30_r05.html 2116 成績 出馬表  三連単
+mark_2026-12-30_r06.html 2135 成績 出馬表  三連単
+mark_2026-12-30_r07.html 2084 成績 出馬表  三連単
+mark_2026-12-30_r08.html 2175 成績 出馬表  三連単
+mark_2026-12-30_r09.html 2073 成績 出馬表  三連単
+mark_2026-12-30_r10.html 2153 成績 出馬表  三連単
+mark_2026-12-30_r11.html 2168 成績 出馬表  三連単
+mark_2026-12-30_r12.html 2151 成績 出馬表  三連単
+mark_2027-01-02_r01.html 241 - - err 
+mark_2027-01-02_r02.html 241 - - err 
+mark_2027-01-02_r03.html 241 - - err 
+mark_2027-01-02_r04.html 241 - - err 
+mark_2027-01-02_r05.html 241 - - err 
+mark_2027-01-02_r06.html 241 - - err 
+mark_2027-01-02_r07.html 241 - - err 
+mark_2027-01-02_r08.html 241 - - err 
+mark_2027-01-02_r09.html 241 - - err 
+mark_2027-01-02_r10.html 241 - - err 
+mark_2027-01-02_r11.html 241 - - err 
+mark_2027-01-02_r12.html 241 - - err 
+deba_2026-12-28_r01.html 6100 成績 出馬表  三連単
+deba_2026-12-28_r02.html 6645 成績 出馬表  三連単
+deba_2026-12-28_r03.html 6530 成績 出馬表  三連単
+deba_2026-12-28_r04.html 6101 成績 出馬表  三連単
+deba_2026-12-28_r05.html 6632 成績 出馬表  三連単
+deba_2026-12-28_r06.html 6581 成績 出馬表  三連単
+deba_2026-12-28_r07.html 6726 成績 出馬表  三連単
+deba_2026-12-28_r08.html 6629 成績 出馬表  三連単
+deba_2026-12-28_r09.html 6671 成績 出馬表  三連単
+deba_2026-12-28_r10.html 6558 成績 出馬表  三連単
+deba_2026-12-28_r11.html 6658 成績 出馬表  三連単
+deba_2026-12-28_r12.html 5990 成績 出馬表  三連単
+deba_2026-12-29_r01.html 6670 成績 出馬表  三連単
+deba_2026-12-29_r02.html 6610 成績 出馬表  三連単
+deba_2026-12-29_r03.html 5552 成績 出馬表  三連単
+deba_2026-12-29_r04.html 6144 成績 出馬表  三連単
+deba_2026-12-29_r05.html 6594 成績 出馬表  三連単
+deba_2026-12-29_r06.html 6025 成績 出馬表  三連単
+deba_2026-12-29_r07.html 6599 成績 出馬表  三連単
+deba_2026-12-29_r08.html 6686 成績 出馬表  三連単
+deba_2026-12-29_r09.html 6757 成績 出馬表  三連単
+deba_2026-12-29_r10.html 6024 成績 出馬表  三連単
+deba_2026-12-29_r11.html 6650 成績 出馬表  三連単
+deba_2026-12-29_r12.html 6550 成績 出馬表  三連単
+deba_2026-12-30_r01.html 6014 成績 出馬表  三連単
+deba_2026-12-30_r02.html 6031 成績 出馬表  三連単
+deba_2026-12-30_r03.html 6598 成績 出馬表  三連単
+deba_2026-12-30_r04.html 6657 成績 出馬表  三連単
+deba_2026-12-30_r05.html 6623 成績 出馬表  三連単
+deba_2026-12-30_r06.html 6641 成績 出馬表  三連単
+deba_2026-12-30_r07.html 6172 成績 出馬表  三連単
+deba_2026-12-30_r08.html 6682 成績 出馬表  三連単
+deba_2026-12-30_r09.html 6180 成績 出馬表  三連単
+deba_2026-12-30_r10.html 6660 成績 出馬表  三連単
+deba_2026-12-30_r11.html 6627 成績 出馬表  三連単
+deba_2026-12-30_r12.html 6671 成績 出馬表  三連単
+deba_2027-01-02_r01.html 6420 成績 出馬表  
+deba_2027-01-02_r02.html 6393 成績 出馬表  
+deba_2027-01-02_r03.html 6428 成績 出馬表  
+deba_2027-01-02_r04.html 6380 成績 出馬表  
+deba_2027-01-02_r05.html 6374 成績 出馬表  
+deba_2027-01-02_r06.html 6329 成績 出馬表  
+deba_2027-01-02_r07.html 6486 成績 出馬表  
+deba_2027-01-02_r08.html 4811 成績 出馬表  
+deba_2027-01-02_r09.html 6467 成績 出馬表  
+deba_2027-01-02_r10.html 5972 成績 出馬表  
+deba_2027-01-02_r11.html 6360 成績 出馬表  
+deba_2027-01-02_r12.html 5975 成績 出馬表  
+refund_2026-12-28.html 4594 成績 -  三連単
+refund_2026-12-29.html 4641 成績 -  三連単
+refund_2026-12-30.html 4611 成績 -  三連単
+refund_2027-01-02.html 239 - - err 
+
+---
+exit_code: 0
+elapsed_ms: 261968
+ended_at: 2026-12-31T22:37:34.067Z
+---

@@ -1,0 +1,92 @@
+2027-01-01T16:54:49+09:00
+<cursor_untrusted_data_redacted source="TS">
+"Plan: Super\nWeekly usage limit: 23.3% used. This limit is shared with the othe
+START_SAME
+ls: cannot access '/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/horse_scores_2019_2026_v4f.csv': No such file or directory
+README_v2.md
+__pycache__
+band_prev_model.json
+candidate_space.py
+eval.py
+feature_registry.json
+features.csv.gz
+frozen
+lib_frame.py
+old_v1_README.md
+old_v1_preregistration.json
+payouts.csv
+preregistration_v2.json
+preregistration_v2.sha256
+races.csv
+units.csv
+['rid', 'ri', 'date', 'layer', 'band_official', 'umaban', 'fin', 'y_top3', 'y_win', 'prod_score', 'mem', 'umaban.1', 'gate_card', 'age', 'birth_month', 'sex_male', 'sex_gelding', 'sled_weight', 'sled_rel', 'sled_change_prev', 'sled_change_vs_last3mean', 'sled_vs_best_top3', 'prev_body_weight', 'bw_last_change', 'bw_trend3', 'class_up', 'class_down', 'form_last1', 'last5_fin_mean', 'last5_fin_std', 'horse_prev_fin_mean', 'horse_win_rate_10', 'top3_streak', 'form_slope', 'horse_starts', 'days_since_last', 'elo', 'prev_time_gap1', 'prev_time_gap3mean', 'prev_time_sec', 'te_top3_sire', 'te_top3_damsire', 'te_top3_dam', 'te_top3_trainer', 'te_top3_owner', 'te_top3_coat', 'te_win_sire', 'te_win_trainer', 'te_top3wet_sire', 'te_top3wet_damsire', 'te_top3wet_trainer', 'z_umaban', 'z_gate_card', 'z_age', 'z_birth_month', 'z_sex_male', 'z_sex_gelding', 'z_sled_weight', 'z_sled_rel', 'z_sled_change_prev', 'z_sled_change_vs_last3mean', 'z_sled_vs_best_top3', 'z_prev_body_weight', 'z_bw_last_change', 'z_bw_trend3', 'z_class_up', 'z_class_down', 'z_form_last1', 'z_last5_fin_mean', 'z_last5_fin_std', 'z_horse_prev_fin_mean', 'z_horse_win_rate_10', 'z_top3_streak', 'z_form_slope', 'z_horse_starts', 'z_days_since_last', 'z_elo', 'z_prev_time_gap1', 'z_prev_time_gap3mean', 'z_prev_time_sec', 'z_te_top3_sire', 'z_te_top3_damsire', 'z_te_top3_dam', 'z_te_top3_trainer', 'z_te_top3_owner', 'z_te_top3_coat', 'z_te_win_sire', 'z_te_win_trainer', 'z_te_top3wet_sire', 'z_te_top3wet_damsire', 'z_te_top3wet_trainer', 'R_fc_prevday_P0_mm', 'R_fc_prevday_P1_mm', 'R_prev_meeting_last_moisture', 'R_class_val', 'R_field', 'R_race_no', 'sire', 'damsire', 'dam', 'trainer', 'owner', 'coat', 'name', 'class_raw', 'band_off', 'band_prev']
+
+import csv, json, itertools, collections
+from pathlib import Path
+import numpy as np
+OUT = Path(__file__).resolve().parent / "frozen"
+SEL = ("2023-01-02", "2024-12-31"); CON = ("2025-01-01", "2026-11-07")
+STAKE = 600; NB = 1000; SEED = 20261206
+LAYERS = ["Y", "O_normal", "O_graded"]; LJA = {"Y": "≤3歳", "O_normal": "≥4歳平場", "O_graded": "重賞"}
+BANDS = [0, 1, 2, 3, 4]; BJA = {0: "<1%", 1: "1%台", 2: "2%台", 3: "3%台", 4: "4%以上"}
+CENTER = {0: 0.5, 1: 1.5, 2: 2.5, 3: 3.5, 4: 4.5}
+def band(m):
+    if not np.isfinite(m): return -1
+    return 0 if m < 1 else 1 if m < 2 else 2 if m < 3 else 3 if m < 4 else 4
+_C = {n: np.array(list(itertools.combinations(range(n), 3))) for n in range(3, 17)}
+_PERM = list(itertools.permutations(range(3)))
+def plbox(u):
+    p = np.exp(u - u.max()); p /= p.sum(); C = _C[len(u)]; t = np.zeros(len(C))
+    for a, b, c in _PERM:
+        pa, pb, pc = p[C[:, a]], p[C[:, b]], p[C[:, c]]
+        t += pa * pb / np.maximum(1 - pa, 1e-12) * pc / np.maximum(1 - pa - pb, 1e-12)
+    return C[int(np.argmax(t))]   # first max = same as itertools order with strict >
+class Frame:
+    def __init__(self):
+        Z = np.load(OUT / "frame.npz"); self.A = Z["A"]; self.cols = list(Z["cols"])
+        self.races = list(csv.DictReader(open(OUT / "races.csv")))
+        for r in self.races:
+            for k in ("own", "lag", "s1", "s2", "rain", "rain_prev"): r[k] = float(r[k])
+            r["t3"] = frozenset(int(x) for x in r["top3"].split("-")) if r["top3"] else frozenset()
+            r["pay"] = {frozenset(int(x) for x in k.split("-")): int(v) for k, v in (p.split(":") for p in r["pays"].split(";") if p)}
+            r["b_own"] = band(r["own"]); r["b_s2"] = band(r["s2"]); r["b_s1"] = band(r["s1"])
+            r["per"] = "sel" if r["date"] <= SEL[1] else "con"
+        ri = self.A[:, 0].astype(int); self.ri = ri
+        self.start = np.searchsorted(ri, np.arange(len(self.races))); self.end = np.searchsorted(ri, np.arange(len(self.races)), side="right")
+        self.u = self.A[:, 1].astype(int); self.base = self.A[:, 2]; self.mem = self.A[:, 3]
+        self.layer = np.array([r["layer"] for r in self.races]); self.date = np.array([r["date"] for r in self.races])
+        self.per = np.array([r["per"] for r in self.races]); self.bown = np.array([r["b_own"] for r in self.races])
+        self.bs2 = np.array([r["b_s2"] for r in self.races]); self.bs1 = np.array([r["b_s1"] for r in self.races])
+        self.zc = {}
+    def col(self, c): return self.A[:, self.cols.index(c)]
+    def z(self, v):
+        """within-race z, NaN -> 0"""
+        out = np.zeros(len(v))
+        for i in range(len(self.races)):
+            s, e = self.start[i], self.end[i]; x = v[s:e]; ok = np.isfinite(x)
+            if ok.sum() < 2: continue
+            m = x[ok].mean(); sd = x[ok].std()
+            if sd > 0: out[s:e] = np.where(ok, (x - m) / sd, 0.0)
+        return out
+    def zcol(self, c):
+        if c not in self.zc: self.zc[c] = self.z(self.col(c))
+        return self.zc[c]
+    def scale(self, L, base=None):
+        base = self.base if base is None else base
+        sds = [np.std(base[self.start[i]:self.end[i]]) for i in range(len(self.races)) if self.layer[i] == L and self.per[i] == "sel"]
+        return float(np.median(sds))
+    def box(self, i, score):
+        s, e = self.start[i], self.end[i]; sc = score[s:e]; u = self.u[s:e]; L = self.layer[i]
+        if L == "O_normal": b = plbox(sc); return frozenset(int(u[k]) for k in b)
+        o = np.lexsort((u, -sc)); mem = self.mem[s:e]
+        if L == "Y" and np.any(mem == 1): o = np.array([k for k in o if mem[k] == 1] + [k for k in o if mem[k] != 1])
+        return frozenset(int(u[k]) for k in o[:3])
+    def evaluate(self, score, idx):
+        """returns arrays hit, pay, typeA for race indices idx"""
+        H = np.zeros(len(idx)); P = np.zeros(len(idx)); TA = np.zeros(len(idx))
+        for j, i in enumerate(idx):
+            b = self.box(i, score); r = self.races[i]; p = r["pay"].get(b, 0)
+            P[j] = p; H[j]
+[kept] O, u, r, lf
+[cells[0]]
+</cursor_untrusted_data_redacted>

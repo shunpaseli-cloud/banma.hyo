@@ -1,0 +1,15 @@
+2027-01-01T20:56:44+09:00
+<cursor_untrusted_data_redacted source="TS">
+/workspace/banma_band_winner_profiles/scripts/05_profile.py:10:NUM = ["prev_body_weight", "bw_last_change", "bw_trend3", "sled_weight", "sled_rel", "sled_change_prev", "sled_vs_best_top3", "class_val", "class_up", "class_down", "form_last1", "last5_fin_mean",
+/workspace/banma_band_winner_profiles/scripts/05_profile.py:15:          class_up="昇級", class_down="降級", form_last1="前走成績(0-1)", last5_fin_mean="近5走平均着順(0-1)", horse_win_rate_10="近10走勝率", top3_streak="連続3着内", horse_prev_fin_mean="通算平均着順", horse_starts="出走数", elo="Elo",
+/workspace/banma_band_winner_profiles/scripts/05_profile.py:67:    if c in ("sex_male", "sex_gelding", "class_up", "class_down"): return x.map({0: "0", 1: "1"})
+/workspace/banma_band_winner_profiles/scripts/02_build_kit.py:103:          "prev_body_weight", "bw_last_change", "bw_trend3", "class_up", "class_down", "form_last1", "last5_fin_mean", "last5_fin_std", "horse_prev_fin_mean", "horse_win_rate_10",
+/workspace/banma_band_winner_profiles/prevday_v2/scripts/14_report.py:39:w("## 4. 採用済み案 `z_class_up`(−, 0.5)（≥4歳平場）の帯分け別成績（係数・重みそのまま、選び直しなし）\n")
+/workspace/banma_band_winner_profiles/prevday_v2/scripts/14_report.py:49:w("- 前日帯での `z_class_up` の重み違い（−, 0.25）は 的中 雨 46→53、wet 48→55（ROI 86.2%、93.9%）と、0.5より的中が多い（候補表の◎）。ただしこれは確認期間の的中を見て選ぶことになるので、先で再現する保証はありません。\n")
+/workspace/banma_band_winner_profiles/scripts/07_report.py:31:keys = ["prev_body_weight", "sled_weight", "class_val", "form_last1", "last5_fin_mean", "horse_win_rate_10", "prev_time_gap1", "elo", "age", "umaban", "gate_card", "horse_starts", "sex_male", "class_up", "class_down"]
+/workspace/banma_band_winner_profiles/prevday_v2/scripts/12_confirm.py:48:# ----- specified (preregistered by the owner) adopted candidate: O_normal, z_class_up, sign -1, w 0.5, wet and rain, under each banding -----
+/workspace/banma_band_winner_profiles/prevday_v2/scripts/12_confirm.py:53:            adj = K.adjustment(["z_class_up"], "O_normal", -1, w); sel = K.summarize(adj, "O_normal", b, "sel", band_col=BCOL[bk]); con = K.summarize(adj, "O_normal", b, "con", band_col=BCOL[bk])
+/workspace/banma_band_winner_profiles/prevday_v2/scripts/12_confirm.py:55:            me = g[(g.features == "z_class_up") & (g.sign == -1) & (g.w == w)].iloc[0]
+[kept] r
+[cells[29]]
+</cursor_untrusted_data_redacted>

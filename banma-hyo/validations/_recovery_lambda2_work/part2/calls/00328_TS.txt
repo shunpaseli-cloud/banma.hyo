@@ -1,0 +1,8 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma_third_horse; ls; ls outputs | head; head -2 outputs/horse_rows.csv | cut -c1-600; python3 - <<'E'
+import csv,collections
+R=[r for r in csv.DictReader(open('/workspace/banma_age_models/outputs/race_index.csv')) if r['layer']=='O_graded']
+print(len(R), list(R[0].keys())); print(collections.Counter(r['method'] for r in R)); print(R[0]['rid'],R[0]['method'])
+E
+grep -rn "graded5\\|method" scripts/*.py 2>/dev/null | head -15`,block_until_ms:60000});
+console.log(r.stdout.slice(0,5000));

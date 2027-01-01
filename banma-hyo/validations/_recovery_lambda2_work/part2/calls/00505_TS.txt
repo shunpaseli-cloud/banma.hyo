@@ -1,0 +1,7 @@
+import { shell } from "bot/box";
+const r=await shell({command:`rg -n "YH|P0" /workspace/banma_alt_methods_20261214/ltr/scripts/ltrlib.py | head -15; for f in /workspace/banma_results_20261228_publish/repo/frontend/src/data/band_prevday.json; do ls -la $f; python3 -c "
+import json;j=json.load(open('$f'));print(type(j), list(j)[:5] if isinstance(j,dict) else len(j))
+d=j.get('dates',j) if isinstance(j,dict) else j
+ks=sorted(d) if isinstance(d,dict) else None; print(ks[:3] if ks else '', ks[-5:] if ks else '', len(ks) if ks else '')
+if ks: print(json.dumps(d[ks[-1]],ensure_ascii=False)[:800])"; done`});
+console.log(r.stdout.slice(0,5000), r.stderr.slice(-500));

@@ -1,0 +1,1150 @@
+---
+pid: 186471
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('frontend/src/predictionSnapshot.js');s=p.read_text().replace('   const weatherResponse=await fetcher(base.meta.weather.source_url', '''   const weatherUrl=new URL(base.meta.weather.source_url)\n   const earliest=base.races.map(r=>r.race_date).sort()[0]\n   const pastDays=Math.max(2,Math.ceil((Date.parse(stamp().slice(0,10)+'T00:00:00Z')-Date.parse(earliest+'T00:00:00Z'))/86400000)+2)\n   weatherUrl.searchParams.set('past_days',String(Math.min(92,pastDays)))\n   const weatherResponse=await fetcher(weatherUrl.href''').replace(\"weather:{...base.meta.weather,raw,raw_sha256:\",\"weather:{...base.meta.weather,source_url:weatherUrl.href,raw,raw_sha256:\")\np.write_text(s)\np=Path('frontend/src/components/RecommendationCard.jsx');s=p.read_text().replace(\"rec.snapshot_timing==='postrace'?'事後再計算':'発走前保存'\", \"rec.snapshot_timing==='postrace'?'事後再計算':rec.persistence_status==='unavailable'?'発走前計算・履歴未保存':'発走前保存'\");p.write_text(s)\np=Path('frontend/src/components/ConfidenceResults.jsx');s=p.read_text().replace(\"row.snapshot_timing === 'prestart'\", \"row.snapshot_timing === 'prestart' && row.persistence_status!=='unavailable'\");p.write_text(s)\np=Path('frontend/scripts/materialize_confidence_results.py');s=p.read_text();i=s.index('    by_id=');s=s[:i]+'''    if snapshot.get('meta', {}).get('version'):\n        rows=[]\n        for row in snapshot['races']:\n            if row.get('recommended') is not True: continue\n            if row.get('snapshot_version') != snapshot['meta']['version']:\n                raise ValueError('Prediction version mismatch; refusing legacy regeneration')\n            result=results.get('races', {}).get(row['race_id'], {'status':'missing','finishes':[]})\n            payouts=result.get('payouts', {}).get('trifecta') or []\n            known=result.get('status')=='final' and bool(payouts) and not result.get('refunds') and all(isinstance(p.get('yen'),int) and p['yen']>0 for p in payouts) and all(f.get('status','finished') in ['finished','dnf'] for f in result.get('finishes',[]))\n            hit=any(p['combo'] in row['tickets'] for p in payouts) if known else None\n            pre=row.get('snapshot_timing')=='prestart'\n            rows.append({**row,'result':result,'hit':hit if pre else None,'reference_box_hit':hit if not pre else None,'evaluation_status':'evaluated' if pre and hit is not None else 'pending' if pre else 'postrace_reference'})\n        return {'schema_version':2,'meta':snapshot['meta'],'races':rows}\n''' + s[i:]\ns=s.replace(\"path=ROOT/'src/data/recommendations.json';raw=path.read_bytes()\", \"path=ROOT/'src/data/prediction_snapshot.json'\\n    if not path.exists(): path=ROOT/'src/data/recommendations.json'\\n    raw=path.read_bytes()\")\np.write_text(s)\nPY\ncat > frontend/tests/shared-snapshot.mjs <<'JS'\nimport assert from 'node:assert/strict'\nimport {readFile} from 'node:fs/promises'\nimport {createHash} from 'node:crypto'\nimport {createElement} from 'react'\nimport {renderToStaticMarkup} from 'react-dom/server'\nimport {createServer} from 'vite'\nconst memory=new Map();globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,String(v)),removeItem:k=>memory.delete(k)}\nconst server=await createServer({optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true}})\nconst render=(C,p)=>renderToStaticMarkup(createElement(C,p))\nconst articles=html=>[...html.matchAll(/<article[^>]*data-confidence=\"([^\"]+)\"[^>]*data-snapshot-version=\"([^\"]+)\"[^>]*data-top3=\"([^\"]+)\"[^>]*>/g)]\ntry{\n const store=await server.ssrLoadModule('/src/predictionSnapshot.js'),policy=await server.ssrLoadModule('/src/snapshotPolicy.js'),{calculateRows}=await server.ssrLoadModule('/src/calculateSnapshot.js')\n const {default:Normal}=await server.ssrLoadModule('/src/components/RaceCard.jsx'),{default:Rank}=await server.ssrLoadModule('/src/components/ConfidenceRank.jsx'),{default:Results}=await server.ssrLoadModule('/src/components/ConfidenceResults.jsx'),{default:Detail}=await server.ssrLoadModule('/src/components/RaceDetail.jsx'),{default:Info}=await server.ssrLoadModule('/src/components/SnapshotInfo.jsx')\n const original=store.getSnapshotState().snapshot,rawRaces=JSON.parse(await readFile('src/data/races_from_pdf.json')),rawSnapshot=await readFile('public/prediction-snapshot.json','utf8')\n assert.equal(original.races.length,36);assert.equal(original.races.filter(r=>r.snapshot_timing==='postrace').length,24);assert.equal(original.races.filter(r=>r.snapshot_timing==='prestart').length,12)\n const replay=calculateRows(rawRaces,original.meta.weather.raw,original.meta.snapshot_saved_at)\n for(const row of original.races){const r=replay.find(r=>r.race_id===row.race_id);for(const key of ['selection_meta','predictions','confidence','tickets','recommended'])assert.deepEqual(r[key],row[key],`one calculator replay ${row.race_id} ${key}`)}\n function allViews(snapshot){\n  for(const date of ['2026-11-06','2026-11-07','2026-11-08']){\n   const rows=snapshot.races.filter(r=>r.race_date===date)\n   for(const View of [Rank,Results]){\n    const html=render(View,{date});for(const a of articles(html)){const row=rows.find(r=>r.selection_meta.top3.map(h=>h.umaban).join('-')===a[3]&&r.confidence===+a[1]);assert.ok(row);assert.equal(a[2],snapshot.meta.version)}\n   }\n   for(const row of rows){const race=rawRaces.find(r=>r.race_id===row.race_id),html=render(Normal,{race}),found=articles(html);assert.equal(found.length,1);assert.equal(found[0][2],snapshot.meta.version);assert.equal(found[0][3],row.selection_meta.top3.map(h=>h.umaban).join('-'));assert.equal(+found[0][1],row.confidence)\n    assert.ok(render(Detail,{rec:row}).includes(snapshot.meta.version));assert.equal(new Set(row.tickets.map(t=>t.join('-'))).size,6)\n   }\n  }\n }\n allViews(original)\n const race4=original.races.find(r=>r.race_id==='20261108-R04');assert.deepEqual(race4.selection_meta.top3.map(h=>h.umaban),[4,10,8]);assert.equal(race4.confidence,.744)\n for(const View of [Normal,Rank,Results]){const html=render(View,View===Normal?{race:rawRaces.find(r=>r.race_id===race4.race_id)}:{date:'2026-11-08'});assert.ok(html.includes('data-top3=\"4-10-8\"')&&html.includes('data-confidence=\"0.744\"'))}\n const weather=structuredClone(original.meta.weather.raw);weather.daily.precipitation_sum[weather.daily.time.indexOf('2026-11-08')]+=10\n let calculations=0,weatherCalls=0\n const pointer={version:original.meta.version,snapshot_sha256:createHash('sha256').update(rawSnapshot).digest('hex')}\n const fetcher=async url=>{if(url.includes('prediction-version.json'))return {ok:true,json:async()=>pointer};if(url.includes('prediction-snapshot.json'))return {ok:true,text:async()=>rawSnapshot};weatherCalls++;return {ok:true,json:async()=>weather}}\n const calculate=async(...args)=>{calculations++;return calculateRows(...args)}\n await Promise.all([store.refreshSnapshot({force:true,fetcher,calculate}),store.refreshSnapshot({force:true,fetcher,calculate})]);assert.equal(calculations,1);assert.equal(weatherCalls,1)\n const updated=store.getSnapshotState().snapshot;assert.notEqual(updated.meta.version,original.meta.version);allViews(updated)\n const immutableHistory=[...memory].filter(([key])=>key.startsWith('banma.snapshot.history.'))\n assert.equal(immutableHistory.length,1)\n await store.refreshSnapshot({force:true,fetcher,calculate});assert.equal(calculations,1,'unchanged inputs never recalculate independently');assert.equal(store.getSnapshotState().snapshot.meta.version,updated.meta.version);assert.deepEqual([...memory].filter(([key])=>key.startsWith('banma.snapshot.history.')),immutableHistory)\n await store.refreshSnapshot({force:true,fetcher:async()=>{throw new Error('offline')}});assert.equal(store.getSnapshotState().status,'stale');assert.equal(store.getSnapshotState().snapshot.meta.version,updated.meta.version);assert.ok(render(Info,{date:'2026-11-08',view:'confidence'}).includes('最新確認できず'))\n const mismatchFetcher=async url=>url.includes('prediction-version.json')?{ok:true,json:async()=>({...pointer,version:'wrong'})}:{ok:true,text:async()=>rawSnapshot}\n await store.refreshSnapshot({force:true,fetcher:mismatchFetcher});assert.equal(store.getSnapshotState().status,'stale');assert.equal(store.getSnapshotState().snapshot.meta.version,updated.meta.version,'reject cross-version response')\n const missing=calculateRows([rawRaces[0]],null,original.meta.snapshot_saved_at)[0];assert.equal(missing.prediction_status,'weather_missing');assert.equal(missing.confidence,null);assert.equal(missing.tickets.length,0)\n assert.equal(policy.timingOf('2026-11-08T13:00:00+09:00','2026-11-08T14:00:00+09:00'),'prestart');assert.equal(policy.timingOf('2026-11-08T05:00:00Z','2026-11-08T14:00:00+09:00'),'postrace')\n const bad=structuredClone(original);bad.races[0].snapshot_version='wrong';assert.throws(()=>policy.validateSnapshot(bad));const dup=structuredClone(original);dup.races[0].tickets.fill(dup.races[0].tickets[0]);assert.throws(()=>policy.validateSnapshot(dup))\n assert.ok(render(Rank,{date:'2099-01-01'}).includes('ライブ再計算は行いません'));assert.ok(render(Results,{date:'2099-01-01'}).includes('ライブ再計算は行いません'))\n assert.equal(memory.has('banma.feedback'),false,'no automatic learning')\n store.acceptSnapshot(original,{status:'current'})\n console.log('PASS shared snapshot: all36 exact CLI replay; normal/confidence/results/detail same version/top3/score/confidence/6 tickets; Nov8 R4 4-10-8/.744; one concurrent calculation; stable load order; latest-input refresh; immutable history; stale/version mismatch/missing weather; strict prestart boundary; no auto learning.')\n}finally{await server.close()}\nJS\npython3 - <<'PY'\nfrom pathlib import Path\np=Path('frontend/package.json');s=p.read_text().replace('node tests/readable-ui.mjs &&','node tests/readable-ui.mjs && node tests/shared-snapshot.mjs &&');p.write_text(s)\nPY\ncd frontend && npm test"
+title: "Test one shared latest-input calculation, all 36 race outputs across views, exact Nov8 R4 agreement, archive immutability and cache/version/error behavior"
+status: failed   
+started_at: 2026-11-07T21:37:38.184Z
+running_for_ms: 5024     
+---
+
+> banma-hyo-frontend@0.1.0 test
+> node tests/confidence-date.mjs && node tests/race-results.mjs && node tests/confidence-results.mjs && node tests/official-finishes.mjs && node tests/readable-ui.mjs && node tests/shared-snapshot.mjs && python3 -m unittest discover -s tests -p test_moisture_log.py
+
+PASS: 8 available dates plus empty date; 9 recommendations, date isolation, confidence order, shared date picker and URL date.
+PASS: 24R official results/payout consistency; unknown states remain unavailable; saved BOX settlement; missing/refunds/cancelled/partial; no training writes.
+REFERENCE snapshot settlement (not actual purchases or proven pre-race): {"recommended":8,"hit":0,"miss":8,"unavailable":0,"stake":4800,"return":0,"learningHorses":230}
+PASS: common current recommendation version, exact metadata/tickets, postrace-only reference, unknown future returns, bytewise legacy archive and independent old prestart 7R/0 hits.
+PASS official finishes: both target component markups, unchanged data, shared classes, scoped wrapping CSS and responsive clamp calculations (not browser-computed styles).
+[{"width":320,"baselinePx":13.6,"rankPx":24,"numberPx":20,"namePx":18.4},{"width":375,"baselinePx":13.6,"rankPx":25.1,"numberPx":20,"namePx":18.95},{"width":880,"baselinePx":13.6,"rankPx":32,"numberPx":24,"namePx":22}]
+PASS readable UI: 15 frozen comments, no numeric rationale, confidence/6 tickets/payouts retained, lazy disclosure open/close, top3/all finishes, post-start/pending separation, single result section, route/date preservation, unchanged model.
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: one calculator replay 20261106-R01 predictions
++ actual - expected
+... Skipped lines
+
+  [
+    {
+      features: {
+        age_prime: 0.6,
+        apprentice: 0,
+...
+      jockey_streak: 0,
++     jockey_win_rate_100: NaN,
+-     jockey_win_rate_100: null,
+      legacy_score: 0.7048,
+      model: {
+        asOf: '2026-11-01',
+        k: 0.05,
+        kind: 'final',
+...
+      jockey_streak: 0,
++     jockey_win_rate_100: NaN,
+-     jockey_win_rate_100: null,
+      legacy_score: 0.5292,
+      model: {
+        asOf: '2026-11-01',
+        k: 0.05,
+        kind: 'final',
+...
+      jockey_streak: 0,
++     jockey_win_rate_100: NaN,
+-     jockey_win_rate_100: null,
+      legacy_score: 0.5641,
+      model: {
+        asOf: '2026-11-01',
+        k: 0.05,
+        kind: 'final',
+...
+      jockey_streak: 0,
++     jockey_win_rate_100: NaN,
+-     jockey_win_rate_100: null,
+      legacy_score: 0.6712,
+      model: {
+        asOf: '2026-11-01',
+        k: 0.05,
+        kind: 'final',
+...
+      jockey_streak: 0,
++     jockey_win_rate_100: NaN,
+-     jockey_win_rate_100: null,
+      legacy_score: 0.5342,
+      model: {
+        asOf: '2026-11-01',
+        k: 0.05,
+        kind: 'final',
+...
+      jockey_streak: 0,
++     jockey_win_rate_100: NaN,
+-     jockey_win_rate_100: null,
+      legacy_score: 0.5982,
+      model: {
+        asOf: '2026-11-01',
+        k: 0.05,
+        kind: 'final',
+...
+      jockey_streak: 0,
++     jockey_win_rate_100: NaN,
+-     jockey_win_rate_100: null,
+      legacy_score: 0.5478,
+      model: {
+        asOf: '2026-11-01',
+        k: 0.05,
+        kind: 'final',
+...
+      jockey_streak: 0,
++     jockey_win_rate_100: NaN,
+-     jockey_win_rate_100: null,
+      legacy_score: 0.6323,
+      model: {
+        asOf: '2026-11-01',
+        k: 0.05,
+        kind: 'final',
+...
+      jockey_streak: 0,
++     jockey_win_rate_100: NaN,
+-     jockey_win_rate_100: null,
+      legacy_score: 0.5886,
+      model: {
+        asOf: '2026-11-01',
+        k: 0.05,
+        kind: 'final',
+...
+      jockey_streak: 0,
++     jockey_win_rate_100: NaN,
+-     jockey_win_rate_100: null,
+      legacy_score: 0.6009,
+      model: {
+        asOf: '2026-11-01',
+        k: 0.05,
+        kind: 'final',
+
+    at file:///workspace/banma-confidence-dates/frontend/tests/shared-snapshot.mjs:17:177 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [
+    {
+      horse_id: '20261106-R01-08',
+      name: 'ヒメトラダイア',
+      score: 0.6297,
+      pred_rank: 1,
+      features: {
+        weight_pull: 0.8,
+        recent_form_3: 0.7149470899470899,
+        recent_form_5: 0.5623015873015873,
+        gate: 0.4,
+        jockey: 0.2,
+        time_index: 0.835,
+        sled_light: 1,
+        age_prime: 0.6,
+        body_mass: 0.6916666666666667,
+        apprentice: 0,
+        prev_field_strength: 0.8888888888888888,
+        prev_opp_quality: 0.4578125,
+        peer_form_3: 0.7149470899470899,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.41964285714285715
+      },
+      legacy_score: 0.7048,
+      finish_score: 0.6297,
+      raw_finish_score: 0.6297,
+      pred_time_sec: 122.7,
+      past_form: 0.5100529100529101,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0,
+      jockey_win_rate_100: NaN,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'umaban', contrib: 0.1545, value: 8 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'horse_win_rate_10', contrib: 0.0364, value: 0 },
+        { name: 'sex_male', contrib: 0.0325, value: 0 },
+        { name: 'body_x_sled', contrib: 0.0175, value: 595360 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-02',
+      name: 'レディームキムキ',
+      score: 0.6116,
+      pred_rank: 2,
+      features: {
+        weight_pull: 0.8,
+        recent_form_3: 0.3333333333333333,
+        recent_form_5: 0.48888888888888893,
+        gate: 0.9,
+        jockey: 0.2,
+        time_index: 0.37750000000000006,
+        sled_light: 1,
+        age_prime: 0.6,
+        body_mass: 0.4666666666666667,
+        apprentice: 0,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.5136111111111111,
+        peer_form_3: 0.3333333333333333,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.5555555555555556
+      },
+      legacy_score: 0.5292,
+      finish_score: 0.6116,
+      raw_finish_score: 0.6116,
+      pred_time_sec: 125.1,
+      past_form: 0.5756172839506173,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0.1111111111111111,
+      jockey_win_rate_100: NaN,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'gate', contrib: 0.1659, value: 2 },
+        { name: 'horse_prev_fin_mean', contrib: 0.0482, value: 0.5756 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'sex_male', contrib: 0.0325, value: 0 },
+        { name: 'body_x_sled', contrib: 0.0175, value: 595360 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-10',
+      name: 'アルバノチエチャン',
+      score: 0.5818,
+      pred_rank: 3,
+      features: {
+        weight_pull: 0.7524590163934426,
+        recent_form_3: 0.40740740740740744,
+        recent_form_5: 0.5555555555555556,
+        gate: 0.30000000000000004,
+        jockey: 0.2,
+        time_index: 0.6050000000000001,
+        sled_light: 1,
+        age_prime: 0.6,
+        body_mass: 0.16666666666666666,
+        apprentice: 0,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.4883333333333333,
+        peer_form_3: 0.40740740740740744,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.875
+      },
+      legacy_score: 0.5641,
+      finish_score: 0.5818,
+      raw_finish_score: 0.5818,
+      pred_time_sec: 126,
+      past_form: 0.44828042328042333,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0.1,
+      jockey_win_rate_100: NaN,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'umaban', contrib: 0.269, value: 10 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'sex_male', contrib: 0.0325, value: 0 },
+        { name: 'age', contrib: 0.0165, value: 3 },
+        { name: 'body_weight', contrib: 0.0161, value: 918 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-04',
+      name: 'カワノチャタロウ',
+      score: 0.5601,
+      pred_rank: 4,
+      features: {
+        weight_pull: 0.7666666666666667,
+        recent_form_3: 0.6898148148148149,
+        recent_form_5: 0.7472222222222222,
+        gate: 0.7,
+        jockey: 0.2,
+        time_index: 0.6925000000000001,
+        sled_light: 0,
+        age_prime: 0.6,
+        body_mass: 0.5666666666666667,
+        apprentice: 0,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.4788888888888888,
+        peer_form_3: 0.6898148148148149,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.2222222222222222
+      },
+      legacy_score: 0.6712,
+      finish_score: 0.5601,
+      raw_finish_score: 0.5601,
+      pred_time_sec: 124.5,
+      past_form: 0.5407407407407407,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0,
+      jockey_win_rate_100: NaN,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'gate', contrib: 0.0554, value: 4 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'horse_win_rate_10', contrib: 0.0364, value: 0 },
+        { name: 'last5_fin_std', contrib: 0.0353, value: 0.0931 },
+        { name: 'body_x_sled', contrib: 0.0277, value: 608580 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-03',
+      name: 'フジベンケイ',
+      score: 0.5229,
+      pred_rank: 5,
+      features: {
+        weight_pull: 0.7166666666666667,
+        recent_form_3: 0.4444444444444445,
+        recent_form_5: 0.5777777777777778,
+        gate: 0.8,
+        jockey: 0.2,
+        time_index: 0.5625,
+        sled_light: 0,
+        age_prime: 0.6,
+        body_mass: 0.14166666666666666,
+        apprentice: 0,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.49333333333333335,
+        peer_form_3: 0.4444444444444445,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.33333333333333337
+      },
+      legacy_score: 0.5342,
+      finish_score: 0.5229,
+      raw_finish_score: 0.5229,
+      pred_time_sec: 128,
+      past_form: 0.5518518518518519,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0,
+      jockey_win_rate_100: NaN,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'gate', contrib: 0.1106, value: 3 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'horse_win_rate_10', contrib: 0.0364, value: 0 },
+        { name: 'horse_prev_fin_mean', contrib: 0.0337, value: 0.5519 },
+        { name: 'body_weight', contrib: 0.0201, value: 903 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-05',
+      name: 'サクセストップ',
+      score: 0.5045,
+      pred_rank: 6,
+      features: {
+        weight_pull: 0.8040983606557377,
+        recent_form_3: 0.47685185185185186,
+        recent_form_5: 0.4611111111111111,
+        gate: 0.6,
+        jockey: 0.2,
+        time_index: 0,
+        sled_light: 1,
+        age_prime: 0.6,
+        body_mass: 0.7666666666666667,
+        apprentice: 0,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.5605555555555556,
+        peer_form_3: 0.47685185185185186,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.5972222222222222
+      },
+      legacy_score: 0.5982,
+      finish_score: 0.5045,
+      raw_finish_score: 0.5045,
+      pred_time_sec: 126.9,
+      past_form: 0.4666666666666667,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0,
+      jockey_win_rate_100: NaN,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'horse_win_rate_10', contrib: 0.0364, value: 0 },
+        { name: 'sex_male', contrib: 0.0325, value: 0 },
+        { name: 'body_x_sled', contrib: 0.0199, value: 598410 },
+        { name: 'age', contrib: 0.0165, value: 3 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-09',
+      name: 'キンノロナ',
+      score: 0.5031,
+      pred_rank: 7,
+      features: {
+        weight_pull: 0.740983606557377,
+        recent_form_3: 0.48148148148148145,
+        recent_form_5: 0.4,
+        gate: 0.30000000000000004,
+        jockey: 0.2,
+        time_index: 0.49499999999999994,
+        sled_light: 1,
+        age_prime: 0.6,
+        body_mass: 0,
+        apprentice: 0,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.5005555555555554,
+        peer_form_3: 0.48148148148148145,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.11111111111111116
+      },
+      legacy_score: 0.5478,
+      finish_score: 0.5031,
+      raw_finish_score: 0.5031,
+      pred_time_sec: 128.5,
+      past_form: 0.43650793650793646,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0.1,
+      jockey_win_rate_100: NaN,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'umaban', contrib: 0.2117, value: 9 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'sex_male', contrib: 0.0325, value: 0 },
+        { name: 'body_weight', contrib: 0.0199, value: 904 },
+        { name: 'age', contrib: 0.0165, value: 3 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-06',
+      name: 'アンペラール',
+      score: 0.498,
+      pred_rank: 8,
+      features: {
+        weight_pull: 0.7459677419354839,
+        recent_form_3: 0.5787037037037037,
+        recent_form_5: 0.5472222222222223,
+        gate: 0.5,
+        jockey: 0.2,
+        time_index: 0.2699999999999999,
+        sled_light: 0.5,
+        age_prime: 0.6,
+        body_mass: 0.2,
+        apprentice: 1,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.5255555555555554,
+        peer_form_3: 0.5787037037037037,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.5879629629629629
+      },
+      legacy_score: 0.6323,
+      finish_score: 0.498,
+      raw_finish_score: 0.498,
+      pred_time_sec: 125.6,
+      past_form: 0.5242063492063491,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0,
+      jockey_win_rate_100: NaN,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'umaban', contrib: 0.04, value: 6 },
+        { name: 'horse_win_rate_10', contrib: 0.0364, value: 0 },
+        { name: 'horse_prev_fin_mean', contrib: 0.017, value: 0.5242 },
+        { name: 'age', contrib: 0.0165, value: 3 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-07',
+      name: 'ガシンショウタン',
+      score: 0.4855,
+      pred_rank: 9,
+      features: {
+        weight_pull: 0.807936507936508,
+        recent_form_3: 0.48148148148148157,
+        recent_form_5: 0.3777777777777779,
+        gate: 0.4,
+        jockey: 0.2,
+        time_index: 0.4625,
+        sled_light: 0,
+        age_prime: 1,
+        body_mass: 1,
+        apprentice: 0,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.5044444444444445,
+        peer_form_3: 0.48148148148148157,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.5
+      },
+      legacy_score: 0.5886,
+      finish_score: 0.4855,
+      raw_finish_score: 0.4855,
+      pred_time_sec: 128.2,
+      past_form: 0.43148148148148147,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0,
+      jockey_win_rate_100: NaN,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'umaban', contrib: 0.0973, value: 7 },
+        { name: 'body_x_sled', contrib: 0.0532, value: 641340 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'horse_win_rate_10', contrib: 0.0364, value: 0 },
+        { name: 'moist_x_body', contrib: 0.0141, value: 2748.6 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-01',
+      name: 'ジェイノウンカイ',
+      score: 0.4442,
+      pred_rank: 10,
+      features: {
+        weight_pull: 0.7806451612903226,
+        recent_form_3: 0.4351851851851852,
+        recent_form_5: 0.35,
+        gate: 1,
+        jockey: 0.2,
+        time_index: 0.7050000000000001,
+        sled_light: 0.5,
+        age_prime: 0.6,
+        body_mass: 0.525,
+        apprentice: 1,
+        prev_field_strength: 0.8888888888888888,
+        prev_opp_quality: 0.47406249999999994,
+        peer_form_3: 0.4351851851851852,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 1
+      },
+      legacy_score: 0.6009,
+      finish_score: 0.4442,
+      raw_finish_score: 0.4442,
+      pred_time_sec: 126.5,
+      past_form: 0.431547619047619,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0.1,
+      jockey_win_rate_100: NaN,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'gate', contrib: 0.2211, value: 1 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'body_x_sled', contrib: 0.0212, value: 600160 },
+        {
+          name: 'sled_change_vs_last3mean',
+          contrib: 0.0166,
+          value: -3.3333
+        },
+        { name: 'age', contrib: 0.0165, value: 3 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    }
+  ],
+  expected: [
+    {
+      horse_id: '20261106-R01-08',
+      name: 'ヒメトラダイア',
+      score: 0.6297,
+      pred_rank: 1,
+      features: {
+        weight_pull: 0.8,
+        recent_form_3: 0.7149470899470899,
+        recent_form_5: 0.5623015873015873,
+        gate: 0.4,
+        jockey: 0.2,
+        time_index: 0.835,
+        sled_light: 1,
+        age_prime: 0.6,
+        body_mass: 0.6916666666666667,
+        apprentice: 0,
+        prev_field_strength: 0.8888888888888888,
+        prev_opp_quality: 0.4578125,
+        peer_form_3: 0.7149470899470899,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.41964285714285715
+      },
+      legacy_score: 0.7048,
+      finish_score: 0.6297,
+      raw_finish_score: 0.6297,
+      pred_time_sec: 122.7,
+      past_form: 0.5100529100529101,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0,
+      jockey_win_rate_100: null,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'umaban', contrib: 0.1545, value: 8 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'horse_win_rate_10', contrib: 0.0364, value: 0 },
+        { name: 'sex_male', contrib: 0.0325, value: 0 },
+        { name: 'body_x_sled', contrib: 0.0175, value: 595360 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-02',
+      name: 'レディームキムキ',
+      score: 0.6116,
+      pred_rank: 2,
+      features: {
+        weight_pull: 0.8,
+        recent_form_3: 0.3333333333333333,
+        recent_form_5: 0.48888888888888893,
+        gate: 0.9,
+        jockey: 0.2,
+        time_index: 0.37750000000000006,
+        sled_light: 1,
+        age_prime: 0.6,
+        body_mass: 0.4666666666666667,
+        apprentice: 0,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.5136111111111111,
+        peer_form_3: 0.3333333333333333,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.5555555555555556
+      },
+      legacy_score: 0.5292,
+      finish_score: 0.6116,
+      raw_finish_score: 0.6116,
+      pred_time_sec: 125.1,
+      past_form: 0.5756172839506173,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0.1111111111111111,
+      jockey_win_rate_100: null,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'gate', contrib: 0.1659, value: 2 },
+        { name: 'horse_prev_fin_mean', contrib: 0.0482, value: 0.5756 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'sex_male', contrib: 0.0325, value: 0 },
+        { name: 'body_x_sled', contrib: 0.0175, value: 595360 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-10',
+      name: 'アルバノチエチャン',
+      score: 0.5818,
+      pred_rank: 3,
+      features: {
+        weight_pull: 0.7524590163934426,
+        recent_form_3: 0.40740740740740744,
+        recent_form_5: 0.5555555555555556,
+        gate: 0.30000000000000004,
+        jockey: 0.2,
+        time_index: 0.6050000000000001,
+        sled_light: 1,
+        age_prime: 0.6,
+        body_mass: 0.16666666666666666,
+        apprentice: 0,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.4883333333333333,
+        peer_form_3: 0.40740740740740744,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.875
+      },
+      legacy_score: 0.5641,
+      finish_score: 0.5818,
+      raw_finish_score: 0.5818,
+      pred_time_sec: 126,
+      past_form: 0.44828042328042333,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0.1,
+      jockey_win_rate_100: null,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'umaban', contrib: 0.269, value: 10 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'sex_male', contrib: 0.0325, value: 0 },
+        { name: 'age', contrib: 0.0165, value: 3 },
+        { name: 'body_weight', contrib: 0.0161, value: 918 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-04',
+      name: 'カワノチャタロウ',
+      score: 0.5601,
+      pred_rank: 4,
+      features: {
+        weight_pull: 0.7666666666666667,
+        recent_form_3: 0.6898148148148149,
+        recent_form_5: 0.7472222222222222,
+        gate: 0.7,
+        jockey: 0.2,
+        time_index: 0.6925000000000001,
+        sled_light: 0,
+        age_prime: 0.6,
+        body_mass: 0.5666666666666667,
+        apprentice: 0,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.4788888888888888,
+        peer_form_3: 0.6898148148148149,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.2222222222222222
+      },
+      legacy_score: 0.6712,
+      finish_score: 0.5601,
+      raw_finish_score: 0.5601,
+      pred_time_sec: 124.5,
+      past_form: 0.5407407407407407,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0,
+      jockey_win_rate_100: null,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'gate', contrib: 0.0554, value: 4 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'horse_win_rate_10', contrib: 0.0364, value: 0 },
+        { name: 'last5_fin_std', contrib: 0.0353, value: 0.0931 },
+        { name: 'body_x_sled', contrib: 0.0277, value: 608580 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-03',
+      name: 'フジベンケイ',
+      score: 0.5229,
+      pred_rank: 5,
+      features: {
+        weight_pull: 0.7166666666666667,
+        recent_form_3: 0.4444444444444445,
+        recent_form_5: 0.5777777777777778,
+        gate: 0.8,
+        jockey: 0.2,
+        time_index: 0.5625,
+        sled_light: 0,
+        age_prime: 0.6,
+        body_mass: 0.14166666666666666,
+        apprentice: 0,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.49333333333333335,
+        peer_form_3: 0.4444444444444445,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.33333333333333337
+      },
+      legacy_score: 0.5342,
+      finish_score: 0.5229,
+      raw_finish_score: 0.5229,
+      pred_time_sec: 128,
+      past_form: 0.5518518518518519,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0,
+      jockey_win_rate_100: null,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'gate', contrib: 0.1106, value: 3 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'horse_win_rate_10', contrib: 0.0364, value: 0 },
+        { name: 'horse_prev_fin_mean', contrib: 0.0337, value: 0.5519 },
+        { name: 'body_weight', contrib: 0.0201, value: 903 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-05',
+      name: 'サクセストップ',
+      score: 0.5045,
+      pred_rank: 6,
+      features: {
+        weight_pull: 0.8040983606557377,
+        recent_form_3: 0.47685185185185186,
+        recent_form_5: 0.4611111111111111,
+        gate: 0.6,
+        jockey: 0.2,
+        time_index: 0,
+        sled_light: 1,
+        age_prime: 0.6,
+        body_mass: 0.7666666666666667,
+        apprentice: 0,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.5605555555555556,
+        peer_form_3: 0.47685185185185186,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.5972222222222222
+      },
+      legacy_score: 0.5982,
+      finish_score: 0.5045,
+      raw_finish_score: 0.5045,
+      pred_time_sec: 126.9,
+      past_form: 0.4666666666666667,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0,
+      jockey_win_rate_100: null,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'horse_win_rate_10', contrib: 0.0364, value: 0 },
+        { name: 'sex_male', contrib: 0.0325, value: 0 },
+        { name: 'body_x_sled', contrib: 0.0199, value: 598410 },
+        { name: 'age', contrib: 0.0165, value: 3 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-09',
+      name: 'キンノロナ',
+      score: 0.5031,
+      pred_rank: 7,
+      features: {
+        weight_pull: 0.740983606557377,
+        recent_form_3: 0.48148148148148145,
+        recent_form_5: 0.4,
+        gate: 0.30000000000000004,
+        jockey: 0.2,
+        time_index: 0.49499999999999994,
+        sled_light: 1,
+        age_prime: 0.6,
+        body_mass: 0,
+        apprentice: 0,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.5005555555555554,
+        peer_form_3: 0.48148148148148145,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.11111111111111116
+      },
+      legacy_score: 0.5478,
+      finish_score: 0.5031,
+      raw_finish_score: 0.5031,
+      pred_time_sec: 128.5,
+      past_form: 0.43650793650793646,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0.1,
+      jockey_win_rate_100: null,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'umaban', contrib: 0.2117, value: 9 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'sex_male', contrib: 0.0325, value: 0 },
+        { name: 'body_weight', contrib: 0.0199, value: 904 },
+        { name: 'age', contrib: 0.0165, value: 3 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-06',
+      name: 'アンペラール',
+      score: 0.498,
+      pred_rank: 8,
+      features: {
+        weight_pull: 0.7459677419354839,
+        recent_form_3: 0.5787037037037037,
+        recent_form_5: 0.5472222222222223,
+        gate: 0.5,
+        jockey: 0.2,
+        time_index: 0.2699999999999999,
+        sled_light: 0.5,
+        age_prime: 0.6,
+        body_mass: 0.2,
+        apprentice: 1,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.5255555555555554,
+        peer_form_3: 0.5787037037037037,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.5879629629629629
+      },
+      legacy_score: 0.6323,
+      finish_score: 0.498,
+      raw_finish_score: 0.498,
+      pred_time_sec: 125.6,
+      past_form: 0.5242063492063491,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0,
+      jockey_win_rate_100: null,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'umaban', contrib: 0.04, value: 6 },
+        { name: 'horse_win_rate_10', contrib: 0.0364, value: 0 },
+        { name: 'horse_prev_fin_mean', contrib: 0.017, value: 0.5242 },
+        { name: 'age', contrib: 0.0165, value: 3 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-07',
+      name: 'ガシンショウタン',
+      score: 0.4855,
+      pred_rank: 9,
+      features: {
+        weight_pull: 0.807936507936508,
+        recent_form_3: 0.48148148148148157,
+        recent_form_5: 0.3777777777777779,
+        gate: 0.4,
+        jockey: 0.2,
+        time_index: 0.4625,
+        sled_light: 0,
+        age_prime: 1,
+        body_mass: 1,
+        apprentice: 0,
+        prev_field_strength: 1,
+        prev_opp_quality: 0.5044444444444445,
+        peer_form_3: 0.48148148148148157,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 0.5
+      },
+      legacy_score: 0.5886,
+      finish_score: 0.4855,
+      raw_finish_score: 0.4855,
+      pred_time_sec: 128.2,
+      past_form: 0.43148148148148147,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0,
+      jockey_win_rate_100: null,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'umaban', contrib: 0.0973, value: 7 },
+        { name: 'body_x_sled', contrib: 0.0532, value: 641340 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'horse_win_rate_10', contrib: 0.0364, value: 0 },
+        { name: 'moist_x_body', contrib: 0.0141, value: 2748.6 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    },
+    {
+      horse_id: '20261106-R01-01',
+      name: 'ジェイノウンカイ',
+      score: 0.4442,
+      pred_rank: 10,
+      features: {
+        weight_pull: 0.7806451612903226,
+        recent_form_3: 0.4351851851851852,
+        recent_form_5: 0.35,
+        gate: 1,
+        jockey: 0.2,
+        time_index: 0.7050000000000001,
+        sled_light: 0.5,
+        age_prime: 0.6,
+        body_mass: 0.525,
+        apprentice: 1,
+        prev_field_strength: 0.8888888888888888,
+        prev_opp_quality: 0.47406249999999994,
+        peer_form_3: 0.4351851851851852,
+        track_moisture: 0.41818181818181815,
+        moisture_form: 1
+      },
+      legacy_score: 0.6009,
+      finish_score: 0.4442,
+      raw_finish_score: 0.4442,
+      pred_time_sec: 126.5,
+      past_form: 0.431547619047619,
+      horse_streak: 0,
+      jockey_streak: 0,
+      horse_win_rate_10: 0.1,
+      jockey_win_rate_100: null,
+      is_grade: 0,
+      top_contribs: [
+        { name: 'gate', contrib: 0.2211, value: 1 },
+        { name: 'race_no', contrib: 0.0408, value: 1 },
+        { name: 'body_x_sled', contrib: 0.0212, value: 600160 },
+        {
+          name: 'sled_change_vs_last3mean',
+          contrib: 0.0166,
+          value: -3.3333
+        },
+        { name: 'age', contrib: 0.0165, value: 3 }
+      ],
+      model: {
+        asOf: '2026-11-01',
+        kind: 'final',
+        which: 'rain',
+        moist: 2.8,
+        plus_hjz: true,
+        k: 0.05,
+        w: 0
+      },
+      prediction_id: null
+    }
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+
+---
+exit_code: 1
+elapsed_ms: 5024
+ended_at: 2026-11-07T21:37:43.208Z
+---

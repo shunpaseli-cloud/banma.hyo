@@ -1,0 +1,23 @@
+2027-01-01T15:06:14+09:00
+<cursor_untrusted_data_redacted source="TS">
+3:from __future__ import annotations
+5:import csv
+6:import json
+7:from collections import defaultdict
+8:from pathlib import Path
+10:import numpy as np
+14:UNI = Path("/workspace/banma_card_horse_score_experiment/races_unified.json")
+43:    D = json.load(open(LAM))
+51:    # races_unified for horse key, class, history
+52:    uni = json.load(open(UNI))
+/workspace/banma_src_nov21_results/frontend/analysis/card-score-age4/fit_and_export.py
+/workspace/banma_src_nov21_results/frontend/analysis/card-score-age4/build_dataset.py
+/workspace/banma_src_nov21_results/frontend/analysis/card-score-age4/pipeline.py
+/workspace/banma_src_recent_form/frontend/analysis/card-score-age4/fit_and_export.py
+/workspace/banma_src_recent_form/frontend/analysis/card-score-age4/build_dataset.py
+/workspace/banma_src_recent_form/frontend/analysis/card-score-age4/pipeline.py
+/workspace/banma_pred_20261204/verify/copy_2026-11-30/frontend/analysis/card-score-age4/fit_and_export.py
+/workspace/banma_pred_20261204/verify/copy_2026-11-30/frontend/analysis/card-score-age4/build_dataset.py
+[kept] r
+[cells[11]]
+</cursor_untrusted_data_redacted>

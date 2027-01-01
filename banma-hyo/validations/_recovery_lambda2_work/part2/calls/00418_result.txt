@@ -1,0 +1,35 @@
+2027-01-01T18:48:29+09:00
+<cursor_untrusted_data_redacted source="TS">
+def evaluate(vec,lo,hi,tag):
+    out=[]
+    for rid,g in grp.items():
+        D=RR.date[rid]
+        if not (lo<=D<=hi) or rid not in pays or len(g)<3: continue
+        s=np.array([vec[KEY[(rid,int(u))]] for u in g.umaban.values],float)
+        if not np.isfinite(s).all(): out.append(dict(rid=rid,miss=1)); continue
+        L=RR.layer[rid]; u=g.umaban.values; mm=g.mem.values.astype(bool); mi=int(np.where(mm)[0][0]) if mm.any() else None
+        if L=='≥4歳平場':
+            m=RR.pre_moist[rid]; w=0.5 if m>=2.5 else (0.25 if m>=1.8 else 0.0); s=s-0.605*w*z(g.class_up.values); bi=tuple(sorted(plbox(s,mi)))
+        else:
+            if rid in GX and WF.get(rid) is not None: s=0.5*z(s)+0.5*z(WF[rid])
+            bi=topbox(u,s,mi)
+        bb=frozenset(int(u[k]) for k in bi); ps_=pays[rid]; hp=[y for cc,y in ps_ if cc==bb]; t3=frozenset().union(*[cc for cc,y in ps_]); dh=len(ps_)>1
+        out.append(dict(rid=rid,miss=0,date=D,layer=L,band=band(RR.pre_moist[rid]),hit=int(bool(hp)),pay=float(sum(hp)),zero=int((not hp) and (not dh) and len(bb&t3)==0)))
+    X=pd.DataFrame(out); X['tag']=tag; return X
+def agg(x):
+rid,date,layer,modeled,pays,top3set,deadheat,keys,hit,pay,zero,box
+20230102-R01,2023-01-02,≥4歳平場,False,"[[[8, 5, 7], 17450]]","[5, 7, 8]",False,"[""rid"", ""date"", ""layer"", ""method"", ""u"", ""s0"", ""mem"", ""jockey"", ""horse"", ""finish"", ""pays"", ""source"", ""saved_box"", ""sd"", ""lowj"", ""mi"", ""paysets"", ""top3set"", ""deadheat"", ""modeled"", ""k""]",0,0.0,1,1-4-9
+20230102-R02,2023-01-02,≤3歳,True,"[[[8, 2, 5], 86550]]","[2, 5, 8]",False,"[""rid"", ""date"", ""layer"", ""method"", ""u"", ""s0"", ""mem"", ""jockey"", ""horse"", ""finish"", ""pays"", ""source"", ""saved_box"", ""sd"", ""lowj"", ""mi"", ""paysets"", ""top3set"", ""deadheat"", ""modeled"", ""k""]",0,0.0,0,3-8-9
+./pedigree_20270101_lambda2/report_tables.md
+./pedigree_20270101_lambda2/report.md
+./recency_weighted_20270101/report.md
+./risk_flag_0hit_20270101_lambda2/report_tables.md
+./risk_flag_0hit_20270101_lambda2/report.md
+./moisture_planB_deep_dive_20261228/tables.md
+./moisture_planB_deep_dive_20261228/report.md
+./body_sled_and_bw_alt_20261228/report.md
+./age4plus_flat_fix_20270101/report_filter.md
+./age4plus_flat_fix_20270101/report.md
+[kept] r
+[cells[1]]
+</cursor_untrusted_data_redacted>

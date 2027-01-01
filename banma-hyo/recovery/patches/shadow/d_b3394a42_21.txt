@@ -1,0 +1,206 @@
+<cursor_untrusted_data_redacted source="TS">
+.
+./b1
+./b1/20270102
+./b1/20270102/manifest.json
+./b1/20270102/horses.csv
+./b1/20270102/races.csv
+./settle
+./settle/20270102
+./settle/20270102/official_results_095322.json
+./settle/20270102/settle_095322.json
+./settle/20270102/summary_095322.md
+./prod
+./prod/20270102
+./prod/20270102/manifest.json
+./prod/20270102/inputs
+./prod/20270102/rows.json
+./prod/20270102/horses.csv
+./prod/20270102/races.csv
+./add4_heavy_graded
+./add4_heavy_graded/20270102
+./add4_heavy_graded/20270102/manifest.json
+./add4_heavy_graded/20270102/races.csv
+./b1/20270102/manifest.json
+{
+ "kind": "b1_shadow",
+ "date": "2027-01-02",
+ "saved_at": "2027-01-01T09:53:22+09:00",
+ "mode": "live",
+ "based_on_prod_saved_at": "2027-01-01T09:53:22+09:00",
+ "rule": "B1単独: ≤3歳のみ、本番スコア＋B1加点（4バンド同帯の平滑化着順スコア・3着内率・件数、β固定）で上位3頭。現在帯は発走前水分（本番が使った値）。それ以外の層は本番BOXのまま",
+ "b1_params": {
+  "cols": [
+   "b1_fin",
+   "b1_top3",
+   "b1_n"
+  ],
+  "beta": [
+   0.01185,
+   0.00852,
+   -0.00162
+  ],
+  "std": {
+   "b1_fin": [
+    0.5106469944202686,
+    0.1526663067934264
+   ],
+   "b1_top3": [
+    0.33529929575022704,
+    0.21157481785600887
+   ],
+   "b1_n": [
+    6.011576068632226,
+    5.711555328571788
+   ]
+  },
+  "k": 3.0,
+  "source": "validations/continuous_moisture_feature_20261228/_run_info.json selection.B1_band4_features (train 2023〜2025)"
+ },
+ "history": {
+  "starts_pkl_through": "2026-12-21",
+  "added_races": [
+   "20261228-R01",
+   "20261228-R02",
+   "20261228-R03",
+   "20261228-R04",
+   "20261228-R05",
+   "20261228-R06",
+   "20261228-R07",
+   "20261228-R08",
+   "20261228-R09",
+   "20261228-R10",
+   "20261228-R11",
+   "20261228-R12",
+   "20261229-R01",
+   "20261229-R02",
+   "20261229-R03",
+   "20261229-R04",
+   "20261229-R05",
+   "20261229-R06",
+   "20261229-R07",
+   "20261229-R08",
+   "20261229-R09",
+   "20261229-R10",
+   "20261229-R11",
+   "20261229-R12",
+   "20261230-R01",
+   "20261230-R02",
+   "20261230-R03",
+   "20261230-R04",
+   "20261230-R05",
+   "20261230-R06",
+   "20261230-R07",
+   "20261230-R08",
+   "20261230-R09",
+   "20261230-R10",
+   "20261230-R11",
+   "20261230-R12"
+  ]
+ },
+ "notes": [],
+ "caveat": "研究側のスコア尺度（WFリッジraw）で推定したβを本番スコアにそのまま加えている"
+}./prod/20270102/manifest.json
+{
+ "kind": "prod_prediction",
+ "mode": "live",
+ "date": "2027-01-02",
+ "saved_at": "2027-01-01T09:53:22+09:00",
+ "run_started_at": "2027-01-01T09:52:23+09:00",
+ "generated_at_engine": "2027-01-01T09:53:21+09:00",
+ "information_cutoff": "2027-01-01T09:52:25+09:00",
+ "first_post": "2027-01-02T12:45:00+09:00",
+ "saved_races": 12,
+ "skipped_after_start": [],
+ "engine": {
+  "repo": "shunpaseli-cloud/banma.hyo",
+  "main_commit": "2db72723aab0cc258a692bbc5f8dff420a49e117",
+  "function": "src/calculateSnapshot.js calculateRows",
+  "protected_sha256": {
+   "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
+   "learned_model_y_signals_p9.json": "5194e13b06009d7527f4bde7bffa3ec7765c66ada4b689f324290566e0851ca3",
+   "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b"
+  }
+ },
+ "inputs": {
+  "racecard": [
+   {
+    "url": "https://banei-keiba.or.jp/data/shpdf/000000/18/0000001805/run1.pdf",
+    "retrieved_at": "2027-01-01T09:52:30+09:00",
+    "last_modified": "Thu, 31 Dec 2026 05:19:30 GMT",
+    "sha256": "5f7dbdc1f57fe146836b926226dcbd7d480d19bb11fc27bba3ee609a48918fd1"
+   },
+   {
+    "url": "https://banei-keiba.or.jp/data/shpdf/000000/18/0000001805/run2.pdf",
+    "retrieved_at": "2027-01-01T09:52:36+09:00",
+    "last_modified": "Thu, 31 Dec 2026 05:19:30 GMT",
+    "sha256": "5c567fd2a4a84c1e020597d574cb04dc4562d0097e8a185abee0b11ca10f5001"
+   }
+  ],
+  "schedule": {
+   "source": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2027%2f01%2f02&k_babaCode=3",
+   "retrieved_at": "2027-01-01T09:52:25+09:00"
+  },
+  "weather": {
+   "source": "https://api.open-meteo.com/v1/forecast?latitude=42.92&longitude=143.20&daily=precipitation_sum,relative_humidity_2m_mean,et0_fao_evapotranspiration&past_days=3&forecast_days=3&timezone=Asia%2FTokyo",
+   "retrieved_at": "2027-01-01T09:53:13+09:00",
+   "sha256": "423b8b5a3d1f5754f18fa721082fef31c91c09104aed0791bd1cbab55e20dade"
+  },
+  "moisture_v2": {
+   "log": "/home/workdir/banma-hyo/ops/tests/moisture/log_copy_091525.json",
+   "log_sha256_at_read": "22e9197f14f84c9aab81a9a48db097f66e0f3cfa2dfc16f89f4eb39f172e5b2f",
+   "entries": 12,
+   "rule": "saved_at < min(cutoff, race start)"
+  },
+  "history_refresh": {
+   "results": 48,
+   "y_signals": 48,
+   "jockey": 36,
+   "dates": [
+    "2026-12-21",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+   ]
+  }
+ },
+ "policy": "pre-start info only; body_weight = previous official (learnScore.js), s./add4_heavy_graded/20270102/manifest.json
+{
+ "kind": "add4_heavy_graded_shadow",
+ "date": "2027-01-02",
+ "saved_at": "2027-01-01T09:53:22+09:00",
+ "mode": "live",
+ "rule": "発走前水分（本番が使った値）>=3.0% または重賞のレースで、本番BOX外の本番スコア最上位を足した4頭BOX（三連単24点）。記録のみ、購入は変えない",
+ "background": "validations/fourth_horse_addon_20270101/report.md salvage候補1・2",
+ "n_races": 2
+}./b1/20270102/races.csv
+race_id,layer,moisture_pre_start,b1_applied,prod_box,b1_box,changed
+20270102-R01,≥4歳平場,2.8,False,6-7-9,1-8-9,True
+20270102-R02,≤3歳,2.8,True,2-4-9,2-4-9,False
+20270102-R03,≤3歳,2.8,True,4-6-9,4-6-9,False
+20270102-R04,≤3歳,2.8,True,1-7-10,1-7-10,False
+20270102-R05,≥4歳平場,2.8,False,2-5-9,2-4-10,True
+20270102-R06,≤3歳,2.7,True,3-9-10,2-3-9,True
+20270102-R07,≥4歳平場,2.7,False,4-5-6,5-6-8,True
+20270102-R08,重賞,2.7,False,4-5-6,4-5-6,False
+20270102-R09,≥4歳平場,2.7,False,1-4-8,4-6-8,True
+20270102-R10,≥4歳平場,2.7,False,1-5-8,5-7-8,True
+20270102-R11,≥4歳平場,2.7,False,2-4-5,4-8-10,True
+20270102-R12,重賞,2.7,False,1-3-8,1-5-9,True
+./prod/20270102/races.csv
+race_id,race_no,post_time,race_name,layer,field_size,box,box_rank_order,recommended,confidence,status,model_kind,model_which,moisture_model_pct,moisture_source,v2_stage,bw_prev_official,bw_missing,is_grade,memrobo_axis
+20270102-R01,1,12:45,帯広1R 第５回 コラソンカップＣ１－５,≥4歳平場,10,6-7-9,9-6-7,False,0.25,available,final,rain,2.8,moisture_v2,stage1,10,0,False,False
+20270102-R02,2,13:20,帯広2R 我らの哲郎プリティカップ３歳Ｄ－５,≤3歳,10,2-4-9,4-9-2,True,0.744,available,final,rain,2.8,moisture_v2,stage1,10,0,False,False
+20270102-R03,3,13:55,帯広3R 稀代の男前中島知行生誕記念３歳Ｃ－３,≤3歳,10,4-6-9,9-6-4,False,0.25,available,final,rain,2.8,moisture_v2,stage1,10,0,False,False
+20270102-R04,4,14:35,帯広4R ＳＥＶＥＮＫＩＴＣＨＥＮ杯３歳Ｃ－１,≤3歳,10,1-7-10,7-10-1,True,0.815,available,final,rain,2.8,moisture_v2,stage1,10,0,False,False
+20270102-R05,5,15:10,帯広5R ボブ×花わらびコラボ記念！Ｃ１－２,≥4歳平場,10,2-5-9,9-2-5,False,0.25,available,final,rain,2.8,moisture_v2,stage1,10,0,False,False
+20270102-R06,6,15:45,帯広6R 今年も木下智史お年玉大作戦３歳Ｂ－１,≤3歳,10,3-9-10,3-10-9,False,0.25,available,final,rain,2.7,moisture_v2,stage1,10,0,False,False
+20270102-R07,7,16:20,帯広7R オッズパーク杯Ｂ４－６,≥4歳平場,10,4-5-6,6-5-4,False,0.25,available,final,rain,2.7,moisture_v2,stage1,10,0,False,False
+20270102-R08,8,16:55,帯広8R 重賞 帯広記念４歳以上オープン別定,重賞,7,4-5-6,5-4-6,True,0.7010000000000001,available,final,rain,2.7,moisture_v2,stage1,7,0,True,True
+20270102-R09,9,17:35,帯広9R Ｂ４－１,≥4歳平場,10,1-4-8,4-8-1,True,0.65,available,final,rain,2.7,moisture_v2,stage1,10,0,False,False
+20270102-R10,10,18:05,帯広10R ばんえい競馬振興・中野賞Ｂ３－５,≥4歳平場,9,1-5-8,1-5-8,True,0.286,available,final,rain,2.7,moisture_v2,stage1,9,0,False,False
+20270102-R11,11,18:35,帯広11R 特別 初夢特別Ｂ１－１,≥4歳平場,10,2-4-5,2-5-4,True,0.744,available,final,rain,2.7,moisture_v2,stage1,10,0,False,False
+20270102-R12,12,19:05,帯広12R ばんえい記念まであと７８日Ｂ３－３,重賞,9,1-3-8,1-3-8,True,0.426,available,final,rain,2.7,moisture_v2,stage1,9,0,True,False
+[kept] r6
+[cells[7]]
+</cursor_untrusted_data_redacted>

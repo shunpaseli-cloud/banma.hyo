@@ -1,0 +1,10 @@
+import { shell, read } from "bot/box";
+const V="/home/workdir/banma-hyo/validations/feature29_importance_20261227";
+const [a,b,c]=await Promise.all([read({path:V+"/capture_walkforward_models.py"}),read({path:V+"/build_features29.py"}),shell({command:`cd ${V}; python3 -c "
+import pandas as pd
+for f in ['_features29_full.pkl','_features29_prod.pkl']:
+  d=pd.read_pickle(f); print(f,type(d), getattr(d,'shape',None)); 
+  if hasattr(d,'columns'): print(list(d.columns))
+  elif isinstance(d,dict): print(list(d.keys())[:20])
+"; cat _check_match.py | head -60`})]);
+console.log(a.content); console.log(b.content.slice(0,7000)); console.log(c.stdout.slice(0,4000));

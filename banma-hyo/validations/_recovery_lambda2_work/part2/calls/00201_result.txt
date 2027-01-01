@@ -1,0 +1,19 @@
+2027-01-01T15:22:39+09:00
+<cursor_untrusted_data_redacted source="TS">
+97
+0
+Traceback (most recent call last):
+  File "/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/s2_moisture.py", line 50, in <module>
+    J['E']=[et0(r,d) for d,r in J.iterrows()]
+            ~~~^^^^^
+  File "/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/s2_moisture.py", line 42, in et0
+    if any(v!=v for v in (Tx,Tn,T,RH,U,SUN)): return np.nan
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/generic.py", line 1501, in __bool__
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
+[kept] r
+[cells[20]]
+</cursor_untrusted_data_redacted>

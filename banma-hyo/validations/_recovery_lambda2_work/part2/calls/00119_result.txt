@@ -1,0 +1,27 @@
+2027-01-01T14:09:34+09:00
+<cursor_untrusted_data_redacted source="TS">
+w_rel                53522
+w_delta_prev          3320
+w_minus_best_top3     9749
+dtype: int64
+12:出力: C_y_raw.npz, C_o_score_v2.npz（再開用に段階ごとに保存）, C_horse_scores_v2.pkl"""
+74:if not os.path.exists(f'{OUT}/C_o_score_v2.npz'):
+79:        d=g.date.iloc[0]; races.append(dict(rid=rid,date=d,sub=g['sub'].iloc[0],layer=g.layer.iloc[0],idx=g.index.values,Xf=np.nan_to_num(g[FO].values.astype(float)),fin=g.finish.values,band=g.band.values))
+102:    np.savez(f'{OUT}/C_o_score_v2.npz',score=score); json.dump(info,open(f'{OUT}/C_o_info_v2.json','w'))
+105:yr=np.load(f'{OUT}/C_y_raw.npz',allow_pickle=True); os_=np.load(f'{OUT}/C_o_score_v2.npz')
+114:S.to_pickle(f'{OUT}/C_horse_scores_v2.pkl'); print('scored rows',int(np.isfinite(S.score).sum()),'/',len(S))
+O done 24.9 s
+scored rows 126835 / 128302
+layer    ≤3歳  ≥4歳平場    重賞
+date                     
+2019   0.955  0.836  0.89
+2020   1.000  1.000  1.00
+2021   1.000  1.000  1.00
+2022   1.000  1.000  1.00
+2023   1.000  1.000  1.00
+2024   1.000  1.000  1.00
+2025   1.000  1.000  1.00
+2026   1.000  1.000  1.00
+[kept] O, r
+[cells[35]]
+</cursor_untrusted_data_redacted>

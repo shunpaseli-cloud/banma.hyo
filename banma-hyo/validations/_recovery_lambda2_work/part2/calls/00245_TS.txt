@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${O}; wc -l stageD_evaluate_v4b.py; grep -n "pkl\\|npz\\|csv\\|v4b\\|d4b\\|exists\\|raw_y\\|score" stageD_evaluate_v4b.py | head -60; ls horse_scores_2019_2026_v4c.csv d4c 2>&1`,block_until_ms:30000});
+console.log(r.stdout);

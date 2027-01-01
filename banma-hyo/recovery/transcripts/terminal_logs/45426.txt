@@ -1,0 +1,29 @@
+---
+pid: 150484
+cwd: "/workspace/banma-moisture-v2-runtime/frontend"
+command: "set -euo pipefail\nREPO=\"/workspace/banma-confidence-dates\"\nLOG=\"/workspace/banma-moisture-state/moisture_prediction_log.json\"\nMSG=\"moisture log: save 2026-12-13 v2 stage2 correction (1R official 2.8% before 2R); existing v1/stage1 unchanged\"\ngit -C \"$REPO\" fetch origin gh-pages\nHEAD=$(git -C \"$REPO\" rev-parse origin/gh-pages)\nWT=\"/tmp/ghp-moist-stage2-$(date +%Y%m%d%H%M%S)-$$\"\ngit -C \"$REPO\" worktree add --detach \"$WT\" \"$HEAD\"\ncleanup() { git -C \"$REPO\" worktree remove --force \"$WT\" >/dev/null 2>&1 || true; }\ntrap cleanup EXIT\ncp -f \"$LOG\" \"$WT/moisture_prediction_log.json\"\ncd \"$WT\"\nporcelain=$(git status --porcelain)\nif [ -z \"$porcelain\" ]; then\n  echo '{\"published\":false,\"reason\":\"canonical_identical_to_gh_pages\"}'\n  exit 0\nfi\nother=$(printf '%s\\n' \"$porcelain\" | awk '{print $NF}' | grep -v '^moisture_prediction_log.json$' || true)\nif [ -n \"$other\" ]; then\n  echo \"refusing to publish; unexpected changes:\" >&2\n  printf '%s\\n' \"$porcelain\" >&2\n  exit 2\nfi\ngit add -- moisture_prediction_log.json\nstaged=$(git diff --cached --name-only)\nif [ \"$staged\" != \"moisture_prediction_log.json\" ]; then\n  echo \"refusing to publish; staged files: $staged\" >&2\n  exit 2\nfi\ngit commit -m \"$MSG\"\ngit push origin HEAD:gh-pages\nsha=$(git rev-parse HEAD)\npython3 -c \"import json; print(json.dumps({'published': True, 'commit': '$sha', 'base': '$HEAD'}))\"\n"
+title: "Publish only moisture_prediction_log.json onto latest origin/gh-pages"
+status: failed   
+started_at: 2026-12-13T05:03:13.664Z
+running_for_ms: 376443   
+---
+From https://github.com/shunpaseli-cloud/banma.hyo
+ * branch            gh-pages   -> FETCH_HEAD
+Preparing worktree (detached HEAD 7b03800)
+HEAD is now at 7b03800 Deploy e3aa8c9 Nov 30 official results 12R final (NAR + official PDF + sportsnavi) + official moisture actual 12R; saved predictions/model unchanged
+[detached HEAD e6d95b8] moisture log: save 2026-12-13 v2 stage2 correction (1R official 2.8% before 2R); existing v1/stage1 unchanged
+ 1 file changed, 11617 insertions(+), 6482 deletions(-)
+To https://github.com/shunpaseli-cloud/banma.hyo.git
+ ! [rejected]        HEAD -> gh-pages (fetch first)
+error: failed to push some refs to 'https://github.com/shunpaseli-cloud/banma.hyo.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+
+---
+exit_code: 1
+elapsed_ms: 376443
+ended_at: 2026-12-13T05:09:30.107Z
+---

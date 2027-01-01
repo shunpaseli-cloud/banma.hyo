@@ -1,0 +1,32 @@
+2027-01-01T22:06:52+09:00
+<cursor_untrusted_data_redacted source="TS">
+4313 #!/usr/bin/env python3
+"""Capture, for every kit-period horse row, the walk-forward Y-layer model (B_cur = production y_signals_p9 replay)
+that produced its raw score, plus the exact design row.
+The loop below is a line-by-line copy of engine_rr.run_pool (B_cur path) from
+/workspace/banma_rain_review_20261206/scripts/engine_rr.py, calling the same engine functions, with recording added.
+Feature values come from the existing JS-dumped matrix (anauma/chaos_lambda/horse_rows.json -> age_models horse_arrays.npz).
+Verifies bit-level reproduction of outputs/raw_scores/Y__B_cur.npz. Read-only inputs."""
+import sys, os, json
+os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+sys.path.insert(0, '/workspace/banma_rain_review_20261206/scripts')
+import numpy as np, pandas as pd
+import engine_rr as E
+B = E.B
+OUT = os.path.dirname(os.path.abspath(__file__))
+D = E.Data()
+cfg = json.load(open(E.OUT / 'run_configs.json'))['B_cur']
+X = D.feats(cfg.get("feats", ["29", "ex"]), cfg.get("msrc", "LAG"))
+msw = D.ms(cfg.get("sw", "LAG")); mtr = D.ms(cfg.get("tr_rain", "OWNTR"))
+thr = cfg.get("rain", 1.8); lam = cfg.get("lam", 0.92)
+heavy = cfg.get("heavy"); hmode = cfg.get("hmode", "int"); hlab = cfg.get("heavy_lab", heavy)
+hgate = D.ms(cfg.get("hgate", "S2")) if heavy else None
+htr = D.ms("OWNTR")
+y = D.y; ok = np.isfinite(y)
+raw = np.full(len(y), np.nan); used = np.array([""] * len(y), dtype=object)
+train_mask = D.is_y; pred_mask = D.row_layer == "Y"
+t
+BC 3792
+[kept] f2, L2, j2, res, s, CAP, BC
+[cells[3]]
+</cursor_untrusted_data_redacted>

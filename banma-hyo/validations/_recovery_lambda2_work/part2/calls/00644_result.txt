@@ -1,0 +1,87 @@
+2027-01-01T22:18:08+09:00
+<cursor_untrusted_data_redacted source="TS">
+"""Track-moisture prediction v2 (two-stage). Separate from learned_model.json and from the frozen v1 formula.
+
+stage 1 (morning, before 1R): linear model on
+    previous meeting day's last-race official moisture (carry-over) + weather (Open-Meteo daily)
+    + race-number drift, minus a point-in-time seasonal bias correction (Nov-Feb / Jul-Aug / other; out-of-sample residuals).  Config: src/data/moisture_model_v2.json.
+stage 2 (after 1R official moisture is published, strictly before 2R start):
+    value_k = stage1_k + (actual_1R - stage1_1R)   for k >= 2   (validated as M7).
+Fallbacks: no 1R anchor before 2R start -> stage-1 value stays effective (carry-over based);
+           no previous-meeting actual -> v1 frozen formula value (flagged, raw None, no stage2);
+           a Tuesday falls in (previous meeting date, target date] -> v1 frozen formula as stage1
+           (reason `anchor_stale_crosses_tuesday`, numeric raw so stage2 1R-shift still applies).
+Log: append-only `v2` block per race in moisture_prediction_log.json; v1 fields are never written here.
+"""
+import argparse, copy, csv, fcntl, hashlib, html, json, math, os, re, tempfile, urllib.request
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+JST = timezone(timedelta(hours=9))
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG_PATH = ROOT / 'src/data/moisture_model_v2.json'
+DEFAULT_LOG = Path('/workspace/banma-moisture-state/moisture_prediction_log.json')
+RACELIST = 'https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate={y}%2f{m}%2f{d}&k_babaCode=3'
+OM = ('https://api.open-meteo.com/v1/forecast?latitude=42.92&longitude=143.20'
+      '&daily=precipitation_sum,relative_humidity_2m_mean,et0_fao_evapotranspiration'
+      '&past_days={past}&forecast_days=3&timezone=Asia%2FTokyo')
+FEATURES = ['prev_last', 'P0', 'Pb', 'Pprev', 'E0', 'Eb', 'RH0', 'long_gap', 'race_k', 'race_k_x_P0']
+WINTER, SUMMER = (11, 12, 1, 2), (7, 8)
+def crosses_tuesday(prev, t):
+    """True if any Tuesday falls in (prev, t] — strictly after the previous meeting date, including the target date.
+    When True, drop prev_last and use v1 as stage1 (numeric raw; stage2 1R-shift still applies)."""
+    a, b = date.fromisoformat(prev), date.fromisoformat(t)
+    d = a + timedelta(days=1)
+    while d <= b:
+        if d.weekday() == 1:  # Tuesday
+            return True
+        d += timedelta(days=1)
+    return False
+
+def digest(v):
+    return hashlib.sha256(json.dumps(v, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
+def now_jst(): return datetime.now(JST)
+def parse(v):
+    dt = datetime.fromisoformat(v)
+    if dt.tzinfo is None: raise ValueError('timezone required')
+    return dt.astimezone(JST)
+def dshift(d, k): return (date.fromisoformat(d) + timedelta(days=k)).isoformat()
+def round01(v):
+    """same rounding/clamp as v1 (positive half-up to 0.1, clamp 0.5..8)"""
+    return math.floor(max(.5, min(8, v)) * 10 + .5) / 10
+
+# ---------------------------------------------------------------- features / model
+def day_features(t, prev, prev_last, wx):
+    """wx(day)->{'precipitation_sum','relative_humidity_2m_mean','et0_fao_evapotranspiration'} or None.
+    t: target date, prev: previous meeting date (< t), prev_last: official moisture of prev's last race."""
+    a = wx(t)
+    if a is None or prev is None or prev_last is None: return None
+    gap = (date.fromisoformat(t) - date.fromisoformat(prev)).days
+    btw = [wx(dshift(prev, k)) for k in range(1, gap)]
+    pv = wx(prev)
+    if any(x is None for x in btw) or pv is None: return None
+    f = dict(prev_last=float(prev_last), P0=a['precipitation_sum'], Pb=sum(x['precipitation_sum'] for x in btw),
+             Pprev=pv['precipitation_sum'], E0=a['et0_fao_evapotranspiration'], Eb=sum(x['et0_fao_evapotranspiration'] for x in btw),
+             RH0=a['relative_humidity_2m_mean'], long_gap=1.0 if gap > 7 else 0.0,
+             gap_days=gap)
+    if any(not isinstance(f[k], (int, float)) or not math.isfinite(f[k]) for k in f): return None
+    return f
+
+def race_vector(f, race_no, features=FEATURES):
+    x = dict(f, race_k=float(race_no - 1), race_k_x_P0=float(race_no - 1) * f['P0'])
+    return [1.0] + [x[k] for k in features]
+
+def fit(rows, features=FEATURES, lam=1e-3):
+    """ridge (intercept unpenalised), identical to the review's evaluate.fit. rows: [(vector, y)]"""
+    import numpy as np
+    X = np.array([r[0] for r in rows]); y = np.array([r[1] for r in rows]); n = X.shape[1]
+    R = lam * np.eye(n); R[0, 0] = 0
+    return [float(v) for v in np.linalg.solve(X.T @ X + R, X.T @ y)]
+
+def predict_raw(coef, f, race_no, features=FEATURES):
+    return sum(c * x for c, x in zip(coef, race_vector(f, race_no, features)))
+390 /workspace/banma-moisture-v2-runtime/frontend/scripts/moisture_v2.py
+2019_10 {'racelist': 132, 'payback': 132, 'horselist': 1202} dates 12
+[kept] r
+[cells[29]]
+</cursor_untrusted_data_redacted>

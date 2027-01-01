@@ -1,0 +1,7 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const u=await checkSubscriptionUsage({} as any);
+const r=await shell({command:`cd /home/workdir/banma-hyo && awk '{print $2}' ${O}/protected_before.sha256 | xargs sha256sum > ${O}/protected_before_v4c.sha256 && diff <(sort ${O}/protected_before.sha256) <(sort ${O}/protected_before_v4c.sha256) && echo SHA_SAME; ls ${O}/horse_scores_2019_2026_v4c.csv 2>&1; ls /home/workdir/banma-hyo/validations/feature29_importance_20261227/ /home/workdir/banma-hyo/validations/retrain_prevweight_jockey_20261228/ | head -60; python3 -c "
+import numpy as np;P=np.load('/home/workdir/banma-hyo/validations/feature29_importance_20261227/_wf_models.npz',allow_pickle=True);print({k:P[k].shape for k in P.files})"`});
+console.log(JSON.stringify(u).match(/\d+(\.\d+)?% used/)?.[0], r.stdout, r.stderr.slice(-500));

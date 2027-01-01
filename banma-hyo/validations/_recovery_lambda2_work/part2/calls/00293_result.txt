@@ -1,0 +1,21 @@
+2027-01-01T16:42:25+09:00
+<cursor_untrusted_data_redacted source="TS">
+3:"""v4d 用: C_horse_scores_v5mb の ≤3歳 行だけ、s6 W4（S2切替＋規則1 馬体重・規則2 履歴2022年1月2日起点・規則3 騎手出走数）の raw で作り直して C_horse_scores_v5d.pkl に保存（既存は上書きしない）"""
+5:OUT=os.path.dirname(os.path.abspath(__file__)); p=f'{OUT}/C_horse_scores_v5d.pkl'
+6:if os.path.exists(p): raise SystemExit('C_horse_scores_v5d.pkl は既にある（上書きしない）')
+19:v=np.load(f'{OUT}/s6_cache/W4.npz',allow_pickle=True); s0n,scn=rebuild(v['raw'])
+再現チェック(v5mb raw→score) 最大差 0.0 行 74230
+変更行 74155 最初の日付 2019-01-19 2023年以前の変更行 46035
+saved /home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/C_horse_scores_v5d.pkl
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""【v4d: ≤3歳だけ C_horse_scores_v5d（s6 W4 = S2切替＋学習行はその日の馬体重・予測行は前走馬体重＋2023年以降は履歴2022年1月2日起点＋騎手出走数は前�
+【元の説明: 水分差し替え版・≤3歳の水分は B_feat_v5mb、≥4歳の補正水分は気象庁観測からの前日予測相当】baseline_backfill_2019_2022_lambda2 の同名スクリ�
+1
+2026   ≤3歳    982           81.9           0.902
+2026 ≥4歳平場    740           74.9           0.929
+2026    重賞     25           64.0           0.898
+-rw-r--r-- 1 box box 19697145 Jan  1 16:43 horse_scores_2019_2026_v4d.csv
+[kept] O, r
+[cells[38]]
+</cursor_untrusted_data_redacted>

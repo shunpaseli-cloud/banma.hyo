@@ -1,0 +1,14 @@
+import { shell, writeFile } from "bot/box";
+const V="/home/workdir/banma-hyo/validations";
+await writeFile({path:N+"/mde_probe.py",contents:`import pandas as pd, pickle
+V='${V}'
+x=pd.read_pickle(f'{V}/loop_redo_protocol_20270101/real_run_v4e_1/_race_out.pkl')
+print(type(x))
+if isinstance(x,dict):
+    for k,v in list(x.items())[:5]: print(k,type(v), getattr(v,'shape',None), (v.columns.tolist()[:20] if hasattr(v,'columns') else (list(v.keys())[:10] if isinstance(v,dict) else '')))
+    print(len(x), list(x.keys())[:40])
+elif hasattr(x,'columns'): print(x.shape, x.columns.tolist()[:30]); print(x.head(3).to_string())
+c=pd.read_csv(f'{V}/consensus_box_20270101/race_level_consensus.csv',nrows=3); print(c.columns.tolist()); print(c.to_string())
+`});
+const r=await shell({command:`cd ${N}; python3 mde_probe.py 2>&1 | tail -30; cd ${V}; echo ====; sed -n 1,60p consensus_box_20270101/report.md | cut -c1-350`});
+console.log(r.stdout.slice(0,12000));

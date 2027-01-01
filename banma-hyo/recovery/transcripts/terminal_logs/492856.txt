@@ -1,0 +1,35 @@
+---
+pid: 1154228
+cwd: "/tmp"
+command: "python3 - <<'PY'\nimport json\nd=json.load(open('/workspace/banma-moisture-state/moisture_prediction_log.json'))\nfor k,r in sorted(d['races'].items()):\n    if r.get('actual_moisture') is None: print('no actual', k, r.get('scheduled_start_at'))\nprint('days', sorted({r['date'] for r in d['races'].values()}))\nPY\ncd /tmp && for D in 2026-12-15 2026-12-16 2026-12-17 2026-12-18 2026-12-19 2026-12-20; do python3 /workspace/banma_scripts/fetch_banei_results.py $D /tmp/banma_results_chk_$D.json >/tmp/chk_$D.out 2>&1; echo \"$D exit $?\"; python3 -c \"\nimport json,sys\ntry:\n  d=json.load(open('/tmp/banma_results_chk_$D.json'))\n  print(d['meta']['total_R'], d['meta']['確定R'], [(r['race_no'],r.get('馬場水分%')) for r in d['races']])\nexcept Exception as e: print('no file', e)\n\"; tail -2 /tmp/chk_$D.out; done"
+status: succeeded
+started_at: 2026-12-20T23:52:30.303Z
+running_for_ms: 38486    
+---
+days ['2026-11-07', '2026-11-08', '2026-11-14', '2026-11-15', '2026-11-16', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-12', '2026-12-13', '2026-12-14', '2026-12-20']
+2026-12-15 exit 1
+no file [Errno 2] No such file or directory: '/tmp/banma_results_chk_2026-12-15.json'
+list page date/venue mismatch; abort without writing
+2026-12-16 exit 1
+no file [Errno 2] No such file or directory: '/tmp/banma_results_chk_2026-12-16.json'
+list page date/venue mismatch; abort without writing
+2026-12-17 exit 1
+no file [Errno 2] No such file or directory: '/tmp/banma_results_chk_2026-12-17.json'
+list page date/venue mismatch; abort without writing
+2026-12-18 exit 1
+no file [Errno 2] No such file or directory: '/tmp/banma_results_chk_2026-12-18.json'
+list page date/venue mismatch; abort without writing
+2026-12-19 exit 0
+12 12 [(1, 2.4), (2, 2.4), (3, 2.4), (4, 2.4), (5, 2.4), (6, 2.4), (7, 2.4), (8, 2.4), (9, 2.4), (10, 2.4), (11, 2.4), (12, 2.4)]
+11 19:25 2.4 [(8, 'レイリーキング'), (6, 'ココロノニダイメ'), (2, 'アヤノダイマオー')] [('2-6-8', 5250)] [('8-6-2', 31010)]
+12 20:00 2.4 [(1, 'メムロボブサップ'), (8, 'タカラキングダム'), (4, 'スーパーシン')] [('1-4-8', 1320)] [('1-8-4', 2220)]
+2026-12-20 exit 0
+12 12 [(1, 2.3), (2, 2.3), (3, 2.3), (4, 2.3), (5, 2.3), (6, 2.3), (7, 2.2), (8, 2.2), (9, 2.2), (10, 2.2), (11, 2.2), (12, 2.2)]
+11 19:30 2.2 [(9, 'ホクセイテンリュウ'), (10, 'スカーレット'), (8, 'ホクセイウンカイ')] [('8-9-10', 3170)] [('9-10-8', 19050)]
+12 20:00 2.2 [(4, 'キョウエイエース'), (3, 'ウンカイダイマオー'), (1, 'ライジンサン')] [('1-3-4', 3430)] [('4-3-1', 13630)]
+
+---
+exit_code: 0
+elapsed_ms: 38486
+ended_at: 2026-12-20T23:53:08.789Z
+---

@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+const s=await shell({command:`cd /workspace/banma_rain_review_20261206/scripts; wc -l engine_rr.py; grep -n "def \\|class \\|open(\\|save\\|to_csv\\|write" engine_rr.py | head -60; python3 -c "
+import json;m=json.load(open('/workspace/banma_age_models/outputs/build_meta.json'));print(m.keys());print(m['features29']);print({k:v for k,v in m.items() if k!='features29'})" | head -30`});
+console.log(s.stdout.slice(0,6000));

@@ -1,0 +1,7 @@
+const all=(globalThis as any).Bm; 
+import { read } from "bot/box";
+const W="/workspace/banma-hyo/validations/_recovery_lambda2_work";
+const C=(await read({path:W+"/tx_recency.txt",limit:100000})).content;
+(globalThis as any).C=C;
+function ctx(s:string,pat:string,w=400,max=30){ const out=[]; let i=0; while((i=s.indexOf(pat,i))>=0 && out.length<max){ out.push(s.slice(Math.max(0,i-w),i+w).replace(/\s+/g," ")); i+=pat.length; } return out; }
+for(const x of ctx(C,"preregistered",300,15)) console.log("--",x);

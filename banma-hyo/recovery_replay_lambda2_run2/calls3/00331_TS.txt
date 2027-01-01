@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+const r=await shell({command:`ls /workspace/banma_age4_graded_analysis/ | head -30; head -3 /workspace/banma_age4_graded_analysis/graded_walkforward_predictions.csv | cut -c1-500; ls /workspace/banma_card_horse_score_experiment | head -30; python3 -c "
+import json;d=json.load(open('/workspace/banma_card_horse_score_experiment/walkforward_preds.json'));print(list(d.keys()));m=d['M1'];print([k for k in m.keys()][:10]); print({k:(v if not isinstance(v,(dict,list)) else type(v).__name__+str(len(v))) for k,v in m.items()})"; grep -n "def walk_forward" -A30 /workspace/banma_card_horse_score_experiment/pipeline.py | head -50`,block_until_ms:60000});
+console.log(r.stdout.slice(0,7000));

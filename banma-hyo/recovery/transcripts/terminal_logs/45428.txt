@@ -1,0 +1,18 @@
+---
+pid: 207701
+cwd: "/workspace/banma_results_20261213_publish/raw"
+command: "cd /workspace/banma_results_20261213_publish; (timeout 800 ./fetch.sh > fetch.log 2>&1 &); sleep 120; cat fetch.log; cd raw; for i in $(seq 1 40); do for p in res1 res2; do curl -s -m 30 -D pdf/0000001794_$p.hdr -o pdf/0000001794_$p.pdf \"https://banei-keiba.or.jp/data/shpdf/000000/17/0000001794/$p.pdf\"; done; if head -c 4 pdf/0000001794_res1.pdf | grep -q %PDF && head -c 4 pdf/0000001794_res2.pdf | grep -q %PDF; then echo pdf ok; break; fi; sleep 20; done; date"
+status: succeeded
+started_at: 2026-12-13T11:06:14.678Z
+running_for_ms: 1019963  
+---
+pdf/0000001794_res1.hdr HTTP/2 302 
+pdf/0000001794_res2.hdr HTTP/2 302 
+2026-12-13T20:07:08+0900
+Sun Dec 13 20:23:14 JST 2026
+
+---
+exit_code: 0
+elapsed_ms: 1019963
+ended_at: 2026-12-13T11:23:14.641Z
+---

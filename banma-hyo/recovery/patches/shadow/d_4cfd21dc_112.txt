@@ -1,0 +1,37 @@
+<cursor_untrusted_data_redacted source="TS">
+[note] `box.shell` exited with code 1.
+    c.cutoff = now() if a.mode == 'live' else datetime.fromisoformat(c.pm.get('information_cutoff') or c.pm['saved_at'])
+    if a.mode == 'live' and not c.out.exists(): raise SystemExit('出力先が存在しない')
+    c.races = rcsv(c.prod / 'races.csv'); c.horses = {}
+    for h in rcsv(c.prod / 'horses.csv'): c.horses.setdefault(h['race_id'], []).append(h)
+    for r in c.races:
+        hb = {int(h['umaban']) for h in c.horses.get(r['race_id'], []) if str(h.get('in_box')) == '1'}
+        if hb != set(box(r['box'])): raise SystemExit(f"{r['race_id']}: races.csvとhorses.csvのBOX不一致")
+    select = {'graded':['graded_conf_filter'], 'rain':['rain_slow_4box'],
+              'h2':['h2_penalty_s050','h2_penalty_s025'], 'h2_050':['h2_penalty_s050'], 'h2_025':['h2_penalty_s025'], 'h2_lam1':['h2_lam1_s050'], 'wtdiff':['age4_wtdiff30_skip']}
+    kinds = select[a.only] if a.only else ['rain_slow_4box','h2_penalty_s050','h2_penalty_s025','h2_lam1_s050']  # 1月1日14:59 ユーザー指示「レースを絞るのはなし」で見送り系(graded_conf_filter, age4_wtdiff30_skip)を既定から外した
+    log_error = None
+    if any(k in ('graded_conf_filter','rain_slow_4box') for k in kinds):
+        try: c.log = json.loads(MLOG.read_text())
+        except Exception as e:
+            if not any(k.startswith('h2_') or k=='age4_wtdiff30_skip' for k in kinds): raise
+            log_error = e
+    (OPS / 'locks').mkdir(exist_ok=True)
+race_id,umaban,name,age,sex,sled_weight,jockey,weight_reduction,score,pred_rank,in_box,body_weight_used,body_weight_source,prev_bw_race_id
+20270102-R01,8,ホクトノユメ,4,牡,660,島津新,,0.7,1,0,1036,prev_official,20261219-R08
+﻿rid,layer,box_P4_layer_rule,box_NP_P2_gate
+20270102-R01,≥4歳平場,6-7-9,6-7-9
+20270102-R02,≤3歳,2-3-4,2-3-4
+20270102-R03,≤3歳,4-8-9,4-8-9
+20270102-R04,≤3歳,1-3-8,1-3-8
+20270102-R05,≥4歳平場,2-5-9,2-5-9
+20270102-R06,≤3歳,3-7-9,3-7-9
+20270102-R07,≥4歳平場,1-6-7,1-6-7
+20270102-R08,重賞,3-4-5,3-4-5
+20270102-R09,≥4歳平場,4-6-8,4-6-8
+20270102-R10,≥4歳平場,1-4-5,1-4-5
+20270102-R11,≥4歳平場,2-4-7,2-4-7
+20270102-R12,≥4歳平場,1-2-3,1-2-3
+[kept] r
+[cells[9]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,62 @@
+---
+pid: 529321
+cwd: "/home/workdir/banma-v2-rebuild/experiments"
+command: "cd /home/workdir/banma-v2-rebuild/experiments && ../.venv/bin/python -u train_phase1.py > outputs/train_phase1.log 2>&1; echo exit $?; grep -v '^  df' outputs/train_phase1.log | tail -60"
+title: "Rerun model training with fewer threads"
+status: succeeded
+started_at: 2026-12-28T11:22:09.037Z
+running_for_ms: 2240373  
+---
+exit 0
+[  160.3s] Split1 M1_LGBM_top3 chosen shallow sel (7.367149758454106, 75.65418679549114)
+[  407.1s] Split1 M2_LGBM_rank chosen shallow sel (6.884057971014493, 68.82145732689212)
+[  534.4s] Split1 M3a_LGBM_win chosen small sel (7.004830917874397, 90.80716586151368)
+[  616.5s] Split1 M3b_LGBM_top2 chosen mid sel (7.004830917874397, 70.92894524959742)
+[  637.2s] Split1 M4_Linear chosen C0.03 sel (6.582125603864735, 64.53502415458937)
+[  706.5s] Split1 M5a_CatBoost_top3 chosen d4 sel (6.884057971014493, 62.104468599033815)
+[  860.6s] Split1 M5b_CatBoost_rank chosen d4 sel (7.487922705314009, 75.16505636070853)
+[  861.2s] Split1 M3 weights (0.25, 0.5, 0.25) (7.729468599033816, 83.81239935587762)
+[  862.3s] Split1 M6 members ['M3_LGBM_multitarget', 'M4_Linear', 'M5b_CatBoost_rank'] weights (0.5, 0, 0.5) (7.789855072463768, 78.51348631239937)
+[  925.4s] Split2 M1_LGBM_top3 chosen shallow sel (7.394366197183098, 92.0481220657277)
+[ 1003.7s] Split2 M2_LGBM_rank chosen mid sel (7.629107981220658, 107.08137715179969)
+[ 1061.7s] Split2 M3a_LGBM_win chosen shallow sel (7.159624413145541, 104.32902973395932)
+[ 1131.0s] Split2 M3b_LGBM_top2 chosen shallow sel (7.746478873239436, 94.38380281690141)
+[ 1144.6s] Split2 M4_Linear chosen C0.03 sel (6.807511737089202, 90.25039123630673)
+[ 1189.2s] Split2 M5a_CatBoost_top3 chosen d4 sel (7.629107981220658, 97.29460093896714)
+[ 1380.8s] Split2 M5b_CatBoost_rank chosen d4 sel (7.276995305164319, 89.92370892018779)
+[ 1381.2s] Split2 M3 weights (0, 0.5, 0.5) (8.215962441314554, 112.32394366197182)
+[ 1381.7s] Split2 M6 members ['M3_LGBM_multitarget', 'M4_Linear', 'M5a_CatBoost_top3'] weights (1.0, 0, 0) (8.215962441314554, 112.32394366197182)
+[ 1402.0s] Split3_Fold2024 M1_LGBM_top3 chosen shallow sel (4.62962962962963, 96.0545267489712)
+[ 1425.4s] Split3_Fold2024 M2_LGBM_rank chosen shallow sel (4.8353909465020575, 72.03017832647463)
+[ 1443.6s] Split3_Fold2024 M3a_LGBM_win chosen mid sel (4.526748971193416, 83.0315500685871)
+[ 1463.5s] Split3_Fold2024 M3b_LGBM_top2 chosen mid sel (4.62962962962963, 52.1622085048011)
+[ 1477.4s] Split3_Fold2024 M4_Linear chosen C0.3 sel (4.320987654320987, 57.45370370370371)
+[ 1506.0s] Split3_Fold2024 M5a_CatBoost_top3 chosen d4 sel (4.938271604938271, 84.710219478738)
+[ 1553.9s] Split3_Fold2024 M5b_CatBoost_rank chosen d6 sel (4.320987654320987, 55.97908093278464)
+[ 1554.4s] Split3_Fold2024 M3 weights (0.5, 0.5, 0) (5.041152263374485, 70.30006858710563)
+[ 1555.0s] Split3_Fold2024 M6 members ['M3_LGBM_multitarget', 'M4_Linear', 'M5a_CatBoost_top3'] weights (0, 0.25, 0.75) (5.246913580246913, 75.31721536351166)
+[ 1576.2s] Split3_Fold2025 M1_LGBM_top3 chosen shallow sel (5.87248322147651, 72.29492915734527)
+[ 1598.3s] Split3_Fold2025 M2_LGBM_rank chosen shallow sel (6.152125279642058, 87.50093214019388)
+[ 1629.5s] Split3_Fold2025 M3a_LGBM_win chosen shallow sel (5.480984340044743, 78.52442207307979)
+[ 1657.7s] Split3_Fold2025 M3b_LGBM_top2 chosen shallow sel (5.8165548098434, 85.27218493661447)
+[ 1672.1s] Split3_Fold2025 M4_Linear chosen C0.03 sel (6.263982102908278, 75.6851230425056)
+[ 1716.1s] Split3_Fold2025 M5a_CatBoost_top3 chosen d4 sel (5.8165548098434, 75.46513795674869)
+[ 1815.7s] Split3_Fold2025 M5b_CatBoost_rank chosen d6 sel (6.0402684563758395, 59.726882923191646)
+[ 1816.4s] Split3_Fold2025 M3 weights (0.25, 0.25, 0.5) (6.487695749440715, 81.66293810589113)
+[ 1817.3s] Split3_Fold2025 M6 members ['M3_LGBM_multitarget', 'M4_Linear', 'M5b_CatBoost_rank'] weights (0.5, 0.5, 0) (6.879194630872483, 94.41368381804624)
+[ 1853.7s] Split3_Fold2026 M1_LGBM_top3 chosen shallow sel (7.367149758454106, 75.65418679549114)
+[ 1899.8s] Split3_Fold2026 M2_LGBM_rank chosen shallow sel (6.884057971014493, 68.82145732689212)
+[ 1939.2s] Split3_Fold2026 M3a_LGBM_win chosen small sel (7.004830917874397, 90.80716586151368)
+[ 1987.2s] Split3_Fold2026 M3b_LGBM_top2 chosen mid sel (7.004830917874397, 70.92894524959742)
+[ 2003.3s] Split3_Fold2026 M4_Linear chosen C0.03 sel (6.582125603864735, 64.53502415458937)
+[ 2057.1s] Split3_Fold2026 M5a_CatBoost_top3 chosen d4 sel (6.884057971014493, 62.104468599033815)
+[ 2222.5s] Split3_Fold2026 M5b_CatBoost_rank chosen d4 sel (7.487922705314009, 75.16505636070853)
+[ 2223.2s] Split3_Fold2026 M3 weights (0.25, 0.5, 0.25) (7.729468599033816, 83.81239935587762)
+[ 2224.2s] Split3_Fold2026 M6 members ['M3_LGBM_multitarget', 'M4_Linear', 'M5b_CatBoost_rank'] weights (0.5, 0, 0.5) (7.789855072463768, 78.51348631239937)
+[ 2237.4s] done
+
+---
+exit_code: 0
+elapsed_ms: 2240373
+ended_at: 2026-12-28T11:59:29.410Z
+---

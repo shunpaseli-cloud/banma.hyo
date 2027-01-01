@@ -1,0 +1,15 @@
+import { shell, writeFile } from "bot/box";
+await writeFile({path:N+"/boot_o3o4_detail.py",contents:`import pandas as pd, numpy as np
+N='${N}'
+R=pd.read_csv(f'{N}/boot_o3o4_results.csv')
+x=R[R.comparison.str.startswith('O3')&R.comparison.str.endswith('v4e相当')]
+print(x[['period','slice','races','hits_A','hits_B','d_hits','roi_A','roi_B','d_roi','d_roi_lo','d_roi_hi','p_roi_le0','changed_races']].to_string())
+L=pd.read_csv(f'{N}/season_near_v3_race_level.csv'); L['date']=L.date.astype(str)
+a=L[L.version=='v4e相当'].set_index('rid'); b=L[L.version.str.startswith('O3')].set_index('rid').reindex(a.index)
+d=(b.pay-a.pay); dh=b.hit-a.hit; ch=d!=0
+print('O3 払戻が変わったレース',int(ch.sum()))
+t=pd.DataFrame(dict(date=a.date,layer=a.layer,dpay=d,dh=dh))[ch].sort_values('dpay')
+print(t.to_string())
+`});
+const r=await shell({command:`cd ${N}; PYTHONDONTWRITEBYTECODE=1 python3 boot_o3o4_detail.py`});
+console.log(r.stdout.slice(-7000),r.stderr.slice(-300));

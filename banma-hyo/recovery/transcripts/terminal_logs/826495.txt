@@ -1,0 +1,15 @@
+---
+pid: 116648
+cwd: "/home/workdir/banma-hyo/frontend"
+command: "cd /home/workdir/banma-hyo/frontend && python3 - <<'EOF'\nimport re\np='scripts/fetch_pdf_results.py'; s=open(p).read()\ns=s.replace('''out[cur].append({\"finish\": f, \"gate\": g, \"umaban\": u, \"name\": m.group(4)})''','''tm = re.search(r\"(\\\\d)\\\\.(\\\\d{2})\\\\.(\\\\d)(?:\\\\s|$)\", l[m.end():])\n                row = {\"finish\": f, \"gate\": g, \"umaban\": u, \"name\": m.group(4)}\n                if tm: row[\"time\"] = f\"{tm.group(1)}.{tm.group(2)}.{tm.group(3)}\"; row[\"time_sec\"] = int(tm.group(1))*60+int(tm.group(2))+int(tm.group(3))/10\n                out[cur].append(row)''')\ns=s.replace('''                if date and rows: allr[f\"{date}-R{no:02d}\"] = sorted(rows, key=lambda r: r[\"finish\"])''','''                if date and rows:\n                    ts = [r[\"time_sec\"] for r in rows if \"time_sec\" in r]\n                    if len(ts) >= 3:  # タイム指数: レース内偏差値 (速いほど高い)\n                        mu = sum(ts)/len(ts); sd = (sum((t-mu)**2 for t in ts)/len(ts))**.5 or 1\n                        for r in rows:\n                            if \"time_sec\" in r: r[\"time_index\"] = round(50 + 10*(mu - r[\"time_sec\"])/sd, 1)\n                    allr[f\"{date}-R{no:02d}\"] = sorted(rows, key=lambda r: r[\"finish\"])''')\nopen(p,'w').write(s)\nEOF\ncp src/data/results_from_pdf.json /tmp/res_bak.json\nls .venv/bin/python && .venv/bin/python scripts/fetch_pdf_results.py --all 2>&1 | tail -3 && .venv/bin/python scripts/add_trio_payouts.py 2>&1 | tail -2\npython3 -c \"\nimport json;d=json.load(open('src/data/results_from_pdf.json'))['races'];print(len(d));r=d['20261031-R01'];print(r[:2]);print(sum(1 for v in d.values() for x in v if 'time_index' in x), sum(len(v) for v in d.values()))\nprint('trio' , sum(1 for k in d) , open('src/data/results_from_pdf.json').read().count('trio'))\""
+status: failed   
+started_at: 2026-11-01T00:09:24.776Z
+running_for_ms: 90007    
+---
+.venv/bin/python
+
+---
+exit_code: unknown
+elapsed_ms: 90006
+ended_at: 2026-11-01T00:10:54.782Z
+---

@@ -1,0 +1,197 @@
+339
+135667.txt 1819 ['/dev/null)'] "cd /workspace/banma_pred_20261206; for i in 1 2 3 4 5 6; do v=$(curl -s -H 'Cache-Control: no-cache' \"https://shunpase
+140996.txt 3014 ['outputs/rebuild_features.log'] "cd /home/workdir/banma-v2-rebuild/experiments && python3 - <<'EOF' p='rebuild_features.py'; s=open(p).read() s=s.repl
+141001.txt 5707 [] "cd /home/workdir/banma-v2-rebuild/data_scraped && /home/workdir/banma-v2-rebuild/.venv/bin/python - <<'EOF' import sys
+141005.txt 8855 ['experiments/phase6/parse_hist_pdf.py', "col['header_bottom']", '='] "mkdir -p /home/workdir/banma-v2-rebuild/experiments/phase6 && cd /home/workdir/banma-v2-rebuild && source .venv/bin/act
+14924.txt 3613 ['scripts/walkforward_moisture.py', '=1.8).\\nTarget-day', '=RAIN'] "cd /workspace/banma_gate_review && cat > scripts/walkforward_moisture.py <<'EOF' \"\"\"Walk-forward 29-feature Lambda 
+168012.txt 9794 ['7', '7'] "cd /workspace/banma_moisture_review && python3 - <<'E' s=open('work/evaluate.py').read() s=s.replace(\"def fround(v):
+226257.txt 5140 [] "python3 - << 'EOF' from pathlib import Path p = Path('/home/workdir/banma-hyo/validations/leak_check_20270101/scripts
+226258.txt 6840 ['preregistered_addendum.json', 'run_evaluate.py'] "cd /home/workdir/banma-hyo/validations/confidence_ev_redesign_20270101 && cat > preregistered_addendum.json <<'EOF' {\
+232554.txt 4881 ['=10).sum(),', "0)))\\nP=pd.DataFrame(pa).merge(R[['race_id','zero_label','zero','layer','k_in_top3']],on='race_id')\\nprint('box"] "cd /home/workdir/banma-hyo/validations/zero_hit_deep_dive_20261227 && python3 - <<'EOF' import pandas as pd, numpy as 
+232555.txt 3050 ['30_000_000:'] "cd /workspace; python3 - <<'EOF' import json,re,glob,os p='/home/workdir/banma-hyo/validations/jockey_penalty_prod_20
+232556.txt 1460 ['30_000_000:', '=0', 'i:'] "cd /workspace; python3 - <<'EOF' import glob,os,re files=[f for f in glob.glob('/workspace/**/*',recursive=True)+glob
+232557.txt 1486 ['30_000_000:', '=0', 'i:'] "cd /workspace; python3 - <<'EOF' import glob,os files=[f for f in glob.glob('/workspace/**/*',recursive=True)+glob.gl
+232558.txt 1886 ["]+>','", 'len(cov[d][rno][1]):\\n'] "cd /home/workdir/banma-hyo/validations/extra_3checks_20261227 && python3 - <<'EOF' import json,re,glob,collections im
+232559.txt 4003 [] "cd /home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/repo/frontend && python3 scripts/fetch_day_w
+232561.txt 1592 ['/tmp/probe.py'] "cd /home/workdir/banma-hyo/validations/gap_2vs5_decomposition_20261228 && cat > /tmp/probe.py <<'EOF' import sys, nump
+232570.txt 4153 [] "cd /home/workdir/banma-hyo/validations/moisture_planC_deep_dive_20261228 && python3 - <<'EOF' import sys; sys.path.ins
+232572.txt 7437 ['build_dataset2.py', '=1)', '=1)\\n'] "cd /home/workdir/banma-hyo/validations/miss_deep_dive_20261228 && cat > build_dataset2.py <<'EOF' #!/usr/bin/env pytho
+232573.txt 1019 [] "cd /home/workdir/banma-hyo/validations/moisture_planB_deep_dive_20261228 && cp ../moisture_01pct_bands_20261228/engine.
+232575.txt 4169 ['/tmp/chk.txt'] "cd /home/workdir/banma-hyo/validations/moisture_planC_deep_dive_20261228 && python3 - <<'EOF' > /tmp/chk.txt 2>&1; cat 
+232578.txt 14628 ['pillar12.py'] "cd /home/workdir/banma-hyo/validations/zero_base_raw_features_20261228 && cat > pillar12.py <<'EOF' #!/usr/bin/env pyt
+232580.txt 1956 [] "python3 - <<'PY' import json, os, glob  base = '/home/workdir/banma-hyo' for p in glob.glob(base + '/**/races_from_
+232581.txt 12839 ["='2026-01-01','confirm':lambda"] "cd /home/workdir/banma-hyo/validations/moisture_planB_deep_dive_20261228 && python3 - <<'EOF' import pickle, numpy as 
+249393.txt 6093 ['/dev/null'] "cd /workspace/banma_ghp_1130_r411 git status --short | head -40 # list new assets only git status --short --untracke
+249709.txt 4162 ['04_leak_audit.py', '=', '='] "cd /workspace/banma_interactions/scripts; cat > 04_leak_audit.py <<'EOF' #!/usr/bin/env python3 \"\"\"Leak audit: scr
+286125.txt 3591 ['/workspace/banma_official_pdf_audit_2023_onward/fetch_pdfs.py', '/workspace/banma_official_pdf_audit_2023_onward/fetch.log"'] "cat > /workspace/banma_official_pdf_audit_2023_onward/fetch_pdfs.py <<'PY' from pathlib import Path import json,datet
+286126.txt 8974 ['/workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py', "3:issues.append('trifecta"] "cat > /workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py <<'PY' \"\"\"Lossless evidence slices + structured
+286127.txt 1359 [] "python3 - <<'PY' from pathlib import Path p=Path('/workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py');s=p
+286129.txt 11620 ['/workspace/banma_official_pdf_audit_2023_onward/audit_lib.py', '/workspace/banma_official_pdf_audit_2023_onward/compare_pilot.py'] "cat > /workspace/banma_official_pdf_audit_2023_onward/audit_lib.py <<'PY' from pathlib import Path import re,unicoded
+286130.txt 3843 [] "python3 - <<'PY' from pathlib import Path p=Path('/workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py');s=p
+286131.txt 2696 [] "python3 - <<'PY' from pathlib import Path p=Path('/workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py');s=p
+286132.txt 3503 ['/workspace/banma_official_pdf_audit_2023_onward/independent_pdf_check.py', '/workspace/banma_official_pdf_audit_2023_onward/independent_check.log"'] "cat > /workspace/banma_official_pdf_audit_2023_onward/independent_pdf_check.py <<'PY' from pathlib import Path import
+286133.txt 1054 [] "python3 - <<'PY' from pathlib import Path O=Path('/workspace/banma_official_pdf_audit_2023_onward');s=Path('/workspac
+286134.txt 33809 ['/workspace/banma_official_pdf_audit_2023_onward/audit_results.py', "CUTOFF:nonfinal.append(dict(canonical_id=k,record=r,source_dataset_id=ds['dataset_id'],reason='outside_completed_day_cutoff'))", '0'] "cat > /workspace/banma_official_pdf_audit_2023_onward/audit_results.py <<'PY' #!/usr/bin/env python3 \"\"\"Read-only 
+286135.txt 1299 ['/workspace/banma_official_pdf_audit_2023_onward/audit.log', '/workspace/banma_official_pdf_audit_2023_onward/audit_errors.log"'] "python3 - <<'PY' from pathlib import Path import json,collections O=Path('/workspace/banma_official_pdf_audit_2023_o
+286136.txt 7922 [] "python3 - <<'PY' from pathlib import Path O=Path('/workspace/banma_official_pdf_audit_2023_onward');p=O/'audit_lib.py
+286137.txt 1922 ['/workspace/banma_official_pdf_audit_2023_onward/check_original_zips.py', '/workspace/banma_official_pdf_audit_2023_onward/zip_integrity.log"'] "cat > /workspace/banma_official_pdf_audit_2023_onward/check_original_zips.py <<'PY' from pathlib import Path import j
+286138.txt 1984 [] "python3 - <<'PY' from pathlib import Path O=Path('/workspace/banma_official_pdf_audit_2023_onward');p=O/'parse_pdfs.p
+286139.txt 6045 [] "python3 - <<'PY' from pathlib import Path O=Path('/workspace/banma_official_pdf_audit_2023_onward');p=O/'parse_pdfs.p
+286140.txt 3979 ['/workspace/banma_official_pdf_audit_2023_onward/audit.log', '/workspace/banma_official_pdf_audit_2023_onward/audit_errors.log"'] "python3 - <<'PY' from pathlib import Path p=Path('/workspace/banma_official_pdf_audit_2023_onward/audit_results.py');
+286141.txt 1977 ['/workspace/banma_official_pdf_audit_2023_onward/independent_check.log', '/workspace/banma_official_pdf_audit_2023_onward/independent_check_errors.log"'] "python3 - <<'PY' from pathlib import Path import re O=Path('/workspace/banma_official_pdf_audit_2023_onward');t=(O/'
+286142.txt 1057 ['/workspace/banma_official_pdf_audit_2023_onward/independent_check.log', '/workspace/banma_official_pdf_audit_2023_onward/independent_check_errors.log"'] "python3 - <<'PY' from pathlib import Path p=Path('/workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py');s=p
+286143.txt 3739 ['root', 'local', 'root'] "python3 - <<'PY' from pathlib import Path p=Path('/workspace/banma_official_pdf_audit_2023_onward/audit_results.py');
+286144.txt 1902 [] "python3 - <<'PY' from pathlib import Path O=Path('/workspace/banma_official_pdf_audit_2023_onward');p=O/'audit_lib.py
+286145.txt 3220 ['/workspace/banma_official_pdf_audit_2023_onward/check_latest_pdf.py', '/workspace/banma_official_pdf_audit_2023_onward/confirm_canceled_days.py'] "cat > /workspace/banma_official_pdf_audit_2023_onward/check_latest_pdf.py <<'PY' \"\"\"One late check of the actual pu
+286147.txt 2998 ['/workspace/banma_official_pdf_audit_2023_onward/audit.log', '/workspace/banma_official_pdf_audit_2023_onward/audit_errors.log', '/workspace/banma_official_pdf_audit_2023_onward/report_build.log'] "python3 - <<'PY' from pathlib import Path p=Path('/workspace/banma_official_pdf_audit_2023_onward/audit_results.py');
+286148.txt 2487 [] "python3 - <<'PY' from pathlib import Path import urllib.request,urllib.error,datetime,json,hashlib,subprocess O=Path
+286149.txt 3067 ['/workspace/banma_official_pdf_audit_2023_onward/parse_final.log', '/workspace/banma_official_pdf_audit_2023_onward/render_final.log', '/workspace/banma_official_pdf_audit_2023_onward/independent_check.log'] "python3 - <<'PY' from pathlib import Path import json O=Path('/workspace/banma_official_pdf_audit_2023_onward');p=O/
+286150.txt 3183 ['/workspace/banma_official_pdf_audit_2023_onward/audit.log', '/workspace/banma_official_pdf_audit_2023_onward/audit_errors.log', '/workspace/banma_official_pdf_audit_2023_onward/report_build.log'] "python3 - <<'PY' from pathlib import Path p=Path('/workspace/banma_official_pdf_audit_2023_onward/audit_results.py');
+286151.txt 4769 [] "python3 - <<'PY' from pathlib import Path p=Path('/workspace/banma_official_pdf_audit_2023_onward/attachment_delivery
+341410.txt 13567 ['/workspace/anauma/enum_sanrenpuku1.py', "=6'),('sd2','近5走着順SD>=2'),('all6','近5走全て6着以下(3走以上)'),('age4','馬齢<=4'),('ratio','斤量/馬体重<=当該レース平均'),('bw','馬体重<=当該レース平均'),('jwin','騎手過去勝率>=10%(20騎乗以上)'),('hwin','馬の直前連勝数>=1')]\\nconfigs=[([],", '=4'] "cat > /workspace/anauma/enum_sanrenpuku1.py <<'PY' \"\"\"Fixed enumeration for scratch analysis only; no production wr
+341411.txt 576 ['/workspace/anauma/enum_sanrenpuku1_run.log'] "python3 - <<'PY' p='/workspace/anauma/enum_sanrenpuku1.py' s=open(p).read().replace('{dates.min()}–{dates.max()}','{m
+341412.txt 1938 ['=3', '=6\\",', '=3'] "python3 - <<'PY' p='/workspace/anauma/enum_sanrenpuku1.py' s=open(p).read() s=s.replace(\"e.get('umaban') is not Non
+341413.txt 5887 [] "python3 - <<'PY' import csv,json,collections,hashlib from pathlib import Path root=Path('/workspace/anauma'); rows=l
+362655.txt 1339 [] "python3 - <<'EOF' import urllib.request, re  url = \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceD
+366358.txt 4096 ['curated_run.log"'] "cd /workspace/anauma && python3 -u sanrentan_box3_curated.py 2>&1 | tee curated_run.log"
+400632.txt 7135 [] "set -e cd /workspace/banma_src_nov23_pred/frontend npm test "
+401776.txt 3727 ['{\\n', '{\\n', '{\\n'] "\"${SAND_EXTERNAL_VIEW_NODE:-/exec-daemon/node}\" --input-type=module -e 'import statusFs from \"node:fs\"; import { p
+401777.txt 3727 ['{\\n', '{\\n', '{\\n'] "\"${SAND_EXTERNAL_VIEW_NODE:-/exec-daemon/node}\" --input-type=module -e 'import statusFs from \"node:fs\"; import { p
+41119.txt 10336 ['/workspace/banma_age_models/scripts/02_walkforward.py', '=', '='] "cat > /workspace/banma_age_models/scripts/02_walkforward.py << 'END' #!/usr/bin/env python3 \"\"\"Walk-forward 29-fea
+416875.txt 3463 [] "cd /workspace/banma_prevday_1214; sleep 45; B=https://shunpaseli-cloud.github.io/banma.hyo; curl -s -w ' [%{http_code}]
+4220.txt 8191 ['lib_eval.py', '0', '='] "cd /workspace/banma_exp_age4_retrain/scripts; cat > lib_eval.py <<'E' from common import * from eval import _C, _PERM
+4221.txt 5335 ['06_leak_check.py', '=', '1e-9)\\n'] "cd /workspace/banma_exp_age4_retrain/scripts; cat > 06_leak_check.py <<'E' from common import * import importlib, tim
+4222.txt 2903 ['scripts/11_select.py', 'outputs/select.log'] "cd /workspace/banma_band_winner_profiles/prevday_v2; cat > scripts/11_select.py <<'E' \"\"\"Stage 1 (selection 2023-24
+4226.txt 7218 ['04_search.py', '=', '=1.8)\\"]\\nFIXED'] "cd /workspace/banma_exp_age3_review/scripts; cat > 04_search.py <<'E' from lib3 import * import pickle, itertools Yo
+4227.txt 3293 ['05_bandmodels.py', '=', '='] "cd /workspace/banma_exp_age3_review/scripts; cat > 05_bandmodels.py <<'E' from lib3 import * import pickle D = data(
+4228.txt 2013 ['07_leak.py', '=', '='] "cd /workspace/banma_exp_age3_review/scripts; cat > 07_leak.py <<'E' from common import * import warnings; warnings.fi
+43859.txt 6173 ['/tmp/enrich_odds.py', '5000:\\n', "]+>',"] "cat > /tmp/enrich_odds.py << 'PY' \"\"\"Re-fetch win odds+人気 from umanity into progress JSONs (in place).\"\"\" impor
+441601.txt 2673 ['leakage_audit.py', "='2023-01-01'})\\nrng=np.random.default_rng(280)", "='10'],4,replace=False).tolist())\\nout=[]\\nfor"] "cd /workspace/banma_record_rank_features && cat > leakage_audit.py <<'E' import json, sys, numpy as np, copy; sys.path
+441602.txt 4789 ['evaluate.py', '1.2).mean()))\\n', '0).mean()),\\n'] "cd /workspace/banma_record4_lambda_features && cat > evaluate.py <<'E' import json, csv, collections, sys, numpy as np
+45427.txt 3619 ['fetch.sh'] "mkdir -p /workspace/banma_results_20261213_publish/raw/{nar,sportsnavi,pdf,racelist} && cd /workspace/banma_results_202
+45753.txt 762 ["='2023-01-01')"] "cd /home/workdir/banma-v2-rebuild/experiments && ../.venv/bin/python - <<'EOF' 2>&1 | grep -v -i warning | grep -v 'df\
+45754.txt 2154 ['pl.py', '0。\\"\\"\\"\\n', 'diag_pl.py'] "cd /home/workdir/banma-v2-rebuild/experiments/phase12 && cat > pl.py <<'EOF' import itertools, numpy as np, pandas as 
+492842.txt 11942 ['BASE_THROUGH', 'A.BASE_THROUGH', 'A.BASE_THROUGH'] " ls -la /workspace/banma_shadow/data/cards_cache/ python3 - <<'PY' import json, sys, os, hashlib, datetime as dt, co
+492844.txt 2358 ['scripts/01b_dump_card.py'] "cd /home/workdir/banma-hyo/validations/o_normal_ev_box_20261220 && sed -n 1,39p ../v3_replay_20261108_1214/scripts/03_w
+492845.txt 2533 ['02_dump_O_features.py'] "cd /home/workdir/banma-hyo/validations/selpick_r_series_20261220/scripts && cat > 02_dump_O_features.py <<'EOF' #!/usr
+492848.txt 2372 ['scripts/02_dump_features.mjs', "='2026-12-19']\\nprint(len(new))"] "cd /home/workdir/banma-hyo/validations/k_top3mass_forward_20261220 && sed -e 's#v3_replay_20261108_1214/outputs/canonic
+492849.txt 4382 ['=\'2026-12-19\'].to_string())\\nPY"'] "cd /home/workdir/banma-hyo/validations/k_top3mass_forward_20261220 && python3 - <<'PY' import numpy as np, pandas as p
+492850.txt 4415 ['/tmp/chk_y.py', "='2026-12-19'].to_string())\\nPY\\npython3"] "cd /home/workdir/banma-hyo/validations/k_top3mass_forward_20261220 && cat > /tmp/chk_y.py <<'PY' import numpy as np, p
+492851.txt 4572 ["',"] "cd /home/workdir/banma-hyo/validations/sel_pick_deploy_20261217 && python3 - <<'PY' import re,difflib,json pairs=[('g
+492852.txt 1299 ['/tmp/cmpbundles.py', "',"] "cd /home/workdir/banma-hyo/validations/sel_pick_deploy_20261217 && cat > /tmp/cmpbundles.py <<'PY' import re,difflib 
+492854.txt 8336 ['build_elo.py', '=4yo', 'rk[i])'] "cd /home/workdir/banma-hyo/validations/history_refresh_20261220_eod && cat > build_elo.py <<'PY' \"\"\"Rebuild >=4yo E
+492856.txt 2794 ['/tmp/chk_$D.out'] "python3 - <<'PY' import json d=json.load(open('/workspace/banma-moisture-state/moisture_prediction_log.json')) for k
+493462.txt 1927 ['v.umaban)', 'r.entries.find(e=>e.horse_id===p.horse_id).umaban)', '/workspace/banma_confidence_box4_gt08/replay_progress.txt'] "python3 - <<'PY' from pathlib import Path import shutil,hashlib,json B=Path('/workspace/banma_confidence_backtest_20
+493463.txt 11823 ['tests/short-comments.mjs', "createHash('sha256').update(s).digest('hex')\\nconst", 'typeof'] "cat > tests/short-comments.mjs <<'JS' import assert from 'node:assert/strict' import fs from 'node:fs/promises' impo
+493464.txt 4245 [] "npm run build -- --base=/banma.hyo/ --manifest --outDir /workspace/banma-short-comments-build && python3 - <<'PY' from
+493465.txt 2406 [] "python3 - <<'PY' from pathlib import Path import subprocess,json p=Path('frontend/package.json');current=json.loads(
+493466.txt 2775 ['/workspace/banma-short-comments-pr.md', 'f50896e88bffe77475904d32d12280178b150f6c3cc18a5eeea5ad71dc57250f\\n-'] "cat > /workspace/banma-short-comments-pr.md <<'MD' ## 依頼 各選定馬の理由を新聞風の短い一段落に。細かな数値は出さず、通常/詳細/自信度順/confidence-resultsの共
+493467.txt 3085 [] "git fetch origin gh-pages && git merge --ff-only FETCH_HEAD && python3 - <<'PY' from pathlib import Path import json,
+493469.txt 8214 [] "python3 - <<'PY' from pathlib import Path p=Path('src/styles/theme.css');s=p.read_text();s=s.replace('.selection-comm
+493470.txt 2711 [] "git fetch origin gh-pages && git merge --ff-only FETCH_HEAD && python3 - <<'PY' from pathlib import Path import hashl
+493473.txt 13445 ['/workspace/banma_knn_rejection_validation/analyze.py', '0)', '=1'] "cat > /workspace/banma_knn_rejection_validation/analyze.py <<'PY' #!/usr/bin/env python3 from pathlib import Path im
+493474.txt 12787 ['/workspace/banma_knn_rejection_validation/write_report.py', ".8','fixed_consistency_reference':'事前固定一貫性参考線','walkforward_rejection':'過去年選択→翌年の採用線','fullperiod_posthoc_rejection':'全期間で事後選択した線'}\\nlines=['#", "=20、両半分的中>=1、L>=W、C>=c`。W={0,.01,.02,.03,.05}、c={0,.025,.05,…,.35}の75組。訓練側で60R以上・5的中以上・20開催日以上、ROI厳密>120%、訓練日を中央で二分した各半分20R以上かつROI厳密>100%を満たす候補のみ適格。最大ROI線ではなく、適格線のうち対象数最大を選び、同数ならc、Wの順に小さい線。該当なしなら翌年は採用なし。これらを候補成績計算前にmanifestへ固定しました。','','**事前固定参考線：n>=20、L>=.01、近傍の時系列前半・後半それぞれ的中>=1、C>=0。**"] "cat > /workspace/banma_knn_rejection_validation/write_report.py <<'PY' from pathlib import Path import json O=Path(_
+493475.txt 13007 ['/workspace/banma_lambda_confidence_experiment/walkforward.py', '0', '0'] "cat > /workspace/banma_lambda_confidence_experiment/walkforward.py <<'PY' #!/usr/bin/env python3 from pathlib import 
+493476.txt 8116 ['/workspace/banma_lambda_confidence_experiment/summarize.py', '0]\\n', '1'] "cat > /workspace/banma_lambda_confidence_experiment/summarize.py <<'PY' from pathlib import Path import json,csv,math
+493477.txt 2194 ['/workspace/banma_lambda_confidence_experiment/check_current_date_inputs.py', '/workspace/banma_lambda_confidence_experiment/input_poison.log'] "cat > /workspace/banma_lambda_confidence_experiment/check_current_date_inputs.py <<'PY' from pathlib import Path impo
+493478.txt 14193 ['/workspace/banma_lambda_confidence_experiment/write_report.py', "=.65またはメムロをLambdaゲートとし、そのうちconfidence保留でないものを非保留推奨と区別。三連単3頭BOX6券×100円=600円/R、公式100円払戻で精算。したがって本番固定モデルとは順位・買い目が変わる実験です。','','予報履歴の不足を当日実測で埋めず、水分は**前日までの直近20開催日の実測日中央値の中央値**。当日馬体重も使わず直前過去日の観測体重だけ。過去実測の水分・体重は日終了後から将来の履歴へ入ります。履歴なしNaNの補完平均・標準偏差も過去訓練行だけ。','','##", '120/有効回'] "cat > /workspace/banma_lambda_confidence_experiment/write_report.py <<'PY' from pathlib import Path import json O=Pa
+493479.txt 2567 [] "python3 - <<'PY' from pathlib import Path import json,hashlib,zipfile,datetime O=Path('/workspace/banma_lambda_confi
+493480.txt 11226 ['/workspace/banma_lambda_hit_rate_evaluation/evaluate.py', '=0)', '=j*.2)'] "cat > /workspace/banma_lambda_hit_rate_evaluation/evaluate.py <<'PY' from pathlib import Path import json,csv,itertoo
+493481.txt 1085 ["=j*.2','v>=[0,.2,.4,.6,.8][j]').replace('v<((j+1)*.2)','v<[.2,.4,.6,.8,1][j]')", '/workspace/banma_lambda_hit_rate_evaluation/progress.log'] "python3 - <<'PY' from pathlib import Path import shutil,hashlib O=Path('/workspace/banma_lambda_hit_rate_evaluation'
+517200.txt 18106 ['/workspace/banma_wet_weight_analysis/analyze.py', "=5']\\ndef", '=1'] "cat > /workspace/banma_wet_weight_analysis/analyze.py <<'PY' #!/usr/bin/env python3 \"\"\"Read-only analysis. No repo
+517201.txt 1170 ['/workspace/banma_wet_weight_analysis/run_output.json"'] "python3 - <<'PY' p='/workspace/banma_wet_weight_analysis/analyze.py' s=open(p).read().replace(\"name=unicodedata.norm
+517202.txt 652 ['/workspace/banma_wet_weight_analysis/run_output.json"'] "python3 - <<'PY' p='/workspace/banma_wet_weight_analysis/analyze.py';s=open(p).read().replace(\"else e.get('着順表記')) fo
+517203.txt 3786 ['/workspace/banma_wet_weight_analysis/run_output.json"'] "python3 - <<'PY' p='/workspace/banma_wet_weight_analysis/analyze.py';s=open(p).read();s=s.replace(\"from scipy.stats i
+517204.txt 19545 ['/workspace/banma_relative_weight_analysis/analyze.py', "=5']).astype(str)\\nBANDS=['<2','2<=m<3','3<=m<4','4<=m<5','>=5']", '=w[-3]'] "cat > /workspace/banma_relative_weight_analysis/analyze.py <<'PY' #!/usr/bin/env python3 \"\"\"t224/t225: read-only w
+517205.txt 4023 ['/workspace/banma_relative_weight_analysis/fetch_march7.py', '=3\\n'] "cat > /workspace/banma_relative_weight_analysis/fetch_march7.py <<'PY' \"\"\"Targeted12 official result pages for know
+517206.txt 3063 ['=4%,', '=5', '=5%'] "python3 - <<'PY' import json,collections D=json.load(open('/workspace/banma_relative_weight_analysis/march7_official.
+519202.txt 10548 ['1e-9:\\n'] "python3 - <<'PY' import json,csv from collections import defaultdict import numpy as np  # lag mismatch official=
+520845.txt 36321 ['/workspace/anauma/chaos_reforecast/reproduce.py', "=20000円/100円','fav_ge3':'1番人気3着以下(>=3)','fav_ge4':'1番人気圏外(>=4)','pop3_fail':'人気上位3頭の三連複不成立','score3_fail':'オッズなしフォームスコア上位3頭の三連複不成立','trio_top10':'三連複最大払戻が学習期間上位10%','tf_top10':'三連単最大払戻が学習期間上位10%'}\\nCLASSES=['A1','A2','B1','B2','B3','B4','C1','C2','young_A','young_B','young_C','young_D','other']\\nFN=['n','lag_moist','sled_mean','sled_sd','sled_range','age_mean','age_sd','young_share','hist_mean','hist_sd_mean','poor_share','hist_coverage','gap12','gap13','top3_sd','form_field_sd','ju']+['class_'+c", '=3'] "cat > /workspace/anauma/chaos_reforecast/reproduce.py <<'PY' \"\"\"Research only. Read sources; every write confined t
+520846.txt 2688 ['0).sum()),hit_pct=100*float((rt>0).mean()),ticket_count=len(ranks),cost_per_race=cost,investment_yen=invest,payout_yen=returned,roi_pct=100*returned/invest,profit_yen=returned-invest,days=len(set(dates[ix])),under100_reference=n<100,max_return_yen=float(rt.max()),roi_remove_highest_payout_pct=100*(returned-rt.max())/(invest-cost),highest_payout_share_pct=100*rt.max()/returned', '/workspace/anauma/chaos_reforecast/run.log'] "python3 - <<'PY' from pathlib import Path p=Path('/workspace/anauma/chaos_reforecast/reproduce.py') s=p.read_text()\
+520847.txt 2951 ['/workspace/anauma/chaos_reforecast/run.log'] "python3 - <<'PY' from pathlib import Path p=Path('/workspace/anauma/chaos_reforecast/reproduce.py');s=p.read_text() 
+520848.txt 2898 ['/workspace/anauma/chaos_reforecast/run.log'] "python3 - <<'PY' from pathlib import Path import json,datetime p=Path('/workspace/anauma/chaos_reforecast/reproduce.
+595130.txt 9223 ["row.result.status!=='final'"] "python3 - <<'PY' from pathlib import Path p=Path('tests/confidence-results.mjs');s=p.read_text();old=\"if(date==='202
+595131.txt 3075 [] "python3 - <<'PY' import pathlib,json,subprocess for p in ['frontend/src/data/confidence-results.json','frontend/publi
+595132.txt 3091 [] "npm run build && python3 - <<'PY' import json,pathlib,hashlib root=pathlib.Path('/workspace/banma-confidence-dates');
+595133.txt 3180 [] "git fetch origin gh-pages && git merge --ff-only origin/gh-pages && python3 - <<'PY' import subprocess,pathlib,shutil,
+628473.txt 1949 ['fetch.sh'] "cd /workspace/banma_results_20261206_publish; cat > fetch.sh <<'E' #!/bin/bash # fetch NAR/Sportsnavi raw for 2026-12
+629652.txt 2347 ['evaluate.log', 'metrics.log', '>'] "cd /workspace/banma_payout_regression && python3 - <<'EOF' s=open('evaluate.py').read() s=s.replace(\"GROUPS={'G_le3'
+639648.txt 12716 ["',", "]+>',", '='] "python3 <<'PY' import re, json, time, urllib.request, pathlib from collections import OrderedDict  UA = {'User-Agen
+640693.txt 4641 ['=0.8,'] "python3 <<'PY' # Point estimate only: prod config, confidence>=0.8, holdout import json, sys import numpy as np sys
+6517.txt 2138 ['scripts/fetch_jockey_profiles_v4.py', "]+>',", 'logs/fetch_jockey_profiles_v4.log'] "cd /home/workdir/banma-hyo/data_dig_lambda2; cat > scripts/fetch_jockey_profiles_v4.py <<'EOF' \"\"\"Fetch NAR RiderMa
+6518.txt 1152 [] "cd /home/workdir/banma-hyo/validations/recency_weighted_20270101; python3 - <<'EOF' 2>&1 | grep -v Warn | tail -5 OLD=
+662298.txt 1229 ['/workspace/banma_class_promotion_experiment/fetch_class_tables.py', '/workspace/banma_class_promotion_experiment/fetch.log"'] "cat > /workspace/banma_class_promotion_experiment/fetch_class_tables.py <<'PY' from pathlib import Path import json,r
+725976.txt 4034 ['[(frozenset,', '1:', '=days[10]]'] "python3 <<'PY' \"\"\"Date-aware trio payout extraction to /tmp only. No prod writes.\"\"\" import json, re, subproces
+768299.txt 687 ['../outputs/run_log.txt"'] "cd /workspace/banma_heavy_track/heavy_track_20261201/scripts && python3 01_run.py 2>&1 | tee ../outputs/run_log.txt"
+824003.txt 3872 ['fetch.sh', '/dev/null'] "cd /workspace/banma_results_20261214_publish && cat > fetch.sh <<'EOF' #!/bin/bash cd /workspace/banma_results_202612
+824008.txt 1700 [] "cd /workspace/banma_y_wet_gap1s1_analysis_20261214/scripts; sed -i 's/_load/load_mod/g' common.py; python3 - <<'PY' fr
+824011.txt 6980 ['work/build_out.txt', 'work/inputs_sha256_after.txt', "='2026-11-08'))\\nPY\\ndu"] "cd /home/workdir/banma-hyo/data/banei_dataset_2023_20261214 && python3 scripts/build_dataset.py > work/build_out.txt 2>
+825403.txt 5705 ['hole_allrace100.py', '1', '0'] "cd /workspace/anauma && cat > hole_allrace100.py <<'EOF' # ホール(重みなし) 全レース買い 100ループ。オッズ・人気は不使用。 import os,sys,io,conte
+826495.txt 2111 ['='] "cd /home/workdir/banma-hyo/frontend && python3 - <<'EOF' import re p='scripts/fetch_pdf_results.py'; s=open(p).read()
+845591.txt 6863 [] "mkdir -p /tmp/lambda_t172/nar && cd /tmp/lambda_t172/nar for d in 2026-12-28 2026-12-29 2026-12-30 2027-01-02; do   d
+845593.txt 10121 ['0).mean()),3),\\n', '0).mean()),3),\\n', '0\\",'] "python3 - << 'PY' import pandas as pd, numpy as np, os pd.set_option(\"display.width\", 240) pd.set_option(\"display
+861360.txt 3827 ['scripts/wait_download.py'] "cd /home/workdir/banma-hyo/data_dig_lambda2; cat > scripts/wait_download.py <<'EOF' import time, subprocess, sys log=
+878089.txt 2437 [] "cd /workspace/banma_results_20261206_publish echo local_index: $(grep -o 'index-[A-Za-z0-9_-]*\\.js' /workspace/banma_
+878090.txt 8048 ['02_evaluate.py', '0', '='] "cd /workspace/banma_rain_review_20261206/scripts; cat > 02_evaluate.py <<'EOF' #!/usr/bin/env python3 \"\"\"Evaluate 
+878091.txt 1521 [] "sleep 40; cd /workspace/banma_rain_review_20261206; tail -12 outputs/run_log.txt; python3 - <<'EOF' import numpy as np
+878092.txt 2837 ['04_run.py', '=', '='] "cd /workspace/banma_exp_moisture_bias/scripts && python3 - <<'E' s=open('engine_mb.py').read() s=s.replace('x = mv[v]
+878093.txt 1981 ['05_splice.py', '=', '='] "cd /workspace/banma_exp_moisture_bias/scripts && cat > 05_splice.py <<'E' import sys, json, warnings from pathlib imp
+878094.txt 4857 ['sens_engine.py', '=', '='] "cd /workspace/banma_moisture_sensitivity/scripts; cat > sens_engine.py <<'E' \"\"\"Sensitivity engine: copy of banma_e
+878095.txt 11908 [] "cd /workspace/banma_exp_high_moisture && python3 - <<'EOF' p='scripts/02_study.py'; s=open(p).read() s=s.replace(\"  
+878096.txt 7997 ['03_evaluate.py', '0', '='] "cd /workspace/banma_moisture_sensitivity/scripts; cat > 03_evaluate.py <<'E' import sys, csv, json, warnings; sys.path
+878098.txt 1005 [] "cd /workspace/banma_src_dec6_pred/frontend/src; python3 - <<'E' import json d=json.load(open('data/learned_model.json
+878100.txt 3614 ['scripts/04_sweep_1_2way.py', '=', '='] "cd /workspace/banma_band_winner_profiles; mkdir -p shard_1_2way; cat > scripts/04_sweep_1_2way.py <<'E' \"\"\"Shard 1:
+878101.txt 18587 ['scripts/05_profile.py', 'z', 'p,'] "cd /workspace/banma_band_winner_profiles; tail -3 shard_1_2way/run.log; fc-list | grep -i \"Noto Sans CJK\" | head -2; 
+886490.txt 4640 ["'\\nnew='<Disclosure", "'\\nif"] "python3 << 'PY' from pathlib import Path p=Path('/workspace/banma_src_recent_form/frontend/src/components/RaceCard.js
+935369.txt 1380 [] "# Fix keyframe 147 (and 84 is already close enough) python3 - << 'PY' from pathlib import Path p=Path('/tmp/shiretok
+935377.txt 3592 ['=', '=', '='] "/tmp/inpvenv/bin/python << 'PY' from pathlib import Path p = Path(\"/tmp/power_work/build.py\") s = p.read_text() o
+935378.txt 1658 [] "# patch stage_plate to init LETTER_MASK and reuse saved quads python3 - << 'PY' from pathlib import Path p = Path(\"
+935380.txt 573 [] "/tmp/inpvenv/bin/python - << 'PY' import rembg, inspect print('rembg', rembg.__file__) print([n for n in dir(rembg) 
+940543.txt 3835 ['=5\']).astype(str)\\",\\"df[\'band\']=np.where(df.moisture<2,\'<2\',\'>=2\')\\")\\ns=s.replace(\\"BANDS=[\'<2\',\'2<=m<3\',\'3<=m<4\',\'4<=m<5\',\'>=5\']\\",', '=2\']\\")\\ns=s.replace(\\"requests=[\'t224', '=2'] "python3 - <<'PY' from pathlib import Path p=Path('/workspace/banma_relative_weight_analysis/analyze.py');s=p.read_tex
+940545.txt 10924 ['/workspace/banma-confidence-dates/frontend/tests/official-finishes.mjs', 'memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}\\nconst', "s.replaceAll('"] "cat > /workspace/banma-confidence-dates/frontend/tests/official-finishes.mjs <<'JS' import assert from 'node:assert/st
+940547.txt 23333 ["学習件数','<Disclosure", '<div', "学習件数')"] "python3 - <<'PY' from pathlib import Path p=Path('src/components/ConfidenceRank.jsx');s=p.read_text().replace(\"impor
+940549.txt 2519 ['/g,\'\'))\\")', "{participants}</Disclosure>','<Disclosure", '<p'] "python3 - <<'PY' from pathlib import Path p=Path('tests/render-resolved.mjs');s=p.read_text().replace(\"resolve(html)
+940550.txt 8117 ['tests/readable-ui.mjs', 'memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}\\nconst', 'renderToStaticMarkup(createElement(Component,props))\\nconst'] "cat > tests/readable-ui.mjs <<'JS' import assert from 'node:assert/strict' import {readFile} from 'node:fs/promises'\
+940551.txt 1168 [] "python3 - <<'PY' from pathlib import Path p=Path('tests/confidence-date.mjs');s=p.read_text().replace(\"import assert
+940552.txt 2313 ["')", "',a)", "<','>\\\\n<').splitlines(),actual.replace('><','>\\\\n<').splitlines())))\\nPY\\nnode"] "python3 - <<'PY' from pathlib import Path from difflib import unified_diff app=Path('/workspace/banma-ui-app-debug.h
+940553.txt 5527 ['tests/render-resolved.mjs', '{\\n'] "cat > tests/render-resolved.mjs <<'JS' import {renderToPipeableStream,renderToStaticMarkup} from 'react-dom/server' /
+940554.txt 5576 ["\\\\n','')", "','", '\\\\n'] "python3 - <<'PY' from pathlib import Path p=Path('src/components/RaceResult.jsx');s=p.read_text().replace(\": result.
+940555.txt 3506 [] "node tests/measure-ui.mjs dist /workspace/banma-ui-after.json && python3 - <<'PY' import json from pathlib import Pat
+940556.txt 4135 [] "python3 - <<'PY' from pathlib import Path p=Path('frontend/tests/readable-ui.mjs');s=p.read_text().replace(\"  assert
+940557.txt 2141 [] "gh pr view 5 --json baseRefName,headRefName,state,url && python3 - <<'PY' from pathlib import Path import hashlib,jso
+940560.txt 2409 [] "python3 - <<'PY' from pathlib import Path import json,hashlib,subprocess root=Path('/workspace/banma-confidence-date
+940563.txt 11891 ['/workspace/banma-investigate-predictions.mjs', 'mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}\\nconst', 'saved.races.map(s=>{const'] "cat > /workspace/banma-investigate-predictions.mjs <<'JS' import {createServer} from '/workspace/banma-confidence-date
+940564.txt 4836 ['/workspace/banma-audit-weights.mjs', 'memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}\\nconst', '({json:async()=>weather})'] "cat > /workspace/banma-audit-weights.mjs <<'JS' import {createServer} from '/workspace/banma-confidence-dates/frontend
+940565.txt 2404 [] "python3 - <<'PY' import json,hashlib,urllib.request from pathlib import Path root=Path('/workspace/banma-confidence-
+940566.txt 4201 ['/workspace/banma_relative_weight_2024_2025/fetch_official_monthly.py', '=0.6s\\nbetween', '/workspace/banma_relative_weight_2024_2025/download_progress.txt'] "cat > /workspace/banma_relative_weight_2024_2025/fetch_official_monthly.py <<'PY' #!/usr/bin/env python3 \"\"\"Offici
+940567.txt 13124 ['{', "{live[t]={precip:d.precipitation_sum?.[i],rh:d.relative_humidity_2m_mean?.[i],et0:d.et0_fao_evapotranspiration?.[i]}})\\\\n}\\\\n'''", 'frontend/scripts/generate_prediction_snapshot.mjs'] "python3 - <<'PY' from pathlib import Path p=Path('frontend/src/moisture.js');s=p.read_text();old=\"    d.time.forEach
+940568.txt 8914 ["=2']", '=w[-3]', "=2')"] "python3 - <<'PY' import ast,pathlib old=pathlib.Path('/workspace/banma_relative_weight_analysis/analyze_two_band.py')
+940569.txt 12193 ['frontend/src/predictionVersion.js', 'Promise.all([import(\'./components/RaceList.jsx\'),forecastReady()]).then(([view])=>view))\\",', 'import(\'./components/RaceList.jsx\'))\\")\\ns=s.replace(\\"lazy(()=>Promise.all([import(\'./components/ConfidenceRank.jsx\'),forecastReady()]).then(([view])=>view))\\",'] "cat > frontend/src/predictionVersion.js <<'JS' import version from './data/prediction_version.json' export const SNAP
+940570.txt 2021 ["=2'])\\nfor", '=2]'] "python3 - <<'PY' import pandas as pd,numpy as np,statsmodels.api as sm,statsmodels.formula.api as smf h=pd.read_csv('
+940571.txt 18055 ['frontend/src/snapshotPolicy.js', '{const', '=0'] "cat > frontend/src/snapshotPolicy.js <<'JS' export function weatherComplete(raw,date){  const day=raw?.daily;if(!day)
+940572.txt 19117 ['/workspace/banma_relative_weight_2024_2025/make_report.py', '=k', "=2'])"] "cat > /workspace/banma_relative_weight_2024_2025/make_report.py <<'PY' #!/usr/bin/env python3 \"\"\"Finish t237 repor
+940573.txt 1435 ['/workspace/banma_relative_weight_2024_2025/report_progress.txt'] "python3 - <<'PY' from pathlib import Path p=Path('/workspace/banma_relative_weight_2024_2025/make_report.py');s=p.rea
+940574.txt 8492 ['Number.isInteger(n)', '0\\\\nconst', 'Array.isArray(c)'] "python3 - <<'PY' from pathlib import Path p=Path('frontend/src/predictionSnapshot.js');s=p.read_text().replace('    b
+940575.txt 44048 ['r.race_date).sort()[0]\\n', '0', 'frontend/tests/shared-snapshot.mjs'] "python3 - <<'PY' from pathlib import Path p=Path('frontend/src/predictionSnapshot.js');s=p.read_text().replace('   co
+940576.txt 1080 ["{','", "{')"] "python3 - <<'PY' from pathlib import Path p=Path('frontend/src/calculateSnapshot.js');s=p.read_text().replace(' retur
+940577.txt 2948 ['new', 'new', 'b'] "python3 - <<'PY' from pathlib import Path p=Path('frontend/src/snapshotPolicy.js');s=p.read_text().replace(\"export c
+940578.txt 6196 [] "rg -n 'predict\\(|buildRaceRecommendation|loadForecast|TrioPayout|forecastReady' frontend/src --glob '!data/**' --glob 
+940579.txt 9221 ["r.prediction_status!=='available').map(r=>r.race_id)\\\\n", '{throw', 'frontend/docs/shared-predictions.md'] "python3 - <<'PY' from pathlib import Path p=Path('frontend/scripts/generate_prediction_snapshot.mjs');s=p.read_text()
+940580.txt 6248 ['fetcher(url,{...options,signal:AbortSignal.timeout(15000)})\\",', '{const', 'controller.abort(),15000)'] "python3 - <<'PY' from pathlib import Path p=Path('frontend/src/predictionSnapshot.js');s=p.read_text().replace(\" con
+940581.txt 10178 ['[date,daily.precipitation_sum?.[i],daily.relative_humidity_2m_mean?.[i],daily.et0_fao_evapotranspiration?.[i]]),models:snapshot.meta.models,engine:snapshot.meta.engine,source:snapshot.meta.source_races_sha256,config:snapshot.meta.config})}\\")\\ns=s.replace(\\"JSON.stringify(candidate.meta.models)!==JSON.stringify(compiled.models)', 'fs.readFile(path.join(ROOT,\'src\',name))))))\\\\n\\"+s[i:]\\ns=s.replace(\'generated,weather,models,rows\',\'generated,weather,models,engine,rows\').replace(\'source_races_sha256:sha(source),models,weather\',\'source_races_sha256:sha(source),models,engine,weather\').replace(\'generated_at_asia_tokyo:generated,models,weather_status\',\'generated_at_asia_tokyo:generated,models,engine,weather_status\')\\np.write_text(s)\\np=Path(\'frontend/tests/measure-ui.mjs\')', '{if(included.has(key))return'] "python3 - <<'PY' from pathlib import Path p=Path('frontend/src/predictionSnapshot.js');s=p.read_text().replace(\"expo
+940584.txt 5473 [] "python3 - <<'PY' from pathlib import Path import subprocess,json,hashlib root=Path('/workspace/banma-confidence-date
+940587.txt 5684 ['/workspace/banma-pages-onecheck.py'] "cat > /workspace/banma-pages-onecheck.py <<'PY' \"\"\"One read-only delayed check, never a poll loop or deployment tri
+940589.txt 1781 [] "gh run view 42420513202 --json status,conclusion && gh api repos/shunpaseli-cloud/banma.hyo/pages/deployments/1e1704713
+940592.txt 2284 [] "python3 - <<'PY' from pathlib import Path p=Path('/workspace/verify-shared-banma.mjs');s=p.read_text();old=\"if(!past
+940593.txt 5489 [] "python3 - <<'PY' from pathlib import Path import json,shutil O=Path('/workspace/banma_confidence_backtest_2023_2026'
+940596.txt 1976 ['0', "=2023},'warmup_year':2022,'model_hash':'877b650d3f340d403ad61667c415c8ee2f1967e76a928466ee31d4436edb55a5','direct_model_training_races_overlap':1049,'data_completeness':'Actual", '/workspace/banma_confidence_backtest_2023_2026/normalize_progress.txt'] "python3 - <<'PY' from pathlib import Path import json,datetime O=Path('/workspace/banma_confidence_backtest_2023_202
+940597.txt 8353 ['/workspace/banma_confidence_backtest_2023_2026/engine/moisture.js', '{if(!Number.isFinite(x))throw', 'current'] "cat > /workspace/banma_confidence_backtest_2023_2026/engine/moisture.js <<'JS' // Analysis-only measured-moisture adap
+940598.txt 2792 ['/workspace/banma_confidence_backtest_2023_2026/summary_progress.txt'] "python3 - <<'PY' from pathlib import Path p=Path('/workspace/banma_confidence_backtest_2023_2026/summarize.py');s=p.r
+940599.txt 1892 [] "python3 - <<'PY' from pathlib import Path import json,hashlib,zipfile O=Path('/workspace/banma_confidence_backtest_2
+948850.txt 7148 [] "set -e cd /workspace/banma_src_nov23_pred/frontend npm test "
+966570.txt 8145 [] "cd /workspace/banma_src_nov23_pred git log -1 --format='%an %ae' git config user.name git config user.email # commi
+970297.txt 18290 ['/workspace/banma_wide_trio/scripts/04_live_snapshots.py', '1000:\\n', '1000:\\n'] "cat > /workspace/banma_wide_trio/scripts/04_live_snapshots.py << 'END' #!/usr/bin/env python3 \"\"\"Score real pre-ra
+982839.txt 14321 [] "set -e OUT=/workspace/banma_moisture_recalc_20261206/raw UA='Mozilla/5.0 (compatible; BanmaHyoMoistureLog/1.0; +https
+982842.txt 3005 ['/workspace/banma_scratch_20261206/tests_after.txt'] "cd /workspace/banma_src_dec6_r04/frontend; time bash /workspace/banma_pred_20261204/run_tests_each.sh $PWD 2>&1 | tee /
+987002.txt 3678 ['scripts/01_build.py', "'2026-11-16':", '='] "cd /workspace/banma_exp_rain_regressor_2023 && cat > scripts/01_build.py <<'EOF' \"\"\"Race-level dataset 2023+ (read-
+n 195

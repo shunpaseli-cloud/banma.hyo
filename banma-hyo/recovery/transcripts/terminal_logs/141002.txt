@@ -1,0 +1,24 @@
+---
+pid: 875174
+cwd: "/home/workdir/banma-v2-rebuild/experiments"
+command: "cd /home/workdir/banma-v2-rebuild/experiments/ && grep -n \"longform\\|RECENT\\|fit(Xtr\" train_phase5_longform.py | head; nohup ../.venv/bin/python train_phase5_longform.py > outputs/train_phase5y_longform.log 2>&1 & sleep 50; grep -v Warn /home/workdir/banma-v2-rebuild/experiments/outputs/train_phase5y_longform.log | grep \"\\[\""
+status: succeeded
+started_at: 2027-01-01T00:03:08.330Z
+running_for_ms: 50062    
+---
+3:第2ラウンド: 直近成績を除いた長期能力モデル P5_longform_bag（重みなし）
+4:出力: outputs/phase5y_longform_scores.csv.gz
+23:RECENT = ["prev_finish", "prev_fin_eff", "prev_finish_ratio", "prev_fs", "prev_bad", "prev_dnf", "last5_n", "last5_fs_mean",
+30:        return X.drop(columns=[c for c in DROP + RECENT if c in X.columns])
+56:    m.fit(Xtr, tr.y_top3)
+68:    for c, extra in [("P5_longform_bag", [])]:
+72:    pd.concat(rows, ignore_index=True).to_csv(T.OUT / "phase5y_longform_scores.csv.gz", index=False, compression="gzip")
+[    4.1s] n features 155
+[   44.2s] Split1_sel2025 done
+[   45.0s] n features 155
+
+---
+exit_code: 0
+elapsed_ms: 50062
+ended_at: 2027-01-01T00:03:58.392Z
+---

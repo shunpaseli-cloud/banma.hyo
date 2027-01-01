@@ -1,0 +1,37 @@
+2027-01-01T16:55:13+09:00
+<cursor_untrusted_data_redacted source="TS">
+7:LAYERS = ["Y", "O_normal", "O_graded"]; LJA = {"Y": "≤3歳", "O_normal": "≥4歳平場", "O_graded": "重賞"}
+23:        Z = np.load(OUT / "frame.npz"); self.A = Z["A"]; self.cols = list(Z["cols"])
+33:        self.u = self.A[:, 1].astype(int); self.base = self.A[:, 2]; self.mem = self.A[:, 3]
+51:    def scale(self, L, base=None):
+52:        base = self.base if base is None else base
+53:        sds = [np.std(base[self.start[i]:self.end[i]]) for i in range(len(self.races)) if self.layer[i] == L and self.per[i] == "sel"]
+72:    """meeting-day block bootstrap of differences alt-base + alt ROI CI"""
+79:                p_one_sided=float((dh <= 0).mean()), roi_alt=float(T[4] / T[0] / STAKE), roi_alt_ci=q(roi_a), roi_base=float(T[3] / T[0] / STAKE), roi_base_ci=q(roi_b),
+README.md
+READY
+__pycache__
+_r_R_class_val.json
+_r_R_fc_prevday_P0_mm.json
+_r_R_fc_prevday_P1_mm.json
+_r_R_field.json
+_r_R_prev_meeting_last_moisture.json
+_r_R_race_no.json
+_r_R_s1_9am_moisture.json
+_r_R_s2_prerace_moisture.json
+candidate_space.py
+eval.py
+feature_registry.json
+features.csv.gz
+frozen
+lib_frame.py
+payouts.csv
+preregistration.json
+preregistration.sha256
+races.csv
+units.csv
+eval.py:17:BANDS = ["normal", "rain", "heavy"]; LAYERS = ["Y", "O_normal", "O_graded"]
+lib_frame.py:7:LAYERS = ["Y", "O_normal", "O_graded"]; LJA = {"Y": "≤3歳", "O_normal": "≥4歳平場", "O_graded": "重賞"}
+[kept] r
+[cells[3]]
+</cursor_untrusted_data_redacted>

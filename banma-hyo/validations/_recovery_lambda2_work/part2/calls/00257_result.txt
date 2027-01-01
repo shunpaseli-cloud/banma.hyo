@@ -1,0 +1,118 @@
+2027-01-01T16:15:27+09:00
+<cursor_untrusted_data_redacted source="TS">
+"""Walk-forward engine for rebuild candidates (shared)."""
+import csv, json, datetime
+from collections import defaultdict
+from pathlib import Path
+import numpy as np
+
+AM = Path("/workspace/banma_age_models/outputs")
+OUT = Path("/workspace/banma_rebuild/outputs")
+K = 0.05; WARM = 10; Y_SUBS = ("pure_2", "pure_3", "mixed_3_4plus")
+EVAL_START = "2023-01-02"
+
+
+class Data:
+    def __init__(self):
+        a = np.load(AM / "horse_arrays.npz"); b = np.load(OUT / "rebuild_arrays.npz")
+        self.X29, self.Xex, self.y = a["X29"], a["Xex"], a["y"]
+        self.u, self.mem, self.hs, self.m, self.fin = a["u"], a["mem"], a["hs"], a["m"], a["fin"]
+        self.Xcard, self.BW, self.FB, self.M1, self.M2 = b["Xcard"], b["BW"], b["FB"], b["M1"], b["M2"]
+        self.M3 = b["M3"] if "M3" in b.files else np.full(len(self.y), np.nan)
+        f29 = json.load(open(AM / "build_meta.json"))["features29"]
+        self.f29 = f29
+        self.ci = {k: f29.index(k) for k in ("est_moist", "moist_x_body", "moist_x_sled", "body_weight", "sled_weight")}
+        idx = list(csv.DictReader(open(AM / "horse_index.csv")))
+        self.rid = np.array([r["rid"] for r in idx]); self.date = np.array([r["date"] for r in idx])
+        self.sub = np.array([r["subtype"] for r in idx])
+        self.days = sorted(set(self.date.tolist())); di = {d: i for i, d in enumerate(self.days)}
+        self.DN = np.array([di[d] for d in self.date]); self.first_eval = di[EVAL_START]
+        self.races = list(csv.DictReader(open(AM / "race_index.csv")))
+        self.layer_of = {r["rid"]: r["layer"] for r in self.races}
+        self.by_rid = defaultdict(list)
+        for i, r in enumerate(self.rid): self.by_rid[r].append(i)
+        _, self.rg = np.unique(self.rid, return_inverse=True)
+        self.is_y = np.isin(self.sub, list(Y_SUBS)); self.is_o = self.sub == "pure_O"
+        self.row_layer = np.array([self.layer_of.get(r, "warm") for r in self.rid])
+        self.top3 = (np.nan_to_num(self.fin, nan=99) <= 3).astype(float)
+        d0 = [datetime.date.fromisoformat(d) for d in self.days]
+        self.week = np.array([x.isocalendar()[0] * 100 + x.isocalendar()[1] for x in d0])
+        self.month = np.array([x.year * 100 + x.month for x in d0])
+
+    def msrc(self, src):
+        if src == "actual": return self.m
+        if src == "prevobs": return np.where(np.isfinite(self.M3), self.M3, np.nanmedian(self.m))
+        p = self.M1 if src == "stage1" else self.M2
+        return np.where(np.isfinite(p), p, self.m)  # before 2024-01-20 no prediction -> actual (flagged in report)
+
+    def features(self, fs, msrc="actual"):
+        X29 = self.X29.copy()
+        if msrc != "actual":
+            mm = self.msrc(msrc)
+            X29[:, self.ci["est_moist"]] = mm
+            X29[:, self.ci["moist_x_body"]] = mm * X29[:, self.ci["body_weight"]]
+            X29[:, self.ci["moist_x_sled"]] = mm * X29[:, self.ci["sled_weight"]]
+        parts = {"29": X29, "ex": self.Xex, "card": self.Xcard, "bw": self.BW, "hs": np.minimum(self.hs, 3)[:, None] * (self.mem == 0)[:, None]}
+        return np.hstack([parts[p] for p in fs])
+
+
+def standardize(Xa):
+    mu = np.array([np.nanmean(c) if np.isfinite(c).any() else 0.0 for c in Xa.T])
+    Xf = np.where(np.isnan(Xa), mu, Xa)
+    sd = np.sqrt(((Xf - mu) ** 2).mean(0)) + 1e-9
+    return mu, sd, (Xf - mu) / sd
+
+
+def fit_ridge(Xa, ya, w, lam=1.0):
+    if len(ya) < 10: return None
+    mu, sd, Zs = standardize(Xa)
+    Z = np.hstack([np.ones((len(Zs), 1)), Zs])
+    A = (Z * w[:, None]).T @ Z
+    A[np.arange(1, A.shape[0]), np.arange(1, A.shape[0])] += lam
+    try: b = np.linalg.solve(A, (Z * w[:, None]).T @ ya)
+    except np.linalg.LinAlgError: b = np.linalg.lstsq(A, (Z * w[:, None]).T @ ya, rcond=None)[0]
+    return ("lin", mu, sd, b)
+
+
+def fit_logit(Xa, ya, w, lam=1.0, b0=None, iters=4):
+    if len(ya) < 10: return None
+    mu, sd, Zs = standardize(Xa)
+    Z = np.hstack([np.ones((len(Zs), 1)), Zs]); p_ = Z.shape[1]
+    b = np.zeros(p_) if b0 is None or len(b0) != p_ else b0.copy()
+    R = np.eye(p_) * lam; R[0, 0] = 0
+    for _ in range(iters):
+        eta = np.clip(Z @ b, -30, 30); p = 1 / (1 + np.exp(-eta)); W = w * p * (1 - p)
+        H = (Z * W[:, None]).T @ Z + R; g = Z.T @ (w * (ya - p)) - R @ b
+        b = b + np.linalg.solve(H, g)
+    return ("lin", mu, sd, b)
+
+
+def fit_pl(Xa, fin, rg, w, lam=1.0, b0=None, iters=4):
+    """Exploded logit on top-3 order. rows grouped by race (contiguous)."""
+    if len(fin) < 30: return None
+NOTES.md
+outputs
+scripts
+build_meta.json
+candidate_orders.csv
+evaluation.json
+evaluation_summary.csv
+horse_arrays.npz
+horse_index.csv
+leakage_audit.json
+preregistration.json
+race_index.csv
+race_targets.json
+walkforward_meta.json
+./scripts/01_build_dataset.py:255:    X29 = np.array([row["x"] for row in rows], dtype=float)
+./scripts/01_build_dataset.py:257:    Xex = np.array([[np.nan if row[k] is None else float(row[k]) for k in extra_names] for row in rows], dtype=float)
+./scripts/01_build_dataset.py:272:        X29=X29,
+./scripts/01_build_dataset.py:273:        Xex=Xex,
+./scripts/01_build_dataset.py:374:        form_last1_non_nan=int(np.isfinite(Xex[:, 0]).sum()),
+./scripts/01_build_dataset.py:375:        class_up_non_nan=int(np.isfinite(Xex[:, 3]).sum()),
+./scripts/02_walkforward.py:56:    X29, Xex, y = arr["X29"], arr["Xex"], arr["y"]
+./scripts/02_walkforward.py:58:    Xsig = np.hstack([X29, Xex])
+./scripts/02_walkforward.py:85:    Xmap = {k: X29 for k in pools}
+[kept] r, s
+[cells[3]]
+</cursor_untrusted_data_redacted>

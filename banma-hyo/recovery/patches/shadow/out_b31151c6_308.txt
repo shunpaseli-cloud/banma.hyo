@@ -1,0 +1,37 @@
+<cursor_untrusted_data_redacted source="TS">
+﻿日付,レース,馬,スコア,順位,BOXの3頭,O_H50基礎,class_up,水分_前日帯yhat,補正重み,暫定
+2027-01-02,20270102-R01,1,-0.093435,7,7-9-10,0.27705,1.0,2.5046,0.5,
+2027-01-02,20270102-R01,2,-0.489455,8,7-9-10,-0.736445,0.0,2.5046,0.5,
+rid,date,race_no,race_name,post_time,layer,gate,umaban,name,sex,age,jockey,sled_weight,change_info,horse_id
+20270102-R01,2027-01-02,1,第５回 コラソンカップＣ１－５,12:45,O_normal,1,1,サカノオオオク,牝,5,船山蔵,640,,20270102-R01-01
+race_id,umaban,name,age,sex,sled_weight,jockey,weight_reduction,score,pred_rank,in_box,body_weight_used,body_weight_source,prev_bw_race_id
+20270102-R01,8,ホクトノユメ,4,牡,660,島津新,,0.697,1,0,1036,prev_official,20261219-R08
+30:def load_age4(D, h_dir, age4_csv=None):
+31-    """≥4歳平場の静的H（ラムダ2: O_H50＋class_up、11月モデル凍結、age4_pl のBOX）。暫定の行は使わない。"""
+32-    cands = [pathlib.Path(age4_csv)] if age4_csv else [h_dir / 'age4flat_scores.csv', ROOT / 'validations/h_pipeline_extend_20270101/age4flat_lambda2/age4flat_scores_20270102_20270103_provisional.csv']
+33-    for p in cands:
+34-        if not p.is_file(): continue
+35-        out = {}
+36-        for q in CR.rcsv(p):
+37-            if q.get('日付') != D or (q.get('暫定') or '').strip(): continue
+38-            out.setdefault(q['レース'], {})[int(q['馬'])] = (int(float(q['順位'])), q['BOXの3頭'])
+39-        if out: return out, str(p)
+40-    return {}, ''
+41-
+42-def compute(D, prod_dir, h_dir, cfg, share_file, graded_csv=None, consensus_csv=None, age4_csv=None):
+43-    DN = D.replace('-', '')
+44-    races = CR.rcsv(prod_dir / 'races.csv'); HS = {}
+45-    for h in CR.rcsv(prod_dir / 'horses.csv'): HS.setdefault(h['race_id'], []).append(h)
+46-    gp = pathlib.Path(graded_csv) if graded_csv else prod_dir / 'graded_p4_boxes.csv'
+47-    G = {r['race_id']: r for r in CR.rcsv(gp)} if gp.is_file() else {}
+48-    cp = pathlib.Path(consensus_csv) if consensus_csv else prod_dir / 'consensus_rain_boxes.csv'
+49-    C = {r['race_id']: r for r in CR.rcsv(cp)} if cp.is_file() else {}
+50-    HH = {}
+51-    if (h_dir / 'h_horse_scores.csv').is_file():
+52-        for q in CR.rcsv(h_dir / 'h_horse_scores.csv'): HH.setdefault(q['race_id'], []).append(q)
+53-    S = {}; share_ok = share_file is not None and share_file.is_file()
+54-    if share_ok:
+55-        for q in CR.rcsv(share_file):
+[kept] r
+[cells[26]]
+</cursor_untrusted_data_redacted>

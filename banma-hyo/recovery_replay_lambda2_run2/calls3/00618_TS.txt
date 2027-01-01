@@ -1,0 +1,4 @@
+import { read } from "bot/box";
+const f=await read({path:"/workspace/banma-hyo/recovery/transcripts/lambda2.jsonl", limit:100000});
+const M=f.content.split("\n").filter(Boolean).map(l=>JSON.parse(l)); (globalThis as any).M=M;
+for (const m of M){ if(m.position<60) continue; for(const c of m.content||[]){ if(c.type==="tool_result"){ const s=typeof c.result==="string"?c.result:JSON.stringify(c.result); if(s.length>1500) console.log(m.position,c.name,s.length, s.replace(/\s+/g," ").slice(0,100)); } } }

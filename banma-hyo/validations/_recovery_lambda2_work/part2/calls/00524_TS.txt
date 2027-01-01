@@ -1,0 +1,12 @@
+import { writeFile, shell } from "bot/box";
+await writeFile({path:W+"/s1_extend.py",contents:`#!/usr/bin/env python3
+"""H_prev_all3 >=4歳平場 (O_H50 + class_up + PL box) の凍結延長。入力はすべて読み取りのみ、出力は age4flat_lambda2/ のみ。"""
+import sys, json, pickle, unicodedata, time, copy
+import numpy as np, pandas as pd
+sys.path.insert(0, "/workspace/banma_exp_age4_retrain/scripts")
+from common import *            # OE, P, F, FEATS_ELO, load_frame, Kit
+from scipy.optimize import minimize
+sys.path.insert(0, "/workspace/banma_fieldlevel/scripts"); import fl_features as FL
+sys.path.insert(0, "/workspace/banma_card_horse_score_experiment"); import build_dataset_fns as BD  # parse_class copy (see below)
+`});
+console.log("placeholder");

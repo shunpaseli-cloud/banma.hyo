@@ -1,0 +1,16 @@
+---
+pid: 266471
+cwd: "/workspace/banma-confidence-dates"
+command: "cat > /workspace/banma-short-comments-pr.md <<'MD'\n## 依頼\n各選定馬の理由を新聞風の短い一段落に。細かな数値は出さず、通常/詳細/自信度順/confidence-resultsの共通出力を使用。\n\n## 変更\n- learned_model.jsonにコメント欄が存在しなかったため、非予測メタデータcomment_styleのみ追加。実際にbuild/test同期スクリプトで読み、小さいUI用・公開JSONへ投影して利用。\n- 一頭一段落、本文最大41字。馬名は文頭にインライン表示。見出し/本文/締めの三段構成なし。\n- 保存済みの正寄与の説明可能な項目と選定役割から定性的に短文化。根拠不足時は役割だけ。脚質/好調/適性を創作せず、結果を根拠に使わない。\n- 予想JSON/過去history/モデル既存field/重み/閾値/保存日時/水分正本/公式結果は変更なし。予想再生成・再学習なし。既存lazy loading/共通最新版ストアを保持。\n\n## 証拠\n- model全体hash: 877b650d3f340d403ad61667c415c8ee2f1967e76a928466ee31d4436edb55a5 -> f50896e88bffe77475904d32d12280178b150f6c3cc18a5eeea5ad71dc57250f\n- comment_styleを除いた全既存fieldのJSON hashは旧877b650...と完全一致。\n- 全13,911数値のhashは前後同じ3b20528d5641cf6e96eeac8df244afee7411c2c408ce873c55af409040b5f3b8。\n- 同一気象/保存時刻で全36Rの計算JSON全体hash前後一致: f79c8c0788dd7b0393216496e79a8214e648c1b9c4bd9c59bab38255c2a9bce0。\n- 既存source/public JSON/CSV61件bytewise不変（今回明示許可されたmodel1件のみ除外）。\n- npm test（既存日付/公式結果/払戻/保留/共有版/文字サイズ/lazy UI/水分11件＋新寸評108件・29種・4画面・根拠不足/非推奨/負寄与guard）PASS。\n- production build PASS。新依存なし、モデルを寸評のために追加読込しない。\n\n既存保存版のmodel hashは当時のモデルを表すため改変せず、コメント欄更新後のhashはcomment-style.jsonとdata-comment-modelで別途公開。親によるブラウザ目視確認は公開後に実施。\nMD\ngh pr create --base feat/shared-prediction-snapshot --head feat/short-horse-comments --title '各馬の選定理由を短い新聞風寸評へ（モデルのコメント欄のみ更新）' --body-file /workspace/banma-short-comments-pr.md"
+title: "Open a stacked comment-only PR above PR7 with explicit numeric-invariance and protected-data evidence"
+status: succeeded
+started_at: 2026-11-08T02:46:38.646Z
+running_for_ms: 1353     
+---
+https://github.com/shunpaseli-cloud/banma.hyo/pull/8
+
+---
+exit_code: 0
+elapsed_ms: 1352
+ended_at: 2026-11-08T02:46:39.998Z
+---

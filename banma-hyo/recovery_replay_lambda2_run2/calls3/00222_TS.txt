@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; for i in $(seq 1 75); do grep -q "ok_all_three の候補数\\|Error\\|Traceback" log_s4_select.txt && break; sleep 10; done; date; tail -30 log_s4_select.txt`,block_until_ms:780000});
+console.log(r.stdout.slice(-6000));

@@ -1,0 +1,122 @@
+<cursor_untrusted_data_redacted source="TS">
+-rw-r--r-- 1 box box  3387 Dec 20 09:45 o_normal_ev_box_20261220/preregistration.md
+-rw-r--r-- 1 box box    85 Dec 20 09:45 o_normal_ev_box_20261220/preregistration.sha256
+-rw-r--r-- 1 box box 21551 Dec 20 09:51 o_normal_ev_box_20261220/report.md
+-rw-r--r-- 1 box box 40383 Dec 20 09:46 roi_filter_selpick_20261220/report.md
+-rw-r--r-- 1 box box  9133 Dec 20 09:49 y_nos2_pit_alt_20261220/report.md
+
+o_normal_ev_box_20261220/outputs:
+total 49484
+drwxr-xr-x 2 box box     4096 Dec 20 09:51 .
+drwxr-xr-x 4 box box     4096 Dec 20 09:51 ..
+-rw-r--r-- 1 box box  2837665 Dec 20 09:43 base.pkl
+-rw-r--r-- 1 box box  1883891 Dec 20 09:49 candidates.pkl
+-rw-r--r-- 1 box box 43345507 Dec 20 09:44 card_features_20261214.json
+-rw-r--r-- 1 box box   504006 Dec 20 09:49 eval_raw.json
+-rw-r--r-- 1 box box     2677 Dec 20 09:50 leak_check.json
+-rw-r--r-- 1 box box   179997 Dec 20 09:50 o_normal_ev_box_chart.png
+-rw-r--r-- 1 box box  1348431 Dec 20 09:49 per_race_boxes.csv
+-rw-r--r-- 1 box box      432 Dec 20 09:50 protected_after.txt
+-rw-r--r-- 1 box box      432 Dec 20 09:42 protected_before.txt
+-rw-r--r-- 1 box box   506322 Dec 20 09:51 summary.json
+-rw-r--r-- 1 box box    26210 Dec 20 09:49 tables_compact.txt
+
+o_normal_ev_box_20261220/scripts:
+total 60
+drwxr-xr-x 2 box box  4096 Dec 20 09:51 .
+drwxr-xr-x 4 box box  4096 Dec 20 09:51 ..
+-rw-r--r-- 1 box box  7274 Dec 20 09:43 01_base.py
+-rw-r--r-- 1 box box  1201 Dec 20 09:43 01b_dump_card.py
+-rw-r--r-- 1 box box 10015 Dec 20 09:49 02_candidates.py
+-rw-r--r-- 1 box box  6111 Dec 20 09:49 03_eval.py
+-rw-r--r-- 1 box box  2126 Dec 20 09:50 04_leak.py
+-rw-r--r-- 1 box box  2515 Dec 20 09:50 05_report.py
+-rw-r--r-- 1 box box  8788 Dec 20 09:51 06_write_report.py
+
+roi_filter_selpick_20261220/outputs:
+total 12280
+drwxr-xr-x 2 box box    4096 Dec 20 09:45 .
+drwxr-xr-x 4 box box    4096 Dec 20 09:46 ..
+-rw-r--r-- 1 box box    2149 Dec 20 09:43 baseline_check.json
+-rw-r--r-- 1 box box 8655331 Dec 20 09:44 bets_all_candidates.csv
+-rw-r--r-- 1 box box  810740 Dec 20 09:44 candidates_all.json
+-rw-r--r-- 1 box box   34401 Dec 20 09:45 candidates_table_baseA.csv
+-rw-r--r-- 1 box box   34358 Dec 20 09:45 candidates_table_baseB.csv
+-rw-r--r-- 1 box box     643 Dec 20 09:44 leak_check.json
+-rw-r--r-- 1 box box   28640 Dec 20 09:45 protected_after.txt
+-rw-r--r-- 1 box box   28640 Dec 20 09:42 protected_before.txt
+-rw-r--r-- 1 box box 2345712 Dec 20 09:43 races_bases.csv
+-rw-r--r-- 1 box box  386969 Dec 20 09:45 roi_filter_chart.png
+-rw-r--r-- 1 box box  219720 Dec 20 09:45 summary.json
+
+roi_filter_selpick_20261220/scripts:
+total 60
+drwxr-xr-x 3 box box  4096 Dec 20 09:46 .
+drwxr-xr-x 4 box box  4096 Dec 20 09:46 ..
+-rw-r--r-- 1 box box  9180 Dec 20 09:43 01_build_races.py
+-rw-r--r-- 1 box box 11660 Dec 20 09:44 02_filters.py
+-rw-r--r-- 1 box box  5753 Dec 20 09:45 03_report.py
+-rw-r--r-- 1 box box 10237 Dec 20 09:46 04_write_report.py
+drwxr-xr-x 2 box box  4096 Dec 20 09:45 __pycache__
+-rw-r--r-- 1 box box  2470 Dec 20 09:44 preregistration.json
+
+y_nos2_pit_alt_20261220/outputs:
+total 972
+drwxr-xr-x 2 box box   4096 Dec 20 09:48 .
+drwxr-xr-x 4 box box   4096 Dec 20 09:49 ..
+-rw-r--r-- 1 box box  13119 Dec 20 09:45 all_candidates_REFERENCE_confirmation_included.csv
+-rw-r--r-- 1 box box    771 Dec 20 09:48 leak_check.json
+-rw-r--r-- 1 box box 278706 Dec 20 09:46 per_race_confirmation.csv
+-rw-r--r-- 1 box box  17192 Dec 20 09:46 per_race_recent_1108_1214.csv
+-rw-r--r-- 1 box box  39159 Dec 20 09:46 posthoc_reference_detail.json
+-rw-r--r-- 1 box box  23051 Dec 20 09:45 preregistration.json
+-rw-r--r-- 1 box box     87 Dec 20 09:45 preregistration.sha256
+-rw-r--r-- 1 box box    273 Dec 20 09:48 protected_after.txt
+-rw-r--r-- 1 box box    273 Dec 20 09:43 protected_before.txt
+-rw-r--r-- 1 box box   7203 Dec 20 09:45 selection_grid.csv
+-rw-r--r-- 1 box box    204 Dec 20 09:45 selection_winners.json
+-rw-r--r-- 1 box box 122645 Dec 20 09:49 summary.json
+-rw-r--r-- 1 box box 140046 Dec 20 09:48 y_nos2_pit_chart.png
+-rw-r--r-- 1 box box 306125 Dec 20 09:44 y_race_signals.csv
+
+y_nos2_pit_alt_20261220/scripts:
+total 64
+drwxr-xr-x 3 box box  4096 Dec 20 09:48 .
+drwxr-xr-x 4 box box  4096 Dec 20 09:49 ..
+-rw-r--r-- 1 box box  5217 Dec 20 09:45 01_preregister.py
+-rw-r--r-- 1 box box  4123 Dec 20 09:45 02_selection.py
+-rw-r--r-- 1 box box  8491 Dec 20 09:45 03_confirm.py
+-rw-r--r-- 1 box box  5049 Dec 20 09:46 04_leak.py
+-rw-r--r-- 1 box box  2635 Dec 20 09:48 05_chart.py
+drwxr-xr-x 2 box box  4096 Dec 20 09:46 __pycache__
+-rw-r--r-- 1 box box 11668 Dec 20 09:44 lib.py
+# ばん馬表 回収率最適化①: 見送り・条件絞り込み（12/1実験 C系統）の現行SEL_PICK／S2なし版への移植検証（2026-12-20 JST、完全読み取り専用）
+
+既存本番ファイルの変更・git commit・push・デプロイは一切行っていません。生成物はすべて /home/workdir/banma-hyo/validations/roi_filter_selpick_20261220/ 配下です。
+
+## 0. 結論
+- **ベースライン再現:** 確認期間（3,175R）で 土台A SEL_PICK **261本・ROI 94.07%**（122/135/4）、土台B S2なし **259本・ROI 90.84%**（120/135/4）。直近 11/08〜12/14 は A **7/192・38.12%**、B **9/192・54.27%**、11/21〜12/14 は A 5/144・33.11%、B 6/144・38.47% で、前回再現検証と完全一致しました。
+- **12/1のC系統（セル別の過去ROIで見送り）移植は、現行土台では直近に通用しませんでした。** 確認期間では C_layer80 が A で ROI 109.49%（土台 +15.4pt）、C_cell100 が 113.74% と上がりましたが、直近 11/08〜12/14 では A: C_layer80 10.59%、C_cell80 13.67%、C_cell100 0.00%、C_cellm80 15.05% と土台 38.12% を大きく下回りました（B でも C_layer80 33.91%、C_cellm80 31.69%）。C_layer80 は確認期間で ≥4歳平場を全R見送りにしており、直近で好調だった ≥4歳平場（5/59・100.17%）を捨てています。
+- **事前登録勝者（2023–24の選定期間ROIのみで決定）は、確認期間・直近の双方で土台を上回るものはありませんでした。**
+  - 購入率50%以上: K_gap14_q50_all（1位と4位のスコア確率差が層内中央値以上のレースのみ）→ 確認 A 90.54% / B 86.78%（土台比 −3.5 / −4.1pt）、直近 A 55.28%（6/117）/ B 59.34%（6/109）。直近ROIは上がりますが的中は土台 A 7本・B 9本から 6本に減ります。
+  - 購入率25〜50%: K_entropy_q30_skipO（≥4歳平場を全見送り＋≤3歳のエントロピー上位を見送り）→ 確認 A 105.48% / B 98.57% だが直近 A 13.16% / B 12.29%（各2的中）と大幅悪化。
+  - 購入率10〜25%: LF_skip_G_f_le8（重賞を除く8頭以下）→ 確認 103.60% だが直近 A 0/13・0%、B 1/13・76.03%（トップ1除外 0%）。
+- **注目（ただし事前登録の副次基準＝選定期間の合成スコア最大で選ばれたもの）:** K_top3mass_q60_all（モデル確率の上位3頭合計が層内で上位約40%のレースのみ購入、重賞は常に購入）は、直近 11/08〜12/14 で **土台Aの的中を1本も落とさずに** ROIを改善しました。A: 7的中のまま 購入98R・**ROI 74.68%**（土台 38.12%、差 +36.6pt、95%CI [+13.9, +61.6]）、B: 7的中（土台9本から−2）・購入88R・ROI 80.70%。11/21〜12/14 も A 5的中・66.23%、B 5的中・72.25%。確認期間は A 154本/1,335R・**108.00%**（+13.9pt、CI [−5.7, +33.0]）、B 151本/1,319R・97.89%。ただし選定基準を合成スコアにした副次勝者であり、主基準（選定ROI）の勝者ではないため、採用判断には前向き検証が必要です。
+- **事後最良（post-hoc、確認期間ROIで後から選んだもの）** は確認期間で 127〜173% に達しますが、選定期間では土台並み〜以下で、直近でも土台を上回りません（例: A K_entropy_q80_onlyY 確認 173.28% → 直近 38.06%）。確認期間の高さは選択バイアスを含むため、採用根拠にはしません。
+
+## 土台A: SEL_PICK（≤3歳=PROD S2あり、≥4歳平場=O_H50、重賞=PROD）
+
+的中率は購入Rあたり。ROI・トップ除外ROIは購入額（600円×購入R）基準。合成=的中＋0.5×ROI%。95%CIは開催日ブロックbootstrap 1,000回（seed 20261206）による土台（全R購入）との差。
+
+### 選定 2023-24
+
+| 案 | 役割 | 購入R/全R (購入率) | 的中 | 的中率 | ROI | トップ1除外ROI | トップ3除外ROI | 合成 | ≤3歳 的中/購入R・ROI | ≥4歳平場 的中/購入R・ROI | 重賞 的中/購入R・ROI | ROI差 vs土台 [95%CI] | 的中率差/全R pt [95%CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BASE_all | 土台（全R購入） | 3576/3576 (100.0%) | 189 | 5.29% | 74.47% | 70.92% | 66.37% | 226.235 | 84/2066・81.66% | 100/1482・63.71% | 5/28・113.57% | — | — |
+| C_layer80 | 12/1 C系統移植 | 2246/3576 (62.8%) | 100 | 4.45% | 80.81% | 75.16% | 68.90% | 140.404 | 84/2066・81.66% | 11/152・63.16% | 5/28・113.57% | +6.34 [-4.5, +17.4] | -2.49 [-3.0, -2.0] |
+| C_cell80 | 12/1 C系統移植 | 1740/3576 (48.7%) | 83 | 4.77% | 82.10% | 77.02% | 68.94% | 124.051 | 58/1373・85.34% | 20/339・66.38% | 5/28・113.57% | +7.63 [-8.4, +24.9] | -2.96 [-3.6, -2.4] |
+| C_cell100 | 12/1 C系統移植 | 1262/3576 (35.3%) | 65 | 5.15% | 75.73% | 70.48% | 60.95% | 102.866 | 42/900・87.72% | 18/334・40.25% | 5/28・113.57% | +1.26 [-20.8, +22.6] | -3.47 [-4.1, -2.9] |
+| C_cellm80 | 12/1 C系統移植 | 2223/3576
+[kept] r
+[cells[4]]
+</cursor_untrusted_data_redacted>

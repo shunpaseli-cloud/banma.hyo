@@ -1,0 +1,25 @@
+---
+pid: 431257
+cwd: "/workspace/banma_src_dec6_r04"
+command: "sleep 40; cat /workspace/banma_results_20261206_publish/tests_after_final.txt | cut -c1-180"
+title: "Wait and read test results"
+status: succeeded
+started_at: 2026-12-06T11:41:41.739Z
+running_for_ms: 40027    
+---
+rc=0 :: node tests/confidence-date.mjs :: PASS: 19 available dates plus empty date; 62 recommendations, date isolation, confidence order, shared date picker and URL date.
+rc=0 :: node tests/race-results.mjs :: REFERENCE snapshot settlement (not actual purchases or proven pre-race): {"recommended":8,"hit":0,"miss":8,"unavailable":0,"stake":4800,"retu
+rc=0 :: node tests/confidence-results.mjs :: PASS: common current recommendation version, exact metadata/tickets, postrace-only reference, unknown future returns, bytewise legacy a
+rc=0 :: node tests/official-finishes.mjs :: [{"width":320,"baselinePx":13.6,"rankPx":24,"numberPx":20,"namePx":18.4},{"width":375,"baselinePx":13.6,"rankPx":25.1,"numberPx":20,"nam
+rc=1 :: node tests/readable-ui.mjs :: Node.js v24.22.1
+rc=0 :: node tests/shared-snapshot.mjs :: PASS shared snapshot: 168R (36 preserved + 24 Nov15-16 + 24 Nov21-22 + 12 Nov23 + 12 Nov28 + 12 Nov29 + 12 Nov30 + 12 Dec4 + 12 Dec5 + 12 
+rc=0 :: node tests/short-comments.mjs :: }
+rc=0 :: node tests/original-confidence-table.mjs :: {"pass":"exact original source/table; lookup fallback and old corrections parity; original R4 .744; all36 saved/current-input ra
+rc=0 :: node tests/prediction-persistence.mjs :: {"pass":"stable input/result/day content versions; no unused-day churn; minimal immutable records; original timestamps retained; qu
+rc=0 :: node tests/results-no-scroll.mjs :: {"pass":"compact Results3 BOX numbers beside ordered actual3; visible 三連複/三連単 payouts under each race for all result dates; 
+
+---
+exit_code: 0
+elapsed_ms: 40027
+ended_at: 2026-12-06T11:42:21.766Z
+---

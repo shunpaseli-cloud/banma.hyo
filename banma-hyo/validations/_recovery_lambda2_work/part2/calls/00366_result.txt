@@ -1,0 +1,15 @@
+2027-01-01T17:15:35+09:00
+<cursor_untrusted_data_redacted source="TS">
+['elo_0', 'elo_1', 'w_rel', 'horse_win_streak', 'class_up', 'finish'] 128302
+['rid', 'date', 'layer', 'sub', 'n', 'moist_official', 'lag_moist', 'kind', 'ctype', 'cval', 'name']
+{'pure_O': 5894, 'pure_2': 3035, 'mixed_3_4plus': 2933, 'pure_3': 2029}
+128302 ['rid', 'date', 'layer', 'umaban', 'name', 'finish', 'mem', 'lowj', 'raw_y', 'used_y', 'score_o', 's0', 'score']
+True True
+11:F=pd.read_pickle(f'{OUT}/B_feat_v5mb.pkl'); RR=pd.read_pickle(f'{OUT}/B_race_v3mb.pkl').set_index('rid')
+16:y=np.array([1-(f-1)/max(m-1,1) if f==f else np.nan for f,m in zip(F.finish.values,F.field.values)])
+17:is_y=F['sub'].isin(['pure_2','pure_3','mixed_3_4plus']).values; pred=(F.layer=='≤3歳').values
+18:own=F.own.values.astype(float); lag=F.est_moist.values.astype(float)
+22:S2=np.array([s2m.get((r,int(u)),np.nan) for r,u in zip(F.rid,F.umaban)]); S2=np.where(np.isfinite(S2),S2,lag)
+[kept] r
+[cells[46]]
+</cursor_untrusted_data_redacted>

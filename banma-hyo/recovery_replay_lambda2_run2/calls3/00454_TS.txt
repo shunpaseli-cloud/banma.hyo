@@ -1,0 +1,5 @@
+import { writeFile, shell } from "bot/box";
+const e2=e.replace("verdict=(('本命' if","verdict=('本命' if");
+await writeFile({path:N+"/season_near_evaluate.py",contents:e2});
+const r=await shell({command:`cd ${N}; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 season_near_evaluate.py 2>&1 | grep -v Warn | tail -40`,block_until_ms:780000});
+console.log(r.stdout.slice(-8000));

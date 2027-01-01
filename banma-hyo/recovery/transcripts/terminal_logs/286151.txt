@@ -1,0 +1,48 @@
+---
+pid: 529866
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('/workspace/banma_official_pdf_audit_2023_onward/attachment_delivery/package_attachments.py')\np.write_text('''from pathlib import Path\nimport zipfile,lzma,hashlib,shutil,json,collections,datetime\nroot=Path(__file__).resolve().parent.parent\nout=Path(__file__).resolve().parent\nsrc=root/'clean_results_2023_onward.json'\noriginal=root/'banma_official_pdf_audit_compact.zip'\ndef sha(p):\n with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()\nbefore={str(p):sha(p) for p in (src,original)}\nsupport=out/'audit_support.zip'\nwith zipfile.ZipFile(original) as zi,zipfile.ZipFile(support,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as zo:\n for i in zi.infolist():\n  if i.filename!='clean_results_2023_onward.json':zo.writestr(i,zi.read(i.filename))\nwith zipfile.ZipFile(support) as z:\n assert z.testzip() is None\n with zipfile.ZipFile(original) as zi:\n  assert len(z.namelist())==len(zi.namelist())-1\n  for n in z.namelist():assert z.read(n)==zi.read(n)\n print('support ZIP verified',len(z.namelist()),support.stat().st_size,flush=True)\ncompressed=out/'clean_results_2023_onward.json.xz'\nwith src.open('rb') as fi,lzma.open(compressed,'wb',preset=6,check=lzma.CHECK_CRC64) as fo:shutil.copyfileobj(fi,fo,1024*1024)\nwith lzma.open(compressed,'rb') as f:restored_hash=hashlib.file_digest(f,'sha256').hexdigest()\nassert restored_hash==before[str(src)]\nd=json.loads(src.read_text())\nids=[r['canonical_id'] for r in d['races']]\nassert len(ids)==6804 and len(set(ids))==6804\ncounts=collections.Counter(r['date'][:4] for r in d['races'])\nassert all(sha(Path(p))==h for p,h in before.items())\nassert compressed.stat().st_size<25000000 and support.stat().st_size<25000000\nreport={'created_at_JST':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'mode':'lossless_xz_plus_support_zip','race_count':len(ids),'unique_race_count':len(set(ids)),'year_race_counts_including_canceled':dict(sorted(counts.items())),'schema_and_provenance_preserved':True,'decompressed_sha256':restored_hash,'decompressed_bytes':src.stat().st_size,'original_files_unchanged':True,'support_zip_crc_ok':True,'support_file_count':69,'xz_check':'CRC64 plus full decompressed SHA256 equality','files':[{'path':str(p),'bytes':p.stat().st_size,'sha256':sha(p)} for p in (compressed,support)],'restore':'xz -dk clean_results_2023_onward.json.xz; or open/extract with 7-Zip. The restored JSON is byte-identical to the original.'}\n(out/'attachment_manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\\\\n')\n(out/'README.txt').write_text('クリーンJSONは完全な原本と同一です。7-Zip等で clean_results_2023_onward.json.xz を展開してください。Linux/macOS: xz -dk clean_results_2023_onward.json.xz\\\\n監査報告・修正一覧・再現スクリプト等69ファイルは audit_support.zip に収録しています。\\\\n両添付ファイルは各25,000,000バイト未満です。年度分割やバイナリ分割は行っていません。\\\\n')\nprint(json.dumps(report,ensure_ascii=False,indent=2),flush=True)\n''')\nPY\npython3 /workspace/banma_official_pdf_audit_2023_onward/attachment_delivery/package_attachments.py"
+title: "Build lossless sub-25MB attachment files"
+status: succeeded
+started_at: 2026-11-09T00:41:45.858Z
+running_for_ms: 44632    
+---
+support ZIP verified 69 3369715
+{
+  "created_at_JST": "2026-11-09T09:42:28.848844+09:00",
+  "mode": "lossless_xz_plus_support_zip",
+  "race_count": 6804,
+  "unique_race_count": 6804,
+  "year_race_counts_including_canceled": {
+    "2023": 1788,
+    "2024": 1788,
+    "2025": 1692,
+    "2026": 1536
+  },
+  "schema_and_provenance_preserved": true,
+  "decompressed_sha256": "968e5fb818176ba993c431784a7019d4728be43c92ddac86052acd07672de4d7",
+  "decompressed_bytes": 289221059,
+  "original_files_unchanged": true,
+  "support_zip_crc_ok": true,
+  "support_file_count": 69,
+  "xz_check": "CRC64 plus full decompressed SHA256 equality",
+  "files": [
+    {
+      "path": "/workspace/banma_official_pdf_audit_2023_onward/attachment_delivery/clean_results_2023_onward.json.xz",
+      "bytes": 9843328,
+      "sha256": "33c213eb5d45e0d54c4723e094ebf01b83474848bca4edbe73f747f2b4636cce"
+    },
+    {
+      "path": "/workspace/banma_official_pdf_audit_2023_onward/attachment_delivery/audit_support.zip",
+      "bytes": 3369715,
+      "sha256": "d8c2d920a5d0dec315251e22870f607f79048c3015883deb0a2546a7a717c1a1"
+    }
+  ],
+  "restore": "xz -dk clean_results_2023_onward.json.xz; or open/extract with 7-Zip. The restored JSON is byte-identical to the original."
+}
+
+---
+exit_code: 0
+elapsed_ms: 44632
+ended_at: 2026-11-09T00:42:30.490Z
+---

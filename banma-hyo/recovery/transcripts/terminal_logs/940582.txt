@@ -1,0 +1,141 @@
+---
+pid: 190313
+cwd: "/workspace/banma-confidence-dates"
+command: "git add frontend/src frontend/public frontend/tests frontend/docs frontend/package.json frontend/scripts/export_recommendations.mjs frontend/scripts/generate_prediction_snapshot.mjs frontend/scripts/materialize_confidence_results.py && git diff --cached --check && git diff --cached --numstat && git -c user.name='Grok Bot' -c user.email='bot@users.noreply.github.com' commit -m 'Unify all prediction views on one latest-input snapshot store with immutable history' && git push -u origin feat/shared-prediction-snapshot"
+title: "Commit the tested common-latest prediction implementation and authorized prediction JSON/history, excluding models, official data and node_modules"
+status: succeeded
+started_at: 2026-11-07T21:43:07.067Z
+running_for_ms: 1838     
+---
+24	0	frontend/docs/shared-predictions.md
+1	1	frontend/package.json
+13778	3829	frontend/public/confidence-results.json
+3834	0	frontend/public/prediction-history/legacy-20261106T190648/confidence-results.json
+592	0	frontend/public/prediction-history/legacy-20261106T190648/feedback-inputs.json
+21	0	frontend/public/prediction-history/legacy-20261106T190648/manifest.json
+5020	0	frontend/public/prediction-history/legacy-20261106T190648/recommendations.json
+1988	0	frontend/public/prediction-history/legacy-20261106T190648/reconciled-results.json
+2495	0	frontend/public/prediction-history/legacy-20261106T190648/result-source-audit.json
+1	0	frontend/public/prediction-history/legacy-20261106T190648/results.json
+3842	0	frontend/public/prediction-history/legacy-20261106T190648/verified-results.json
+13781	0	frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/confidence-results.json
+592	0	frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/feedback-inputs.json
+21	0	frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/manifest.json
+32005	0	frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/prediction-snapshot.json
+21	0	frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/prediction-version.json
+7362	0	frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/recommendations.json
+1	0	frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/results.json
+3842	0	frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/verified-results.json
+63	0	frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/weather.json
+13782	0	frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/confidence-results.json
+592	0	frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/feedback-inputs.json
+21	0	frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/manifest.json
+32006	0	frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/prediction-snapshot.json
+21	0	frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/prediction-version.json
+7363	0	frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/recommendations.json
+1	0	frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/results.json
+3842	0	frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/verified-results.json
+64	0	frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/weather.json
+13783	0	frontend/public/prediction-history/pred-20261108T064209JST-5e5a68d2cf47/confidence-results.json
+32007	0	frontend/public/prediction-history/pred-20261108T064209JST-5e5a68d2cf47/prediction-snapshot.json
+22	0	frontend/public/prediction-history/pred-20261108T064209JST-5e5a68d2cf47/prediction-version.json
+7364	0	frontend/public/prediction-history/pred-20261108T064209JST-5e5a68d2cf47/recommendations.json
+64	0	frontend/public/prediction-history/pred-20261108T064209JST-5e5a68d2cf47/weather.json
+32007	0	frontend/public/prediction-snapshot.json
+22	0	frontend/public/prediction-version.json
+3261	917	frontend/public/recommendations.json
+4	60	frontend/scripts/export_recommendations.mjs
+95	0	frontend/scripts/generate_prediction_snapshot.mjs
+16	1	frontend/scripts/materialize_confidence_results.py
+5	3	frontend/src/App.jsx
+17	0	frontend/src/calculateSnapshot.js
+8	103	frontend/src/components/ConfidenceRank.jsx
+10	11	frontend/src/components/ConfidenceResults.jsx
+4	0	frontend/src/components/MissingSnapshot.jsx
+19	44	frontend/src/components/RaceCard.jsx
+3	7	frontend/src/components/RaceDetail.jsx
+16	0	frontend/src/components/RaceLearning.jsx
+12	39	frontend/src/components/RaceList.jsx
+8	0	frontend/src/components/RaceListTools.jsx
+7	4	frontend/src/components/RaceResult.jsx
+4	3	frontend/src/components/RecommendationCard.jsx
+29	0	frontend/src/components/SnapshotInfo.jsx
+13778	3829	frontend/src/data/confidence-results.json
+32007	0	frontend/src/data/prediction_snapshot.json
+22	0	frontend/src/data/prediction_version.json
+3261	917	frontend/src/data/recommendations.json
+7	1	frontend/src/moisture.js
+74	0	frontend/src/predictionSnapshot.js
+3	0	frontend/src/predictionVersion.js
+4	33	frontend/src/raceResults.js
+7	3	frontend/src/scraper.js
+23	0	frontend/src/settlement.js
+18	0	frontend/src/snapshotPolicy.js
+4	0	frontend/src/styles/theme.css
+4	4	frontend/tests/confidence-date.mjs
+32	62	frontend/tests/confidence-results.mjs
+2	2	frontend/tests/measure-ui.mjs
+1	1	frontend/tests/readable-ui.mjs
+60	0	frontend/tests/shared-snapshot.mjs
+[feat/shared-prediction-snapshot 668801e] Unify all prediction views on one latest-input snapshot store with immutable history
+ 70 files changed, 285070 insertions(+), 9874 deletions(-)
+ create mode 100644 frontend/docs/shared-predictions.md
+ create mode 100644 frontend/public/prediction-history/legacy-20261106T190648/confidence-results.json
+ create mode 100644 frontend/public/prediction-history/legacy-20261106T190648/feedback-inputs.json
+ create mode 100644 frontend/public/prediction-history/legacy-20261106T190648/manifest.json
+ create mode 100644 frontend/public/prediction-history/legacy-20261106T190648/recommendations.json
+ create mode 100644 frontend/public/prediction-history/legacy-20261106T190648/reconciled-results.json
+ create mode 100644 frontend/public/prediction-history/legacy-20261106T190648/result-source-audit.json
+ create mode 100644 frontend/public/prediction-history/legacy-20261106T190648/results.json
+ create mode 100644 frontend/public/prediction-history/legacy-20261106T190648/verified-results.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/confidence-results.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/feedback-inputs.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/manifest.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/prediction-snapshot.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/prediction-version.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/recommendations.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/results.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/verified-results.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T063010JST-b488130ba974/weather.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/confidence-results.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/feedback-inputs.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/manifest.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/prediction-snapshot.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/prediction-version.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/recommendations.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/results.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/verified-results.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T064040JST-7b54ee8ddc00/weather.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T064209JST-5e5a68d2cf47/confidence-results.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T064209JST-5e5a68d2cf47/prediction-snapshot.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T064209JST-5e5a68d2cf47/prediction-version.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T064209JST-5e5a68d2cf47/recommendations.json
+ create mode 100644 frontend/public/prediction-history/pred-20261108T064209JST-5e5a68d2cf47/weather.json
+ create mode 100644 frontend/public/prediction-snapshot.json
+ create mode 100644 frontend/public/prediction-version.json
+ create mode 100644 frontend/scripts/generate_prediction_snapshot.mjs
+ create mode 100644 frontend/src/calculateSnapshot.js
+ create mode 100644 frontend/src/components/MissingSnapshot.jsx
+ create mode 100644 frontend/src/components/RaceLearning.jsx
+ create mode 100644 frontend/src/components/RaceListTools.jsx
+ create mode 100644 frontend/src/components/SnapshotInfo.jsx
+ create mode 100644 frontend/src/data/prediction_snapshot.json
+ create mode 100644 frontend/src/data/prediction_version.json
+ create mode 100644 frontend/src/predictionSnapshot.js
+ create mode 100644 frontend/src/predictionVersion.js
+ create mode 100644 frontend/src/settlement.js
+ create mode 100644 frontend/src/snapshotPolicy.js
+ create mode 100644 frontend/tests/shared-snapshot.mjs
+remote: 
+remote: Create a pull request for 'feat/shared-prediction-snapshot' on GitHub by visiting:        
+remote:      https://github.com/shunpaseli-cloud/banma.hyo/pull/new/feat/shared-prediction-snapshot        
+remote: 
+To https://github.com/shunpaseli-cloud/banma.hyo.git
+ * [new branch]      feat/shared-prediction-snapshot -> feat/shared-prediction-snapshot
+branch 'feat/shared-prediction-snapshot' set up to track 'origin/feat/shared-prediction-snapshot'.
+
+---
+exit_code: 0
+elapsed_ms: 1838
+ended_at: 2026-11-07T21:43:08.905Z
+---

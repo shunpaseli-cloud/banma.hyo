@@ -1,0 +1,65 @@
+import { shell, writeFile } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const N="/home/workdir/banma-hyo/validations/recency_weighted_20270101";
+const [u,s]=await Promise.all([checkSubscriptionUsage({} as any), shell({command:`cd /home/workdir/banma-hyo && sha256sum -c ${N}/protected_before.sha256 --quiet && echo CHECK_OK; ls ${N} | grep boot_o3o4; head -2 ${N}/season_near_v3_race_level.csv; date`})]);
+console.log(JSON.stringify(u).match(/[\d.]+% used/)?.[0], s.stdout);
+const pre={
+ saved:"1月1日（日本時間）、評価前",
+ theme:"season_near の O3・O4 と v4e相当（参考: H_prev_all3）の差が偶然の範囲かを、開催日単位のブートストラップで確かめる",
+ input:"season_near_v3_race_level.csv（読むだけ、再学習なし）",
+ comparisons:{main:["O3 − v4e相当","O4 − v4e相当"],reference:["O3 − H_prev_all3","O4 − H_prev_all3（両方にあるレースのみ、2023年1月2日以降）"]},
+ pairing:"同じレース（rid）どうしの対応のある差。比べる2版の両方にあるレースだけ使う",
+ metrics:{hits_diff:"的中数の差（合計）",roi_diff:"回収率の差 = (払戻合計の差)/(レース数×600)×100（ポイント）"},
+ periods:{選択:"2021〜2023年",確認:"2024〜2026年",冬_選択:"2021〜2023年の12・1・2月",冬_確認:"2024〜2026年の12・1・2月",冬_合計:"2021〜2026年の12・1・2月"},
+ slices:{with_ci:["全体","≥4歳平場"],point_and_ci_reference:["≤3歳","重賞","水分帯 乾<1.8","水分帯 雨1.8-2.9","水分帯 重≥3.0"]},
+ bootstrap:{unit:"開催日（date）。その期間・層に含まれる開催日を復元抽出し、選ばれた日の全レースを入れる",B:10000,seed:20270101,rng:"numpy.random.default_rng(20270101)、各比較・期間・層で同じ抽出行列を共有（期間ごとに1つ）",interval:"95% パーセンタイル法（2.5%・97.5%）",p_le0:"差 ≤ 0 となった再抽出の割合"},
+ interpretation:"95%区間が0を含めば『偶然の範囲』。差≤0の割合が5%未満なら『偶然では説明しにくい』。判定は区間と割合の記述のみで、採用・本命の判定はしない（本命の条件は前回のまま）",
+ shadow_log:"2027年の shadow log には何も書かない（ユーザーの判断待ち）",
+ no_score_file:true};
+await writeFile({path:N+"/preregistered_boot_o3o4.json",contents:JSON.stringify(pre,null,1)});
+const py=`#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""boot_o3o4: O3・O4 と v4e相当（参考 H_prev_all3）の差の開催日単位ブートストラップ（preregistered_boot_o3o4.json）。
+入力 season_near_v3_race_level.csv（読むだけ）。出力 boot_o3o4_results.csv（新規名）"""
+import numpy as np, pandas as pd
+N='${N}'
+L=pd.read_csv(f'{N}/season_near_v3_race_level.csv'); L['date']=L.date.astype(str); L['year']=L.date.str[:4]; L['mon']=L.date.str[5:7]
+L['winter']=L.mon.isin(['12','01','02'])
+V={'v4e':'v4e相当','O3':'O3 冬だけ前年冬を保つ','O4':'O4 冬は前年冬保持・他は半減期1年','H':'H_prev_all3'}
+P={k:L[L.version==v].set_index('rid') for k,v in V.items()}
+PER={'選択 2021〜2023年':lambda x:(x.year>='2021')&(x.year<='2023'),'確認 2024〜2026年':lambda x:(x.year>='2024')&(x.year<='2026'),
+     '冬・選択':lambda x:(x.year<='2023')&x.winter,'冬・確認':lambda x:(x.year>='2024')&x.winter,'冬・合計':lambda x:x.winter}
+SL={'全体':lambda x:np.ones(len(x),bool),'≥4歳平場':lambda x:x.layer=='≥4歳平場','≤3歳':lambda x:x.layer=='≤3歳','重賞':lambda x:x.layer=='重賞',
+    '水分帯 乾<1.8':lambda x:x.band=='乾<1.8','水分帯 雨1.8-2.9':lambda x:x.band=='雨1.8-2.9','水分帯 重≥3.0':lambda x:x.band=='重≥3.0'}
+CMP=[('O3','v4e'),('O4','v4e'),('O3','H'),('O4','H')]
+B=10000; out=[]
+for pn,pf in PER.items():
+    rng=np.random.default_rng(20270101)
+    base=P['v4e']; bm=pf(base); days=np.array(sorted(base[bm].date.unique())); D=len(days); di={d:i for i,d in enumerate(days)}
+    idx=rng.integers(0,D,size=(B,D)); W=np.zeros((B,D),np.float32)
+    for b in range(B): W[b]=np.bincount(idx[b],minlength=D)
+    for a,bb in CMP:
+        A=P[a]; Bb=P[bb]; common=A.index.intersection(Bb.index)
+        x=Bb.loc[common].copy(); x['hA']=A.loc[common,'hit'].values; x['pA']=A.loc[common,'pay'].values
+        x=x[pf(x)]
+        for sn,sf in SL.items():
+            y=x[sf(x)]
+            if len(y)==0: continue
+            dd=y.date.map(di)
+            if dd.isna().any(): y=y[dd.notna()]; dd=dd[dd.notna()]
+            dd=dd.astype(int).values
+            dh=np.bincount(dd,weights=(y.hA-y.hit).values,minlength=D); dp=np.bincount(dd,weights=(y.pA-y.pay).values,minlength=D); nr=np.bincount(dd,minlength=D).astype(float)
+            Hs=W@dh; Ps=W@dp; Ns=W@nr; R=np.where(Ns>0,Ps/(Ns*600)*100,np.nan)
+            h0=float(dh.sum()); r0=float(dp.sum()/(nr.sum()*600)*100)
+            out.append(dict(comparison=f'{V[a]} − {V[bb]}',period=pn,slice=sn,races=int(nr.sum()),days=int((nr>0).sum()),
+                hits_A=int(y.hA.sum()),hits_B=int(y.hit.sum()),roi_A=round(y.pA.sum()/(len(y)*6),2),roi_B=round(y.pay.sum()/(len(y)*6),2),
+                d_hits=h0,d_hits_lo=float(np.percentile(Hs,2.5)),d_hits_hi=float(np.percentile(Hs,97.5)),p_hits_le0=round(float((Hs<=0).mean()),4),
+                d_roi=round(r0,2),d_roi_lo=round(float(np.nanpercentile(R,2.5)),2),d_roi_hi=round(float(np.nanpercentile(R,97.5)),2),p_roi_le0=round(float((R<=0).mean()),4),
+                changed_races=int(((y.hA!=y.hit)|(y.pA!=y.pay)).sum())))
+R=pd.DataFrame(out); R.to_csv(f'{N}/boot_o3o4_results.csv',index=False,encoding='utf-8-sig')
+pd.set_option('display.width',250); pd.set_option('display.max_rows',400)
+print(R[R.slice.isin(['全体','≥4歳平場'])][['comparison','period','slice','races','hits_A','hits_B','d_hits','d_hits_lo','d_hits_hi','p_hits_le0','roi_A','roi_B','d_roi','d_roi_lo','d_roi_hi','p_roi_le0']].to_string())
+`;
+await writeFile({path:N+"/boot_o3o4_run.py",contents:py});
+const r=await shell({command:`cd ${N}; ls -la --time-style=+%H:%M:%S preregistered_boot_o3o4.json; sha256sum preregistered_boot_o3o4.json; PYTHONDONTWRITEBYTECODE=1 python3 boot_o3o4_run.py 2>&1 | tail -50`,block_until_ms:600000});
+console.log(r.stdout.slice(-9000), r.stderr.slice(-500));

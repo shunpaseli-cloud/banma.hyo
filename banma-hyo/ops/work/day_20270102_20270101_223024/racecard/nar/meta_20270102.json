@@ -1,0 +1,192 @@
+{
+ "date": "2027-01-02",
+ "created_at": "2027-01-01T22:31:23+09:00",
+ "races_csv": "/workspace/banma-hyo/ops/work/day_20270102_20270101_223024/racecard/nar/races_20270102.csv",
+ "entries_csv": "/workspace/banma-hyo/ops/work/day_20270102_20270101_223024/racecard/nar/entries_20270102.csv",
+ "n_races": 12,
+ "n_horses": 115,
+ "horses_per_race": {
+  "1": 10,
+  "2": 10,
+  "3": 10,
+  "4": 10,
+  "5": 10,
+  "6": 10,
+  "7": 10,
+  "8": 7,
+  "9": 10,
+  "10": 9,
+  "11": 10,
+  "12": 9
+ },
+ "race_names": {
+  "1": "第５回 コラソンカップＣ１－５",
+  "2": "我らの哲郎プリティカップ３歳Ｄ－５",
+  "3": "稀代の男前中島知行生誕記念３歳Ｃ－３",
+  "4": "ＳＥＶＥＮＫＩＴＣＨＥＮ杯３歳Ｃ－１",
+  "5": "ボブ×花わらびコラボ記念！Ｃ１－２",
+  "6": "今年も木下智史お年玉大作戦３歳Ｂ－１",
+  "7": "オッズパーク杯Ｂ４－６",
+  "8": "第４９回 帯広記念４歳以上オープン別定",
+  "9": "Ｂ４－１",
+  "10": "ばんえい競馬振興・中野賞Ｂ３－５",
+  "11": "初夢特別Ｂ１－１",
+  "12": "ばんえい記念まであと７８日Ｂ３－３"
+ },
+ "layers": {
+  "20270102-R01": "O_normal",
+  "20270102-R02": "Y",
+  "20270102-R03": "Y",
+  "20270102-R04": "Y",
+  "20270102-R05": "O_normal",
+  "20270102-R06": "Y",
+  "20270102-R07": "O_normal",
+  "20270102-R08": "O_graded",
+  "20270102-R09": "O_normal",
+  "20270102-R10": "O_normal",
+  "20270102-R11": "O_normal",
+  "20270102-R12": "O_graded"
+ },
+ "change_info": [],
+ "filled_columns": [
+  "rid",
+  "date",
+  "layer",
+  "field",
+  "race_no"
+ ],
+ "blank_columns": {
+  "own_harness_OWN": "当該レースの公式実測水分。発走前の出馬表には無く、レース後に確定するため空欄",
+  "lag": "同じ日の直前レースの公式水分（1Rは前開催日の最終値）。レース後に確定するため空欄",
+  "top3": "確定着順（レース後）のため空欄",
+  "pays": "三連単払戻（レース後）のため空欄",
+  "ri": "kit 内の通し番号（2023-01-02 からの連番）。出走表からは決まらないため空欄",
+  "band_official": "公式実測水分による帯。レース後に確定するため空欄",
+  "period": "kit の検証区分（sel=2023-24 / con=2025-01-01〜2026-11-07）。新しい日付には当てはまらないため空欄",
+  "prod_box": "本番予想BOX。出走表には無いため空欄",
+  "prod_hit": "本番BOXの的中（レース後）のため空欄",
+  "prod_pay": "本番BOXの払戻（レース後）のため空欄",
+  "fc_prevday_P0_mm": "前日発行の当日雨量予報（気象データ）。出走表には無いため空欄",
+  "fc_prevday_P1_mm": "前日発行の翌日雨量予報（気象データ）。出走表には無いため空欄",
+  "prev_meeting_last_moisture": "前開催日の最終レースの公式水分。出走表には無いため空欄",
+  "fc_pit_flag": "予報が point-in-time かどうかの印。出走表には無いため空欄",
+  "official_moisture_pct": "公式実測水分。レース後に確定するため空欄",
+  "official_moisture_source": "公式実測水分の出典。値が無いため空欄",
+  "lag_moisture_pct": "lag と同じ水分。空欄",
+  "pred_prevday_moisture": "前日情報による水分予測値。出走表には無いため空欄",
+  "band_prev": "前日情報による水分帯。水分予測が無いため空欄",
+  "band_off": "公式実測水分による帯。レース後に確定するため空欄",
+  "prev_meeting_last_L": "前開催日の最終レースの公式水分。出走表には無いため空欄"
+ },
+ "not_collected": "オッズ・人気・馬体重（出馬表の odds_weight セル）は読み取らず保存していない。取得HTMLも保存していない。",
+ "layer_rule": "本番と同じ: レース名が BG1/2/3 を含むか grade_races.json の name_keywords を含めば O_graded、それ以外は出走馬の最小齢<=3 なら Y、残りは O_normal",
+ "field_rule": "出馬表に載っている馬の数（競走除外などの変更情報があっても、載っていれば数える）",
+ "schedule": {
+  "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2027%2f01%2f02&k_babaCode=3",
+  "retrieved_at": "2027-01-01T22:30:32+09:00",
+  "sha256": "42f71b0c0d51463c3d760fa70a0989cf983c0504b8b7ed381b750c36c462594e",
+  "page_date_venue_ok": true,
+  "race_nos": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "post_times": {
+   "1": "12:45",
+   "2": "13:20",
+   "3": "13:55",
+   "4": "14:35",
+   "5": "15:10",
+   "6": "15:45",
+   "7": "16:20",
+   "8": "16:55",
+   "9": "17:35",
+   "10": "18:05",
+   "11": "18:35",
+   "12": "19:05"
+  }
+ },
+ "sources": [
+  {
+   "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2027%2f01%2f02&k_raceNo=1&k_babaCode=3",
+   "retrieved_at": "2027-01-01T22:30:34+09:00",
+   "sha256": "9e1e33a3fcf45c36b0ab0b47534f4ca5a8a400a1a9e88b0be9c8cabacb6493cd",
+   "bytes": 201998
+  },
+  {
+   "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2027%2f01%2f02&k_raceNo=2&k_babaCode=3",
+   "retrieved_at": "2027-01-01T22:30:39+09:00",
+   "sha256": "722520a933c9633ce242c9b8161d881888699deb10c9684645af31489c39036b",
+   "bytes": 202006
+  },
+  {
+   "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2027%2f01%2f02&k_raceNo=3&k_babaCode=3",
+   "retrieved_at": "2027-01-01T22:30:43+09:00",
+   "sha256": "c01a0057bbd7b7263eb9215b61ddf59cd0665dd7c6f404d0b07336d38145ccdd",
+   "bytes": 202106
+  },
+  {
+   "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2027%2f01%2f02&k_raceNo=4&k_babaCode=3",
+   "retrieved_at": "2027-01-01T22:30:47+09:00",
+   "sha256": "c40ad793269c2fdf2ff9d0682c44308ec7e511dbdfb30683cbfc95d12fba573f",
+   "bytes": 201997
+  },
+  {
+   "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2027%2f01%2f02&k_raceNo=5&k_babaCode=3",
+   "retrieved_at": "2027-01-01T22:30:51+09:00",
+   "sha256": "178b1bdf05c34cf36a6e179a976f16ff0766037bddcca055d9458a0bd9407ef4",
+   "bytes": 201864
+  },
+  {
+   "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2027%2f01%2f02&k_raceNo=6&k_babaCode=3",
+   "retrieved_at": "2027-01-01T22:30:55+09:00",
+   "sha256": "dd4104d8267f844ae0757c8aa77398437872b6976e2f118a6ea20d1ae4803691",
+   "bytes": 201837
+  },
+  {
+   "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2027%2f01%2f02&k_raceNo=7&k_babaCode=3",
+   "retrieved_at": "2027-01-01T22:31:00+09:00",
+   "sha256": "3cfe6de4fd5004c6622bc8cd974b7e76efb013563aae76fc69ddda4fb29fc4de",
+   "bytes": 202034
+  },
+  {
+   "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2027%2f01%2f02&k_raceNo=8&k_babaCode=3",
+   "retrieved_at": "2027-01-01T22:31:05+09:00",
+   "sha256": "dd4f2e678c16074a7697bdc3db35df7e99113069ebe57f2acbdb0166109b2e8d",
+   "bytes": 148092
+  },
+  {
+   "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2027%2f01%2f02&k_raceNo=9&k_babaCode=3",
+   "retrieved_at": "2027-01-01T22:31:09+09:00",
+   "sha256": "a15e5428a65f19c9619171ecbef55bcb1cfad9f091b2ddee44a1532f9f9f3cd7",
+   "bytes": 202144
+  },
+  {
+   "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2027%2f01%2f02&k_raceNo=10&k_babaCode=3",
+   "retrieved_at": "2027-01-01T22:31:14+09:00",
+   "sha256": "11a3245228f5e40c491d99cbe75e5fc77c5b893f7ad673a72044ec4ad34f4284",
+   "bytes": 184144
+  },
+  {
+   "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2027%2f01%2f02&k_raceNo=11&k_babaCode=3",
+   "retrieved_at": "2027-01-01T22:31:17+09:00",
+   "sha256": "8f0c83a07b7007eef7cc6b7d41f0d15712220d4700fcdece55337f33e1cea1b5",
+   "bytes": 201700
+  },
+  {
+   "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2027%2f01%2f02&k_raceNo=12&k_babaCode=3",
+   "retrieved_at": "2027-01-01T22:31:21+09:00",
+   "sha256": "28d74fa28d6ea6a009afe38615118241d6415cfe68a88986d3e1c6385495ac16",
+   "bytes": 184215
+  }
+ ]
+}

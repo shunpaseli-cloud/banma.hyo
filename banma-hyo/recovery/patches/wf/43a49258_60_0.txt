@@ -1,0 +1,18 @@
+#!/bin/bash
+cd /home/workdir/banma-hyo
+B=shadow_records/_dryrun/graded_p4_20270101
+test ! -e $B || { echo exists; exit 1; }
+mkdir -p $B/real/prod $B/missing/prod $B/dummy/prod $B/dummy_altcols/prod
+for c in real missing dummy dummy_altcols; do cp -rp shadow_records/_dryrun/live_test_20270101/prod/20270102 $B/$c/prod/; done
+mkdir -p /tmp/graded_p4_dummy
+printf '\xef\xbb\xbfrace_id,race_no,umaban1,umaban2,umaban3,layer\n20270102-R08,8,3,4,7,重賞\n20270102-R12,12,2,3,8,≥4歳平場\n20270102-R01,1,1,2,3,≥4歳平場\n' > /tmp/graded_p4_dummy/box_p4_graded.csv
+printf 'レース番号,BOX,層\n8,3-4-5,重賞\n' > /tmp/graded_p4_dummy/box_p4_graded_altcols.csv
+cat /tmp/graded_p4_dummy/*.csv
+echo "== real"; PYTHONDONTWRITEBYTECODE=1 python3 ops/prod/graded_p4_apply.py --date 2027-01-02 --mode dryrun --prod-dir $B/real/prod/20270102
+echo "== rerun"; PYTHONDONTWRITEBYTECODE=1 python3 ops/prod/graded_p4_apply.py --date 2027-01-02 --mode dryrun --prod-dir $B/real/prod/20270102
+echo "== missing"; BANMA_P4_GRADED_FILE=/tmp/graded_p4_dummy/nonexistent.csv PYTHONDONTWRITEBYTECODE=1 python3 ops/prod/graded_p4_apply.py --date 2027-01-02 --mode dryrun --prod-dir $B/missing/prod/20270102
+echo "== dummy"; BANMA_P4_GRADED_FILE=/tmp/graded_p4_dummy/box_p4_graded.csv PYTHONDONTWRITEBYTECODE=1 python3 ops/prod/graded_p4_apply.py --date 2027-01-02 --mode dryrun --prod-dir $B/dummy/prod/20270102
+echo "== altcols"; BANMA_P4_GRADED_FILE=/tmp/graded_p4_dummy/box_p4_graded_altcols.csv PYTHONDONTWRITEBYTECODE=1 python3 ops/prod/graded_p4_apply.py --date 2027-01-02 --mode dryrun --prod-dir $B/dummy_altcols/prod/20270102
+for c in real missing dummy dummy_altcols; do echo "== $c"; cut -d, -f2,6,7,8,9,10,11,12,14 $B/$c/prod/20270102/graded_p4_boxes.csv; cmp $B/$c/prod/20270102/races.csv shadow_records/_dryrun/live_test_20270101/prod/20270102/races.csv && echo races_unchanged; done
+echo "== skiplog"; cat ops/runs/graded_p4/*.jsonl
+ls /home/workdir/banma-v2-rebuild/share_for_lambda/daily_20270102

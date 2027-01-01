@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const [r,u]=await Promise.all([shell({command:`find /workspace/banma-hyo/recovery -type f 2>/dev/null | head -80; find /workspace/banma-hyo/recovery -type f 2>/dev/null | grep -iE "h_prev_all3|_wf_|prev_jkhist|h_static|retrain_prevweight|horse_level" | head`}), checkSubscriptionUsage({} as any).then(String)]);
+console.log(r.stdout||"(empty)", u.slice(0,80));

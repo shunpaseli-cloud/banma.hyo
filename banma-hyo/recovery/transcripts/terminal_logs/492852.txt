@@ -1,0 +1,15 @@
+---
+pid: 1090621
+cwd: "/home/workdir/banma-hyo/validations/sel_pick_deploy_20261217"
+command: "cd /home/workdir/banma-hyo/validations/sel_pick_deploy_20261217 && cat > /tmp/cmpbundles.py <<'PY'\nimport re,difflib\npairs=[('ghp/assets/index-MC2ScSqL.js','repo/frontend/dist/assets/index-Bse5w4Bh.js'),\n('ghp/assets/raceResults-ByXxp0kI.js','repo/frontend/dist/assets/raceResults-CRzS0hNq.js'),\n('ghp/assets/RecommendationCard-D-lZA4Hg.js','repo/frontend/dist/assets/RecommendationCard-P9_nK-yS.js'),\n('ghp/assets/feedback-Ca59Frao.js','repo/frontend/dist/assets/feedback-B-q99dsK.js')]\nnorm=lambda s: re.sub(r'-[-\\w]{8}\\.(js|css)', r'.\\1', s)\nfor a,b in pairs:\n    x=norm(open(a).read()); y=norm(open(b).read())\n    print(a,b,len(x),len(y),x==y)\n    if x!=y:\n        sm=difflib.SequenceMatcher(None,x,y,autojunk=False)\n        n=0\n        for tag,i1,i2,j1,j2 in sm.get_opcodes():\n            if tag!='equal':\n                n+=1\n                if n<=12: print('  ',tag, repr(x[max(0,i1-40):i2+40][:260]), '=>', repr(y[max(0,j1-40):j2+40][:260]))\n        print('  hunks',n)\nPY\npython3 /tmp/cmpbundles.py"
+status: failed   
+started_at: 2026-12-20T11:15:09.874Z
+running_for_ms: 607580   
+---
+Terminated
+
+---
+exit_code: 143
+elapsed_ms: 607580
+ended_at: 2026-12-20T11:25:17.454Z
+---

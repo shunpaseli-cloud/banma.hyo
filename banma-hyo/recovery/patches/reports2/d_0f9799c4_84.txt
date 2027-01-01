@@ -1,0 +1,109 @@
+<cursor_untrusted_data_redacted source="TS">
+# consensus_box_20270101
+
+基準 H_prev_all3 と再建 P4_layer_rule の合議BOX（R1〜R4）の検証。結論は本命なし。詳細は report.md。
+
+- preregistered_rules.json / .sha256 / .time：評価前に固定したルール
+- evaluate.py：評価スクリプト（入力は読み取り専用）
+- race_level_consensus.csv：レース別のBOXと結果
+- summary_overall_layers.csv、breakdown_year_half_moisture.csv、agreement_overlap_breakdown.csv、bootstrap_meeting_day.csv、judgement.csv、top3_contribution.csv、reference_2023H2.csv
+
+## 影の記録
+shadow_rule.py は作っていない（本命・有望ルールなし）。
+再建の毎日の share_for_lambda/daily_<日付>/horse_scores.csv は、1月2日分で確かめたところ NP_blend のスコア（forward_pred_graded_cand_20270102.csv の NP_blend 列と完全一致）。P4_basebag+P3rank ではない。過去の P4_layer_rule とは2024〜2026年で上位3頭が96.0%一致。
+group,model,races,hits,roi,roi_ex_top3,zero,d_hits,d_roi,changed_vs_base
+全体,基準,5191,362,96.59,85.3,532,0,0.0,0
+全体,P4,5191,393,92.66,82.68,388,31,-3.93,4114
+全体,R1,5191,398,95.72,85.94,430,36,-0.87,2232
+全体,R2,5191,395,95.23,85.44,430,33,-1.36,2225
+全体,R3,5191,379,83.45,76.42,421,17,-13.14,2936
+全体,R4,5191,362,96.59,85.3,532,0,0.0,0
+≤3歳,基準,2928,163,112.76,92.75,349,0,0.0,0
+≤3歳,P4,2928,188,90.25,75.38,254,25,-22.51,2512
+≤3歳,R1,2928,191,108.05,90.71,277,28,-4.71,1456
+≤3歳,R2,2928,190,107.79,90.45,278,27,-4.97,1453
+≤3歳,R3,2928,182,83.04,73.63,284,19,-29.72,1829
+≤3歳,R4,2928,163,112.76,92.75,349,0,0.0,0
+≥4歳平場,基準,2184,192,77.44,70.12,180,0,0.0,0
+≥4歳平場,P4,2184,195,95.65,82.59,132,3,18.21,1539
+≥4歳平場,R1,2184,196,80.34,71.99,151,4,2.9,752
+≥4歳平場,R2,2184,195,79.91,71.57,150,3,2.47,748
+≥4歳平場,R3,2184,190,84.61,71.06,134,-2,7.17,1069
+≥4歳平場,R4,2184,192,77.44,70.12,180,0,0.0,0
+重賞,基準,79,7,27.0,7.96,3,0,0.0,0
+重賞,P4,79,10,99.37,32.63,2,3,72.37,63
+重賞,R1,79,11,63.9,30.42,2,4,36.9,24
+重賞,R2,79,10,53.06,22.57,2,3,26.06,24
+重賞,R3,79,7,66.54,13.4,3,0,39.54,38
+重賞,R4,79,7,27.0,7.96,3,0,0.0,0
+--- morning ---
+validations/leak_check_20270101/report.md:18:| (b) 朝の v2 予測 S1（無い日は (a)） | 349 | 86.76% | 538 | −13的中・−9.83pt |
+validations/leak_check_20270101/report.md:60:| (b) | 全体 | 5,191 | 349 | 86.76% | 538 | −13 | −9.83pt | 451 |
+validations/moisture_backfill_2019_2022_lambda2/report_elo_mix_histlen.md:126:| L19＋履歴長 | 133 / 5.72% / 86.76 / 70.21 / 202 | 136 / 6.38% / 84.36 / 71.07 / 179 | 59 / 7.16% / 88.30 / 70.38 / 71 |
+validations/moisture_backfill_2019_2022_lambda2/s11_report_tables.md:79:| L19＋履歴長 | 133 / 5.72% / 86.76 / 70.21 / 202 | 136 / 6.38% / 84.36 / 71.07 / 179 | 59 / 7.16% / 88.30 / 70.38 / 71 |
+validations/h_daily_consensus_prod_20270101/report.md:32:| H (b) 朝のS1（無い日は前開催日最終） | 349・86.76%（−13・−9.83pt） | 150・95.33%（−13・−17.43pt） | 変化なし | 変化なし |
+validations/h_daily_consensus_prod_20270101/report.md:35:≤3歳でBOXが変わるのは451R（(b)）。**基準の 362的中・96.59% は、発走前に手に入らない水分の分だけ上振れしていた。** 朝の値に揃えると、基準だけで 349的中・86.76%。「基準＋雨帯合議 378的中・104.42%」もこの上振れを含むので、朝の値に揃えた基準の上で合議を計算し直すまで、本番化の根拠にはできない。
+--- recent validations ---
+validations/h_pipeline_extend_20270101/dump_features_ext.mjs
+validations/h_pipeline_extend_20270101/horse_rows_ext.json
+validations/h_pipeline_extend_20270101/fetch_official.py
+validations/h_pipeline_extend_20270101/canonical_races_ext.json
+validations/h_pipeline_extend_20270101/build_canonical.py
+validations/h_pipeline_extend_20270101/started.time
+validations/h_pipeline_extend_20270101/build_arrays_ext.py
+validations/h_pipeline_extend_20270101/protected_before.sha256
+validations/h_pipeline_extend_20270101/horse_index_ext.csv
+validations/h_pipeline_extend_20270101/horse_arrays_ext.npz
+validations/confidence_ev_redesign_20270101/band_quartile_by_year_layer.csv
+validations/confidence_ev_redesign_20270101/continuation_stdout.txt
+validations/confidence_ev_redesign_20270101/discrimination_metrics.csv
+validations/confidence_ev_redesign_20270101/payout_calibration_quartiles.csv
+validations/confidence_ev_redesign_20270101/calibration_bins.csv
+validations/confidence_ev_redesign_20270101/design_memo.md
+validations/confidence_ev_redesign_20270101/selection_expanding_predictions_2022_2023.csv
+validations/confidence_ev_redesign_20270101/evaluate_part.py
+validations/confidence_ev_redesign_20270101/run_continuation.py
+validations/confidence_ev_redesign_20270101/continuation.log
+validations/confidence_ev_redesign_20270101/calibrators_fitted_on_selection.json
+validations/confidence_ev_redesign_20270101/band_quartile_by_moisture.csv
+validations/confidence_ev_redesign_20270101/summary.json
+validations/confidence_ev_redesign_20270101/report_corrections.md
+validations/confidence_ev_redesign_20270101/run_evaluate.py
+validations/confidence_ev_redesign_20270101/payout_model_forward.csv
+validations/confidence_ev_redesign_20270101/band_quartile_within_layer.csv
+validations/confidence_ev_redesign_20270101/race_predictions_ev_forward.csv
+validations/confidence_ev_redesign_20270101/layer_field_separation.csv
+validations/confidence_ev_redesign_20270101/bootstrap_band_roi.csv
+validations/confidence_ev_redesign_20270101/preregistered.json
+validations/confidence_ev_redesign_20270101/ordering_check.csv
+validations/confidence_ev_redesign_20270101/band_quartile_overall.csv
+validations/confidence_ev_redesign_20270101/run_note_first_eval_stop.md
+validations/confidence_ev_redesign_20270101/continuation_stderr.txt
+validations/confidence_ev_redesign_20270101/protected_after.txt
+validations/confidence_ev_redesign_20270101/selection_train_info.csv
+validations/confidence_ev_redesign_20270101/preregistered_addendum.json
+validations/confidence_ev_redesign_20270101/select.log
+validations/confidence_ev_redesign_20270101/band_quartile_by_year.csv
+validations/confidence_ev_redesign_20270101/bootstrap_meeting_day.csv
+validations/confidence_ev_redesign_20270101/selection_calibration_crossfit.csv
+validations/confidence_ev_redesign_20270101/report.md
+validations/confidence_ev_redesign_20270101/selection_payout_models.csv
+validations/age4flat_specific_features_20270101/select_2023.py
+validations/age4flat_specific_features_20270101/_peek3.py
+validations/age4flat_specific_features_20270101/select_2023_addendum.log
+validations/age4flat_specific_features_20270101/_inspect.py
+validations/age4flat_specific_features_20270101/_features_age4flat.pkl
+validations/age4flat_specific_features_20270101/protected_after_all_copies.sha256
+validations/age4flat_specific_features_20270101/evaluate_once.log
+validations/age4flat_specific_features_20270101/select_2023.log
+validations/age4flat_specific_features_20270101/protected_before_all_copies.sha256
+validations/age4flat_specific_features_20270101/preregistered_addendum_L2.sha256
+validations/age4flat_specific_features_20270101/make_tables.py
+validations/age4flat_specific_features_20270101/roi_improvement_list.csv
+validations/age4flat_specific_features_20270101/_table_H2M_ALL_minus.md
+validations/age4flat_specific_features_20270101/_peek2.py
+validations/age4flat_specific_features_20270101/evaluate_once.py
+validations/age4flat_specific_features_20270101/_inspect3.py
+[kept] s
+[cells[4]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,37 @@
+---
+pid: 266562
+cwd: "/home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/repo/frontend"
+command: "cd /home/workdir/banma-hyo/validations/pipeline_fix_weight_jockey_20261228/repo/frontend && python3 scripts/fetch_day_weights.py --date 2026-12-28 --race-nos 1 --races ../../../pred_20261228_draft/races_20261228_input.json --out ../../weight_tests/races_20261228_R01_dayweights.json --report ../../weight_tests/fetch_20261228_R01_report.json | python3 -c \"import json,sys; d=json.load(sys.stdin); print({k:d[k] for k in ['fetched_horses','published','unpublished','write']})\"; python3 - <<'EOF'\nimport json\nd=json.load(open('../../weight_tests/races_20261228_dayweights.json'))\nprint('28 entries', sum(len(r['entries']) for r in d), 'nonnull bw', sum(1 for r in d for e in r['entries'] if e.get('body_weight') is not None), set(e.get('body_weight_source') for r in d for e in r['entries']))\nEOF\ncd ../.. && mkdir -p day_weights && cd repo/frontend && python3 - <<'EOF'\nimport json, subprocess, sys\ncards=json.load(open('src/data/races_from_pdf.json'))\ndates=sorted({r['race_date'] for r in cards})\nprint(dates)\nallw={}\nfor d in dates:\n    out=f'../../day_weights/weights_{d.replace(\"-\",\"\")}.json'\n    p=subprocess.run([sys.executable,'scripts/fetch_day_weights.py','--date',d,'--weights-out',out,'--verify-results','--save-html','../../nar_html/cards'],capture_output=True,text=True)\n    s=json.loads(p.stdout)\n    v=s.get('verify_vs_racemarktable',{})\n    print(d, 'fetched', s['fetched_horses'], 'published', s['published'], 'errors', s['errors'], 'verify', v.get('exact'), '/', v.get('compared'), 'missing', v.get('result_missing'), 'mism', len(v.get('mismatch',[])))\nEOF"
+title: "Test Dec 28 1R and fetch weights for card period"
+status: succeeded
+started_at: 2026-12-27T19:26:28.551Z
+running_for_ms: 842113   
+---
+{'fetched_horses': 9, 'published': 0, 'unpublished': 9, 'write': {'entries': 117, 'written_day_weight': 0, 'set_null_unpublished': 117, 'not_found_on_page': 108, 'name_mismatch': [], 'cleared_preexisting_value': 0}}
+28 entries 117 nonnull bw 0 {'unpublished'}
+['2026-11-06', '2026-11-07', '2026-11-08', '2026-11-15', '2026-11-16', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-13', '2026-12-14', '2026-12-19', '2026-12-20', '2026-12-21']
+2026-11-06 fetched 118 published 118 errors {} verify 118 / 118 missing 0 mism 0
+2026-11-07 fetched 116 published 116 errors {} verify 116 / 116 missing 0 mism 0
+2026-11-08 fetched 117 published 117 errors {} verify 117 / 117 missing 0 mism 0
+2026-11-15 fetched 117 published 117 errors {} verify 117 / 117 missing 0 mism 0
+2026-11-16 fetched 112 published 112 errors {} verify 112 / 112 missing 0 mism 0
+2026-11-21 fetched 115 published 114 errors {} verify 114 / 114 missing 0 mism 0
+2026-11-22 fetched 115 published 115 errors {} verify 115 / 115 missing 0 mism 0
+2026-11-23 fetched 116 published 115 errors {} verify 115 / 115 missing 0 mism 0
+2026-11-28 fetched 114 published 114 errors {} verify 114 / 114 missing 0 mism 0
+2026-11-29 fetched 115 published 115 errors {} verify 115 / 115 missing 0 mism 0
+2026-11-30 fetched 112 published 110 errors {} verify 110 / 110 missing 0 mism 0
+2026-12-04 fetched 118 published 117 errors {} verify 117 / 117 missing 0 mism 0
+2026-12-05 fetched 117 published 116 errors {} verify 116 / 116 missing 0 mism 0
+2026-12-06 fetched 115 published 114 errors {} verify 114 / 114 missing 0 mism 0
+2026-12-13 fetched 117 published 116 errors {} verify 116 / 116 missing 0 mism 0
+2026-12-14 fetched 113 published 113 errors {} verify 113 / 113 missing 0 mism 0
+2026-12-19 fetched 117 published 117 errors {} verify 117 / 117 missing 0 mism 0
+2026-12-20 fetched 116 published 116 errors {} verify 116 / 116 missing 0 mism 0
+2026-12-21 fetched 113 published 113 errors {} verify 113 / 113 missing 0 mism 0
+
+---
+exit_code: 0
+elapsed_ms: 842112
+ended_at: 2026-12-27T19:40:30.663Z
+---

@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`find / \\( -path /proc -o -path /sys \\) -prune -o \\( -name "_wf_models.npz" -o -name "_wf_prev_jkhist.npz" -o -name "_horse_level_h_prev_all3.csv" -o -name "_race_boxes_by_condition.csv" -o -name "horse_rows.json" -o -name "baseline_check.py" -o -name "capture_walkforward_models.py" -o -name "h_static_y*" \\) -print 2>/dev/null | head -20`, block_until_ms:300000});
+console.log(r.stdout||"(none)");

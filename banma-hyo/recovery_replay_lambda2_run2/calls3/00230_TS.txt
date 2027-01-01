@@ -1,0 +1,7 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${O}; python3 -c "
+import pandas as pd;pd.set_option('display.width',250)
+S=pd.read_csv('d4b/D3_summary.csv');S=S[S.races>0]
+print(S[S.period.isin(['2019','2020','2021','2022','2019-2022','2024-2026(〜12/21)'])][['period','slice','races','hits','hit_rate','roi','zero','roi_ex_top3','in1','in2','in3']].to_string(index=False))
+"; ls -la horse_scores_2019_2026_v4b.csv`});
+console.log(r.stdout);

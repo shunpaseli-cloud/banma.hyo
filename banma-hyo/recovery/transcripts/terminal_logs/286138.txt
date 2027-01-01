@@ -1,0 +1,17 @@
+---
+pid: 517912
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\nO=Path('/workspace/banma_official_pdf_audit_2023_onward');p=O/'parse_pdfs.py';s=p.read_text().replace(\"pdf_end_page=page(end-1)\",\"pdf_end_page=max(page(start),page(heads[j+1].start())-1) if j+1<len(heads) else page(end-1)\");p.write_text(s)\np=O/'render_validation_samples.py';s=p.read_text().replace(\"pi=race['pdf_end_page']-1\", \"pi=max(z['page'] for ps in race['payouts'].values() for z in ps)-1\");p.write_text(s)\n# Preserve actual initial retrieval of cached pilot, not later cache reuse-check time.\np=O/'pdf_download_manifest.json';import json,datetime;rows=json.loads(p.read_text());pilot=json.loads((O/'pilot_pdf_provenance.json').read_text())\nfor r in rows:\n if r['status']!='downloaded':continue\n r['request_started_at_JST']=r['retrieved_at_JST'];r['retrieved_at_JST']=pilot['retrieved_JST'] if r.get('cache_reuse') and r['sha256']==pilot['sha256'] else datetime.datetime.fromtimestamp((O/r['path']).stat().st_mtime,datetime.timezone(datetime.timedelta(hours=9))).isoformat();r['retrieval_timestamp_basis']='original pilot provenance or PDF cache write completion, not later reuse check';r['discovery_method']='Actual official RefundMoneyList競走成績表 link template; known開催dates only'\np.write_text(json.dumps(rows,ensure_ascii=False,indent=2))\nPY\npython3 /workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py && PYTHONPATH=/workspace/banma_official_pdf_audit_2023_onward/vendor python3 /workspace/banma_official_pdf_audit_2023_onward/render_validation_samples.py"
+title: "Correct per-race PDF end-page mapping and retain original retrieval timestamps when cached PDF evidence is reused"
+status: succeeded
+started_at: 2026-11-09T00:17:30.182Z
+running_for_ms: 6811     
+---
+{'days': 528, 'races': 6336, 'horse_rows': 59603, 'races_with_issues': 33}
+rendered 7 document metadata 528
+
+---
+exit_code: 0
+elapsed_ms: 6811
+ended_at: 2026-11-09T00:17:36.993Z
+---

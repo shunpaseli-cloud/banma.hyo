@@ -1,0 +1,6 @@
+import { read, shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const N="/home/workdir/banma-hyo/validations/recency_weighted_20270101";
+const [u,s,rm,ev,pre]=await Promise.all([checkSubscriptionUsage({} as any), shell({command:`cd /home/workdir/banma-hyo && sha256sum -c ${N}/protected_before.sha256 --quiet && echo CHECK_OK; ls ${N} ${N}/cache; date`}), read({path:N+"/run_models.py"}), read({path:N+"/evaluate_v2.py"}), read({path:N+"/preregistered.json"})]);
+console.log(JSON.stringify(u).match(/[\d.]+% used/)?.[0], s.stdout, s.stderr.slice(0,200));
+console.log(rm.content); console.log("=====");console.log(ev.content);

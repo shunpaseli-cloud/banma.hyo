@@ -1,0 +1,139 @@
+[
+ {
+  "rel": "reports/phase4_results.md",
+  "t": "2027-01-01T08:34:59+09:00",
+  "f": "01MB8NYTFRCW6EP7A4N1QTTGZ6.txt",
+  "pos": 629,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "reports/phase5_preregistration.md",
+  "t": "2027-01-01T08:46:21+09:00",
+  "f": "01MB8NYT7Q94DNTEHPME4YZVKN.txt",
+  "pos": 20,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "experiments/p5y_peek2.py",
+  "t": "2027-01-01T09:02:28+09:00",
+  "f": "01MB8NYT7Q94DNTEHPME4YZVKN.txt",
+  "pos": 46,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "reports/phase5_preregistration.md",
+  "t": "2027-01-01T09:03:07+09:00",
+  "f": "01MB8NYT7Q94DNTEHPME4YZVKN.txt",
+  "pos": 48,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "experiments/phase5_young_rules2.py",
+  "t": "2027-01-01T09:03:54+09:00",
+  "f": "01MB8NYT7Q94DNTEHPME4YZVKN.txt",
+  "pos": 50,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "share_for_lambda/README.md",
+  "t": "2027-01-01T09:07:09+09:00",
+  "f": "01MB8NYHE3P2F09NBZ20VMA4E0.txt",
+  "pos": 101,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "reports/phase5_preregistration.md",
+  "t": "2027-01-01T09:10:48+09:00",
+  "f": "01MB8NYT7Q94DNTEHPME4YZVKN.txt",
+  "pos": 60,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "experiments/phase5_young_rules3.py",
+  "t": "2027-01-01T09:10:48+09:00",
+  "f": "01MB8NYT7Q94DNTEHPME4YZVKN.txt",
+  "pos": 60,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "reports/phase5_preregistration.md",
+  "t": "2027-01-01T09:12:13+09:00",
+  "f": "01MB8NYT7Q94DNTEHPME4YZVKN.txt",
+  "pos": 66,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "experiments/train_phase5_age2.py",
+  "t": "2027-01-01T09:12:13+09:00",
+  "f": "01MB8NYT7Q94DNTEHPME4YZVKN.txt",
+  "pos": 66,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "experiments/phase5_young_rules4.py",
+  "t": "2027-01-01T09:12:59+09:00",
+  "f": "01MB8NYT7Q94DNTEHPME4YZVKN.txt",
+  "pos": 68,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "reports/phase5_preregistration.md",
+  "t": "2027-01-01T09:21:04+09:00",
+  "f": "01MB8NYT7Q94DNTEHPME4YZVKN.txt",
+  "pos": 91,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "experiments/train_phase5_nk.py",
+  "t": "2027-01-01T09:21:04+09:00",
+  "f": "01MB8NYT7Q94DNTEHPME4YZVKN.txt",
+  "pos": 91,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "experiments/phase5_young_rules5.py",
+  "t": "2027-01-01T09:21:43+09:00",
+  "f": "01MB8NYT7Q94DNTEHPME4YZVKN.txt",
+  "pos": 93,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "share_for_lambda/README.md",
+  "t": "2027-01-01T09:34:25+09:00",
+  "f": "01MB8NYT7Q94DNTEHPME4YZVKN.txt",
+  "pos": 107,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "$f",
+  "t": "2027-01-01T11:33:13+09:00",
+  "f": "01MB8NY575Y3KXXBVCP8Y5KGV1.txt",
+  "pos": 481,
+  "why": "loop var",
+  "prefix": "cd /home/workdir/banma-v2-rebuild && cp -n data_scraped/pedigree_clean.csv share_for_lambda/pedigree.csv && for f in data_scraped/README.md share_for_lambda/README.md; do cat >> $f ",
+  "body": "\n## pedigree（血統）\n- 公式の競走馬データベース（`https://banei-keiba.or.jp/db_hourse_detail.php?id=…`）の2,454頭分。取得は2027年1月1日 11時33分（日本時間）に完了し、エラーは0件。\n- 列は `official_id, horse, sire, dam, dams_sire, sex, birth, color, source_url, fetch_status`。馬名・父・母・母父の空白は除去済み（`data_scraped/pedigree_clean.csv`、共有側は `pedigree.csv`）。\n- 父・母・母父は2,454/2,454で取得。\n- 許可ファイル `_zb_horses.pkl` の1,821頭のうち、馬名で1,762頭（96.8%）が一致し、1,762頭すべてで父・母・母父がそろう。\n- 生年月日の一致は1,762頭中1,759頭。不一致3頭（サカノスピード、サカノダイジン、テシオヤマ）は、日付の1桁目が1日・3日・2日と読まれていて、読み取りずれの可能性がある。\n- 一覧は現在掲載の馬だけなので、引退馬の59頭は含まれていない。\n"
+ },
+ {
+  "rel": "$f",
+  "t": "2027-01-01T11:33:13+09:00",
+  "f": "01MB8NY575Y3KXXBVCP8Y5KGV1.txt",
+  "pos": 481,
+  "why": "loop var",
+  "prefix": "cd /home/workdir/banma-v2-rebuild && cp -n data_scraped/pedigree_clean.csv share_for_lambda/pedigree.csv && for f in data_scraped/README.md share_for_lambda/README.md; do cat >> $f ",
+  "body": "\n## pedigree（血統）\n- 公式の競走馬データベース（`https://banei-keiba.or.jp/db_hourse_detail.php?id=…`）の2,454頭分。取得は2027年1月1日 11時33分（日本時間）に完了し、エラーは0件。\n- 列は `official_id, horse, sire, dam, dams_sire, sex, birth, color, source_url, fetch_status`。馬名・父・母・母父の空白は除去済み（`data_scraped/pedigree_clean.csv`、共有側は `pedigree.csv`）。\n- 父・母・母父は2,454/2,454で取得。\n- 許可ファイル `_zb_horses.pkl` の1,821頭のうち、馬名で1,762頭（96.8%）が一致し、1,762頭すべてで父・母・母父がそろう。\n- 生年月日の一致は1,762頭中1,759頭。不一致3頭（サカノスピード、サカノダイジン、テシオヤマ）は、日付の1桁目が1日・3日・2日と読まれていて、読み取りずれの可能性がある。\n- 一覧は現在掲載の馬だけなので、引退馬の59頭は含まれていない。\n"
+ },
+ {
+  "rel": "reports/phase8_results.md",
+  "t": "2027-01-01T18:40:47+09:00",
+  "f": "01MB8NYW2B91JFY8VQJRXGQX6W.txt",
+  "pos": 30,
+  "why": "writeFile contents unresolved"
+ },
+ {
+  "rel": "reports/phase14_older_flat.md",
+  "t": "2027-01-01T21:04:03+09:00",
+  "f": "01MB8NYRJ0GHMN0CM7GDA4KB14.txt",
+  "pos": 271,
+  "why": "writeFile contents unresolved"
+ }
+]

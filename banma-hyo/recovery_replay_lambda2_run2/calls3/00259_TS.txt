@@ -1,0 +1,5 @@
+import { read, shell } from "bot/box";
+const r=await read({path:"/workspace/banma_rain_review_20261206/scripts/engine_rr.py",limit:60});
+const s=await shell({command:`cd /home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 -c "
+import pandas as pd;F=pd.read_pickle('B_feat_v5mb.pkl');print(F.shape);print(list(F.columns))"; grep -n "F29\\|EX7\\|X0=" s5_y_variants.py | head`});
+console.log(r.content); console.log(s.stdout.slice(0,4000));

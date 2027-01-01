@@ -1,0 +1,4 @@
+main ブランチ: release-main-20270101_220043 (none)  gh-pages worktree: /workspace/banma-hyo/ops/work/release_20270101_220043/ghp (45f6992)
+公開はユーザー承認後に手動で（この2行。push URL はクローンで無効化済みなので先に戻す）:
+  git -C /workspace/banma-hyo/app remote set-url --push origin https://github.com/shunpaseli-cloud/banma.hyo.git
+  git -C /workspace/banma-hyo/app push origin release-main-20270101_220043:main && git -C /workspace/banma-hyo/ops/work/release_20270101_220043/ghp push origin HEAD:gh-pages

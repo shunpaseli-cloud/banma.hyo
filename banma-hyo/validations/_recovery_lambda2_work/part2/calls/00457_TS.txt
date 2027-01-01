@@ -1,0 +1,10 @@
+import { read } from "bot/box";
+import { parse } from "lib/csv";
+import { checkSubscriptionUsage } from "bot/support";
+const um=JSON.stringify(await checkSubscriptionUsage({} as any)).match(/([\d.]+)% used/)?.[1];
+const R=parse((await read({path:N+"/season_near_v3_results.csv",limit:20000})).content.replace(/^\ufeff/,""),{headers:true}) as any[];
+var RV=R;
+const vers=[...new Set(R.map((r:any)=>r.version))];
+const g=(v:string,p:string,s:string)=>R.find((x:any)=>x.version===v&&x.period===p&&x.slice===s);
+for(const v of vers){ console.log(v, ["2021","2022","2023","2024","2025","2026"].map(y=>{const a=g(v,y,"全体"),b=g(v,y,"≤3歳"),c=g(v,y,"冬 ≥4歳平場"),d=g(v,y,"≥4歳平場");return `${y} 全${a?.hits}/${a?.roi} ≤3 ${b?.hits}/${b?.roi} 平${d?.hits}/${d?.roi} 冬平${c?.hits}/${c?.roi}`}).join(" | "));}
+console.log(um);

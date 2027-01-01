@@ -1,0 +1,38 @@
+---
+pid: 118508
+cwd: "/workspace"
+command: "# patch stage_plate to init LETTER_MASK and reuse saved quads\npython3 - << 'PY'\nfrom pathlib import Path\np = Path(\"/tmp/curve_v2/build_v2.py\")\ns = p.read_text()\nold = '''def stage_plate(tracked=None):\n    if tracked is None:\n        tracked = track_plates()\n'''\nnew = '''def stage_plate(tracked=None):\n    compose.get_albedo()\n    compose.LETTER_MASK = compose.letter_mask()\n    if tracked is None:\n        qpath = WORK / \"quads_raw.json\"\n        if qpath.exists():\n            raw = json.loads(qpath.read_text())\n            tracked = {int(k): np.asarray(v, np.float32) for k, v in raw.items()}\n            print(\"loaded quads\", len(tracked), \"last\", max(tracked))\n        else:\n            tracked = track_plates()\n'''\nif old not in s:\n    raise SystemExit('pattern not found')\np.write_text(s.replace(old, new, 1))\nprint('patched')\nPY\nls -la /tmp/curve_v2/quads_raw.json\n/tmp/inpvenv/bin/python /tmp/curve_v2/build_v2.py --stage plate\n"
+title: "Init LETTER_MASK and rerun plate composite"
+status: succeeded
+started_at: 2026-11-26T06:13:51.953Z
+running_for_ms: 33640    
+---
+patched
+-rw-r--r-- 1 box box 16507 Nov 26 15:13 /tmp/curve_v2/quads_raw.json
+loaded quads 100 last 99
+plate through gen 99
+  plate 0 used
+  plate 1 used
+  plate 8 used
+  plate 16 used
+  plate 20 used
+  plate 24 used
+  plate 40 used
+  plate 48 used
+  plate 60 used
+  plate 64 used
+  plate 80 used
+  plate 96 used
+  plate 100 skip
+  plate 120 skip
+  plate 140 skip
+  plate 160 skip
+  plate 180 skip
+plate gen done
+wrote plate qc
+
+---
+exit_code: 0
+elapsed_ms: 33640
+ended_at: 2026-11-26T06:14:25.593Z
+---

@@ -1,0 +1,24 @@
+---
+pid: 485088
+cwd: "/home/workdir/banma-hyo/validations/moisture_planC_deep_dive_20261228"
+command: "cd /home/workdir/banma-hyo/validations/moisture_planC_deep_dive_20261228 && ls -la && python3 -c \"import sys; sys.path.insert(0,'.'); import common\" ; echo exit $?"
+title: "Debug missing output"
+status: succeeded
+started_at: 2026-12-28T10:37:14.419Z
+running_for_ms: 343331   
+---
+total 40
+drwxr-xr-x  3 box box 4096 Dec 28 19:35 .
+drwxr-xr-x 36 box box 4096 Dec 28 19:36 ..
+drwxr-xr-x  2 box box 4096 Dec 28 19:35 __pycache__
+-rw-r--r--  1 box box  225 Dec 28 19:34 cache_sha_before.txt
+-rw-r--r--  1 box box 5415 Dec 28 19:35 common.py
+-rw-r--r--  1 box box 9297 Dec 28 19:34 engine.py
+-rw-r--r--  1 box box 1994 Dec 28 19:34 protected_before.json
+exit 0
+
+---
+exit_code: 0
+elapsed_ms: 343330
+ended_at: 2026-12-28T10:42:57.749Z
+---

@@ -1,0 +1,33 @@
+2027-01-01T17:32:54+09:00
+<cursor_untrusted_data_redacted source="TS">
+ls: cannot access '/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/report_elo_mix_histlen.md': No such file or directory
+ls: cannot access '/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/protected_before_emh.sha256': No such file or directory
+ls: cannot access '/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/s11_*': No such file or directory
+CHECK_OK
+147
+['rid', 'umaban', 'gate', 'name', 'sex', 'age', 'birth', 'jockey', 'sled', 'body_weight', 'finish_raw', 'owner', 'breeder', 'trainer', 'finish', 'key', 'status', 'starter']
+['key', 'age_months', 'log_starts', 'no_history', 'elo_0', 'elo_1']
+            elo_0       elo_1
+count  128302.000  128302.000
+mean       -0.000      -0.301
+std         0.383       0.413
+min        -3.126      -3.612
+25%        -0.197      -0.515
+50%         0.005      -0.234
+75%         0.209      -0.027
+max         2.924       2.489
+7:- O層用: card F1 17特徴（/workspace/banma_card_horse_score_experiment/pipeline.py）＋R5_elo 2特徴（/workspace/banma_fieldlevel/scripts/fl_features.py、K=24, R0=1500）
+50:elo=defaultdict(lambda:1500.0); fl_hist=defaultdict(list); class_last={}
+68:        # R5_elo（出走馬内の相対）
+69:        E=np.array([elo[k] for k in st.key]); 
+129:            o=np.delete(E,j); x['elo_0']=(E[j]-o.mean())/100 if len(o) else 0.0; x['elo_1']=(E[j]-np.sort(o)[::-1][:3].mean())/100 if len(o) else 0.0
+133:    newelo={}
+136:        Rr=np.array([elo[k] for k in st.key])
+140:                newelo[h.key]=Rr[i]+24.0*(S-Ee)
+150:    elo.update(newelo)
+ 
+Plan: Super
+Weekly usage limit: 24.6% used. This limit is shared with the other apps on their plan,
+[kept] O, r, u
+[cells[0]]
+</cursor_untrusted_data_redacted>

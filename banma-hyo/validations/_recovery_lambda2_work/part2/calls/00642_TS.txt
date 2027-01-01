@@ -1,0 +1,7 @@
+import { shell } from "bot/box";
+const DD="/workspace/banma-hyo/data_dig_lambda2";
+const r=await shell({command:`cd ${DD}/official; tail -2 fetch.log; ls obihiro_*.json | wc -l; python3 -c "
+import json; d=json.load(open('obihiro_2019_01.json'))
+for k in ['racelist','horselist','payback']: print(k, list(d['tables'][k][0].keys())); 
+print(d['tables']['horselist'][0]); print(d['tables']['racelist'][0])"`});
+console.log(r.stdout.slice(0,5000));

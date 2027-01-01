@@ -1,0 +1,55 @@
+---
+pid: 439278
+cwd: "/workspace/banma-confidence-dates/frontend"
+command: "npm run build && python3 - <<'PY'\nimport json,pathlib,hashlib\nroot=pathlib.Path('/workspace/banma-confidence-dates');m=json.load(open('/workspace/banma-results-update-20261108-protected.json'))\nfor p,sha in m.items():assert hashlib.sha256((root/p).read_bytes()).hexdigest()==sha,p\nprint('All protected hashes unchanged after final build.')\nPY"
+title: "Rebuild the final correctly formatted result JSON artifact and recheck all protected hashes"
+status: succeeded
+started_at: 2026-11-08T11:23:58.345Z
+running_for_ms: 2155     
+---
+
+> banma-hyo-frontend@0.1.0 prebuild
+> node scripts/sync_comment_style.mjs
+
+Comment metadata synced; predictive payload unchanged: 877b650d3f340d403ad61667c415c8ee2f1967e76a928466ee31d4436edb55a5
+
+> banma-hyo-frontend@0.1.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 92 modules transformed.
+rendering chunks...
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) /workspace/banma-confidence-dates/frontend/src/data/races_from_pdf.json is dynamically imported by /workspace/banma-confidence-dates/frontend/src/predictionSnapshot.js but also statically imported by /workspace/banma-confidence-dates/frontend/src/dataSource.js, dynamic import will not move module into another chunk.
+
+computing gzip size...
+dist/index.html                                    0.36 kB │ gzip:   0.28 kB
+dist/assets/index-ibJIuyS8.css                     9.84 kB │ gzip:   2.70 kB
+dist/assets/confidenceTable-B1cbyrD4.js            0.85 kB │ gzip:   0.48 kB
+dist/assets/ConfidenceRank-CJqn7DiT.js             1.23 kB │ gzip:   0.76 kB
+dist/assets/RaceLearning-CgMX7KwM.js               1.34 kB │ gzip:   0.92 kB
+dist/assets/calculateSnapshot-DVI1xWTL.js          1.35 kB │ gzip:   0.86 kB
+dist/assets/RaceList-B2bzwyFN.js                   3.62 kB │ gzip:   1.92 kB
+dist/assets/predictionPersistence-Dwa8umof.js      4.39 kB │ gzip:   1.84 kB
+dist/assets/RecommendationCard-DY9AKJxH.js         4.82 kB │ gzip:   2.58 kB
+dist/assets/ConfidenceResults-fPh2zMz9.js          5.54 kB │ gzip:   2.63 kB
+dist/assets/RaceListTools-DFfwpyJC.js              6.34 kB │ gzip:   3.64 kB
+dist/assets/selectionReason-B7sdE0L3.js           11.58 kB │ gzip:   4.53 kB
+dist/assets/memrobo-Cpzi8pFa.js                   14.86 kB │ gzip:   5.69 kB
+dist/assets/raceResults-ByrAQ5D6.js               81.14 kB │ gzip:  15.78 kB
+dist/assets/index-CitcTbce.js                    818.59 kB │ gzip: 138.94 kB
+dist/assets/feedback-B6iyHkz1.js               1,418.41 kB │ gzip: 267.24 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.73s
+All protected hashes unchanged after final build.
+
+---
+exit_code: 0
+elapsed_ms: 2155
+ended_at: 2026-11-08T11:24:00.500Z
+---

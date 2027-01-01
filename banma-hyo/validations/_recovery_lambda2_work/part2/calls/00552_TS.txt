@@ -1,0 +1,19 @@
+import { shell, writeFile } from "bot/box";
+const W="/workspace/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2";
+await shell({command:`mkdir -p ${W}/official ${W}/racecard; date '+%Y-%m-%dT%H:%M:%S%z' > ${W}/started.time`});
+await writeFile({path:W+"/fetch_official.py",contents:`#!/usr/bin/env python3
+# 公式月次ZIP（keiba.go.jp、fetch_official_monthly.py と同じ取得元・同じ形式）を age4flat_lambda2/official/ に取得。既存キャッシュは触らない。
+import sys, importlib.util, pathlib, json
+OUT = pathlib.Path(__file__).resolve().parent / 'official'; OUT.mkdir(exist_ok=True); (OUT/'cache').mkdir(exist_ok=True)
+spec = importlib.util.spec_from_file_location('fom', '/workspace/banma_confidence_backtest_2023_2026/fetch_official_monthly.py')
+src = open(spec.origin).read().split("if __name__=='__main__':")[0]
+g = {'__file__': str(OUT/'fetch_official_monthly.py')}; exec(compile(src, 'fom', 'exec'), g)
+for a in sys.argv[1:]:
+    y, m = map(int, a.split('-')); print(a, str(g['month'](y, m))[:300], flush=True)
+`});
+const R="/workspace/banma-hyo/validations/h_pipeline_extend_20270101/racecard_grokbot/fetch_racecard_kit.py";
+const rs=await Promise.all([
+ shell({command:`cd ${W}; timeout 700 python3 fetch_official.py 2026-11 2026-12 2>&1 | tail -5; ls -la official`, block_until_ms:720000}),
+ shell({command:`cd ${W}; timeout 600 python3 -B ${R} --date 2027-01-02 --out ${W}/racecard/20270102 2>&1 | tail -5; echo rc=$?`, block_until_ms:620000}),
+ shell({command:`cd ${W}; timeout 600 python3 -B ${R} --date 2027-01-03 --out ${W}/racecard/20270103 2>&1 | tail -5; echo rc=$?`, block_until_ms:620000})]);
+rs.forEach(x=>console.log(x.stdout.slice(-1500)));

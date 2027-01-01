@@ -1,0 +1,225 @@
+---
+pid: 168969
+cwd: "/workspace/banma-confidence-dates/frontend"
+command: "rg -n 'className|<style' src/components src/trioPayout.jsx && npm test"
+title: "Audit rendered selectors and identify intentional regression-test updates"
+status: failed   
+started_at: 2026-11-07T21:05:51.961Z
+running_for_ms: 1481     
+---
+src/trioPayout.jsx:16:  return <ol className="trio-top3">{t.map((c, i) => { return <li key={i} className="nowrap">{c.join('−')}</li> })}</ol>
+src/trioPayout.jsx:43:  return <div className="race-recommendation" data-recommended={rec.recommended?'1':'0'} data-confidence={rec.confidence}>
+src/trioPayout.jsx:44:    <div className="horse-picks"><p><span>軸</span><b>{axis?`${axis.umaban}番 ${axis.name}`:'未保存'}</b></p><p><span>相手</span><b>{partners.map(h=>`${h.umaban}番 ${h.name}`).join(' ／ ')||'未保存'}</b></p></div>
+src/trioPayout.jsx:46:    <Disclosure label="BOX6券を見る · 各100円／計600円"><ol className="ticket-grid">{box.tickets.map(t=><li key={t.join('-')}>{t.join('−')} <small>100円</small></li>)}</ol></Disclosure>
+src/components/ConfidenceResults.jsx:28:  return <div className="confidence-results">
+src/components/ConfidenceResults.jsx:29:    <div className="view-heading"><h2>推奨・結果 <span>{date}</span></h2><p>保存した推奨を、自信度の高い順に表示します。</p></div>
+src/components/ConfidenceResults.jsx:30:    <p className="view-status">推奨 {counts.recommended}R · 事前照合 {counts.prestart}R／的中 {counts.hit}R · 結果待ち・保留 {counts.pending}R{counts.reference > 0 && ` · 発走後の参考 ${counts.reference}R`}</p>
+src/components/ConfidenceResults.jsx:36:    {!rows.length && <p className="end">この日の保存済み推奨はありません。</p>}
+src/components/RaceDetail.jsx:6:  return <section className="race-detail">
+src/components/RaceDetail.jsx:9:    <p className="muted">買い目と公式結果は下の共通欄で確認できます。細かな採点値は表示せず、元の予測データに保持しています。</p>
+src/components/RaceResult.jsx:19:  return <section className="race-result">
+src/components/RaceResult.jsx:20:    <div className="result-status-row"><h3>公式結果</h3><span className={`status-badge ${settled?'settled':'pending'}`}>{status}</span></div>
+src/components/RaceResult.jsx:21:    {afterStart && <p className="notice">発走以後に保存された予想です。参考照合のみで、事前成績に含めません。</p>}
+src/components/RaceResult.jsx:22:    {!settled && <p className="muted">照合保留: {settlement.reason}。未確定は外れ・0円として扱いません。</p>}
+src/components/RaceResult.jsx:24:    <div className="official-payouts">{['trifecta','trio'].map(kind=><p key={kind}><span>{kind==='trifecta'?'三連単':'三連複'} <small>100円当たり</small></span><b>{result.payouts?.[kind]?.length?result.payouts[kind].map(p=>`${p.combo.join('−')} ${yen(p.yen)}`).join(' ／ '):'未確定・未取得'}</b></p>)}</div>
+src/components/RaceResult.jsx:25:    {settled && <p className="settlement-total">{afterStart?'参考の想定':'保存予想の想定'} · 投資 {yen(prediction.stakeYen)} ／ 払戻 <b>{yen(settlement.returnYen)}</b> ／ 収支 {yen(settlement.profitYen)}</p>}
+src/components/RaceResult.jsx:33:      {input && <button className="link" onClick={exportInput}>学習用結果JSONを保存（学習は未実行）</button>}
+src/components/DatePicker.jsx:7:  return <div className="datepick">
+src/components/DatePicker.jsx:8:    <div className="daterow"><button className="link" onClick={()=>onChange(shift(date,-1))}>前日</button><input aria-label="表示日" type="date" value={date} onChange={event=>event.target.value&&onChange(event.target.value)}/><button className="link" onClick={()=>onChange(shift(date,1))}>翌日</button></div>
+src/components/DatePicker.jsx:9:    <Disclosure label="データのある開催日を選ぶ"><div className="date-shortcuts"><button className="link" disabled={!prev} onClick={()=>onChange(prev)}>前の開催</button><button className="link" disabled={!next} onClick={()=>onChange(next)}>次の開催</button></div><div className="date-chips">{DATES.map(d=><button key={d} className={'chip'+(d===date?' on':'')} onClick={()=>onChange(d)}>{d.slice(5)}({WD[new Date(d+'T00:00:00Z').getUTCDay()]})</button>)}</div></Disclosure>
+src/components/DatePicker.jsx:10:    {!DATES.includes(date)&&<p className="muted">選択日は未収録です。</p>}
+src/components/DataBanner.jsx:4:    <div className="src-ok">出典: ばんえい競馬 公式出走表PDF（{data.meta?.race_date}・取得 {data.meta?.fetched_at?.slice(0, 16).replace('T', ' ')}）</div>)
+src/components/DataBanner.jsx:6:    <div className="warn-banner" role="alert">
+src/components/Disclosure.jsx:4:export default function Disclosure({ label, children, className = '' }) {
+src/components/Disclosure.jsx:6:  return <details className={`disclosure ${className}`} open={open} onToggle={event => {
+src/components/Disclosure.jsx:10:    {open && <div className="disclosure-body">{children}</div>}
+src/components/SelectionComment.jsx:17:  return <div className="selection-comment"><h3>選定理由</h3><p>{qualitativeReason(rec)}</p></div>
+src/components/ConfidenceRank.jsx:23:    <section className="conf-band" style={{ marginBottom: 28 }}>
+src/components/ConfidenceRank.jsx:24:      <h2 className="conf-band-title" style={{
+src/components/ConfidenceRank.jsx:33:      {hint && <p className="meta" style={{ margin: '0 0 10px' }}>{hint}</p>}
+src/components/ConfidenceRank.jsx:35:        <p className="end">{emptyText}</p>
+src/components/ConfidenceRank.jsx:99:      <div className="confidence-rank">
+src/components/ConfidenceRank.jsx:100:        <p className="end">自信度 {BAND_MID} 以上の推奨レースはありません（対象: {date}）。</p>
+src/components/ConfidenceRank.jsx:101:        <p className="meta">推奨条件に合うレースだけを表示しています。</p>
+src/components/ConfidenceRank.jsx:107:    <div className="confidence-rank">
+src/components/ConfidenceRank.jsx:108:      <p className="count">
+src/components/RaceCard.jsx:26:  const participants=<div className="participants-scroll"><table className="horses participants-table"><thead><tr><th>馬番・馬名</th><th>騎手</th><th>斤量</th>{open&&<th>実着順</th>}</tr></thead><tbody>
+src/components/RaceCard.jsx:27:    {race.entries.map(h=><tr key={h.horse_id} className={P[h.horse_id]?.pred_rank===1?'top':''}>
+src/components/RaceCard.jsx:28:      <td>{h.umaban??'—'}<span className="mark-in">{markOf(P[h.horse_id]?.pred_rank)}</span> {h.name}{warns[h.horse_id]&&<span className="warn" title={warns[h.horse_id]}> ⚠</span>}</td><td>{h.jockey}</td><td>{h.sled_weight}kg</td>
+src/components/RaceCard.jsx:29:      {open&&<td><input aria-label={`${h.umaban}番の実着順`} className="fin" type="number" min="1" max={race.entries.length} inputMode="numeric" value={fin[h.horse_id]||''} onChange={event=>setFin({...fin,[h.horse_id]:event.target.value})}/></td>}
+src/components/RaceCard.jsx:31:  return <article className="card race-card">
+src/components/RaceCard.jsx:32:    <header className="recommendation-head"><div><p className="eyebrow">{race.race_date} · {rec.recommended?'推奨':'見送り'}</p><h2>{race.race_no}R <span className="race-title">{race.name||''}</span></h2></div><p className="confidence-score">自信度 <strong>{Number(rec.confidence).toFixed(3)}</strong></p></header>
+src/components/RaceCard.jsx:33:    {!!skipW.length&&<p className="notice">条件に注意が必要なレースです。推奨・見送りの表示を確認してください。</p>}
+src/components/RaceCard.jsx:34:    <div className="race-tools">
+src/components/RaceCard.jsx:36:      <div className="fb">
+src/components/RaceCard.jsx:37:        {importedInput&&<button className="link" onClick={()=>{setFin(importedInput.results);setOpen(true);setMsg('同梱の確定着順を入力しました。学習・重み更新はまだ実行していません。')}}>同梱結果を入力欄へ</button>}
+src/components/RaceCard.jsx:38:        {open?<><button className="more small" onClick={learn}>結果を学習</button><button className="link" onClick={()=>setOpen(false)}>入力を閉じる</button></>:<button className="link" onClick={()=>setOpen(true)}>着順を入力して学習</button>}
+src/components/RaceCard.jsx:39:        <button className="link" aria-expanded={detail} onClick={()=>setDetail(!detail)}>{detail?'詳細を閉じる':'レース詳細'}</button>
+src/components/RaceCard.jsx:41:      {msg&&<p className="msg">{msg}</p>}
+src/components/RaceCard.jsx:42:      {fetchStatus&&<p className="msg">{fetchStatus.ok?'結果取得済み':'結果を取得できませんでした'}</p>}
+src/components/RaceList.jsx:29:      <div className="count">{races.items.length} / {races.total} レース表示中</div>
+src/components/RaceList.jsx:30:      <div className="stats">学習件数 {acc.n}・単勝的中率 {acc.win_rate ?? '—'}・複勝的中率 {acc.place_rate ?? '—'}
+src/components/RaceList.jsx:32:        <button className="more" disabled={busy} onClick={autoFetch}>結果を自動取得</button>
+src/components/RaceList.jsx:33:        {msg && <div className="count">{msg}</div>}
+src/components/RaceList.jsx:34:        <button className="link" onClick={() => { resetModel(); setVer(v => v + 1) }}>学習をリセット</button></div>
+src/components/RaceList.jsx:37:        ? <button className="more" onClick={more}>もっと見る</button>
+src/components/RaceList.jsx:38:        : <p className="end">全レースを表示しました</p>}
+src/components/OfficialFinishes.jsx:4:  return <ol className="official-finish-list">{rows.map(f=><li key={f.umaban} className={`official-finish${f.finish>=1&&f.finish<=3?' official-finish-podium':''}`}>
+src/components/OfficialFinishes.jsx:5:    <span className="official-finish-rank">{f.finish?`${f.finish}着`:finishStatus[f.status]||f.status||'着順なし'}</span>
+src/components/OfficialFinishes.jsx:6:    <div className="official-finish-horse"><span className="official-finish-number">{f.umaban}番</span><span className="official-finish-name">{f.name||''}</span></div>
+src/components/OfficialFinishes.jsx:13:  return <section className="official-finishes" aria-label="公式実着順">
+src/components/RecommendationCard.jsx:8:  return <article className="card recommendation-card" data-confidence={rec.confidence}>
+src/components/RecommendationCard.jsx:9:    <header className="recommendation-head">
+src/components/RecommendationCard.jsx:10:      <div><p className="eyebrow">{race.race_date} · {rank ? `おすすめ ${rank}` : 'レース予想'}</p><h2>{race.race_no}R <span className="race-title">{race.name || race.race_name || ''}</span></h2></div>
+src/components/RecommendationCard.jsx:11:      <p className="confidence-score">自信度 <strong>{Number(rec.confidence).toFixed(3)}</strong></p>
+src/components/RecommendationCard.jsx:13:    <div className="recommendation-body">
+src/components/RecommendationCard.jsx:14:      <div className="horse-picks"><p><span>軸</span><b>{axis ? `${axis.umaban}番 ${axis.name}` : '未保存'}</b></p><p><span>相手</span><b>{partners.length ? partners.map(h=>`${h.umaban}番 ${h.name}`).join(' ／ ') : '未保存'}</b></p></div>
+src/components/RecommendationCard.jsx:17:        <ol className="ticket-grid">{tickets.map(ticket=><li key={ticket.join('-')}>{ticket.join('−')} <small>100円</small></li>)}</ol>
+
+> banma-hyo-frontend@0.1.0 test
+> node tests/confidence-date.mjs && node tests/race-results.mjs && node tests/confidence-results.mjs && node tests/official-finishes.mjs && python3 -m unittest discover -s tests -p test_moisture_log.py
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 2026-10-25
+    at file:///workspace/banma-confidence-dates/frontend/tests/confidence-date.mjs:35:14
+    at Array.forEach (<anonymous>)
+    at file:///workspace/banma-confidence-dates/frontend/tests/confidence-date.mjs:33:11 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+fatal error: all goroutines are asleep - deadlock!
+
+goroutine 1 [chan receive]:
+github.com/evanw/esbuild/internal/helpers.(*ThreadSafeWaitGroup).Wait(...)
+	github.com/evanw/esbuild/internal/helpers/waitgroup.go:36
+main.runService.func2()
+	github.com/evanw/esbuild/cmd/esbuild/service.go:114 +0x59
+main.runService(0x1)
+	github.com/evanw/esbuild/cmd/esbuild/service.go:160 +0x4ed
+main.main()
+	github.com/evanw/esbuild/cmd/esbuild/main.go:241 +0xa29
+
+goroutine 18 [chan receive]:
+main.runService.func1()
+	github.com/evanw/esbuild/cmd/esbuild/service.go:98 +0x4a
+created by main.runService
+	github.com/evanw/esbuild/cmd/esbuild/service.go:97 +0x1e5
+
+goroutine 19 [chan receive]:
+main.(*serviceType).sendRequest(0xc0001a8030, {0x94bc00, 0xc00035d410})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.runService.func3()
+	github.com/evanw/esbuild/cmd/esbuild/service.go:125 +0x39
+created by main.runService
+	github.com/evanw/esbuild/cmd/esbuild/service.go:122 +0x31c
+
+goroutine 247 [chan receive]:
+main.(*serviceType).sendRequest(0xc0001a8030, {0x94bc00, 0xc00035d3e0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.(*serviceType).convertPlugins.func2.3({{0xc000350378, 0x11}, {0xc00002e320, 0x48}, {0x9bd552, 0x4}, {0xc00002e320, 0x39}, 0x2, {0x0, ...}, ...})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:985 +0x933
+github.com/evanw/esbuild/pkg/api.(*pluginImpl).onResolve.func1({{0xc000350378, 0x11}, {0xc00002e320, 0x39}, {0x0, 0x0}, {{0xc00002e320, 0x48}, {0x9bd552, 0x4}, ...}, ...})
+	github.com/evanw/esbuild/pkg/api/api_impl.go:1894 +0x215
+github.com/evanw/esbuild/internal/bundler.RunOnResolvePlugins({_, _, _}, _, {0xc0006b61c0, 0xc0006dcea0, 0xc0006dceb8, 0xc0003a8060, 0x6, 0xc00052b5c0}, ...)
+	github.com/evanw/esbuild/internal/bundler/bundler.go:939 +0x8b5
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc0003a8140}, {0xc0006b61c0, 0xc0006dcea0, 0xc0006dceb8, 0xc0003a8060, 0x6, 0xc00052b5c0}, 0xc000139b00, 0xc00012e4e0, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:500 +0x31d5
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+goroutine 253 [chan receive]:
+main.(*serviceType).sendRequest(0xc0001a8030, {0x94bc00, 0xc000268d80})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.(*serviceType).convertPlugins.func2.4({{0xc00082c040, 0x3a}, {0x9bd552, 0x4}, {0x0, 0x0}, {0x0, 0x0}, 0x0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:1076 +0x831
+github.com/evanw/esbuild/pkg/api.(*pluginImpl).onLoad.func1({{0x0, 0x0}, {{0xc00082c040, 0x3a}, {0x9bd552, 0x4}, {0x0, 0x0}, {{0x0, 0x0}}, ...}})
+	github.com/evanw/esbuild/pkg/api/api_impl.go:1944 +0x1b0
+github.com/evanw/esbuild/internal/bundler.runOnLoadPlugins({0xc00015c370?, 0x2, 0x0?}, {0xab5890?, 0xc0003a8140?}, 0x0?, {0xc0006b61c0, 0xc0006dcea0, 0xc0006dceb8, 0xc0003a8060, ...}, ...)
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1054 +0xe95
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc0003a8140}, {0xc0006b61c0, 0xc0006dcea0, 0xc0006dceb8, 0xc0003a8060, 0x6, 0xc00052b5c0}, 0xc000139b00, 0xc00012e4e0, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:144 +0x232
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+goroutine 248 [chan receive]:
+main.(*serviceType).sendRequest(0xc0001a8030, {0x94bc00, 0xc00035d2c0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.(*serviceType).convertPlugins.func2.3({{0xc0004f4220, 0x1c}, {0xc000032b80, 0x3e}, {0x9bd552, 0x4}, {0xc000032b80, 0x32}, 0x2, {0x0, ...}, ...})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:985 +0x933
+github.com/evanw/esbuild/pkg/api.(*pluginImpl).onResolve.func1({{0xc0004f4220, 0x1c}, {0xc000032b80, 0x32}, {0x0, 0x0}, {{0xc000032b80, 0x3e}, {0x9bd552, 0x4}, ...}, ...})
+	github.com/evanw/esbuild/pkg/api/api_impl.go:1894 +0x215
+github.com/evanw/esbuild/internal/bundler.RunOnResolvePlugins({_, _, _}, _, {0xc0006b61c0, 0xc0006dcea0, 0xc0006dceb8, 0xc0003a8060, 0x6, 0xc00052b5c0}, ...)
+	github.com/evanw/esbuild/internal/bundler/bundler.go:939 +0x8b5
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc0003a8140}, {0xc0006b61c0, 0xc0006dcea0, 0xc0006dceb8, 0xc0003a8060, 0x6, 0xc00052b5c0}, 0xc000139b00, 0xc00012e4e0, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:500 +0x31d5
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+goroutine 246 [chan send]:
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc0003a8140}, {0xc0006b61c0, 0xc0006dcea0, 0xc0006dceb8, 0xc0003a8060, 0x6, 0xc00052b5c0}, 0xc000139b00, 0xc00012e4e0, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:687 +0x2419
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+goroutine 249 [chan send]:
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc0003a8140}, {0xc0006b61c0, 0xc0006dcea0, 0xc0006dceb8, 0xc0003a8060, 0x6, 0xc00052b5c0}, 0xc000139b00, 0xc00012e4e0, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:687 +0x2419
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+goroutine 250 [chan receive]:
+main.(*serviceType).sendRequest(0xc0001a8030, {0x94bc00, 0xc00035d200})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.(*serviceType).convertPlugins.func2.3({{0xc0005869d0, 0xe}, {0xc00002e4b0, 0x46}, {0x9bd552, 0x4}, {0xc00002e4b0, 0x39}, 0x2, {0x0, ...}, ...})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:985 +0x933
+github.com/evanw/esbuild/pkg/api.(*pluginImpl).onResolve.func1({{0xc0005869d0, 0xe}, {0xc00002e4b0, 0x39}, {0x0, 0x0}, {{0xc00002e4b0, 0x46}, {0x9bd552, 0x4}, ...}, ...})
+	github.com/evanw/esbuild/pkg/api/api_impl.go:1894 +0x215
+github.com/evanw/esbuild/internal/bundler.RunOnResolvePlugins({_, _, _}, _, {0xc0006b61c0, 0xc0006dcea0, 0xc0006dceb8, 0xc0003a8060, 0x6, 0xc00052b5c0}, ...)
+	github.com/evanw/esbuild/internal/bundler/bundler.go:939 +0x8b5
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc0003a8140}, {0xc0006b61c0, 0xc0006dcea0, 0xc0006dceb8, 0xc0003a8060, 0x6, 0xc00052b5c0}, 0xc000139b00, 0xc00012e4e0, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:500 +0x31d5
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+goroutine 251 [chan receive]:
+main.(*serviceType).sendRequest(0xc0001a8030, {0x94bc00, 0xc00035d260})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.(*serviceType).convertPlugins.func2.3({{0xc0003aad18, 0x5}, {0xc0003b2280, 0x4c}, {0x9bd552, 0x4}, {0xc0003b2280, 0x39}, 0x2, {0x0, ...}, ...})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:985 +0x933
+github.com/evanw/esbuild/pkg/api.(*pluginImpl).onResolve.func1({{0xc0003aad18, 0x5}, {0xc0003b2280, 0x39}, {0x0, 0x0}, {{0xc0003b2280, 0x4c}, {0x9bd552, 0x4}, ...}, ...})
+	github.com/evanw/esbuild/pkg/api/api_impl.go:1894 +0x215
+github.com/evanw/esbuild/internal/bundler.RunOnResolvePlugins({_, _, _}, _, {0xc0006b61c0, 0xc0006dcea0, 0xc0006dceb8, 0xc0003a8060, 0x6, 0xc00052b5c0}, ...)
+	github.com/evanw/esbuild/internal/bundler/bundler.go:939 +0x8b5
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc0003a8140}, {0xc0006b61c0, 0xc0006dcea0, 0xc0006dceb8, 0xc0003a8060, 0x6, 0xc00052b5c0}, 0xc000139b00, 0xc00012e4e0, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:500 +0x31d5
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+goroutine 252 [chan receive]:
+main.(*serviceType).sendRequest(0xc0001a8030, {0x94bc00, 0xc0001a80f0})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:192 +0xfa
+main.(*serviceType).convertPlugins.func2.3({{0xc00068f360, 0x10}, {0xc0003b22d0, 0x4f}, {0x9bd552, 0x4}, {0xc0003b22d0, 0x39}, 0x2, {0x0, ...}, ...})
+	github.com/evanw/esbuild/cmd/esbuild/service.go:985 +0x933
+github.com/evanw/esbuild/pkg/api.(*pluginImpl).onResolve.func1({{0xc00068f360, 0x10}, {0xc0003b22d0, 0x39}, {0x0, 0x0}, {{0xc0003b22d0, 0x4f}, {0x9bd552, 0x4}, ...}, ...})
+	github.com/evanw/esbuild/pkg/api/api_impl.go:1894 +0x215
+github.com/evanw/esbuild/internal/bundler.RunOnResolvePlugins({_, _, _}, _, {0xc0006b61c0, 0xc0006dcea0, 0xc0006dceb8, 0xc0003a8060, 0x6, 0xc00052b5c0}, ...)
+	github.com/evanw/esbuild/internal/bundler/bundler.go:939 +0x8b5
+github.com/evanw/esbuild/internal/bundler.parseFile({{0xab5890, 0xc0003a8140}, {0xc0006b61c0, 0xc0006dcea0, 0xc0006dceb8, 0xc0003a8060, 0x6, 0xc00052b5c0}, 0xc000139b00, 0xc00012e4e0, ...})
+	github.com/evanw/esbuild/internal/bundler/bundler.go:500 +0x31d5
+created by github.com/evanw/esbuild/internal/bundler.(*scanner).maybeParseFile
+	github.com/evanw/esbuild/internal/bundler/bundler.go:1494 +0xaeb
+
+---
+exit_code: 1
+elapsed_ms: 1480
+ended_at: 2026-11-07T21:05:53.441Z
+---

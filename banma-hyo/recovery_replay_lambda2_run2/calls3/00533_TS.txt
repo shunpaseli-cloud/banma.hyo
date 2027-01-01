@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${W}; sed -i 's/^import sys, json, pickle, itertools, unicodedata, math, urllib.request, collections$/import sys, json, pickle, itertools, unicodedata, math, urllib.request, collections, re, time/' s4_jan.py; timeout 700 python3 s4_jan.py 2>&1 | tail -40`, block_until_ms:720000});
+console.log(r.stdout.slice(-5000));

@@ -1,0 +1,5 @@
+import { read, grep } from "bot/box";
+const a=await read({path:"/workspace/banma_age4_graded_analysis/analyze_graded.py",offset:455,limit:100});
+console.log(a.content);
+const g=await grep({pattern:"def gfeat|n_prior|prior_graded|\\[-40|40\\]|tail\\(40|HIST_N",path:O,glob:"s*.py"});
+console.log(g.lines.slice(0,30).map(l=>l.file.split('/').pop()+":"+l.line+": "+l.text).join("\n"));

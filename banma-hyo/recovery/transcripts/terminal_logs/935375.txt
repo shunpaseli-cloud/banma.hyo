@@ -1,0 +1,41 @@
+---
+pid: 43627
+cwd: "/workspace"
+command: "# confirm morphed 216+ are real files, 0-215 still symlinks, base intact\nls -l /tmp/seam_fix/morphed/f0215.png /tmp/seam_fix/morphed/f0216.png /tmp/seam_fix/morphed/f0228.png | cat\n# full plate pass\n/tmp/inpvenv/bin/python /tmp/seam_fix/pipeline.py --stage plate\n"
+title: "Apply region-only 知床 plate to all morphed frames"
+status: succeeded
+started_at: 2026-11-26T02:11:33.547Z
+running_for_ms: 1314816  
+---
+lrwxrwxrwx 1 box box      28 Nov 26 11:02 /tmp/seam_fix/morphed/f0215.png -> /tmp/seam_fix/base/f0215.png
+-rw-r--r-- 1 box box 1151357 Nov 26 11:10 /tmp/seam_fix/morphed/f0216.png
+-rw-r--r-- 1 box box 1103178 Nov 26 11:10 /tmp/seam_fix/morphed/f0228.png
+  plate f0 applied=True pw=72.1
+  plate f24 applied=True pw=72.2
+  plate f48 applied=True pw=73.1
+  plate f72 applied=True pw=75.7
+  plate f96 applied=True pw=81.4
+  plate f120 applied=False pw=0.0
+  plate f144 applied=True pw=34.9
+  plate f167 applied=True pw=94.6
+  plate f168 applied=True pw=96.4
+  plate f180 applied=True pw=102.8
+  plate f192 applied=True pw=97.8
+  plate f214 applied=True pw=82.3
+  plate f215 applied=True pw=81.2
+  plate f216 applied=True pw=81.1
+  plate f227 applied=True pw=82.1
+  plate f228 applied=True pw=82.3
+  plate f240 applied=True pw=85.1
+  plate f264 applied=True pw=88.3
+  plate f288 applied=True pw=91.8
+  plate f312 applied=True pw=89.8
+  plate f324 applied=True pw=87.3
+  plate f336 applied=True pw=85.3
+plate done
+
+---
+exit_code: 0
+elapsed_ms: 1314815
+ended_at: 2026-11-26T02:33:28.362Z
+---

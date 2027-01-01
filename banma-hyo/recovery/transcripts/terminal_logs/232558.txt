@@ -1,0 +1,16 @@
+---
+pid: 238762
+cwd: "/home/workdir/banma-hyo/validations/extra_3checks_20261227"
+command: "cd /home/workdir/banma-hyo/validations/extra_3checks_20261227 && python3 - <<'EOF'\nimport json,re,glob,collections\nimport pandas as pd\nrides=pd.read_csv('../jockey_weekly_2023_2026/horse_rides_dataset.csv',encoding='utf-8-sig',usecols=['race_id','date','race_no','umaban','horse','status'])\nfiles=glob.glob('/workspace/**/*.htm*',recursive=True)\ncov=collections.defaultdict(dict)\nfor f in files:\n    s=open(f,encoding='utf-8',errors='replace').read()\n    if '競走成績' not in s or 'オッズ' not in s: continue\n    txt=re.sub(r'\\s+',' ',re.sub(r'<[^>]+>',' ',s))\n    m=re.search(r'(\\d+)R 2026年(\\d{1,2})月(\\d{1,2})日',txt)\n    if not m: continue\n    d=f\"2026-{int(m.group(2)):02d}-{int(m.group(3)):02d}\"\n    if d<'2026-11-09': continue\n    seg=txt[txt.find('競走成績'):]\n    # split by trainer? just find odds patterns with horse name\n    rows=re.findall(r'(\\S+)\\s+(?:牡|牝|セ)\\d+\\s*/\\s*\\S+.*?(\\d+)\\s+\\(([\\d.]+)\\)', seg)\n    rno=int(m.group(1))\n    if rno not in cov[d] or len(rows)>len(cov[d][rno][1]):\n        cov[d][rno]=(f,rows,seg)\nmiss=0\nfor d in sorted(cov):\n    for rno in sorted(cov[d]):\n        f,rows,seg=cov[d][rno]\n        rr=rides[(rides.date==d)&(rides.race_no==rno)]\n        names=set(rr.horse)\n        got=set(n for n,_,_ in rows)\n        missing=names-got\n        if missing:\n            miss+=len(missing)\n            print(d,rno,len(names),len(got),'missing',missing, 'extra', got-names)\nprint('missing total',miss)\n# show a segment\nd='2026-11-16'\nprint(cov[d][1][2][:2500])\nEOF"
+title: "Compare parsed sportsnavi odds with starters"
+status: failed   
+started_at: 2026-12-27T12:44:51.578Z
+running_for_ms: 49028    
+---
+Terminated
+
+---
+exit_code: 143
+elapsed_ms: 49027
+ended_at: 2026-12-27T12:45:40.606Z
+---

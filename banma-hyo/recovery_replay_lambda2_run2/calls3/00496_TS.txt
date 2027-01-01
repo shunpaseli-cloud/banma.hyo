@@ -1,0 +1,12 @@
+import { shell, writeFile } from "bot/box";
+await writeFile({path:W+"/t4.py",contents:`import pandas as pd, numpy as np
+O=pd.read_csv('t3_w.csv'); wf=lambda m: np.where(m>=2.5,0.5,np.where(m>=1.8,0.25,0.0))
+O['y']=O.date.str[:7]
+for c in ['s1','s2','lag','R_prev_meeting_last_moisture']:
+    O['ok_'+c]=wf(O[c].values)==O.w.values
+g=O.groupby(O.date.str[:4])[[c for c in O.columns if c.startswith('ok_')]].mean(); print(g.round(3))
+print(O.groupby(O.date.str[:4]).w.apply(lambda s:(s>0).mean()).round(3))
+x=O[O.date>='2025-01-01']; bad=x[~x.ok_s1]; print(len(x),len(bad)); print(bad[['rid','s1','s2','lag','own','R_fc_prevday_P0_mm','R_prev_meeting_last_moisture','w']].head(20).to_string())
+`});
+const r=await shell({command:`cd ${W}; python3 t4.py 2>&1 | tail -40`});
+console.log(r.stdout);

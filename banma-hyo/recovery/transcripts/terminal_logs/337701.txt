@@ -1,0 +1,23 @@
+---
+pid: 269715
+cwd: "/workspace"
+command: "gh api -X POST repos/shunpaseli-cloud/banma.hyo/pages/builds >/dev/null 2>&1\nfor i in 1 2 3 4 5 6 7 8; do\n  js=$(curl -sS https://shunpaseli-cloud.github.io/banma.hyo/ | rg -o 'assets/index-[^\"]+\\.js' | head -1)\n  st=$(gh api repos/shunpaseli-cloud/banma.hyo/pages --jq .status 2>/dev/null)\n  echo \"$i $st $js\"\n  echo \"$js\" | rg -q 'DEEIWw43|CQwRKhCg' && [ \"$js\" = \"assets/index-DEEIWw43.js\" ] && break\n  [ \"$st\" = \"built\" ] && [ \"$js\" != \"assets/index-CQwRKhCg.js\" ] && break\n  sleep 8\ndone\n"
+title: "Confirm new scraper build is live on Pages"
+status: succeeded
+started_at: 2026-11-01T09:05:23.217Z
+running_for_ms: 68299    
+---
+1 errored assets/index-CQwRKhCg.js
+2 errored assets/index-CQwRKhCg.js
+3 errored assets/index-CQwRKhCg.js
+4 errored assets/index-CQwRKhCg.js
+5 errored assets/index-CQwRKhCg.js
+6 errored assets/index-CQwRKhCg.js
+7 errored assets/index-CQwRKhCg.js
+8 errored assets/index-CQwRKhCg.js
+
+---
+exit_code: 0
+elapsed_ms: 68299
+ended_at: 2026-11-01T09:06:31.516Z
+---

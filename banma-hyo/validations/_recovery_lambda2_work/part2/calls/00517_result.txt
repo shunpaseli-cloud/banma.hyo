@@ -1,0 +1,52 @@
+2027-01-01T20:57:03+09:00
+<cursor_untrusted_data_redacted source="TS">
+"""Assemble horse-level dataset aligned to the harness rows (2023-01-02..2026-11-07)."""
+import sys, csv, json
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, "/workspace/banma_exp_anchor_gap/scripts"); sys.path.insert(0, str(Path(__file__).parent))
+import engine_rr as E, hm_feats as F
+OUT = Path(__file__).resolve().parents[1] / "outputs"
+SIB = Path("/workspace/banma_rain_review_20261206/outputs"); AM = E.B.AM
+D = E.Data()
+ref = {r["rid"]: r for r in csv.DictReader(open(AM / "candidate_orders.csv"))}
+tg = json.load(open(AM / "race_targets.json"))
+races = D.races; RIDS = [r["rid"] for r in races]; yr = [r for r in RIDS if D.layer_of[r] == "Y"]
+z = np.load(SIB / "raw_scores" / "Y__R_cur_S2both.npz"); od = E.orders_from(D, z["raw"], {}, yr)
+order = {}
+for r in RIDS:
+    if D.layer_of[r] == "Y": order[r] = od[r] if od[r] is not None else [int(x) for x in ref[r]["y_only_29_signals"].split("-")]
+    else: order[r] = [int(x) for x in ref[r]["keep_current"].split("-")]
+# official moisture per race (all harness rows incl. 2022 warmup)
+moist = {}
+for i, r in enumerate(D.rid):
+    if np.isfinite(D.m[i]): moist[r] = float(D.m[i])
+uni = F.load_races(); hf = F.build(uni, moist)
+S2 = D.ms("S2"); LAG = D.ms("LAG"); s2raw = D.src["S2"]
+rows = [i for r in RIDS for i in D.by_rid[r]]
+rows = np.array(rows)
+names = D.names
+X = np.hstack([D.X29, D.Xex])[rows]
+rid = D.rid[rows]; u = D.u[rows]
+prank = np.array([order[r].index(int(x)) + 1 if int(x) in order[r] else np.nan for r, x in zip(rid, u)])
+extra = {k: np.array([hf.get((r, int(x)), {}).get(k, np.nan) for r, x in zip(rid, u)]) for k in ["elo", "nst"] + [f"{p}{T}" for p in ("apt", "nhi") for T in F.TS]}
+race_rows = []
+for r in races:
+    rid_ = r["rid"]; i0 = D.by_rid[rid_][0]; box = order[rid_][:3]
+    pay = sum(int(p["yen"]) for p in tg[rid_]["trifecta"] if frozenset(int(x) for x in p["combo"]) == frozenset(box))
+    t3 = set(int(x) for x in tg[rid_]["in_top3"]); hit = 1 if pay > 0 else int(len(t3) >= 3 and set(box) == t3)
+    race_rows.append(dict(rid=rid_, date=r["date"], layer=r["layer"], subtype=r["subtype"], field=r["field_size"], actual=float(D.m[i0]),
+                          s2=float(S2[i0]), s2_has=int(np.isfinite(s2raw[i0])), lag=float(LAG[i0]), order="-".join(map(str, order[rid_])), hit=hit, pay=pay,
+                          top3="-".join(map(str, sorted(t3)))))
+with open(OUT / "races.csv", "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(race_rows[0])); w.writeheader(); w.writerows(race_rows)
+np.savez_compressed(OUT / "dataset.npz", X=X, names=np.array(names), rid=rid, u=u, date=D.date[rows], fin=D.fin[rows], top3=D.top3[rows],
+                    prank=prank, actual=D.m[rows], s2=S2[rows], layer=D.row_layer[rows], **extra)
+print(len(race_rows), len(rows), "prank nan", int(np.isnan(prank).sum()), {k: int(np.isnan(v).sum()) for k, v in extra.items()})
+pc = [x for x in race_rows if "2025-01-01" <= x["date"]]
+print("confirm", len(pc), sum(x["hit"] for x in pc), sum(x["pay"] for x in pc) / 600 / len(pc))
+/workspace/banma_shadow/scripts/age4_pre.py:32:EXN = ["form_last1", "form_slope", "top3_streak", "class_up", "class_down", "wet_x_class_up", "sled_rel_band"]
+/workspace/banma_shadow/scripts/age4_pre.py:205:                             cu=exd["class_up"], cd=exd["class_down"], schg=g("sled_change_prev"))
+[kept] r
+[cells[36]]
+</cursor_untrusted_data_redacted>

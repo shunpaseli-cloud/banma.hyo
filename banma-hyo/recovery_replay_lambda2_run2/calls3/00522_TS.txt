@@ -1,0 +1,13 @@
+import { shell, writeFile } from "bot/box";
+const H="/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101";
+await writeFile({path:W+"/t8.py",contents:`import json, numpy as np, pandas as pd, collections
+H='${H}'
+Z=np.load(H+'/horse_arrays_ext.npz', allow_pickle=True); print({k:Z[k].shape for k in Z.files})
+for k in Z.files:
+    if Z[k].dtype.kind in 'U' and Z[k].ndim==1 and len(Z[k])<200: print(k, list(Z[k]))
+I=pd.read_csv(H+'/horse_index_ext.csv'); print(I.columns.tolist(), len(I)); print(I.tail(3).to_string())
+print(I[I.rid>='20261108'].groupby('layer').rid.nunique() if 'layer' in I else '')
+U=json.load(open('/workspace/banma_card_horse_score_experiment/races_unified.json')); print([r['rid'] for r in U if r['date']>='2026-11-07'][:20])
+`});
+const r=await shell({command:`cd ${W}; python3 t8.py 2>&1 | tail -30; ls ${H}/racecard_grokbot | head`});
+console.log(r.stdout.slice(0,6000));

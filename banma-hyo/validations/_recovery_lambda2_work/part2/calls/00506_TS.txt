@@ -1,0 +1,19 @@
+import { shell, writeFile } from "bot/box";
+await writeFile({path:W+"/t5.py",contents:`import pandas as pd, numpy as np, json, gzip
+cols=pd.read_csv('/workspace/banma_band_winner_profiles/prevday_v2/kit/features.csv.gz',nrows=1).columns.tolist()
+print([c for c in cols if 'prev' in c or 'lag' in c.lower()])
+O=pd.read_csv('t3_w.csv')
+src=None
+for p in ['/workspace/banma_alt_methods_20261214/ltr/outputs','/workspace/banma_band_winner_profiles/prevday_v2/kit']:
+    pass
+c2=[c for c in cols if c in ('race_pred_prevday_moisture',)]
+if c2:
+    F=pd.read_csv('/workspace/banma_band_winner_profiles/prevday_v2/kit/features.csv.gz',usecols=['rid']+c2).groupby('rid').first()
+    O['yh']=O.rid.map(F[c2[0]])
+    wf=lambda m: np.where(m>=2.5,0.5,np.where(m>=1.8,0.25,0.0))
+    O['ok']=wf(O.yh.values)==O.w.values; print('yh一致',O.ok.mean(), O.groupby(O.date.str[:4]).ok.mean().round(4).to_dict()); print(O.yh.describe())
+j=json.load(open('/workspace/banma_results_20261228_publish/repo/frontend/src/data/band_prevday.json'))
+d=j['days']; print(type(d), len(d)); ks=sorted(d) if isinstance(d,dict) else [x.get('race_date') for x in d]; print(ks)
+`});
+const r=await shell({command:`cd ${W}; python3 t5.py 2>&1 | tail -20; rg -ln "race_pred_prevday_moisture" /workspace -g '*.py' | head -5`});
+console.log(r.stdout.slice(0,4000));

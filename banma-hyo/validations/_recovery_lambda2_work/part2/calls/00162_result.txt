@@ -1,0 +1,66 @@
+2027-01-01T15:06:02+09:00
+<cursor_untrusted_data_redacted source="TS">
+57:    class_hist = {}  # key -> (date, ctype, cval) last
+58-    extras_map = {}  # (rid, umaban) -> extras
+59-
+60-    bydate = defaultdict(list)
+--
+82:                class_up = class_down = None
+83:                if prev_c and race.get("ctype") and prev_c[1] == race.get("ctype") and prev_c[2] is not None and race.get("cval") is not None:
+84:                    if race["cval"] < prev_c[2]:
+85:                        class_up, class_down = 1.0, 0.0
+86:                    elif race["cval"] > prev_c[2]:
+87:                        class_up, class_down = 0.0, 1.0
+88-                    else:
+89:                        class_up, class_down = 0.0, 0.0
+90-                extras_map[(race["rid"], int(h["no"]))] = dict(
+91-                    key=key,
+92-                    form_last1=form_last1,
+--
+94:                    class_up=class_up,
+95:                    class_down=class_down,
+96-                )
+97-            pending.append((race, starters))
+98-        for race, starters in pending:
+--
+110:                class_hist[h["key"]] = (date, race.get("ctype"), race.get("cval"))
+111-
+112-    # current ranks for 6751
+113-    current_rank = {}
+--
+190:        class_up = ex.get("class_up")
+191:        class_down = ex.get("class_down")
+192-        moist = r["m"]
+193-        wet = moist is not None and moist >= 1.8
+194:        if class_up is None:
+195-            wet_x = None
+196-        else:
+197:            wet_x = 1.0 if (wet and class_up == 1.0) else 0.0
+198-        row = dict(
+199-            rid=rid,
+200-            date=r["d"],
+--
+211:            class_up=class_up,
+212:            class_down=class_down,
+213:            wet_x_class_up=wet_x,
+214-            sled=x[sled_i],
+215-            age=x[age_i],
+216-            layer=layer,
+--
+256:    extra_names = ["form_last1", "form_slope", "top3_streak", "class_up", "class_down", "wet_x_class_up", "sled_rel_band"]
+257-    Xex = np.array([[np.nan if row[k] is None else float(row[k]) for k in extra_names] for row in rows], dtype=float)
+258-    y = np.array([np.nan if row["y"] is None else float(row["y"]) for row in rows], dtype=float)
+259-    meta = dict(
+--
+375:        class_up_non_nan=int(np.isfinite(Xex[:, 3]).sum()),
+376-        no_popularity_in_29=True,
+377-    )
+378-    json.dump(meta_out, open(OUT / "build_meta.json", "w"), ensure_ascii=False, indent=1)
+44:elo=defaultdict(lambda:1500.0); fl_hist=defaultdict(list); class_last={}
+100:            pc=class_last.get(h.key); cu=cd=np.nan
+103:            x['class_up']=cu; x['class_down']=cd
+104:            x['wet_x_class_up']=np.nan if cu!=cu else float(mo>=1.8 and cu==1.0)
+143:            class_last[h.key]=(rc.ctype,rc.cval)
+[kept] r
+[cells[9]]
+</cursor_untrusted_data_redacted>

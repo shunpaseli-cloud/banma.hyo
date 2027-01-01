@@ -1,0 +1,52 @@
+2027-01-01T15:09:04+09:00
+<cursor_untrusted_data_redacted source="TS">
+#!/usr/bin/env python3
+"""Baseline reproduction of the current production replay (6,979R) from replay_horse_scores.csv. Read-only inputs."""
+import json, itertools
+import numpy as np, pandas as pd
+V='/home/workdir/banma-hyo/validations'
+REPLAY=f'{V}/jockey_penalty_prod_20261227/replay_horse_scores.csv'
+RIDES=f'{V}/jockey_weekly_2023_2026/horse_rides_dataset.csv'
+LOWJ={'中山直樹','松本秀克','村上章'}
+STAKE=600
+_C={n:list(itertools.combinations(range(n),3)) for n in range(3,17)}
+_P=list(itertools.permutations(range(3)))
+def plbox(u, must=None):
+    u=np.asarray(u,float); p=np.exp(u-u.max()); p/=p.sum(); best=None
+    for c in _C[len(u)]:
+        if must is not None and must not in c: continue
+        t=0.0
+        for a,b,cc in _P:
+            i,j,k=c[a],c[b],c[cc]
+            t+=p[i]*p[j]/max(1-p[i],1e-12)*p[k]/max(1-p[i]-p[j],1e-12)
+        if best is None or t>best[0]: best=(t,c)
+    return best[1]
+
+def load_races():
+    d=pd.read_csv(REPLAY,encoding='utf-8-sig')
+    rides=pd.read_csv(RIDES,encoding='utf-8-sig')
+    lay=rides.groupby('race_id').layer.first().to_dict()
+    d['layer_report']=d.race_id.map(lay)
+    d['jockey']=d.jockey.fillna('')
+    races=[]
+    for rid,g in d.groupby('race_id',sort=True):
+        g=g.sort_values('umaban')
+        pays=[(frozenset(c),y) for c,y in json.loads(g.pays.iloc[0])]
+        races.append(dict(rid=rid,date=g.date.iloc[0],layer=g.layer_report.iloc[0],method=g.method.iloc[0],
+            u=g.umaban.values.astype(int),s0=g.score.values.astype(float),mem=(g.mem.values==1),jockey=g.jockey.values,
+            horse=g.horse.values,finish=g.finish.values.astype(float),pays=pays,source=g.source.iloc[0],
+            saved_box=(json.loads(g.saved_box.iloc[0]) if isinstance(g.saved_box.iloc[0],str) else None)))
+    assert len(races)==6979
+    for rc in races:
+        rc['sd']=float(np.std(rc['s0']))
+        rc['lowj']=np.array([j in LOWJ for j in rc['jockey']]) & ~rc['mem']
+        rc['mi']=int(np.where(rc['mem'])[0][0]) if rc['mem'].any() else None
+        rc['paysets']=[c for c,y in rc['pays']]
+        rc['top3set']=frozenset().union(*rc['paysets']) if rc['paysets'] else frozenset()
+        rc['deadheat']=len(rc['paysets'])>1
+    return races
+
+Counter({('≤3歳', 'top3', 'kit_replay_current_prod'): 3795, ('≥4歳平場', 'age4_pl', 'kit_replay_current_prod'): 2853, ('≤3歳', 'top3', 'saved_production_snapshot'): 125, ('重賞', 'graded_top3', 'kit_replay_current_prod'): 60, ('≥4歳平場', 'age4_pl', 'saved_production_snapshot'): 39, ('重賞', 'top3', 'kit_replay_current_prod'): 37, ('≤3歳', 'top3', 'saved_posthoc'): 26, ('≥4歳平場', 'top3', 'saved_production_snapshot'): 24, ('≥4歳平場', 'age4_pl', 'saved_posthoc'): 7, ('重賞', 'age4_pl', 'kit_replay_current_prod'): 6, ('≥4歳平場', 'top3', 'saved_posthoc'): 3, ('重賞', 'top3', 'saved_production_snapshot'): 2, ('重賞', 'graded_top3', 'saved_production_snapshot'): 1, ('≥4歳平場', 'graded_top3', 'saved_production_snapshot'): 1})
+[kept] r
+[cells[22]]
+</cursor_untrusted_data_redacted>

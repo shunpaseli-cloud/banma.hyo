@@ -1,0 +1,12 @@
+import pandas as pd
+pd.set_option('display.width', 250); pd.set_option('display.max_rows', 500)
+T1=pd.read_csv('t1_involvement_breakdown.csv', encoding='utf-8-sig')
+T1['share%']=(T1.share*100).round(2)
+print(T1[(T1.period!='Train 2023–2025')&(T1.layer=='3層合計')][['period','k','n_period','n','share%','hits','mean_trifecta_pay','roi','deadheat_n']].round(1).to_string())
+print(T1[(T1.period=='全体')][['layer','k','n','share%','mean_trifecta_pay','roi']].round(1).to_string())
+print(pd.read_csv('t1_by_year.csv', encoding='utf-8-sig').round(3).to_string())
+T3=pd.read_csv('t3_intruder_types.csv', encoding='utf-8-sig')
+print(T3[T3.layer=='3層合計'].drop(columns=['layer']).round(3).to_string())
+print(T3[(T3.period=='全体')&(T3.layer!='3層合計')].drop(columns=['period']).round(3).to_string())
+D=pd.read_csv('t3_D_flags_vs_base.csv', encoding='utf-8-sig')
+print(D[D.type!='全体'].round(4).to_string())

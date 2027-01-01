@@ -1,0 +1,6 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const N="/home/workdir/banma-hyo/validations/recency_weighted_20270101";
+const [u,s,r]=await Promise.all([checkSubscriptionUsage({} as any), shell({command:`cd /home/workdir/banma-hyo && sha256sum -c ${N}/protected_before.sha256 --quiet && echo CHECK_OK; ls ${N} | grep -c mde_; date`}),
+ shell({command:`cd /home/workdir/banma-hyo; which rg; ls -d validations/*data_dig* data_dig* 2>/dev/null; rg -l --glob '*.md' --glob '*.csv' --glob '*.json' -e 'C10' -e 'C14' validations data_dig_lambda2 2>/dev/null | head -30; echo ---; rg -l --glob '*.md' -e '合議' validations data_dig_lambda2 2>/dev/null | head -20; echo ---; rg -l --glob '*.md' -e '配当重み' validations data_dig_lambda2 2>/dev/null | head -20`})]);
+console.log(JSON.stringify(u).match(/[\d.]+% used/)?.[0], s.stdout, r.stdout, r.stderr.slice(0,300));

@@ -1,0 +1,15 @@
+---
+pid: 303102
+cwd: "/workspace/banma-confidence-dates"
+command: "cat > /workspace/banma_lambda_confidence_experiment/check_current_date_inputs.py <<'PY'\nfrom pathlib import Path\nimport json,copy\nimport walkforward as wf\nO=Path(__file__).resolve().parent;data=json.loads((O/'inputs/canonical_races.json').read_text());saved=json.loads((O/'prediction_rows.json').read_text());testdate='2023-01-02';p=copy.deepcopy(data)\nfor r in p:\n if r['date']==testdate:\n  r['moisture']=99;r['trifecta_payouts']=[{'combo':[99,98,97],'yen':99999999}]\n  for e in r['entries']:e['finish']=99;e['body_weight']=99999\norig=wf.confidence;counter={'queries':0,'duplicate_bank_race_ids':0}\ndef checker(v,m,b):\n if b is not None:\n  ids=b[-1];assert len(ids)==len(set(ids));counter['queries']+=1\n return orig(v,m,b)\nwf.confidence=checker\nout,_,_,_,_=wf.run(p,end=testdate);out=[r for r in out if r['date']==testdate];expected=[r for r in saved if r['date']==testdate];assert len(out)==len(expected)==12\nkeys=['race_id','model_month','model_max_training_date','feature_history_max_date','moisture_proxy','moisture_proxy_source_dates','predictions','box','margin3v4','confidence','confidence_score','band','recommended_gate','recommended_usable']\nfor a,b in zip(out,expected):assert {k:a[k] for k in keys}=={k:b[k] for k in keys},a['race_id']\nreport={'query_date':testdate,'mutated_unknown_current_date':['actual_measured_moisture','current_body_weight','finish_labels','official_payout'],'identical_ranking_confidence_and_flags_rows':12,'bank_duplicate_queries_checked':counter['queries'],'bank_duplicate_race_ids':0,'passed':True};(O/'current_date_input_poison_audit.json').write_text(json.dumps(report,indent=2));print(report)\nPY\nOPENBLAS_NUM_THREADS=1 python3 /workspace/banma_lambda_confidence_experiment/check_current_date_inputs.py > /workspace/banma_lambda_confidence_experiment/input_poison.log 2>&1"
+title: "Independently poison unknown same-day results, water, and body weights to verify they cannot affect rankings or confidence"
+status: succeeded
+started_at: 2026-11-08T03:41:00.570Z
+running_for_ms: 3019     
+---
+
+---
+exit_code: 0
+elapsed_ms: 3019
+ended_at: 2026-11-08T03:41:03.589Z
+---

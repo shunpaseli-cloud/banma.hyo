@@ -1,0 +1,8 @@
+import { read, writeFile, shell } from "bot/box";
+const N="/home/workdir/banma-hyo/validations/recency_weighted_20270101";
+let s=(await read({path:N+"/evaluate.py",limit:200})).content;
+s=s.replace("hs=F.horse_win_streak.fillna(0).values","hs=np.minimum(F.horse_win_streak.fillna(0).values,3.0)  # v4e（s5_build_c5d.py）と同じく3で頭打ち");
+const r0=await shell({command:`cd ${N}; ls evaluate_v2.py 2>/dev/null`});
+await writeFile({path:N+"/evaluate_v2.py",contents:s.replace('出力: results.csv, race_level.csv, selection.json','出力: results.csv, race_level.csv, selection.json（evaluate.py は連勝数の頭打ち3を入れ忘れた初版。results 等はこの v2 で上書きされる＝この作業で作ったファイル）')});
+const r=await shell({command:`cd ${N}; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 evaluate_v2.py 2>&1 | grep -v Warn | tail -14`,block_until_ms:780000});
+console.log(r.stdout.slice(-5000), r.stderr.slice(-300));

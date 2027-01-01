@@ -1,0 +1,3 @@
+import { awaitShell } from "bot/box";
+const w = await awaitShell({shell_id:"861361", block_until_ms: 840000, pattern:"done|Error|Traceback"});
+console.log(w.slice(-3000));

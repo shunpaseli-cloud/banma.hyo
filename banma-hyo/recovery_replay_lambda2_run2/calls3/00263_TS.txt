@@ -1,0 +1,13 @@
+import { shell } from "bot/box";
+const V="/home/workdir/banma-hyo/validations";
+const r=await shell({command:`cd ${V}/one_hit_vs_zero_hit_20261228; ls; head -2 _baseline_horse_scores.csv; grep -ln "_baseline_race" *.py; python3 - <<'E'
+import pandas as pd
+B=pd.read_csv('_baseline_race.csv'); H=pd.read_csv('_baseline_horse_scores.csv')
+print(B.groupby(['layer','modeled']).size())
+WR=pd.read_csv('${V}/feature29_importance_20261227/_wf_rows.csv'); has=set(WR[WR.used.fillna('')!=''].rid)
+L=B[(B.layer=='≤3歳')&(B.date<='2026-12-21')]; X=L[~L.rid.isin(has)]
+print(len(L),len(X)); print(X.modeled.value_counts()); print(X.date.str[:7].value_counts().sort_index().to_string())
+for c in H.columns:
+  if H[c].dtype==object and H[c].nunique()<30: print(c, H[H.rid.isin(X.rid)][c].value_counts().to_dict(), H[H.rid.isin(L.rid)&~H.rid.isin(X.rid)][c].value_counts().to_dict())
+E`,block_until_ms:60000});
+console.log(r.stdout.slice(0,6000),r.stderr.slice(-800));

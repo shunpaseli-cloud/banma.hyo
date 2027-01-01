@@ -1,0 +1,13 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 - <<'E' > est_moist_check_recovery.txt; cat est_moist_check_recovery.txt
+import numpy as np, pandas as pd
+AM='/workspace/banma_age_models/outputs'
+a=np.load(f'{AM}/horse_arrays.npz'); idx=pd.read_csv(f'{AM}/horse_index.csv')
+Z=np.load('/workspace/banma-hyo/validations/h_pipeline_extend_20270101/h_base_jan02/y_rebuild/_wf_models.npz',allow_pickle=True)
+sel=Z['model_of_row']>=0
+m=pd.read_csv('moisture_backfill_prerace_2019_2026_recovery.csv').set_index('rid')
+df=pd.DataFrame(dict(rid=idx.rid[sel].values,x0=a['X29'][sel,0])).groupby('rid').first()
+ok=np.isclose(df.x0,m.prev_race_moist.reindex(df.index).values,atol=1e-9)
+print('既存 ≤3歳モデル（学習記録のある行）の水分列と「直前レースの公式水分」の一致:',int(ok.sum()),'/',len(df),f'{ok.mean()*100:.2f}%（記録: 3,832R中99.92%）')
+E`});
+console.log(r.stdout, r.stderr.slice(-400));

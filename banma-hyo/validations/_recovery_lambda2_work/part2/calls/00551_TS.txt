@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`sed -n 1,20p /workspace/gb8_racecard/fetch_racecard_kit.py; grep -n "add_argument" /workspace/gb8_racecard/fetch_racecard_kit.py; cmp /workspace/gb8_racecard/fetch_racecard_kit.py /workspace/banma-hyo/validations/h_pipeline_extend_20270101/racecard_grokbot/fetch_racecard_kit.py && echo SAME`});
+console.log(r.stdout.slice(0,4000));

@@ -1,0 +1,191 @@
+2027-01-01T13:52:47+09:00
+<cursor_untrusted_data_redacted source="TS">
+"""Walk-forward engine for rebuild candidates (shared)."""
+import csv, json, datetime
+from collections import defaultdict
+from pathlib import Path
+import numpy as np
+
+AM = Path("/workspace/banma_age_models/outputs")
+OUT = Path("/workspace/banma_rebuild/outputs")
+K = 0.05; WARM = 10; Y_SUBS = ("pure_2", "pure_3", "mixed_3_4plus")
+EVAL_START = "2023-01-02"
+
+
+class Data:
+    def __init__(self):
+        a = np.load(AM / "horse_arrays.npz"); b = np.load(OUT / "rebuild_arrays.npz")
+        self.X29, self.Xex, self.y = a["X29"], a["Xex"], a["y"]
+        self.u, self.mem, self.hs, self.m, self.fin = a["u"], a["mem"], a["hs"], a["m"], a["fin"]
+        self.Xcard, self.BW, self.FB, self.M1, self.M2 = b["Xcard"], b["BW"], b["FB"], b["M1"], b["M2"]
+        self.M3 = b["M3"] if "M3" in b.files else np.full(len(self.y), np.nan)
+        f29 = json.load(open(AM / "build_meta.json"))["features29"]
+        self.f29 = f29
+        self.ci = {k: f29.index(k) for k in ("est_moist", "moist_x_body", "moist_x_sled", "body_weight", "sled_weight")}
+        idx = list(csv.DictReader(open(AM / "horse_index.csv")))
+        self.rid = np.array([r["rid"] for r in idx]); self.date = np.array([r["date"] for r in idx])
+        self.sub = np.array([r["subtype"] for r in idx])
+        self.days = sorted(set(self.date.tolist())); di = {d: i for i, d in enumerate(self.days)}
+        self.DN = np.array([di[d] for d in self.date]); self.first_eval = di[EVAL_START]
+        self.races = list(csv.DictReader(open(AM / "race_index.csv")))
+        self.layer_of = {r["rid"]: r["layer"] for r in self.races}
+        self.by_rid = defaultdict(list)
+        for i, r in enumerate(self.rid): self.by_rid[r].append(i)
+        _, self.rg = np.unique(self.rid, return_inverse=True)
+        self.is_y = np.isin(self.sub, list(Y_SUBS)); self.is_o = self.sub == "pure_O"
+        self.row_layer = np.array([self.layer_of.get(r, "warm") for r in self.rid])
+        self.top3 = (np.nan_to_num(self.fin, nan=99) <= 3).astype(float)
+        d0 = [datetime.date.fromisoformat(d) for d in self.days]
+        self.week = np.array([x.isocalendar()[0] * 100 + x.isocalendar()[1] for x in d0])
+        self.month = np.array([x.year * 100 + x.month for x in d0])
+
+    def msrc(self, src):
+        if src == "actual": return self.m
+        if src == "prevobs": return np.where(np.isfinite(self.M3), self.M3, np.nanmedian(self.m))
+        p = self.M1 if src == "stage1" else self.M2
+        return np.where(np.isfinite(p), p, self.m)  # before 2024-01-20 no prediction -> actual (flagged in report)
+
+    def features(self, fs, msrc="actual"):
+        X29 = self.X29.copy()
+        if msrc != "actual":
+            mm = self.msrc(msrc)
+            X29[:, self.ci["est_moist"]] = mm
+            X29[:, self.ci["moist_x_body"]] = mm * X29[:, self.ci["body_weight"]]
+            X29[:, self.ci["moist_x_sled"]] = mm * X29[:, self.ci["sled_weight"]]
+        parts = {"29": X29, "ex": self.Xex, "card": self.Xcard, "bw": self.BW, "hs": np.minimum(self.hs, 3)[:, None] * (self.mem == 0)[:, None]}
+        return np.hstack([parts[p] for p in fs])
+
+
+def standardize(Xa):
+    mu = np.array([np.nanmean(c) if np.isfinite(c).any() else 0.0 for c in Xa.T])
+    Xf = np.where(np.isnan(Xa), mu, Xa)
+    sd = np.sqrt(((Xf - mu) ** 2).mean(0)) + 1e-9
+    return mu, sd, (Xf - mu) / sd
+
+
+def fit_ridge(Xa, ya, w, lam=1.0):
+    if len(ya) < 10: return None
+    mu, sd, Zs = standardize(Xa)
+    Z = np.hstack([np.ones((len(Zs), 1)), Zs])
+    A = (Z * w[:, None]).T @ Z
+    A[np.arange(1, A.shape[0]), np.arange(1, A.shape[0])] += lam
+    try: b = np.linalg.solve(A, (Z * w[:, None]).T @ ya)
+    except np.linalg.LinAlgError: b = np.linalg.lstsq(A, (Z * w[:, None]).T @ ya, rcond=None)[0]
+    return ("lin", mu, sd, b)
+
+
+def fit_logit(Xa, ya, w, lam=1.0, b0=None, iters=4):
+    if len(ya) < 10: return None
+    mu, sd, Zs = standardize(Xa)
+    Z = np.hstack([np.ones((len(Zs), 1)), Zs]); p_ = Z.shape[1]
+[17,241 chars — full output in outputs[11] (this session; oldest evicted); filter/slice in code instead of printing raw payloads]
+    # heavy-fit design matrix
+    Xh = X
+    if heavy and cfg.get("h_trfeat_own"):
+        Xh = D.feats(cfg.get("feats", ["29", "ex"]), "OWN")  # training rows only (past races)
+    hl = (htr >= hlab) if heavy else None
+    if heavy and hmode == "int":
+        cols = cfg.get("h_int_cols")
+        ci = [D.names.index(c) for c in cols] if cols else list(range(X.shape[1]))
+        XiT = np.hstack([Xh, Xh[:, ci] * hl[:, None]])
+    h_lam = cfg.get("h_lam", lam); h_ridge = cfg.get("h_ridge", 1.0)
+{
+ "B_cur": {
+  "rain": 1.8,
+  "tr_rain": "OWNTR",
+  "sw": "LAG",
+  "heavy": 3.0,
+  "hmode": "int",
+  "hgate": "S2"
+ },
+ "B_norm": {
+  "rain": null
+ },
+ "R_rainonly": {
+  "rain": 1.8,
+  "tr_rain": "OWNTR",
+  "sw": "LAG"
+ },
+ "R_A0_old": {
+  "rain": 1.8,
+  "tr_rain": "LAG",
+  "sw": "LAG"
+ },
+ "R_cur_S2both": {
+  "rain": 1.8,
+  "tr_rain": "OWNTR",
+  "sw": "S2",
+  "heavy": 3.0,
+  "hmode": "int",
+  "hgate": "S2"
+ },
+ "F1_d90": {
+  "rain": 1.8,
+  "tr_rain": "OWNTR",
+  "sw": "LAG",
+  "heavy": 3.0,
+  "hmode": "int",
+  "hgate": "S2",
+  "h_win_days": 90,
+  "h_lam": 1.0
+ },
+ "F1_d180": {
+  "rain": 1.8,
+  "tr_rain": "OWNTR",
+  "sw": "LAG",
+  "heavy": 3.0,
+  "hmode": "int",
+  "hgate": "S2",
+  "h_win_days": 180,
+  "h_lam": 1.0
+ },
+ "F1_d365": {
+  "rain": 1.8,
+  "tr_rain": "OWNTR",
+  "sw": "LAG",
+  "heavy": 3.0,
+  "hmode": "int",
+  "hgate": "S2",
+  "h_win_days": 365,
+  "h_lam": 1.0
+ },
+ "F1_r20": {
+  "rain": 1.8,
+  "tr_rain": "OWNTR",
+  "sw": "LAG",
+  "heavy": 3.0,
+  "hmode": "int",
+  "hgate": "S2",
+  "h_wet_races": 20,
+  "h_wet_nodecay": true
+ },
+ "F1_r50": {
+  "rain": 1.8,
+  "tr_rain": "OWNTR",
+  "sw": "LAG",
+  "heavy": 3.0,
+  "hmode": "int",
+  "hgate": "S2",
+  "h_wet_races": 50,
+  "h_wet_nodecay": true
+ },
+ "F1_r100": {
+  "rain": 1.8,
+  "tr_rain": "OWNTR",
+  "sw": "LAG",
+  "heavy": 3.0,
+  "hmode": "int",
+  "hgate": "S2",
+  "h_wet_races": 100,
+  "h_wet_nodecay": true
+ },
+ "F1_lam085": {
+  "rain": 1.8,
+  "tr_rain": "OWNTR",
+  "sw": "LAG",
+  "heavy": 3.0,
+  "hmode": "int",
+  "hgate": "S2",
+[kept] r
+[cells[11]]
+</cursor_untrusted_data_redacted>

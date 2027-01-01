@@ -1,0 +1,30 @@
+---
+pid: 439117
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\nimport pathlib,json,subprocess\nfor p in ['frontend/src/data/confidence-results.json','frontend/public/confidence-results.json']:\n old=subprocess.check_output(['git','show','HEAD:'+p]).decode()\n for indent in [1,2]:\n  if json.dumps(json.loads(old),ensure_ascii=False,indent=indent)+'\\n'==old:\n   f=pathlib.Path(p);f.write_text(json.dumps(json.loads(f.read_text()),ensure_ascii=False,indent=indent)+'\\n');print('Preserved original JSON formatting',p,'indent',indent);break\n else:raise RuntimeError('Unexpected original formatting: '+p)\nPY\ngit diff --stat -- frontend/src frontend/public frontend/tests && git add frontend/src/data/confidence-results.json frontend/public/confidence-results.json && git -c user.name='Grok Bot' -c user.email='bot@users.noreply.github.com' commit -m \"Update Nov 8 official results through 11R; preserve pending final race\" && git push -u origin data/nov8-results-20261108 && gh pr create --base fix/restore-original-confidence-table --head data/nov8-results-20261108 --title '11月8日の結果を11Rまで反映（12R未確定）' --body '20:20 JST取得。NAR公式と確認済みrace_id方式のウマニティで1〜11Rの上位3着・三連複・三連単が一致。4Rはスポーツナビでも照合。12R（20:45発走）は未確定のまま。旧24R結果、全36R保存予想・confidence・短評、model/skip_rules/水分ログ/保存履歴は不変。結果表示用JSONと入力exportのみ更新（学習は未実行）。既存テストの未確定全12Rという固定仮定を更新。npm test/build成功。公開予定URL: https://shunpaseli-cloud.github.io/banma.hyo/?view=results&date=2026-11-08'"
+title: "Preserve original JSON indentation and use existing bot attribution for the authorized result-only commit, push and PR"
+status: succeeded
+started_at: 2026-11-08T11:23:44.950Z
+running_for_ms: 4038     
+---
+Preserved original JSON formatting frontend/src/data/confidence-results.json indent 1
+Preserved original JSON formatting frontend/public/confidence-results.json indent 1
+ frontend/public/confidence-results.json   | 75118 ++++++++++++++--------------
+ frontend/src/data/confidence-results.json | 75118 ++++++++++++++--------------
+ 2 files changed, 75118 insertions(+), 75118 deletions(-)
+[data/nov8-results-20261108 0ad1894] Update Nov 8 official results through 11R; preserve pending final race
+ 6 files changed, 4919 insertions(+), 731 deletions(-)
+remote: 
+remote: Create a pull request for 'data/nov8-results-20261108' on GitHub by visiting:        
+remote:      https://github.com/shunpaseli-cloud/banma.hyo/pull/new/data/nov8-results-20261108        
+remote: 
+To https://github.com/shunpaseli-cloud/banma.hyo.git
+ * [new branch]      data/nov8-results-20261108 -> data/nov8-results-20261108
+branch 'data/nov8-results-20261108' set up to track 'origin/data/nov8-results-20261108'.
+https://github.com/shunpaseli-cloud/banma.hyo/pull/13
+
+---
+exit_code: 0
+elapsed_ms: 4038
+ended_at: 2026-11-08T11:23:48.988Z
+---

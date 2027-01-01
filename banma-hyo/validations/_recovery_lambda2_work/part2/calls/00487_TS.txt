@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`rg -l "age4_pl" /workspace /home/workdir/banma-hyo/validations --glob '*.py' 2>/dev/null | head -20; echo ===; rg -l "o_boxes.pkl" /workspace /home/workdir/banma-hyo --glob '*.py' 2>/dev/null | head -20; echo ===; ls -la $(rg --files -g 'o_boxes.pkl' /workspace /home/workdir/banma-hyo 2>/dev/null | head -5)`});
+console.log(r.stdout.slice(0,5000));

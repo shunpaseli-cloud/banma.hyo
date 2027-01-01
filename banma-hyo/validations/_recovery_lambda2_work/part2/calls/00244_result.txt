@@ -1,0 +1,23 @@
+2027-01-01T16:07:45+09:00
+<cursor_untrusted_data_redacted source="TS">
+V10 組合せ: S2切替＋学習開始を2022年1月2日に固定（2022年以前のレースは2019年起点=anchor2022） done 50.8 s
+V11 組合せ: V10＋2022年の水分ラベルを LAG に done 54.1 s
+V12 組合せ: S2切替＋ridge 0.3 done 84.7 s
+{'variant': 'V10', 'races': 3946, 'box_same': 2965, 'box_same_rate': np.float64(75.1), 'mean_rank_corr': np.float64(0.94), 'submodel_row_agree': np.float64(100.0)}
+{'variant': 'V11', 'races': 3946, 'box_same': 2965, 'box_same_rate': np.float64(75.1), 'mean_rank_corr': np.float64(0.94), 'submodel_row_agree': np.float64(100.0)}
+{'variant': 'V12', 'races': 3946, 'box_same': 2960, 'box_same_rate': np.float64(75.0), 'mean_rank_corr': np.float64(0.939), 'submodel_row_agree': np.float64(100.0)}
+V10                        75.4  79.4  75.6  70.0
+V11                        75.5  79.4  75.5  70.0
+V12                        75.6  78.7  75.8  69.8
+V10                        71.9  77.0  79.2             11.3
+V11                        72.5  77.0  79.1             11.3
+V12                        70.8  77.0  79.0             11.3
+ Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/generic.py", line 6194, in __getattr__
+    return object.__getattribute__(self, name)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AttributeError: 'DataFrame' object has no attribute 'date'. Did you mean: 'gate'?
+[kept] p, t, raw, add, nw, r
+[cells[11]]
+</cursor_untrusted_data_redacted>

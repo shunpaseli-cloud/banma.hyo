@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const [u,r]=await Promise.all([checkSubscriptionUsage({} as any).then(String), shell({command:`cd /workspace; sha256sum -c banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2/protected_3files_start.sha256 | grep -c OK$; ls -la banma-hyo/t211_transcript.txt; wc -c banma-hyo/t211_transcript.txt; find / \\( -path /proc -o -path /sys \\) -prune -o -type d \\( -name "continuous_moisture_feature_20261228" -o -name "retrain_prevweight_jockey_20261228" -o -name "feature29_importance_20261227" \\) -print 2>/dev/null | head; grep -c "" banma-hyo/t211_transcript.txt; grep -n "engine.py\\|model 926\\|_wf_models\\|baseline_check" banma-hyo/t211_transcript.txt | head -30`, block_until_ms:200000})]);
+console.log(u.slice(0,80)); console.log(r.stdout.slice(0,5000));

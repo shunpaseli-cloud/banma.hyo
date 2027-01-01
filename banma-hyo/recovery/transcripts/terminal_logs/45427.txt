@@ -1,0 +1,55 @@
+---
+pid: 204449
+cwd: "/workspace/banma_prod_change_20261213_4band/repo"
+command: "mkdir -p /workspace/banma_results_20261213_publish/raw/{nar,sportsnavi,pdf,racelist} && cd /workspace/banma_results_20261213_publish && cat > fetch.sh <<'EOF'\n#!/bin/bash\ncd /workspace/banma_results_20261213_publish/raw\nD=2026-12-13\ncurl -s -m 30 -D racelist/$D.hdr -o racelist/$D.html \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f13&k_babaCode=3\"\ncurl -s -m 30 -D nar/refund_$D.hdr -o nar/refund_$D.html \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_raceDate=2026%2f12%2f13&k_babaCode=3\"\nfor r in $(seq 1 12); do n=$(printf %02d $r)\n curl -s -m 30 -D nar/${D}_r$n.hdr -o nar/${D}_r$n.html \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f13&k_babaCode=3&k_raceNo=$r\"\n curl -s -m 30 -A \"Mozilla/5.0\" -D sportsnavi/20261213_r$n.hdr -o sportsnavi/20261213_r$n.html \"https://sports.yahoo.co.jp/keiba_local/race/result/202612130304$n\"\ndone\nfor part in res1 res2; do curl -s -m 30 -D pdf/0000001794_$part.hdr -o pdf/0000001794_$part.pdf \"https://banei-keiba.or.jp/data/shpdf/000000/17/0000001794/$part.pdf\"; done\nfor f in pdf/0000001794_res*.hdr; do echo $f $(head -1 $f); done\ndate +%FT%T%z\nEOF\nchmod +x fetch.sh && ./fetch.sh; ls -la raw/nar | head -30; head -3 raw/nar/2026-12-13_r12.hdr raw/sportsnavi/20261213_r12.hdr"
+status: succeeded
+started_at: 2026-12-13T11:00:42.129Z
+running_for_ms: 47660    
+---
+pdf/0000001794_res1.hdr HTTP/2 302 
+pdf/0000001794_res2.hdr HTTP/2 302 
+2026-12-13T20:01:29+0900
+total 1004
+drwxr-xr-x 2 box box   4096 Dec 13 20:01 .
+drwxr-xr-x 6 box box   4096 Dec 13 20:00 ..
+-rw-r--r-- 1 box box   1232 Dec 13 20:00 2026-12-13_r01.hdr
+-rw-r--r-- 1 box box  64808 Dec 13 20:00 2026-12-13_r01.html
+-rw-r--r-- 1 box box    340 Dec 13 20:00 2026-12-13_r02.hdr
+-rw-r--r-- 1 box box  60640 Dec 13 20:00 2026-12-13_r02.html
+-rw-r--r-- 1 box box   1232 Dec 13 20:00 2026-12-13_r03.hdr
+-rw-r--r-- 1 box box  61217 Dec 13 20:00 2026-12-13_r03.html
+-rw-r--r-- 1 box box    340 Dec 13 20:00 2026-12-13_r04.hdr
+-rw-r--r-- 1 box box  64171 Dec 13 20:00 2026-12-13_r04.html
+-rw-r--r-- 1 box box   1232 Dec 13 20:01 2026-12-13_r05.hdr
+-rw-r--r-- 1 box box  64184 Dec 13 20:01 2026-12-13_r05.html
+-rw-r--r-- 1 box box   1232 Dec 13 20:01 2026-12-13_r06.hdr
+-rw-r--r-- 1 box box  64015 Dec 13 20:01 2026-12-13_r06.html
+-rw-r--r-- 1 box box    340 Dec 13 20:01 2026-12-13_r07.hdr
+-rw-r--r-- 1 box box  64137 Dec 13 20:01 2026-12-13_r07.html
+-rw-r--r-- 1 box box    340 Dec 13 20:01 2026-12-13_r08.hdr
+-rw-r--r-- 1 box box  64747 Dec 13 20:01 2026-12-13_r08.html
+-rw-r--r-- 1 box box    340 Dec 13 20:01 2026-12-13_r09.hdr
+-rw-r--r-- 1 box box  64162 Dec 13 20:01 2026-12-13_r09.html
+-rw-r--r-- 1 box box   1232 Dec 13 20:01 2026-12-13_r10.hdr
+-rw-r--r-- 1 box box  64145 Dec 13 20:01 2026-12-13_r10.html
+-rw-r--r-- 1 box box    340 Dec 13 20:01 2026-12-13_r11.hdr
+-rw-r--r-- 1 box box  60581 Dec 13 20:01 2026-12-13_r11.html
+-rw-r--r-- 1 box box   1232 Dec 13 20:01 2026-12-13_r12.hdr
+-rw-r--r-- 1 box box   8039 Dec 13 20:01 2026-12-13_r12.html
+-rw-r--r-- 1 box box    340 Dec 13 20:00 refund_2026-12-13.hdr
+-rw-r--r-- 1 box box 249742 Dec 13 20:00 refund_2026-12-13.html
+==> raw/nar/2026-12-13_r12.hdr <==
+HTTP/2 200 
+content-type: text/html; charset=UTF-8
+date: Sun, 13 Dec 2026 11:01:26 GMT
+
+==> raw/sportsnavi/20261213_r12.hdr <==
+HTTP/2 307 
+content-length: 0
+vary: Accept-Encoding,X-Devcat-Category,X-Sportsnavi-App-Category
+
+---
+exit_code: 0
+elapsed_ms: 47660
+ended_at: 2026-12-13T11:01:29.790Z
+---

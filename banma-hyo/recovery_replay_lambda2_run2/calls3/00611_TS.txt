@@ -1,0 +1,4 @@
+import { searchTranscripts } from "bot/memory";
+const qs=["frozen_rule_v4.json","horse_scores_2019_2026_v4e","preregistered","boot_o3o4","data_dig_lambda2/outputs"];
+const R=await Promise.all(qs.map(q=>searchTranscripts({query:q, limit:10})));
+R.forEach((r,i)=>{console.log("==",qs[i],r.label,r.searched,r.matched,r.coverageNotice||""); for(const h of r.hits) console.log(h.in, h.position, h.role, h.at, h.excerpt.replace(/\s+/g," ").slice(0,150));});

@@ -1,0 +1,43 @@
+===== helper_h2_penalty_shadow_66203750.txt 58 TS
+import { shell } from "bot/box";
+const P="/home/workdir/banma-hyo/shadow_records/prod_backfill_20261228_30/days/20261228/prod/";
+const r = await shell({command:`cd ${P} && grep R07 horses.csv; grep R07 races.csv; python3 -c "
+import json;d=json.load(open('rows.json'));print(list(d.keys()));x=d[[k for k in d if k!='generated'][0]];print(type(x),len(x));e=x[6] if isinstance(x,list) else x; print(json.dumps(e,ensure_ascii=False)[:3000])"`});
+console.log(r.stdout.slice(0,6000), r.stderr.slice(0,800));
+===== helper_h2_penalty_shadow_66203750.txt 60 TS
+import { shell } from "bot/box";
+const r = await shell({command:`cd ${P} && python3 -c "
+import json;d=json.load(open('rows.json'))['rows'];e=d[6]
+m=e['selection_meta']; print(json.dumps(m.get('card_box'),ensure_ascii=False)[:2500]); print([k for k in m]); print([k for k in e])
+for k in e:
+  if isinstance(e[k],list) and e[k] and isinstance(e[k][0],dict): print(k, json.dumps(e[k][0],ensure_ascii=False)[:1200])
+"`});
+console.log(r.stdout.slice(0,7000), r.stderr.slice(0,800));
+===== helper_h2_penalty_shadow_66203750.txt 62 TS
+import { shell } from "bot/box";
+const r = await shell({command:`cd ${P} && python3 -c "
+import json;d=json.load(open('rows.json'))['rows']
+for e in d:
+  m=e['selection_meta']; print(e['race_id'], m.get('box_method'), m.get('box_method_reason'), json.dumps(m.get('age4_elo_box'),ensure_ascii=False)[:700], json.dumps(m.get('prev_big_loss_boost'),ensure_ascii=False)[:150])
+"`});
+console.log(r.stdout.slice(0,8000), r.stderr.slice(0,800));
+===== helper_h2_penalty_shadow_66203750.txt 64 TS
+import { shell } from "bot/box";
+const S="/home/workdir/banma-hyo/shadow_records/";
+const r = await shell({command:`cd ${S} && for f in prod_backfill_20261228_30/days/2026122{8,9}/prod prod_backfill_20261228_30/days/20261230/prod _dryrun/live_test_20270101/prod/20270102; do python3 -c "
+import json,sys,collections;d=json.load(open('$f/rows.json'))['rows']
+print('$f', collections.Counter((e['selection_meta'].get('box_method'),e['selection_meta'].get('memrobo_axis'),e['selection_meta'].get('is_graded_race')) for e in d))
+for e in d:
+  m=e['selection_meta']
+  if m.get('box_method') not in ('age4_elo','y_signals'): print(e['race_id'], m.get('box_method'), m.get('box_method_reason'), [k for k in m if m[k] not in (None,False)][-12:], json.dumps(m.get('box_idx')), json.dumps(m.get('top3'),ensure_ascii=False)[:300])
+"; done; cmp _dryrun/prod/20261228/rows.json prod_backfill_20261228_30/days/20261228/prod/rows.json && echo same28; ls shadow_records 2>/dev/null; ls ${S}prod 2>&1 | head -2`});
+console.log(r.stdout.slice(0,8000), r.stderr.slice(0,1500));
+===== helper_h2_penalty_shadow_66203750.txt 66 TS
+import { shell } from "bot/box";
+const r = await shell({command:`cd ${S} && python3 -c "
+import json;d=json.load(open('_dryrun/live_test_20270101/prod/20270102/rows.json'))['rows']
+for e in d:
+  m=e['selection_meta']
+  if m.get('box_method')=='graded5_card_combined': print(e['race_id'], json.dumps(m.get('graded_box'),ensure_ascii=False)[:1500]); print([ (t.get('label') if isinstance(t,dict) else t) for t in e['tickets']][:3] if isinstance(e.get('tickets'),list) else str(e.get('tickets'))[:300])
+"`});
+console.log(r.stdout.slice(0,5000), r.stderr.slice(0,800));

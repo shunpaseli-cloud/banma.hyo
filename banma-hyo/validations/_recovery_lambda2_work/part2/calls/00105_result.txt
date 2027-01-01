@@ -1,0 +1,83 @@
+2027-01-01T13:53:55+09:00
+<cursor_untrusted_data_redacted source="TS">
+banma_heavy_track/explore_loop_20261201/scripts/o_engine.py
+banma_card_horse_score_experiment/pipeline.py
+P=banma_card_horse_score_experiment/pipeline.py
+6:F1=['w_rel','w_delta_prev','w_minus_best_top3','best_top3_missing','female','age_months','form_last1','form_avg3',
+8:F2=F1+['jockey_top3_365']
+9:LAMBDA=1.0; EVAL_START='2023-01-01'
+11:def band(age): return 'Y' if age is not None and age<=3 else 'O'
+12:def d2(s): return dt.date.fromisoformat(s)
+14:def build_features(races, perturb_from=None, seed=0):
+51:                    bd=dt.date(int(h['birth'][:4]),int(h['birth'][4:6]),int(h['birth'][6:8])); f['age_months']=(D-bd).days/30.44
+52:                except Exception: f['age_months']=h['age']*12.0
+85:def order_of(rows):
+89:def pack(rlist, feats, band_filter=None):
+100:def pl_negll(beta,X,M,O,lam):
+111:def fit(X,M,O,lam=LAMBDA):
+115:def standardize_stats(rlist,feats,b):
+119:def months(start='2023-01',end='2026-11'):
+124:def walk_forward(fr, feats, only_months=None):
+126:    for mo in months():
+127:        if only_months and mo not in only_months: continue
+"""出走レベル相対化特徴（事前登録 outputs/preregistration.json の定義どおり）。
+races_unified.json だけを読み、当日より前の開催日の結果だけを使う。人気・オッズは読まない。"""
+import json, copy, random
+from collections import defaultdict
+import numpy as np
+UNI = "/workspace/banma_card_horse_score_experiment/races_unified.json"
+CANDS = ["R1_diffmean", "R2_difftop3", "R3_z", "R4_pct", "R5_elo", "R6_tpr"]
+NCOL = {"R1_diffmean": 3, "R2_difftop3": 3, "R3_z": 3, "R4_pct": 3, "R5_elo": 2, "R6_tpr": 2}
+K_ELO = 24.0; R0 = 1500.0; LASTN = 10
+
+
+def load_races():
+    return json.load(open(UNI))
+
+
+def perturb(races, from_date=None, only_date=None, seed=7):
+    """leak audit: randomize finishes (starters) of races dated >= from_date or == only_date"""
+    races = copy.deepcopy(races); rng = random.Random(seed)
+    for r in races:
+        if (from_date and r["date"] >= from_date) or (only_date and r["date"] == only_date):
+            st = [h for h in r["horses"] if h.get("starter")]
+            p = list(range(1, len(st) + 1)); rng.shuffle(p)
+            for h, f in zip(st, p): h["finish"] = f; h["status"] = "finished"
+    return races
+
+
+def base_indicators(races):
+    """(rid, no) -> dict(wr, t3, pf, elo, tpr, k) using only prior meeting days."""
+    hist = defaultdict(list); elo = defaultdict(lambda: R0)
+    bydate = defaultdict(list)
+    for r in races: bydate[r["date"]].append(r)
+    out = {}
+    for date in sorted(bydate):
+        todays = []
+        for r in bydate[date]:
+            st = [h for h in r["horses"] if h.get("starter")]
+            if not st: continue
+            for h in st:
+                H = hist[h["key"]][-LASTN:]; k = len(H)
+                wr = (sum(x["win"] for x in H) + 0.3) / (k + 3)
+                t3 = (sum(x["top3"] for x in H) + 1.0) / (k + 3)
+                pf = (sum(x["nf"] for x in H) + 1.5) / (k + 3)
+                tpr = (sum(x["tpr"] for x in H) + 2 * R0) / (k + 2)
+                out[(r["rid"], int(h["no"]))] = dict(wr=wr, t3=t3, pf=pf, elo=elo[h["key"]], tpr=tpr, k=k)
+            todays.append(st)
+        # update after the whole meeting day (no same-day leakage)
+        newelo = {}
+        for st in todays:
+            n = len(st)
+            if n < 2: continue
+            rk = []
+            for h in st:
+                dnf = h.get("status") in ("did_not_finish", "disqualified") or h.get("finish") is None
+                rk.append(n + 1 if dnf else int(h["finish"]))
+            rk = np.array(rk, float); R = np.array([elo[h["key"]] for h in st])
+            for i, h in enumerate(st):
+                others = np.arange(n) != i
+                S = (np.sum(rk[others] > rk[i]) + 0.5 * np.sum(rk[others] == rk[i])) / (n - 1)
+[kept] r
+[cells[21]]
+</cursor_untrusted_data_redacted>

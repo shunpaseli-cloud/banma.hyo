@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma_rain_review_20261206; python3 -c "
+import json;print(json.load(open('outputs/run_configs.json'))['B_cur'])"; grep -n "^import\\|^from\\|^B *=\\|B = \\|def _subs_has\\|def ms\\|def feats\\|is_y\\|row_layer\\|self.y\\|self.days\\|self.DN\\|S2\\|OWNTR\\|LAG" scripts/engine_rr.py | head -60`});
+console.log(r.stdout.slice(-6000), r.stderr.slice(-500));

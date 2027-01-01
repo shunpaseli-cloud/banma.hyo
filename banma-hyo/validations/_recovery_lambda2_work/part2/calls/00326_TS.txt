@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma_age_models/scripts; grep -n "cur_order\\|current\\|graded5\\|def \\|open(\\|json.load" 02_walkforward.py | head -40; grep -n "graded\\|current_order\\|orders" 01_build_dataset.py | head -30`});
+console.log(r.stdout.slice(0,5000));

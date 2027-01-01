@@ -1,0 +1,18 @@
+---
+pid: 319096
+cwd: "/home/workdir/banma-hyo/validations/gap_2vs5_decomposition_20261228"
+command: "cd /home/workdir/banma-hyo/validations/gap_2vs5_decomposition_20261228 && cat > /tmp/probe.py <<'EOF'\nimport sys, numpy as np, pandas as pd\nsys.path.insert(0,'/home/workdir/banma-hyo/validations/feature29_importance_20261227')\nimport baseline_check as BC\nraces=BC.load_races()\nS='/home/workdir/banma-hyo/validations/retrain_prevweight_jockey_20261228/'\nI='/home/workdir/banma-hyo/validations/feature29_importance_20261227/'\nd=np.load(I+'_wf_models.npz',allow_pickle=True)\nIDX=pd.read_csv('/workspace/banma_age_models/outputs/horse_index.csv')\nprint(IDX.columns.tolist(), len(IDX), len(d['raw']))\nKEY={(r,int(u)):i for r,u,i in zip(IDX.rid.values,IDX.u.values,IDX.i.values)}\nbx=pd.read_csv(S+'_race_boxes_by_condition.csv').set_index('rid')\nn=0; bad=0\nfor rc in races:\n    if not bx.loc[rc['rid'],'modeled']: continue\n    idx=[KEY.get((rc['rid'],int(u)),-1) for u in rc['u']]\n    n+=1\n    if any(i<0 for i in idx): bad+=1; continue\n    hs=d['design'][idx,24]\n    if not np.array_equal(np.array(idx), sorted(idx)) and n<3: print('order', rc['u'], idx)\nprint(n,bad, IDX.i.min(), IDX.i.max(), (IDX.i.values==np.arange(len(IDX))).all())\nprint(bx.modeled.sum())\nEOF\npython3 /tmp/probe.py"
+title: "Probe race to row index mapping"
+status: succeeded
+started_at: 2026-12-28T01:25:11.650Z
+running_for_ms: 275665   
+---
+['i', 'rid', 'date', 'u', 'layer', 'subtype'] 78909 78909
+3795 0 0 78908 True
+3795
+
+---
+exit_code: 0
+elapsed_ms: 275665
+ended_at: 2026-12-28T01:29:47.315Z
+---

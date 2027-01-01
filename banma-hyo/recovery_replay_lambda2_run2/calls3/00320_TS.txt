@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma_band_winner_profiles/prevday_v2/kit; grep -n -i "graded\\|base\\|prod_score" README_v2.md | head -30; ls frozen; python3 -c "
+import csv,collections;R=list(csv.DictReader(open('frozen/races.csv')));print(list(R[0].keys()));g=[r for r in R if r['layer']=='O_graded'];print(len(g),g[0]['rid'],g[-1]['rid'])"`,block_until_ms:60000});
+console.log(r.stdout.slice(0,5000));

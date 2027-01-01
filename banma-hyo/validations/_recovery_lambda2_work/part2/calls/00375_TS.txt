@@ -1,0 +1,6 @@
+import { shell, read } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd ${O}; ls report_v4f_diag.md 2>/dev/null && echo EXISTS || echo NONE`});
+console.log(r.stdout);
+const t=await read({path:O+"/s9_report_tables.md",limit:400});
+console.log(t.totalLines);

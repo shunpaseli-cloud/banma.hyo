@@ -1,0 +1,36 @@
+2027-01-01T11:26:46+09:00
+<cursor_untrusted_data_redacted source="TS">
+['race_id', 'race_date', 'race_no', 'race_name', 'scheduled_start_at', 'snapshot_saved_at', 'snapshot_timing', 'ticket_yen', 'stake_yen', 'recommended', 'confidence', 'selection_comment', 'selection_meta', 'prediction_status', 'predictions', 'tickets', 'model', 'moisture', 'formula', 'snapshot_version']
+{"recommended": false, "confidence": 0.25, "confidence_label": "低", "confidence_source": "baseline", "confidence_stats": {"N": 473, "hit_pct": 8.457, "ROI_pct": 187.63}, "confidence_bands": {"pf": "lt065", "field": "eq9", "moist": "heavy", "grade": "normal"}, "race_id": "20261228-R12", "race_date": "2026-12-28", "race_no": 12, "race_name": "帯広12R Ｂ１－４", "field_size": 9, "track_moisture": 3.1, "is_grade": false, "memrobo_axis": false, "past_form_threshold": 0.65, "streak_penalty_k": 0.05, "box_idx": [0, 1, 2], "ticket_label": "三連単三頭ボックス6点", "plus_hjz": true, "gate_skip": true, "gate_reason": "軸
+race_id "20261228-R12"
+race_date "2026-12-28"
+race_no 12
+race_name "帯広12R Ｂ１－４"
+scheduled_start_at "2026-12-28T19:55:00+09:00"
+snapshot_saved_at "2026-12-28T12:57:38+09:00"
+snapshot_timing "prestart"
+ticket_yen 100
+stake_yen 600
+recommended false
+confidence 0.25
+prediction_status "available"
+predictions [{"horse_id": "20261228-R12-09", "name": "ホクショウムサシ", "score": 0.5128, "pred_rank": 1, "features": {"weight_pull": 0.7142857142857143, "recent_form_3": 0.5370370370370371, "recent_form_5": 0.6972222222222222, "gate": 0.2222222222222222, "jockey": 0.2, "time_index": null, "sled_light": 0, "age_prime":
+tickets [[2, 6, 9], [2, 9, 6], [6, 2, 9], [6, 9, 2], [9, 2, 6], [9, 6, 2]]
+model {"asOf": "2026-11-01", "kind": "final", "which": "rain", "moist": 3.1, "plus_hjz": true, "k": 0.05, "w": 0}
+moisture {"model_selection_pct": 3.1, "feature_estimate_pct": 2.4, "measured_pct": 3.1, "source": "race_input_measured", "unit": "percentage point", "weather_timing": "forecast"}
+formula {"intercept": 2.33, "rain0": 0.036, "rain1": 0.038, "hum": 0.002, "et0_3day": -0.132}
+snapshot_version "pred-20261228T125738JST-4ea8b8324121"
+228 2026-11-06 2026-12-28
+shadow_records/_dryrun/add4_heavy_graded:
+20261228
+20261229
+20261230
+
+shadow_records/_dryrun/live_test_20270101:
+add4_heavy_graded
+b1
+prod
+settle
+[kept] r4
+[cells[3]]
+</cursor_untrusted_data_redacted>

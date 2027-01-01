@@ -1,0 +1,65 @@
+2027-01-01T11:27:21+09:00
+<cursor_untrusted_data_redacted source="TS">
+ "moisture": "発走前水分（前日予測。race_dataset.csv の prerace_moist と同じ定義）",
+ "versions": {
+  "hist": {
+   "feature": "z_time_best3",
+   "boundary": "雨1.8-2.9",
+   "quantile_top": 0.05,
+   "threshold": 0.40931317816257423,
+   "flagged_2023": 36,
+   "metrics_2023": {
+    "races": 1788,
+    "hits": 96,
+    "hit_rate": 5.37,
+    "stake": 1137600,
+    "payout": 732580,
+    "roi": 64.4,
+    "zero": 157,
+    "roi_ex_top3": 55.03
+   },
+   "baseline_2023": {
+    "races": 1788,
+    "hits": 94,
+    "hit_rate": 5.26,
+    "stake": 1072800,
+    "payout": 727180,
+    "roi": 67.78,
+    "zero": 159,
+    "roi_ex_top3": 57.86
+   },
+   "features_source": "adjusted_time_salvage_20270101_lambda2/_time_features_hist2019.pkl（2019〜2022年走歴で補った版）"
+  },
+  "orig": {
+   "feature": "z_time_w3",
+   "boundary": "雨1.8-2.9",
+   "quantile_top": 0.05,
+   "threshold": 0.37813964418781537,
+   "flagged_2023": 36,
+   "metrics_2023": {
+    "races": 1788,
+    "hits": 95,
+    "hit_rate": 5.31,
+    "stake": 1137600,
+    "payout": 729200,
+    "roi": 64.1,
+    "zero": 157,
+    "roi_ex_top3": 54.73
+   },
+   "baseline_2023": {
+    "races": 1788,
+    "hits": 94,
+    "hit_rate": 5.26,
+    "stake": 1072800,
+    "payout": 727180,
+    "roi": 67.78,
+    "zero": 159,
+    "roi_ex_top3": 57.86
+   },
+   "features_source": "adjusted_time_salvage_20261228/_time_features.pkl（補わない版）"
+  }
+ }
+}
+[kept] common, sel, r5
+[cells[4]]
+</cursor_untrusted_data_redacted>

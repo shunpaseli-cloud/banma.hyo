@@ -1,0 +1,114 @@
+2027-01-01T09:08:40+09:00
+<cursor_untrusted_data_redacted source="TS">
+/tmp/banma_head_wt/frontend/src/data/learned_model_age4_elo_h50.json
+/tmp/banma_head_wt/frontend/src/data/learned_model_y_signals_p9.json
+/tmp/banma_head_wt/frontend/src/data/learned_model_y_signals.json
+/tmp/banma_head_wt/frontend/src/data/learned_model_age4_elo.json
+/tmp/banma_head_wt/frontend/src/data/learned_model_rain.json
+/tmp/banma_head_wt/frontend/src/data/learned_model.json
+/tmp/t142_base/frontend/src/data/learned_model_age4_elo_h50.json
+/tmp/t142_base/frontend/src/data/learned_model_y_signals_p9.json
+/tmp/t142_base/frontend/src/data/learned_model_y_signals.json
+/tmp/t142_base/frontend/src/data/learned_model_age4_elo.json
+/tmp/t142_base/frontend/src/data/learned_model_rain.json
+/tmp/t142_base/frontend/src/data/learned_model.json
+/workspace/banma_src_nov21_results/frontend/src/data/learned_model.json
+/workspace/banma_src_nov21_results/frontend/src/data/learned_model_rain.json
+/workspace/banma_src_recent_form/frontend/src/data/learned_model.json
+/workspace/banma_src_recent_form/frontend/src/data/learned_model_rain.json
+/workspace/banma_pred_20261204/verify/copy_2026-11-30/frontend/src/data/learned_model.json
+/workspace/banma_pred_20261204/verify/copy_2026-11-30/frontend/src/data/learned_model_y_signals_p9.json
+/workspace/banma_pred_20261204/verify/copy_2026-11-30/frontend/src/data/learned_model_y_signals.json
+/workspace/banma_pred_20261204/verify/copy_2026-11-30/frontend/src/data/learned_model_age4_elo.json
+/workspace/banma_pred_20261204/verify/copy_2026-11-30/frontend/src/data/learned_model_rain.json
+/workspace/banma_pred_20261204/verify/copy_2026-11-28/frontend/src/data/learned_model.json
+/workspace/banma_pred_20261204/verify/copy_2026-11-28/frontend/src/data/learned_model_y_signals_p9.json
+/workspace/banma_pred_20261204/verify/copy_2026-11-28/frontend/src/data/learned_model_y_signals.json
+/workspace/banma_pred_20261204/verify/copy_2026-11-28/frontend/src/data/learned_model_age4_elo.json
+/workspace/banma_pred_20261204/verify/copy_2026-11-28/frontend/src/data/learned_model_rain.json
+/workspace/banma_pred_20261204/verify/copy_2026-11-29/frontend/src/data/learned_model.json
+/workspace/banma_pred_20261204/verify/copy_2026-11-29/frontend/src/data/learned_model_y_signals_p9.json
+/workspace/banma_pred_20261204/verify/copy_2026-11-29/frontend/src/data/learned_model_y_signals.json
+/workspace/banma_pred_20261204/verify/copy_2026-11-29/frontend/src/data/learned_model_age4_elo.json
+----
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""補正持ち時計特徴量の生成（point-in-time 厳守）。
+- 走破タイム ~ 水分 + 水分^2 + 橇重量 + クラス(層ダミー) を「対象レースの属する月より前」のデータだけで毎月再推定（拡張窓）。
+  2023年1月は過去データが無いため、同月内でも対象日より前の日だけで推定（最小二乗が成立しない最初の数日は補正なし＝生タイム）。
+- 各馬について当該レースより厳密に過去（日付 < 当日）の出走から近3走を取り、
+  z_time_w3（近3走加重平均残差, 重み 0.5/0.3/0.2）, z_time_best3（近3走ベスト残差）, z_prev_margin（前走の勝ち馬とのタイム差, 0〜30秒クリップ）
+  を作り、欠測はレース内中央値で補完、レース内z-score化（速い＝正になるよう符号反転）。
+入力は読み取り専用。
+"""
+import numpy as np, pandas as pd, json
+V = '/home/workdir/banma-hyo/validations'
+OUT = f'{V}/adjusted_time_salvage_20261228'
+H = pd.read_pickle(f'{V}/zero_hit_structure_deep_dive_20261228/_horses_enriched2.pkl')
+cols = ['rid', 'date', 'layer', 'umaban', 'horse', 'status', 'time_sec', 'moisture', 'sled', 'race_no']
+z = H[cols].copy()
+z['umaban'] = z.umaban.astype(int)
+z['month'] = z.date.str[:7]
+
+LAYERS = ['≤3歳', '≥4歳平場', '重賞']
+def design(df, fill):
+    m = df.moisture.fillna(fill['m']).values.astype(float)
+    s = df.sled.fillna(fill['s']).values.astype(float)
+    X = [np.ones(len(df)), m, m ** 2, s]
+[24,109 chars — full output in outputs[1] (this session; oldest evicted); filter/slice in code instead of printing raw payloads]
+   -0.11918571184927736,
+   23.625028295497103,
+   58.62269824696944
+  ]
+ },
+ {
+  "month": "2023-01",
+  "date": "2023-01-09",
+  "n_train": 552,
+  "coef": [
+   48.11868754794083,
+   73.91053965354304,
+   -0.8032550564579978,
+   -0.13688033526943424,
+   25.63881495626597,
+   63.95551565033806
+  ]
+ },
+ {
+  "month": "2023-01",
+  "date": "2023-01-14",
+  "n_train": 659,
+  "coef": [
+   481.6895933390119,
+   -410.74221771440233,
+   136.06892128138782,
+   -0.14590816494846076,
+   25.228291851561877,
+   61.24897254109788
+  ]
+ },
+ {
+  "month": "2023-01",
+  "date": "2023-01-15",
+  "n_train": 771,
+  
+﻿rid,date,layer,modeled,umaban,score,finish,lowj,mem,horse,w3,best3,pmargin,n_prev_timed,moisture,z_time_w3_raw,z_time_w3,z_time_w3_missing,z_time_best3_raw,z_time_best3,z_time_best3_missing,z_prev_margin_raw,z_prev_margin,z_prev_margin_missing
+20230102-R01,2023-01-02,≥4歳平場,False,1,-0.1989167050895073,4.0,False,False,サカノハルヒメ,,,,,1.9,-0.2204559852466046,0.0,1,11.57555706500986,0.0,1,-13.399999999999977,0.0,1
+20230102-R01,2023-01-02,≥4歳平場,False,2,-1.5437656457263698,8.0,False,False,オトコギ,,,,,1.9,-0.2204559852466046,0.0,1,11.57555706500986,0.0,1,-13.399999999999977,0.0,1
+﻿rid,date,layer,band,moisture,year,box,hit,pay,zero
+20230102-R01,2023-01-02,≥4歳平場,雨1.8-2.9,1.9,2023,1-4-9,0,0,1
+20230102-R02,2023-01-02,≤3歳,雨1.8-2.9,1.9,2023,3-8-9,0,0,0
+{
+ "/home/workdir/banma-hyo/results_20261228_21/repo/frontend/src/data/learned_model.json": {
+  "sha256": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
+  "matches_expected": true
+ },
+ "/home/workdir/banma-hyo/results_20261228_21/repo/frontend/src/data/learned_model_rain.json": {
+  "sha256": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b",
+  "matches_expected": true
+ },
+ "/home/workdir/banma-hyo/results_20261228_21/repo/frontend/src/data/learned_model_y_signals_p9.json": {
+  "sha256": "5194e13b06009d7527f4bde7bffa3ec7765c66ada4b689f324290566e0851ca3",
+[kept] r2
+[cells[1]]
+</cursor_untrusted_data_redacted>

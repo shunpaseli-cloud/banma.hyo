@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma_age_models/scripts; sed -n 280,340p 01_build_dataset.py; grep -n "TH_HORSE\\s*=" 01_build_dataset.py; grep -n "TH_HORSE" 01_build_dataset.py | head -3`});
+console.log(r.stdout.slice(0,5000));

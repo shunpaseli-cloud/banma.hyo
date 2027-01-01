@@ -1,0 +1,5 @@
+import { read, shell } from "bot/box";
+const r=await read({path:"/home/workdir/banma-hyo/validations/feature29_importance_20261227/baseline_check.py"});
+console.log(r.content);
+const s=await shell({command:`ls /home/workdir/banma-hyo/validations/retrain_prevweight_jockey_20261228/ | head -40`});
+console.log(s.stdout);

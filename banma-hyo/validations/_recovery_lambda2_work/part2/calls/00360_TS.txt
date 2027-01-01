@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${O}; ls -la --time-style=+%m%d-%H:%M stageB_features_a22.py stageB_patch_a22.py s6_*.py s7_*.py s5_*.py 2>/dev/null | awk '{print $5,$6,$7}'; head -30 stageB_features_a22.py; grep -n "2022-01-02\\|ANCHOR" stageB_features_a22.py stageB_patch_a22.py s6_*.py s7_*.py | head -40; ls s7_cache`});
+console.log(r.stdout.slice(-7000));

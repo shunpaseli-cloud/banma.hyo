@@ -1,0 +1,25 @@
+2027-01-01T15:16:07+09:00
+<cursor_untrusted_data_redacted source="TS">
+6:代わりにしたもの: est_moist は「直前の開催日の最終レースの公式水分」（発走前に確定。本番の気象推定式は2019〜2022年の発走前予報が無い）。
+25:    g=g.sort_values('race_no'); v=g.moist.dropna(); lastm[d]=float(v.iloc[-1]) if len(v) else np.nan
+28:R['lag_moist']=R.date.map(LAG)
+42:def mb(m): return 0 if m<1.5 else 1 if m<3 else 2
+55:        rc=R.loc[rid]; mo=rc.lag_moist if np.isfinite(rc.lag_moist) else 1.6
+59:        rrows.append(dict(rid=rid,date=d,layer=layer,sub=sub,n=n,moist_official=rc.moist,lag_moist=rc.lag_moist,kind=rc.kind,ctype=rc.ctype,cval=rc.cval,name=rc['name']))
+69:            sm=[q['y'] for q in Hh if q['y'] is not None and q['mb']==mb(mo)]
+82:                est_moist=mo,sled_weight=sl,body_weight=bw,sex_male=float(h.sex=='牡'),sex_gelding=float(h.sex=='セ'),field=n,race_no=int(rid[-2:]),gate=h.gate,
+84:                moist_x_body=mo*bw,moist_x_sled=mo*sl,body_x_sled=bw*sl,
+86:                same_jockey_n=len(sj),same_jockey_fin_mean=float(np.mean(sj)) if sj else np.nan,same_moist_bucket_n=len(sm),same_moist_bucket_fin_mean=float(np.mean(sm)) if sm else np.nan,
+138:            hist[h.key].append(dict(date=rc.date,y=y,jk=h.jockey,mb=mb(mo),sl=h.sled,bw=h.body_weight,nf=((n-h.finish)/(n-1) if n>1 else 0.5) if fin_ok else None,
+20:F['date']=F.rid.map(RR.date); F['layer']=F.rid.map(RR.layer); F['sub']=F.rid.map(RR['sub']); F['own_moist']=F.rid.map(RR.moist_official)
+21:F29=["est_moist","sled_weight","body_weight","age","sex_male","sex_gelding","field","race_no","gate","umaban","jockey_count","horse_starts","horse_prev_fin_mean","moist_x_body","moist_x_sled","body_x_sled","last5_fin_std","last5_fin_mean","same_jockey_n","same_jockey_fin_mean","same_moist_bucket_n","same_moist_bucket_fin_mean","sled_change_prev","sled_change_vs_last3mean","horse_win_streak","horse_win_rate_10","jockey_win_streak","jockey_win_rate_100","is_grade"]
+42:    tr=is_y&np.isfinite(y); own=F.own_moist.values; sw=F.est_moist.values
+43:    def subs_has(mask):
+45:    days_before=subs_has(tr); rain_before=subs_has(tr&(own>=1.8)); heavy_before=subs_has(tr&(own>=3.0))
+55:        if rain_before[i]>=10:
+59:                if mr is not None and rc.any(): raw[rc]=apply(mr,X[rc]); used[rc]='r'
+60:        if heavy_before[i]>=10:
+64:                if mh is not None: raw[hc]=apply(mh,np.hstack([X[hc],X[hc]])); used[hc]='hi'
+[kept] O, s, r
+[cells[8]]
+</cursor_untrusted_data_redacted>

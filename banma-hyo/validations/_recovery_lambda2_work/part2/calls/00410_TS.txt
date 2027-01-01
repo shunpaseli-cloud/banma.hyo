@@ -1,0 +1,3 @@
+import { read, shell } from "bot/box";
+const r=await shell({command:`cd ${N}; ls -la; head -c 1500 results.csv; echo; head -3 race_level.csv; cat selection.json | head -c 1500; grep -n "maxdiff\\|max_diff\\|diff" evaluate_v2.py | head`});
+console.log(r.stdout.slice(0,7000));

@@ -1,0 +1,15 @@
+---
+pid: 509895
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('/workspace/anauma/chaos_reforecast/reproduce.py')\ns=p.read_text()\ns=s.replace(\"warnings.filterwarnings('ignore',category=RuntimeWarning)\",\"\"\"warnings.filterwarnings('ignore',category=RuntimeWarning)\n# Dependency-free markdown export, avoiding optional tabulate.\ndef markdown_table(frame,index=False):\n columns=list(frame.columns)\n fmt=lambda v: str(v).replace('|','\\\\\\\\|').replace('\\\\n',' ')\n return '\\\\n'.join(['| '+' | '.join(map(fmt,columns))+' |','| '+' | '.join(['---']*len(columns))+' |']+['| '+' | '.join(fmt(v) for v in row)+' |' for row in frame.itertuples(index=False,name=None)])\npd.DataFrame.to_markdown=markdown_table\"\"\")\ns=s.replace(\"csvout('selections.csv',selectedrows);csvout('metrics.csv',metrics);\", \"\"\"# Descriptive full6703 baseline, including early races with null chaos probability.\nfor name,(ranks,typ,cost) in PRESETS.items():\n for tag,m in periods:\n  ix=np.where(universe&m)[0];n=len(ix)\n  if not n:continue\n  rt=payret[name][ix];invest=n*cost;returned=float(rt.sum())\n  metrics.append(dict(target='descriptive_full_data',preset=name,selection='all_available_without_probability_requirement',period=tag,eligible_R=n,selected_R=n,selection_pct=100.,hits=int((rt>0).sum()),hit_pct=100*float((rt>0).mean()),ticket_count=len(ranks),cost_per_race=cost,investment_yen=invest,payout_yen=returned,roi_pct=100*returned/invest,profit_yen=returned-invest,days=len(set(dates[ix])),under100_reference=n<100,max_return_yen=float(rt.max()),roi_remove_highest_payout_pct=100*(returned-rt.max())/(invest-cost),highest_payout_share_pct=100*rt.max()/returned if returned else np.nan))\ncsvout('selections.csv',selectedrows);csvout('metrics.csv',metrics);\"\"\")\ns=s.replace(\"audit=dict(created_jst=\", \"\"\"source_excluded=[dict(race_id=k,date=k[:4]+'-'+k[4:6]+'-'+k[6:8],reason='official race listed but not in completed canonical') for k in META if '20230101'<=k[:8]<='20261031' and k not in R]\ncsvout('source_excluded.csv',source_excluded)\naudit=dict(source_excluded_count=len(source_excluded),source_excluded_years=dict(collections.Counter(r['race_id'][:4] for r in source_excluded)),created_jst=\"\"\")\np.write_text(s)\nPY\nOPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 /workspace/anauma/chaos_reforecast/reproduce.py > /workspace/anauma/chaos_reforecast/run.log 2>&1"
+title: "書式依存を解消し全期間ベースラインと元データ除外監査を追加再実行"
+status: succeeded
+started_at: 2026-11-09T00:03:02.075Z
+running_for_ms: 28044    
+---
+
+---
+exit_code: 0
+elapsed_ms: 28044
+ended_at: 2026-11-09T00:03:30.119Z
+---

@@ -1,0 +1,79 @@
+---
+pid: 210430
+cwd: "/workspace"
+command: "mkdir -p /workspace/banma_results_20261205/raw /workspace/banma_results_20261204_v2/raw\n# Fetch official NAR pages for 12/4 remaining and 12/5 all\nUA='Mozilla/5.0 (compatible; BanmaHyoResults/1.0; +https://shunpaseli-cloud.github.io/banma.hyo/)'\ncd /tmp\n\n# 12/4 refund + races 10-12\ncurl -sS -A \"$UA\" -L --compressed -o /workspace/banma_results_20261204_v2/raw/refund_20261204.html \\\n  \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_babaCode=3&k_raceDate=2026/12/04\" \\\n  -D /workspace/banma_results_20261204_v2/raw/refund_20261204.hdr -w \"refund04 %{http_code} %{size_download}\\n\"\nfor n in 10 11 12; do\n  curl -sS -A \"$UA\" -L --compressed -o /workspace/banma_results_20261204_v2/raw/r$(printf '%02d' $n)_mark.html \\\n    \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_babaCode=3&k_raceDate=2026/12/04&k_raceNo=$n\" \\\n    -D /workspace/banma_results_20261204_v2/raw/r$(printf '%02d' $n)_mark.hdr -w \"r04_$n %{http_code} %{size_download}\\n\"\ndone\n\n# 12/5 refund + all 12 races + today top\ncurl -sS -A \"$UA\" -L --compressed -o /workspace/banma_results_20261205/raw/today_top.html \\\n  \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/TodayRaceInfoTop?k_raceDate=2026/12/05\" \\\n  -D /workspace/banma_results_20261205/raw/today_top.hdr -w \"today05 %{http_code} %{size_download}\\n\"\ncurl -sS -A \"$UA\" -L --compressed -o /workspace/banma_results_20261205/raw/refund_20261205.html \\\n  \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_babaCode=3&k_raceDate=2026/12/05\" \\\n  -D /workspace/banma_results_20261205/raw/refund_20261205.hdr -w \"refund05 %{http_code} %{size_download}\\n\"\nfor n in $(seq 1 12); do\n  curl -sS -A \"$UA\" -L --compressed -o /workspace/banma_results_20261205/raw/r$(printf '%02d' $n)_mark.html \\\n    \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_babaCode=3&k_raceDate=2026/12/05&k_raceNo=$n\" \\\n    -D /workspace/banma_results_20261205/raw/r$(printf '%02d' $n)_mark.hdr -w \"r05_$n %{http_code} %{size_download}\\n\"\ndone\n\ndate\n# size check\nls -la /workspace/banma_results_20261204_v2/raw /workspace/banma_results_20261205/raw | sed -n '1,80p'\n"
+title: "Download official NAR result HTML for Dec 4–5"
+status: succeeded
+started_at: 2026-12-05T19:06:44.636Z
+running_for_ms: 43558    
+---
+refund04 200 304781
+r04_10 200 72843
+r04_11 200 72397
+r04_12 200 74527
+today05 200 50541
+refund05 200 299359
+r05_1 200 64163
+r05_2 200 61176
+r05_3 200 60594
+r05_4 200 64144
+r05_5 200 64142
+r05_6 200 64134
+r05_7 200 64139
+r05_8 200 64126
+r05_9 200 64026
+r05_10 200 64137
+r05_11 200 60615
+r05_12 200 64082
+Sun Dec  6 04:07:28 JST 2026
+/workspace/banma_results_20261204_v2/raw:
+total 544
+drwxr-xr-x 2 box box   4096 Dec  6 04:06 .
+drwxr-xr-x 3 box box   4096 Dec  6 04:06 ..
+-rw-r--r-- 1 box box   1232 Dec  6 04:06 r10_mark.hdr
+-rw-r--r-- 1 box box  72843 Dec  6 04:06 r10_mark.html
+-rw-r--r-- 1 box box   1232 Dec  6 04:06 r11_mark.hdr
+-rw-r--r-- 1 box box  72397 Dec  6 04:06 r11_mark.html
+-rw-r--r-- 1 box box   1232 Dec  6 04:06 r12_mark.hdr
+-rw-r--r-- 1 box box  74527 Dec  6 04:06 r12_mark.html
+-rw-r--r-- 1 box box   1232 Dec  6 04:06 refund_20261204.hdr
+-rw-r--r-- 1 box box 304781 Dec  6 04:06 refund_20261204.html
+
+/workspace/banma_results_20261205/raw:
+total 1168
+drwxr-xr-x 2 box box   4096 Dec  6 04:07 .
+drwxr-xr-x 3 box box   4096 Dec  6 04:06 ..
+-rw-r--r-- 1 box box   1232 Dec  6 04:07 r01_mark.hdr
+-rw-r--r-- 1 box box  64163 Dec  6 04:07 r01_mark.html
+-rw-r--r-- 1 box box   1232 Dec  6 04:07 r02_mark.hdr
+-rw-r--r-- 1 box box  61176 Dec  6 04:07 r02_mark.html
+-rw-r--r-- 1 box box   1232 Dec  6 04:07 r03_mark.hdr
+-rw-r--r-- 1 box box  60594 Dec  6 04:07 r03_mark.html
+-rw-r--r-- 1 box box   1232 Dec  6 04:07 r04_mark.hdr
+-rw-r--r-- 1 box box  64144 Dec  6 04:07 r04_mark.html
+-rw-r--r-- 1 box box   1232 Dec  6 04:07 r05_mark.hdr
+-rw-r--r-- 1 box box  64142 Dec  6 04:07 r05_mark.html
+-rw-r--r-- 1 box box   1232 Dec  6 04:07 r06_mark.hdr
+-rw-r--r-- 1 box box  64134 Dec  6 04:07 r06_mark.html
+-rw-r--r-- 1 box box   1231 Dec  6 04:07 r07_mark.hdr
+-rw-r--r-- 1 box box  64139 Dec  6 04:07 r07_mark.html
+-rw-r--r-- 1 box box   1232 Dec  6 04:07 r08_mark.hdr
+-rw-r--r-- 1 box box  64126 Dec  6 04:07 r08_mark.html
+-rw-r--r-- 1 box box   1232 Dec  6 04:07 r09_mark.hdr
+-rw-r--r-- 1 box box  64026 Dec  6 04:07 r09_mark.html
+-rw-r--r-- 1 box box   1232 Dec  6 04:07 r10_mark.hdr
+-rw-r--r-- 1 box box  64137 Dec  6 04:07 r10_mark.html
+-rw-r--r-- 1 box box   1232 Dec  6 04:07 r11_mark.hdr
+-rw-r--r-- 1 box box  60615 Dec  6 04:07 r11_mark.html
+-rw-r--r-- 1 box box   1232 Dec  6 04:07 r12_mark.hdr
+-rw-r--r-- 1 box box  64082 Dec  6 04:07 r12_mark.html
+-rw-r--r-- 1 box box   1232 Dec  6 04:06 refund_20261205.hdr
+-rw-r--r-- 1 box box 299359 Dec  6 04:07 refund_20261205.html
+-rw-r--r-- 1 box box   1240 Dec  6 04:06 today_top.hdr
+-rw-r--r-- 1 box box  50541 Dec  6 04:06 today_top.html
+
+---
+exit_code: 0
+elapsed_ms: 43558
+ended_at: 2026-12-05T19:07:28.194Z
+---

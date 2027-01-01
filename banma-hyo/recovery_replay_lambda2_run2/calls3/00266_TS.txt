@@ -1,0 +1,3 @@
+import { read } from "bot/box";
+const r=await read({path:"/home/workdir/banma-hyo/validations/continuous_moisture_feature_20261228/engine.py",limit:80});
+console.log(r.content);

@@ -1,0 +1,12 @@
+import { writeFile, shell } from "bot/box";
+let p3=p2.replace("OPT=dict(st='st2',gr='gbg')",
+`A['gk']=[AR.kind.get(r,'')=='重賞' for r in A.rid]
+A['gk2']=A.gk&(A.date.astype(str)>='2023-04-30')
+OPT=dict(st='st2',gr=os.environ.get('GRFLAG','gk'))
+print('重賞フラグ',OPT['gr'])`)
+.replace("pd.DataFrame(rows).to_csv(f'{OUT}/s8b_graded_variants.csv'","pd.DataFrame(rows).to_csv(f'{OUT}/s8b_graded_variants_'+OPT['gr']+'.csv'")
+.replace("C.to_csv(f'{OUT}/s8b_logit_feat_check.csv'","C.to_csv(f'{OUT}/s8b_logit_feat_check_'+OPT['gr']+'.csv'")
+.replace("open(f'{OUT}/s8b_cache_wf4.pkl','wb')","open(f'{OUT}/s8b_cache_wf4_'+OPT['gr']+'.pkl','wb')");
+await writeFile({path:O+"/s8b_graded.py",contents:p3});
+const [a,b]=await Promise.all(["gk","gk2"].map(f=>shell({command:`cd ${O}; GRFLAG=${f} OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s8b_graded.py 2>&1 | grep -v Warning | grep -v "^status\\|^BG名" | tail -20`,block_until_ms:780000})));
+console.log(a.stdout.slice(-3500)); console.log(b.stdout.slice(-3500),b.stderr.slice(-500));

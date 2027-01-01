@@ -1,0 +1,10 @@
+2027-01-01T22:06:47+09:00
+<cursor_untrusted_data_redacted source="TS">
+[note] Line 9 ran with `var CAP` in place of `globalThis.CAP`: a top-level declaration keeps a value for later cells, which read it as `CAP`.
+[note] Line 9 ran with `var BC` in place of `globalThis.BC`: a top-level declaration keeps a value for later cells, which read it as `BC`.
+[stderr]
+TypeError: Cannot read properties of undefined (reading 'result')
+    at cell:///cells/2.js:4:93
+[kept] f, L, j
+[cells[2]]
+</cursor_untrusted_data_redacted>

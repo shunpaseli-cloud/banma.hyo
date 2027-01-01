@@ -1,0 +1,96 @@
+2027-01-01T15:54:29+09:00
+<cursor_untrusted_data_redacted source="TS">
+"""Rain-model review engine (2026-12-06). Extends the explore-loop / heavy-track Y-layer walk-forward engine.
+Baseline cfg (B_cur) reproduces production y_signals_p9 (= explore_loop T2_int_s2_trown):
+  normal ridge (lam 0.92/day, ridge 1) + rain model (train rows: OWN official >= 1.8, switch: LAG >= 1.8)
+  + heavy interaction model (train: [x, x*(OWN>=3.0)] on all Y rows; gate: pre-race S2 >= 3.0 overrides).
+Point-in-time: prediction-row switches use LAG (previous official reading) / S2 (v2 stage2 pre-race forecast,
+falls back to LAG before 2024-01-20). OWN (the race's own official) is used ONLY for training-row labels of
+past races (known after those races), never on prediction rows.
+Extra options (all default off = baseline):
+  heavy_lab   training-label threshold for heavy rows (default = heavy gate)
+  h_win_days  heavy fit uses only rows within N calendar days before the day (uniform weights if h_lam==1)
+  h_lam       decay per meeting day for the heavy fit (default = lam)
+  h_wet_races int: heavy-labelled rows only from the most recent N heavy-labelled races (older heavy rows dropped)
+              sep: heavy fit on rows of the most recent N heavy-labelled races
+  h_ridge     ridge lambda for the heavy fit (default 1)
+  h_int_cols  list of feature names that get the interaction term (default all)
+  h_trfeat_own  training rows of the heavy fit use the race's OWN official moisture in est_moist & products
+  r_win_days / r_lam  same for the 1.8% rain model
+"""
+import datetime
+from pathlib import Path
+import numpy as np
+import engine_base as B
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "outputs"; INP = ROOT / "inputs"
+WARM = B.WARM
+
+
+class Data(B.Data):
+    def __init__(self):
+        super().__init__()
+        s = np.load(INP / "moisture_sources.npz")
+        self.src = {k: s[k] for k in s.files}
+        L = self.src["LAG"]
+        self.src["OWNTR"] = np.where(np.isfinite(self.src["OWN"]), self.src["OWN"], L)
+        self.ord = np.array([datetime.date.fromisoformat(d).toordinal() for d in self.days])
+        self.ex_names = ["form_last1", "form_slope", "top3_streak", "class_up", "class_down", "wet_x", "sled_rel"]
+        self.names = list(self.f29) + self.ex_names
+
+    def ms(self, name):
+        L = self.src["LAG"]
+        if name == "LAG": return L
+        if name in ("OWN", "OWNTR"): return self.src["OWNTR"]
+        v = self.src[name]
+        return np.where(np.isfinite(v), v, L)
+
+    def feats(self, fs, msrc):
+        X29 = self.X29.copy()
+        if msrc != "LAG":
+            mm = self.ms(msrc)
+            X29[:, self.ci["est_moist"]] = mm
+            X29[:, self.ci["moist_x_body"]] = mm * X29[:, self.ci["body_weight"]]
+            X29[:, self.ci["moist_x_sled"]] = mm * X29[:, self.ci["sled_weight"]]
+        parts = {"29": X29, "ex": self.Xex}
+        return np.hstack([parts[p] for p in fs])
+
+
+def _subs_has(D, mask):
+    h = np.zeros(len(D.days), bool); h[np.unique(D.DN[mask])] = True; return np.cumsum(h) - h
+
+
+def _recent_races(D, mask, n):
+    """rows of the n most recent races (by meeting day, then race id) among rows in mask"""
+    if not mask.any(): return mask
+    idx = np.where(mask)[0]
+    rids, first = np.unique(D.rid[idx], return_index=True)
+    dn = D.DN[idx][first]
+    o = np.lexsort((rids, dn))
+    keep = set(rids[o[-n:]].tolist())
+    out = np.zeros_like(mask); out[idx] = np.isin(D.rid[idx], list(keep))
+    return out
+=====
+9:K = 0.05; WARM = 10; Y_SUBS = ("pure_2", "pure_3", "mixed_3_4plus")
+13:class Data:
+26:        self.days = sorted(set(self.date.tolist())); di = {d: i for i, d in enumerate(self.days)}
+27:        self.DN = np.array([di[d] for d in self.date]); self.first_eval = di[EVAL_START]
+33:        self.is_y = np.isin(self.sub, list(Y_SUBS)); self.is_o = self.sub == "pure_O"
+34:        self.row_layer = np.array([self.layer_of.get(r, "warm") for r in self.rid])
+36:        d0 = [datetime.date.fromisoformat(d) for d in self.days]
+57:def standardize(Xa):
+64:def fit_ridge(Xa, ya, w, lam=1.0):
+121:def apply(model, Xa):
+165:    day_has = np.zeros(len(D.days), bool); day_has[np.unique(D.DN[tr])] = True
+168:        h = np.zeros(len(D.days), bool); h[np.unique(D.DN[mask])] = True; return np.cumsum(h) - h
+172:    for i in range(len(D.days)):
+173:        cur = (D.DN == i) & pred_mask
+174:        if days_before[i] < WARM: continue
+182:            past = tr & (D.DN < fit_day)
+183:            if win: past &= D.DN >= fit_day - win
+184:            w = lam ** (fit_day - 1 - D.DN).astype(float) * extra_w
+194:            if thr is not None and rain_before[fit_day] >= WARM: models["r"] = fit(past & (mtr >= thr), "r")
+195:            if heavy and heavy_before[fit_day] >= WARM: models["h"] = fit(past & (mtr >= heavy), "h")
+[kept] r
+[cells[3]]
+</cursor_untrusted_data_redacted>

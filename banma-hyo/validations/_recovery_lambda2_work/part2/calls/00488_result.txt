@@ -1,0 +1,22 @@
+2027-01-01T20:53:48+09:00
+<cursor_untrusted_data_redacted source="TS">
+import sys, json, pickle, importlib.util as iu, numpy as np, pandas as pd
+ROOT = "/workspace/banma_seasonal_why_20261214"; OUT = f"{ROOT}/outputs"
+sp = iu.spec_from_file_location("SL", "/home/workdir/banma-hyo/validations/v3_weight_sweep_20261213/scripts/sweeplib.py"); SL = iu.module_from_spec(sp); sp.loader.exec_module(SL)
+K = SL.K; ONm = SL.ONm; ri = SL.ri
+OB = np.load(f"{OUT}/o_base_recomputed.npz")
+import itertools
+C_ = {n: np.array(list(itertools.combinations(range(n), 3))) for n in range(3, 17)}
+PERM = list(itertools.permutations(range(3)))
+def pl_boxes(S):
+    box = np.full((len(K.races), 3), -1)
+    for (kind, n), (L, rows) in K.G.items():
+        if kind != "PL": continue
+        m_ = ONm[L]; Ls = L[m_]; 
+        if not len(Ls): continue
+        rr = rows[m_]; SS = S[rr]; U = K.u[rr]
+        p = np.exp(SS - SS.max(1, keepdims=True)); p /= p.sum(1, keepdims=True); C = C_[n]; t = np.zeros((len(Ls), len(C)))
+        for a, b, c in PERM:
+            pa, pb, pc = p[:, C[:, a]], p[:, C[:, b]], p[:, C[:, c]
+[output trimmed, 3182 bytes — first 1024 bytes kept; re-run TS if needed]
+</cursor_untrusted_data_redacted>

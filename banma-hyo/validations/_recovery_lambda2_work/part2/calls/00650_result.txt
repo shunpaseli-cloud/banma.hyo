@@ -1,0 +1,18 @@
+2027-01-01T22:22:00+09:00
+<cursor_untrusted_data_redacted source="TS">
+[note] `box.shell` waits at most 780000 ms (13 minutes) in one call, so block_until_ms 820000 was taken as 780000.
+2022_07 {'racelist': 168, 'payback': 173, 'horselist': 1571} dates 14
+2022_08 {'racelist': 156, 'payback': 158, 'horselist': 1452} dates 13
+saved a_history_2019_2022_v2.csv 63779
+saved b_runner_prerace_attrs_2019_2026_v2.csv 130108
+saved c_trainer_owner_change_2019_2026_v2.csv 130108
+saved races_moisture_payout_2019_2026_recovery.csv 13963
+CHECK a rows 63779 (record 63,779)
+CHECK b base-period rows 65981 missing pre_career 0 (record 65,063, 0 missing)
+CHECK c base trainer_changed 252 owner_changed 250 (record 252 / 250)
+CHECK base races 7020 (record 6,979)
+CHECK pre_career next-run increments consistent 125658 / 127375
+CHECK same-name different horses in a 0
+[kept] r
+[cells[35]]
+</cursor_untrusted_data_redacted>

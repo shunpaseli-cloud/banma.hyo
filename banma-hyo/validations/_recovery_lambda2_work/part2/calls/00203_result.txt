@@ -1,0 +1,63 @@
+2027-01-01T15:25:35+09:00
+<cursor_untrusted_data_redacted source="TS">
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""段階B v3（v1のそり重量の読み違い＝2023年以降で最大15%欠損を b の pre_sled_kg で補い、帯平均をNaN無視にした版。v1・v2出力は残す）: 発走前の特徴量（その開催日より前の結果だけで作る。同じ日の結果は日が終わってから�
+- Y層用: 本番29特徴（validations/feature29_importance_20261227/build_features29.py と同じ定義）＋追加7信号（/workspace/banma_age_models/scripts/01_build_dataset.py と同じ定義）
+- O層用: card F1 17特徴（/workspace/banma_card_horse_score_experiment/pipeline.py）＋R5_elo 2特徴（/workspace/banma_fieldlevel/scripts/fl_features.py、K=24, R0=1500）
+代わりにしたもの: est_moist は「直前の開催日の最終レースの公式水分」（発走前に確定。本番の気象推定式は2019〜2022年の発走前予報が無い）。
+出力: B_feat_v3.pkl（出走馬ごと）, B_race_v3.pkl（レースごと: 層・水分など）。既にあれば作り直さない。"""
+import os, math, re, json, datetime as dt
+from collections import defaultdict
+import numpy as np, pandas as pd
+OUT=os.path.dirname(os.path.abspath(__file__))
+if os.path.exists(f'{OUT}/B_feat_v3.pkl'): raise SystemExit('段階Bは済み')
+R=pd.read_pickle(f'{OUT}/A_races.pkl'); H=pd.read_pickle(f'{OUT}/A_horses.pkl')
+ST=pd.read_csv('/home/workdir/banma-hyo/data_dig_lambda2/outputs/d_status_history_v4.csv',usecols=['rid','umaban','post_status'])
+H=H.merge(ST,on=['rid','umaban'],how='left')
+BS=pd.read_csv('/home/workdir/banma-hyo/data_dig_lambda2/outputs/b_runner_prerace_attrs_2019_2026_v2.csv',usecols=['rid','umaban','pre_sled_kg'])
+H=H.merge(BS,on=['rid','umaban'],how='left'); H['sled']=H.pre_sled_kg.fillna(H.sled)
+H['status2']=H.post_status.fillna(H.status)
+H['starter']=H.status2.isin(['finished','dnf','disqualified'])
+H['dnf']=H.status2.isin(['dnf','disqualified'])
+R=R.set_index('rid')
+# 直前の開催日の最終レース公式水分（LAG）
+days=sorted(R.date.unique()); lastm={}
+for d,g in R.reset_index().groupby('date'):
+    g=g.sort_values('race_no'); v=g.moist.dropna(); lastm[d]=float(v.iloc[-1]) if len(v) else np.nan
+LAG={}; prev=np.nan
+for d in days: LAG[d]=prev; prev=lastm[d] if np.isfinite(lastm[d]) else prev
+R['lag_moist']=R.date.map(LAG)
+# クラス（ctype=年齢区分、cval=小さいほど上）
+FW=str.maketrans('０１２３４５６７８９ＡＢＣＤＥ－','0123456789ABCDE-')
+stageB_features_v3.py:11:OUT=os.path.dirname(os.path.abspath(__file__))
+stageB_features_v3.py:12:if os.path.exists(f'{OUT}/B_feat_v3.pkl'): raise SystemExit('段階Bは済み')
+stageB_features_v3.py:13:R=pd.read_pickle(f'{OUT}/A_races.pkl'); H=pd.read_pickle(f'{OUT}/A_horses.pkl')
+stageB_features_v3.py:14:ST=pd.read_csv('/home/workdir/banma-hyo/data_dig_lambda2/outputs/d_status_history_v4.csv',usecols=['rid','umaban','post_status'])
+stageB_features_v3.py:16:BS=pd.read_csv('/home/workdir/banma-hyo/data_dig_lambda2/outputs/b_runner_prerace_attrs_2019_2026_v2.csv',usecols=['rid','umaban','pre_sled_kg'])
+stageB_features_v3.py:148:F.to_pickle(f'{OUT}/B_feat_v3.pkl'); RR.to_pickle(f'{OUT}/B_race_v3.pkl')
+stageB_patch_v4.py:10:OUT=os.path.dirname(os.path.abspath(__file__)); V='/home/workdir/banma-hyo/validations'
+stageB_patch_v4.py:11:F=pd.read_pickle(f'{OUT}/B_feat_v3.pkl'); A=pd.read_pickle(f'{OUT}/A_horses.pkl'); R=pd.read_pickle(f'{OUT}/A_races.pkl').set_index('rid')
+stageB_patch_v4.py:28:F4.to_pickle(f'{OUT}/B_feat_v4.pkl')
+stageB_patch_v5.py:7:OUT=os.path.dirname(os.path.abspath(__file__))
+stageB_patch_v5.py:8:F=pd.read_pickle(f'{OUT}/B_feat_v4.pkl'); A=pd.read_pickle(f'{OUT}/A_horses.pkl'); R=pd.read_pickle(f'{OUT}/A_races.pkl').set_index('rid')
+stageB_patch_v5.py:36:F5.to_pickle(f'{OUT}/B_feat_v5.pkl')
+stageC_scores_v5.py:18:OUT=os.path.dirname(os.path.abspath(__file__))
+stageC_scores_v5.py:19:F=pd.read_pickle(f'{OUT}/B_feat_v5.pkl'); RR=pd.read_pickle(f'{OUT}/B_race_v3.pkl').set_index('rid')
+stageC_scores_v5.py:36:if not os.path.exists(f'{OUT}/C_y_raw_v5.npz'):
+stageC_scores_v5.py:65:    np.savez(f'{OUT}/C_y_raw_v5.npz',raw=raw,used=used.astype(str))
+stageC_scores_v5.py:75:if not os.path.exists(f'{OUT}/C_o_score_v5.npz'):
+stageC_scores_v5.py:103:    np.savez(f'{OUT}/C_o_score_v5.npz',score=score); json.dump(info,open(f'{OUT}/C_o_info_v5.json','w'))
+stageC_scores_v5.py:106:yr=np.load(f'{OUT}/C_y_raw_v5.npz',allow_pickle=True); os_=np.load(f'{OUT}/C_o_score_v5.npz')
+stageC_scores_v5.py:115:S.to_pickle(f'{OUT}/C_horse_scores_v5.pkl'); print('scored rows',int(np.isfinite(S.score).sum()),'/',len(S))
+stageD_evaluate_v3.py:16:OUT=os.path.dirname(os.path.abspath(__file__)); W=f'{OUT}/v3'; V='/home/workdir/banma-hyo/validations'
+stageD_evaluate_v3.py:18:S=pd.read_pickle(f'{OUT}/C_horse_scores_v5.pkl'); F=pd.read_pickle(f'{OUT}/B_feat_v5.pkl'); RR=pd.read_pickle(f'{OUT}/B_race_v3.pkl').set_index('rid')
+stageD_evaluate_v3.py:19:A=pd.read_pickle(f'{OUT}/A_horses.pkl'); AR=pd.read_pickle(f'{OUT}/A_races.pkl').set_index('rid')
+stageD_evaluate_v3.py:20:RD=pd.read_csv(f'{V}/missed_horse_profile_20270101/race_dataset.csv',encoding='utf-8-sig').set_index('rid')
+stageD_evaluate_v3.py:23:P=pd.read_pickle(f'{OUT}/A_payouts.pkl'); pays={r:[(frozenset(c),y) for c,y in zip(g.combo,g.yen)] for r,g in P.groupby('rid')}
+stageD_evaluate_v3.py:118:BRC=pd.read_csv(f'{V}/one_hit_vs_zero_hit_20261228/_baseline_race.csv').set_index('rid')
+stageD_evaluate_v3.py:119:BH=pd.read_csv(f'{V}/one_hit_vs_zero_hit_20261228/_baseline_horse_scores.csv'); BHs={(r,int(u)):s for r,u,s in zip(BH.rid,BH.umaban,BH.score)}
+stageD_evaluate_v3.py:154:p=f'{OUT}/horse_scores_2019_2026_v3.csv'
+[kept] B, r
+[cells[22]]
+</cursor_untrusted_data_redacted>

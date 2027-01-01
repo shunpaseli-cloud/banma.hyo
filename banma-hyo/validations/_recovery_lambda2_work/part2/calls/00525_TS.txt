@@ -1,0 +1,83 @@
+import { writeFile, shell } from "bot/box";
+await writeFile({path:W+"/s1_extend.py",contents:`#!/usr/bin/env python3
+"""H_prev_all3 >=4歳平場 (O_H50 + class_up + PL box) の凍結延長。入力はすべて読み取りのみ、出力は age4flat_lambda2/ のみ。"""
+import sys, json, pickle, unicodedata, re, time
+import numpy as np, pandas as pd
+sys.path.insert(0, "/workspace/banma_exp_age4_retrain/scripts")
+from common import *            # OE, P, F, FEATS_ELO, load_frame, Kit
+from scipy.optimize import minimize
+sys.path.insert(0, "/workspace/banma_fieldlevel/scripts"); import fl_features as FL
+OUT = "/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2"
+H = "/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101"
+t0 = time.time()
+# ---- parse_class: build_dataset.py からの逐語コピー（import すると races_unified.json を書くため import しない）
+N=lambda s: unicodedata.normalize('NFKC', s or '')
+LAD={'A1':1,'A2':2,'B1':3,'B2':4,'B3':5,'B4':6,'C1':7,'C2':8}
+def parse_class(name):
+    n=N(name).replace(' ','').replace('\\u3000','')
+    ms=list(re.finditer(r'([23])歳([A-D])(?:-(\\d+))?', n)); m=ms[-1] if ms else None
+    if m: return ('Y', 'ABCD'.index(m.group(2))+1 + (int(m.group(3))/20 if m.group(3) else 0.0), m.group(0))
+    ms=list(re.finditer(r'([ABC][12]|B[34])(?:-(\\d+))?', n)); m=ms[-1] if ms else None
+    if m: return ('G', LAD[m.group(1)] + (int(m.group(2))/20 if m.group(2) else 0.0), m.group(0))
+    if 'オープン' in n: return ('G', 0.0, 'オープン')
+    if '選抜' in n: return (('Y',0.5,'2歳選抜') if '2歳選抜' in n else ('G',0.0,'選抜'))
+    if n.endswith('2歳新馬'): return ('Y', 5.0, '2歳新馬')
+    return (None, None, None)
+U = json.load(open("/workspace/banma_card_horse_score_experiment/races_unified.json"))
+have = {r["rid"] for r in U}
+E = json.load(open(f"{H}/canonical_races_ext.json"))
+new = []
+for r in E:
+    if r["date"] < "2026-11-08" or r["race_id"] in have: continue
+    hs = []
+    for e in r["entries"]:
+        st = {'finished':'finished','競走中止':'did_not_finish','失格':'disqualified'}[e['status']]
+        hs.append(dict(no=int(e['umaban']), key=N(e['name'])+'|'+str(e['birth_date']), age=int(e['age']), sex=e['sex'], birth=str(e['birth_date']), w=e['sled_weight'],
+                       jockey=e['jockey'], finish=e['finish'], status=st, starter=True, popularity=None))
+    ct, cv, craw = parse_class(r['name'])
+    new.append(dict(rid=r['race_id'], date=r['date'], name=r['name'], ctype=ct, cval=cv, craw=craw, horses=hs,
+                    trifecta=[x['combo'] for x in r['trifecta_payouts']], tri_yen=[x['yen'] for x in r['trifecta_payouts']], pdf_verified=None, src='canonical_ext'))
+ALL = sorted(U + new, key=lambda x: (x['date'], x['rid']))
+print("U", len(U), "new", len(new), "U>=11-08", sum(r['date'] >= '2026-11-08' for r in U), flush=True)
+# ---- features (same code, all data)
+fe = P.build_features(ALL)
+base, rel = FL.build(ALL)
+cols = [c for cand in FL.CANDS for c in FL.colnames(cand)]
+for r in fe:
+    for x in r["rows"]:
+        d = rel.get((r["rid"], int(x["no"])))
+        if d is None: raise SystemExit(f"fl missing {r['rid']} {x['no']}")
+        for k, v in zip(cols, [v for cand in FL.CANDS for v in d[cand]]): x["f"][k] = v
+print("features built", round(time.time() - t0, 1), flush=True)
+# ---- verify old rows vs original frozen frame
+fr0 = load_frame(); fd0 = {r["rid"]: r for r in fr0}; fdn = {r["rid"]: r for r in fe}
+nrow = 0; maxd = 0.0; nbad = 0; missing = 0; rowmis = 0
+for rid, r0 in fd0.items():
+    rn = fdn.get(rid)
+    if rn is None: missing += 1; continue
+    if [x["no"] for x in r0["rows"]] != [x["no"] for x in rn["rows"]] or r0["rtype"] != rn["rtype"]: rowmis += 1; continue
+    for a, b in zip(r0["rows"], rn["rows"]):
+        dd = max(abs(a["f"][k] - b["f"][k]) for k in FEATS_ELO); maxd = max(maxd, dd); nbad += dd > 1e-9; nrow += 1
+ver = dict(old_races=len(fd0), missing_in_rebuild=missing, row_or_rtype_mismatch=rowmis, rows_compared=nrow, rows_feat_diff_gt_1e9=int(nbad), max_abs_feat_diff=maxd)
+print("verify", ver, flush=True)
+# ---- frozen monthly models (Oct, Nov 2026) reproduced with identical training data & code
+def isW(d): return d[5:7] in ("12", "01", "02")
+def fit_month(fr, mo, feats=FEATS_ELO, wf=0.5):
+    start = mo + '-01'; s = isW(start)
+    tr = [r for r in fr if r['date'] < start and r['rtype'] == 'pure_O']
+    mu, sd = P.standardize_stats(tr, feats, 'O')
+    def tx(r):
+        rr = dict(r); rr['rows'] = [dict(x, f={k: (x['f'][k] - mu[i]) / sd[i] for i, k in enumerate(feats)}) for x in r['rows'] if x['band'] == 'O']; return rr
+    dd = {r['rid']: r['date'] for r in tr}
+    X, M, O, Wt = OE.pack_w([tx(r) for r in tr], feats, lambda r, n: False, lambda rid: 1.0 if isW(dd[rid]) == s else wf)
+    beta = minimize(OE.pl_negll_w, np.zeros(X.shape[2]), args=(X, M, O, P.LAMBDA, Wt), jac=True, method='L-BFGS-B', options=dict(maxiter=500)).x
+    return mu, sd, beta, len(tr)
+def score(r, m): mu, sd, beta, _ = m; Z = (np.array([[x['f'][k] for k in FEATS_ELO] for x in r['rows']]) - mu) / sd; return Z @ beta
+MOD = {mo: fit_month(fr0, mo) for mo in ("2026-10", "2026-11")}
+json.dump({mo: dict(mu=list(map(float, m[0])), sd=list(map(float, m[1])), beta=list(map(float, m[2])), n_train=m[3], feats=FEATS_ELO) for mo, m in MOD.items()},
+          open(f"{OUT}/frozen_model_oct_nov2026.json", "w"), indent=1)
+print("models fitted", round(time.time() - t0, 1), flush=True)
+pickle.dump(dict(fe_new=[r for r in fe if r['date'] >= '2026-10-01'], ver=ver), open(f"{OUT}/fe_from_oct.pkl", "wb"))
+`});
+const r=await shell({command:`cd ${W}; timeout 1500 python3 s1_extend.py 2>&1 | tail -20`, block_until_ms:1500000});
+console.log(r.stdout.slice(-5000), r.stderr?.slice(-2000));

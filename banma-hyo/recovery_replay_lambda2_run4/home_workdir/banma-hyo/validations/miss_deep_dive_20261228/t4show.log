@@ -1,0 +1,6 @@
+import pandas as pd
+pd.set_option('display.width',300); pd.set_option('display.max_rows',300); pd.set_option('display.max_colwidth',30)
+B=pd.read_csv('t4_gate_bootstrap.csv', encoding='utf-8-sig'); B['gate']=B.gate.str[:28]
+print(B.iloc[18:40].round(2).to_string())
+E=pd.read_csv('t4_gate_metrics_by_period_layer.csv', encoding='utf-8-sig'); E['gate']=E.gate.str[:28]
+print(E[(E.layer!='3層合計') & E.period.isin(['2026年テスト','全期間 2023–2026']) & ~E.gate.str.startswith('本番推奨ゲート（近似）かつ')][['gate','period','layer','n_all','n_kept','retention','hits','hit_rate','roi','zero','zero_rate','base_hits','base_hit_rate','base_roi','base_zero']].round(2).to_string())

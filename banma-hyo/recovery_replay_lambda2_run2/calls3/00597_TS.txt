@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma_age_models/scripts; sed -n 160,255p 01_build_dataset.py | cut -c1-220`});
+console.log(r.stdout.slice(0,6000));

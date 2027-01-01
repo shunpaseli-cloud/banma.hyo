@@ -1,0 +1,21 @@
+import { writeFile, shell } from "bot/box";
+const pre={
+ saved:"1月1日（日本時間）、MDE の計算・候補の位置付けの前",
+ purpose:"2021〜2026年のデータで、v4e相当との差を偶然と見分けられる最小の差（MDE）を見積もり、今日までの候補をその基準で位置付ける",
+ alpha:"両側5%", power:"80%", multiplier:"MDE = (1.960 + 0.8416) × σ = 2.8016 × σ（σ は差の標準誤差。正規近似）",
+ periods:["2024年（1年）","2025年（1年）","2026年（1年）","2024〜2026年（3年）"],
+ slices:["全体","≤3歳","≥4歳平場","重賞"], metrics:["的中数の差（本数）","回収率の差（ポイント、600円/R・三連単3頭BOX）"],
+ method_A_empirical:{desc:"実在する候補と v4e相当の、同じレースどうしの差（対応のある差）を開催日単位でブートストラップ（B=10000、seed 20270101）し、差の標準偏差 σ を測る",
+   candidates_with_race_level:"M1〜M6（race_level.csv）、M2flat・P1〜P6（o_half_race_level.csv）、O1〜O4・Y1・Y2（season_near_v3_race_level.csv）、D088・D090（ydecay_race_level.csv）、A・B（ydecay2_race_level.csv）、C10・C14（loop_redo の _race_out.pkl の conf、照合できれば）、配当重み ≥4歳平場（v4e_component_weighted の _results.pkl、照合できれば）",
+   note:"σ は候補ごとに違う（BOX が変わるレースの割合で決まる）。実測の σ と変化率の関係も示す"},
+ method_B_simulation:{desc:"変化するレースの割合 f を仮定した帰無シミュレーション。f の割合のレースで、候補の結果を同じ層・同じ年の v4e の別レースの結果（的中・払戻）に置き換える（候補と v4e の平均は同じ＝差0の帰無）。これを開催日単位の再抽出と組み合わせず、置き換えの乱数だけで 2000 回繰り返して差の標準偏差 σ_f を測る",
+   f_grid:[0.02,0.05,0.10,0.25,0.50,1.00], note:"置き換えは変化したBOXが v4e と無関係な3頭になる想定なので、実際（2頭共通が多い）より σ を大きめに見積もる。上限の目安として使う"},
+ primary_mde_table:"方法B の f=0.10（今日の主な候補の典型的な変化率）と、方法A の候補別 σ の中央値を並べる",
+ position_rule:{ratio:"比率 = 候補の差 ÷ その候補に当てはまる MDE（race-level がある候補は方法A の候補別 σ、無い候補は報告された変化レース数から方法B の f を当てた MDE。どちらも無ければ f=0.10 の MDE を参考として使い、その旨を書く）",
+   judgement:"比率 ≥ 1.0 で、かつ差が基準より良い向き → 検出可能。0.70 ≤ 比率 < 1.0 → 境界（両側5%では有意だが80%検出力の MDE 未満）。比率 < 0.70 → 偶然の範囲。悪い向きで比率≥0.70 は『悪化を検出』",
+   baseline:"原則 v4e相当。合議BOX は H_prev_all3 が基準なので、その基準との差で位置付ける"},
+ candidate_search:"validations/ 以下と data_dig_lambda2 を rg で探す。見つからない候補は推定で埋めず『出力が見つからない』と書く",
+ no_shadow_log:true, no_score_file:true, stop_rule:"使用量90%で即停止し途中結果を残す"};
+await writeFile({path:N+"/preregistered_mde.json",contents:JSON.stringify(pre,null,1)});
+const r=await shell({command:`cd ${N}; ls -la --time-style=+%H:%M:%S preregistered_mde.json; sha256sum preregistered_mde.json`});
+console.log(r.stdout);

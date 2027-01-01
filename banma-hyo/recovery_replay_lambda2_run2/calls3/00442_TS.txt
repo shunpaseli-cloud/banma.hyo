@@ -1,0 +1,11 @@
+import { shell, read } from "bot/box";
+const ev=(await read({path:N+"/ydecay2_evaluate.py"})).content;
+console.log(ev.split("\n").slice(0,25).join("\n"));
+const r=await shell({command:`cd ${N}; python3 - <<'EOF' 2>&1 | grep -v Warn | tail -5
+OLD='${OLD}'
+src=open(f'{OLD}/s9_eval.py',encoding='utf-8').read().split('VAR={')[0]
+G={'__file__':f'{OLD}/s9_eval.py','__name__':'x'}; exec(compile(src,'s9','exec'),G)
+C=G['C']; print(C.columns.tolist()[:30], len(C)); import pandas as pd; F=pd.read_pickle(f'{OLD}/B_feat_v5mb.pkl'); print(len(F), (C.rid.values==F.rid.values).all() if 'rid' in C else 'norid')
+print(type(G['RR']), G['RR'].columns.tolist())
+EOF`});
+console.log(r.stdout);

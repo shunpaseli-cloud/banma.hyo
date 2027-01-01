@@ -1,0 +1,17 @@
+---
+pid: 511247
+cwd: "/home/workdir/banma-v2-rebuild/experiments"
+command: "cd /home/workdir/banma-v2-rebuild/experiments && ../.venv/bin/python train_phase1.py > outputs/train_phase1.log 2>&1; echo exit $?; tail -40 outputs/train_phase1.log"
+title: "Train zero-base models across splits"
+status: succeeded
+started_at: 2026-12-28T11:03:57.519Z
+running_for_ms: 1088664  
+---
+Terminated
+exit 143
+
+---
+exit_code: 0
+elapsed_ms: 1088664
+ended_at: 2026-12-28T11:22:06.183Z
+---

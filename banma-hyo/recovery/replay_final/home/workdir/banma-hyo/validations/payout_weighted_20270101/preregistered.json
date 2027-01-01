@@ -1,0 +1,44 @@
+{
+  "purpose": "学習の目標を3着内から配当重視に変えると、的中と回収率の両方が改善するか",
+  "data": {
+    "horse_scores": "validations/moisture_backfill_2019_2022_lambda2/horse_scores_2019_2026_v4e.csv (via real_run_prep/horse_features_loop_redo_v4e.pkl score列)",
+    "features": "B_feat_v5mb.pkl（run_loop_v4e.py と同じ）の発走前の数値列＋horse_features_loop_redo_v4e.pkl の発走前列＋v4eスコア。レース内z化、欠損0。",
+    "excluded_features": [
+      "finish",
+      "dnf",
+      "placed",
+      "best3",
+      "est_moist",
+      "body_weight",
+      "moist_x_body",
+      "body_x_sled",
+      "w_rel",
+      "w_delta_prev",
+      "w_minus_best_top3",
+      "key/name/jockey等の文字列"
+    ],
+    "payouts": "baseline_backfill_2019_2022_lambda2/A_payouts.pkl（三連単、100円あたり）",
+    "race_level_v4e": "d4e/D3_race_level.csv（date<=2026-12-21）",
+    "existing_H_prev_all3": "adjusted_time_salvage_20261228/baseline_race_outcomes.csv（2023年1月2日以降のみ）"
+  },
+  "rules": {
+    "inputs": "発走前情報のみ。オッズ・人気は入力にも重みにも使わない。配当は学習の重み（学習年の確定三連単払戻）にだけ使う。",
+    "box": "全レース3頭BOX・600円/R・見送りなし。BOXの組み方は run_loop_v4e.py と同じ（≥4歳平場はPLの最尤3頭、他は上位3頭、mem馬は必ず含める）。スコアだけ差し替える。",
+    "walk_forward": "各評価年yについて、2019年〜y-1年12月31日の行だけで学習し、y年を予測。y=2021..2026。",
+    "model_hyper": "ロジスティック回帰 L2 C=0.1（固定）、標準化済み。W4はnumpyの勾配法、L2=1e-3、300反復固定。",
+    "weight_normalization": "正例の重みの平均を1に正規化、負例は1。"
+  },
+  "methods": {
+    "W0_control": "対照（候補外）：重みなしロジスティック回帰、まとめて学習",
+    "M1_W1_pooled": "3着内ラベル、正例の重み=log(そのレースの三連単払戻円)、まとめて学習",
+    "M2_W2_pooled": "正例の重み=sqrt(三連単払戻円)、学習期間の99パーセンタイルで上限、まとめて学習",
+    "M3_W1_layered": "M1と同じ重みを層（≤3歳／≥4歳平場／重賞）ごとに別々に学習",
+    "M4_W3_blend_0.3": "z(v4eスコア)+0.3*z(M1のロジット)（レース内z）",
+    "M5_W3_blend_0.7": "z(v4eスコア)+0.7*z(M1のロジット)",
+    "M6_W4_listwise": "レース単位のsoftmax（3着内馬の対数確率の和を最大化）、レースの重み=sqrt(三連単払戻円)を99pctで上限、まとめて学習"
+  },
+  "selection": "2021〜2023年の合算で、的中数と回収率の両方がv4e相当以上（2023年は既存H_prev_all3にも以上）の方式のうち回収率最大を選ぶ。該当なしなら「本命なし」。",
+  "honmei_condition": "選んだ方式が2021〜2023年で上記を満たし、かつ2024〜2026年の3年のうち2年以上で、的中と回収率の両方がv4e相当と既存H_prev_all3の両方以上。",
+  "roi_only": "回収率が基準以上で的中が基準未満の方式は「回収率改善のみ」として記録。",
+  "bootstrap": "開催日単位、2000回、seed 20270101、基準との差（的中数、回収率pt）の95%区間"
+}

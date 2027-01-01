@@ -1,0 +1,9 @@
+import { writeFile } from "bot/box";
+const M=(globalThis as any).M, fmt=(globalThis as any).fmt;
+function sec(a:number,b:number){ let o=""; for(const m of M.filter((m:any)=>m.position>=a&&m.position<=b)){ const t=fmt(m); if(t) o+=`\n### ${m.position}\n`+t.replace(/\\n/g,"\n").replace(/\\"/g,'"'); } return o; }
+const W="/workspace/banma-hyo/validations/_recovery_lambda2_work";
+const A=sec(62,281), Bm=sec(282,478), C=sec(479,693);
+await writeFile({path:W+"/tx_datadig.txt",contents:A}); await writeFile({path:W+"/tx_moist.txt",contents:Bm}); await writeFile({path:W+"/tx_recency.txt",contents:C});
+(globalThis as any).Bm=Bm;
+console.log(A.length,Bm.length,C.length);
+console.log(Bm.slice(Bm.indexOf("### 285"), Bm.indexOf("### 285")+26000));

@@ -1,0 +1,471 @@
+# 雨帯合議BOXの本番反映とロールバック（2027年1月1日）
+
+ユーザー承認: 2027年1月1日 19:37（日本時間）、通話で「本番に反映して」。条件を固定し、的中と回収率の両方で本番基準を下回ったらすぐ戻す形で「いいよ」。
+当初は「合議BOXの雨帯を影の記録に入れて」（19:35）だったが、向きを逆にした。いまは合議BOXが本番で、今の本番のやり方が影になる。
+
+## 本番のBOXの決め方（上から順に当てはめる）
+1. **重賞**は、今までどおり再建 P4（P4_basebag+P3rank）に差し替え、固定馬ガード（ops/prod/fixed_horses.json）をかける。合議BOXは使わない。
+2. **重賞以外で、朝の水分が雨帯のレース**は、合議BOX R1 にする。雨帯は `1.8 ≤ moisture_model_pct < 3.0`で、検証の band3「雨1.8-2.9」と同じ境界。水分は、朝の保存で使う moisture v2 の値。
+3. **それ以外のレース**は、本番アプリのBOXのまま。
+- 見送りは作らない。自信度・推奨・軸・スコアは本番のまま。BOXが替わったレースには selection_meta.consensus_rain.mark = 「雨帯合議BOX」を付け、コラムの冒頭にも【雨帯の合議BOX】と入れる。
+- 層の扱い: 本番アプリが重賞と判定していても、再建の層が重賞でなく、重賞差し替えも行われていないレースは、再建の層で扱う。例は、1月2日12R「ばんえい記念まであと78日」（平場B3-3）。
+
+### 合議BOX R1（validations/consensus_box_20270101/evaluate.py と同じ式）
+- borda = 基準順位 rb ＋ 再建順位 rp。borda の小さい順に3頭を選ぶ。同点は rb の小さい方、それも同じなら馬番の小さい方。
+- rp は、再建 share（share_for_lambda/daily_<日付>/horse_scores.csv）の score の高い順。同点は馬番の小さい順。
+- rb は本番アプリの順位。BOXの3頭を box_rank_order の順に1〜3位とし、残りを pred_rank 順、同点は馬番順に並べる。
+
+### 検証との違い（代わりの部品）
+| 部品 | 検証 | 本番 | 差 |
+|---|---|---|---|
+| 基準の順位 | H_prev_all3（研究用のウォークフォワード。model_rank、BOX＝上位3頭） | 本番アプリ（calculateRows）の順位 | 毎朝の H_prev_all3 は作れない（研究ハーネスは発走前の新しい日付を計算できず、直近の≤3歳も replay）。本番アプリと H_prev_all3 は、上位3頭の組が約52%しか一致しない（2026年11月14日〜12月21日で52.4%）。**検証の成績（雨帯 1,992R：167的中・126.92%、基準 151・108.23%）は、この組み合わせでは確かめていない。** |
+| 再建の順位 | P4_layer_rule（Split3） | 毎日の share の NP_blend | 2024〜2026年で上位3頭が96.0%一致（≤3歳100%、≥4歳平場91.0%、重賞86.1%） |
+| 水分 | 前日時点の予測（kit_pred_prevday、無ければ band_prevday、さらに無ければ前開催最終Rの公式値） | 当日朝の moisture v2 | 境界付近では雨帯の判定がずれうる |
+
+### 再現の確認
+- 検証と同じ日の入力（H_prev_all3 の model_rank と保存BOX、P4_layer_rule のスコア、発走前の水分）を、本番用の関数 `consensus_rain_apply.compute()` に与えて確かめた。対象は8日分（2024年1月9日、2025年1月19日、5月19日、12月29日、2026年6月27日、7月4日、7月19日、12月5日）の96Rで、うち雨帯は48R。**96R中96Rで、検証のBOX（雨帯は box_R1、それ以外は box_base）と一致した。** 雨帯の判定も全レースで一致した。出力は `repro_check.csv`。
+
+## 影の記録: shadow_current_prod
+- 毎朝、`shadow_records/shadow_current_prod/<日付>/races.csv` と manifest.json に保存する。中身は、今の本番のやり方（本番アプリ＋重賞P4差し替え＋固定馬ガード）のBOX。書き込みは1回きりで、公開はしない。
+- 本番の最終BOXは `shadow_records/prod/<日付>/consensus_rain_boxes.csv` の box 列。cur_box 列が影と同じBOX。
+- 再建の share がまだ無いときは、最大25分（BANMA_CONSENSUS_WAIT_SEC=1500）、60秒おきに待つ。それでも無ければ、本番アプリのBOXのまま記録し（box_source=prod_no_share）、ops/runs/consensus_rain/skip_<日付>.jsonl に残す。本番の保存そのものは止めない。
+
+## 夜の精算
+- settle.py: 本番（prod_H_prev_all3）は consensus_rain_boxes.csv の box で精算する。新しい系統 shadow_current_prod（cur_box）も追加した。
+- consensus_rain_settle.py: 本番（新）prod_consensus_rain と影 shadow_current_prod を `shadow_records/settle/consensus_rain_ledger.csv` に追記する。あわせて累積の的中・回収率と、ロールバック判定を出す。
+
+## ロールバック（戻す仕組み）
+- **条件:** 反映を始めた日（2027年1月2日）からの累積で、本番（新）が影（今の本番のやり方）を**的中数と回収率の両方で**下回ったとき。範囲は全体・≤3歳・≥4歳平場の3つ。
+- **最低件数:** その範囲で**BOXが替わったレースが10レースたまるまでは判定しない**（min_changed_races=10）。一致したレースでは差が出ないため。
+- **動き:** 夜の精算で条件を満たすと、ops/prod/consensus_rain_prod.json を書き換える。全体なら enabled=false、層なら disabled_layers にその層を入れる。翌朝の保存から、今の本番のやり方に戻る。書き換え前の設定は ops/runs/consensus_rain/config_history/ に残し、判定は毎回 rollback_checks.jsonl に追記し、設定の history にも記録する。
+- 試験: 試験用の設定で確かめた。BOX変更6Rでは判定しなかった。12Rで本番が下回ると、全体と≤3歳が停止した。同じ日を再実行しても、台帳の二重追記はなかった。
+
+## 1月2日の公開版の差し替え
+水分は前日時点の予測で、1〜7Rが2.8%、8〜12Rが2.7%。全レースが雨帯に入った。
+| R | 層 | 旧BOX（公開v1） | 新BOX | 変更 |
+|---|---|---|---|---|
+| 1R | ≥4歳平場 | 9-6-7 | 9-6-7 | 同じ |
+| 2R | ≤3歳 | 4-9-2 | 4-9-2 | 同じ |
+| 3R | ≤3歳 | 9-6-4 | 9-4-8 | 変更 |
+| 4R | ≤3歳 | 7-10-1 | 1-3-10 | 変更（本番の軸7番がBOXから外れる。軸の表示は本番のまま） |
+| 5R | ≥4歳平場 | 9-2-5 | 9-2-5 | 同じ |
+| 6R | ≤3歳 | 3-10-9 | 3-9-2 | 変更 |
+| 7R | ≥4歳平場 | 6-5-4 | 6-1-8 | 変更 |
+| 8R 帯広記念 | 重賞 | 5-3-4 | 5-3-4 | 重賞P4＋固定馬ガードのまま（メムロボブサップ軸） |
+| 9R | ≥4歳平場 | 4-8-1 | 4-8-6 | 変更 |
+| 10R | ≥4歳平場 | 1-5-8 | 1-5-8 | 同じ |
+| 11R | ≥4歳平場 | 2-5-4 | 2-4-10 | 変更 |
+| 12R | ≥4歳平場（本番は重賞と誤判定） | 1-3-8 | 1-3-8 | 同じ |
+
+- 版: pred-20270101T185529JST-7c23736c6416 → **pred-20270101T194536JST-65f585763a18**。前の版は prediction-history に保存した。
+- main: 529d657（通常の push）。gh-pages: 577cc95（通常の push）。force push は使っていない。
+- 変わったのは index.html、新しい assets 6件、予測JSON 4件、prediction-history の前の版。moisture_prediction_log.json、.nojekyll、404.html の sha256 は前後で一致した。
+- テスト: 失敗は6件（readable-ui、shared-snapshot、short-comments、original-confidence-table、moisture-v2、age3-heavy-classup）。どれも、差し替え前の main 24ca5ab でも同じ assertion で失敗していた。新しい失敗はない。
+- 公開後の確認: サイトの prediction-version.json は新しい版になっていた。snapshot の1月2日12Rは上の新BOXどおりで、変更した6Rには「雨帯合議BOX」の印が付いていた。コラムのバンドルに【雨帯の合議BOX】が6件あり、prediction-history の前の版も取得できた（HTTP 200）。
+- コラム: BOXが替わった6Rを、COMMENT_BRIEF.md の型で書き直した（303〜310字）。材料は ops/comments/packs/20270102 の材料パック。各文の斤量（最軽量・最軽量タイ・トップハンデタイ・前走との斤量差）、乗り替わり、間隔（中○日・○日ぶり）、近走の着順・タイム・日付、モデル順位を、パックのフラグと近5走の欄に照らして確かめた。書いている途中で、7R 6番マゴの近走の順番（7着・5着・6着）を直した。差し替え前の本文は editorial_comments_20270102_before.json、新しい本文は editorial_comments_20270102_consensus.json。
+
+## 明日（1月2日）の朝の動き
+- 9時ごろのルーチンが run_prod_prediction_save.sh を実行する。順番は、本番保存（朝の水分）→ 重賞P4差し替え＋固定馬ガード → consensus_rain_apply.py → 追加の影。
+- 2つを書き出す。本番の最終BOX（prod/20270102/consensus_rain_boxes.csv）と、影（shadow_current_prod/20270102/）。
+- 朝の水分や本番アプリの出力が前日版と違えば、最終BOXも公開版と違うことがある。公開版の差し替えは自動ではしない。手順は PUBLISH_PREDICTIONS.md のとおり。
+- 夜の run_shadow_settle.sh で、両方を精算し、ロールバックを判定する。
+
+## 変更したファイル（編集前の複製は ops/backup_consensus_rain_20270101/）
+- 新規: ops/prod/consensus_rain_apply.py、ops/prod/consensus_rain_settle.py、ops/prod/consensus_rain_prod.json
+- 編集: ops/run_prod_prediction_save.sh（合議の手順を追加）、ops/run_shadow_settle.sh（合議の精算を追加）、ops/prod/settle.py（本番を合議後のBOXで精算し、shadow_current_prod を追加）、ops/PUBLISH_PREDICTIONS.md（公開するBOXは consensus_rain_boxes.csv）
+- 試験の出力: shadow_records/_dryrun/consensus_rain_20270101/。試験で ops/runs/consensus_rain に書いたログは test_artifacts_ops_runs/ に移した。
+
+## 規範
+- 保護モデル3ファイルの sha256 は、開始時と終了時で一致した（protected_before.sha256 / protected_after.sha256）。
+- オッズ・人気・当日の馬体重は使っていない。既存のファイル・キャッシュ・影の記録は、削除も上書きもしていない（編集したスクリプトの元は backup に残した）。
+- 使用量は開始時30.5%、終了時32.8%。
+
+## salvage候補
+- 再現の抜き取りで使った仕組み（検証の入力を本番関数に通す形）は、ほかの影を本番化するときの確認にもそのまま使える。
+- 本番アプリを基準にした合議で、雨帯の成績を過去について見積もる試算は、まだしていない。本番アプリと同じ条件のバックテスト（prod_app_backtest_20270101）の本番スコアと P4 スコアを使えば、2026年4月〜12月の範囲で試算できる。
+=====BT
+# 本番アプリ同条件バックテストと、本番×H_prev_all3 の合成案
+
+- 作成: 2027年1月1日 20時台（日本時間）。作業場所 `/home/workdir/banma-hyo/validations/prod_app_backtest_20270101/`
+- 行動規範 `behavior_norms.md` に従う。本番コード（`ops/work/main_ro` main 2db7272）、公開サイト、既存ファイルには手を付けていない（新規ファイルのみ）。
+- 保護モデル3ファイルの sha256 は作業前後で一致（`protected_before.sha256` / `protected_after.sha256`）。
+- 使用量: 開始時 28.5% → 終了時 32.6%。
+- 合成案4つは、評価前に `preregistered_fusion.json` に固定した（1月1日 19時台）。
+
+## 0. 結論
+
+1. **本番アプリ単独は、同じレースで H_prev_all3 に的中・回収率とも負けている。** 5月4日〜12月21日の1,189R（100開催日）で、本番アプリ 55的中・129.79%、H_prev_all3 92的中・148.42%。層別でも ≤3歳・≥4歳平場ともに H が両方で上で、前半・後半とも再現した。
+2. **合成案は、長い期間では本命なし。** 一番良い F1（一致優先）は 91的中・166.24%（H は 92的中・148.42%）。的中が1本足りないので「回収率改善のみ」。前半は H に両方で勝ったが、後半は的中で負けた（40本 対 45本）。
+3. **現行方式に揃えた11月8日〜12月21日（228R）では、F1・F2 が 16的中・114.07%（H は 14的中・94.75%）で、形式上は本命の条件を満たす。** ただし差は2本で、後半は H と全く同じ成績（5的中・63.60%）。差はすべて前半から来ている。228R では本命と断定できない。
+4. **重賞を P4 に差し替えた版は、本番アプリより1本多いだけ**（重賞15Rで1的中・46.44%）。全体の結論は変わらない。
+5. **再現**: 同じコードで12月28日〜30日の36Rを作り直すと、保存済みの本番BOXと36/36一致（12月28日は公開版 pred-20261228T115118 とも12/12一致）。一方、11月14日〜12月21日に当時保存・公開されたBOXとは 83/180（46.1%）しか一致しない。当時の保存は当時のコードと入力で作られていて、その後のコード・履歴・水分入力の変更が主な原因（§3）。
+
+## 1. 作り方
+
+### 1.1 本番アプリのなぞり方
+- `bt_predict.py` が `ops/prod/prod_predict.py` を import し、`--mode dryrun`（情報の締切は各日 9:30 JST）でレース日ごとに本番の `calculateRows`（calculateSnapshot.js → learnScore.js → boxSelection.js）を実行した。差し替えたのは次の3点だけで、本番コードは変更していない。
+  1. 作業コピーの置き場所を本フォルダの `work/` にした。
+  2. 気象: 水分ログに発走前の予報の保存がある日は、prod_predict と同じくそれを使った。無い日（11月7日より前など）は、Open-Meteo の historical-forecast API（発表済み予報のアーカイブ。`cache/historical_forecast_2026.json`）を使った。事後の観測値ではないが、その日の朝に本番が取ったのと全く同じ予報ではない。
+  3. 馬場水分 v2: 水分ログに 9:30 より前の v2 保存がある日はそれを使った（main 期間では8日）。無い日は、本番の `scripts/moisture_v2.py` の stage1 式（同じ設定ファイル moisture-v2-m7-20261117、前開催日の最終Rの公式水分、上の気象）で再計算した（92日）。v2 の係数は11月16日までのデータで学習しているので、それより前の日の水分予測は学習期間と重なる。
+- モデルと履歴: 本番の同梱ファイルをそのまま使った。本番コードは、過去日には `learned_model.json` / `learned_model_rain.json` の日付別スナップショット（5月4日〜11月1日）を使い、それより後は固定の final（11月1日）を使う。走歴・騎手・馬体重の履歴は、コード側で「その日より前」に絞られる（prevFinish.js の rid < raceId、prevBodyWeight の開催日より前など）。
+- 馬体重は前走の公式計量値（learnScore.js の規則）。当日の馬体重・オッズ・人気は使っていない。自信度による見送りは無視し、全レースを三連単3頭BOX（600円）で評価した。
+
+### 1.2 二つの版
+- **asis（主）**: 本番コードそのまま。日付ゲートも本番どおりなので、その日付に本番コードが出す予想になる。12月4日より前の ≤3歳は Y層モデルではなく29特徴モデル、≥4歳平場は11月9日から card_score_age4、12月4日から Elo モデルになる。
+- **forced（現行方式に揃えた版、11月8日〜12月21日）**: Y層・p9・≤3歳の重馬場クラス上げ・2条件ゲート・騎手減点・≥4歳の大敗ブースト・≥4歳の雨クラス上げの日付ゲート定数を、11月8日〜10日に前倒しした（`work/forced/*/forced_patches.json`）。Y層の係数は11月7日までで学習しているので、11月8日以降は学習期間と重ならない。Elo と h50 は、同梱の履歴ファイルがその日より前になっている日にしか使えないので、本番どおりのまま。ルールのパラメータは12月までの研究で決めたものなので、本番側に有利な方向の偏りがありうる。11月8日〜12月3日の ≤3歳では80R中61RでBOXが asis から変わった。
+
+### 1.3 比較の条件
+- 比較期間（主）: 本番アプリに学習モデルが付く **2026年5月4日〜12月21日、1,189R、100開催日**。4月17日〜5月3日の116Rは学習モデルが無く、本番コードが予備の重みで出すので除いた。
+- H_prev_all3: `adjusted_time_salvage_20261228/baseline_race_outcomes.csv`（保存BOX・的中・払戻）と `one_hit_vs_zero_hit_20261228/_horse_level_h_prev_all3.csv`（馬別スコア）。判定関数で H の1,315Rの的中・払戻・0頭絡みを完全に再現してから使った。
+- 払戻・3着内: `missed_horse_profile_20270101/race_dataset.csv`。層・水分帯（band_prerace、発走前の前日予測ベース）も H 側のラベルに揃えた。
+- 上位3本除きの回収率は、払戻の大きい3レースを投資ごと除いて計算した。0頭絡みには同着レースを数えない。
+- P4: `layer_hybrid_prod_p4_20270101/race_level_base_p4.csv` の box_p4（ウォークフォワード）。main 期間の重賞15Rすべてにある。本番が1月2日から使う P4_basebag+P3rank（固定候補）は2024〜2026年を学習に含むので、過去の評価には使っていない。
+
+## 2. 結果
+
+### 2.1 主期間（asis、5月4日〜12月21日、1,189R）
+| 層 | 案 | R | 的中 | 的中率 | 回収率 | 上位3除く | 0頭絡み |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 全体 | 本番アプリ | 1189 | 55 | 4.63% | 129.79% | 70.84% | 143 |
+| 全体 | 本番（重賞P4） | 1189 | 56 | 4.71% | 130.38% | 71.43% | 143 |
+| 全体 | **H_prev_all3** | 1189 | **92** | 7.74% | **148.42%** | 104.23% | 124 |
+| 全体 | F1 一致優先 | 1189 | 91 | 7.65% | 166.24% | 108.84% | 117 |
+| 全体 | F2 Borda | 1189 | 90 | 7.57% | 162.91% | 105.50% | 117 |
+| 全体 | F3 スコア平均 | 1189 | 82 | 6.90% | 158.17% | 100.75% | 129 |
+| 全体 | F4 層で分担 | 1189 | 86 | 7.23% | 156.20% | 102.34% | 122 |
+| ≤3歳 | 本番アプリ | 768 | 37 | 4.82% | 152.39% | 64.59% | 103 |
+| ≤3歳 | H_prev_all3 | 768 | 52 | 6.77% | 180.88% | 112.50% | 93 |
+| ≤3歳 | F1 | 768 | 57 | 7.42% | 196.42% | 118.17% | 88 |
+| ≤3歳 | F2 | 768 | 56 | 7.29% | 191.26% | 112.98% | 88 |
+| ≤3歳 | F3 | 768 | 51 | 6.64% | 175.61% | 97.28% | 98 |
+| ≥4歳平場 | 本番アプリ | 406 | 18 | 4.43% | 91.85% | 30.25% | 39 |
+| ≥4歳平場 | H_prev_all3 | 406 | 40 | 9.85% | 92.51% | 71.24% | 31 |
+| ≥4歳平場 | F1・F2・F4 | 406 | 32 | 7.88% | 110.10% | 52.35% | 29 |
+| ≥4歳平場 | F3 | 406 | 29 | 7.14% | 125.83% | 50.17% | 31 |
+| 重賞 | 本番アプリ | 15 | 0 | 0% | 0% | — | 1 |
+| 重賞 | 本番（重賞P4） | 15 | 1 | 6.67% | 46.44% | — | 1 |
+| 重賞 | H_prev_all3 | 15 | 0 | 0% | 0% | — | 0 |
+| 重賞 | F1〜F4 | 15 | 2 | 13.33% | 140.44% | — | 0 |
+
+- 上位3頭（BOX）の一致は、本番アプリと H で22.7%（≤3歳22.8%、≥4歳平場21.9%）。
+- H の2026年の回収率148%は、6月（416.39%）など少数の大口に支えられている。上位3除きでは104.23%。
+
+### 2.2 前半・後半（前半 5月4日〜8月29日 589R／後半 8月30日〜12月21日 600R）
+| 案 | 前半 的中/回収率 | 後半 的中/回収率 |
+|---|---|---|
+| 本番アプリ | 24 / 162.87% | 31 / 97.33% |
+| H_prev_all3 | 47 / 189.60% | 45 / 108.01% |
+| F1 | 51 / 215.48% | 40 / 117.90% |
+| F2 | 51 / 215.48% | 39 / 111.30% |
+| F3 | 41 / 188.31% | 41 / 128.59% |
+| F4 | 46 / 183.19% | 40 / 129.71% |
+
+### 2.3 本番アプリの記録がある区間（11月14日〜12月21日、216R）
+| 案 | asis 的中/回収率/上位3除く/0頭 | forced 的中/回収率/上位3除く/0頭 |
+|---|---|---|
+| 本番アプリ | 13 / 89.68% / 42.45% / 28 | 14 / 85.32% / 49.99% / 27 |
+| H_prev_all3 | 13 / 92.75% / 45.56% / 27 | 同じレースで同じ |
+| F1 | 13 / 92.75% / 45.56% / 24 | 15 / 113.14% / 60.21% / 23 |
+| F2 | 13 / 92.75% / 45.56% / 24 | 15 / 113.14% / 60.21% / 23 |
+| F3 | 11 / 82.93% / 34.80% / 31 | 12 / 113.42% / 41.49% / 32 |
+| F4 | 13 / 92.75% / 45.56% / 25 | 14 / 100.73% / 53.10% / 26 |
+
+### 2.4 現行方式（forced、11月8日〜12月21日、228R、19開催日）
+| 層 | 本番アプリ | H_prev_all3 | F1=F2 | F3 | F4 |
+|---|---|---|---|---|---|
+| 全体 | 14 / 80.83% | 14 / 94.75% | 16 / 114.07% | 12 / 107.45% | 15 / 102.32% |
+| ≤3歳（151R） | 7 / 55.42% | 8 / 87.80% | 9 / 105.55% | 8 / 119.62% | 8 / 87.80% |
+| ≥4歳平場（74R） | 7 / 135.95% | 6 / 112.77% | 7 / 136.08% | 4 / 86.96% | 7 / 136.08% |
+| 重賞（3R） | 0 / 0% | 0 / 0% | 0 / 0% | 0 / 0% | 0 / 0% |
+- 前半・後半: F1・F2 は前半 11 / 170.15%（H は 9 / 129.37%）、後半 5 / 63.60%（H も 5 / 63.60%）。後半は全く同じ成績。
+- BOX の一致は32.9%（≤3歳15.2%、≥4歳平場67.6%）。現行方式の ≤3歳（Y層）は H とほとんど重ならない。
+
+### 2.5 月別・水分帯別（主期間、本番アプリ 対 H）
+| 月 | R | 本番 的中/回収率 | H 的中/回収率 |
+|---|---:|---|---|
+| 5月 | 138 | 3 / 15.71% | 9 / 59.47% |
+| 6月 | 156 | 8 / 284.94% | 16 / 416.39% |
+| 7月 | 139 | 5 / 89.32% | 14 / 166.80% |
+| 8月 | 180 | 11 / 235.87% | 9 / 88.43% |
+| 9月 | 144 | 7 / 163.25% | 18 / 176.97% |
+| 10月 | 156 | 5 / 35.31% | 10 / 99.93% |
+| 11月 | 168 | 10 / 91.95% | 11 / 92.30% |
+| 12月 | 108 | 6 / 77.50% | 5 / 70.66% |
+
+| 水分帯 | R | 本番 | H | F1 | F4 |
+|---|---:|---|---|---|---|
+| 乾<1.8 | 646 | 33 / 115.66% | 52 / 108.00% | 58 / 161.70% | 52 / 139.41% |
+| 雨1.8-2.9 | 440 | 17 / 171.34% | 35 / 214.92% | 29 / 192.82% | 30 / 198.43% |
+| 重≥3.0 | 103 | 5 / 40.94% | 5 / 117.93% | 4 / 81.17% | 4 / 81.17% |
+
+### 2.6 いいとこ取りの材料: どちらが的中と回収率の両方で勝っているか（主期間、本番アプリ 対 H）
+| 区分 | 全期間 | 前半 | 後半 | 再現 |
+|---|---|---|---|---|
+| ≤3歳 | H | H | H | 再現 |
+| ≥4歳平場 | H | H | H | 再現 |
+| 重賞（15R） | 同じ（両方0的中） | 同じ | 同じ | — |
+| 乾<1.8 | 割れ（的中はH・回収は本番） | 割れ | H | 再現せず |
+| 雨1.8-2.9 | H | H | H | 再現 |
+| 重≥3.0 | H（的中同数・回収はH） | H | 本番 | 再現せず |
+| 8月 | 本番 | — | — | 1か月のみ |
+| 12月 | 本番（6/77.50% 対 5/70.66%） | — | — | 1か月のみ |
+| その他の月 | H | — | — | — |
+- 層×水分帯（`out/T6b_winloss_layer_band.csv`）で両半期とも同じ側が勝ったのは「≤3歳×雨」（H）だけ。本番アプリが両半期で勝つ区分は無かった。
+- 層ごとの組み合わせ（**事後**、`out/T7_layer_combos_posthoc.csv`）: どの組み合わせも「全部 H」（92 / 148.42%）を超えない。本番アプリを入れるほど悪くなる（例: ≤3歳=H・≥4歳平場=本番で 70 / 148.20%）。重賞だけ本番にしても、0頭絡みが1つ増えるだけで的中・回収率は同じ。
+
+### 2.7 判定（本命＝的中と回収率の両方が H_prev_all3 以上）
+| 案 | 主期間（1,189R） | 前半・後半 | 現行方式 11月8日〜12月21日（228R） |
+|---|---|---|---|
+| 本番アプリ | 不採用（55 / 129.79%） | 両方で負け | 不採用（14 / 80.83%） |
+| 本番（重賞P4） | 不採用（56 / 130.38%） | 両方で負け | 不採用（14 / 80.83%） |
+| F1 一致優先 | **回収率改善のみ**（91 / 166.24%、的中−1） | 後半は的中で負け | 形式上は本命（16 / 114.07%）、後半は同点 |
+| F2 Borda | 回収率改善のみ（90 / 162.91%） | 後半は的中で負け | 形式上は本命（16 / 114.07%）、後半は同点 |
+| F3 スコア平均 | 回収率改善のみ（82 / 158.17%） | 前半は両方で負け | 回収率改善のみ（12 / 107.45%） |
+| F4 層で分担 | 回収率改善のみ（86 / 156.20%） | 両半期とも的中で負け | 形式上は本命（15 / 102.32%）、後半は同点 |
+
+**総合: 本命なし。** 現行方式の短い区間で F1・F2・F4 は条件を満たしたが、差は1〜2本で、後半は H と同じ。長い期間（asis）では、どの合成案も的中が H に届かない。一方、回収率改善のみは F1〜F4 のすべてで、主期間・11月以降の両方に出ている。**「H_prev_all3 を土台にして、本番アプリとの一致馬を優先する」ことは、的中をほとんど減らさずに回収率を上げる方向**で一貫している。
+
+### 回収率改善のみ（記録として残す）
+| 案 | 期間 | 的中 | 回収率 | H |
+|---|---|---:|---:|---|
+| F1 | 主期間 | 91 | 166.24% | 92 / 148.42% |
+| F2 | 主期間 | 90 | 162.91% | 92 / 148.42% |
+| F3 | 主期間 | 82 | 158.17% | 92 / 148.42% |
+| F4 | 主期間 | 86 | 156.20% | 92 / 148.42% |
+| F3 | 現行方式 11月8日〜12月21日 | 12 | 107.45% | 14 / 94.75% |
+
+## 3. 再現の確認
+| 比べた相手 | 一致 |
+|---|---|
+| 12月28日〜30日の36R、同じコードの保存BOX（shadow_records/_dryrun/prod） | 36/36（100%） |
+| 12月28日、公開版 pred-20261228T115118 | 12/12 |
+| 12月28日、公開版 pred-20261228T124716（公式実測の水分で作り直した版） | 5/12 |
+| 11月14日〜12月21日に当時保存・公開したBOX（pred-20261228T124716 の保存行、180R） | 83/180（46.1%） |
+| 　うち11月14日〜12月3日 | ≤3歳 32/64、≥4歳平場 11/30、重賞 1/2 |
+| 　うち12月4日〜12月21日 | ≤3歳 9/53、≥4歳平場 28/29、重賞 2/2 |
+
+食い違いの原因（個別の寄与までは分解していない）:
+1. **当時の保存は当時のコードで作られている。** 12月28日に馬体重を前走の公式値に変え、騎手履歴も更新した（prod_backfill_20261228_30/README.md）。今のコードでなぞると、特に Y層を使う12月4日以降の ≤3歳がずれる（9/53）。≥4歳平場の12月4日以降は28/29でほぼ一致する。
+2. **水分の入力が違う。** 当時の保存行の多く（132/228）は captured_weather（v1）で、今回はすべて v2（保存値または再計算）を使った。ただ、水分の値が同じ行でも一致は34/72しかないので、主な原因は1の方。
+3. 11月8日〜16日は、当時と今でコードの経路がほぼ同じなので、ほぼ一致する（11/12〜12/12）。
+→ バックテストは「今の本番コードが、その日の発走前の情報で出す予想」として正しく動いている（12月28日〜30日で完全一致）。ただし、当時実際に買われたBOXとは半分ほど違う。
+
+## 4. 注意
+- **本番アプリ（asis）の5月〜10月は、本番の走歴データが4月17日からしかない。** 初期ほど特徴量が薄いので、本番アプリには不利な条件。これは「本番アプリと同じ条件」そのもので、H は2019年以降の全走歴を使っている。
+- forced のルールのパラメータは12月までの研究で決めたものなので、本番側が有利になりうる。それでも本番アプリは H に負けた。
+- 現行方式で比べられるのは228Rだけ。2的中の差は1レースの大口で簡単にひっくり返る。
+- F3 の本番側スコアは29特徴（または Y層）のスコアで、≥4歳平場のBOXを決めている card_score / Elo のスコアではない（事前登録に明記）。
+
+## ファイル
+- `bt_predict.py`（1日分のなぞり）、`analyze_build.py`（レース単位の表）、`analyze_report.py`（集計）、`repro_check.py`（再現）、`moisture_sources.py`
+- `runs/asis/prod/<日付>/`（103日: 4月17日〜12月21日＋12月28日〜30日）、`runs/forced/prod/<日付>/`（19日）、`runs/*/v2_source/`（日ごとの水分の出どころ）
+- `out/race_level_asis.csv`・`out/race_level_forced.csv`（レースごとの全案のBOX・的中・払戻）、`out/T1〜T8*.csv`、`out/summary_tables.md`、`out/repro_*.csv`
+- `preregistered_fusion.json`、`protected_before.sha256`、`protected_after.sha256`、`logs/`
+
+## salvage候補
+1. **F1（一致優先）を影の記録に載せる。** 長い期間では的中−1で回収率+17.8pt、現行方式の区間では的中+2・回収率+19.3pt。向きが二つの期間でそろっている。
+2. **≥4歳平場の F1/F2**: 主期間は32的中・110.10%（H は40的中・92.51%）、現行方式では7的中・136.08%（H は6的中・112.77%）。長い期間では的中を大きく減らす（前半18的中・69.93% 対 H 20的中・95.25%、後半14的中・156.68% 対 H 20的中・89.33%）。現行方式（Elo）の区間では両方で上回ったので、2027年の成績で確かめる価値がある。
+3. **≤3歳の F1**: 主期間は57的中・196.42%（H は52的中・180.88%）、現行方式は9的中・105.55%（H は8的中・87.80%）。二つの期間とも両方で上回った唯一の層。ただし主期間を半分に分けると、前半は32的中・301.99%（H は27的中・249.74%）で勝ち、後半は25的中・101.30%（H は25的中・118.84%）で回収率が負け。再現は半分だけ。
+4. **乾いた馬場（乾<1.8）の F1**: 58的中・161.70%（H は52的中・108.00%）。
+5. 再現の食い違い（46%）の内訳分解: 馬体重の規則・騎手履歴・水分のそれぞれを当時の状態に戻して、一つずつ寄与を測る。
+====FILES
+prod_app_backtest_20270101
+prod_app_backtest_20270101/logs
+prod_app_backtest_20270101/logs/2026-09-20_asis.log
+prod_app_backtest_20270101/logs/2026-08-24_asis.log
+prod_app_backtest_20270101/logs/2026-11-22_asis.log
+prod_app_backtest_20270101/logs/2026-11-02_asis.log
+prod_app_backtest_20270101/logs/2026-10-17_asis.log
+prod_app_backtest_20270101/logs/2026-11-21_asis.log
+prod_app_backtest_20270101/logs/2026-09-26_asis.log
+prod_app_backtest_20270101/logs/2026-12-30_asis.log
+prod_app_backtest_20270101/logs/2026-09-13_asis.log
+prod_app_backtest_20270101/logs/2026-12-28_asis.log
+prod_app_backtest_20270101/logs/2026-08-17_asis.log
+prod_app_backtest_20270101/logs/2026-10-19_asis.log
+prod_app_backtest_20270101/logs/2026-08-23_asis.log
+prod_app_backtest_20270101/logs/2026-11-06_asis.log
+prod_app_backtest_20270101/logs/2026-09-27_asis.log
+prod_app_backtest_20270101/logs/2026-11-16_asis.log
+prod_app_backtest_20270101/logs/2026-11-01_asis.log
+prod_app_backtest_20270101/logs/2026-08-22_asis.log
+prod_app_backtest_20270101/logs/2026-12-29_asis.log
+prod_app_backtest_20270101/logs/2026-09-14_asis.log
+prod_app_backtest_20270101/logs/2026-09-21_asis.log
+prod_app_backtest_20270101/logs/2026-10-05_asis.log
+prod_app_backtest_20270101/logs/2026-12-05_asis.log
+prod_app_backtest_20270101/logs/2026-11-23_asis.log
+prod_app_backtest_20270101/logs/attempt1
+prod_app_backtest_20270101/logs/attempt1/2026-12-12_asis.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-06-21_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-07-05_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-06-27_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-04-20_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-08-08_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-07-18_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-11-22_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-19_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-08-17_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-05-17_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-05-09_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-06-15_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-11-15_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-04-21_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-04-27_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-06-06_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-06-28_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-04-19_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-08-22_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-04-17_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-07-19_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-06-07_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-06-22_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-06_asis.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-14_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-08-03_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-05-30_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-13_asis.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-05-18_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-21_asis.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-11-28_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-13_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-20_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-06-01_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-05_asis.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-11-14_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-05-31_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-04_asis.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-07-20_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-14_asis.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-07-04_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-04_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-08-02_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-08-10_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-19_asis.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-04-26_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-11-29_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-07-25_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-07-11_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-05-24_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-07-27_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-05-10_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-05-23_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-21_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-07-26_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-04-25_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-06-29_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-06_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-04-18_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-05-03_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-11-30_asis.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-05-16_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-05_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-11-23_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-11-30_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-07-13_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-08-15_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-11-08_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-08-16_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-06-13_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-11-16_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-11-21_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-08-09_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-06-20_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-12_forced.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-07-06_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-06-08_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-05-02_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-08-01_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-06-14_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-12-20_asis.rev.log
+prod_app_backtest_20270101/logs/attempt1/2026-05-11_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-07-12_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-05-25_asis.log
+prod_app_backtest_20270101/logs/attempt1/2026-05-04_asis.log
+prod_app_backtest_20270101/logs/2026-09-28_asis.log
+prod_app_backtest_20270101/logs/2026-11-30_asis.log
+prod_app_backtest_20270101/logs/2026-08-10_asis.log
+prod_app_backtest_20270101/logs/2026-10-03_asis.log
+prod_app_backtest_20270101/logs/2026-09-12_asis.log
+prod_app_backtest_20270101/logs/2026-11-29_asis.log
+prod_app_backtest_20270101/logs/2026-08-30_asis.log
+prod_app_backtest_20270101/logs/2026-10-10_asis.log
+prod_app_backtest_20270101/logs/2026-10-11_asis.log
+prod_app_backtest_20270101/logs/2026-09-07_asis.log
+prod_app_backtest_20270101/logs/2026-08-29_asis.log
+prod_app_backtest_20270101/logs/2026-10-12_asis.log
+prod_app_backtest_20270101/logs/2026-10-31_asis.log
+prod_app_backtest_20270101/logs/2026-08-15_asis.log
+prod_app_backtest_20270101/logs/2026-10-04_asis.log
+prod_app_backtest_20270101/logs/2026-09-06_asis.log
+prod_app_backtest_20270101/logs/2026-12-04_asis.log
+prod_app_backtest_20270101/logs/2026-09-28_asis.retry.log
+prod_app_backtest_20270101/logs/2026-08-16_asis.log
+prod_app_backtest_20270101/logs/2026-11-08_asis.log
+prod_app_backtest_20270101/logs/_done
+prod_app_backtest_20270101/logs/2026-10-25_asis.log
+prod_app_backtest_20270101/logs/2026-08-31_asis.log
+prod_app_backtest_20270101/logs/2026-06-14_asis.log
+prod_app_backtest_20270101/logs/2026-10-24_asis.log
+prod_app_backtest_20270101/logs/2026-11-07_asis.log
+prod_app_backtest_20270101/logs/2026-11-15_asis.log
+prod_app_backtest_20270101/logs/2026-11-28_asis.log
+prod_app_backtest_20270101/logs/2026-10-31_asis.retry.log
+prod_app_backtest_20270101/logs/2026-10-18_asis.log
+prod_app_backtest_20270101/logs/2026-10-26_asis.log
+prod_app_backtest_20270101/logs/2026-09-05_asis.log
+prod_app_backtest_20270101/logs/2026-09-19_asis.log
+prod_app_backtest_20270101/bt_predict.py
+prod_app_backtest_20270101/moisture_sources.py
+prod_app_backtest_20270101/analyze_build.py
+prod_app_backtest_20270101/work
+prod_app_backtest_20270101/work/asis
+prod_app_backtest_20270101/work/asis/20260808_dryrun_bt_193509
+prod_app_backtest_20270101/work/asis/20260905_dryrun_bt_193817
+prod_app_backtest_20270101/work/asis/20260725_dryrun_bt_193409
+prod_app_backtest_20270101/work/asis/20261205_dryrun_bt_194409
+prod_app_backtest_20270101/work/asis/20260912_dryrun_bt_193907
+prod_app_backtest_20270101/work/asis/20260502_dryrun_bt_192722
+prod_app_backtest_20270101/work/asis/20260926_dryrun_bt_193920
+prod_app_backtest_20270101/work/asis/20261205_dryrun_bt_193547
+prod_app_backtest_20270101/work/asis/20261128_dryrun_bt_194346
+prod_app_backtest_20270101/work/asis/20260503_dryrun_bt_192722
+prod_app_backtest_20270101/work/asis/20260906_dryrun_bt_193820
+prod_app_backtest_20270101/work/asis/20260815_dryrun_bt_193548
+prod_app_backtest_20270101/work/asis/20260712_dryrun_bt_193314
+prod_app_backtest_20270101/work/asis/20260622_dryrun_bt_193137
+prod_app_backtest_20270101/work/asis/20260705_dryrun_bt_193232
+prod_app_backtest_20270101/work/asis/20260803_dryrun_bt_193502
+prod_app_backtest_20270101/work/asis/20260510_dryrun_bt_192813
+prod_app_backtest_20270101/work/asis/20260809_dryrun_bt_193520
+prod_app_backtest_20270101/work/asis/20260511_dryrun_bt_192815
+prod_app_backtest_20270101/work/asis/20260421_dryrun_bt_192627
+prod_app_backtest_20270101/work/asis/20261228_dryrun_bt_194410
+prod_app_backtest_20270101/work/asis/20261017_dryrun_bt_194105
+prod_app_backtest_20270101/work/asis/20261219_dryrun_bt_193403
+prod_app_backtest_20270101/work/asis/20260601_dryrun_bt_192953
+prod_app_backtest_20270101/work/asis/20260427_dryrun_bt_192721
+prod_app_backtest_20270101/work/asis/20261010_dryrun_bt_194018
+prod_app_backtest_20270101/work/asis/20261230_dryrun_bt_194435
+prod_app_backtest_20270101/work/asis/20260621_dryrun_bt_193124
+prod_app_backtest_20270101/work/asis/20261221_dryrun_bt_193310
+prod_app_backtest_20270101/work/asis/20260524_dryrun_bt_192900
+prod_app_backtest_20270101/work/asis/20260518_dryrun_bt_192857
+prod_app_backtest_20270101/work/asis/20260525_dryrun_bt_192913
+prod_app_backtest_20270101/work/asis/20261213_dryrun_bt_193404
+prod_app_backtest_20270101/work/asis/20261121_dryrun_bt_194305
+prod_app_backtest_20270101/work/asis/20260810_dryrun_bt_193720
+prod_app_backtest_20270101/work/asis/20261212_dryrun_bt_193451
+prod_app_backtest_20270101/work/asis/20260425_dryrun_bt_192714
+prod_app_backtest_20270101/work/asis/20260727_dryrun_bt_193421
+prod_app_backtest_20270101/work/asis/20261107_dryrun_bt_194220
+prod_app_backtest_20270101/work/asis/20260419_dryrun_bt_192627
+prod_app_backtest_20270101/work/asis/20261004_dryrun_bt_194012
+prod_app_backtest_20270101/work/asis/20260530_dryrun_bt_192917
+prod_app_backtest_20270101/work/asis/20260913_dryrun_bt_193911
+prod_app_backtest_20270101/work/asis/20260628_dryrun_bt_193204
+prod_app_backtest_20270101/work/asis/20261019_dryrun_bt_194109
+prod_app_backtest_20270101/work/asis/20261123_dryrun_bt_194315
+prod_app_backtest_20270101/work/asis/20260417_dryrun_bt_192627
+prod_app_backtest_20270101/work/asis/20260928_dryrun_bt_194132
+prod_app_backtest_20270101/work/asis/20260531_dryrun_bt_192950

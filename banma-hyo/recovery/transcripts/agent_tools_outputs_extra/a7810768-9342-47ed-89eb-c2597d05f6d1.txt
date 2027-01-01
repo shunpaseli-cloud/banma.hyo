@@ -1,0 +1,523 @@
+######## 169
+import { shell, writeFile } from "bot/box";
+const OPS="/home/workdir/banma-hyo/ops";
+// add card fetcher to run_h_daily
+await shell({command:`cd ${OPS}/h_daily && python3 - <<'EOF'
+s=open('run_h_daily.py').read()
+old="""    prod_dir = pathlib.Path(a.prod_dir) if a.prod_dir else None
+    if card and card.is_file():"""
+new="""    prod_dir = pathlib.Path(a.prod_dir) if a.prod_dir else None
+    if card is None:
+        # 当日の出走表を NAR 公式の出馬表ページから取得（Grok Bot の fetch_racecard_kit.py。オッズ・人気・馬体重は読まない）
+        cdir = HD / 'cards' / DN; c = cdir / f'entries_{DN}.csv'
+        if not c.is_file():
+            cdir.mkdir(parents=True, exist_ok=True)
+            rr = subprocess.run([sys.executable, str(EXT / 'racecard_grokbot/fetch_racecard_kit.py'), '--date', D, '--out', str(cdir)], capture_output=True, text=True, timeout=600)
+            log('racecard fetch rc', rr.returncode, rr.stderr[-300:])
+        if c.is_file(): card = c
+    if card and card.is_file():"""
+assert old in s; s=s.replace(old,new); open('run_h_daily.py','w').write(s)
+EOF`});
+await writeFile({path:`${OPS}/prod/h_static_prod.json`, contents: JSON.stringify({
+  enabled: false,
+  variant: "B",
+  variants: {
+    B: "静的H土台。乾（朝の水分<1.8）=F1（H土台・本番アプリと一致する馬を優先）、雨帯（1.8以上3.0未満）=合議R1（H順位＋再建NP_blend順位のBorda）、重（3.0以上）=H。重賞=再建P4＋メムロボブサップ固定（graded_p4_boxes.csv のまま）",
+    C: "静的H土台。乾<1.8=F1、それ以外（雨帯・重）=H。重賞=再建P4＋メムロボブサップ固定"
+  },
+  dry_max_exclusive: 1.8,
+  rain_band: {min_inclusive: 1.8, max_exclusive: 3.0},
+  moisture_field: "moisture_model_pct",
+  h_layers: {"≤3歳": "ops/h_daily/out/<YYYYMMDD>/h_horse_scores.csv（11月7日凍結の静的H）", "≥4歳平場": "本番コード（本番アプリ）の順位で代用。ラムダ2の静的H（O_H50＋age4_pl）が届いたら差し替え"},
+  note: "enabled=false の間は記録だけ（最終BOXは consensus_rain_boxes.csv のまま）。切り替えは enabled=true と variant の指定で行う（ユーザー確認後）。",
+  rollback: "enabled=false に戻せば、翌朝の保存から今の本番（本番アプリ＋雨帯合議＋重賞P4）に戻る。ops/backup_h_static_20270102/ に編集前の run_prod_prediction_save.sh・PUBLISH_PREDICTIONS.md がある。",
+  history: [{at: "2027-01-01T21:10:00+09:00", event: "created", enabled: false}]
+}, null, 1) + "\n"});
+await writeFile({path:`${OPS}/prod/h_static_apply.py`, contents:`#!/usr/bin/env python3
+"""静的H土台の本番BOX（B: 乾F1＋雨帯合議R1＋重H / C: 乾F1＋それ以外H）。重賞は graded_p4_boxes.csv（再建P4＋メムロボブサップ固定）のまま。
+朝の保存で prod_predict.py → graded_p4_apply.py → consensus_rain_apply.py → run_h_daily.py の後に実行する。
+- H順位: ≤3歳は ops/h_daily/out/<DN>/h_horse_scores.csv の h_rank（静的H、メムロボブサップは先頭固定）。≥4歳平場は本番アプリの順位で代用（静的H版が届いたら差し替え）。
+- 本番アプリ順位: races.csv の box_rank_order → 残りを pred_rank（consensus_rain_apply.base_rank と同じ）
+- F1（validations/prod_app_backtest_20270101/analyze_build.py の fuse と同じ式）: HのBOXと本番アプリのBOXの共通馬を (rp+rh, rh, 馬番) 順で先に、残りを同じ順で、上位3頭
+- R1: rb=H順位、rp=再建 share（NP_blend）の score 降順順位、borda=rb+rp 昇順、同点は rb、馬番
+出力（書き込み一回きり）: live は <prod_dir>/h_static_boxes.csv と h_static_manifest.json。dryrun は shadow_records/_dryrun/h_static_prod/<DN>/
+box 列 = 設定 variant の最終BOX（enabled=false なら今の本番 cur_box）。box_B / box_C は常に両方出す。
+"""
+import sys, os, csv, json, argparse, pathlib
+from datetime import datetime, timezone, timedelta
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import consensus_rain_apply as CR
+JST = timezone(timedelta(hours=9))
+ROOT = pathlib.Path('/home/workdir/banma-hyo'); OPS = ROOT / 'ops'
+CONFIG = pathlib.Path(os.environ.get('BANMA_H_STATIC_CONFIG', str(OPS / 'prod' / 'h_static_prod.json')))
+def now(): return datetime.now(JST)
+
+def f1(h_rank, h_box, p_rank, p_box):
+    horses = sorted(set(h_rank) | set(p_rank))
+    mp, mh = max(p_rank.values()) + 1, max(h_rank.values()) + 1
+    rp = {u: p_rank.get(u, mp) for u in horses}; rh = {u: h_rank.get(u, mh) for u in horses}
+    key = lambda u: (rp[u] + rh[u], rh[u], u)
+    common = [u for u in horses if u in p_box and u in h_box]
+    rest = sorted([u for u in horses if u not in common], key=key)
+    return (sorted(common, key=key) + rest)[:3]
+
+def compute(D, prod_dir, h_dir, cfg, share_file):
+    DN = D.replace('-', '')
+    races = CR.rcsv(prod_dir / 'races.csv'); HS = {}
+    for h in CR.rcsv(prod_dir / 'horses.csv'): HS.setdefault(h['race_id'], []).append(h)
+    G = {r['race_id']: r for r in CR.rcsv(prod_dir / 'graded_p4_boxes.csv')} if (prod_dir / 'graded_p4_boxes.csv').is_file() else {}
+    C = {r['race_id']: r for r in CR.rcsv(prod_dir / 'consensus_rain_boxes.csv')} if (prod_dir / 'consensus_rain_boxes.csv').is_file() else {}
+    HH = {}
+    if (h_dir / 'h_horse_scores.csv').is_file():
+        for q in CR.rcsv(h_dir / 'h_horse_scores.csv'): HH.setdefault(q['race_id'], []).append(q)
+    S = {}; share_ok = share_file is not None and share_file.is_file()
+    if share_ok:
+        for q in CR.rcsv(share_file):
+            if not q['rid'].startswith(DN): raise RuntimeError(f'shareに別の日のレース: {q["rid"]}')
+            S.setdefault(q['rid'], []).append(q)
+    out = []
+    for r in races:
+        rid = r['race_id']; hs = HS.get(rid, [])
+        g = G.get(rid); c = C.get(rid)
+        cur = CR.boxl(c['box']) if c and c.get('box') else (CR.boxl(g['box']) if g and g.get('box') else CR.boxl(r['box']))
+        cur_src = (c.get('box_source') if c else '') or ((g.get('box_source') if g else '') or 'prod')
+        g_src = (g.get('box_source') if g else '') or 'prod'
+        share_layer = S[rid][0].get('layer', '') if rid in S else ''
+        if r['layer'] == '重賞' and (g_src.startswith('rebuild_p4_graded') or not share_layer or share_layer == '重賞'): lay = '重賞'
+        elif r['layer'] == '重賞': lay = share_layer
+        else: lay = r['layer']
+        m = CR.num(r.get(cfg['moisture_field']))
+        band = '' if m is None else ('乾<1.8' if m < cfg['dry_max_exclusive'] else ('雨1.8-2.9' if m < cfg['rain_band']['max_exclusive'] else '重≥3.0'))
+        rec = dict(date=D, race_id=rid, race_no=r['race_no'], post_time=r['post_time'], race_name=r['race_name'], layer=lay, moisture_pct='' if m is None else m, band=band,
+                   cur_box=CR.bstr(cur), cur_box_source=cur_src, h_source='', h_box='', h_order='', prod_box=CR.bstr(CR.boxl(r['box'])),
+                   box_B='', order_B='', src_B='', box_C='', order_C='', src_C='', reason='')
+        p_rank = CR.base_rank(r, hs) if hs else {}
+        p_box = set(CR.boxl(r['box']))
+        if lay == '重賞':
+            gb = CR.boxl(g['box']) if g and g.get('box') else CR.boxl(r['box'])
+            for v in 'BC': rec[f'box_{v}'] = CR.bstr(gb); rec[f'order_{v}'] = '-'.join(map(str, gb)); rec[f'src_{v}'] = 'graded:' + g_src
+            rec['reason'] = '重賞: 再建P4＋固定馬ガード（graded_p4_boxes.csv）のまま'
+        else:
+            if lay == '≤3歳':
+                q = HH.get(rid, [])
+                h_rank = {int(x['umaban']): int(float(x['h_rank'])) for x in q if x.get('h_rank') not in ('', None)}
+                rec['h_source'] = 'h_static_y_frozen_20261107'
+            else:
+                h_rank = dict(p_rank); rec['h_source'] = 'prod_code_substitute'
+            us = {int(h['umaban']) for h in hs}
+            if not h_rank or set(h_rank) != us or m is None:
+                for v in 'BC': rec[f'box_{v}'] = CR.bstr(cur); rec[f'order_{v}'] = ''; rec[f'src_{v}'] = 'cur_fallback'
+                rec['reason'] = f'H順位が無い／出走馬不一致（H{sorted(set(h_rank)-us)}、本番{sorted(us-set(h_rank))}）または水分なし: 今の本番のまま'
+            else:
+                h_order = sorted(h_rank, key=lambda u: (h_rank[u], u)); h_box = set(h_order[:3])
+                rec['h_box'] = CR.bstr(h_box); rec['h_order'] = '-'.join(map(str, h_order[:3]))
+                fo = f1(h_rank, h_box, p_rank, p_box)
+                # B
+                if band == '乾<1.8': rec.update(box_B=CR.bstr(fo), order_B='-'.join(map(str, fo)), src_B='F1')
+                elif band == '雨1.8-2.9':
+                    su = {int(q['umaban']) for q in S.get(rid, [])}
+                    if share_ok and su == us:
+                        top, bd = CR.borda_top3(h_rank, CR.share_rank(S[rid]))
+                        rec.update(box_B=CR.bstr(top), order_B='-'.join(map(str, top)), src_B='consensus_r1_h')
+                    else: rec.update(box_B=CR.bstr(h_box), order_B=rec['h_order'], src_B='h_no_share')
+                else: rec.update(box_B=CR.bstr(h_box), order_B=rec['h_order'], src_B='h')
+                # C
+                if band == '乾<1.8': rec.update(box_C=CR.bstr(fo), order_C='-'.join(map(str, fo)), src_C='F1')
+                else: rec.update(box_C=CR.bstr(h_box), order_C=rec['h_order'], src_C='h')
+                rec['reason'] = f'{lay} {band}'
+        v = cfg.get('variant', 'B')
+        if cfg.get('enabled', False):
+            rec['box'] = rec[f'box_{v}']; rec['order'] = rec[f'order_{v}']; rec['box_source'] = f'h_static_{v}:' + rec[f'src_{v}']
+        else:
+            rec['box'] = rec['cur_box']; rec['order'] = ''; rec['box_source'] = 'disabled:' + cur_src
+        rec['changed'] = int(set(CR.boxl(rec['box'])) != set(cur))
+        out.append(rec)
+    return out, share_ok
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--date', required=True); ap.add_argument('--prod-dir', required=True); ap.add_argument('--h-dir')
+    ap.add_argument('--mode', choices=['live', 'dryrun'], default='live'); ap.add_argument('--out-root'); ap.add_argument('--config'); ap.add_argument('--share-file')
+    a = ap.parse_args(); D = a.date; DN = D.replace('-', '')
+    prod = pathlib.Path(a.prod_dir).resolve()
+    h_dir = pathlib.Path(a.h_dir) if a.h_dir else OPS / 'h_daily/out' / DN
+    cfg = json.loads((pathlib.Path(a.config) if a.config else CONFIG).read_text(encoding='utf-8'))
+    share = pathlib.Path(a.share_file) if a.share_file else CR.SHARE / f'daily_{DN}' / 'horse_scores.csv'
+    rows, share_ok = compute(D, prod, h_dir, cfg, share)
+    if a.mode == 'live': od = prod
+    else:
+        base = pathlib.Path(a.out_root).resolve() if a.out_root else (ROOT / 'shadow_records/_dryrun').resolve()
+        if (ROOT / 'shadow_records/_dryrun').resolve() not in [base, *base.parents]: raise SystemExit('dryrunの出力先はshadow_records/_dryrun配下に限る')
+        od = base / 'h_static_prod' / DN; od.mkdir(parents=True, exist_ok=True)
+    f = od / 'h_static_boxes.csv'
+    if f.exists(): print(json.dumps(dict(status='exists', file=str(f)), ensure_ascii=False)); return 0
+    CR.wcsv_x(f, rows)
+    CR.wjson_x(od / 'h_static_manifest.json', dict(kind='h_static_prod', date=D, generated_at=now().isoformat(timespec='seconds'), config=cfg, h_dir=str(h_dir),
+               share=str(share), share_ok=share_ok, changed=sum(r['changed'] for r in rows),
+               note='box 列が最終BOX（enabled=false なら今の本番のまま）。box_B・box_C は両案の記録。'))
+    print(json.dumps(dict(status='ok', file=str(f), enabled=cfg.get('enabled'), variant=cfg.get('variant'), share_ok=share_ok,
+                          diff_B=sum(r['box_B'] != r['cur_box'] for r in rows), diff_C=sum(r['box_C'] != r['cur_box'] for r in rows)), ensure_ascii=False)); return 0
+
+if __name__ == '__main__': sys.exit(main())
+`});
+const r = await shell({command:`cd ${OPS}/prod && ls /home/workdir/banma-hyo/shadow_records/prod_preview_20270102/prod/20270102/; python3 h_static_apply.py --date 2027-01-02 --prod-dir /home/workdir/banma-hyo/shadow_records/prod_preview_20270102/prod/20270102 --h-dir ${OPS}/h_daily/out_test/20270102 --mode dryrun --out-root /home/workdir/banma-hyo/shadow_records/_dryrun/h_static_test_0102 && python3 -c "
+import csv;[print(r['race_no'],r['layer'],r['band'],'cur',r['cur_box'],'H',r['h_box'],'B',r['box_B'],r['src_B'],'C',r['box_C'],r['src_C']) for r in csv.DictReader(open('/home/workdir/banma-hyo/shadow_records/_dryrun/h_static_test_0102/h_static_prod/20270102/h_static_boxes.csv'))]"`});
+console.log(r.stdout.slice(-4000), r.stderr.slice(-2000));
+######## 188
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/ops";
+const r = await shell({command:`cd ${O} && mkdir -p backup_h_static_20270102 && for f in run_prod_prediction_save.sh run_shadow_settle.sh prod/settle.py PUBLISH_PREDICTIONS.md; do cp -p $f backup_h_static_20270102/$(echo $f | tr / _); done && sha256sum backup_h_static_20270102/* > backup_h_static_20270102/SHA256SUMS && python3 - <<'EOF'
+p='/home/workdir/banma-hyo/ops/run_prod_prediction_save.sh'
+s=open(p).read()
+anchor="# 2027年1月1日追加: 重賞自信度フィルタと雨帯×slow×4頭目（補う版）。既存の保存処理の後に実行。"
+add='''# 2027年1月1日 21:10 追加（ユーザー指示 20:51〜20:58）: 静的H（H_prev_all3、11月7日凍結・特徴量延長）を毎朝作り（ops/h_daily/run_h_daily.py）、
+# その上に B（乾F1＋雨帯合議R1＋重H）と C（乾F1＋それ以外H）の両案のBOXを prod/<YYYYMMDD>/h_static_boxes.csv に書く（ops/prod/h_static_apply.py）。
+# 設定 ops/prod/h_static_prod.json の enabled=false の間は記録だけ（最終BOXは consensus_rain_boxes.csv のまま）。enabled=true で variant の box が本番の最終BOX。
+if [ -f "$GRADED_PROD/races.csv" ]; then
+  HDO=$(PYTHONDONTWRITEBYTECODE=1 python3 "$OPS/h_daily/run_h_daily.py" --date "$D" --prod-dir "$GRADED_PROD" 2>>"$LOG"); HD_RC=$?
+  echo "$HDO" | tee -a "$LOG"
+  HSA=$(PYTHONDONTWRITEBYTECODE=1 python3 "$OPS/prod/h_static_apply.py" --date "$D" --mode live --prod-dir "$GRADED_PROD" 2>>"$LOG"); HS_RC=$?
+  echo "$HSA" | tee -a "$LOG"
+  HS_EN=$(python3 -c 'import json;print(int(bool(json.load(open("/home/workdir/banma-hyo/ops/prod/h_static_prod.json")).get("enabled"))))' 2>/dev/null || echo 0)
+  if [ "$HS_EN" = "1" ] && [ "$RC" -eq 0 ] && { [ "$HD_RC" -ne 0 ] || [ "$HS_RC" -ne 0 ]; }; then RC=13; fi
+fi
+'''
+assert anchor in s and 'h_static_apply.py' not in s
+s=s.replace(anchor, add+anchor,1); open(p,'w').write(s)
+p='/home/workdir/banma-hyo/ops/prod/settle.py'
+s=open(p).read()
+anchor="    else: skipped.append('prod: 保存なし')\n    b1p"
+add='''        # 2027年1月1日 21:10 追加: 静的H土台の両案（B・C）を影として精算。enabled=true の日は box 列が本番の最終BOX（=prod_H_prev_all3）。
+        hp = root / 'prod' / DN / 'h_static_boxes.csv'
+        if hp.exists():
+            HS = {r['race_id']: r for r in rcsv(hp)}
+            for v in ('B', 'C'):
+                systems[f'shadow_h_static_{v}'] = [(rid, lay, boxset(HS[rid][f'box_{v}']) if rid in HS and HS[rid].get(f'box_{v}') else bx) for rid, lay, bx in systems['prod_H_prev_all3']]
+            if any(r.get('box_source', '').startswith('h_static_') for r in HS.values()):
+                systems['shadow_pre_h_static'] = [(rid, lay, bx) for rid, lay, bx in systems['prod_H_prev_all3']]
+                systems['prod_H_prev_all3'] = [(rid, lay, boxset(HS[rid]['box']) if rid in HS and HS[rid].get('box') else bx) for rid, lay, bx in systems['prod_H_prev_all3']]
+'''
+assert anchor in s
+s=s.replace(anchor, add+anchor,1); open(p,'w').write(s)
+EOF
+bash -n run_prod_prediction_save.sh && python3 -m py_compile prod/settle.py prod/h_static_apply.py h_daily/run_h_daily.py && echo SYNTAX_OK; diff backup_h_static_20270102/prod_settle.py prod/settle.py | head -5`});
+console.log(r.stdout.slice(-3000), r.stderr.slice(-1500));
+######## 190
+import { shell, writeFile } from "bot/box";
+const O="/home/workdir/banma-hyo/ops";
+await writeFile({path:`${O}/backup_h_static_20270102/patch_h_static.py`, contents:`# 静的H（B/C）の組み込みパッチ。編集前の複製は同じフォルダ（SHA256SUMS）。
+p='/home/workdir/banma-hyo/ops/run_prod_prediction_save.sh'
+s=open(p).read()
+anchor="# 2027年1月1日追加: 重賞自信度フィルタと雨帯×slow×4頭目（補う版）。既存の保存処理の後に実行。"
+add='''# 2027年1月1日 21:10 追加（ユーザー指示 20:51〜20:58）: 静的H（H_prev_all3、11月7日凍結・特徴量延長）を毎朝作り（ops/h_daily/run_h_daily.py）、
+# その上に B（乾F1＋雨帯合議R1＋重H）と C（乾F1＋それ以外H）の両案のBOXを prod/<YYYYMMDD>/h_static_boxes.csv に書く（ops/prod/h_static_apply.py）。
+# 設定 ops/prod/h_static_prod.json の enabled=false の間は記録だけ（最終BOXは consensus_rain_boxes.csv のまま）。enabled=true で variant の box が本番の最終BOX。
+if [ -f "$GRADED_PROD/races.csv" ]; then
+  HDO=$(PYTHONDONTWRITEBYTECODE=1 python3 "$OPS/h_daily/run_h_daily.py" --date "$D" --prod-dir "$GRADED_PROD" 2>>"$LOG"); HD_RC=$?
+  echo "$HDO" | tee -a "$LOG"
+  HSA=$(PYTHONDONTWRITEBYTECODE=1 python3 "$OPS/prod/h_static_apply.py" --date "$D" --mode live --prod-dir "$GRADED_PROD" 2>>"$LOG"); HS_RC=$?
+  echo "$HSA" | tee -a "$LOG"
+  HS_EN=$(python3 -c 'import json;print(int(bool(json.load(open("/home/workdir/banma-hyo/ops/prod/h_static_prod.json")).get("enabled"))))' 2>/dev/null || echo 0)
+  if [ "$HS_EN" = "1" ] && [ "$RC" -eq 0 ] && { [ "$HD_RC" -ne 0 ] || [ "$HS_RC" -ne 0 ]; }; then RC=13; fi
+fi
+'''
+assert anchor in s and 'h_static_apply.py' not in s
+s=s.replace(anchor, add+anchor,1); open(p,'w').write(s)
+p='/home/workdir/banma-hyo/ops/prod/settle.py'
+s=open(p).read()
+anchor="    else: skipped.append('prod: 保存なし')\\n    b1p"
+add='''        # 2027年1月1日 21:10 追加: 静的H土台の両案（B・C）を影として精算。enabled=true の日は box 列が本番の最終BOX（=prod_H_prev_all3）。
+        hp = root / 'prod' / DN / 'h_static_boxes.csv'
+        if hp.exists():
+            HS = {r['race_id']: r for r in rcsv(hp)}
+            for v in ('B', 'C'):
+                systems[f'shadow_h_static_{v}'] = [(rid, lay, boxset(HS[rid][f'box_{v}']) if rid in HS and HS[rid].get(f'box_{v}') else bx) for rid, lay, bx in systems['prod_H_prev_all3']]
+            if any(r.get('box_source', '').startswith('h_static_') for r in HS.values()):
+                systems['shadow_pre_h_static'] = [(rid, lay, bx) for rid, lay, bx in systems['prod_H_prev_all3']]
+                systems['prod_H_prev_all3'] = [(rid, lay, boxset(HS[rid]['box']) if rid in HS and HS[rid].get('box') else bx) for rid, lay, bx in systems['prod_H_prev_all3']]
+'''
+assert anchor in s and 'h_static_boxes' not in s
+s=s.replace(anchor, add+anchor,1); open(p,'w').write(s)
+print('patched')
+`});
+const r = await shell({command:`cd ${O} && python3 backup_h_static_20270102/patch_h_static.py && bash -n run_prod_prediction_save.sh && python3 -m py_compile prod/settle.py && echo SYNTAX_OK && diff backup_h_static_20270102/prod_settle.py prod/settle.py | head -3; diff backup_h_static_20270102/run_prod_prediction_save.sh run_prod_prediction_save.sh | head -3; find prod -name "__pycache__" -newer backup_h_static_20270102/SHA256SUMS`});
+console.log(r.stdout.slice(-3000), r.stderr.slice(-1500));
+######## 232
+import { shell } from "bot/box";
+const S="/home/workdir/banma-hyo/shadow_records/_dryrun";
+const r = await shell({command:`cd ${S} && rm -rf h_static_settle_test_tmp; mkdir -p h_static_settle_test && cp -r consensus_rain_20270101/settle_test/prod consensus_rain_20270101/settle_test/res_20270102.json h_static_settle_test/ && ls h_static_settle_test/prod/20270102 && python3 - <<'EOF'
+import csv
+src='/home/workdir/banma-hyo/shadow_records/_dryrun/h_static_0102_v2/h_static_prod/20270102/h_static_boxes.csv'
+rows=list(csv.DictReader(open(src)))
+# 試験1: enabled=true, variant=C と同じ状態（box を C に）
+for r in rows: r['box']=r['box_C']; r['box_source']='h_static_C:'+r['src_C']
+w=csv.DictWriter(open('/home/workdir/banma-hyo/shadow_records/_dryrun/h_static_settle_test/prod/20270102/h_static_boxes.csv','x'),fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+EOF
+PYTHONDONTWRITEBYTECODE=1 python3 /home/workdir/banma-hyo/ops/prod/settle.py --date 2027-01-02 --root ${S}/h_static_settle_test --results ${S}/h_static_settle_test/res_20270102.json | tail -3; ls h_static_settle_test/settle 2>/dev/null | head; f=$(ls -t h_static_settle_test/settle/*/settle_*.json 2>/dev/null | head -1); [ -z "$f" ] && f=$(find h_static_settle_test -name "settle_*.json" | head -1); python3 -c "
+import json,sys;d=json.load(open('$f'));print({k:v['total'] for k,v in d['summary'].items()});print(d['skipped'])"`});
+console.log(r.stdout.slice(-4000), r.stderr.slice(-1500));
+######## 234
+import { shell } from "bot/box";
+const S="/home/workdir/banma-hyo/shadow_records/_dryrun";
+const r = await shell({command:`cd ${S} && mkdir -p h_static_settle_test2/prod/20270102 && cp consensus_rain_20270101/settle_test/res_20270102.json h_static_settle_test2/ && cp consensus_rain_20270101/settle_test/prod/20270102/consensus_rain_boxes.csv h_static_settle_test/prod/20270102/h_static_boxes.csv /home/workdir/banma-hyo/shadow_records/prod_preview_20270102/prod/20270102/races.csv /home/workdir/banma-hyo/shadow_records/prod_preview_20270102/prod/20270102/horses.csv h_static_settle_test2/prod/20270102/ && PYTHONDONTWRITEBYTECODE=1 python3 /home/workdir/banma-hyo/ops/prod/settle.py --date 2027-01-02 --root ${S}/h_static_settle_test2 --results ${S}/h_static_settle_test2/res_20270102.json > /dev/null; f=$(find h_static_settle_test2 -name "settle_*.json" | head -1); python3 -c "
+import json;d=json.load(open('$f'));print({k:(v['total']['races'],v['total']['hits'],v['total']['roi_pct']) for k,v in d['summary'].items()});print(d['pending_races'][:3],d['skipped'])"`});
+console.log(r.stdout.slice(-4000), r.stderr.slice(-1500));
+######## 246
+import { shell, writeFile } from "bot/box";
+const W="/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101";
+await writeFile({path:`${W}/publish_doc_addendum.md`, contents:add});
+const r = await shell({command:`cd ${B}/ops && cat ${W}/publish_doc_addendum.md >> PUBLISH_PREDICTIONS.md && wc -l PUBLISH_PREDICTIONS.md && bash -n run_prod_prediction_save.sh && echo syntax_ok; cd ${B} && sha256sum -c ${W}/protected_before.sha256 --quiet && echo protected_ok`});
+console.log(r.stdout, r.stderr.slice(-500));
+######## 331
+import { shell, writeFile } from "bot/box";
+await writeFile({path:"/home/workdir/banma-hyo/ops/backup_h_static_20270102/patch_official_daily.py", contents:`# run_h_daily.py: 月次ZIPが無い（1月分）ときに、夜の精算の競走成績ページから作った official_daily JSON で前日までの結果を補う。
+import pathlib
+p=pathlib.Path('/home/workdir/banma-hyo/ops/h_daily/run_h_daily.py'); s=p.read_text()
+assert 'official_daily' not in s
+s=s.replace("""    ap.add_argument('--keep-work', action='store_true')""","""    ap.add_argument('--keep-work', action='store_true')
+    ap.add_argument('--official-json', nargs='*', default=[], help='前日までの公式結果（tables 形式）。既定は ops/h_daily/official_daily/ の該当日')
+    ap.add_argument('--official-dir', default=str(HD / 'official_daily')); ap.add_argument('--no-zip', action='store_true', help='月次ZIPを取りに行かない（試験用）')""")
+s=s.replace("""        tabs = []
+        for y, m in months:
+            if (y, m) == (int(last_hist[:4]), int(last_hist[5:7])): continue  # 12月分は延長済み
+            T, p = fetch_month(y, m, HD / 'official_cache'); tabs.append(T); zips.append(str(p))
+        added = races_from_tables(tabs, (datetime.date.fromisoformat(last_hist) + datetime.timedelta(days=1)).isoformat(), prevday)""","""        tabs = []; d_from = (datetime.date.fromisoformat(last_hist) + datetime.timedelta(days=1)).isoformat()
+        # 1) 夜の精算の競走成績ページから作った日次JSON（月次ZIPが出るまでの代わり）。同じレースは後の月次ZIPで上書きされる
+        offs = [pathlib.Path(x) for x in a.official_json]
+        if not offs:
+            byday = {}
+            for f in sorted(pathlib.Path(a.official_dir).glob('obihiro_daily_*.json')):
+                j = json.load(open(f)); dd = j['meta']['date']
+                if d_from <= dd <= prevday and (dd not in byday or j['meta']['races'] > byday[dd][0]): byday[dd] = (j['meta']['races'], f)
+            offs = [v[1] for _, v in sorted(byday.items())]
+        for f in offs:
+            tabs.append(json.load(open(f))['tables']); official_daily.append(str(f))
+        # 2) 公式月次ZIP（出ていれば優先）。取れない・空でも止めない
+        for y, m in months:
+            if (y, m) == (int(last_hist[:4]), int(last_hist[5:7])): continue  # 12月分は延長済み
+            if a.no_zip: zip_errors.append(f'{y}-{m:02d}: --no-zip'); continue
+            try:
+                T, p = fetch_month(y, m, HD / 'official_cache'); tabs.append(T); zips.append(str(p))
+            except Exception as ex:
+                zip_errors.append(f'{y}-{m:02d}: {ex}'); log('月次ZIPなし（日次JSONで代用）', y, m, ex)
+        added = races_from_tables(tabs, d_from, prevday)
+        # 仮の値の判定: 前日までに出走表がある開催日なのに結果が入っていない
+        have_days = {r['date'] for r in added}
+        for cdir in [EXT / 'racecard_grokbot', HD / 'cards']:
+            for f in cdir.glob('*/entries_*.csv'):
+                dd = f.stem.split('_')[-1]; dd = f'{dd[:4]}-{dd[4:6]}-{dd[6:8]}'
+                if d_from <= dd <= prevday and dd not in have_days and dd not in missing_days: missing_days.append(dd)
+        if missing_days: log('【仮の値】結果が未取得の開催日', missing_days)""")
+s=s.replace("""    added = []; zips = []""","""    added = []; zips = []; official_daily = []; zip_errors = []; missing_days = []""")
+s=s.replace("""card_source=card_src, history_through=""","""card_source=card_src, official_daily=official_daily, zip_errors=zip_errors, provisional=bool(missing_days), missing_result_days=sorted(missing_days), history_through=""")
+p.write_text(s); print('patched')
+`});
+const r = await shell({command:`cd /home/workdir/banma-hyo/ops && cp -n h_daily/run_h_daily.py backup_h_static_20270102/run_h_daily.py.before_official_daily_2120 && cp -n prod/settle.py backup_h_static_20270102/prod_settle.py.before_age4shadow_2120 && cp -n run_shadow_settle.sh backup_h_static_20270102/run_shadow_settle.sh.before_2120 && cp -n run_prod_prediction_save.sh backup_h_static_20270102/run_prod_prediction_save.sh.before_2120 && cp -n prod/h_static_apply.py backup_h_static_20270102/h_static_apply.py.before_2120 && python3 backup_h_static_20270102/patch_official_daily.py && python3 -c "import ast;ast.parse(open('h_daily/run_h_daily.py').read())" && echo ok`});
+console.log(r.stdout, r.stderr);
+######## 361
+import { shell } from "bot/box";
+const B="/home/workdir/banma-hyo";
+const r = await shell({command:`cd ${B} && python3 - <<'EOF'
+import pathlib
+p=pathlib.Path('ops/prod/settle.py'); s=p.read_text()
+anchor="""    else: skipped.append('prod: 保存なし')
+    b1p = root / 'b1' / DN / 'races.csv'"""
+assert anchor in s and 'shadow_age4flat_h2m_minus' not in s
+add="""        # 2027年1月1日 21:40 追加: 影(a) ≥4歳平場 H2M＋専用特徴量の減点のみ（記録だけ）。≥4歳平場のレースだけ差し替え、他の層は本番のまま。
+        # shadow_age4flat_static_h＝静的H（ラムダ2）のBOXそのもの、_exp＝拡大型、_roll＝移動窓。比べるのは ≥4歳平場 の行。
+        ap4 = root / 'shadow_age4flat_h2m_minus' / DN / 'boxes.csv'
+        if ap4.exists():
+            A4 = {r['race_id']: r for r in rcsv(ap4)}
+            for nm, col in (('shadow_age4flat_static_h', 'static_h_box'), ('shadow_age4flat_h2m_minus_exp', 'box_exp'), ('shadow_age4flat_h2m_minus_roll', 'box_roll')):
+                systems[nm] = [(rid, lay, boxset(A4[rid][col]) if rid in A4 and A4[rid].get(col) else bx) for rid, lay, bx in systems['prod_H_prev_all3']]
+        else: skipped.append('影(a) ≥4歳平場H2M減点: 保存なし')
+"""
+s=s.replace(anchor, add+anchor); p.write_text(s); print('ok')
+EOF
+python3 -c "import ast;ast.parse(open('ops/prod/settle.py').read())" && echo syntax_ok`});
+console.log(r.stdout, r.stderr);
+######## 363
+import { shell } from "bot/box";
+const S="/home/workdir/banma-hyo/shadow_records/_dryrun";
+const r = await shell({command:`cd ${S} && T=h_static_settle_test3 && mkdir -p $T/prod/20270102 $T/shadow_age4flat_h2m_minus/20270102 && cp consensus_rain_20270101/settle_test/res_20270102.json $T/ && cp consensus_rain_20270101/jan02_preview/consensus_rain_prod/20270102/consensus_rain_boxes.csv h_static_0102_v4/h_static_prod/20270102/h_static_boxes.csv /home/workdir/banma-hyo/shadow_records/prod_preview_20270102/prod/20270102/races.csv /home/workdir/banma-hyo/shadow_records/prod_preview_20270102/prod/20270102/horses.csv $T/prod/20270102/ && cp age4shadow_test/shadow_age4flat_h2m_minus/20270102/boxes.csv $T/shadow_age4flat_h2m_minus/20270102/ && PYTHONDONTWRITEBYTECODE=1 python3 /home/workdir/banma-hyo/ops/prod/settle.py --date 2027-01-02 --root ${S}/$T --results ${S}/$T/res_20270102.json > /dev/null; f=$(find $T -name "settle_*.json" | head -1); python3 -c "
+import json;d=json.load(open('$f'));print(list(d['summary'].keys()));print({k:v.get('≥4歳平場',{}).get('races') for k,v in d['summary'].items()}); print(d['skipped'])"`});
+console.log(r.stdout, r.stderr.slice(-1000));
+######## 365
+import { shell, writeFile } from "bot/box";
+const B="/home/workdir/banma-hyo";
+await writeFile({path:`${B}/ops/h_daily/run_h_static_morning.py`, contents:`#!/usr/bin/env python3
+"""毎朝の静的H一式（本番の run_prod_prediction_save.sh から呼ぶ。h_static_apply.py の前）。
+1) 前日までの開催日で、結果の日次JSON（ops/h_daily/official_daily/）が無い日は、競走成績ページから作る（build_official_daily.py --fetch）。
+   1月分の公式月次ZIPが出るまでの代わり。夜の精算（run_shadow_settle.sh）でも同じJSONを作っている。
+2) ≤3歳: run_h_daily.py（11月7日凍結の静的H）
+3) ≥4歳平場: ラムダ2の age4flat_daily.py（O_H50＋class_up、11月凍結）を --official-json 付きで実行 → ops/h_daily/out/<日付>/age4flat_scores.csv
+   （--fetch-official は使わない: 1月分の月次ZIPが無いので必ず失敗するため）
+4) 影(a): ops/prod/age4flat_h2m_minus_shadow.py（記録だけ）
+どれかが失敗しても次へ進み、結果を1行JSONで返す（終了コードは 2) が失敗したときだけ非0）。
+usage: run_h_static_morning.py --date YYYY-MM-DD [--prod-dir DIR] [--out-root DIR] [--shadow-root DIR] [--official-dir DIR] [--no-fetch]
+"""
+import argparse, json, subprocess, sys, pathlib, datetime
+ROOT = pathlib.Path('/home/workdir/banma-hyo'); HD = ROOT / 'ops/h_daily'; EXT = ROOT / 'validations/h_pipeline_extend_20270101'
+L2 = EXT / 'age4flat_lambda2/age4flat_daily.py'
+def run(cmd, timeout=1500):
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env={'PYTHONDONTWRITEBYTECODE': '1', 'PATH': '/usr/local/bin:/usr/bin:/bin', 'TZ': 'Asia/Tokyo', 'HOME': '/home/box'})
+    sys.stderr.write(r.stderr[-4000:]); last = (r.stdout.strip().splitlines() or [''])[-1]
+    return r.returncode, last[:600]
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--date', required=True); ap.add_argument('--prod-dir'); ap.add_argument('--out-root', default=str(HD / 'out'))
+    ap.add_argument('--shadow-root', default=str(ROOT / 'shadow_records')); ap.add_argument('--official-dir', default=str(HD / 'official_daily')); ap.add_argument('--no-fetch', action='store_true')
+    ap.add_argument('--card'); ap.add_argument('--no-zip', action='store_true')
+    a = ap.parse_args(); D = a.date; DN = D.replace('-', ''); res = dict(date=D)
+    canon_last = '2026-12-30'; prevday = (datetime.date.fromisoformat(D) - datetime.timedelta(days=1)).isoformat()
+    # 1) 前日までの開催日（出走表がある日）の結果JSON
+    days = set()
+    for cdir in [EXT / 'racecard_grokbot', HD / 'cards']:
+        for f in cdir.glob('*/entries_*.csv'):
+            dd = f.stem.split('_')[-1]; dd = f'{dd[:4]}-{dd[4:6]}-{dd[6:8]}'
+            if canon_last < dd <= prevday: days.add(dd)
+    od = pathlib.Path(a.official_dir); built = {}
+    for dd in sorted(days):
+        if list(od.glob(f"obihiro_daily_{dd.replace('-', '')}*.json")): built[dd] = 'exists'; continue
+        if a.no_fetch: built[dd] = 'missing(no-fetch)'; continue
+        rc, last = run([sys.executable, str(HD / 'build_official_daily.py'), '--date', dd, '--fetch', '--out-dir', str(od)], 900); built[dd] = f'rc={rc} {last[:200]}'
+    res['official_daily'] = built
+    offs = []
+    for dd in sorted(days):
+        ps = sorted(od.glob(f"obihiro_daily_{dd.replace('-', '')}*.json"))
+        if ps: offs.append(str(max(ps, key=lambda p: json.load(open(p))['meta']['races'])))
+    # 2) ≤3歳 静的H
+    cmd = [sys.executable, str(HD / 'run_h_daily.py'), '--date', D, '--out-root', a.out_root, '--official-dir', str(od)]
+    if a.prod_dir: cmd += ['--prod-dir', a.prod_dir]
+    if a.card: cmd += ['--card', a.card]
+    if a.no_zip: cmd += ['--no-zip']
+    rc_h, last = run(cmd); res['run_h_daily'] = dict(rc=rc_h, out=last)
+    hdir = pathlib.Path(a.out_root) / DN; man = json.load(open(hdir / 'manifest.json')) if (hdir / 'manifest.json').is_file() else {}
+    res['provisional'] = man.get('provisional'); res['missing_result_days'] = man.get('missing_result_days')
+    # 3) ≥4歳平場（ラムダ2）
+    card = pathlib.Path(man.get('card_source', '')) if man.get('card_source') else None
+    if card and card.name.startswith('entries_'):
+        cmd = [sys.executable, str(L2), '--date', D, '--card-dir', str(card.parent), '--out', str(hdir / 'age4flat_scores.csv')]
+        if offs: cmd += ['--official-json'] + offs
+        rc4, last = run(cmd); res['age4flat_daily'] = dict(rc=rc4, out=last)
+    else: res['age4flat_daily'] = dict(rc=None, out=f'出走表が entries 形式でないため未実行（{card}）。h_static_apply は本番コード代替になる')
+    # 4) 影(a)
+    if (hdir / 'age4flat_scores.csv').is_file():
+        rc5, last = run([sys.executable, str(ROOT / 'ops/prod/age4flat_h2m_minus_shadow.py'), '--date', D, '--h-dir', str(hdir), '--out-root', a.shadow_root])
+        res['shadow_age4flat_h2m_minus'] = dict(rc=rc5, out=last)
+    else: res['shadow_age4flat_h2m_minus'] = dict(rc=None, out='age4flat_scores.csv が無いので未実行')
+    print(json.dumps(res, ensure_ascii=False)); return 0 if rc_h == 0 else rc_h
+if __name__ == '__main__': sys.exit(main())
+`});
+const r = await shell({command:`cd ${B}/ops && python3 - <<'EOF'
+import pathlib
+p=pathlib.Path('h_daily/run_h_daily.py'); s=p.read_text()
+old="    if out_dir.exists(): print(json.dumps(dict(status='exists', dir=str(out_dir)), ensure_ascii=False)); return 0"
+new="    if (out_dir / 'h_horse_scores.csv').exists(): print(json.dumps(dict(status='exists', dir=str(out_dir)), ensure_ascii=False)); return 0   # 同じ場所に age4flat_scores.csv（ラムダ2）が先にあってもよい"
+assert old in s; s=s.replace(old,new)
+p.write_text(s)
+EOF
+grep -n "out_dir.mkdir\\|out_dir / \\|mkdir(" h_daily/run_h_daily.py | head`});
+console.log(r.stdout, r.stderr);
+######## 373
+import { shell, writeFile } from "bot/box";
+const B="/home/workdir/banma-hyo";
+await writeFile({path:`${B}/ops/backup_h_static_20270102/patch_wiring_2140.py`, contents:`import pathlib
+p=pathlib.Path('/home/workdir/banma-hyo/ops/run_prod_prediction_save.sh'); s=p.read_text()
+old='HDO=$(PYTHONDONTWRITEBYTECODE=1 python3 "$OPS/h_daily/run_h_daily.py" --date "$D" --prod-dir "$GRADED_PROD" 2>>"$LOG"); HD_RC=$?'
+new='''# 21:40 変更: run_h_static_morning.py が 前日結果の日次JSON→≤3歳 静的H→≥4歳平場（ラムダ2 age4flat_daily.py）→影(a) ≥4歳平場H2M減点 を順に実行する。
+  HDO=$(PYTHONDONTWRITEBYTECODE=1 python3 "$OPS/h_daily/run_h_static_morning.py" --date "$D" --prod-dir "$GRADED_PROD" 2>>"$LOG"); HD_RC=$?'''
+assert old in s and 'run_h_static_morning' not in s; p.write_text(s.replace(old,new))
+q=pathlib.Path('/home/workdir/banma-hyo/ops/run_shadow_settle.sh'); t=q.read_text()
+old2='SETTLE_RC=$?\\n'
+new2='''SETTLE_RC=$?
+# 2027年1月1日 21:40 追加: 精算が保存した競走成績ページ（/tmp/banma_raw_<日付>）から、公式月次ZIPと同じ形の日次JSONを作る
+# （ops/h_daily/official_daily/。翌朝の静的H・≥4歳平場が前日の結果として読む。1月分の月次ZIPが出るまでの代わり）。失敗しても精算は止めない。
+PYTHONDONTWRITEBYTECODE=1 python3 "$OPS/h_daily/build_official_daily.py" --date "$D" --fetch || echo '{"status":"official_daily_failed"}'
+'''
+assert t.count(old2)==1 and 'build_official_daily' not in t; q.write_text(t.replace(old2,new2)); print('ok')
+`});
+const r = await shell({command:`python3 ${B}/ops/backup_h_static_20270102/patch_wiring_2140.py && cd ${B}/ops && bash -n run_prod_prediction_save.sh && bash -n run_shadow_settle.sh && echo syntax_ok && grep -n "build_official_daily\\|run_h_static_morning" run_prod_prediction_save.sh run_shadow_settle.sh`});
+console.log(r.stdout, r.stderr);
+######## 411
+import { shell, writeFile } from "bot/box";
+const Bm="/home/workdir/banma-hyo";
+await writeFile({path:`${Bm}/ops/backup_h_static_20270102/patch_settle_published.py`, contents:`import pathlib
+p=pathlib.Path('/home/workdir/banma-hyo/ops/prod/settle.py'); s=p.read_text()
+anchor="""        # 2027年1月1日 21:40 追加: 影(a)"""
+assert anchor in s and 'h_static_published' not in s
+add="""        # 2027年1月1日 22:10 追加: 公開版を静的H（B/C）に差し替えた日は、公開したBOX（ops/prod/h_static_published/<YYYYMMDD>.json）を本番として精算し、
+        # 差し替え前の本番を shadow_pre_h_static として残す（朝の生成時点では enabled=false だった日でも公開どおりに精算するため）。
+        pub = ROOT / 'ops/prod/h_static_published' / f'{DN}.json'
+        if pub.exists():
+            PB = json.load(open(pub))['boxes']
+            if 'shadow_pre_h_static' not in systems: systems['shadow_pre_h_static'] = [(rid, lay, bx) for rid, lay, bx in systems['prod_H_prev_all3']]
+            systems['prod_H_prev_all3'] = [(rid, lay, boxset(PB[rid]) if PB.get(rid) else bx) for rid, lay, bx in systems['prod_H_prev_all3']]
+"""
+s=s.replace(anchor, add+anchor); p.write_text(s); print('ok')
+`});
+const r = await shell({command:`cd ${Bm}/ops && python3 backup_h_static_20270102/patch_settle_published.py && grep -n "^ROOT\\|^import\\|^from" prod/settle.py | head -5 && python3 -c "import ast;ast.parse(open('prod/settle.py').read())" && echo ok`});
+console.log(r.stdout, r.stderr);
+######## 417
+import { shell, writeFile } from "bot/box";
+const Bm="/home/workdir/banma-hyo", S=`${Bm}/shadow_records/_dryrun`;
+const r0 = await shell({command:`cd ${Bm}/ops && python3 - <<'EOF'
+import pathlib
+p=pathlib.Path('prod/settle.py'); s=p.read_text()
+old="pub = ROOT / 'ops/prod/h_static_published' / f'{DN}.json'"
+new="pub = pathlib.Path(os.environ.get('BANMA_H_STATIC_PUBLISHED_DIR', str(ROOT / 'ops/prod/h_static_published'))) / f'{DN}.json'"
+assert old in s; p.write_text(s.replace(old,new)); print('ok')
+EOF`});
+await writeFile({path:`${S}/h_static_settle_test4_marker/20270102.json`, contents: JSON.stringify({date:"2027-01-02",variant:"C",version:"test",boxes:{"20270102-R01":"7-9-10","20270102-R02":"2-4-9","20270102-R03":"7-8-9","20270102-R04":"1-7-10","20270102-R05":"2-5-9","20270102-R06":"2-3-10","20270102-R07":"1-4-6","20270102-R08":"3-4-5","20270102-R09":"4-8-9","20270102-R10":"1-4-8","20270102-R11":"2-3-10","20270102-R12":"1-3-5"}})});
+const r = await shell({command:`cd ${S} && T=h_static_settle_test4 && mkdir -p $T/prod/20270102 $T/shadow_age4flat_h2m_minus/20270102 && cp h_static_settle_test3/res_20270102.json $T/ && cp h_static_settle_test3/prod/20270102/* $T/prod/20270102/ && cp h_static_settle_test3/shadow_age4flat_h2m_minus/20270102/boxes.csv $T/shadow_age4flat_h2m_minus/20270102/ && BANMA_H_STATIC_PUBLISHED_DIR=${S}/h_static_settle_test4_marker PYTHONDONTWRITEBYTECODE=1 python3 ${Bm}/ops/prod/settle.py --date 2027-01-02 --root ${S}/$T --results ${S}/$T/res_20270102.json > /dev/null; python3 - <<'EOF'
+import csv
+rows=list(csv.DictReader(open('${S}/h_static_settle_test4/settle/ledger.csv')))
+print(rows[0].keys())
+for r in rows:
+    if r.get('system') in ('prod_H_prev_all3','shadow_pre_h_static','shadow_h_static_C'): print(r['system'], r.get('race_id'), r.get('box'))
+EOF`});
+console.log(r0.stdout, r.stdout.slice(-2500), r.stderr.slice(-800));
+######## 419
+import { shell, writeFile } from "bot/box";
+const Bm="/home/workdir/banma-hyo";
+await writeFile({path:`${Bm}/validations/h_pipeline_extend_20270101/publish_doc_addendum2.md`, contents:`
+
+## 静的H 追記2（1月1日 22時台、ラムダ）
+
+- **朝の流れ**: \`run_prod_prediction_save.sh\` は、consensus_rain_apply のあとに \`ops/h_daily/run_h_static_morning.py\` → \`ops/prod/h_static_apply.py\` を実行する。run_h_static_morning.py は次の4つを順に行う。
+  1. 前日までの開催日の結果を日次JSONにする（\`ops/h_daily/build_official_daily.py\`）。出力先は \`ops/h_daily/official_daily/obihiro_daily_<YYYYMMDD>.json\`。材料は競走成績ページで、月次ZIPと同じ tables 形式にする。1月分の公式月次ZIPが出るまでの代わり。
+  2. ≤3歳の静的Hを計算する（run_h_daily.py）。月次ZIPが取れなくても止めない。前日の結果が無いときは、manifest に provisional=true と missing_result_days を記録する。
+  3. ≥4歳平場を計算する。ラムダ2の \`age4flat_daily.py\` を \`--official-json\` 付きで呼び、\`ops/h_daily/out/<日付>/age4flat_scores.csv\` に出す（12Rのカウントダウン平場も含む）。\`--fetch-official\` は使わない（1月分の月次ZIPは当面出ないため）。
+  4. 影(a) を保存する（\`ops/prod/age4flat_h2m_minus_shadow.py\`）。保存先は \`shadow_records/shadow_age4flat_h2m_minus/<日付>/\`。
+- **夜の流れ**: \`run_shadow_settle.sh\` は settle.py のあとに \`build_official_daily.py --date <当日> --fetch\` を実行し、翌朝用の日次JSONを作る。
+- **精算**: settle.py は次を記録する。
+  - shadow_age4flat_static_h、shadow_age4flat_h2m_minus_exp、shadow_age4flat_h2m_minus_roll。この3つは ≥4歳平場の行だけを差し替え、ほかの層は本番のまま。
+  - \`ops/prod/h_static_published/<日付>.json\` がある日は、その公開BOXで本番を精算し、切り替え前を shadow_pre_h_static として残す。
+- **1月2日を静的Hで公開する手順（ユーザーがBかCを選んだとき）**:
+  - コマンド: \`bash ops/h_static_publish_20270102/publish.sh B\`（または C）。
+  - 実行する内容:
+    1. 時刻を確認する（12:30 JSTを過ぎたら止める）。
+    2. 保護ファイルの sha256 を確認する。
+    3. main を新しく clone する（HEAD が 529d657 でなければ止める）。
+    4. 差し替える。コラムは comments_B.json / comments_C.json（COMMENT_BRIEF の型、303〜329字）。
+    5. build する。
+    6. テスト26本を回す（既知の6本以外が失敗したら止める）。
+    7. main に通常 push する。
+    8. gh-pages に通常 push する（force push はしない）。
+    9. 公開したことを示す印（h_static_published/20270102.json）を書く。
+    10. h_static_prod.json を enabled=true・variant にする（1月3日の朝から静的H）。
+    11. publish_result.json に次を残す：版、main と gh-pages のコミット、BOXの新旧表、テスト結果。
+  - \`--dry-run\` を付けると、テストまでで止まる。
+  - 朝の本番生成の h_static_boxes.csv が前夜の試運転とBOXが違うときは止まる（コラムを書き直す必要があるため）。
+- **≥4歳平場の注意**: 1月2日の yhat 2.5046 は、class_up の重みの境目（2.5）のすぐ上にある。朝の予報の更新で2.5を下回ると、重みが0.5から0.25に変わり、BOXが変わることがある。
+`});
+const r = await shell({command:`cd ${Bm}/ops && cp -n PUBLISH_PREDICTIONS.md backup_h_static_20270102/PUBLISH_PREDICTIONS.md.before_2200 && cat ${Bm}/validations/h_pipeline_extend_20270101/publish_doc_addendum2.md >> PUBLISH_PREDICTIONS.md && cp -n prod/h_static_prod.json backup_h_static_20270102/h_static_prod.json.before_2200 && python3 - <<'EOF'
+import json
+p='/home/workdir/banma-hyo/ops/prod/h_static_prod.json'; c=json.load(open(p))
+assert c['enabled'] is False
+c['h_layers']['≥4歳平場']='ops/h_daily/out/<YYYYMMDD>/age4flat_scores.csv（ラムダ2 age4flat_daily.py、O_H50＋class_up、11月凍結。run_h_static_morning.py が毎朝作る）。無い日は本番コードで代用'
+c.setdefault('history',[]).append({'at':'2027-01-01T22:10:00+09:00','event':'note_updated（≥4歳平場をラムダ2の毎朝計算に）','enabled':False})
+json.dump(c,open(p,'w'),ensure_ascii=False,indent=1); print('ok', c['enabled'], c['variant'])
+EOF
+tail -3 /tmp/lambda_pub_B.log; tail -3 /tmp/lambda_pub_C.log`});
+console.log(r.stdout, r.stderr.slice(-500));

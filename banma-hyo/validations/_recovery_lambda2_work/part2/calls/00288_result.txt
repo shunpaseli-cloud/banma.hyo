@@ -1,0 +1,10 @@
+2027-01-01T16:32:12+09:00
+<cursor_untrusted_data_redacted source="TS">
+3:"""【a22版: 入力を2022年1月2日以降の開催だけに絞る（既存の学習記録と同じ履歴の始まり。2023年以降のレースの特徴量に使う）。それ以外は stageB_features_v3mb.py と同じ】
+14:if os.path.exists(f'{OUT}/B_feat_v3mb_a22.pkl'): raise SystemExit('a22は済み')
+23:R=R[R.date.astype(str)>='2022-01-02'].copy(); H=H[H.rid.isin(set(R.rid))].copy()
+154:F.to_pickle(f'{OUT}/B_feat_v3mb_a22.pkl'); RR.to_pickle(f'{OUT}/B_race_v3mb_a22.pkl')
+started
+[kept] O, r
+[cells[33]]
+</cursor_untrusted_data_redacted>

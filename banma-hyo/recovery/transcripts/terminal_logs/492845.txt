@@ -1,0 +1,19 @@
+---
+pid: 957491
+cwd: "/home/workdir/banma-hyo/validations"
+command: "cd /home/workdir/banma-hyo/validations/selpick_r_series_20261220/scripts && cat > 02_dump_O_features.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Dump O card features (17 + R5_elo) with band/finish/status for PL walk-forward. Read-only inputs.\"\"\"\nimport sys, os, json, pickle\nos.environ.setdefault(\"OMP_NUM_THREADS\", \"1\")\nfor p in [\"/workspace/banma_band_winner_profiles/shared\",\"/workspace/banma_heavy_track/explore_loop_20261201/scripts\",\"/workspace/banma_fieldlevel/scripts\",\"/workspace/banma_card_horse_score_experiment\"]:\n    sys.path.insert(0, p)\nimport numpy as np, pipeline as P, fl_features as F\nSRC = \"/home/workdir/banma-hyo/validations/v3_replay_20261108_1214/outputs\"\nuni = json.load(open(f\"{SRC}/races_unified_20261214.json\"))\nfr = P.build_features(uni)\n_, rel = F.build(uni)\nelo_cols = F.colnames(\"R5_elo\")\nfor r in fr:\n    for x in r[\"rows\"]:\n        v = rel[(r[\"rid\"], int(x[\"no\"]))][\"R5_elo\"]\n        for k, val in zip(elo_cols, v):\n            x[\"f\"][k] = float(val)\nFEATS = list(P.F1) + elo_cols\npickle.dump(dict(fr=fr, feats=FEATS), open(\"../outputs/o_features_20261214.pkl\", \"wb\"))\nr = [r for r in fr if r[\"rtype\"] == \"pure_O\"][-1]\nprint(len(fr), FEATS, r[\"rid\"], r[\"rows\"][0])\nEOF\ntime python3 02_dump_O_features.py 2>&1 | tail -5"
+status: succeeded
+started_at: 2026-12-20T00:57:48.216Z
+running_for_ms: 47139    
+---
+8678 ['w_rel', 'w_delta_prev', 'w_minus_best_top3', 'best_top3_missing', 'female', 'age_months', 'form_last1', 'form_avg3', 'win_rate5', 'top3_rate5', 'log_starts', 'log_days_since', 'no_history', 'last_dnf', 'class_change', 'class_unknown_or_switch', 'scratch_hist', 'R5_elo_0', 'R5_elo_1'] 20261214-R12 {'no': 1, 'band': 'O', 'finish': 9, 'status': 'finished', 'pop': None, 'f': {'w_rel': np.float64(3.0), 'w_delta_prev': 0.0, 'w_minus_best_top3': -45.0, 'best_top3_missing': 0.0, 'female': 0.0, 'age_months': 104.79632063074901, 'form_last1': 0.375, 'form_avg3': 0.6964285714285715, 'win_rate5': 0.03428571428571429, 'top3_rate5': 0.09999999999999999, 'log_starts': 4.859812404361672, 'log_days_since': 2.70805020110221, 'no_history': 0.0, 'last_dnf': 0.0, 'class_change': 0.0, 'class_unknown_or_switch': 0.0, 'scratch_hist': 0.0, 'jockey_top3_365': 0.3873106060606061, 'R5_elo_0': -0.0007584838993534504, 'R5_elo_1': -0.22377571908108393}}
+
+real	0m47.114s
+user	0m46.588s
+sys	0m0.480s
+
+---
+exit_code: 0
+elapsed_ms: 47139
+ended_at: 2026-12-20T00:58:35.355Z
+---

@@ -1,0 +1,55 @@
+---
+pid: 864204
+cwd: "/home/workdir/banma-v2-rebuild/experiments"
+command: "cd /home/workdir/banma-v2-rebuild/experiments && python3 - <<'EOF'\np='rebuild_features.py'; s=open(p).read()\ns=s.replace('for c in [\"p_n\", \"pair_n\", \"p_top3_sh\", \"p_win_sh\", \"p_fin_sh\", \"p_dtop3_h\", \"p_dtop3_j\"]:\n        D[c] = np.nan','for c in [\"p_n\", \"pair_n\", \"p_top3_sh\", \"p_win_sh\", \"p_fin_sh\", \"p_dtop3_h\", \"p_dtop3_j\", \"p_dfin_j\"]:\n        D[c] = np.nan\n    D = D.copy()')\ns=s.replace('import numpy as np\nimport pandas as pd\n','import warnings\nimport numpy as np\nimport pandas as pd\nwarnings.filterwarnings(\"ignore\")\n',1)\nopen(p,'w').write(s)\nEOF\nnohup ../.venv/bin/python rebuild_features.py > outputs/rebuild_features.log 2>&1 &\nsleep 170; tail -c 8000 outputs/rebuild_features.log"
+status: succeeded
+started_at: 2026-12-31T23:52:17.437Z
+running_for_ms: 170070   
+---
+  File "<stdin>", line 2
+    s=s.replace('for c in ["p_n", "pair_n", "p_top3_sh", "p_win_sh", "p_fin_sh", "p_dtop3_h", "p_dtop3_j"]:
+                ^
+SyntaxError: unterminated string literal (detected at line 2)
+rows 65525 fwd 462 unmapped jockeys [] excluded [{'rid': '20261229-R11', 'umaban': 7, 'horse': 'ハゴロモゴールド'}]
+part1 done [-7.7777777777777715, 2.0, 7.777777777777828]
+comeback done
+zero_base done
+finalize done
+Traceback (most recent call last):
+  File "/home/workdir/banma-v2-rebuild/experiments/rebuild_features.py", line 514, in <module>
+    main()
+    ~~~~^^
+  File "/home/workdir/banma-v2-rebuild/experiments/rebuild_features.py", line 494, in main
+    mt = compare_2026(D)
+  File "/home/workdir/banma-v2-rebuild/experiments/rebuild_features.py", line 460, in compare_2026
+    m = ref[["rid", "umaban", "jockey", "prev_layer"] + cols].merge(
+        D[["rid", "umaban", "jockey", "prev_layer"] + cols], on=["rid", "umaban"], suffixes=("_ref", "_new"), validate="1:1")
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/frame.py", line 12902, in merge
+    return merge(
+        self,
+    ...<10 lines>...
+        validate=validate,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/reshape/merge.py", line 385, in merge
+    op = _MergeOperation(
+        left_df,
+    ...<10 lines>...
+        validate=validate,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/reshape/merge.py", line 1018, in __init__
+    ) = self._get_merge_keys()
+        ~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/reshape/merge.py", line 1620, in _get_merge_keys
+    right_keys.append(right._get_label_or_level_values(rk))
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/generic.py", line 1780, in _get_label_or_level_values
+    raise ValueError(
+        f"The {label_axis_name} label '{key}' is not unique.{multi_message}"
+    )
+ValueError: The column label 'umaban' is not unique.
+
+---
+exit_code: 0
+elapsed_ms: 170070
+ended_at: 2026-12-31T23:55:07.506Z
+---

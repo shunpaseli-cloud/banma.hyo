@@ -1,0 +1,11 @@
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd ${O}; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import sys, pickle, numpy as np
+sys.path.insert(0,'/workspace/banma_exp_age4_retrain/scripts')
+from common import Kit
+K=Kit(); print([a for a in dir(K) if not a.startswith('_')])
+bx=pickle.load(open('/workspace/banma_seasonal_why_20261214/outputs/o_boxes.pkl','rb')); print(type(bx), list(bx.keys())[:10]); print({k:(type(v), list(v.keys()) if isinstance(v,dict) else None) for k,v in list(bx.items())[:3]})
+E
+ls /workspace/banma_seasonal_why_20261214/scripts/ 2>/dev/null; grep -rn "class_up\\|0.605\\|PROD" /workspace/banma_seasonal_why_20261214/scripts/*.py 2>/dev/null | head -20; tail -3 log_s7o.txt`,block_until_ms:120000});
+console.log(r.stdout.slice(0,5000),r.stderr.slice(-800));

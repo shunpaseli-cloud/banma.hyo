@@ -1,0 +1,23 @@
+---
+pid: 1315641
+cwd: "/home/workdir/banma-hyo/validations"
+command: "cd /home/workdir/banma-hyo/validations/leak_check_20270101 && ls work/prod && sed -e \"s#work/prod/#work/prod2/#g\" -e \"s#A\\['starter'\\] = A.status.isin(\\['finished', 'dnf', 'disqualified'\\])#BS = pd.read_csv('/home/workdir/banma-hyo/data_dig_lambda2/outputs/b_runner_prerace_attrs_2019_2026_v2.csv', usecols=['rid', 'umaban', 'pre_sled_kg'])\\nA = A.merge(BS, on=['rid', 'umaban'], how='left'); A['sled'] = A.pre_sled_kg.fillna(A.sled)\\nA['starter'] = A.status.isin(['finished', 'dnf', 'disqualified'])#\" -e \"s#name=r.race_name#name=r.name#\" scripts/build_prod_inputs.py > scripts/build_prod_inputs_v2.py && rg -n 'prod2|pre_sled|name=r.name' scripts/build_prod_inputs_v2.py && cd scripts && python3 build_prod_inputs_v2.py 2>&1 | tail -3 && python3 -c \"\nimport json\nd=json.load(open('../work/prod2/data_full/card_history_age4.json'))\nref=json.load(open('../prod_copy/src/data/card_history_age4.json'))\nsame=tot=0; bt=0\nfor k,v in ref['horses'].items():\n  if k in d['horses'] and v['h'] and d['horses'][k]['h']:\n    tot+=1\n    if d['horses'][k]['bt']==v['bt']: bt+=1\n    if d['horses'][k]['h'][-1][4]==v['h'][-1][4]: same+=1\nprint('last sled match',same,tot,'bt match',bt)\n\""
+title: "Rebuild histories with sled filled"
+status: failed   
+started_at: 2027-01-01T10:30:22.893Z
+running_for_ms: 403610   
+---
+data_cut_2024-01-02
+data_full
+7:出力: work/prod2/data_<variant>/ （新規のみ）
+20:BS = pd.read_csv('/home/workdir/banma-hyo/data_dig_lambda2/outputs/b_runner_prerace_attrs_2019_2026_v2.csv', usecols=['rid', 'umaban', 'pre_sled_kg'])
+21:A = A.merge(BS, on=['rid', 'umaban'], how='left'); A['sled'] = A.pre_sled_kg.fillna(A.sled)
+54:    out = f'{BASE}/work/prod2/data_{variant}'
+180:    p = f'{BASE}/work/prod2/cards_{D}.json'
+193:        cards.append(dict(race_id=r.rid, race_date=D, race_no=int(r.race_no), name=r.name, post_time=pt, entries=ents))
+
+---
+exit_code: unknown
+elapsed_ms: 403610
+ended_at: 2027-01-01T10:37:06.503Z
+---

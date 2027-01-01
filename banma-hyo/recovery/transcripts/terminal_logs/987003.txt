@@ -1,0 +1,16 @@
+---
+pid: 487607
+cwd: "/workspace/banma_exp_rain_regressor_2023"
+command: "for i in $(seq 1 40); do if [ -e /workspace/banma_band_winner_profiles/shared/READY ]; then echo \"READY_FOUND $(date)\"; exit 0; fi; sleep 180; done; echo \"TIMEOUT $(date)\""
+title: "Poll for shared kit READY"
+status: succeeded
+started_at: 2026-12-06T12:54:40.127Z
+running_for_ms: 360017   
+---
+READY_FOUND Sun Dec  6 22:00:40 JST 2026
+
+---
+exit_code: 0
+elapsed_ms: 360017
+ended_at: 2026-12-06T13:00:40.144Z
+---

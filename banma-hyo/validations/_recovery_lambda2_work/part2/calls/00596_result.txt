@@ -1,0 +1,34 @@
+2027-01-01T22:08:11+09:00
+<cursor_untrusted_data_redacted source="TS">
+187:        form_slope = None
+189:            form_slope = form_last1 - last5
+192:        moist = r["m"]
+193:        wet = moist is not None and moist >= 1.8
+195:            wet_x = None
+197:            wet_x = 1.0 if (wet and class_up == 1.0) else 0.0
+202:            mem=int(r["mem"]),
+203:            hs=r["hs"] if r["hs"] is not None else 0,
+204:            m=moist,
+209:            form_slope=form_slope,
+213:            wet_x_class_up=wet_x,
+221:    # sled_rel_band within race
+242:                rows[i]["sled_rel_band"] = float(sled - means[b])
+244:                rows[i]["sled_rel_band"] = None
+255:    X29 = np.array([row["x"] for row in rows], dtype=float)
+256:    extra_names = ["form_last1", "form_slope", "top3_streak", "class_up", "class_down", "wet_x_class_up", "sled_rel_band"]
+257:    Xex = np.array([[np.nan if row[k] is None else float(row[k]) for k in extra_names] for row in rows], dtype=float)
+263:        mem=np.array([row["mem"] for row in rows], dtype=int),
+264:        hs=np.array([row["hs"] for row in rows], dtype=float),
+265:        m=np.array([np.nan if row["m"] is None else float(row["m"]) for row in rows], dtype=float),
+272:        X29=X29,
+273:        Xex=Xex,
+276:        mem=meta["mem"],
+277:        hs=meta["hs"],
+278:        m=meta["m"],
+293:        cur_hs = [(current_rank[(rid, u)]["pred_rank"], u) for u in set(k[1] for k in current_rank if k[0] == rid)]
+366:        extra_names=extra_names,
+374:        form_last1_non_nan=int(np.isfinite(Xex[:, 0]).sum()),
+375:        class_up_non_nan=int(np.isfinite(Xex[:, 3]).sum()),
+[kept] r
+[cells[8]]
+</cursor_untrusted_data_redacted>

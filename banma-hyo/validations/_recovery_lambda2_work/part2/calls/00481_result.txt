@@ -1,0 +1,90 @@
+2027-01-01T20:53:03+09:00
+<cursor_untrusted_data_redacted source="TS">
+35.5% used CHECK_OK
+Fri Jan  1 20:53:06 JST 2027
+ total 94864
+drwxr-xr-x  3 box box     4096 Jan  1 20:50 .
+drwxr-xr-x 96 box box     4096 Jan  1 20:49 ..
+-rw-r--r--  1 box box     8459 Jan  1 20:47 build_arrays_ext.py
+-rw-r--r--  1 box box     4399 Jan  1 20:44 build_canonical.py
+-rw-r--r--  1 box box     2401 Jan  1 20:47 build_moisture_ext.py
+-rw-r--r--  1 box box 22917492 Jan  1 20:44 canonical_races_ext.json
+-rw-r--r--  1 box box     2814 Jan  1 20:47 dump_features_ext.mjs
+-rw-r--r--  1 box box      743 Jan  1 20:43 fetch_official.py
+-rw-r--r--  1 box box  5158537 Jan  1 20:48 h_ext_repro_horse_scores.csv
+-rw-r--r--  1 box box  5614000 Jan  1 20:47 horse_arrays_ext.npz
+-rw-r--r--  1 box box  5880132 Jan  1 20:47 horse_arrays_ext_morn.npz
+-rw-r--r--  1 box box  3678881 Jan  1 20:47 horse_index_ext.csv
+-rw-r--r--  1 box box  3678881 Jan  1 20:47 horse_index_ext_morn.csv
+-rw-r--r--  1 box box 24559309 Jan  1 20:44 horse_rows_ext.json
+-rw-r--r--  1 box box 25220722 Jan  1 20:47 horse_rows_ext_morn.json
+-rw-r--r--  1 box box   104850 Jan  1 20:47 moisture_sources_ext.npz
+-rw-r--r--  1 box box      303 Jan  1 20:47 morn_build.log
+-rw-r--r--  1 box box   197780 Jan  1 20:47 morning_moisture_by_race.json
+drwxr-xr-x  3 box box     4096 Jan  1 20:44 official
+-rw-r--r--  1 box box    13056 Jan  1 20:50 protected_after.sha256
+-rw-r--r--  1 box box    13056 Jan  1 20:42 protected_before.sha256
+-rw-r--r--  1 box box     7392 Jan  1 20:50 report_paused.md
+-rw-r--r--  1 box box       29 Jan  1 20:42 started.time
+-rw-r--r--  1 box box     7192 Jan  1 20:49 wf_ext.py
+-rw-r--r--  1 box box      225 Jan  1 20:48 wf_repro.log
+===
+outputs
+preregistration.json
+preregistration.sha256
+report.md
+scripts
+confirm_results.json
+confirm_results_scr.json
+leak_check.json
+log_eval.txt
+log_eval_scr.txt
+log_o.txt
+log_o_scr.txt
+log_y_PROD.txt
+log_y_Y_H25.txt
+log_y_Y_H25_scr.txt
+log_y_Y_H50.txt
+log_y_Y_H50_scr.txt
+log_y_Y_S0.txt
+log_y_Y_S0_scr.txt
+log_y_Y_S1.txt
+log_y_Y_S1_scr.txt
+o_base.npz
+o_base_scr.npz
+o_walk_info.json
+o_walk_info_scr.json
+per_race_hits.pkl
+protected_after.txt
+protected_before.txt
+seasonal_hits.png
+selection.json
+y_raw_PROD.npz
+y_raw_Y_H25.npz
+y_raw_Y_H25_scr.npz
+y_raw_Y_H50.npz
+y_raw_Y_H50_scr.npz
+y_raw_Y_S0.npz
+y_raw_Y_S0_scr.npz
+y_raw_Y_S1.npz
+y_raw_Y_S1_scr.npz
+===
+/workspace/banma_seasonal_v3_20261214/scripts/04_leak.py
+/workspace/banma_seasonal_v3_20261214/scripts/05_chart.py
+/workspace/banma_seasonal_v3_20261214/scripts/03_eval.py
+/workspace/banma_seasonal_v3_20261214/scripts/02_o_walk.py
+/workspace/banma_seasonal_v3_20261214/report.md
+/workspace/banma_seasonal_v3_20261214/outputs/log_eval_scr.txt
+/workspace/banma_seasonal_v3_20261214/outputs/leak_check.json
+/workspace/banma_seasonal_v3_20261214/preregistration.json
+/workspace/banma_seasonal_v3_20261214/outputs/log_eval.txt
+/workspace/banma_seasonal_v3_20261214/outputs/confirm_results_scr.json
+/workspace/banma_seasonal_v3_20261214/outputs/log_o_scr.txt
+/workspace/banma_seasonal_v3_20261214/outputs/o_walk_info_scr.json
+/workspace/banma_seasonal_v3_20261214/outputs/log_o.txt
+/workspace/banma_seasonal_v3_20261214/outputs/o_walk_info.json
+/workspace/banma_seasonal_v3_20261214/outputs/selection.json
+/workspace/banma_seasonal_v3_20261214/outputs/confirm_results.json
+[kept] H, S, N, u, s, r
+[cells[0]]
+</cursor_untrusted_data_redacted>

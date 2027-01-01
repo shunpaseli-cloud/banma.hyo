@@ -1,0 +1,17 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 - <<'E'
+import numpy as np, pandas as pd, json
+AM='/workspace/banma_age_models/outputs'
+a=np.load(f'{AM}/horse_arrays.npz'); idx=pd.read_csv(f'{AM}/horse_index.csv')
+print(idx.columns.tolist(), a.files)
+m=pd.read_csv('moisture_backfill_prerace_2019_2026_recovery.csv').set_index('rid')
+lay=idx['layer'] if 'layer' in idx else None
+df=pd.DataFrame(dict(rid=idx.rid, x0=a['X29'][:,0]))
+if lay is not None: df['layer']=lay.values
+r=df.groupby('rid').first()
+r['prev']=m.prev_race_moist.reindex(r.index).values
+if 'layer' in r: r=r[r.layer=='Y']
+ok=np.isclose(r.x0,r.prev,atol=1e-9)
+print('Y races',len(r),'x0==prev_race_moist',int(ok.sum()), round(ok.mean()*100,2))
+E`});
+console.log(r.stdout, r.stderr.slice(-600));

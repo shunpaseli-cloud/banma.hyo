@@ -1,0 +1,2 @@
+const G=(globalThis as any).G;
+for(const a of [285,463,482,499,516,533,555,571,582]){ const txt=G[a].msgs.map((m:any)=>m[2]).join("\n"); const hits=[...txt.matchAll(/[^。\n]{0,60}(preregistered[a-z_0-9]*\.json|frozen_rule[a-z_0-9]*\.json|固定)[^。\n]{0,80}/g)].map((x:any)=>x[0]); console.log(a, hits.slice(0,6)); }

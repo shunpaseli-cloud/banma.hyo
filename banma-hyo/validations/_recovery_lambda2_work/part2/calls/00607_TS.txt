@@ -1,0 +1,4 @@
+import { read, writeFile } from "bot/box";
+const p=H+"/report_v3.md"; const c=(await read({path:p})).content;
+const n=c.replace(/- ≥4歳平場（確定済み、変更なし）：[^\n]*\n/, "- ≥4歳平場：確定済みで変更はありません（h_base_scores_20270102_age4flat_only.csv）\n");
+await writeFile({path:p,contents:n}); console.log(n.includes("R01 7-9-10"));

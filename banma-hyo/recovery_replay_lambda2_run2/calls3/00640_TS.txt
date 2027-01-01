@@ -1,0 +1,15 @@
+import { writeFile } from "bot/box";
+const G=(globalThis as any).G;
+const RW="/workspace/banma-hyo/validations/recency_weighted_20270101", MB="/workspace/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const items:[string,string,number,string|null][]=[
+ [RW,"preregistered.json",482,null],[RW,"preregistered_ydecay.json",499,"1月1日 18:49（JST）"],[RW,"preregistered_ydecay2.json",516,"1月1日 18:58（JST）"],
+ [RW,"preregistered_o_half.json",533,"1月1日 19:10（JST）（結果報告の「19:10に事前に固定」より）"],[RW,"preregistered_season_near.json",555,"1月1日 19:19（JST）"],
+ [RW,"preregistered_boot_o3o4.json",571,null],[RW,"preregistered_mde.json",582,null],
+ [MB,"frozen_rule_v4_FROM_RECORD.json",285,null],[MB,"frozen_rule_elo_FROM_RECORD.json",463,null]];
+for(const [d,name,p,t] of items){ const g=G[p];
+ const o={ _recovery:{status:"記録からの再構成（原本の写しではない）", note:"原本の JSON 本文は、会話記録に残っていません。残っていたのは、事前登録の方針が書かれた依頼文と、結果報告に書かれた方式の定義と数値だけです。ここにはそれをそのまま写しました。方式の細かいパラメータ（乱数の seed、格子など）のうち、記録に無いものは空欄のままにしています。", source:"/workspace/banma-hyo/recovery/transcripts/lambda2.jsonl position "+p, reconstructed_at_jst:"2027-01-01"},
+  original_record_values:{ saved_at_jst: t ?? "記録なし", sha256:"記録なし（レポートには書かれていましたが、そのレポートも消えていて、会話記録には値が残っていません）" },
+  spec_from_brief:g.brief,
+  definitions_and_results_as_reported: g.msgs.filter((m:any)=>m[1]!=="FromLambda").map((m:any)=>({position:m[0],channel:m[1],text:m[2]})) };
+ await writeFile({path:`${d}/${name}`,contents:JSON.stringify(o,null,1)}); }
+console.log("ok");

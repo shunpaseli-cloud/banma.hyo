@@ -1,0 +1,74 @@
+2027-01-01T13:52:43+09:00
+<cursor_untrusted_data_redacted source="TS">
+00_prereg.py
+01_run.py
+02_evaluate.py
+03_leak_audit.py
+04_report.py
+__pycache__
+engine_base.py
+engine_rr.py
+   52 00_prereg.py
+   23 01_run.py
+  102 02_evaluate.py
+   39 03_leak_audit.py
+   59 04_report.py
+  226 engine_base.py
+  141 engine_rr.py
+  642 total
+19:import datetime
+20:from pathlib import Path
+21:import numpy as np
+22:import engine_base as B
+25:WARM = B.WARM
+28:class Data(B.Data):
+39:    def ms(self, name):
+46:    def feats(self, fs, msrc):
+99:        if days_before[i] < WARM or not np.any(cur): continue
+106:        if thr is not None and rain_before[i] >= WARM:
+114:        if heavy and heavy_before[i] >= WARM:
+total 521344
+drwxr-xr-x 2 box box     4096 Jan  1 13:42 .
+drwxr-xr-x 9 box box     4096 Jan  1 13:44 ..
+-rw-r--r-- 1 box box 28558660 Jan  1 09:12 a_history_2019_2022.csv
+-rw-r--r-- 1 box box 28558660 Jan  1 09:16 a_history_2019_2022_v2.csv
+-rw-r--r-- 1 box box 44895778 Jan  1 09:12 b_runner_prerace_attrs_2019_2026.csv
+-rw-r--r-- 1 box box 45272169 Jan  1 09:16 b_runner_prerace_attrs_2019_2026_v2.csv
+-rw-r--r-- 1 box box 27802388 Jan  1 09:12 c_trainer_owner_change_flags_2019_2026.csv
+-rw-r--r-- 1 box box 28026284 Jan  1 09:16 c_trainer_owner_change_flags_2019_2026_v2.csv
+-rw-r--r-- 1 box box 17349386 Jan  1 13:10 d_status_history_v4.csv
+-rw-r--r-- 1 box box 21804567 Jan  1 13:37 e_incident_notes_checked_v4.csv
+-rw-r--r-- 1 box box 21811465 Jan  1 13:25 e_incident_notes_v4.csv
+-rw-r--r-- 1 box box 30334676 Jan  1 13:19 f_breeder_owner_prior_v4.csv
+-rw-r--r-- 1 box box     4986 Jan  1 13:42 g_jockey_profile_master_all_v4.csv
+-rw-r--r-- 1 box box     3801 Jan  1 13:40 g_jockey_profile_master_checked_v4.csv
+-rw-r--r-- 1 box box     4986 Jan  1 13:42 g_jockey_profile_master_full_v4.csv
+-rw-r--r-- 1 box box     3651 Jan  1 13:40 g_jockey_profile_master_v4.csv
+-rw-r--r-- 1 box box 25631615 Jan  1 13:20 g_jockey_profile_v4.csv
+-rw-r--r-- 1 box box 47432514 Jan  1 13:42 g_jockey_runner_all_v4.csv
+-rw-r--r-- 1 box box 47411833 Jan  1 13:40 g_jockey_runner_checked_v4.csv
+-rw-r--r-- 1 box box 47944850 Jan  1 13:42 g_jockey_runner_full_v4.csv
+-rw-r--r-- 1 box box 47014057 Jan  1 13:40 g_jockey_runner_v4.csv
+-rw-r--r-- 1 box box     1130 Jan  1 09:17 match_rates_v2.json
+-rw-r--r-- 1 box box    21500 Jan  1 09:12 monthly_sources.json
+-rw-r--r-- 1 box box    21496 Jan  1 09:16 monthly_sources_v2.json
+-rw-r--r-- 1 box box  6442671 Jan  1 09:13 w0_jma_10min_obihiro_parsed.csv
+-rw-r--r-- 1 box box  6603820 Jan  1 09:15 w0_jma_10min_obihiro_parsed_v2.csv
+-rw-r--r-- 1 box box  6603820 Jan  1 09:16 w0_jma_10min_obihiro_parsed_v3.csv
+-rw-r--r-- 1 box box  1268095 Jan  1 09:13 w1_race_weather_prerace_jma10min.csv
+-rw-r--r-- 1 box box  1275363 Jan  1 09:15 w1_race_weather_prerace_jma10min_v2.csv
+-rw-r--r-- 1 box box  1287974 Jan  1 09:17 w1_race_weather_prerace_jma10min_v3.csv
+-rw-r--r-- 1 box box   121856 Jan  1 09:13 w2_jma_daily_obs_summary.csv
+-rw-r--r-- 1 box box   124913 Jan  1 09:15 w2_jma_daily_obs_summary_v2.csv
+-rw-r--r-- 1 box box   124913 Jan  1 09:16 w2_jma_daily_obs_summary_v3.csv
+rid,date,race_no,umaban,waku,horse,birth_date,horse_key,pre_post_time,pre_race_name,pre_race_cond,pre_field_size,pre_sex,pre_age,pre_coat,pre_sire,pre_dam,pre_damsire,pre_breeder,pre_owner,pre_trainer,pre_jockey,pre_burden_raw,pre_sled_kg,pre_reduction_mark,pre_reduction_kg,pre_career_1st,pre_career_2nd,pre_career_3rd,pre_career_unplaced,pre_career_starts,pre_jockey_record_1st,pre_jockey_record_2nd,pre_jockey_record_3rd,pre_jockey_record_unplaced,pre_jockey_record_rides,pre_best_time_raw,pre_best_time_good_raw,post_finish,post_time_raw,post_time_sec,post_margin_raw,post_body_weight,post_body_weight_diff,post_popularity,post_weather,post_moisture_pct,source_url
+20190101-R01,2019-01-01,1,1,1,ラブリーリンドウ,20140601,ラブリーリンドウ_20140601,11:00,良雄・美絵　結婚１８周年記念Ｃ１－２,混合　4歳以上 規定,10,牡,5,鹿毛,コトブキセンプー,キキリンドウ,マルミキンザン,亀田英二,亀田英二,森芳浩,村上章,650,650,,0,5,3,4,28,40,0,0,1,6,7,,,8,2350,155.0,,953,+2,10,晴,1.4,https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2019&k_month=1
+20190101-R01,2019-01-01,1,2,2,テツアズマ,20150403,テツアズマ_20150403,11:00,良雄・美絵　結婚１８周年記念Ｃ１－２,混合　4歳以上 規定,10,牝,4,青毛,カネサブラック,イレマルリュウジン,ウンカイ,若狭幸憲,（有）トーヨーファ,松井浩,西将太,630,630,,0,5,4,7,25,41,2,3,5,12,22,,,1,2016,
+rid,date,race_no,umaban,horse,birth_date,horse_key,pre_sex,pre_age,pre_coat,pre_sire,pre_dam,pre_damsire,pre_breeder,pre_owner,pre_trainer,pre_jockey,pre_burden_raw,pre_sled_kg,pre_reduction_mark,pre_reduction_kg,pre_career_1st,pre_career_2nd,pre_career_3rd,pre_career_unplaced,pre_career_starts,pre_jockey_record_1st,pre_jockey_record_2nd,pre_jockey_record_3rd,pre_jockey_record_unplaced,pre_jockey_record_rides,pre_best_time_raw,pre_best_time_good_raw,source_url
+20190101-R01,2019-01-01,1,1,ラブリーリンドウ,20140601,ラブリーリンドウ_20140601,牡,5,鹿毛,コトブキセンプー,キキリンドウ,マルミキンザン,亀田英二,亀田英二,森芳浩,村上章,650,650,,0,5,3,4,28,40,0,0,1,6,7,,,https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2019&k_month=1
+20190101-R01,2019-01-01,1,2,テツアズマ,20150403,テツアズマ_20150403,牝,4,青毛,カネサブラック,イレマルリュウジン,ウンカイ,若狭幸憲,（有）トーヨーファ,松井浩,西将太,630,630,,0,5,4,7,25,41,2,3,5,12,22,,,https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2019&k_month=1
+20190101-R01,2019-01-01,1,3,サカノタニカゼ,20150317,サカノタニカゼ_20150317,牡,4,栗毛,ニシキダイジン,粟 姫,カツリキ,中村弥市,大阪武,小林勝,工藤篤,650,650,,0,5,5,5,28,43,5,5,5,25,40,,,https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2019&k_month=1
+2019010
+[kept] r
+[cells[10]]
+</cursor_untrusted_data_redacted>

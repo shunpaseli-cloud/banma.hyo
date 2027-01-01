@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${H}/racecard_grokbot; head -3 test_20270102/entries_20270102.csv; cat test_20270102/races_20270102.csv | head -14; ls test_20270103; grep -n "class_up\\|classUp" ${H}/dump_features_ext.mjs | head; rg -n "class_up|classUp" /workspace/anauma/chaos_lambda -g '*.js' -g '*.mjs' | head -8`});
+console.log(r.stdout.slice(0,5000));

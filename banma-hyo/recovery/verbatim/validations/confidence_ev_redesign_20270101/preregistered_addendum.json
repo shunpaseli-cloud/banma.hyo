@@ -1,0 +1,7 @@
+{
+ "written_at": "before evaluation",
+ "note": "preregistered.json は書き換えない。選択期間の Brier では校正なし（none）が最小だったが、依頼は「層ごとに校正」なので、表示用の当たる確率は層別方式のうち選択期間 Brier が小さい platt_layer も併記する。期待値は事前登録どおり none の確率を主とし、platt_layer を使った版も併記する。評価期間はまだ見ていない。",
+ "layer_calibration_for_display": "platt_layer",
+ "selection_brier": {"none": 0.053083, "platt_layer": 0.053195, "platt_global": 0.053197, "iso_layer": 0.055600, "iso_global": 0.055881},
+ "note_graded": "重賞は選択期間の的中が30未満のため、層別校正では全体の校正で代替"
+}

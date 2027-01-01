@@ -1,0 +1,8 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /home/workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src; grep -n "jockey_count\\|horse_starts\\|jockeyCount\\|est_moist" learnCore.js | head -20; python3 -c "
+import json,glob
+ds=[]
+for f in sorted(glob.glob('data/past/races_*.json')):
+  d=json.load(open(f)); ds+= [r.get('date') or r.get('race_date') for r in d]
+ds=[x for x in ds if x]; print(len(ds), min(ds), max(ds))"`,block_until_ms:30000});
+console.log(r.stdout.slice(0,3000),r.stderr.slice(-400));

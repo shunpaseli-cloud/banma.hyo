@@ -1,0 +1,86 @@
+2027-01-01T16:55:55+09:00
+<cursor_untrusted_data_redacted source="TS">
+
+def main():
+    print("loading...")
+    races = {r["rid"]: r for r in csv.DictReader(open(PR))}
+    pay = json.load(open(PAY))
+    feats = {r["rid"]: r for r in json.load(open(FEAT))}
+    wp = json.load(open(WP_PATH))["M1"]["preds"]
+    lam = {r["race_id"]: r for r in json.load(open(LAMBDA)) if r.get("status") == "ok"}
+    lh = json.load(open(LAMBDA_H))
+    feat_names = lh["features"]
+    lam_h = collections.defaultdict(dict)
+    for r in lh["rows"]:
+        if r["d"] < "2023-01-01":
+            continue
+        lam_h[r["rid"]][int(r["u"])] = r
+    mix = collections.defaultdict(dict)
+    for r in csv.DictReader(open(MIX)):
+        mix[r["rid"]][int(r["no"])] = r
+
+    hid_all = {rid: rec["hid"] for rid, rec in pay.items()}
+    gl = collections.defaultdict(dict)
+    for r in csv.DictReader(open(GRADED)):
+        if r["model_fitted"] != "True" or not r["p_top3_model"]:
+            continue
+        d, _, rn = r["canonical_id"].split(":")
+        rid = d.replace("-", "") + "-R%02d" % int(rn)
+        p = min(max(float(r["p_top3_model"]), 1e-6), 1 - 1e-6)
+        no = hid_all.get(rid, {}).get(r["horse_id"])
+        if no is not None:
+            gl[rid][int(no)] = math.log(p / (1 - p))
+
+    horse_rows = []
+    race_rows = []
+    chk = collections.Counter()
+
+    for rid, g in races.items():
+        off = pay[rid]
+        top3 = official_top3(off["finishes"])
+        fin_map = {}
+        st_map = {}
+        name_map = {}
+        for h in off["finishes"]:
+            if h.get("umaban") is None:
+                continue
+            u = int(h["umaban"])
+            fin_map[u] = h.get("finish")
+            st_map[u] = h.get("status")
+            name_map[u] = h.get("name")
+        layer = g["layer"]
+        method = g["method"]
+
+        # build full ranking
+        if layer == "Y":
+            L = lam[rid]
+            ranks = [int(x) for x in L["order"]]
+            scores = [float(x) for x in L["scores"]]
+        else:
+            fr = feats[rid]
+            nos = [int(x["no"]) for x in fr["rows"]]
+            u = list(wp[rid])
+            if layer == "O_graded" and g["src"] == "graded5_recon":
+                gmap = gl[rid]
+                comb = 0.5 * zscore(u) + 0.5 * zscore([gmap[n] for n in nos])
+                order = sorted(range(len(nos)), key=lambda i: (-comb[i], nos[i]))
+                ranks = [nos[i] for i in order]
+                scores = [float(comb[i]) for i in order]
+            else:
+                order = sorted(range(len(nos)), key=lambda i: (-u[i], nos[i]))
+                ranks = [nos[i] for i in order]
+                scores = [float(u[i]) for i in order]
+
+        # consistency with saved top4
+        saved = [int(x) for x in g["ranks"].split("-")]
+        if ranks[:4] != saved:
+            chk["rank_mismatch_vs_wide_trio"] += 1
+        else:
+            chk["rank_match"] += 1
+
+        score_by = {n: s for n, s in zip(ranks, scores)}
+        smax, smin = max(scores), min(scores)
+        srange = smax - smin if smax != smin else float("nan")
+[kept] r
+[cells[10]]
+</cursor_untrusted_data_redacted>

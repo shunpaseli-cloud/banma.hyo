@@ -1,0 +1,77 @@
+2027-01-01T13:53:31+09:00
+<cursor_untrusted_data_redacted source="TS">
+races_2019_01.zip
+races_2026_12.zip
+db_hourse.html
+banei_theater.html
+index
+jockey
+nar_compete_20230102_r01.html
+nar_deba_20230102_r01.html
+nar_racemark_20230102_r01.html
+nar_racemark_20250615_r05.html
+nar_ridermark_38047.html
+pdf
+# ばん馬表 未使用発走前データ発掘（ラムダ2）— 最終報告
+
+作成: 2027年1月1日 JST。前回の途中報告は `README.md`（上書きしていない）。
+既存ファイルの削除・上書きなし。保護モデル3ファイル、本番、main、gh-pages には触れていない。git 操作なし。他フォルダは読み取りのみ。
+
+**使うファイルは `_v2` / `_v3` 付きのもの。** 接尾辞なしの `outputs/a_*.csv`、`b_*.csv`、`c_*.csv` と `w*_v2.csv` 以前は、既存キャッシュの2026年11月分が2026年11月1日〜8日しか含まない途中版（基準期間との rid 一致 98.45%）。削除せず残してあるが使わないこと。
+
+## 突き合わせ率（`H_prev_all3` 期間: 2023年1月2日〜2026年12月21日、6,979レース・65,063頭）
+
+基準は `/home/workdir/banma-hyo/validations/zero_hit_structure_deep_dive_20261228/_horses_enriched2.pkl`。
+
+| ファイル | 基準 rid 一致 | rid 一致率 | 基準 (rid, umaban) 一致 | 一致率 |
+|---|---:|---:|---:|---:|
+| `outputs/a_history_2019_2022_v2.csv` | 0 / 6,979 | 0%（期間が重ならないため） | 0 / 65,063 | 0% |
+| `outputs/b_runner_prerace_attrs_2019_2026_v2.csv` | 6,979 / 6,979 | 100% | 65,063 / 65,063 | 100% |
+| `outputs/c_trainer_owner_change_flags_2019_2026_v2.csv` | 6,979 / 6,979 | 100% | 65,063 / 65,063 | 100% |
+| `outputs/w1_race_weather_prerace_jma10min_v3.csv` | 6,979 / 6,979 | 100% | ―（レース単位） | ― |
+
+- (a) は馬単位でつなぐ。基準期間の出走 65,598行（月次データ側。基準の65,063行より多いのは取消などを含むため）のうち、2019〜2022年に出走歴がある馬は 31,622行（48.2%）。年別では2023年 78.4%、2024年 53.9%、2025年 35.7%、2026年 23.8%。
+- (b) を基準と (rid, umaban) で結合した 65,063行で、馬名は100%一致した。
+- 月次データには基準期間内で基準に無いレースが41ある（2025年4月26日、2025年9月1日、2025年12月14日・15日、2026年7月12日。中止開催など）。
+- 数値は `outputs/match_rates_v2.json`。
+
+## データごとの説明
+
+共通:
+- キー: `rid`（`YYYYMMDD-RNN`）、馬は `(rid, umaban)`。馬の識別は `horse_key` = `馬名_生年月日`。月次ZIPに馬IDは無い。全期間で馬名と horse_key の種類数は同じ（2,733）で、同名別馬は無かった。
+- `pre_` = 発走前に分かる情報。`post_` = レース後に確定する情報（当該レースの特徴量には使わない。過去走としてのみ使う）。
+- 出典: NAR公式 月次レースデータ `https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=YYYY&k_month=M`。ファイルごとのURLは `outputs/monthly_sources_v2.json`。
+  - ラムダ2が取得: `raw/monthly/races_YYYY_MM.zip`（2019・2020・2021・2024・2025年の各12か月、2026年11月・12月）。
+  - 既存を読むだけ: `/workspace/banma_confidence_backtest_2023_2026/cache/races_YYYY_MM.download`（2022・2023年、2026年1〜10月）。既存の2026年11月分は途中までの内容だったので使わず、完全版を取得した。
+
+### (a) `outputs/a_history_2019_2022_v2.csv` — 2019〜2022年の走歴
+- 行数 63,779（6,907レース）。期間: 2019年1月1日〜2022年12月30日。
+- 年別: 2019年 15,224行・1,668R、2020年 15,887行・1,722R、2021年 16,302行・1,759R、2022年 16,366行・1,758R。
+- 主な列:
+  - 識別: `rid, date, race_no, umaban, waku, horse, birth_date, horse_key`
+  - 発走前: `pre_post_time`（発走時刻）, `pre_race_name`, `pre_race_cond`, `pre_field_size`, `pre_sex`, `pre_age`, `pre_coat`, `pre_sire`, `pre_dam`, `pre_damsire`, `pre_breeder`, `pre_owner`, `pre_trainer`, `pre_jockey`, `pre_burden_raw`, `pre_sled_kg`（ばんえい重量）, `pre_reduction_mark`（☆/△）, `pre_reduction_kg`, `pre_career_*`（発走前の全成績）, `pre_jockey_record_*`（発走前の騎手成績）
+  - レース後: `post_finish`, `post_time_raw`, `post_time_sec`, `post_margin_raw`, `post_body_weight`, `post_body_weight_diff`, `post_popularity`, `post_weather`, `post_moisture_pct`
+- `post_finish` が空の行 1,360、`post_time_sec` が空の行 1,220（取消・除外・競走中止など）。埋めていない。
+- タイムは3桁なら秒（`527` = 52.7秒）、4桁なら分＋秒（`2350` = 2分35秒0）。2026年11月7日の2行にある `0` は空扱いにした。
+- 照合: 2022年の16,366行すべてが既存 `/home/workdir/banma-v2-rebuild/data_ro/run_times_2022_2026.csv` と一致し、両方にタイムがある15,930行でタイムが100%一致。馬名・生年月日も100%一致。
+- スクリプト: `scripts/build_monthly_csvs_v2.py`
+
+### (b) `outputs/b_runner_prerace_attrs_2019_2026_v2.csv` — 血統・生産者・馬主・調教師・発走前累積成績
+- 行数 130,108（13,963レース）。期間: 2019年1月1日〜2026年12月30日。
+- 列: `rid, date, race_no, umaban, horse, birth_date, horse_key, pre_sex, pre_age, pre_coat, pre_sire, pre_dam, pre_damsire, pre_breeder, pre_owner, pre_trainer, pre_jockey, pre_burden_raw, pre_sled_kg, pre_reduction_mark, pre_reduction_kg, pre_career_1st, pre_career_2nd, pre_career_3rd, pre_career_unplaced, pre_career_starts, pre_jockey_record_1st, pre_jockey_record_2nd, pre_jockey_record_3rd, pre_jockey_record_unplaced, pre_jockey_record_rides, pre_best_time_raw, pre_best_time_good_raw, source_url`
+- 基準期間の 65,063 キーで、父・母・母父・生産者・馬主・調教師・全成績・騎手成績・生年月日の欠損は0。
+- `全成績` が発走前の累積であることの確認: 2019年と2023年の連続した期間で、同じ馬の次走の全成績は、前走の着順の位置だけが1増える（取消などで着順が空の場合は増えないことがある）。
+- `騎手成績` は騎手ごとの累積（年単位でリセットされる様子がある）。当該レース前の値であることは前回の確認による。
+- `pre_best_time_raw`・`pre_best_time_good_raw` は2026年4月以降しか入っていない。
+- スクリプト: `scripts/build_monthly_csvs_v2.py`
+
+### (c) `outputs/c_trainer_owner_change_flags_2019_2026_v2.csv` — 転厩・馬主変更フラグ
+- 行数 130,108（13,963レース）。期間: 2019年1月1日〜2026年12月30日。
+- 列: `rid, date, umaban, horse, birth_date, horse_key, pre_trainer, pre_owner, pre_hist_starts_in_data, pre_hist_first_date_in_data, pre_prev_trainer, pre_prev_owner, pre_trainer_changed, pre_owner_changed, pre_trainer_changed_from_any_prior, pre_n_trainer_changes_prior, pre_n_owner_changes_prior, pre_days_since_trainer_change, note_left_censored`
+- 作り方: 同じ horse_key の、そのレースより前の出走だけを使う。`pre_trainer_changed` は直前の出走と調教師が違えば1。`pre_trainer_changed_from_any_prior` は、それまでの出走に一度も無い調教師なら1。
+- データ内に前走が無い行（基準期間で1,128行）はフラグを空にした。0とは区別する。
+- 履歴は2019年1月からなので、2019年より前の転厩は分からない（左打ち切り）。
+- 基準期間での件数: 転厩フラグ1が252行、馬主変更1が250行。表記ゆれ（空白の有無）による誤検出は0件。発生が少ない。
+[kept] r
+[cells[17]]
+</cursor_untrusted_data_redacted>

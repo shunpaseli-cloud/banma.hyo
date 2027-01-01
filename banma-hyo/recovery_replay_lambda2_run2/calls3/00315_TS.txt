@@ -1,0 +1,9 @@
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd ${O}; python3 -c "
+import pandas as pd
+X=pd.read_csv('s7_hit_gap_races_v4e.csv',encoding='utf-8-sig')
+for g,s in X.groupby('grp'): print(g,len(s),'うち2026年11月8日以降',(s.rid>='20261108').sum())
+B=pd.read_csv('/home/workdir/banma-hyo/validations/one_hit_vs_zero_hit_20261228/_baseline_race.csv'); b=B[(B.layer=='≥4歳平場')&(B.date>='2026-11-08')]; print('≥4 saved period races',len(b))
+"`,block_until_ms:60000});
+console.log(r.stdout);

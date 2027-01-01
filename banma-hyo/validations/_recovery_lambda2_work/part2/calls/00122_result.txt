@@ -1,0 +1,22 @@
+2027-01-01T14:10:26+09:00
+<cursor_untrusted_data_redacted source="TS">
+7:出力: B_feat_v2.pkl（出走馬ごと）, B_race_v2.pkl（レースごと: 層・水分など）。既にあれば作り直さない。"""
+12:if os.path.exists(f'{OUT}/B_feat_v2.pkl'): raise SystemExit('段階Bは済み')
+59:        band=np.where(ages<=3,'Y','O'); bm={b:np.nanmean(st.sled.values[band==b]) for b in set(band)}
+106:            x['w_rel']=sl-np.nanmean(same); x['w_delta_prev']=(sl-last['sl']) if last and last['sl']==last['sl'] else 0.0
+146:F.to_pickle(f'{OUT}/B_feat_v2.pkl'); RR.to_pickle(f'{OUT}/B_race_v2.pkl')
+8
+2024   1038    733  17
+2025    928    711  17
+2026   1015    751  17
+Y done 73.1 s {'': 54072, 'n': 40468, 'r': 27870, 'hi': 5892}
+O done 25.0 s
+scored rows 126835 / 128302
+{'sled_weight': 0.0679, 'w_rel': 0.0679, 'body_weight': 0.022}
+   File "<stdin>", line 2
+    s=s.replace("H=H.merge(ST,on=['rid','umaban'],how='left')","H=H.merge(ST,on=['rid','umaban'],how='left')
+                                                               ^
+SyntaxError: unterminated string literal (detected at line 2)
+[kept] O, r
+[cells[38]]
+</cursor_untrusted_data_redacted>

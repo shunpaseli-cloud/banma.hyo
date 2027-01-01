@@ -1,0 +1,54 @@
+<cursor_untrusted_data_redacted source="TS">
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--date', required=True); ap.add_argument('--mode', choices=['live', 'dryrun'], default='live')
+    ap.add_argument('--prod-dir', required=True)
+    ap.add_argument('--model', default=os.environ.get('BANMA_GRADED_PROD_MODEL', DEFAULT_PROD_MODEL))
+    ap.add_argument('--copy-data-ro-after', action='store_true')
+    a = ap.parse_args(); D = a.date; DN = D.replace('-', '')
+    prod = pathlib.Path(a.prod_dir).resolve()
+    if not (prod / 'races.csv').is_file():
+        print(json.dumps({'status': 'no_prod_saved', 'date': D, 'dir': str(prod)}, ensure_ascii=False)); return 0
+    target = a.model
+    if (prod / OUT_CSV).exists() or (prod / OUT_MAN).exists():
+        res = {'status': 'already_saved', 'date': D, 'file': str(prod / OUT_CSV)}
+        if a.copy_data_ro_after: res['data_ro'] = copy_to_data_ro(DN, prod)
+        print(json.dumps(res, ensure_ascii=False)); return 0
+    races = rcsv(prod / 'races.csv')
+    horses = {}
+    horse_names = {}
+    if (prod / 'horses.csv').is_file():
+        for h in rcsv(prod / 'horses.csv'):
+            horses.setdefault(h['race_id'], []).append(int(h['umaban']))
+            horse_names.setdefault(h['race_id'], []).append((int(h['umaban']), hnorm(h.get('name'))))
+    fixed_names, fixed_layers, fixed_status = load_fixed()
+    fixed_applied = []
+    p = p4_path(DN)
+    p4, why, notes, p4sha, has_model = None, None, [], None, False
+    if not p.is_file(): why = 'rebuild_p4_graded_missing'
+    else:
+        try:
+            p4sha = sha(p); p4, why, notes, has_model = read_p4(p, DN)
+        except Exception as e:
+            why = f'read_error: {type(e).__name__}: {e}'
+    graded = [r['race_id'] for r in races if r.get('layer') == '重賞' or str(r.get('is_grade')) == 'True']
+    if p4 is not None and not why and not has_model:
+        why = 'model_column_missing'
+    if p4 is not None and not why:
+        models_seen = sorted({x['model'] for v in p4.values() for x in v})
+        if graded and not any(pick_model(p4, g, target)[0] for g in graded):
+            why = 'target_model_rows_missing_for_day'
+    if fixed_status != 'ok': notes.append(f'固定馬ガード未適用（{fixed_status}）: {FIXED_FILE}')
+    skip_log = None
+    race_skips = []
+frontend
+io
+/home/workdir/banma-v2-rebuild/experiments/build_report_phase1.py:17:    for tag in ['Split1', 'Split2', 'Split3_Fold2024', 'Split3_Fold2025', 'Split3_Fold2026']:
+/home/workdir/banma-v2-rebuild/experiments/eval_phase2_quick.py:11:    ("Split3 Fold2024", "Split3_Fold2024", "2024-01-01", "2024-12-31"),
+/home/workdir/banma-v2-rebuild/experiments/eval_phase2_quick.py:12:    ("Split3 Fold2025", "Split3_Fold2025", "2025-01-01", "2025-12-31"),
+/home/workdir/banma-v2-rebuild/experiments/eval_phase2_quick.py:13:    ("Split3 Fold2026", "Split3_Fold2026", "2026-01-01", "2026-12-21"),
+/home/workdir/banma-v2-rebuild/experiments/eval_phase2_quick.py:28:        return pd.concat([judged[(f"Split3_{f}", m)] for f in ["Fold2024", "Fold2025", "Fold2026"]], ignore_index=True)
+1
+[kept] r3
+[cells[2]]
+</cursor_untrusted_data_redacted>

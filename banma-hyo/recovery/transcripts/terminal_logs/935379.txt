@@ -1,0 +1,35 @@
+---
+pid: 125944
+cwd: "/workspace"
+command: "/tmp/inpvenv/bin/python /tmp/curve_v2/build_v2.py --stage audio &\n/tmp/inpvenv/bin/python /tmp/curve_v2/build_v2.py --stage look\nwait\necho LOOK_AND_AUDIO_DONE\n"
+title: "Apply photoreal look and build extended audio"
+status: succeeded
+started_at: 2026-11-26T06:28:42.416Z
+running_for_ms: 40902    
+---
+audio 17.541666666666668 s sr 48000 peak 0.73114013671875 samples 842000
+  look 215
+  look 216
+  look 220
+  look 227
+  look 231
+  look 240
+  look 264
+  look 288
+  look 312
+  look 336
+  look 360
+  look 384
+  look 400
+  look 404
+  look 408
+  look 416
+  look 420
+look done
+LOOK_AND_AUDIO_DONE
+
+---
+exit_code: 0
+elapsed_ms: 40902
+ended_at: 2026-11-26T06:29:23.318Z
+---

@@ -1,0 +1,5 @@
+import { shell, read } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const [r,u,a]=await Promise.all([shell({command:`cd /home/workdir/banma-hyo; ls ${O}/report_elo_tune.md ${O}/frozen_rule_elo.json ${O}/s12_* 2>&1|head -3; B=${O}/protected_after_emh.sha256; sha256sum -c $B --quiet && echo CHECK_OK; awk '{print $2}' $B | xargs sha256sum > ${O}/protected_before_etune.sha256; wc -l < ${O}/protected_before_etune.sha256`}), checkSubscriptionUsage({}), read({path:O+"/stageB_features_a22.py",offset:24,limit:130})]);
+console.log(r.stdout); console.log(u.slice(0,100)); console.log(a.content);

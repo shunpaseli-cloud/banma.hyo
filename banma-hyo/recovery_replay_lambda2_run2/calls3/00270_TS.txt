@@ -1,0 +1,16 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /home/workdir/banma-hyo/validations; python3 - <<'E'
+import json, pandas as pd, collections
+S=json.load(open('jockey_penalty_prod_20261227/saved_box_scores_20261108_1221.json'))
+B=pd.read_csv('one_hit_vs_zero_hit_20261228/_baseline_race.csv'); X=set(B[(B.layer=='≤3歳')&~B.modeled].rid)
+s=[r for r in S if r['race_id'] in X]; print(len(s), collections.Counter((r['kind'],r['box_method']) for r in s))
+snap=json.load(open('pred_20261228_draft/prod_snapshot/frontend/src/data/prediction_snapshot.json'))
+print(snap.keys() if isinstance(snap,dict) else type(snap))
+print({k:v for k,v in snap.items() if k!='races'})
+x=[r for r in snap['races'] if r['race_id'] in X][0]
+print(list(x.keys())); print(json.dumps(x['selection_meta'],ensure_ascii=False)[:800]); print(json.dumps(x['predictions'][0],ensure_ascii=False)[:1200])
+print(collections.Counter(json.dumps((p.get('model') or {}).get('which')) for r in snap['races'] if r['race_id'] in X for p in r['predictions']))
+E
+for f in learned_model_y_signals_p9.json learned_model.json learned_model_rain.json; do p=pred_20261228_draft/prod_snapshot/frontend/src/data/$f; ls -la $p; python3 -c "
+import json;d=json.load(open('$p'));print(list(d.keys())[:30]);print({k:(v if not isinstance(v,(list,dict)) else type(v).__name__+str(len(v))) for k,v in d.items()})" | cut -c1-1500; done`,block_until_ms:60000});
+console.log(r.stdout.slice(0,9000),r.stderr.slice(-800));

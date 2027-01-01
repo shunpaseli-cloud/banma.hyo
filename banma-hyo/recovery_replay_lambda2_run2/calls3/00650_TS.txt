@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+for(let i=0;i<8;i++){ const r=await shell({command:`tail -1 /workspace/banma-hyo/data_dig_lambda2/official/fetch.log`}); if(r.stdout.startsWith("DONE")) break; await new Promise(r=>setTimeout(r,25000)); }
+const r=await shell({command:`cd /workspace/banma-hyo/data_dig_lambda2; tail -2 official/fetch.log; timeout 800 python3 build_outputs_recovery.py 2>&1 | tail -20`, block_until_ms:820000});
+console.log(r.stdout);

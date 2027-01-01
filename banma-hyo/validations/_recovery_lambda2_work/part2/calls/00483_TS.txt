@@ -1,0 +1,4 @@
+import { read, shell } from "bot/box";
+const r=await shell({command:`ls /workspace/banma_exp_age4_retrain/scripts; wc -l /workspace/banma_exp_age4_retrain/scripts/common.py`});
+const c=await read({path:"/workspace/banma_exp_age4_retrain/scripts/common.py"});
+console.log(r.stdout); console.log(c.content.slice(0,12000));

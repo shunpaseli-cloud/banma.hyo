@@ -1,0 +1,4 @@
+const items:any[]=[];
+lines.forEach((l,i)=>{let j:any;try{j=JSON.parse(l)}catch{return};const c=j.message?.content; if(!Array.isArray(c))return; c.forEach((x:any,k:number)=>{ if(x.type==="tool_use"){const s=JSON.stringify(x.input); items.push({i,k,name:x.name,len:s.length,s});}});});
+console.log(items.length);
+for(const it of items.filter(x=>/h_static_y|engine\.py|baseline_check|_wf_models/.test(x.s))) console.log(it.i,it.name,it.len,it.s.slice(0,250).replace(/\\n/g,"⏎"));

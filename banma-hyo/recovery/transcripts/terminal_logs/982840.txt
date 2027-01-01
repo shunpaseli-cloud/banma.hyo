@@ -1,0 +1,43 @@
+---
+pid: 289428
+cwd: "/workspace/banma_ghp_dec6"
+command: "# Fetch NAR mark + refund and probe sportsnavi/PDF\nUA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'\nOUT=/workspace/banma_results_20261204_05_publish/raw\n# NAR refund pages\nfor d in 2026/12/04 2026/12/05; do\n  fn=$(echo $d | tr / -)\n  curl -sS -A \"$UA\" -L --compressed -D \"$OUT/nar/refund_${fn}.hdr\" -o \"$OUT/nar/refund_${fn}.html\" \\\n    \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_babaCode=3&k_raceDate=${d}\" \\\n    -w \"refund $d %{http_code} %{size_download}\\n\"\ndone\n# NAR mark tables 12R x 2 days\nfor d in 2026/12/04 2026/12/05; do\n  fn=$(echo $d | tr / -)\n  for r in $(seq 1 12); do\n    rr=$(printf '%02d' $r)\n    curl -sS -A \"$UA\" -L --compressed -D \"$OUT/nar/${fn}_r${rr}.hdr\" -o \"$OUT/nar/${fn}_r${rr}.html\" \\\n      \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_babaCode=3&k_raceDate=${d}&k_raceNo=${r}\" \\\n      -w \"mark $fn R$rr %{http_code} %{size_download}\\n\"\n  done\ndone\n# RaceList\nfor d in 2026/12/04 2026/12/05; do\n  fn=$(echo $d | tr / -)\n  curl -sS -A \"$UA\" -L --compressed -D \"$OUT/racelist/${fn}.hdr\" -o \"$OUT/racelist/${fn}.html\" \\\n    \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=${d}&k_babaCode=3\" \\\n    -w \"racelist $fn %{http_code} %{size_download}\\n\"\ndone\n"
+title: "Fetch official NAR mark, refund, and race list pages"
+status: succeeded
+started_at: 2026-12-06T01:25:21.759Z
+running_for_ms: 38045    
+---
+refund 2026/12/04 200 304781
+refund 2026/12/05 200 299477
+mark 2026-12-04 R01 200 72856
+mark 2026-12-04 R02 200 68137
+mark 2026-12-04 R03 200 68110
+mark 2026-12-04 R04 200 72191
+mark 2026-12-04 R05 200 72421
+mark 2026-12-04 R06 200 71668
+mark 2026-12-04 R07 200 72324
+mark 2026-12-04 R08 200 72132
+mark 2026-12-04 R09 200 72284
+mark 2026-12-04 R10 200 72843
+mark 2026-12-04 R11 200 72397
+mark 2026-12-04 R12 200 74527
+mark 2026-12-05 R01 200 72047
+mark 2026-12-05 R02 200 68435
+mark 2026-12-05 R03 200 67823
+mark 2026-12-05 R04 200 71974
+mark 2026-12-05 R05 200 71998
+mark 2026-12-05 R06 200 71314
+mark 2026-12-05 R07 200 72013
+mark 2026-12-05 R08 200 71390
+mark 2026-12-05 R09 200 71932
+mark 2026-12-05 R10 200 72000
+mark 2026-12-05 R11 200 68503
+mark 2026-12-05 R12 200 71947
+racelist 2026-12-04 200 67756
+racelist 2026-12-05 200 67464
+
+---
+exit_code: 0
+elapsed_ms: 38045
+ended_at: 2026-12-06T01:25:59.804Z
+---

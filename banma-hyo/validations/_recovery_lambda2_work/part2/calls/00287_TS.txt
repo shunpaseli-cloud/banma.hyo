@@ -1,0 +1,25 @@
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd ${O}; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import numpy as np, pandas as pd
+SRC='/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2'
+Z=np.load('s6_aligned.npz'); XE=Z['XE']; j=Z['j']; F=pd.read_pickle('B_feat_v5mb.pkl').iloc[j[j>=0]].reset_index(drop=True)
+e=XE[:,10]
+A=pd.read_pickle(f'{SRC}/A_horses.pkl'); R=pd.read_pickle(f'{SRC}/A_races.pkl').set_index('rid'); A['date']=A.rid.map(R.date)
+A=A[(A.date>='2022-01-02')&(A.jockey.fillna('').str.len()>0)].sort_values(['rid','umaban']).reset_index(drop=True)
+print(A.status.value_counts().to_dict(), A.starter.value_counts().to_dict())
+def test(mask,nm,sameday=True):
+  B=A[mask].copy()
+  if sameday: B['c']=B.groupby('jockey').cumcount()
+  else:
+    d=B.groupby(['jockey','date']).size().groupby(level=0).cumsum().groupby(level=0).shift(fill_value=0)
+    B['c']=[d[(a,b)] for a,b in zip(B.jockey,B.date)]
+  mp={(r,int(u)):c for r,u,c in zip(B.rid,B.umaban,B.c)}
+  c=np.array([mp.get((r,int(u)),np.nan) for r,u in zip(F.rid,F.umaban)])
+  k=np.isfinite(c); print(nm,'exact',round(float(np.mean(c[k]==e[k])),4),'median diff',np.median(e[k]-c[k]),'n',k.sum())
+test(np.ones(len(A),bool),'全エントリ・同日含む')
+test(A.starter.values,'出走のみ・同日含む')
+test(A.starter.values,'出走のみ・前日まで',False)
+test(np.ones(len(A),bool),'全エントリ・前日まで',False)
+E`,block_until_ms:180000});
+console.log(r.stdout.slice(-3000),r.stderr.slice(-800));

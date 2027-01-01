@@ -1,0 +1,36 @@
+2027-01-01T16:55:35+09:00
+<cursor_untrusted_data_redacted source="TS">
+                               n     agree  minage
+kit      method      c_layer                      
+O_graded graded_top3 重賞       60  0.683333       4
+O_normal age4_pl     重賞        6  0.500000       4
+Y        top3        ≤3歳      37  0.837838       2
+none     graded_top3 重賞        1  0.000000       4
+         top3        ≤3歳       1  0.000000       3
+                     重賞        1  0.000000       4
+rid,date,year,layer,subtype,recommended,leak1049,keep_current,y_only_29,y_only_29_model,y_only_29_src,y_split_29,y_split_29_model,y_split_29_src,y_card_m1,y_card_m1_src,y_only_29_signals,y_only_29_signals_model,y_only_29_signals_src
+20230102-R01,2023-01-02,2023,O_normal,pure_O,0,0,4-9-1-8-5-7-3-6-2,4-9-1-8-5-7-3-6-2,card_score_age4_M1,o_unchanged,4-9-1-8-5-7-3-6-2,card_score_age4_M1,o_unchanged,4-9-1-8-5-7-3-6-2,o_unchanged,4-9-1-8-5-7-3-6-2,card_score_age4_M1,o_unchanged
+20230102-R02,2023-01-02,2023,Y,pure_3,0,0,8-9-3-4-7-2-5-1-6,8-9-3-4-7-2-5-1-6,rain,y_only_29,8-9-3-7-4-6-5-1-2,rain,y_split_29,9-5-3-8-4-2-6-7-1,y_card_m1,9-8-3-4-2-7-5-1-6,rain,y_only_29_signals
+/workspace/banma_age_models/scripts/02_walkforward.py:158:            return preferred, "current", "keep_current"
+/workspace/banma_age_models/scripts/02_walkforward.py:168:            if yo_fb == "keep_current":
+/workspace/banma_age_models/scripts/02_walkforward.py:171:            y_split, ys_m, ys_fb = pick(y_only if yo_fb != "keep_current" else cur_order, [(split_key, "y_split_29"), ("y_all", "y_only_29")])
+/workspace/banma_age_models/scripts/02_walkforward.py:174:            y_sig, ysi_m, ysi_fb = pick(y_only if yo_fb != "keep_current" else cur_order, [("y_sig", "y_only_29_signals"), ("y_all", "y_only_29")])
+/workspace/banma_age_models/scripts/02_walkforward.py:178:            card_fb = "y_card_m1" if card_order else "keep_current"
+/workspace/banma_age_models/scripts/02_walkforward.py:198:            keep_current="-".join(map(str, cur_order)),
+/workspace/banma_age_models/scripts/02_walkforward.py:219:        return sum(1 for r in out_rows if r["layer"] == "Y" and r[col] != r["keep_current"])
+/workspace/banma_age_models/scripts/03_evaluate.py:18:CANDS = ["keep_current", "y_only_29", "y_split_29", "y_card_m1", "y_only_29_signals"]
+/workspace/banma_age_models/scripts/03_evaluate.py:19:LAYERS = ["O_graded", "Y", "O_normal"]
+/workspace/banma_age_models/scripts/03_evaluate.py:21:POOLS = ["O_normal", "O_graded", "pure_2", "pure_3", "mixed_3_4plus"]
+/workspace/banma_age_models/scripts/03_evaluate.py:136:    if r["layer"] in ("O_normal", "O_graded"):
+/workspace/banma_age_models/scripts/03_evaluate.py:166:                changed=int(rec[c] != rec["keep_current"]),
+/workspace/banma_age_models/scripts/03_evaluate.py:224:            "all": pack(cid, "keep_current"),
+/workspace/banma_age_models/scripts/03_evaluate.py:225:            "by_layer": {L: pack(cid, "keep_current", layer=L) for L in LAYERS},
+/workspace/banma_age_models/scripts/03_evaluate.py:226:            "by_subtype": {s: pack(cid, "keep_current", subtype=s) for s in SUBS},
+/workspace/banma_age_models/scripts/03_evaluate.py:227:            "recommended": pack(cid, "keep_current", rec=True),
+/workspace/banma_age_models/scripts/03_evaluate.py:228:            "excl_leak1049": pack(cid, "keep_current", drop_leak=True),
+/workspace/banma_age_models/scripts/03_evaluate.py:229:            "by_year": {y: pack(cid, "keep_current", lo=f"{y}-01-01", hi=f"{y}-12-31") for y in ["2023", "2024", "2025", "2026"]},
+/workspace/banma_age_models/scripts/03_evaluate.py:243:                # O pools only keep_current is defined as a change; others copy current so they tie.
+/workspace/banma_age_models/scripts/03_evaluate.py:244:                # Still include all; tie-break prefers keep_current last in key after equal metrics...
+[kept] O, r
+[cells[6]]
+</cursor_untrusted_data_redacted>

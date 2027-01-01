@@ -1,0 +1,111 @@
+2027-01-01T17:00:34+09:00
+<cursor_untrusted_data_redacted source="TS">
+        }
+
+    # Walk-forward logistic: features available
+    FEATS = [
+        "last5_mean_norm_finish",
+        "last5_win_rate",
+        "career_win_rate_before",
+        "last_start_finish",
+        "days_since_last",
+        "prior_graded_count",
+        "n_prior_starts",
+    ]
+
+    # Prepare chronological graded races
+    graded_races_order = sorted({(r["date"], r["canonical_id"]) for r in graded_feat})
+    # Build training pool of graded feature rows with complete-ish features
+    def row_vec(r):
+        vals = []
+        for f in FEATS:
+            v = r.get(f)
+            if v is None:
+                return None
+            vals.append(float(v))
+        return vals
+
+    preds = []  # per-start predictions
+    # Minimum training graded starts before fitting
+    MIN_TRAIN = 40
+
+    for d, cid in graded_races_order:
+        train = [
+            r
+            for r in graded_feat
+            if r["date"] < d and r["status"] == "finished" and row_vec(r) is not None
+        ]
+        test = [r for r in graded_feat if r["canonical_id"] == cid]
+        # null baseline: within race, among finished age4? Use field_size base rate for all starters in race
+        # For each test horse: p_win_null = 1/field_size, p_top3_null = min(3,field_size)/field_size
+        if len(train) < MIN_TRAIN:
+            for r in test:
+                if r["status"] != "finished":
+                    continue
+                fs = r["field_size"] or 8
+                preds.append(
+                    {
+                        **{k: r[k] for k in ("date", "canonical_id", "horse_id", "name", "finish", "win", "top3", "field_size", "grade", "history_truncated")},
+                        "p_top3_model": None,
+                        "p_win_model": None,
+                        "p_top3_null": min(3, fs) / fs,
+                        "p_win_null": 1 / fs,
+                        "model_fitted": False,
+                        "n_train": len(train),
+                    }
+                )
+            continue
+
+        X_train = np.array([row_vec(r) for r in train], dtype=float)
+        y_top3 = np.array([r["top3"] for r in train], dtype=int)
+        y_win = np.array([r["win"] for r in train], dtype=int)
+
+        scaler = StandardScaler()
+        Xs = scaler.fit_transform(X_train)
+
+        # Skip if only one class
+        fit_top3 = len(set(y_top3.tolist())) > 1
+        fit_win = len(set(y_win.tolist())) > 1
+        clf_t = clf_w = None
+        if fit_top3:
+            clf_t = LogisticRegression(max_iter=500, C=1.0, solver="lbfgs")
+            clf_t.fit(Xs, y_top3)
+        if fit_win:
+            clf_w = LogisticRegression(max_iter=500, C=1.0, solver="lbfgs")
+            clf_w.fit(Xs, y_win)
+
+        for r in test:
+            if r["status"] != "finished":
+                continue
+            fs = r["field_size"] or 8
+            vec = row_vec(r)
+            p_t = p_w = None
+            if vec is not None and clf_t is not None:
+                p_t = float(clf_t.predict_proba(scaler.transform([vec]))[0, 1])
+            if vec is not None and clf_w is not None:
+                p_w = float(clf_w.predict_proba(scaler.transform([vec]))[0, 1])
+            preds.append(
+                {
+                    **{k: r[k] for k in ("date", "canonical_id", "horse_id", "name", "finish", "win", "top3", "field_size", "grade", "history_truncated")},
+                    "p_top3_model": p_t,
+                    "p_win_model": p_w,
+                    "p_top3_null": min(3, fs) / fs,
+                    "p_win_null": 1 / fs,
+                    "model_fitted": True,
+                    "n_train": len(train),
+                    **{f: r.get(f) for f in FEATS},
+                    "last5_mean_finish": r.get("last5_mean_finish"),
+                    "score_last5_inv": r.get("score_last5_inv"),
+                }
+            )
+
+    fitted_preds = [p for p in preds if p["model_fitted"] and p["p_top3_model"] is not None]
+s8_graded_diag.py:9: FEAT=G['FEAT'] if 'FEAT' in G else ['last5_mean_norm_finish','last5_win_rate','career_win_rate_before','last_start_finish','days_since_last','prior_graded_count','n_prior_starts']
+stageD_evaluate_v4e.py:57: def gfeat(key,D):
+stageD_evaluate_v4d.py:55: def gfeat(key,D):
+stageD_evaluate_v4c.py:55: def gfeat(key,D):
+stageD_evaluate_v4b.py:55: def gfeat(key,D):
+stageD_evaluate_v4mb.py:50: def gfeat(key,D):
+[kept] a, g
+[cells[19]]
+</cursor_untrusted_data_redacted>

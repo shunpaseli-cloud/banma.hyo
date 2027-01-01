@@ -1,0 +1,6 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /home/workdir/banma-hyo; P=${O}; sha256sum -c $P/protected_before_v4c.sha256 --quiet; echo rc=$?; sha256sum $(awk '{print $2}' $P/protected_before_v4c.sha256) > $P/protected_after_v4c.sha256; cmp $P/protected_before_v4c.sha256 $P/protected_after_v4c.sha256 && echo SHA_SAME; wc -l < $P/protected_after_v4c.sha256; cd $P; python3 -c "
+import pandas as pd
+for v in ['d4b','d4c']:
+  S=pd.read_csv(v+'/D3_summary.csv'); print(v,S[S.period.str.startswith('2026')&(S.slice=='≤3歳')][['period','races','hits','hit_rate','roi','zero']].to_string(index=False))"`,block_until_ms:120000});
+console.log(r.stdout,r.stderr.slice(-500));

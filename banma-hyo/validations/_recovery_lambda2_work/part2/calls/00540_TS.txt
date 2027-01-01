@@ -1,0 +1,2 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${H}; for d in 20270102 20270103; do awk -F, 'NR>1 && ($3==11||$3==12){print $1,$4,$11,$10}' racecard_grokbot/test_$d/entries_$d.csv | sort | uniq -c; done; head -25 fetch_official.py; echo ===; head -30 build_canonical.py; ls official | head

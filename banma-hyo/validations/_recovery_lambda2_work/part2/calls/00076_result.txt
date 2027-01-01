@@ -1,0 +1,72 @@
+2027-01-01T13:46:38+09:00
+<cursor_untrusted_data_redacted source="TS">
+README.md
+README_v2.md
+README_v4.md
+logs
+outputs
+probe
+probe_v4
+raw
+scripts
+v4
+./README_v4.md
+20-| ファイル | 中身 | 期間 | 行数 | キー | rid照合 | (rid, umaban)照合 |
+21-|---|---|---|---:|---|---|---|
+22:| `outputs/d_status_history_v4.csv` | 除外・取消・競走中止・失格・競走取止めの履歴 | 2019年1月1日〜2026年12月30日 | 130,108（13,963R） | (rid, umaban) | 6,979/6,979（100%） | 65,068/65,068（100%） |
+23-| `outputs/e_incident_notes_checked_v4.csv` | 公式結果PDFの制裁・事故メモ | 2019年1月1日〜2026年12月30日 | 130,108（13,963R） | (rid, umaban) | 6,979/6,979（100%） | 65,068/65,068（100%） |
+24:| `outputs/f_breeder_owner_prior_v4.csv` | 生産牧場・馬主の過去成績（縮小推定） | 2019年1月1日〜2026年12月30日 | 130,108（13,963R） | (rid, umaban) | 6,979/6,979（100%） | 65,068/65,068（100%） |
+25:| `outputs/g_jockey_runner_all_v4.csv` | 騎手の年齢・初騎乗日・過去の騎乗数 | 2019年1月1日〜2026年12月30日 | 130,108（13,963R） | (rid, umaban) | 6,979/6,979（100%） | 65,068/65,068（100%） |
+26-| `outputs/g_jockey_profile_master_all_v4.csv` | 騎手33人のプロフィール | 取得時点の公開情報 | 33 | 騎手（免許番号） | ― | ― |
+27-
+28-### d: 除外・取消・競走中止などの履歴
+29-- 出典: NAR 月次ZIP `https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=YYYY&k_month=M`（前回取得分 `raw/monthly/` と既存キャッシュ）。着順が空欄のとき、着差欄に状態の文字が入る。
+30-- 状態の内訳（全期間）: 完走127,377、競走中止688、競走取止め668、競走除外601、出走取消537、失格237。
+31-- 競走取止めは、そのレースの全頭が同じ表記の70レース（競走除外との混在2レースを含む）で、レース自体の取り止め。馬ごとの取消とは分けた。
+32-- `post_status` / `post_status_raw` / `post_finish`: そのレースの結果（レース後）。
+33-- `pre_prior_dnf_n`、`pre_prior_scratch_n`、`pre_prior_excluded_n`、`pre_prior_disqualified_n`、`pre_prior_race_cancelled_n`、`pre_prior_dnf_rate`、`pre_prev_entry_status`、`pre_last3_entries_problem_n`、`pre_days_since_last_dnf`: そのレース日より前の出走だけから数えた（発走前）。
+34-
+35-### e: 制裁・事故メモ
+36-- 出典: ばんえい十勝公式の成績表PDF（res2）。一覧 `https://banei-keiba.or.jp/race_starting_pdf.php?y=<年度>`。
+37-  - 2019〜2021年: `/home/workdir/banma-v2-rebuild/data_scraped/raw/pdf/<日付>/res2.pdf`（読むだけ）。
+38-  - 2023年4月21日〜2026年11月8日: `/workspace/banma_official_pdf_audit_2023_onward/cache/`（読むだけ）。
+39-  - それ以外の202件（2022年、2023年1月〜4月、2026年11月〜12月）: 今回取得し `raw/v4/pdf/` に保存。エラー0件、取得間隔は3秒以上（実際は約4秒）。
+--
+59-- `ref_jockey_status_current`（現役/引退）と `ref_jockey_stable_current`（所属厩舎）は取得時点の値なので、過去レースの特徴量には使っていない。
+60-- 月次ZIPの「騎手所属」は全行「ばんえい」で、所属厩舎の情報にはならない。騎手名に見習いを示す印はなかった。減量の印（☆／△）は既存のとおり。
+61:- 途中版: `outputs/g_jockey_profile_v4.csv`（騎乗数のみ）、`outputs/g_jockey_runner_v4.csv` と `outputs/g_jockey_runner_checked_v4.csv`（プロフィールが一部、または名前の対応違い）。使うのは `g_jockey_runner_all_v4.csv`。
+62-
+63-## 取れなかったもの
+64-
+65-| 項目 | 結果 | 理由 |
+66-|---|---|---|
+67-| 過去走の第2障害の通過順位・タイム | 取れない | NARの個別成績ページ・出馬表・対戦表、ばんえい公式のレース映像ページに無い（前回・今回のサンプル確認）。結果PDFのメモにあるのは「第2障害で中止」などの文章だけ。 |
+68-| 過去走の途中順位・コーナーごとの位置 | 取れない | ばんえいにコーナーが無く、公開データに途中位置が無い。 |
+69-| 障害で止まった回数 | 代わりに取得 | 結果PDFの事故メモ「第1障害／第2障害で競走を中止」から数えた（e）。 |
+70-| 調教・追い切り | 取れない | 前回、公式ソースに無いことを確認済み。能力検査は別フォルダに既存データがあり、以前の検証で本番を上回っていない。結果PDFの制裁メモにある「調教再検査」「発走調教再検査」は、調教内容ではなくレース後の処分。 |
+71-| 騎手の所属厩舎（当時） | 使えない | プロフィールの所属厩舎は取得時点の値。月次ZIPの騎手所属は全行「ばんえい」。 |
+72-| 騎手が見習いかどうか | 見つからない | 月次ZIPの騎手名に印が無く、プロフィールにも記載が無い。 |
+73-
+74-## 特徴量の効き目（軽く確認）
+75-
+--
+179-- 途中の評価（騎手プロフィールが一部だけ）: `v4/*_checked_v4.*`。
+180-- メモ解析の監査: `v4/incident_assignment_audit_checked_v4.json`、`v4/incident_notes_parsed_checked_v4.json`。
+181:- スクリプト: `scripts/build_status_history_v4.py`、`scripts/download_res2_v4.py`、`scripts/parse_incidents_v4.py`、`scripts/build_incident_notes_v4.py`、`scripts/build_breeder_owner_prior_v4.py`、`scripts/build_jockey_prior_v4.py`、`scripts/fetch_jockey_profiles_v4.py`、`scripts/build_jockey_runner_all_v4.py`、`scripts/eval_features_all_v4.py`、`scripts/eval_grid_test_all_v4.py`。
+182-- 保護モデルの sha256: 開始時 `v4/protected_before_v4.sha256`（66件）、終了時の照合結果 `v4/protected_after_v4_check.txt`（66件すべて一致）。
+183-
+184-## salvage候補
+185-
+186-- **≤3歳に限った「過去の中止が少ない馬」への小さな加点**: 過去の競走中止回数と第2障害中止回数は、前向き全体で +2的中だが回収率は下がった。層別では ≤3歳だけ +3的中・回収率+0.89pt。≤3歳だけで使う案を、別期間で確かめる価値はある。ただし差は小さく、偶然の範囲かもしれない。
+187-- **生産牧場の過去3着内率の ≤3歳限定**: ≤3歳 +4的中・+2.66pt、≥4歳平場 −10的中。前回の馬主と同じく、≤3歳に限れば候補になる。
+188-- **斜行メモ（事後）**: w=0.40 で 364的中・97.93%・0頭絡み531。2023年では w=0.20 が選ばれて基準と同じだったので、採用ではなく記録にとどめる。斜行メモは全馬AUC 0.506 と弱い。
+189-- **能力再検査メモ（事後）**: w=0.05 で 363的中・97.48%。同じく事後の参考。
+190-- **過去の出走取消回数**: 回収率だけ +0.40pt。的中は −3 で、年によって向きが変わる（2024年 +6、2026年 −7）。
+191-
+192-## 次点テーマ
+193-
+194-- 制裁・事故メモのうち、騎手や調教師に対する処分（斜行、前検量遅れなど）を、騎手・調教師ごとにそのレースより前の回数として集計する。今回は馬ごとにしか数えていない。
+195-- ≤3歳に限った加点を、2023年で条件を決めて前向きに確かめる。対象は過去の中止回数と生産牧場の過去3着内率。
+[kept] r2
+[cells[1]]
+</cursor_untrusted_data_redacted>

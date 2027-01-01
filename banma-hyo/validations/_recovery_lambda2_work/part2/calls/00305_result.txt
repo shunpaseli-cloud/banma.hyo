@@ -1,0 +1,114 @@
+2027-01-01T16:47:43+09:00
+<cursor_untrusted_data_redacted source="TS">
+os.makedirs(W,exist_ok=True); V='/home/workdir/banma-hyo/validations'
+PRODSRC=f'{V}/jockey_penalty_prod_20261227/repo/frontend/src/data'
+S=pd.read_pickle(f'{OUT}/C_horse_scores_v5d.pkl'); F=pd.read_pickle(f'{OUT}/B_feat_v5mb.pkl'); RR=pd.read_pickle(f'{OUT}/B_race_v3mb.pkl').set_index('rid')
+A=pd.read_pickle(f'{SRC}/A_horses.pkl'); AR=pd.read_pickle(f'{SRC}/A_races.pkl').set_index('rid')
+RD=pd.read_csv(f'{V}/missed_horse_profile_20270101/race_dataset.csv',encoding='utf-8-sig').set_index('rid')
+G=json.load(open(f'{PRODSRC}/grade_races.json')); GM=json.load(open(f'{PRODSRC}/learned_model.json'))['graded5_age4']
+RR.loc[RR.kind=='重賞','layer']='重賞'; S['layer']=S.rid.map(RR.layer)
+P=pd.read_pickle(f'{SRC}/A_payouts.pkl'); pays={r:[(frozenset(c),y) for c,y in zip(g.combo,g.yen)] for r,g in P.groupby('rid')}
+nk=lambda s: unicodedata.normalize('NFKC',str(s or ''))
+KW=[nk(k) for k in G['name_keywords']]
+def is_graded(rid):
+    n=nk(AR.name.get(rid,''))
+    return AR.kind.get(rid,'')=='重賞' or bool(re.search(r'BG[123]',n)) or any(k in n for k in KW)
+# ---- 水分（発走前） ----
+def pre_moist(rid):
+    d=RR.date[rid]; l=RR.lag_moist[rid]
+    if d>='2024-01-01':
+        v=RD.prerace_moist.get(rid,np.nan)
+        if v==v: return float(v)
+    return float(l) if l==l else np.nan
+RR['pre_moist_v3']=[pre_moist(r) for r in RR.index]
+# 水分差し替え: ≥4歳の class_up 補正と水分帯は、気象庁の観測（前日まで）＋現行 v2 式の stage1（当日は降水0・前日の湿度/蒸発散、尺度換算なし）＝前日予測に相当
+MM=pd.read_csv(f'{OUT}/s2_race_moisture.csv',encoding='utf-8-sig').set_index('rid')
+RR['pre_moist']=RR.index.map(MM.s1_raw_dry).astype(float)
+RR.loc[RR.pre_moist.isna(),'pre_moist']=RR.pre_moist_v3
+# v4d: ≥4歳平場の class_up 補正と水分帯の水分は v3 のまま（2023年12月31日まで前の開催日の最終レース、2024年1月1日から既存ログの前日予測 band_prevday）
+RR['pre_moist_s1']=RR['pre_moist']; RR['pre_moist']=RR['pre_moist_v3']
+# ---- graded5 の7特徴（直近40走） ----
+A['date']=A.rid.map(AR.date); A['n']=A.rid.map(A[A.starter].groupby('rid').size())
+A['gr']=[is_graded(r) for r in A.rid]
+hist_rows={}
+for k,g in A[A.starter].sort_values(['date','rid']).groupby('key'):
+    fin=g.finish.values.astype(float); ok=(g.status.values=='finished')&np.isfinite(fin)
+    hist_rows[k]=(g.date.values,fin,ok,np.where(ok,(fin-1)/np.maximum(g.n.values-1,1),np.nan),g.gr.values)
+IMP=GM['imputation']['no_finished_prior']; FEAT=GM['features']
+def gfeat(key,D):
+    h=hist_rows.get(key)
+    if h is None: return [IMP[f] for f in FEAT[:5]]+[0,0]
+    d,fin,ok,nf,gr=h; j=np.searchsorted(d,D); lo=max(0,j-40)
+    d,fin,ok,nf,gr=d[lo:j],fin[lo:j],ok[lo:j],nf[lo:j],gr[lo:j]
+    nP=len(d); pg=int(gr.sum())
+    fi=np.where(ok)[0]
+    if len(fi)==0: return [IMP['last5_mean_norm_finish'],IMP['last5_win_rate'],IMP['career_win_rate_before'],IMP['last_start_finish'],IMP['days_since_last'],pg,nP]
+    l5=fi[-5:]; last=fi[-1]
+    return [float(np.mean(nf[l5])),float(np.mean(fin[l5]==1)),float(np.sum(fin[ok]==1))/nP if nP else IMP['career_win_rate_before'],float(fin[last]),
+            max(0,(pd.Timestamp(D)-pd.Timestamp(d[last])).days),pg,nP]
+S=S.merge(F[['rid','umaban','key','age','class_up']],on=['rid','umaban'],how='left')
+grp={rid:g for rid,g in S.groupby('rid',sort=True)}
+GR=[rid for rid,g in grp.items() if is_graded(rid) and (g.age>=4).all() and RR.layer.get(rid)=='重賞']
+GX={}; GY={}
+for rid in GR:
+    g=grp[rid]; D=RR.date[rid]
+    GX[rid]=np.array([gfeat(k,D) for k in g.key],float); GY[rid]=(g.finish.values<=3).astype(float)
+def fit_logit(X,y):
+    mu=X.mean(0); sd=X.std(0); sd[sd==0]=1; Z=(X-mu)/sd; Z1=np.hstack([np.ones((len(Z),1)),Z])
+    def f(b):
+        t=Z1@b; return np.sum(np.logaddexp(0,t)-y*t)+0.5*np.sum(b[1:]**2)
+    def gr(b):
+        p=1/(1+np.exp(-(Z1@b))); g=Z1.T@(p-y); g[1:]+=b[1:]; return g
+    b=minimize(f,np.zeros(Z1.shape[1]),jac=gr,method='L-BFGS-B').x
+    return mu,sd,b
+WF={}; byday={}
+for rid in GR: byday.setdefault(RR.date[rid],[]).append(rid)
+for D in sorted(byday):
+    prior=[r for r in GR if RR.date[r]<D]
+    if len(prior)<15: continue
+    mu,sd,b=fit_logit(np.vstack([GX[r] for r in prior]),np.concatenate([GY[r] for r in prior]))
+    for rid in byday[D]: WF[rid]=b[0]+((GX[rid]-mu)/sd)@b[1:]
+pm=np.array([GM['normalization']['mu'][f] for f in FEAT]); ps=np.array([GM['normalization']['sd'][f] for f in FEAT])
+pb=np.array([GM['coefficients']['beta'][f] for f in FEAT]); pi=GM['coefficients']['intercept']
+PRODL={rid:pi+((GX[rid]-pm)/ps)@pb for rid in GR}
+def z(v):
+    v=np.asarray(v,float); ok=np.isfinite(v)
+    if ok.sum()<2: return np.zeros_like(v)
+    sd=v[ok].std(); return np.where(ok,(v-v[ok].mean())/sd,0.0) if sd>0 else np.zeros_like(v)
+# ---- BOX ----
+_C={n:list(itertools.combinations(range(n),3)) for n in range(3,19)}; _P=list(itertools.permutations(range(3)))
+def plbox(u,must=None):
+    u=np.asarray(u,float); p=np.exp(u-u.max()); p/=p.sum(); best=None
+    for c in _C[len(u)]:
+        if must is not None and must not in c: continue
+        t=0.0
+        for a,b,cc in _P:
+            i,j,k=c[a],c[b],c[cc]; t+=p[i]*p[j]/max(1-p[i],1e-12)*p[k]/max(1-p[i]-p[j],1e-12)
+        if best is None or t>best[0]: best=(t,c)
+    return best[1]
+def topbox(u,s,mi):
+    order=sorted(range(len(u)),key=lambda k:(-s[k],u[k]))
+    if mi is not None: order=[mi]+[k for k in order if k!=mi]
+    return tuple(sorted(order[:3]))
+def score_of(rid,g,cfg):
+    L=RR.layer[rid]; s=g.score.values.astype(float)
+    if L=='≥4歳平場' and cfg['classup']:
+        m=(RR.pre_moist_v3[rid] if cfg.get('mv3') else RR.pre_moist[rid]); w=0.5 if m>=2.5 else (0.25 if m>=1.8 else 0.0)
+        s=s-0.605*w*z(g.class_up.values)
+    if rid in GX and cfg['graded']:
+        lg=WF.get(rid) if cfg['graded']=='wf' else PRODL.get(rid)
+        if lg is not None: s=0.5*z(g.score.values)+0.5*z(lg)
+    return s
+def box_of(rid,g,s):
+    u=g.umaban.values; mem=g.mem.values.astype(bool); mi=int(np.where(mem)[0][0]) if mem.any() else None
+    if RR.layer[rid]=='≥4歳平場': return tuple(sorted(plbox(s,mi)))
+    return topbox(u,s,mi)
+def band(m): return 'unk' if m!=m else ('乾<1.8' if m<1.8 else ('雨1.8-2.9' if m<3.0 else '重≥3.0'))
+CFG={'C0 参考: class_up の水分は v3 のまま（2023年まで直前開催・2024年から既存の前日予測）':dict(classup=True,graded='wf',mv3=True),
+     'B 特徴修正のみ（補正なし・重賞はPL効用上位3）':dict(classup=False,graded=False),
+     'C ＋雨のclass_up補正':dict(classup=True,graded=False),
+     'D ＋graded5（係数は開催日前の重賞で学習）＝v4d採用':dict(classup=True,graded='wf'),
+     'E 参考: ＋graded5（本番係数・期間内学習）':dict(classup=True,graded='prod')}
+[kept] O, r
+[cells[7]]
+</cursor_untrusted_data_redacted>

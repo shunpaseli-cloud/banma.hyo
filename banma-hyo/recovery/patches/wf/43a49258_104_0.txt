@@ -1,0 +1,28 @@
+#!/bin/bash
+cd /home/workdir/banma-hyo
+B=shadow_records/_dryrun/graded_p4_model_20270101
+test ! -e $B || { echo exists; exit 1; }
+SRC=shadow_records/_dryrun/live_test_20270101/prod/20270102
+for c in real dummy; do mkdir -p $B/$c/prod $B/$c/data_ro/prod_scores_20270102; cp -rp $SRC $B/$c/prod/; cp -rp $SRC/. $B/$c/data_ro/prod_scores_20270102/; done
+mkdir -p /tmp/graded_p4_model_dummy
+printf '\xef\xbb\xbfrid,race_no,umaban1,umaban2,umaban3,layer,model,train_end\n20270102-R08,8,5,3,4,重賞,P4_layer_rule(Split2選別=NP_blend),2026-12-21\n20270102-R08,8,2,4,7,重賞,P4_basebag＋P3rank,2026-12-21\n20270102-R12,12,1,2,5,≥4歳平場,p4_basebag + p3rank,2026-12-21\n20270102-R12,12,2,3,9,≥4歳平場,NP_blend,2026-12-21\n20270102-R01,1,1,2,3,≥4歳平場,P4_basebag+P3rank,2026-12-21\n' > /tmp/graded_p4_model_dummy/box_p4_graded.csv
+echo "== real prod"; BANMA_DATA_RO=$B/real/data_ro PYTHONDONTWRITEBYTECODE=1 python3 ops/prod/graded_p4_apply.py --date 2027-01-02 --mode dryrun --prod-dir $B/real/prod/20270102 --copy-data-ro-after
+echo "== real shadows"; PYTHONDONTWRITEBYTECODE=1 python3 ops/prod/added_shadows_save.py --date 2027-01-02 --mode dryrun --prod-dir $B/real/prod/20270102 --out-root $B/real
+echo "== dummy prod"; BANMA_DATA_RO=$B/dummy/data_ro BANMA_P4_GRADED_FILE=/tmp/graded_p4_model_dummy/box_p4_graded.csv PYTHONDONTWRITEBYTECODE=1 python3 ops/prod/graded_p4_apply.py --date 2027-01-02 --mode dryrun --prod-dir $B/dummy/prod/20270102 --copy-data-ro-after
+echo "== dummy shadows"; BANMA_P4_GRADED_FILE=/tmp/graded_p4_model_dummy/box_p4_graded.csv PYTHONDONTWRITEBYTECODE=1 python3 ops/prod/added_shadows_save.py --date 2027-01-02 --mode dryrun --prod-dir $B/dummy/prod/20270102 --out-root $B/dummy
+for c in real dummy; do
+ echo "== $c prod graded_p4_boxes"; python3 -c "
+import csv
+for r in csv.DictReader(open('$B/$c/prod/20270102/graded_p4_boxes.csv')):
+  if r['prod_graded']=='1' or r['race_no']=='1': print(' ',r['race_id'],r['layer'],'box',r['box'],'orig',r['prod_orig_box'],r['box_source'],r['p4_model'],r['reason'])
+"
+ echo "== $c shadow"; python3 -c "
+import csv
+for r in csv.DictReader(open('$B/$c/shadow_graded_npblend/20270102/races.csv')):
+  if r['prod_graded']=='1' or r['race_no']=='1': print(' ',r['race_id'],r['layer'],'box',r['box'],'prod',r['prod_box'],r['source'],r['npblend_model'],r['reason'])
+"
+ echo "== $c data_ro"; ls $B/$c/data_ro/prod_scores_20270102; cmp $B/$c/data_ro/prod_scores_20270102/graded_p4_boxes.csv $B/$c/prod/20270102/graded_p4_boxes.csv && echo data_ro_copy_same
+ cmp $B/$c/prod/20270102/races.csv $SRC/races.csv && echo races_unchanged
+ ls $B/$c
+done
+echo "== skip logs"; cat ops/runs/graded_p4/skip_20270102.jsonl; cat ops/runs/shadow_graded_npblend/*.jsonl 2>&1

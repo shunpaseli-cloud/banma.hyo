@@ -1,0 +1,21 @@
+import { shell, read, writeFile } from "bot/box";
+const p=O+"/s5_y_variants.py"; let t=(await read({path:p,limit:2000})).content;
+const raw=(await shell({command:`cat ${p}`})).stdout;
+const add=` 'V10 組合せ: S2切替＋学習開始を2022年1月2日に固定（2022年以前のレースは2019年起点=anchor2022）':{'hgate':'S2','start_rule':'anchor2022'},
+ 'V11 組合せ: V10＋2022年の水分ラベルを LAG に':{'hgate':'S2','start_rule':'anchor2022','own2022lag':True},
+ 'V12 組合せ: S2切替＋ridge 0.3':{'hgate':'S2','ridge':0.3},
+}
+only=`;
+const nw=raw.replace("}\nonly=",add);
+if(nw===raw) throw "no replace";
+await writeFile({path:p,contents:nw});
+const r=await shell({command:`cd ${O}; PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 python3 s5_y_variants.py V10 V11 V12 2>&1|tail -5; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import numpy as np,pandas as pd
+F=pd.read_pickle('B_feat_v5mb.pkl'); d=F.date.astype(str).values
+a=np.load('s5_cache/V0.npz')['raw'];b=np.load('s5_cache/V3.npz')['raw']
+m=np.isfinite(a)&np.isfinite(b)
+for lo,hi in [('2019','2023-12-31'),('2024-01-01','2027')]:
+  k=m&(d>=lo)&(d<=hi); print(lo,hi,k.sum(),'diff rows',(np.abs(a[k]-b[k])>1e-12).sum())
+E
+PYTHONDONTWRITEBYTECODE=1 python3 s5_eval.py 2>&1 | grep -E "V1[0-2]" `,block_until_ms:780000});
+console.log(r.stdout.slice(-5000),r.stderr.slice(-1000));

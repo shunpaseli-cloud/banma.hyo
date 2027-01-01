@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+const B="/workspace/banma-hyo/validations/h_pipeline_extend_20270101/h_base_jan02/y_rebuild";
+const r=await shell({command:`find /workspace/banma-hyo/recovery -type f | head -100; find /workspace/banma-hyo/recovery -type f | wc -l; ls -la ${B}`});
+console.log(r.stdout.slice(0,6000));

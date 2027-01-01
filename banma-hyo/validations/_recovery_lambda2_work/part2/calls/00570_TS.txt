@@ -1,0 +1,5 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma_exp_anchor_gap/scripts; sed -n 1,40p engine_base.py; sed -n 120,226p engine_base.py; echo ====RR; cat engine_rr.py; python3 -c "
+import json;m=json.load(open('/workspace/banma_age_models/outputs/build_meta.json'));print(m['features29']); print([k for k in m])"; ls /workspace/banma_age_models /workspace/banma_age_models/scripts 2>&1 | head -30; python3 -c "
+import json;c=json.load(open('/workspace/banma_rain_review_20261206/outputs/run_configs.json'));print(json.dumps(c.get('B_cur',c if not isinstance(c,dict) else list(c)[:5]))[:800])"`});
+console.log(r.stdout.slice(0,16000));

@@ -1,0 +1,16 @@
+---
+pid: 1098193
+cwd: "/home/workdir/banma-hyo/data_dig_lambda2"
+command: "cd /home/workdir/banma-hyo/data_dig_lambda2; cat > scripts/fetch_jockey_profiles_v4.py <<'EOF'\n\"\"\"Fetch NAR RiderMark profiles for banei jockeys, 3s+ spacing. Also 3 NAR result pages to find license numbers of retired jockeys.\"\"\"\nimport sys\nsys.path.insert(0, '/home/workdir/banma-hyo/data_dig_lambda2/scripts')\nfrom fetch_lib import fetch, Refused\nimport re, html, glob, collections\nB = '/home/workdir/banma-hyo/data_dig_lambda2/raw/v4/jockey'\nlic = [38024,38025,38047,38052,38053,38054,38056,38067,38070,38071,38073,38074,38076,38077,38079,38080,38082,38083,38084,38085,38086,38087,38088,38089,38090,38091,38092,38093,38094,38095]\ntry:\n    for d, r in [('2022/11/28', 12), ('2021/11/15', 12), ('2019/03/24', 11)]:\n        url = f'https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate={d.replace(\"/\", \"%2F\")}&k_raceNo={r}&k_babaCode=3'\n        b, st, rec = fetch(url, f'{B}/nar_racemark_{d.replace(\"/\",\"\")}_r{r:02d}.html', 3.5)\n        print(d, r, st, flush=True)\n    found = {}\n    for f in glob.glob(B + '/nar_racemark_*.html'):\n        t = open(f, encoding='utf-8', errors='replace').read()\n        for mm in re.finditer(r'k_riderLicenseNo=(\\d+)', t):\n            seg = re.sub(r'<[^>]+>', '', t[mm.end():mm.end()+200])\n            found[int(mm.group(1))] = re.sub(r'\\s|　', '', html.unescape(seg))[:8]\n    print('found', sorted(found.items()), flush=True)\n    for L in sorted(set(lic) | set(found)):\n        url = f'https://www.keiba.go.jp/KeibaWeb/DataRoom/RiderMark?k_riderLicenseNo={L}'\n        b, st, rec = fetch(url, f'{B}/nar_ridermark_{L}.html', 3.5)\n        print(L, st, flush=True)\nexcept Refused as e:\n    print('REFUSED', e, flush=True)\nprint('DONE', flush=True)\nEOF\nnohup python3 scripts/fetch_jockey_profiles_v4.py > logs/fetch_jockey_profiles_v4.log 2>&1 &\necho started"
+title: "Fetch jockey profiles in background"
+status: succeeded
+started_at: 2027-01-01T04:38:02.284Z
+running_for_ms: 43       
+---
+started
+
+---
+exit_code: 0
+elapsed_ms: 43
+ended_at: 2027-01-01T04:38:02.327Z
+---

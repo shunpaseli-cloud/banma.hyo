@@ -1,0 +1,18 @@
+import { shell, writeFile } from "bot/box";
+await writeFile({path:N+"/mde_probe4.py",contents:`import pandas as pd, numpy as np
+V='${V}'
+y=pd.read_pickle(f'{V}/payout_weighted_20270101/v4e_component_weighted/_results.pkl')
+print(list(y['RES'].keys())); k=list(y['RES'].keys())[0]; v=y['RES'][k]; print(type(v), (list(v.keys()) if isinstance(v,dict) else getattr(v,'shape',None)))
+if isinstance(v,dict):
+    for kk,vv in v.items(): print(' ',kk,type(vv),getattr(vv,'shape',None) or (len(vv) if hasattr(vv,'__len__') else vv))
+print(type(y['BASE']), list(y['BASE'].keys())[:10] if isinstance(y['BASE'],dict) else '')
+print(len(y['races']), y['races'][:2])
+x=pd.read_pickle(f'{V}/loop_redo_protocol_20270101/real_run_v4e_1/_race_out.pkl'); races=x['races']
+L=pd.read_csv('${N}/season_near_v3_race_level.csv'); dd=L[L.version=='v4e相当'].set_index('rid').date.astype(str)
+for c in ['C10','C14']:
+    h=x['race_out'][c]['conf']['hit']; p=x['race_out'][c]['conf']['pay']
+    m=np.array([(r in dd.index) and ('2024-01-01'<=dd.get(r,'')<='2026-12-21') for r in races])
+    print(c,'conf 2024-26',m.sum(),h[m].sum(),round(p[m].sum()/(m.sum()*6),2))
+`});
+const r=await shell({command:`cd ${N}; python3 mde_probe4.py 2>&1 | tail -30`});
+console.log(r.stdout.slice(0,6000));

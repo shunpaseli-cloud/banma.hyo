@@ -1,0 +1,2 @@
+const C=(globalThis as any).C;
+let i=0,k=0; while((i=C.indexOf("preregistered",i))>=0 && k<40){ const s=C.slice(i-100,i+200).replace(/\s+/g," "); if(/writeFile|json\.dump|sha256|保存時刻|saved_at/.test(s)) {console.log("--",s); k++;} i+=10; }

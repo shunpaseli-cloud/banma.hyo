@@ -1,0 +1,302 @@
+---
+pid: 569708
+cwd: "/tmp"
+command: "node /home/workdir/banma-hyo/validations/results_tap_detail_20261228/checks/live_click_check.mjs"
+title: "Run live headless Chrome check on deployed Results page"
+status: succeeded
+started_at: 2026-12-28T12:12:15.035Z
+running_for_ms: 30950    
+---
+[
+ {
+  "name": "12 tbody",
+  "ok": true,
+  "extra": 12
+ },
+ {
+  "name": "initially closed",
+  "ok": true,
+  "extra": {
+   "open": false,
+   "body": false,
+   "entries": null,
+   "moisture": null,
+   "editorial": false,
+   "marks": "",
+   "reasons": 0,
+   "dates": [],
+   "times": [],
+   "snapshotInfo": false,
+   "sourceLinks": 0
+  }
+ },
+ {
+  "name": "SnapshotInfo hidden on results",
+  "ok": true
+ },
+ {
+  "name": "main row click opens 1R",
+  "ok": true,
+  "extra": {
+   "open": true,
+   "body": true,
+   "entries": "9",
+   "moisture": "馬場水分: 計算時 3.1%・公式実測 3.1%・推定 2.4%",
+   "editorial": true,
+   "marks": "◎◯▲",
+   "reasons": 3,
+   "dates": [
+    "12月14日",
+    "11月30日",
+    "11月8日",
+    "10月24日"
+   ],
+   "times": [
+    "2分07秒7",
+    "2分11秒1"
+   ],
+   "snapshotInfo": false,
+   "sourceLinks": 0
+  }
+ },
+ {
+  "name": "1R entries 9",
+  "ok": true,
+  "extra": "9"
+ },
+ {
+  "name": "1R moisture",
+  "ok": true,
+  "extra": "馬場水分: 計算時 3.1%・公式実測 3.1%・推定 2.4%"
+ },
+ {
+  "name": "1R editorial",
+  "ok": true
+ },
+ {
+  "name": "1R box marks",
+  "ok": true,
+  "extra": "◎◯▲"
+ },
+ {
+  "name": "1R reasons 3",
+  "ok": true,
+  "extra": 3
+ },
+ {
+  "name": "1R dates month",
+  "ok": true,
+  "extra": [
+   "12月14日",
+   "11月30日",
+   "11月8日",
+   "10月24日"
+  ]
+ },
+ {
+  "name": "1R times",
+  "ok": true,
+  "extra": [
+   "2分07秒7",
+   "2分11秒1"
+  ]
+ },
+ {
+  "name": "1R no source links",
+  "ok": true
+ },
+ {
+  "name": "main row click closes 1R",
+  "ok": true,
+  "extra": {
+   "open": false,
+   "body": false,
+   "entries": null,
+   "moisture": null,
+   "editorial": false,
+   "marks": "",
+   "reasons": 0,
+   "dates": [],
+   "times": [],
+   "snapshotInfo": false,
+   "sourceLinks": 0
+  }
+ },
+ {
+  "name": "payout row click opens 5R",
+  "ok": true,
+  "extra": {
+   "open": true,
+   "body": true,
+   "entries": "10",
+   "moisture": "馬場水分: 計算時 3.1%・公式実測 3.1%・推定 2.4%",
+   "editorial": true,
+   "marks": "◎◯▲",
+   "reasons": 3,
+   "dates": [
+    "11月29日",
+    "11月16日",
+    "11月1日",
+    "9月28日"
+   ],
+   "times": [
+    "2分06秒6",
+    "1分42秒0"
+   ],
+   "snapshotInfo": false,
+   "sourceLinks": 0
+  }
+ },
+ {
+  "name": "summary click closes 5R",
+  "ok": true,
+  "extra": {
+   "open": false,
+   "body": false,
+   "entries": null,
+   "moisture": null,
+   "editorial": false,
+   "marks": "",
+   "reasons": 0,
+   "dates": [],
+   "times": [],
+   "snapshotInfo": false,
+   "sourceLinks": 0
+  }
+ },
+ {
+  "name": "summary click opens 5R",
+  "ok": true,
+  "extra": {
+   "open": true,
+   "body": true,
+   "entries": "10",
+   "moisture": "馬場水分: 計算時 3.1%・公式実測 3.1%・推定 2.4%",
+   "editorial": true,
+   "marks": "◎◯▲",
+   "reasons": 3,
+   "dates": [
+    "11月29日",
+    "11月16日",
+    "11月1日",
+    "9月28日"
+   ],
+   "times": [
+    "2分06秒6",
+    "1分42秒0"
+   ],
+   "snapshotInfo": false,
+   "sourceLinks": 0
+  }
+ },
+ {
+  "name": "detail body click keeps 5R open",
+  "ok": true,
+  "extra": {
+   "open": true,
+   "body": true,
+   "entries": "10",
+   "moisture": "馬場水分: 計算時 3.1%・公式実測 3.1%・推定 2.4%",
+   "editorial": true,
+   "marks": "◎◯▲",
+   "reasons": 3,
+   "dates": [
+    "11月29日",
+    "11月16日",
+    "11月1日",
+    "9月28日"
+   ],
+   "times": [
+    "2分06秒6",
+    "1分42秒0"
+   ],
+   "snapshotInfo": false,
+   "sourceLinks": 0
+  }
+ },
+ {
+  "name": "payout line click closes 5R",
+  "ok": true,
+  "extra": {
+   "open": false,
+   "body": false,
+   "entries": null,
+   "moisture": null,
+   "editorial": false,
+   "marks": "",
+   "reasons": 0,
+   "dates": [],
+   "times": [],
+   "snapshotInfo": false,
+   "sourceLinks": 0
+  }
+ },
+ {
+  "name": "R number click opens 9R",
+  "ok": true,
+  "extra": {
+   "open": true,
+   "body": true,
+   "entries": "10",
+   "moisture": "馬場水分: 計算時 3.1%・公式実測 3.1%・推定 2.4%",
+   "editorial": true,
+   "marks": "◎☆▲",
+   "reasons": 3,
+   "dates": [
+    "12月13日",
+    "11月21日",
+    "11月14日",
+    "10月25日"
+   ],
+   "times": [
+    "2分17秒6",
+    "1分57秒2"
+   ],
+   "snapshotInfo": false,
+   "sourceLinks": 0
+  }
+ },
+ {
+  "name": "list columns intact",
+  "ok": true,
+  "extra": "1R|917|591|不的中"
+ },
+ {
+  "name": "2026-11-14 opens without crash",
+  "ok": true,
+  "extra": {
+   "cnt": 12,
+   "entries": "10",
+   "moisture": "馬場水分: 計算時 2%・推定 2%"
+  }
+ },
+ {
+  "name": "2026-12-12 opens without crash",
+  "ok": true,
+  "extra": {
+   "cnt": 12,
+   "entries": "10",
+   "moisture": "馬場水分: 計算時 2.4%・推定 2.4%"
+  }
+ },
+ {
+  "name": "2026-12-21 opens without crash",
+  "ok": true,
+  "extra": {
+   "cnt": 12,
+   "entries": "9",
+   "moisture": "馬場水分: 計算時 2.3%・推定 2.1%（朝予測(v2)）"
+  }
+ },
+ {
+  "name": "SnapshotInfo still shown on races view",
+  "ok": true
+ }
+]
+ALL_OK
+
+---
+exit_code: 0
+elapsed_ms: 30950
+ended_at: 2026-12-28T12:12:45.985Z
+---

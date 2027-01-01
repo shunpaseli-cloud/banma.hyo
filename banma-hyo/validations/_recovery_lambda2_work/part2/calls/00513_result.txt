@@ -1,0 +1,69 @@
+2027-01-01T20:56:52+09:00
+<cursor_untrusted_data_redacted source="TS">
+63 /workspace/banma_band_winner_profiles/scripts/01_build.py
+"""Build horse-level table restricted to previous-day-racecard-available information (+ labelled reference columns).
+Band GROUPING = official measured moisture (post-race/race-day value) -> grouping only, never a feature."""
+import json, csv, sys
+from collections import defaultdict
+from pathlib import Path
+import numpy as np, pandas as pd
+OUT = Path(__file__).resolve().parents[1] / "outputs"
+HM = Path("/workspace/banma_exp_high_moisture/outputs")
+Z = np.load(HM / "dataset.npz"); names = list(Z["names"])
+df = pd.DataFrame(Z["X"], columns=names)
+for k in ("rid", "u", "date", "fin", "top3", "prank", "actual", "s2", "layer", "elo", "nst"): df[k] = Z[k]
+df = df.rename(columns={"u": "umaban_", "body_weight": "ref_body_weight_raceday"})
+df["umaban"] = df["umaban_"]
+races = pd.read_csv(HM / "races.csv")
+df = df.merge(races[["rid", "subtype", "hit", "pay", "s2_has", "lag", "order", "top3"]].rename(columns={"top3": "top3_str", "s2": "s2r", "actual": "ar"}), on="rid", how="left")
+df = df.rename(columns={"s2": "s2_prerace_est"})
+# NOTE: races.csv `actual` (banma_exp_high_moisture) is NOT official moisture (it equals LAG = previous official reading). Official race-day value = per_race.csv official_moisture_pct (NAR official final).
+_pr = pd.read_csv("/workspace/banma_band_types_2023_26/outputs/per_race.csv")[["rid", "official_moisture_pct"]]
+df = df.merge(_pr, on="rid", how="left"); assert df.official_moisture_pct.notna().all()
+df = df.rename(columns={"actual": "lag_prev_official_NOT_official"})
+df["band"] = np.where(df.official_moisture_pct < 1.8, "normal", np.where(df.official_moisture_pct < 3.0, "rain", "heavy"))
+# race-level class value (racecard: race name/class)
+uni = json.load(open("/workspace/banma_card_horse_score_experiment/races_unified.json"))
+cl = {r["rid"]: (r.get("ctype"), r.get("cval"), r.get("craw")) for r in uni}
+df["class_type"] = df.rid.map(lambda r: cl.get(r, (None,))[0]); df["class_val"] = df.rid.map(lambda r: cl.get(r, (None, np.nan))[1]); df["class_raw"] = df.rid.map(lambda r: cl.get(r, (None, None, None))[2])
+# --- racecard static fields + weight history from clean official results
+D = json.load(open("/workspace/banma_official_pdf_audit_2023_onward/clean_results_2023_onward.json"))
+meta = defaultdict(set); stat = {}; hist = defaultdict(list)
+for r in D["races"]:
+    m = r["metadata"]; meta["venue"].add(m.get("venue_name")); meta["dist"].add(m.get("distance_m")); meta["surface"].add(m.get("surface"))
+    rid = f'{r["date"].replace("-", "")}-R{int(r["race_no"]):02d}'
+    for h in r["horses"]:
+        rec = h["raw_official_horse_record"]; hid = h["derived_horse_identity"] or (rec["馬名"] + "|" + rec["生年月日"])
+        stat[(rid, int(h["horse_no"]))] = dict(horse_id=hid, name=h["name"], sire=rec["父馬名"], dam=rec["母馬名"], damsire=rec["母父馬名"], coat=rec["毛色"], trainer=h["trainer"], owner=rec["馬主氏名"], birth=rec["生年月日"], gate_card=h["gate"],
+                                              bw_change_raceday=h["body_weight_change_kg"])
+        if h.get("body_weight_kg") is not None: hist[hid].append((r["date"], int(r["race_no"]), float(h["body_weight_kg"]), rid))
+print("venue", dict(meta["venue"] and {k: sorted(map(str, v)) for k, v in meta.items()}))
+prev = {}
+for hid, L in hist.items():
+    L.sort()
+    for i, (d, n, w, rid) in enumerate(L):
+        ws = [x[2] for x in L[:i]]   # strictly earlier starts only
+        prev[(hid, rid)] = ws[::-1][:4]
+S = pd.DataFrame([dict(rid=k[0], umaban=k[1], **v) for k, v in stat.items()])
+df = df.merge(S, on=["rid", "umaban"], how="left")
+print("join coverage: horse_id", df.horse_id.notna().mean(), "sire", df.sire.notna().mean())
+P = [prev.get((h, r), []) for h, r in zip(df.horse_id, df.rid)]
+df["prev_body_weight"] = [p[0] if len(p) > 0 else np.nan for p in P]
+df["prev_body_weight_src"] = np.where(df.prev_body_weight.notna(), "history_chain", "none")
+# fallback: previous weight = race-day weight - printed change (a past fact; used only when no earlier start in 2023+ history)
+fb = df.ref_body_weight_raceday - df.bw_change_raceday
+m = df.prev_body_weight.isna() & fb.notna(); df.loc[m, "prev_body_weight"] = fb[m]; df.loc[m, "prev_body_weight_src"] = "fallback_raceday_minus_printed_change"
+df["bw_last_change"] = [p[0] - p[1] if len(p) > 1 else np.nan for p in P]                  # prev - prev2 (change in the previous race)
+df["bw_trend3"] = [p[0] - np.mean(p[1:4]) if len(p) > 1 else np.nan for p in P]           # prev - mean(prev2..prev4)
+df["ref_bw_change_raceday"] = df.bw_change_raceday
+df["age_birth"] = df.age
+print("prev_body_weight src", df.prev_body_weight_src.value_counts().to_dict(), "bw_last_change nan", df.bw_last_change.isna().mean())
+# day-level context: previous-day-issued rain forecast P0 (mm; point-in-time from 2024-01-20, earlier = historical-forecast, NOT point-in-time), previous meeting-day last-race moisture
+dc = pd.read_csv("/workspace/banma_exp_rain_regressor_2023/outputs/dataset.csv")[["date", "race_no", "P0", "P1", "prev_last", "pit"]]
+dc["rid"] = dc.date.str.replace("-", "") + "-R" + dc.race_no.astype(int).map("{:02d}".format)
+df = df.merge(dc[["rid", "P0", "P1", "prev_last", "pit"]].rename(columns={"P0": "fc_prevday_P0_mm", "P1": "fc_prevday_P1_mm", "prev_last": "prev_meeting_last_moisture", "pit": "fc_pit_flag"}), on="rid", how="left")
+df.to_csv(OUT / "horse_features.csv.gz", index=False)
+print(df.shape, df.band.value_counts().to_dict())
+[kept] r
+[cells[32]]
+</cursor_untrusted_data_redacted>

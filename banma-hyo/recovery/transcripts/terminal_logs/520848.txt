@@ -1,0 +1,31 @@
+---
+pid: 511557
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\nimport json,datetime\np=Path('/workspace/anauma/chaos_reforecast/reproduce.py');s=p.read_text()\ns=s.replace(\"ju=int('重賞' in m.get('競走種類名称',''))\", \"ju=int(m.get('競走種類名称','')=='重賞')\")\ns=s.replace(\"audit=dict(baseline_reconciliation=\", \"\"\"oldju={r['umanity_key'] for r in csv.DictReader((BASE/'juusho_match.csv').open(encoding='utf-8-sig')) if r.get('umanity_key')}\nnewju={r['race_id'] for r,m in zip(rows,primary) if m and r['ju']}\ngrade_audit=dict(official_graded=len(newju),official_semi_graded=sum(META[r['race_id']].get('競走種類名称')=='準重賞' for r,m in zip(rows,primary) if m),old_match_graded=len(oldju),old_overlap=len(newju&oldju),new_not_old=sorted(newju-oldju),old_not_new=sorted(oldju-newju),rule='exact official type重賞;準重賞 is NOT重賞')\naudit=dict(grade_audit=grade_audit,baseline_reconciliation=\"\"\")\ns=s.replace(\"'## 監査','- 取消/除外\", \"'## 監査','- 公式競走種別は完全一致で重賞102R、準重賞23Rを混同しない。旧juusho_match.csv101Rとの共通101R、旧表未収録2026-10-25R11を公式から補う。部分文字列重賞判定による準重賞混入を実装監査で修正した（予測/券条件の利益による再選択ではない）。','- 取消/除外\")\np.write_text(s)\nq=p.parent/'implementation_corrections.json';q.write_text(json.dumps({'created_jst':datetime.datetime.now().isoformat()+' JST','corrections':[{'issue':'optional tabulate missing for markdown only','fix':'dependency-free markdown rendering'},{'issue':'準重賞 contains substring重賞','fix':'exact official type==重賞;102 graded vs23 semi-graded; all metrics rerun; no ROI-driven rule change'},{'issue':'supplemental unknown payouts should not read0','fix':'return_yen=null and result_available=false for unknown cards; never in ROI'}]},ensure_ascii=False,indent=2))\nPY\nOPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 /workspace/anauma/chaos_reforecast/reproduce.py > /workspace/anauma/chaos_reforecast/run.log 2>&1 && python3 /workspace/anauma/chaos_reforecast/validate_results.py"
+title: "重賞・準重賞の定義混同を監査修正し全数値を再計算・再検証"
+status: succeeded
+started_at: 2026-11-09T00:05:35.574Z
+running_for_ms: 28112    
+---
+{
+  "checks_passed": true,
+  "forecast_records": 6763,
+  "main_status_counts": {
+    "insufficient_prior_training_2023H1": 816,
+    "temporal_raw_only_no_prior_oof_calibration": 972,
+    "temporal_calibrated": 4975
+  },
+  "json_input_hash_checks": 60,
+  "protected_model_hash_checks": 13,
+  "prior_research_hash_checks": 9,
+  "metric_rows": 438,
+  "roi_bootstrap_rows": 336000,
+  "calibration_bootstrap_rows": 42000,
+  "sequential_post_time_inversions": 0
+}
+
+---
+exit_code: 0
+elapsed_ms: 28112
+ended_at: 2026-11-09T00:06:03.686Z
+---

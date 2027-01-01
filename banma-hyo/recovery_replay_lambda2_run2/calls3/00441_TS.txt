@@ -1,0 +1,90 @@
+import { writeFile, shell } from "bot/box";
+const pre={
+ saved:"1月1日（日本時間）、評価・診断の前",
+ theme:"≥4歳平場の O層に半減期1年（前回 M2）をかけたときの年ごとの揺れの原因と、揺れを抑える方式",
+ scope:"≥4歳平場のみ変更。重賞は v4e の O_base のまま（本番は再建P4を使うため対象外）。≤3歳（Y）は v4e のまま（重み調整は打ち止め）",
+ reference:"M2flat = 半減期1年・季節重みあり（前回 M2 と同じ O スコア cache/O_half1.npz）を ≥4歳平場だけに適用。判定対象外の参照",
+ diagnostics:[
+  "D1 馬の入れ替わり: 出走馬のうち no_history、前走から730日超（log_days_since）、≥4歳平場での初出走の割合（年別）",
+  "D2 水分帯の構成（乾/雨/重）と帯別の M2flat−v4e 差（年別）",
+  "D3 クラス編成: ctype/cval の構成比、class_change≠0 の割合（年別）",
+  "D4 配当の偏り: 上位3レース除き回収率でも M2flat−v4e の差が揺れるか、差の払戻額の上位寄与（年別）",
+  "D5 季節: 冬（12〜2月）/それ以外での差（年別）",
+  "D6 学習データ量: 毎月の学習レース数（pure_O）と、半減期1年での有効学習量 Σw（年別平均）",
+  "D7 M2flat で変わった BOX の性質: 変化レース数、的中の増減、得た/失った的中の払戻、変化レースの頭数・水分帯"],
+ methods:{
+  P1:"半減期1年・季節重みなし",
+  P2:"半減期1年・季節違いの重み 0.25（v4e は 0.5）",
+  P3:"半減期1年・重みの下限 0.25（古い学習行の減衰を0.25で止める）",
+  P4:"半減期1年・有効学習量の下限: 季節×半減期の Σw が 600 レース未満の月は半減期2年、それでも不足なら半減期なし",
+  P5:"年初（1〜3月の学習）だけ半減期2年、4〜12月は1年",
+  P6:"O_base と M2 のスコアをレース内で z 化し 0.5:0.5 で平均"},
+ all_pre_race:"全方式とも学習はその月の1日より前の結果のみ、重みは日付と季節だけで決まり発走前に再現可能",
+ evaluation:"年ごとの前進型、2021年1月1日〜2026年12月21日。O は月ごとの再学習（既存の形）、特徴量は2021〜2022年=2019年起点、2023年以降=a22（学習も2022年1月2日から）。見送りなし",
+ selection_rule:"2021〜2023年の全体で的中数・回収率がともに v4e相当以上の方式（P1〜P6）のうち回収率最大。無ければ選ばない。2024〜2026年は選び直しに使わない",
+ honmei_rule:"選択条件を満たし、かつ 2024・2025・2026年のうち2年以上で全体の的中数・回収率がともに v4e相当以上かつ H_prev_all3 以上。回収率のみ基準以上なら『回収率改善のみ』",
+ metrics:"全体・層別（≥4歳平場を主）・年別・水分帯別の的中数・的中率・回収率（600円/R・三連単3頭BOX）・上位3レース除き回収率・0頭絡み",
+ baselines:["v4e相当","H_prev_all3（2023年1月2日以降）"],
+ stop_rule:"使用量90%で即停止し途中結果を残す", no_score_file:true};
+await writeFile({path:N+"/preregistered_o_half.json",contents:JSON.stringify(pre,null,1)});
+const run=`#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""o_half: ≥4歳平場 O層の半減期1年の派生（preregistered_o_half.json の P1〜P5）。s10_orun.py の orun の写しに、季節重みの強さ・重みの下限・有効学習量の下限・年初の半減期を足した。
+毎月の学習量（レース数、Σw）も記録する。出力: cache/o_half_<版>.npz, o_half_trainvol_<版>.csv（新規名）"""
+import os, sys, time, numpy as np, pandas as pd
+from scipy.optimize import minimize
+N=os.path.dirname(os.path.abspath(__file__)); OLD='${OLD}'; C=f'{N}/cache'
+which=sys.argv[1]; p=f'{C}/o_half_{which}.npz'
+if os.path.exists(p): print('exists',p); sys.exit(0)
+src=open(f'{OLD}/s10_orun.py',encoding='utf-8').read().split('_fx={}')[0].split('def orun')[0]
+G={'__file__':f'{OLD}/s10_orun.py','__name__':'ohO'}; exec(compile(src,'s10_defs','exec'),G)
+F=G['F']; RR=G['RR']; FO=G['FO']; pl_negll_w=G['pl_negll_w']; isW=G['isW']; FA=pd.read_pickle(f'{OLD}/B_feat_v5mb_a22.pkl')
+CFG={'P1':dict(half=1,sw=1.0),'P2':dict(half=1,sw=0.25),'P3':dict(half=1,sw=0.5,floor=0.25),'P4':dict(half=1,sw=0.5,essmin=600),'P5':dict(half=1,sw=0.5,early=2),
+     'M2chk':dict(half=1,sw=0.5)}
+cfg=CFG[which]; VOL=[]
+def orun(FX,st,plo,phi,half,sw,floor=None,essmin=None,early=None):
+    cols=FO
+    FX=FX.copy(); FX['date']=FX.rid.map(RR.date).astype(str); FX['sub']=FX.rid.map(RR['sub']); FX['layer']=FX.rid.map(RR.layer)
+    FX=FX[FX.date>=st]
+    races=[dict(rid=rid,date=g.date.iloc[0],sub=g['sub'].iloc[0],layer=g.layer.iloc[0],u=g.umaban.values.astype(int),Xf=np.nan_to_num(g[cols].values.astype(float)),fin=g.finish.values) for rid,g in FX.groupby('rid',sort=True)]
+    out={}
+    for mo in sorted({r['date'][:7] for r in races if plo<=r['date']<=phi}):
+        start=mo+'-01'; s=isW(start); t0=pd.Timestamp(start)
+        trr=[r for r in races if r['date']<start and r['sub']=='pure_O']
+        ev=[r for r in races if r['date'][:7]==mo and plo<=r['date']<=phi and r['layer'] in ('≥4歳平場','重賞')]
+        if not ev or len(trr)<30: continue
+        A=np.vstack([r['Xf'] for r in trr]); mu=A.mean(0); sd=A.std(0); sd[sd<1e-9]=1.0
+        X=[];M=[];Oo=[];W0=[];AGE=[]
+        for r in trr:
+            fin=r['fin']; o=[i for _,i in sorted((f,i) for i,f in enumerate(fin) if f==f)]
+            if len(o)<3 or len(fin)<3: continue
+            x=np.zeros((10,len(cols))); m=np.zeros(10,bool); k=min(len(fin),10); x[:k]=(r['Xf'][:k]-mu)/sd; m[:k]=True
+            o=[i for i in o if i<10]
+            if len(o)<3: continue
+            X.append(x);M.append(m);Oo.append(o[:3]);W0.append(1.0 if isW(r['date'])==s else sw); AGE.append((t0-pd.Timestamp(r['date'])).days/365.0)
+        W0=np.array(W0); AGE=np.array(AGE)
+        h=half
+        if early and mo[5:7] in ('01','02','03'): h=early
+        hw=lambda hh: (np.ones_like(AGE) if hh is None else 0.5**(AGE/hh))
+        w=hw(h)
+        if floor: w=np.maximum(w,floor)
+        used_h=h
+        if essmin and (W0*w).sum()<essmin:
+            used_h=2; w=hw(2)
+            if (W0*w).sum()<essmin: used_h=None; w=hw(None)
+        W=W0*w
+        VOL.append(dict(month=mo,seg=st,n_train=len(W),sum_w=round(float(W.sum()),1),sum_w_base=round(float(W0.sum()),1),half_used=used_h))
+        beta=minimize(pl_negll_w,np.zeros(len(cols)),args=(np.array(X),np.array(M),np.array(Oo),1.0,W),jac=True,method='L-BFGS-B',options=dict(maxiter=500)).x
+        for r in ev:
+            for uu,v in zip(r['u'],((r['Xf']-mu)/sd)@beta): out[(r['rid'],int(uu))]=float(v)
+    return np.array([out.get((r,int(u)),np.nan) for r,u in zip(F.rid,F.umaban)])
+t=time.time()
+a=orun(F,'2019-01-01','2021-01-01','2022-12-31',**cfg)
+b=orun(FA,'2022-01-02','2023-01-01','2026-12-31',**cfg)
+so=np.where(np.isfinite(a),a,b); np.savez(p,so=so)
+pd.DataFrame(VOL).to_csv(f'{N}/o_half_trainvol_{which}.csv',index=False)
+print(which,'done',round(time.time()-t,1),int(np.isfinite(so).sum()),flush=True)
+`;
+await writeFile({path:N+"/o_half_run_models.py",contents:run});
+const r=await shell({command:`cd ${N}; ls -la --time-style=+%H:%M:%S preregistered_o_half.json; sha256sum preregistered_o_half.json; for w in M2chk P1 P2 P3 P4 P5; do OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 o_half_run_models.py $w > o_half_log_$w.txt 2>&1 & done; wait; cat o_half_log_*.txt`,block_until_ms:780000});
+console.log(r.stdout.slice(-3000),r.stderr.slice(-500));

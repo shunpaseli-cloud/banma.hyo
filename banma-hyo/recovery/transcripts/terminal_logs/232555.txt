@@ -1,0 +1,19 @@
+---
+pid: 236104
+cwd: "/workspace/banma_stamina_data_survey_20261214/samples/nar_csv_2026_12"
+command: "cd /workspace; python3 - <<'EOF'\nimport json,re,glob,os\np='/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/repo/frontend/src/data/posthoc/posthoc_2026-12-19.json'\nj=json.load(open(p))\nprint(json.dumps(j['meta'],ensure_ascii=False)[:600])\nr=j['races']; k=list(r)[0] if isinstance(r,dict) else 0\ns=json.dumps(r[k],ensure_ascii=False)\nfor m in re.finditer('オッズ|人気',s):\n    print(s[max(0,m.start()-150):m.start()+150]); break\nEOF\n# search any file containing 2026年12月19日 and オッズ\npython3 - <<'EOF'\nimport glob,os,re\nfiles=[f for f in glob.glob('/workspace/**/*',recursive=True)+glob.glob('/home/workdir/**/*',recursive=True) if os.path.isfile(f) and f.endswith(('.html','.htm','.json','.txt','.csv')) and 'node_modules' not in f]\nfor tgt in ['12月19日','12月20日','12月21日','2026-12-19','2026-12-20','2026-12-21','20261219','20261220','20261221']:\n    pass\nhits=[]\nfor f in files:\n    try:\n        if os.path.getsize(f)>30_000_000: continue\n        s=open(f,encoding='utf-8',errors='replace').read()\n    except: continue\n    if ('オッズ' in s) and any(t in s for t in ['12月19日','12月20日','12月21日','2026-12-19','2026-12-20','2026-12-21','20261219','20261220','20261221']) and ('競走成績' in s or '通過順' in s or '単勝オッズ' in s):\n        hits.append(f)\nprint(len(hits))\nfor h in hits[:40]: print(h)\nEOF"
+title: "Search odds sources for Dec 19-21"
+status: succeeded
+started_at: 2026-12-27T12:41:56.273Z
+running_for_ms: 66546    
+---
+{"date": "2026-12-19", "kind": "posthoc", "label": "事後生成", "version": "posthoc-20261219-4aab1196948a", "generated_at_asia_tokyo": "2026-12-20T04:22:57+09:00", "inputs_as_of": "出走表=公式PDF(開催ID 0000001798)＋NAR DebaTable＋スポーツナビ（2026-12-20 04時台 JST 取得、出馬表項目のみ）。気象=12/19 は Open-Meteo previous-runs の前日発行予報（previous_day1）、前日・前々日は実況。水分=エンジン内のv1推定（公式実測・v2ログは使っていない）。前日帯 yhat=2.070（L=2.6 12/14 12R 公式, P0=0.1mm, 雨帯）。", "weather": {"source": "Open-Meteo previous-runs previous_day1 for 2026-12-19 + forecast API", "raw": {"latitude": 42.917397, "longitude": 143.1454, "generationtime_ms": 0.12278556823730469, "
+寄与: 馬番+0.097、前走からのソリ変更+0.053、wet_x_class_up+0.051。 自信度 0.25（低）。類似条件（pf帯=lt065・頭数帯=ge10・水分帯=wet・normal／照合=baseline）の過去実績はN=473・的中率8.457%・回収率187.63%。選定はオッズ・人気を使わず、学習着順スコアと past_form ゲートのみ。", "selection_meta": {"recommended": false, "confidence": 0.25, "confidence_label": "低", "confidence_source": "bas
+1
+/workspace/banma_stamina_data_survey_20261214/samples/netkeiba_shutuba_past.html
+
+---
+exit_code: 0
+elapsed_ms: 66546
+ended_at: 2026-12-27T12:43:02.819Z
+---

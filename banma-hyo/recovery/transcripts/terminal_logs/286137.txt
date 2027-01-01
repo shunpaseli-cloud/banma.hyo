@@ -1,0 +1,15 @@
+---
+pid: 517516
+cwd: "/workspace"
+command: "cat > /workspace/banma_official_pdf_audit_2023_onward/check_original_zips.py <<'PY'\nfrom pathlib import Path\nimport json,zipfile,csv,io,hashlib,collections,datetime\nO=Path(__file__).resolve().parent;out=[]\nfor s in json.loads((O/'logical_monthly_sources.json').read_text()):\n p=Path(s['path']);v=json.loads(p.read_text());zpath=p.parent/'cache'/f\"races_{s['year']}_{s['month']:02d}.download\";r={'year':s['year'],'month':s['month'],'json':str(p),'zip':str(zpath)}\n if zpath.exists():\n  r['zip_sha256']=hashlib.sha256(zpath.read_bytes()).hexdigest();r['hash_matches_recorded']=r['zip_sha256']==v.get('zip_sha256');checks={}\n  with zipfile.ZipFile(zpath) as z:\n   for name in z.namelist():\n    if not name.endswith('.csv'):continue\n    table=name.split('_')[-1][:-4];rows=[x for x in csv.DictReader(io.StringIO(z.read(name).decode('utf-8-sig'))) if x.get('競馬場')=='帯広ば'];checks[table]={'original_zip_rows':len(rows),'stored_extract_rows':len(v['tables'][table]),'exactly_equal':rows==v['tables'][table]}\n  r['table_checks']=checks;r['all_equal']=r['hash_matches_recorded'] and all(c['exactly_equal'] for c in checks.values())\n else:r['all_equal']=False;r['error']='No preserved original ZIP available'\n out.append(r)\n(O/'original_zip_integrity.json').write_text(json.dumps(out,ensure_ascii=False,indent=2));print('ZIPs',len(out),'verified',sum(r['all_equal'] for r in out),'mismatches',[r for r in out if not r['all_equal']])\nPY\npython3 /workspace/banma_official_pdf_audit_2023_onward/check_original_zips.py > /workspace/banma_official_pdf_audit_2023_onward/zip_integrity.log"
+title: "Recheck all 47 source extracts against the preserved original official ZIP bytes and all three CSV tables"
+status: succeeded
+started_at: 2026-11-09T00:16:42.297Z
+running_for_ms: 4123     
+---
+
+---
+exit_code: 0
+elapsed_ms: 4123
+ended_at: 2026-11-09T00:16:46.420Z
+---

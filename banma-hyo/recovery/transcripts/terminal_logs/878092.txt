@@ -1,0 +1,31 @@
+---
+pid: 455417
+cwd: "/workspace/banma_exp_moisture_bias/scripts"
+command: "cd /workspace/banma_exp_moisture_bias/scripts && python3 - <<'E'\ns=open('engine_mb.py').read()\ns=s.replace('x = mv[v]; self.src[\"S2_\" + v] = np.where(np.isfinite(x), x, S2)','x = mv[v] - mv[\"B1\"]; self.src[\"S2_\" + v] = np.where(np.isfinite(x), S2 + x, S2)   # S2 + (variant - control csv): unchanged rows stay bit-equal to S2')\ns=s.replace('self.src[\"S2_CTRL\"] = np.where(np.isfinite(mv[\"B1\"]), mv[\"B1\"], S2)','self.src[\"S2_CTRL\"] = S2')\nopen('engine_mb.py','w').write(s)\nE\ncat > 04_run.py <<'E'\nimport sys, json, time, warnings\nfrom pathlib import Path\nimport numpy as np\nsys.path.insert(0, str(Path(__file__).parent))\nimport engine_mb as A\nwarnings.filterwarnings(\"ignore\")\nRAW = A.OUT / \"raw_scores\"; RAW.mkdir(exist_ok=True)\nSIB = Path(\"/workspace/banma_rain_review_20261206/outputs\")\nCFG = dict(feats=[\"29\", \"ex\"], rain=1.8, tr_rain=\"OWNTR\", heavy=3.0, hmode=\"int\", sw=\"S2\", hgate=\"S2\")\nD = A.Data(); ymask = D.row_layer == \"Y\"\ncls = lambda src: (lambda m: np.where(m >= 3.0, 2, np.where(m >= 1.8, 1, 0)))(D.ms(src))\nc0 = cls(\"S2\"); sib = np.load(SIB / \"raw_scores\" / \"Y__R_cur_S2both.npz\")\nlog = {}\nnames = sys.argv[1:] or A.VARS\nfor name in names:\n    t = time.time(); src = \"S2_\" + name; c1 = cls(src)\n    flip = set(D.rid[ymask & (c0 != c1)].tolist()); m = ymask & np.isin(D.rid, list(flip))\n    raw0, used0 = sib[\"raw\"].copy(), sib[\"used\"].astype(object)\n    if m.any():\n        with np.errstate(all=\"ignore\"):\n            raw, used = A.run_pool(D, dict(CFG, sw=src, hgate=src), D.is_y, m)\n        raw0[m] = raw[m]; used0[m] = used[m]\n    np.savez_compressed(RAW / f\"Y__G_prod__{name}.npz\", raw=raw0, used=used0.astype(str))\n    log[name] = dict(flip_races=len(flip), rows=int(m.sum()), sec=round(time.time() - t, 1)); print(name, log[name], flush=True)\n    json.dump(log, open(A.OUT / f\"run_log_{'_'.join(names)}.json\", \"w\"), indent=1)\nE\nfor v in C1 C1c C2 C2c C3 C3L2; do (OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 nohup python3 04_run.py $v > ../outputs/run_$v.log 2>&1 &) ; done; sleep 45; tail -n 3 ../outputs/run_*.log"
+status: succeeded
+started_at: 2026-12-06T12:16:19.983Z
+running_for_ms: 45046    
+---
+==> ../outputs/run_C1.log <==
+C1 {'flip_races': 570, 'rows': 5392, 'sec': 4.9}
+
+==> ../outputs/run_C1c.log <==
+C1c {'flip_races': 14, 'rows': 126, 'sec': 1.2}
+
+==> ../outputs/run_C2.log <==
+C2 {'flip_races': 551, 'rows': 5206, 'sec': 4.3}
+
+==> ../outputs/run_C2c.log <==
+C2c {'flip_races': 22, 'rows': 199, 'sec': 1.0}
+
+==> ../outputs/run_C3.log <==
+C3 {'flip_races': 70, 'rows': 672, 'sec': 1.9}
+
+==> ../outputs/run_C3L2.log <==
+C3L2 {'flip_races': 47, 'rows': 450, 'sec': 1.5}
+
+---
+exit_code: 0
+elapsed_ms: 45046
+ended_at: 2026-12-06T12:17:05.029Z
+---

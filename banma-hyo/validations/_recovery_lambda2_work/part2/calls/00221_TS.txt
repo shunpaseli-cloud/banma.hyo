@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; mv horse_scores_2019_2026_v3.csv horse_scores_2019_2026_v4.csv && sed -i "160s/horse_scores_2019_2026_v3.csv/horse_scores_2019_2026_v4.csv/" stageD_evaluate_v4mb.py && sed -n 160p stageD_evaluate_v4mb.py; nohup env PYTHONDONTWRITEBYTECODE=1 python3 s4_select_freeze.py > log_s4_select.txt 2>&1 & sleep 1; echo ok`});
+console.log(r.stdout, r.stderr);

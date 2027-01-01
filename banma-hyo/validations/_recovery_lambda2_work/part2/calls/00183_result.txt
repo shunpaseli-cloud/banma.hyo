@@ -1,0 +1,272 @@
+2027-01-01T15:14:33+09:00
+<cursor_untrusted_data_redacted source="TS">
+gap_days=gap)
+    if any(not isinstance(f[k], (int, float)) or not math.isfinite(f[k]) for k in f): return None
+    return f
+
+def race_vector(f, race_no, features=FEATURES):
+    x = dict(f, race_k=float(race_no - 1), race_k_x_P0=float(race_no - 1) * f['P0'])
+    return [1.0] + [x[k] for k in features]
+
+def fit(rows, features=FEATURES, lam=1e-3):
+    """ridge (intercept unpenalised), identical to the review's evaluate.fit. rows: [(vector, y)]"""
+    import numpy as np
+    X = np.array([r[0] for r in rows]); y = np.array([r[1] for r in rows]); n = X.shape[1]
+    R = lam * np.eye(n); R[0, 0] = 0
+    return [float(v) for v in np.linalg.solve(X.T @ X + R, X.T @ y)]
+
+def predict_raw(coef, f, race_no, features=FEATURES):
+    return sum(c * x for c, x in zip(coef, race_vector(f, race_no, features)))
+
+def season_group(t):
+    m = int(t[5:7]); return 'winter_11_2' if m in WINTER else 'summer_7_8' if m in SUMMER else 'other'
+
+def season_correction(residuals, t, min_n=30, window_days=365):
+    """point-in-time seasonal bias: mean OUT-OF-SAMPLE stage-1 residual (pred-actual) of the same season group,
+    races dated in [t-365d, t). residuals: [(date, group, pred_minus_actual)]. <min_n races -> 0."""
+    g = season_group(t); lo = dshift(t, -window_days)
+    e = [r for d, gg, r in residuals if gg == g and lo <= d < t]
+    return (sum(e) / len(e)) if len(e) >= min_n else 0.0
+
+def season_correction_table(residuals, asof, min_n=30, window_days=365):
+    lo = dshift(asof, -window_days); out = {}
+    for g in ('winter_11_2', 'summer_7_8', 'other'):
+        e = [r for d, gg, r in residuals if gg == g and lo <= d < asof]
+        out[g] = {'value': (sum(e) / len(e)) if len(e) >= min_n else 0.0, 'n': len(e)}
+    return out
+
+def stage1_raw(cfg, f, race_no, t):
+    """stage-1 = regression - seasonal bias correction (frozen in config, see season_correction)."""
+    corr = cfg['season_correction']['values'].get(season_group(t), 0.0) if cfg['season_correction']['enabled'] else 0.0
+    return predict_raw(cfg['coefficients'], f, race_no, cfg['features']) - corr
+
+def stage2_values(stage1_raw, anchor_actual):
+    """stage1_raw: {race_no: raw stage-1 value}. returns {race_no>=2: (raw, rounded)}; shift = anchor - stage1_raw[1]"""
+    shift = anchor_actual - stage1_raw[1]
+    return shift, {k: (v + shift, round01(v + shift)) for k, v in stage1_raw.items() if k >= 2}
+
+def load_config(path=CONFIG_PATH):
+    c = json.loads(Path(path).read_text())
+    body = {k: v for k, v in c.items() if k != 'config_sha256'}
+    if c.get('config_sha256') != digest(body): raise ValueError('moisture_model_v2.json hash mismatch')
+    return c
+
+def v1_formula_raw(wx, t):
+    """Unrounded frozen v1 formula. None if today's, yesterday's or two-days-ago weather is missing."""
+    a, b, c = wx(t), wx(dshift(t, -1)), wx(dshift(t, -2))
+    if None in (a, b, c): return None
+    return 2.330 + .036*a['precipitation_sum'] + .038*b['precipitation_sum'] + .002*a['relative_humidity_2m_mean'] - .132*sum(x['et0_fao_evapotranspiration'] for x in (a, b, c))
+
+def v1_formula(wx, t):
+    v = v1_formula_raw(wx, t)
+    return None if v is None else round01(v)
+
+# ---------------------------------------------------------------- data access
+def training_table(races_csv, weather_json):
+    rows = [r for r in csv.DictReader(open(races_csv)) if r['moisture'] not in ('', None) and r['status'] != 'canceled']
+    byday = {}
+    for r in rows: byday.setdefault(r['date'], []).append((int(r['race_no']), float(r['moisture'])))
+    for d in byday: byday[d].sort()
+    W = json.loads(Path(weather_json).read_text())
+    return byday, W
+
+def build_training_rows(byday, wx, until_exclusive, features=FEATURES):
+    days = sorted(byday); out = []
+    for i, t in enumerate(days):
+        if t >= until_exclusive or i == 0: continue
+        prev = days[i - 1]; f = day_features(t, prev, byday[prev][-1][1], wx)
+        if f is None: continue
+        for no, y in byday[t]: out.append((race_vector(f, no, features), y))
+    return out
+
+def log_actuals(log):
+    by = {}
+    for r in log['races'].values():
+        if r.get('actual_moisture') is not None: by.setdefault(r['date'], []).append((r['race_no'], r['actual_moisture'], r.get('actual_source_url')))
+    for d in by: by[d].sort()
+    return by
+
+def previous_meeting(t, log, byday_hist):
+    """latest meeting date < t with an official last-race moisture. log (NAR official) first, then bundled history."""
+    cand = {}
+    for d, v in log_actuals(log).items():
+        if d < t: cand[d] = dict(date=d, race_no=v[-1][0], actual=v[-1][1], source='moisture_prediction_log.json actual (NAR RaceMarkTable)', source_url=v[-1][2])
+    for d, v in byday_hist.items():
+        if d < t and d not in cand: cand[d] = dict(date=d, race_no=v[-1][0], actual=v[-1][1], source='analysis/moisture_v2/training_races.csv', source_url=None)
+    return cand[max(cand)] if cand else None
+
+def fetch_json(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'banma-hyo-moisture-v2'}), timeout=25) as r:
+        raw = r.read(); headers = dict(r.headers)
+    return raw, headers
+
+def fetch_forecast(past_days):
+    url = OM.format(past=past_days); raw, headers = fetch_json(url)
+    return {'source_url': url, 'fetched_at': now_jst().isoformat(), 'http_headers': headers, 'response_sha256': hashlib.sha256(raw).hexdigest(),
+            'response': json.loads(raw), 'forecast_model': 'Open-Meteo best_match seamless', 'run_issued_at': None}
+
+def wx_from_evidence(ev):
+    d = ev['response']['daily']
+    if ev['response'].get('utc_offset_seconds') != 32400: raise ValueError('forecast must be Asia/Tokyo')
+    tab = {t: {k: d[k][i] for k in ('precipitation_sum', 'relative_humidity_2m_mean', 'et0_fao_evapotranspiration')} for i, t in enumerate(d['time'])}
+    def wx(day):
+        v = tab.get(day)
+        if v is None or any(not isinstance(x, (int, float)) for x in v.values()): return None
+        return v
+    return wx
+
+def parse_racelist(text):
+    s = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<script.*?</script>', '', text, flags=re.S))))
+    rows = {}
+    for m in re.finditer(r'(\d{1,2})R (\d\d:\d\d) (?:有 )?(.+?) 直200m (?:(\S+) ([\d.]+) )?(\d+) オッズ', s):
+        rows[int(m[1])] = dict(post_time=m[2], weather=m[4], moisture=float(m[5]) if m[5] else None)
+    return rows
+
+def fetch_racelist(day):
+    url = RACELIST.format(y=day[:4], m=day[5:7], d=day[8:])
+    raw, headers = fetch_json(url)
+    return {'source_url': url, 'retrieved_at': now_jst().isoformat(), 'http_date': headers.get('Date'),
+            'response_sha256': hashlib.sha256(raw).hexdigest(), 'races': parse_racelist(raw.decode('utf-8', 'ignore'))}
+
+# ---------------------------------------------------------------- log I/O (same locking/atomic policy as v1 moisture_log.py)
+def write_atomic(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name + '.')
+    try:
+        with os.fdopen(fd, 'w') as s:
+            json.dump(data, s, ensure_ascii=False, indent=2, allow_nan=False); s.write('\n'); s.flush(); os.fsync(s.fileno())
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp): os.unlink(tmp)
+
+V1_SKELETON = lambda race: {**race, 'predicted_moisture': None, 'prediction_saved_at': None, 'prediction_status': 'missing', 'attempts': [],
+                            'actual_moisture': None, 'actual_observed_at': None, 'actual_history': []}
+
+def schedule_rows(payload, day):
+    rows = payload if isinstance(payload, list) else payload['races']; out = []
+    for r in rows:
+        d = r.get('race_date') or r.get('date')
+        if d != day: continue
+        no = r['race_no']; t = r.get('post_time') or r.get('発走時刻')
+        if not isinstance(no, int) or not re.fullmatch(r'\d{2}:\d{2}', t or ''): raise ValueError('official race number/start time required')
+        out.append({'race_id': f"{d.replace('-', '')}-R{no:02d}", 'date': d, 'race_no': no,
+                    'scheduled_start_at': parse(f'{d}T{t}:00+09:00').isoformat(), 'schedule_source_url': r.get('source_url')})
+    if len({r['race_id'] for r in out}) != len(out): raise ValueError('duplicate race keys')
+    return sorted(out, key=lambda r: r['race_no'])
+
+def ensure_v2_header(log, cfg):
+    reg = log.setdefault('v2_models', {})
+    reg.setdefault(cfg['version'], {'config_sha256': cfg['config_sha256'], 'registered_at': now_jst().isoformat(),
+                                    'config_path': 'frontend/src/data/moisture_model_v2.json', 'description': cfg['description']})
+    log.setdefault('v2_schema', {'version': 1, 'note': 'Per-race key `v2` is append-only and independent of v1 fields (predicted_moisture etc.). '
+                    'stage1 is saved once before 1R; stage2 once after the 1R official anchor and strictly before each race start. '
+                    'effective = value the prediction logic should use (stage2 if saved before start, else stage1, else v1 fallback).'})
+
+de
+{
+ "version": "moisture-v2-m7-20261117",
+ "description": "Two-stage track moisture: stage1 = carry-over + weather + race drift - seasonal OOS bias; stage2 = shift 2R+ by 1R official error (M7).",
+ "unit": "percentage point",
+ "features": [
+  "prev_last",
+  "P0",
+  "Pb",
+  "Pprev",
+  "E0",
+  "Eb",
+  "RH0",
+  "long_gap",
+  "race_k",
+  "race_k_x_P0"
+ ],
+ "coefficients": [
+  0.8384415872519109,
+  0.5230216611223822,
+  0.020794609318352607,
+  0.019662618941328064,
+  0.00011458673769542691,
+  -0.10562722792523321,
+  -0.015454977202936825,
+  0.0029611858594549637,
+  -0.9900139935252292,
+  -0.015163709931661187,
+  0.0019714737170359793
+ ],
+ "coefficient_order": [
+  "intercept",
+  "prev_last",
+  "P0",
+  "Pb",
+  "Pprev",
+  "E0",
+  "Eb",
+  "RH0",
+  "long_gap",
+  "race_k",
+  "race_k_x_P0"
+ ],
+ "feature_definitions": {
+  "prev_last": "official moisture of the previous meeting day's last race",
+  "P0": "precipitation_sum on race day (forecast, mm)",
+  "Pb": "precipitation_sum summed over calendar days strictly between previous meeting day and race day",
+  "Pprev": "precipitation_sum on previous meeting day",
+  "E0": "et0_fao_evapotranspiration on race day",
+  "Eb": "et0 summed over days strictly between meetings",
+  "RH0": "relative_humidity_2m_mean on race day",
+  "long_gap": "1 if days since previous meeting > 7",
+  "race_k": "race_no - 1",
+  "race_k_x_P0": "(race_no - 1) * P0"
+ },
+ "ridge_lambda": 0.001,
+ "rounding": "clamp 0.5..8 then half-up to 0.1 (same as v1)",
+ "rain_switch_threshold": 1.8,
+ "season_correction": {
+  "enabled": true,
+  "groups": {
+   "winter_11_2": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "summer_7_8": [
+    7,
+    8
+   ],
+   "other": "remaining months"
+  },
+  "values": {
+   "winter_11_2": -0.165396,
+   "summer_7_8": 0.057341,
+   "other": 0.040812
+  },
+  "n_races": {
+   "winter_11_2": 604,
+   "summer_7_8": 319,
+   "other": 852
+  },
+  "method": "stage1 = regression - value[group]; value = mean out-of-sample residual (pred-actual) of expanding-window refits in the 365 days before cutoff; groups with <30 races -> 0"
+ },
+ "stage2": {
+  "anchor": "race 1 official moisture (NAR RaceList 馬場 column)",
+  "rule": "value_k = stage1_raw_k + (anchor - stage1_raw_1) for k>=2",
+  "deadline": "anchor must be retrieved strictly before race 2 scheduled start; otherwise stage1 stays effective (fallback)",
+  "per_race_deadline": "stage2 saved strictly before each race start"
+ },
+ "fallbacks": [
+  "no 1R anchor before 2R start -> stage1 (carry-over based)",
+  "no previous-meeting official moisture or missing weather between meetings -> v1 frozen formula (flag stage1_v1_fallback)"
+ ],
+ "training": {
+  "races_csv": "analysis/moisture_v2/training_races.csv",
+  "weather_json": "analysis/moisture_v2/training_weather_daily.json",
+  "cutoff_exclusive": "2026-11-17",
+  "first_day": "2023-01-03",
+  "last_day": "2026-11-16",
+  "days": 567,
+  "races": 6787,
+  "races_csv_sha256": "0ba3a6e0c819a213037086ed3faa7ea615473b8ef5e114a91bc5ae5b8235a812",
+  "weather_json_sha
+[kept] a, t, i, r
+[cells[2]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,8 @@
+import { shell, read } from "bot/box";
+const r=await shell({command:`cd ${W}; python3 -c "
+import json;r=json.load(open('strata_20261108_20261230.json'))
+for k in ['全体']: print(k, r[k])
+for c in ['band_off','band_w']:
+  for k,v in r[c].items(): print(c,k,v)
+"; cd /home/workdir/banma-hyo && sha256sum -c ${W}/protected_before.sha256 --quiet 2>&1 | tail -3; echo rc=$?; wc -l < ${W}/protected_before.sha256; ls /home/workdir/banma-hyo/learned_model*.json`});
+console.log(r.stdout);

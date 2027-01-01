@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+const V="/home/workdir/banma-hyo/validations";
+const r=await shell({command:`cd ${V}; sed -n 1,100p loop_redo_protocol_20270101/real_run_v4e_1/report.md | cut -c1-400`});
+console.log(r.stdout.slice(0,12000));

@@ -1,0 +1,11 @@
+2027-01-01T22:03:49+09:00
+<cursor_untrusted_data_redacted source="TS">
+_wf_prev_jkhist 8,12,61,89,115,117,138
+capture_walkforward_models.py 8,13,14,26,80
+replay_horse_scores.csv 14,16,140,273
+horse_rides_dataset.csv 14,16,273,284,353,357
+PY 25 
+true ontinue\n        ph = past.copy()\n        if not (ph & hl).any(): continue\n        mh = B.fit_ridge(XiT[ph], y[ph], w[ph], lam=1.0)\n        if mh is not None:\n            Xd = np.hstack([X[hc], X[hc][:, ci]])\n            raw[hc] = B.apply(mh, Xd); used[hc] = \"hi\"\n            mid = reg(mh, 'hi'); model_of_row[hc] = mid; design[hc] = Xd\nref = np.load('/workspace/banma_rain_review_20261206/outputs/raw_scores/Y__B_cur.npz')\nprint('raw equal:', np.array_equal(np.nan_to_num(raw, nan=-999), np.nan_to_num(ref['raw'], nan=-999)), 'used equal:', np.array_equal(used.astype(str), ref['used'].astype(str)))\nprint('models', len(models), pd.Series([m[3] for m in models]).value_counts().to_dict())\nprint('design widths', pd.Series(used[model_of_row >= 0]).value_counts().to_dict())\nidx = pd.read_csv('/workspace/banma_age_models/outputs/horse_index.csv')\nnp.savez_compressed(os.path.join(OUT, '_wf_models.npz'), raw=raw, model_of_row=model_of_row, design=design,\n    mu=np.array([np.pad(m[0], (0, 72 - len(m[0])), constant_values=np.nan) for m in models]),\n    sd=np.array([np.pad(m[1], (0, 72 - len(m[1])), constant_values=np.nan) for m in models]),\n    b=np.array([np.pad(m[2], (0, 73 - len(m[2])), constant_values=np.nan) for m in models]),\n    kind=np.array([m[3] for m in models]))\nidx.assign(used=used.astype(str), raw=raw, model_of_row=model_of_row).to_csv(os.path.join(OUT, '_wf_rows.csv'), index=False)\nprint('saved')\n[kept] f\n[cells[5]]\n</cursor_untrusted_data_redacted>"}]}}
+[kept] pats, j14
+[cells[7]]
+</cursor_untrusted_data_redacted>

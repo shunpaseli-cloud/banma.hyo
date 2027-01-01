@@ -1,0 +1,5 @@
+import { read, shell } from "bot/box";
+const a=await read({path:"/workspace/banma_seasonal_why_20261214/scripts/02_boxes.py"});
+console.log(a.content.slice(0,4000));
+const r=await shell({command:`grep -rn "BASE0\\|def \\|class_up\\|adjust\\|0.605\\|moist" /workspace/banma_band_winner_profiles/prevday_v2/kit/lib_sel*.py /workspace/banma_band_winner_profiles/prevday_v2/kit/*.py 2>/dev/null | head -40; tail -3 ${"/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2"}/log_s7o.txt`});
+console.log(r.stdout.slice(0,5000));

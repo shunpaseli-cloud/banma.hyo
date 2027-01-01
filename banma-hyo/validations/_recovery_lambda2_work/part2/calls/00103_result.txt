@@ -1,0 +1,46 @@
+2027-01-01T13:53:47+09:00
+<cursor_untrusted_data_redacted source="TS">
+banma_age_models/scripts/01_build_dataset.py:73:                form_last1 = last["nf"] if last and last["nf"] is not None else None
+banma_age_models/scripts/01_build_dataset.py:82:                class_up = class_down = None
+banma_age_models/scripts/01_build_dataset.py:85:                        class_up, class_down = 1.0, 0.0
+banma_age_models/scripts/01_build_dataset.py:87:                        class_up, class_down = 0.0, 1.0
+banma_age_models/scripts/01_build_dataset.py:89:                        class_up, class_down = 0.0, 0.0
+banma_age_models/scripts/01_build_dataset.py:92:                    form_last1=form_last1,
+banma_age_models/scripts/01_build_dataset.py:93:                    top3_streak=float(t3s),
+banma_age_models/scripts/01_build_dataset.py:94:                    class_up=class_up,
+banma_age_models/scripts/01_build_dataset.py:95:                    class_down=class_down,
+banma_age_models/scripts/01_build_dataset.py:184:        form_last1 = ex.get("form_last1")
+banma_age_models/scripts/01_build_dataset.py:185:        if form_last1 is not None:
+banma_age_models/scripts/01_build_dataset.py:186:            form_last1 = float(form_last1)
+banma_age_models/scripts/01_build_dataset.py:187:        form_slope = None
+banma_age_models/scripts/01_build_dataset.py:188:        if form_last1 is not None and not np.isnan(last5):
+banma_age_models/scripts/01_build_dataset.py:189:            form_slope = form_last1 - last5
+banma_age_models/scripts/01_build_dataset.py:190:        class_up = ex.get("class_up")
+banma_age_models/scripts/01_build_dataset.py:191:        class_down = ex.get("class_down")
+banma_age_models/scripts/01_build_dataset.py:194:        if class_up is None:
+banma_age_models/scripts/01_build_dataset.py:195:            wet_x = None
+banma_age_models/scripts/01_build_dataset.py:197:            wet_x = 1.0 if (wet and class_up == 1.0) else 0.0
+banma_age_models/scripts/01_build_dataset.py:208:            form_last1=form_last1,
+banma_age_models/scripts/01_build_dataset.py:209:            form_slope=form_slope,
+banma_age_models/scripts/01_build_dataset.py:210:            top3_streak=ex.get("top3_streak", 0.0),
+banma_age_models/scripts/01_build_dataset.py:211:            class_up=class_up,
+banma_age_models/scripts/01_build_dataset.py:212:            class_down=class_down,
+banma_age_models/scripts/01_build_dataset.py:213:            wet_x_class_up=wet_x,
+banma_age_models/scripts/01_build_dataset.py:221:    # sled_rel_band within race
+banma_age_models/scripts/01_build_dataset.py:242:                rows[i]["sled_rel_band"] = float(sled - means[b])
+banma_age_models/scripts/01_build_dataset.py:244:                rows[i]["sled_rel_band"] = None
+banma_age_models/scripts/01_build_dataset.py:256:    extra_names = ["form_last1", "form_slope", "top3_streak", "class_up", "class_down", "wet_x_class_up", "sled_rel_band"]
+===
+===
+7:CANDS = ["R1_diffmean", "R2_difftop3", "R3_z", "R4_pct", "R5_elo", "R6_tpr"]
+8:NCOL = {"R1_diffmean": 3, "R2_difftop3": 3, "R3_z": 3, "R4_pct": 3, "R5_elo": 2, "R6_tpr": 2}
+96:            d["R5_elo"] = [dm("elo") / 100, dt("elo") / 100]
+102:def colnames(c):
+/workspace/banma_src_nov21_results/frontend/analysis/graded5-age4/refresh_graded_history.py:79:                        script='frontend/analysis/graded5-age4/refresh_graded_history.py', counts={k: (len(v) if isinstance(v, list) else v) for k, v in log.items()})
+/workspace/banma_src_recent_form/frontend/analysis/graded5-age4/refresh_graded_history.py:79:                        script='frontend/analysis/graded5-age4/refresh_graded_history.py', counts={k: (len(v) if isinstance(v, list) else v) for k, v in log.items()})
+/workspace/banma_pred_20261204/verify/copy_2026-11-30/frontend/analysis/graded5-age4/refresh_graded_history.py:79:                        script='frontend/analysis/graded5-age4/refresh_graded_history.py', counts={k: (len(v) if isinstance(v, list) else v) for k, v in log.items()})
+/workspace/banma_pred_20261204/verify/copy_2026-11-28/frontend/analysis/graded5-age4/refresh_graded_history.py:79:                        script='frontend/analysis/graded5-age4/refresh_graded_history.py', counts={k: (len(v) if isinstance(v, list) else v) for k, v in log.items()})
+/workspace/banma_pred_20261204/verify/copy_2026-11-29/frontend/analysis/graded5-age4/refresh_graded_history.py:79:                        script='frontend/analysis/graded5-age4/refresh_graded_history.py', counts={k: (len(v) if isinstance(v, list) else v) for k, v in log.items()})
+[kept] r
+[cells[19]]
+</cursor_untrusted_data_redacted>

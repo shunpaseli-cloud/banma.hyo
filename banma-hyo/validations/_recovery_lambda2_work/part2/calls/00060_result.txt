@@ -1,0 +1,37 @@
+2027-01-01T11:35:59+09:00
+<cursor_untrusted_data_redacted source="TS">
+Traceback (most recent call last):
+  File "/home/workdir/banma-hyo/validations/pedigree_20270101_lambda2/coverage_pedcsv.py", line 20, in <module>
+    uncovered_last_run_median=str(T[~T.in_ped].last_run.median()) if (~T.in_ped).any() else None,
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/util/_decorators.py", line 336, in wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/series.py", line 8196, in median
+    return NDFrame.median(
+           ~~~~~~~~~~~~~~^
+        self, axis=axis, skipna=skipna, numeric_only=numeric_only, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/generic.py", line 11831, in median
+    return self._stat_function(
+           ~~~~~~~~~~~~~~~~~~~^
+        "median", nanops.nanmedian, axis, skipna, numeric_only, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/generic.py", line 11773, in _stat_function
+    return self._reduce(
+           ~~~~~~~~~~~~^
+        func, name=name, axis=axis, skipna=skipna, numeric_only=numeric_only
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/series.py", line 7480, in _reduce
+    result = delegate._reduce(name, skipna=skipna, **kwds)
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/arrays/string_.py", line 968, in _reduce
+    raise TypeError(f"Cannot perform reduction '{name}' with string dtype")
+TypeError: Cannot perform reduction 'median' with string dtype
+[kept] cov, r4
+[cells[3]]
+</cursor_untrusted_data_redacted>

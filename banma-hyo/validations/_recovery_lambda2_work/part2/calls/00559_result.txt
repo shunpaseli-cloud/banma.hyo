@@ -1,0 +1,54 @@
+2027-01-01T21:55:28+09:00
+<cursor_untrusted_data_redacted source="TS">
+{
+ "Nov1-7": {
+  "races": 16,
+  "horses": 153,
+  "dates": [
+   "2026-11-01",
+   "2026-11-02",
+   "2026-11-06",
+   "2026-11-07"
+  ],
+  "corr_base": 1.0,
+  "maxdiff_base": 0.0,
+  "corr_final": 0.9999999998874163,
+  "maxdiff_final": 5.507303133356345e-05,
+  "box_agree": 1.0,
+  "n_box_mismatch": 0,
+  "class_up_agree": 1.0
+ },
+ "Oct": {
+  "races": 47,
+  "horses": 452,
+  "dates": "2026-10-03..2026-10-31",
+  "corr_base": 0.9999999999999999,
+  "maxdiff_base": 0.0,
+  "corr_final": 0.9999999999325544,
+  "maxdiff_final": 5.507303133356345e-05,
+  "box_agree": 1.0,
+  "n_box_mismatch": 0,
+  "class_up_agree": 1.0
+ }
+}
+racecard layer fns ['GRADE_JSON', 'grade_keywords', 'is_graded']
+54:GRADE_JSON = pathlib.Path('/workspace/banma-hyo-recover-main/frontend/src/data/grade_races.json')  # GitHub main クローン（旧 ops/work/main_ro の写しと同じ内容、sha256 ee580de6...）
+59:    def __init__(self, code, msg):
+63:def now():
+67:def fetch(url):
+77:def text_of(h):
+82:def clean(x):
+86:def nk(s):
+90:def grade_keywords():
+97:def is_graded(name, kws):
+98:    """本番 gradedScoreAge4.js isGradedRace と同じ判定（grade フィールドは出馬表に無いので名前のみ）。"""
+103:def check_schedule(date, delay):
+120:def parse_deba(h, date, race_no):
+165:def main():
+190:        kws = grade_keywords()
+219:        graded = is_graded(r['race_name'], kws)
+220:        layer = 'O_graded' if graded else ('Y' if ages and min(ages) <= 3 else 'O_normal')
+246:            'layer_rule': '本番と同じ: レース名が BG1/2/3 を含むか grade_races.json の name_keywords を含めば O_graded、それ以外は出走馬の最小齢<=3 なら Y、残りは O_normal',
+[kept] r
+[cells[10]]
+</cursor_untrusted_data_redacted>

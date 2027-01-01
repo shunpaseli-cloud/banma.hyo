@@ -1,0 +1,6 @@
+const M=(globalThis as any).M;
+const keys=["moisture_backfill","recency_weighted","data_dig_lambda2"];
+for (const m of M){ const s=JSON.stringify(m.content); const hit=keys.filter(k=>s.includes(k)); if(!hit.length) continue;
+ const types=(m.content||[]).map((c:any)=>c.type+(c.name?":"+c.name:"")).join(",");
+ console.log(m.position, m.role, hit.join("|"), types, s.length);
+}

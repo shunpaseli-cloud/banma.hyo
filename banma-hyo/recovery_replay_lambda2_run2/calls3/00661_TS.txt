@@ -1,0 +1,8 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma-hyo/data_dig_lambda2; python3 -c "
+import importlib.util,sys
+src=open('build_w1_recovery.py').read().split('cache={}')[0].replace(\\"rm=pd.read_csv\\",\\"rm=None#\\").replace(\\"rm=rm[\\",\\"#\\")
+exec(src)
+o=parse(RAW+'/10min_20230102.html'); print(len(o), o[0], o[-1])
+"`});
+console.log(r.stdout, r.stderr.slice(-800));

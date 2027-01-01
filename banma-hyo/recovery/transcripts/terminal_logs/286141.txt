@@ -1,0 +1,16 @@
+---
+pid: 520911
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\nimport re\nO=Path('/workspace/banma_official_pdf_audit_2023_onward');t=(O/'cache/20230421_obihiro_mupdf.txt').read_text();print('independent header examples',[x for x in t.splitlines() if re.search(r'第.*競走',x)][:14])\np=O/'parse_pdfs.py';s=p.read_text().replace(\"(\\\\d+)[ \\\\t　]*競\", \"(\\\\d(?:[ \\\\t　]*\\\\d)?)[ \\\\t　]*競\").replace(\"rn=int(h.group(1))\", \"rn=int(re.sub(r'\\\\s+','',h.group(1)))\");p.write_text(s)\nPY\nPYTHONPATH=/workspace/banma_official_pdf_audit_2023_onward/vendor python3 /workspace/banma_official_pdf_audit_2023_onward/independent_pdf_check.py > /workspace/banma_official_pdf_audit_2023_onward/independent_check.log 2> /workspace/banma_official_pdf_audit_2023_onward/independent_check_errors.log"
+title: "Fix independent extractor spacing of two-digit race numbers and rerun all cross-engine checks from cached text, without new downloads"
+status: succeeded
+started_at: 2026-11-09T00:23:43.201Z
+running_for_ms: 6279     
+---
+independent header examples [' 第1 競走惺花３歳莉衣花１歳年記念惺花３歳莉衣花１歳年記念', ' 第2 競走おしきっずより愛を込めて杯おしきっずより愛を込めて杯', ' 第3 競走久美子ありがとう久美子ありがとう', ' 第4 競走うさぴょんもうひとがんばりうさぴょんもうひとがんばり', ' 第5 競走ふじもん通期ＭＶＳ記念ふじもん通期ＭＶＳ記念', ' 第6 競走', ' 第7 競走', ' 第8 競走美桜里１歳お誕生日記念美桜里１歳お誕生日記念', ' 第9 競走たーさんと愉快な馬仲間記念たーさんと愉快な馬仲間記念', ' 第1010 競走アイドルになりたい彩田咲希アイドルになりたい彩田咲希', ' 第1111 競走スプリングカップスプリングカップ', ' 第1212 競走']
+
+---
+exit_code: 0
+elapsed_ms: 6279
+ended_at: 2026-11-09T00:23:49.480Z
+---

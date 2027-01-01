@@ -1,0 +1,13 @@
+2027-01-01T09:20:42+09:00
+<cursor_untrusted_data_redacted source="TS">
+_T0=pd.read_pickle(f'{SRC}/_time_features.pkl'); _TH=pd.read_pickle(f'{OUT}/_time_features_hist2019.pkl')
+pd.DataFrame(diag).to_csv(f'{OUT}/grid_all_fullperiod_posthoc{SFX}.csv',index=False,encoding='utf-8-sig')
+pickle.dump(cache,open(f'{OUT}/_eval_cache_grid{SFX}.pkl','wb'))
+pd.DataFrame(fwlog).to_csv(f'{OUT}/forward_selection_log{SFX}.csv',index=False,encoding='utf-8-sig')
+json.dump(postlog,open(f'{OUT}/posthoc_selection{SFX}.json','w'),ensure_ascii=False,indent=1)
+R=pd.DataFrame(rows); R.to_csv(f'{OUT}/results_all_slices{SFX}.csv',index=False,encoding='utf-8-sig')
+    pd.concat(L).to_csv(f'{OUT}/race_level_{mode}.csv',index=False,encoding='utf-8-sig')
+pickle.dump(cache,open(f'{OUT}/_eval_cache_all{SFX}.pkl','wb'))
+[kept] src, lines, r4
+[cells[3]]
+</cursor_untrusted_data_redacted>

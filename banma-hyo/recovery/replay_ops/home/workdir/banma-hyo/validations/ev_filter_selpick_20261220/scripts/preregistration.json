@@ -1,0 +1,70 @@
+{
+ "written_at_jst": "Fri Jan 01 2027 23:00:05 GMT+0900 (Japan Standard Time)",
+ "status": "written before any EV-filter candidate was computed or evaluated",
+ "bases": {
+  "A": "SEL_PICK (Y=PROD with S2>=3.0 switch, O_normal=O_H50, graded=PROD)",
+  "B": "SEL_PICK S2 off (Y without S2), fully point-in-time"
+ },
+ "old_A0_methods": {
+  "237R_142.8pct": "C_cell100: cell = layer x field band(<=8/9/10); bet iff cell has <100 earlier-meeting-day races OR cumulative past ROI of the base box in the cell >= 1.00. Applied to A0 boxes.",
+  "742R_131.2pct": "ROI_SEL_plus_C: boxes replaced by B_ev_top4_field (keep ranking; choose the 3 ranks within top4 whose walk-forward mean trifecta payout over earlier days in cell layer x field band is max; <150 past -> top3), then C_cell100 recomputed on those boxes' own past returns.",
+  "note": "The 12/1 methods are walk-forward historical cell ROI / cell rank-combo EV tables, not a P(hit) x E[pay] model. EV = P(hit) x E[pay] is implemented here as the model-based analogue requested."
+ },
+ "features_prerace_only": [
+  "layer one-hot (Y/O_normal/O_graded)",
+  "n_horses",
+  "LAG = previous meeting day's last official moisture (publication timing to be confirmed)",
+  "yhat = predicted previous-day moisture",
+  "race_no",
+  "month",
+  "PL pbox of the base box",
+  "PL gap14",
+  "gap34",
+  "entropy",
+  "top3mass",
+  "score gap rank1-rank2, rank1-rank3",
+  "PL prob of rank4, rank5",
+  "base-box rank composition (max rank, sum ranks; model ranks)",
+  "base box sled weight / body weight / age mean and spread over the 3 box horses",
+  "graded flag"
+ ],
+ "models": {
+  "P": "P(hit of base box): logistic regression (standardised, C=1) and HistGradientBoostingClassifier(max_depth=3, lr=0.05, iter=200), monthly walk-forward: for month M trained only on races dated before the 1st of M; if <300 training races use the PL pbox (graded: training hit rate)",
+  "Epay": "E[trifecta payout | base box hits]: Ridge(alpha=10) and HGB regressor on log payout of past races where the base box hit, same monthly walk-forward; fallback (<30 past hits) = median past hit payout",
+  "EV": "EV = P_hit * E[pay|hit]  (expected yen returned per 100-yen... per 600-yen box bet, monotone in EV/600)",
+  "variants": [
+   "logit",
+   "hgb",
+   "mix = mean of the two P's x mean of the two E's"
+  ]
+ },
+ "scores_filtered": [
+  "EV",
+  "P (hit prob)",
+  "Epay (expected payout given hit)"
+ ],
+ "filters": {
+  "quantile_global": "bet if score >= selection-period (2023-24) quantile at keep-rates 0.9,0.8,0.7,0.6,0.5,0.4,0.3,0.25,0.2,0.15,0.1",
+  "quantile_layer": "same keep-rates, threshold = per-layer selection-period quantile",
+  "scope": [
+   "all layers",
+   "filter only Y (<=3歳), others always bet",
+   "filter only non-graded"
+  ],
+  "absolute_EV": "EV >= 600*t for t in 0.6,0.8,1.0,1.2,1.5 (global thresholds)"
+ },
+ "direct_transplants": [
+  "DIRECT_C_cell100 (237R analogue)",
+  "DIRECT_ROISEL_plus_C = B_ev_top4_field boxes on the base ranking + C_cell100 on their own past returns (742R analogue; this one also changes boxes)"
+ ],
+ "selection": {
+  "period": "2023-01-02..2024-12-31 only",
+  "roi_ge20": "among EV/P/Epay model filters with selection purchase rate >= 20% and selection hits >= 30: max selection ROI per bet; ties -> more hits -> name",
+  "roi_ge7": "same with selection purchase rate >= 7% and selection hits >= 10",
+  "composite": "among all EV/P/Epay model filters with selection purchase rate >= 7%: max hits + 0.5*ROI%",
+  "direct": "DIRECT_C_cell100 and DIRECT_ROISEL_plus_C reported as-is regardless of selection",
+  "note": "BASE_all is not a candidate; direct transplants are not eligible for the model-filter winners"
+ },
+ "evaluation": "confirm 2025-01-01..2026-11-07 (3,175R), recent 2026-11-08..12-14 (192R), 2026-11-21..12-14 (144R); layers Y/O_normal/O_graded; meeting-day block bootstrap 1000, seed 20261206, diff vs BASE_all",
+ "leak_check": "permute outcomes (hit, pay, payout sets, finishes) of races dated >= 2025-01-01 within layer; retrain and re-evaluate; all scores/EV/bet decisions/selection on dates < 2025-01-01 must be identical"
+}

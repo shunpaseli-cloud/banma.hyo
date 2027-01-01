@@ -1,0 +1,42 @@
+2027-01-01T16:15:12+09:00
+<cursor_untrusted_data_redacted source="TS">
+"Plan: Super\nWeekly usage limit: 21.5% used. This limit is shared with the other apps on their plan, so it is
+ls: cannot access '/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/protected_before_v4d.sha256': No such file or directory
+START_SAME
+SAME_AS_V4C
+total 58680
+drwxr-xr-x  3 box box     4096 Dec 27 22:03 .
+drwxr-xr-x 75 box box     4096 Jan  1 16:05 ..
+drwxr-xr-x  2 box box     4096 Dec 27 22:03 __pycache__
+-rw-r--r--  1 box box     1022 Dec 27 22:01 _baseline_metrics.json
+-rw-r--r--  1 box box     2197 Dec 27 21:47 _check_match.py
+-rw-r--r--  1 box box 16880651 Dec 27 21:47 _features29_archive.pkl
+-rw-r--r--  1 box box 16854320 Dec 27 21:48 _features29_full.pkl
+-rw-r--r--  1 box box 16880651 Dec 27 21:47 _features29_prod.pkl
+-rw-r--r--  1 box box  4039887 Dec 27 21:55 _wf_models.npz
+-rw-r--r--  1 box box  4684203 Dec 27 21:55 _wf_rows.csv
+-rw-r--r--  1 box box     3870 Dec 27 21:53 baseline_check.py
+-rw-r--r--  1 box box    12100 Dec 27 21:46 build_features29.py
+-rw-r--r--  1 box box     4314 Dec 27 21:54 capture_walkforward_models.py
+-rw-r--r--  1 box box      414 Dec 27 21:58 coverage_by_layer_method.csv
+-rw-r--r--  1 box box    10938 Dec 27 22:02 feature29_ranking.csv
+-rw-r--r--  1 box box    42014 Dec 27 21:58 methodA_ablation_detail.csv
+-rw-r--r--  1 box box   555556 Dec 27 22:01 methodB_permutation_by_seed.csv
+-rw-r--r--  1 box box    36599 Dec 27 22:01 methodB_permutation_summary.csv
+-rw-r--r--  1 box box     6566 Dec 27 22:02 rank_feature29.py
+-rw-r--r--  1 box box    14223 Dec 27 22:03 report.md
+-rw-r--r--  1 box box    10875 Dec 27 22:02 run_feature29_importance.py
+raw (78909,) float64
+model_of_row (78909,) int64
+design (78909, 72) float64
+mu (930, 72) float64
+sd (930, 72) float64
+b (930, 73) float64
+kind (930,) <U2
+i,rid,date,u,layer,subtype,used,raw,model_of_row
+0,20220102-R01,2022-01-02,1,O_2022,pure_O,,,-1
+1,20220102-R01,2022-01-02,2,O_2022,pure_O,,,-1
+78910 /home/workdir/banma-hyo/validations/feature29_importance_20261227/_wf_rows.csv
+[kept] O, V, u, r
+[cells[0]]
+</cursor_untrusted_data_redacted>

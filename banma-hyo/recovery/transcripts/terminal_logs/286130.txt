@@ -1,0 +1,19 @@
+---
+pid: 513209
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('/workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py');s=p.read_text();s=s.replace(\"moist=re.search(r'水分\\\\s*([\\\\d.]+)\\\\s*%',nf(cond));weather=re.search(r'[（(]\\\\s*([^()（）]+?)\\\\s*水分',cond)\",\"moist=re.search(r'水分([\\\\d.]+)%',cc);weather=re.search(r'\\\\(([^()]+?)水分',cc)\")\ns=s.replace(\"next((l for l in header if '賞金' in l),'')\",\"next((l for l in header if '賞金' in compact(l)),'')\")\ns=s.replace(\"re.search(r'発走時間\\\\s*(\\\\d\\\\s*\\\\d|\\\\d)\\\\s*[:：]\\\\s*(\\\\d\\\\s*\\\\d)',nf(prize_line))\", \"re.search(r'発走時間(\\\\d{1,2}):(\\\\d{2})',compact(prize_line))\")\ns=s.replace(\"grade=re.search(r'BG[123]',compact(title+' '+cond))\", \"title=title or class_raw or '';grade=re.search(r'BG[123]',compact(title+' '+cond))\")\np.write_text(s)\nPY\npython3 /workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py && python3 /workspace/banma_official_pdf_audit_2023_onward/compare_pilot.py"
+title: "Normalize spaced water and start-time labels and class-only titles, then revalidate all currently cached PDFs"
+status: succeeded
+started_at: 2026-11-09T00:08:02.149Z
+running_for_ms: 8728     
+---
+{'days': 528, 'races': 6336, 'horse_rows': 59603, 'races_with_issues': 17}
+{'races': 6336, 'title_same_main_title_condition_suffix': 5431, 'title_exact_or_format': 900, 'title_meaning_mismatch': 5}
+diffs 239 fields {'title': 5, 'status': 163, 'payout_win': 9, 'payout_place': 9, 'payout_frame_quinella': 8, 'payout_quinella': 9, 'payout_exacta': 9, 'payout_wide': 9, 'payout_trio': 9, 'payout_trifecta': 9}
+[{'k': '2023-04-23:03:05', 'field': 'title', 'csv': 'ＶＤＢ宮崎冬聖くん生誕記念Ｂ４－１０', 'pdf': 'ＶＤＢ宮﨑冬聖くん生誕記念'}, {'k': '2023-07-02:03:09', 'field': 'title', 'csv': '高橋真由美\u3000還暦記念Ｂ３－５', 'pdf': '髙橋真由美還暦記念'}, {'k': '2023-09-18:03:08', 'field': 'title', 'csv': '東北産馬限定復活祈念２歳Ａ－１', 'pdf': '東北産馬限定競走復活祈念'}, {'k': '2023-10-01:03:02', 'field': 'title', 'csv': '帯広ＹＥ５周年記念杯２歳Ｄ－３', 'pdf': '帯広ＹＥＧ３５周年記念杯'}, {'k': '2024-06-17:03:01', 'field': 'title', 'csv': '松原＆宮崎\u3000さらば北海道！Ｃ２－６', 'pdf': '松原＆宮﨑さらば北海道！'}, {'k': '2025-09-01:03:09', 'field': 'status', 'n': 1, 'csv': 'race_canceled', 'pdf': None}, {'k': '2025-09-01:03:09', 'field': 'status', 'n': 2, 'csv': 'race_canceled', 'pdf': None}, {'k': '2025-09-01:03:09', 'field': 'status', 'n': 3, 'csv': 'race_canceled', 'pdf': None}, {'k': '2025-09-01:03:09', 'field': 'status', 'n': 4, 'csv': 'race_canceled', 'pdf': None}, {'k': '2025-09-01:03:09', 'field': 'status', 'n': 5, 'csv': 'race_canceled', 'pdf': None}, {'k': '2025-09-01:03:09', 'field': 'status', 'n': 6, 'csv': 'race_canceled', 'pdf': None}, {'k': '2025-09-01:03:09', 'field': 'status', 'n': 7, 'csv': 'race_canceled', 'pdf': None}, {'k': '2025-09-01:03:09', 'field': 'status', 'n': 8, 'csv': 'race_canceled', 'pdf': None}, {'k': '2025-09-01:03:09', 'field': 'status', 'n': 9, 'csv': 'race_canceled', 'pdf': None}, {'k': '2025-09-01:03:09', 'field': 'status', 'n': 10, 'csv': 'race_canceled', 'pdf': None}, {'k': '2025-09-01:03:09', 'field': 'payout_win', 'csv': [], 'pdf': [((10,), 0)]}, {'k': '2025-09-01:03:09', 'field': 'payout_place', 'csv': [], 'pdf': [((10,), 0)]}, {'k': '2025-09-01:03:09', 'field': 'payout_frame_quinella', 'csv': [], 'pdf': [((10,), 0)]}, {'k': '2025-09-01:03:09', 'field': 'payout_quinella', 'csv': [], 'pdf': [((10,), 0)]}, {'k': '2025-09-01:03:09', 'field': 'payout_exacta', 'csv': [], 'pdf': [((10,), 0)]}]
+
+---
+exit_code: 0
+elapsed_ms: 8728
+ended_at: 2026-11-09T00:08:10.877Z
+---

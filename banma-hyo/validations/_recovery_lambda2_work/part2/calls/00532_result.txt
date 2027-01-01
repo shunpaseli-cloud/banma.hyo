@@ -1,0 +1,12 @@
+2027-01-01T21:02:29+09:00
+<cursor_untrusted_data_redacted source="TS">
+Traceback (most recent call last):
+  File "/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2/s4_jan.py", line 9, in <module>
+    src = open(f"{OUT}/s1_extend.py").read(); exec(src.split("# ---- features")[0].split("t0 = time.time()")[1].replace("print(", "(lambda *a, **k: None)("))  # N, parse_class, U, new, ALL
+                                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 26, in <module>
+  File "<string>", line 7, in parse_class
+NameError: name 're' is not defined. Did you mean: 'r'? Or did you forget to import 're'?
+[kept] r
+[cells[50]]
+</cursor_untrusted_data_redacted>

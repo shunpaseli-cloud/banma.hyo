@@ -1,0 +1,21 @@
+import { shell, writeFile } from "bot/box";
+await writeFile({path:W+"/t2_delta.py",contents:`import sys, pickle, numpy as np, pandas as pd
+sys.path.insert(0,'/workspace/banma_band_winner_profiles/prevday_v2/kit'); import lib_frame as LF
+K=LF.Frame(); R=pd.DataFrame(K.races)
+bx=pickle.load(open('/workspace/banma_seasonal_why_20261214/outputs/o_boxes.pkl','rb'))
+d=bx['PROD']['score']-bx['PROD']['base']
+ON=np.isin(K.ri,np.where((R.layer=='O_normal').values)[0])
+zc=K.zcol('class_up')
+for mk in ['s2','s1','lag','own']:
+    m=R[mk].values.astype(float)[K.ri]
+    w=np.where(m>=2.5,0.5,np.where(m>=1.8,0.25,0.0))
+    pred=-0.605*w*zc
+    ok=np.abs(pred[ON]-d[ON])<1e-6
+    print(mk,'一致',round(ok.mean(),4), 'max',float(np.abs(pred[ON]-d[ON]).max()))
+# ratio analysis
+nz=ON&(np.abs(zc)>1e-9)
+r=d[nz]/(-zc[nz]); print(pd.Series(np.round(r,4)).value_counts().head(8))
+print('d in 2026-11 range', R.date.max())
+`});
+const r=await shell({command:`cd ${W}; python3 t2_delta.py 2>&1 | tail -20`});
+console.log(r.stdout);

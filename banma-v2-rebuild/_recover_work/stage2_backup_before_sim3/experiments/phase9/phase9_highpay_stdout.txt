@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/workspace/banma-v2-rebuild/_recover_work/stage2/experiments/phase9/phase9_highpay.py", line 3, in <module>
+    R = pd.read_pickle("phase9_race_table.pkl"); H = pd.read_pickle("phase9_oos_horses.pkl")
+  File "/usr/local/lib/python3.13/dist-packages/pandas/io/pickle.py", line 220, in read_pickle
+    with get_handle(
+         ~~~~~~~~~~^
+        filepath_or_buffer,
+        ^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        storage_options=storage_options,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as handles:
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/io/common.py", line 939, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: 'phase9_race_table.pkl'

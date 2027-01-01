@@ -1,0 +1,189 @@
+2027-01-01T16:17:42+09:00
+<cursor_untrusted_data_redacted source="TS">
+== learned_model_y_signals_p9.json
+5194e13b06009d75
+version y-signals-p9-v1
+kind y_signals_p9_T2_int_s2_trown
+candidate explore_loop_20261201 target2 T2_int_s2_trown (post-hoc confirm 225/3175, 17/342 on own-official>=3%)
+status PRODUCTION from 2026-12-04 (user instruction t399u). Same frozen coefficients as the shadow +9 variant.
+method Y-only exp-weighted ridge lambda=0.92 ridge=1, 29+7 features (same as production y_only_29_signals). rain_final trained on rows whose OWN official moisture>=1.8; heavy_int = ridge on [x, x*(own>=3)] o
+lambda 0.92
+ridge 1.0
+moisture_threshold 1.8
+heavy_threshold 3.0
+features list 36 ['est_moist', 'sled_weight', 'body_weight']
+heavy_int_features list 72 ['est_moist', 'sled_weight', 'body_weight']
+last_result_date 2026-11-07
+trained_at_asia_tokyo 2026-12-01T15:29:02+09:00
+pre_race_gate production moisture model_selection_pct as saved in production's pre-race snapshot row (official>v2 saved>v1); never the race's own post-race official reading
+popularity_odds unused
+learned_model_json not read, not written
+final {
+  finish {
+   keys ['mu', 'sd', 'b']
+rain_final {
+  finish {
+   keys ['mu', 'sd', 'b']
+heavy_int {
+  finish {
+   keys ['mu', 'sd', 'b']
+check_vs_production {
+  prod_file_sha256 c153233fa0a04901db7a43a9bf3c5124502c961c30734524c817be2407cef3b9
+  max_abs_diff_final_b 0.0
+  max_abs_diff_rain_final_b_if_lag_labelled 0.0
+  production_reproduced True
+effective_from_race_date 2026-12-04
+source_shadow_model_sha256 2f849800a78d6110777bfba218338ea4349e160b083f06ebb4e222823d447b10
+validation post-hoc walk-forward 2025-26 (to 2026-11-07, 3,175R): +9 220 vs production 218 hits (only <=3yo boxes differ, 188R); 2023-24 6 vs 6 on differing races. Within noise; adopted by user instruction, not 
+== learned_model.json
+e657cd397eccf5ca
+version 1
+method exp-weighted ridge OLS lambda=0.92, ridge=1, standardized
+lambda 0.92
+features list 29 ['est_moist', 'sled_weight', 'body_weight']
+trained_at 2026-11-06T09:52:09.178Z
+train_days 88
+train_rows 9847
+last_result_date 2026-11-01
+final {
+  finish {
+   keys ['mu', 'sd', 'b']
+  time {
+   keys ['mu', 'sd', 'b']
+snapshots {
+  2026-05-04 {
+   keys ['finish', 'time']
+  2026-05-09 {
+   keys ['finish', 'time']
+  2026-05-10 {
+   keys ['finish', 'time']
+  2026-05-11 {
+   keys ['finish', 'time']
+  2026-05-16 {
+   keys ['finish', 'time']
+  2026-05-17 {
+   keys ['finish', 'time']
+  2026-05-18 {
+   keys ['finish', 'time']
+  2026-05-23 {
+   keys ['finish', 'time']
+  2026-05-24 {
+   keys ['finish', 'time']
+  2026-05-25 {
+   keys ['finish', 'time']
+  2026-05-30 {
+   keys ['finish', 'time']
+  2026-05-31 {
+   keys ['finish', 'time']
+  2026-06-01 {
+   keys ['finish', 'time']
+  2026-06-06 {
+   keys ['finish', 'time']
+  2026-06-07 {
+   keys ['finish', 'time']
+  2026-06-08 {
+   keys ['finish', 'time']
+  2026-06-13 {
+   keys ['finish', 'time']
+  2026-06-14 {
+   keys ['finish', 'time']
+  2026-06-15 {
+   keys ['finish', 'time']
+  2026-06-20 {
+   keys ['finish', 'time']
+  2026-06-21 {
+   keys ['finish', 'time']
+  2026-06-22 {
+   keys ['finish', 'time']
+  2026-06-27 {
+   keys ['finish', 'time']
+  2026-06-28 {
+   keys ['finish', 'time']
+  2026-06-29 {
+   keys ['finish', 'time']
+backtest {
+  eval_races 929
+  winner_top1_rate 0.2325
+  time_mae_sec 14.41
+comment_style {
+  version newspaper-short-v1
+  format one-paragraph-per-selected-horse
+  target 二、三行程度の短い寸評。馬名に続く一段落で、見出し・本文・締めには分けない。
+  max_characters 60
+  evidence_policy 保存された選定役割と正寄与項目だけを定性的に使う。脚質、好調、適性、実着順から新しい根拠を作らない。数値は文章に出さない。
+  roles {
+   keys ['axis', 'partner', 'cover', 'fixed_axis']
+  skipped {
+   keys ['axis', 'partner', 'cover']
+  fallback {
+   keys ['axis', 'partner', 'cover']
+  fallback_skipped {
+   keys ['axis', 'partner', 'cover']
+  feature_phrases {
+   keys ['horse_prev_fin_mean', 'last5_fin_mean', 'body_weight', 'body_x_sled', 'moist_x_sled', 'moist_x_body']
+card_score_age4 {
+  version card-score-age4-v1
+  status production
+  purpose 3頭BOX候補選定のみ（4歳以上だけのレース）。点数・購入/見送り・自信度には使わない。
+  applies_to {
+   keys ['race_type', 'effective_from_race_date', 'not_applied']
+  model_type linear utility u=z.beta, Plackett-Luce top-3 likelihood, L2 lambda=1.0, L-BFGS-B (scipy, maxiter 500)
+  features list 17 ['w_rel', 'w_delta_prev', 'w_minus_best_top3']
+  feature_definitions {
+   keys ['w_rel', 'w_delta_prev', 'w_minus_best_top3', 'female', 'age_months', 'form_last1', 'form_avg3', 'win_rate5', 'top3_rate5', 'log_starts', 'log_days_since', 'no_history']
+  feature_notes {
+   keys ['best_top3_missing', 'age_months', 'class', 'scratch_hist', 'history']
+  normalization {
+   keys ['method', 'mu', 'sd']
+  beta {
+   keys ['w_rel', 'w_delta_prev', 'w_minus_best_top3', 'best_top3_missing', 'female', 'age_months', 'form_last1', 'form_avg3', 'win_rate5', 'top3_rate5', 'log_starts', 'log_days_since']
+  box_rule {
+   keys ['name', 'p', 'definition', 'tickets', 'memrobo', 'tie_break']
+  not_used_for list 3 ['点数（常に6点）', '購入/見送りゲート（29特徴の軸past_formゲートのまま）', '自信度（29特徴の軸による条件別テーブルのまま）']
+  training {
+   keys ['window_from', 'window_to', 'race_type', 'n_races', 'history_from', 'fitted_at_JST', 'rule']
+  validation {
+   keys ['source', 'pure_O_races', 'box_hit', 'box_hit_ci95', 'vs_C_walkforward_diff_pt', 'vs_C_ci95_pt', 'bootstrap', 'note']
+  reproducibility {
+   keys ['monthly_2026_11_refit_max_abs_beta_diff']
+  provenance {
+   keys ['experiment_dir', 'pipeline_py_sha256', 'races_unified_sha256', 'clean_results_sha256', 'manifest_sha256', 'script']
+  history_file {
+   keys ['path', 'history_through', 'sha256']
+graded5_age4 {
+  version graded5-age4-v1
+  status production
+  purpose 重賞かつ4歳以上のみのレースで、出走表スコアと併用して3頭BOX/表示軸を選ぶ。点数・購入見送り・自信度には使わない。
+  applies_to {
+   keys ['race_type', 'grade_definition', 'age_rule', 'effective_from_race_date', 'not_applied']
+  model_type logistic regression for P(top3), L2 C=1.0, StandardScaler on train only
+  features list 7 ['last5_mean_norm_finish', 'last5_win_rate', 'career_win_rate_before']
+  feature_definitions {
+   keys ['last5_mean_norm_finish', 'last5_win_rate', 'career_win_rate_before', 'last_start_finish', 'days_since_last', 'prior_graded_count', 'n_prior_starts']
+  imputation {
+   keys ['no_finished_prior', 'note']
+  normalization {
+   keys ['method', 'mu', 'sd']
+  coefficients {
+   keys ['intercept', 'beta']
+  combination_with_card_score_age4 {
+   keys ['rule_id', 'registered_before_eval', 'definition', 'fallback']
+  box_rule {
+   keys ['name', 'tickets', 'memrobo', 'tie_break']
+  not_used_for list 3 ['purchase_skip_gate', 'confidence_table', '29feature_scores']
+  training {
+   keys ['window_from', 'window_to', 'n_starts', 'n_positive_top3', 'in_sample_auc_top3', 'walkforward_auc_top3_reference', 'walkforward_auc_null_reference', 'reference_experiment', 'fitted_at_JST', 'rule']
+  history_file {
+   keys ['path', 'history_through', 'sha256', 'bytes']
+  provenance {
+   keys ['source_clean_results', 'script']
+  requires_card_score_age4_version card-score-age4-v1
+== learned_model_rain.json
+470165d1cbf0e1b4
+version 1
+kind rain
+moisture_threshold 1.8
+method rain-only exp-weighted
+[kept] r
+[cells[17]]
+</cursor_untrusted_data_redacted>

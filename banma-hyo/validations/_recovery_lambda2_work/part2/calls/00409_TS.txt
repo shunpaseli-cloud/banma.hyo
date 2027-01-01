@@ -1,0 +1,7 @@
+import { read, writeFile, shell } from "bot/box";
+const N="/home/workdir/banma-hyo/validations/recency_weighted_20270101";
+let s=(await read({path:N+"/evaluate_v2.py",limit:200})).content;
+s=s.replace("hs=np.minimum(F.horse_win_streak.fillna(0).values,3.0)  # v4e（s5_build_c5d.py）と同じく3で頭打ち","hs=np.minimum(F.horse_win_streak.fillna(0).values,3.0)");
+await writeFile({path:N+"/evaluate_v2.py",contents:s});
+const r=await shell({command:`cd ${N}; grep -n "hs=np.minimum" evaluate_v2.py; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 evaluate_v2.py 2>&1 | grep -v Warn | tail -14`,block_until_ms:780000});
+console.log(r.stdout.slice(-5000), r.stderr.slice(-300));

@@ -1,0 +1,72 @@
+---
+pid: 239922
+cwd: "/workspace/banma_moisture_review/inputs"
+command: "cd /workspace/banma_moisture_review && python3 - <<'E'\ns=open('work/evaluate.py').read()\ns=s.replace(\"def fround(v):\",\"\"\"_hh=json.load(open(B+'inputs/om_histfc_hourly.json'))['hourly']; HH={t:i for i,t in enumerate(_hh['time'])}\n_ph=json.load(open(B+'inputs/om_prevruns_d1.json'))['hourly']; PH={t:i for i,t in enumerate(_ph['time'])}\ndef hval(var,ts,t,mode):\n    if mode in('fc','log') and ts[:10]==t:\n        i=PH.get(ts); v=_ph[var+'_previous_day1'][i] if i is not None else None\n        if v is not None: return v\n        return None\n    return _hh[var][HH[ts]]\ndef hsum(var,start,end,t,mode):\n    from datetime import datetime\n    a=datetime.fromisoformat(start).replace(minute=0); b=datetime.fromisoformat(end).replace(minute=0); s=0.0\n    while a<b:\n        v=hval(var,a.strftime('%Y-%m-%dT%H:00'),t,mode)\n        if v is None: return None\n        s+=v; a+=timedelta(hours=1)\n    return s\ndef fround(v):\"\"\")\ns=s.replace(\"\"\"                sn=math.sin(2*math.pi*doy/365.25),cs=math.cos(2*math.pi*doy/365.25),month=m,long_gap=1.0 if gap>7 else 0.0)\"\"\",\n\"\"\"                sn=math.sin(2*math.pi*doy/365.25),cs=math.cos(2*math.pi*doy/365.25),month=m,long_gap=1.0 if gap>7 else 0.0,\n                **hourly_feats(t,prev,mode))\ndef hourly_feats(t,prev,mode):\n    p0=byday[prev][-1]['post_time'] or '20:30'; f0=byday[t][0]['post_time'] or '14:30'; fl=byday[t][-1]['post_time'] or '20:30'\n    s=f'{prev}T{p0}'; m=f'{t}T{f0}'; e=f'{t}T{fl}'\n    rp=hsum('precipitation',s,m,t,mode); rr=hsum('precipitation',m,e,t,mode); ep=hsum('et0_fao_evapotranspiration',s,m,t,mode)\n    if rp is None or rr is None or ep is None: return dict(Rpre=float('nan'),Rrace=float('nan'),Epre=float('nan'))\n    return dict(Rpre=rp,Rrace=rr,Epre=ep,prev_trend=byday[prev][-1]['y']-byday[prev][0]['y'])\"\"\")\ns=s.replace(\" 'M2b_prev_plus_rain':['prev_last','P0','Pb'],\",\" 'M2b_prev_plus_rain':['prev_last','P0','Pb'],\\n 'M6_ar_hourly':['prev_last','Rpre','Rrace','Epre','long_gap','prev_trend','sn','cs'],\")\ns=s.replace(\"    if drift: x+= [r['race_no']-1,(r['race_no']-1)*f['P0']]\",\"    if drift: x+= [r['race_no']-1,(r['race_no']-1)*f.get('Rrace',f['P0'])] if 'Rpre' in spec else [r['race_no']-1,(r['race_no']-1)*f['P0']]\")\n# skip test day if nan\ns=s.replace(\"        ft=feats(t,mode)\\n        if ft is None: continue\",\"        ft=feats(t,mode)\\n        if ft is None or ft['Rpre']!=ft['Rpre']: continue\")\ns=s.replace(\"    cache={(t,):feats(t,'obs') for t in days}\",\"    global CACHE\\n    if 'CACHE' not in globals(): CACHE={(t,):feats(t,'obs') for t in days}\\n    cache=CACHE\")\ns=s.replace(\"        tr=[d for d in days if d<t and cache[(d,)] is not None]\",\"        tr=[d for d in days if d<t and cache[(d,)] is not None and cache[(d,)]['Rpre']==cache[(d,)]['Rpre']]\")\ns=s.replace(\"preds['M3b_ar_weather_temp+drift'][k]\",\"preds['M6_ar_hourly+drift'][k]\")\nopen('work/evaluate.py','w').write(s)\nE\ngrep -n \"Rpre\" work/evaluate.py | head; time python3 work/evaluate.py"
+status: succeeded
+started_at: 2026-11-18T12:30:52.010Z
+running_for_ms: 38877    
+---
+60:    if rp is None or rr is None or ep is None: return dict(Rpre=float('nan'),Rrace=float('nan'),Epre=float('nan'))
+61:    return dict(Rpre=rp,Rrace=rr,Epre=ep,prev_trend=byday[prev][-1]['y']-byday[prev][0]['y'])
+67: 'M6_ar_hourly':['prev_last','Rpre','Rrace','Epre','long_gap','prev_trend','sn','cs'],
+71:    if drift: x+= [r['race_no']-1,(r['race_no']-1)*f.get('Rrace',f['P0'])] if 'Rpre' in spec else [r['race_no']-1,(r['race_no']-1)*f['P0']]
+84:        if ft is None or ft['Rpre']!=ft['Rpre']: continue
+85:        tr=[d for d in days if d<t and cache[(d,)] is not None and cache[(d,)]['Rpre']==cache[(d,)]['Rpre']]
+== fc train: all dates < test date (expanding, from 2023-01-02); test 2024-01-20..2026-11-16
+M5_nowcast_sameday             n=4903 d=410 MAE 0.053 Med 0.011 RMSE 0.147 bias -0.000 mis 0.024 | dMAE -0.377 [-0.408,-0.348]
+M3_ar_weather+drift            n=4903 d=410 MAE 0.325 Med 0.255 RMSE 0.441 bias +0.020 mis 0.186 | dMAE -0.104 [-0.140,-0.069]
+M3_ar_weather                  n=4903 d=410 MAE 0.328 Med 0.258 RMSE 0.444 bias +0.020 mis 0.182 | dMAE -0.101 [-0.131,-0.069]
+M3b_ar_weather_temp+drift      n=4903 d=410 MAE 0.333 Med 0.259 RMSE 0.458 bias +0.019 mis 0.190 | dMAE -0.097 [-0.132,-0.061]
+M3b_ar_weather_temp            n=4903 d=410 MAE 0.335 Med 0.262 RMSE 0.461 bias +0.019 mis 0.189 | dMAE -0.094 [-0.127,-0.060]
+M6_ar_hourly+drift             n=4903 d=410 MAE 0.337 Med 0.253 RMSE 0.465 bias +0.007 mis 0.193 | dMAE -0.092 [-0.128,-0.054]
+M6_ar_hourly                   n=4903 d=410 MAE 0.340 Med 0.259 RMSE 0.469 bias +0.007 mis 0.196 | dMAE -0.089 [-0.124,-0.053]
+M2b_prev_plus_rain+drift       n=4903 d=410 MAE 0.350 Med 0.253 RMSE 0.489 bias +0.020 mis 0.209 | dMAE -0.079 [-0.119,-0.040]
+M2b_prev_plus_rain             n=4903 d=410 MAE 0.354 Med 0.256 RMSE 0.491 bias +0.020 mis 0.217 | dMAE -0.075 [-0.118,-0.036]
+M1_recal+drift                 n=4903 d=410 MAE 0.410 Med 0.347 RMSE 0.508 bias +0.043 mis 0.289 | dMAE -0.019 [-0.040,+0.001]
+M4_bias30                      n=4903 d=410 MAE 0.411 Med 0.345 RMSE 0.521 bias -0.023 mis 0.271 | dMAE -0.018 [-0.042,+0.005]
+M1_recal                       n=4903 d=410 MAE 0.417 Med 0.352 RMSE 0.517 bias +0.046 mis 0.302 | dMAE -0.012 [-0.032,+0.007]
+M2_persistence_prevlast        n=4903 d=410 MAE 0.421 Med 0.200 RMSE 0.648 bias -0.038 mis 0.265 | dMAE -0.008 [-0.064,+0.045]
+M0_current_formula             n=4903 d=410 MAE 0.429 Med 0.400 RMSE 0.545 bias +0.069 mis 0.296 | dMAE 
+B_climatology_month            n=4903 d=410 MAE 0.526 Med 0.468 RMSE 0.652 bias +0.046 mis 0.402 | dMAE +0.097 [+0.056,+0.137]
+== obs train: all dates < test date (expanding, from 2023-01-02); test 2024-01-20..2026-11-16
+M5_nowcast_sameday             n=4903 d=410 MAE 0.053 Med 0.011 RMSE 0.150 bias +0.001 mis 0.025 | dMAE -0.386 [-0.420,-0.353]
+M3_ar_weather+drift            n=4903 d=410 MAE 0.335 Med 0.255 RMSE 0.464 bias +0.045 mis 0.197 | dMAE -0.104 [-0.139,-0.069]
+M3_ar_weather                  n=4903 d=410 MAE 0.339 Med 0.265 RMSE 0.467 bias +0.045 mis 0.204 | dMAE -0.100 [-0.132,-0.067]
+M3b_ar_weather_temp+drift      n=4903 d=410 MAE 0.339 Med 0.260 RMSE 0.478 bias +0.047 mis 0.195 | dMAE -0.100 [-0.135,-0.064]
+M3b_ar_weather_temp            n=4903 d=410 MAE 0.343 Med 0.262 RMSE 0.482 bias +0.047 mis 0.207 | dMAE -0.096 [-0.128,-0.061]
+M6_ar_hourly+drift             n=4903 d=410 MAE 0.345 Med 0.254 RMSE 0.474 bias +0.032 mis 0.199 | dMAE -0.094 [-0.129,-0.055]
+M6_ar_hourly                   n=4903 d=410 MAE 0.348 Med 0.260 RMSE 0.479 bias +0.032 mis 0.209 | dMAE -0.091 [-0.126,-0.052]
+M2b_prev_plus_rain+drift       n=4903 d=410 MAE 0.364 Med 0.255 RMSE 0.514 bias +0.054 mis 0.213 | dMAE -0.075 [-0.115,-0.037]
+M2b_prev_plus_rain             n=4903 d=410 MAE 0.367 Med 0.258 RMSE 0.517 bias +0.054 mis 0.220 | dMAE -0.072 [-0.113,-0.033]
+M4_bias30                      n=4903 d=410 MAE 0.413 Med 0.338 RMSE 0.535 bias +0.001 mis 0.274 | dMAE -0.026 [-0.051,-0.003]
+M1_recal+drift                 n=4903 d=410 MAE 0.417 Med 0.348 RMSE 0.524 bias +0.068 mis 0.294 | dMAE -0.022 [-0.044,-0.002]
+M2_persistence_prevlast        n=4903 d=410 MAE 0.421 Med 0.200 RMSE 0.648 bias -0.038 mis 0.265 | dMAE -0.018 [-0.075,+0.039]
+M1_recal                       n=4903 d=410 MAE 0.422 Med 0.354 RMSE 0.523 bias +0.061 mis 0.300 | dMAE -0.017 [-0.037,+0.003]
+M0_current_formula             n=4903 d=410 MAE 0.439 Med 0.400 RMSE 0.565 bias +0.094 mis 0.298 | dMAE 
+B_climatology_month            n=4903 d=410 MAE 0.526 Med 0.468 RMSE 0.652 bias +0.046 mis 0.402 | dMAE +0.087 [+0.045,+0.130]
+== logged53 train: all dates < each test date (2023-01-02..前日); test 2026-11-07..16 (53R)
+M5_nowcast_sameday             n=53 d=5 MAE 0.066 Med 0.009 RMSE 0.189 bias -0.008 mis 0.019 | dMAE -0.444 [-0.735,-0.136]
+M6_ar_hourly+drift             n=53 d=5 MAE 0.427 Med 0.253 RMSE 0.601 bias -0.102 mis 0.038 | dMAE -0.082 [-0.538,+0.430]
+M2b_prev_plus_rain+drift       n=53 d=5 MAE 0.431 Med 0.206 RMSE 0.626 bias -0.161 mis 0.038 | dMAE -0.078 [-0.536,+0.469]
+M6_ar_hourly                   n=53 d=5 MAE 0.432 Med 0.239 RMSE 0.603 bias -0.099 mis 0.000 | dMAE -0.078 [-0.528,+0.433]
+M2b_prev_plus_rain             n=53 d=5 MAE 0.435 Med 0.195 RMSE 0.627 bias -0.157 mis 0.000 | dMAE -0.074 [-0.537,+0.441]
+M3_ar_weather+drift            n=53 d=5 MAE 0.463 Med 0.421 RMSE 0.597 bias -0.079 mis 0.245 | dMAE -0.046 [-0.401,+0.369]
+M3_ar_weather                  n=53 d=5 MAE 0.463 Med 0.375 RMSE 0.598 bias -0.075 mis 0.226 | dMAE -0.046 [-0.414,+0.363]
+M1_recal+drift                 n=53 d=5 MAE 0.496 Med 0.635 RMSE 0.573 bias +0.121 mis 0.509 | dMAE -0.014 [-0.194,+0.167]
+M1_recal                       n=53 d=5 MAE 0.497 Med 0.607 RMSE 0.577 bias +0.138 mis 0.453 | dMAE -0.012 [-0.186,+0.172]
+M3b_ar_weather_temp            n=53 d=5 MAE 0.498 Med 0.368 RMSE 0.628 bias -0.139 mis 0.226 | dMAE -0.012 [-0.419,+0.452]
+M4_bias30                      n=53 d=5 MAE 0.501 Med 0.554 RMSE 0.561 bias +0.151 mis 0.453 | dMAE -0.008 [-0.159,+0.147]
+M3b_ar_weather_temp+drift      n=53 d=5 MAE 0.502 Med 0.379 RMSE 0.628 bias -0.143 mis 0.208 | dMAE -0.008 [-0.416,+0.455]
+M0_current_formula             n=53 d=5 MAE 0.509 Med 0.400 RMSE 0.614 bias +0.321 mis 0.453 | dMAE 
+B_climatology_month            n=53 d=5 MAE 0.577 Med 0.690 RMSE 0.682 bias +0.099 mis 0.453 | dMAE +0.067 [-0.216,+0.384]
+M2_persistence_prevlast        n=53 d=5 MAE 0.587 Med 0.400 RMSE 0.746 bias -0.168 mis 0.453 | dMAE +0.077 [-0.391,+0.643]
+
+real	0m38.840s
+user	0m39.534s
+sys	0m0.068s
+
+---
+exit_code: 0
+elapsed_ms: 38877
+ended_at: 2026-11-18T12:31:30.887Z
+---

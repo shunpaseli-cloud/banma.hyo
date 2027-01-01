@@ -1,0 +1,11 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${O}; python3 -c "
+import pandas as pd,numpy as np
+C=pd.read_csv('s8b_logit_feat_check.csv')
+m=~np.isclose(C.n_prior_starts_e,C.n_prior_starts_m)&C.n_prior_starts_e.notna()
+print('不一致',m.sum(),'レース',C[m].rid.nunique()); print((C.n_prior_starts_m-C.n_prior_starts_e)[m].value_counts().head(8).to_dict())
+print(C[m].rid.value_counts().head(10).to_dict())
+g=C.prior_graded_count_m-C.prior_graded_count_e; print('graded差',g.value_counts().head(10).to_dict())
+print(C.groupby(C.rid.str[:6]).apply(lambda d:(d.prior_graded_count_m-d.prior_graded_count_e).mean()).round(2).to_dict())
+"`});
+console.log(r.stdout, r.stderr.slice(-800));

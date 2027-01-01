@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`sed -n 1,135p /workspace/banma_card_horse_score_experiment/pipeline.py; echo =====; sed -n 1,30p /workspace/banma_fieldlevel/scripts/fl_features.py; sed -n 100,140p /workspace/banma_fieldlevel/scripts/fl_features.py; echo ====; grep -n "fl_card_real\\|build(" /workspace/banma_fieldlevel/scripts/01_build.py | head`});
+console.log(r.stdout.slice(0,14000));

@@ -1,0 +1,32 @@
+{
+ "age3": {
+  "status": "中止（1月2日の点数は作っていない）",
+  "races_checked": 0,
+  "full_match": 0,
+  "max_diff": null,
+  "cause": [
+   "凍結版との比較対象である保存済みの ≤3歳スコア one_hit_vs_zero_hit_20261228/_horse_level_h_prev_all3.csv が、/home/workdir の消失でなくなった。/workspace と /mnt/bot/workspace にも無い（find と rg で確認）。3,795Rの全頭一致は、比べる相手が無いため確認できない。",
+   "同じく消えたもの：feature29_importance_20261227/_wf_models.npz（日次モデルの係数。model 926/929/863 を含む）、retrain_prevweight_jockey_20261228/_wf_prev_jkhist.npz（前走の公式馬体重の3列、after_y_only 騎手履歴）、_race_boxes_by_condition.csv、ラムダの延長データ（horse_arrays_ext、dump_features_ext.mjs、canonical_races_ext、moisture_sources_ext）",
+   "作業記録に残っているもの：h_static_y.py（消失前の記録の117行目と、138・144行目の修正）、engine.py と baseline_check.py の一部（12・14行目）、capture_walkforward_models.py（14行目。/workspace に残る Y__B_cur.npz とビット一致で B_cur を再現する）。retrain_prevweight_jockey_20261228 のスクリプトの中身は、記録に無い。"
+  ],
+  "recoverable_next": "capture_walkforward_models.py を復元すれば、モデル 926/929/863 の係数は再生成できる見込み。ただし、前走体重の列と騎手履歴の作り方、1月2日分の29特徴（本番 learnCore の featureVec）の延長を作り直す必要がある。何より比較対象が無いので、一致の検証ができない。"
+ },
+ "age4flat": {
+  "races": 7,
+  "horses": 68,
+  "agree_le_nov7": {
+   "races": 63,
+   "horses": 605,
+   "max_diff_base": 0,
+   "max_diff_final": 0.000055,
+   "box": "63/63"
+  }
+ },
+ "graded": {
+  "R08": "重賞・対象外（確定形では再建の P4 に差し替え）"
+ },
+ "morn_jan02": {
+  "used": "未使用（≤3歳を作っていないため）",
+  "note": "ご指定の規則なら、S1 が無い場合は12月30日の最終水分2.9で雨モデル。1月2日のS1は、手元の本番ログ（12月28日まで）には無い。"
+ }
+}

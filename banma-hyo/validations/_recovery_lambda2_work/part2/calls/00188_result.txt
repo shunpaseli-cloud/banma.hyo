@@ -1,0 +1,28 @@
+2027-01-01T15:15:39+09:00
+<cursor_untrusted_data_redacted source="TS">
+README.md
+analyze.py
+fetch.out
+fetch_jma.py
+fetch_log.csv
+jma_obihiro_daily.csv
+meeting_change_vs_precip.csv
+meeting_day_moisture_weather.csv
+moist_band_x_sled_table.csv
+report_numbers.txt
+11
+13:    url=f'https://www.data.jma.go.jp/stats/etrn/view/daily_s1.php?prec_no=20&block_no=47417&year={y}&month={m}&day=&view='
+14:    s=subprocess.run(['curl','-s','-A','Mozilla/5.0 (research; polite)',url],capture_output=True).stdout.decode('utf-8','ignore')
+banma-moisture-evidence
+jma_202611.html
+jma_obihiro_202611.csv
+moisture.js
+moisture_log.py
+moisture_prediction_log.json
+om_archive.json
+om_histfc.json
+om_histfc_hourly.json
+om_prevruns_d1.json
+[kept] r
+[cells[7]]
+</cursor_untrusted_data_redacted>

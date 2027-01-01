@@ -1,0 +1,152 @@
+<cursor_untrusted_data_redacted source="TS">
+#!/usr/bin/env python3
+"""本番アプリ同条件バックテストの集計と合成案（preregistered_fusion.json）の評価。入力は読むだけ。出力は本フォルダの新規ファイルのみ。"""
+import json, glob, pathlib, re, sys
+import pandas as pd, numpy as np
+V = pathlib.Path('/home/workdir/banma-hyo/validations/prod_app_backtest_20270101')
+VAL = pathlib.Path('/home/workdir/banma-hyo/validations')
+OUT = V / 'out'; OUT.mkdir(exist_ok=True)
+RD = pd.read_csv(VAL / 'missed_horse_profile_20270101/race_dataset.csv')
+RD = RD[RD.date >= '2026-04-17'].copy()
+RD['pays_l'] = RD.pays.map(json.loads); RD['t3'] = RD.top3set.map(lambda s: set(json.loads(s)))
+INFO = RD.set_index('rid')
+HL = pd.read_csv(VAL / 'one_hit_vs_zero_hit_20261228/_horse_level_h_prev_all3.csv'); HL = HL[HL.date >= '2026-04-17']
+BASE = pd.read_csv(VAL / 'adjusted_time_salvage_20261228/baseline_race_outcomes.csv', encoding='utf-8-sig').set_index('rid')
+P4 = pd.read_csv(VAL / 'layer_hybrid_prod_p4_20270101/race_level_base_p4.csv').set_index('rid')
+
+def bset(s): return frozenset(int(x) for x in str(s).split('-') if x.strip().isdigit())
+def judge(rid, box):
+    r = INFO.loc[rid]; box = frozenset(box)
+    pay = sum(p for c, p in r.pays_l if frozenset(c) == box)
+    hit = int(pay > 0); k = len(box & r.t3)
+    return hit, float(pay), int((not hit) and (not bool(r.deadheat)) and k == 0)
+
+def load_prod(var):
+    R, H = [], []
+    for d in sorted(glob.glob(str(V / f'runs/{var}/prod/*/races.csv'))):
+        R.append(pd.read_csv(d)); H.append(pd.read_csv(d.replace('races.csv', 'horses.csv')))
+    if not R: return None, None
+    return pd.concat(R), pd.concat(H)
+
+def metrics(df, hit='hit', pay='pay', zero='zero'):
+    n = len(df)
+    if n == 0: return dict(races=0, hits=0, hit_rate=np.nan, roi=np.nan, roi_ex_top3=np.nan, zero=0, stake=0, payout=0)
+    st = 600 * n; py = df[pay].sum()
+    rest = df.sort_values(pay, ascending=False).iloc[3:]
+    return dict(races=n, hits=int(df[hit].sum()), hit_rate=round(100 * df[hit].mean(), 2), roi=round(100 * py / st, 2),
+                roi_ex_top3=round(100 * rest[pay].sum() / (600 * len(rest)), 2) if len(rest) else np.nan, zero=int(df[zero].sum()), stake=st, payout=int(py))
+
+# ---------------- H の再現（評価関数の確認）
+chk = []
+for rid in RD.rid:
+    if rid not in BASE.index: continue
+    b = BASE.loc[rid]; h, p, z = judge(rid, bset(b.box))
+    chk.append((rid, h == b.hit, abs(p - b.pay) < 1e-6, z == b.zero))
+chk = pd.DataFrame(chk, columns=['rid', 'hit_ok', 'pay_ok', 'zero_ok'])
+print('H reproduce', len(chk), chk[['hit_ok', 'pay_ok', 'zero_ok']].all().to_dict())
+
+# ---------------- ランク表
+def hrank_table():
+    out = {}
+    for rid, g in HL.groupby('rid'):
+        g = g.sort_values(['in_box', 'model_rank'], ascending=[False, True])
+        out[rid] = dict(rank={int(u): i + 1 for i, u in enumerate(g.umaban)}, score={int(u): float(s) for u, s in zip(g.umaban, g.score)},
+                        box=frozenset(int(u) for u in g[g.in_box == 1].umaban))
+    return out
+HR = hrank_table()
+def prank_table(R, H):
+    out = {}
+    hb = {rid: g for rid, g in H.groupby('race_id')}
+    for r in R.itertuples():
+        if not isinstance(r.box_rank_order, str) or r.box_rank_order.count('-') != 2: continue
+        order = [int(x) for x in r.box_rank_order.split('-')]
+        g = hb[r.race_id].copy(); g['score'] = pd.to_numeric(g.score, errors='coerce')
+        rest = g[~g.umaban.isin(order)].sort_values(['score', 'umaban'], ascending=[False, True])
+        rk = {u: i + 1 for i, u in enumerate(order)}
+        for u in rest.umaban: rk[int(u)] = len(rk) + 1
+        out[r.race_id] = dict(rank=rk, score={int(u): (float(s) if s == s else None) for u, s in zip(g.umaban, g.score)}, box=frozenset(order),
+                             model_kind=r.model_kind, moist=r.moisture_model_pct, layer_prod=r.layer)
+    return out
+def z(d):
+    v = np.array([x for x in d.values() if x is not None], float)
+    if len(v) == 0: return {k: 0.0 for k in d}
+    m, s = v.mean(), v.std()
+    zz = {k: ((x - m) / s if s > 0 else 0.0) if x is not None else None for k, x in d.items()}
+    mn = min([x for x in zz.values() if x is not None], default=0.0)
+    return {k: (x if x is not None else mn) for k, x in zz.items()}
+def fuse(p, h, layer):
+    horses = sorted(set(p['rank']) | set(h['rank']))
+    mp, mh = max(p['rank'].values()) + 1, max(h['rank'].values()) + 1
+    rp = {u: p['rank'].get(u, mp) for u in horses}; rh = {u: h['rank'].get(u, mh) for u in horses}
+    key = lambda u: (rp[u] + rh[u], rh[u], u)
+....
+14:P4 = pd.read_csv(VAL / 'layer_hybrid_prod_p4_20270101/race_level_base_p4.csv').set_index('rid')
+67:                             model_kind=r.model_kind, moist=r.moisture_model_pct, layer_prod=r.layer)
+99:                   prod_moist=p['moist'], layer_prod=p['layer_prod'])
+103:        if inf.layer == '重賞' and rid in P4.index and isinstance(P4.loc[rid].box_p4, str):
+104:            boxes['PROD_P4'] = bset(P4.loc[rid].box_p4); rec['p4_available'] = 1
+106:            boxes['PROD_P4'] = p['box']; rec['p4_available'] = 0 if inf.layer == '重賞' else None
+
+#!/usr/bin/env python3
+"""本番予想の保存後に、重賞レースだけ並行ベース再建 P4_layer_rule の3頭BOXへ差し替える（2027年1月1日 16:10 ユーザー決定「重賞は再建のを使おう」）。
+- 重賞の判定は本番保存 races.csv の layer（本番 selection_meta.is_grade）を使う。
+- 再建の入力: /home/workdir/banma-v2-rebuild/share_for_lambda/daily_<YYYYMMDD>/box_p4_graded.csv（読むだけ）。
+  環境変数 BANMA_P4_GRADED_FILE でファイルを直接指定、BANMA_REBUILD_SHARE で share フォルダを差し替えできる（試運転用）。
+  既存の box.csv は使わない。
+- 出力（新規ファイルのみ、既存は上書きしない）: <prod_dir>/graded_p4_boxes.csv と <prod_dir>/graded_p4_manifest.json
+  box 列＝差し替え後の本番BOX、prod_orig_box 列＝差し替え前の本番BOX、box_source 列＝由来（prod / rebuild_p4_graded）。
+  元の races.csv・horses.csv・rows.json は変更しない。
+- 再建ファイルが無い・読めない日は本番BOXのまま記録し、ops/runs/graded_p4/skip_<YYYYMMDD>.jsonl に残す（エラーにしない）。
+- レースは見送らない。
+- 2027年1月1日 16:12 ユーザー判断: 本番の重賞には P4_basebag+P3rank を使う。model 列に対象モデル名を含む行だけを使う（表記ゆれは NFKC・小文字・空白除去の部分一致で吸収）。
+  対象モデルは環境変数 BANMA_GRADED_PROD_MODEL（既定 P4_basebag+P3rank）。NP_blend の行では差し替えない。
+  対象モデルの行が無い日・レースは本番のまま、ops/runs/graded_p4/skip_<YYYYMMDD>.jsonl に理由を残す。
+- 2027年1月1日 19:20 ユーザー指示「メムロボブサップは固定で入れといて」: ops/prod/fixed_horses.json の固定馬が、本番の重賞判定レースに出走していて、
+  差し替え後のBOXに入っていなければ、そのBOXの3番目を固定馬に替える。替えたら box_source の末尾に +fixed_horse を付け、manifest の notes と fixed_horse_guard に書く。
+  3番目は P4 で差し替えたレースなら P4 の umaban3（並び順）、P4 で差し替えなかった重賞なら本番 box_rank_order の3番目。重賞以外は変えない。
+  設定ファイルが無い・読めないときはガードをかけず notes に残す（差し替え自体は止めない）。
+  --copy-data-ro-after: 差し替えの後で /home/workdir/banma-v2-rebuild/data_ro/prod_scores_<YYYYMMDD>/ に graded_p4_boxes.csv と graded_p4_manifest.json を追加する（既存ファイルは上書きしない）。
+usage: graded_p4_apply.py --date YYYY-MM-DD [--mode live|dryrun] --prod-dir DIR [--model NAME] [--copy-data-ro-after]
+"""
+import sys, os, re, json, csv, hashlib, argparse, pathlib, unicodedata
+from datetime import datetime, timezone, timedelta
+sys.dont_write_bytecode = True
+JST = timezone(timedelta(hours=9))
+ROOT = pathlib.Path('/home/workdir/banma-hyo')
+OPS = ROOT / 'ops'
+SHARE = pathlib.Path(os.environ.get('BANMA_REBUILD_SHARE', '/home/workdir/banma-v2-rebuild/share_for_lambda'))
+OUT_CSV = 'graded_p4_boxes.csv'
+OUT_MAN = 'graded_p4_manifest.json'
+DATA_RO = pathlib.Path(os.environ.get('BANMA_DATA_RO', '/home/workdir/banma-v2-rebuild/data_ro'))
+DEFAULT_PROD_MODEL = 'P4_basebag+P3rank'
+FIXED_FILE = pathlib.Path(os.environ.get('BANMA_FIXED_HORSES_FILE', str(OPS / 'prod' / 'fixed_horses.json')))
+FIXED_MARK = '+fixed_horse'
+
+def hnorm(s): return unicodedata.normalize('NFKC', str(s or '')).strip()
+
+def load_fixed():
+    """(固定馬名の集合（NFKC）, 適用層の集合, 状態)"""
+    if not FIXED_FILE.is_file(): return set(), set(), 'fixed_horses_missing'
+    try:
+        c = json.loads(FIXED_FILE.read_text(encoding='utf-8'))
+        names = {hnorm(x) for x in c.get('fixed_horses', []) if hnorm(x)}
+        layers = {hnorm(x) for x in c.get('layers', ['重賞'])}
+        return names, layers, 'ok'
+    except Exception as e:
+        return set(), set(), f'fixed_horses_read_error: {type(e).__name__}: {e}'
+
+def ordered(s):
+    return [int(x) for x in re.split(r'[-,\s/]+', str(s or '').strip()) if x.strip().isdigit()]
+
+def parse_box_ordered(q, cols):
+    """P4 のBOXを並び順（umaban1, umaban2, umaban3）のまま返す。"""
+    for pre in ('umaban', 'uma', 'horse_no', 'box', 'u', 'n', '馬番', '馬'):
+        ks = [k for k in cols if re.fullmatch(pre + r'_?\d', k)]
+        if len(ks) >= 3:
+            ks = sorted(ks, key=lambda k: int(re.findall(r'\d', k)[-1]))[:3]
+            vals = [nk(q.get(k)) for k in ks]
+            if all(v.isdigit() for v in vals): return [int(v) for v in vals]
+    for k in ('box', 'box_p4_layer_rule', 'p4_box', 'box_p4', 'trifecta_box', 'top3', 'box3', '3頭box', '買い目'):
+[kept] r
+[cells[15]]
+</cursor_untrusted_data_redacted>

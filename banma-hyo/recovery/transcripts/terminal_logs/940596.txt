@@ -1,0 +1,15 @@
+---
+pid: 227818
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\nfrom pathlib import Path\nimport json,datetime\nO=Path('/workspace/banma_confidence_backtest_2023_2026');p=O/'normalize.py';s=p.read_text().replace(\"canceled=statuses['競走取止め']==len(H[rid]) and bool(H[rid])\", \"canceled=statuses['競走取止め']>0 and not entries and not unknown\");p.write_text(s)\nd=json.loads((O/'coverage.json').read_text());out={'as_of_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'status':'data acquisition and schema verified; isolated scoring to follow','evaluation_races':6751,'annual_races':{str(c['year']):c['completed_result_races'] for c in d['coverage'] if c['year']>=2023},'warmup_year':2022,'model_hash':'877b650d3f340d403ad61667c415c8ee2f1967e76a928466ee31d4436edb55a5','direct_model_training_races_overlap':1049,'data_completeness':'Actual moisture, sled weight, gate, jockey, sex, age and body mass available; sparse histories use original model missing-feature mean imputation with counts, never future outcomes.','method':'Frozen final normal/rain models, actual measured moisture including same-moisture history buckets. Prior history updated only after each race is scored. Current gate and Memuro exception unchanged.','caution':'Retrospective current-model results, not saved predictions or unseen performance; history before2022 left-truncated. Measured water is not a saved forecast.'};(O/'interim_feasibility.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))\nPY\npython3 /workspace/banma_confidence_backtest_2023_2026/normalize.py > /workspace/banma_confidence_backtest_2023_2026/normalize_progress.txt 2>&1"
+title: "Record the reproducibility and 6,751-race interim audit, accurately classify canceled warm-up races"
+status: succeeded
+started_at: 2026-11-07T23:05:06.675Z
+running_for_ms: 3281     
+---
+
+---
+exit_code: 0
+elapsed_ms: 3281
+ended_at: 2026-11-07T23:05:09.956Z
+---

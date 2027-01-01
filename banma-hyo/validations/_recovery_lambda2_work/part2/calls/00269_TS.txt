@@ -1,0 +1,6 @@
+import { read, shell } from "bot/box";
+const P="/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227";
+const [a,b,c]=await Promise.all([read({path:P+"/build_replay.py"}),read({path:P+"/dump_saved_scores.mjs"}),read({path:"/home/workdir/banma-hyo/validations/feature29_importance_20261227/report.md"})]);
+console.log(a.content.slice(0,5000)); console.log(b.content.slice(0,5000));
+const s=await shell({command:`grep -n "保存\\|snapshot\\|posthoc\\|11月8日\\|2026-11-08\\|_check_match\\|finish_score" ${"/home/workdir/banma-hyo/validations/feature29_importance_20261227/report.md"} | head -20`});
+console.log(s.stdout);

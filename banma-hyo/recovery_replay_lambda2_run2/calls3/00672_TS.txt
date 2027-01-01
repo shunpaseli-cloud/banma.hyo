@@ -1,0 +1,6 @@
+import { shell, writeFile } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const D="/workspace/banma-hyo-recover-main/frontend/src/data";
+const r=await shell({command:`cd /workspace/banma-hyo/data_dig_lambda2; python3 build_w1_recovery.py 2>&1 | tail -3; sha256sum ${D}/learned_model.json ${D}/learned_model_y_signals_p9.json ${D}/learned_model_rain.json | cut -c1-16; head -c 0 /dev/null; date`});
+const u=String(await checkSubscriptionUsage({} as any));
+console.log(r.stdout, u.slice(0,110));

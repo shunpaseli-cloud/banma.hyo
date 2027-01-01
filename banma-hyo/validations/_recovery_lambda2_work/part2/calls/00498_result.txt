@@ -1,0 +1,12 @@
+2027-01-01T20:54:55+09:00
+<cursor_untrusted_data_redacted source="TS">
+/workspace/banma_seasonal_v3_20261214/scripts/03_eval.py:5:sp = iu.spec_from_file_location("SL", "/home/workdir/banma-hyo/validations/v3_weight_sweep_20261213/scripts/sweeplib.py"); SL = iu.module_from_spec(sp); sp.loader.exec_module(SL)
+/workspace/banma_seasonal_v3_20261214/scripts/03_eval.py:23:    wv = np.where(ONm & (SL.YH_K >= 2.5), 0.5, np.where(ONm & (SL.YH_K >= 1.8), 0.25, 0.0))
+/workspace/banma_seasonal_v3_20261214/scripts/03_eval.py:24:    K.base = nb; h, p = K.run(SL.A1 * wv[ri], ONm); K.base = SL.BASE0; return h, p
+/workspace/banma_winter_temp_moisture_20261214/scripts/wlib.py:1:"""Shared harness for the winter temperature x moisture experiment (read-only reuse of v3_weight_sweep sweeplib)."""
+/workspace/banma_winter_temp_moisture_20261214/scripts/wlib.py:6:from sweeplib import *          # Yo, D, K, y_eval, o_eval, RAW, LAG, S2, YH_Y, YH_K, ONm, A1, BASE0, SCALE, SD, Z, yrow, rowrace, GR_*
+/workspace/banma_winter_temp_moisture_20261214/scripts/wlib.py:43:    wv = np.where(ONm & (YH_K >= hi), 0.5, np.where(ONm & (YH_K >= lo), 0.25, 0.0))
+/workspace/banma_winter_temp_moisture_20261214/scripts/wlib.py:44:    h, p = K.run(A1 * wv[ri], ONm.copy()); K.base = BASE0
+[kept] r
+[cells[17]]
+</cursor_untrusted_data_redacted>

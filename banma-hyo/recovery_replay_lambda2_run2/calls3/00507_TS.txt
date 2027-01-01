@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`rg -n "race_pred_prevday_moisture|race_prev_meeting_last_L" /workspace/banma_alt_methods_20261214/ltr/scripts/*.py | head; rg -n "pred_prevday|prevday_moist|YH" /workspace/banma_band_winner_profiles/prevday_v2/scripts/*.py | head -15; ls /workspace/banma_band_winner_profiles/prevday_v2/outputs | head -30`});
+console.log(r.stdout.slice(0,5000));

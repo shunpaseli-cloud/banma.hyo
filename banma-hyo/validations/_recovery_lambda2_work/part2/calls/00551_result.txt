@@ -1,0 +1,31 @@
+2027-01-01T21:47:42+09:00
+<cursor_untrusted_data_redacted source="TS">
+[note] `box.shell` exited with code 1.
+#!/usr/bin/env python3
+"""ばんえい競馬（帯広 babaCode=3）の当日出走表を、NAR公式の出馬表ページ（DebaTable）から発走前に取得し、
+共有キット /workspace/banma_band_winner_profiles/prevday_v2/kit/races.csv と同じ26列・同じ列順の行に変換する。
+
+取得先（本番と同じ NAR ページ）:
+  - 開催確認: https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=YYYY%2fMM%2fDD&k_babaCode=3
+    （本番 ops/lib/nar_schedule.py と同じURL。判定条件も同じ）
+  - 出馬表:   https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=YYYY%2fMM%2fDD&k_raceNo=N&k_babaCode=3
+    （本番 ops/prod/pdf_sources.py の nar_sex_age と同じURL）
+
+禁止事項への対応: 出馬表ページのオッズ・人気・馬体重（odds_weight セル）と変更情報は一切読み取らず、保存もしない。
+取得したHTMLは保存しない。
+
+出力（--out がファイルなら races CSV、ディレクトリなら <dir>/races_<YYYYMMDD>.csv）:
+  - kit 形式の races CSV（UTF-8、LF、BOMなし）
+  - 同じ場所に entries_<YYYYMMDD>.csv（馬ごと: 枠・馬番・馬名・性・齢・騎手（NAR表記の短縮名）・斤量・変更情報）と meta_<YYYYMMDD>.json（取得記録・空欄の理由）
+  - 既存ファイルは上書きしない（あれば終了コード6）
+
+終了コード: 0=成功, 2=取得失敗, 3=その日の帯広開催なし／出走表未公開, 4=解析失敗（日付不一致・頭数不一致など）, 6=出力先が既にある
+"""
+167:    ap.add_argument('--date', required=True, help='YYYY-MM-DD')
+168:    ap.add_argument('--out', required=True, help='出力CSVのパス、または出力ディレクトリ')
+169:    ap.add_argument('--delay', type=float, default=1.5, help='リクエスト間の待ち秒（既定 1.5）')
+170:    ap.add_argument('--max-race', type=int, default=12)
+/workspace/gb8_racecard/fetch_racecard_kit.py /workspace/banma-hyo/validations/h_pipeline_extend_20270101/racecard_grokbot/fetch_racecard_kit.py differ: byte 4466, line 54
+[kept] r
+[cells[3]]
+</cursor_untrusted_data_redacted>

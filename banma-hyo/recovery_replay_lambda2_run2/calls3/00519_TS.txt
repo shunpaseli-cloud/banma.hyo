@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma_card_horse_score_experiment; wc -l pipeline.py build_dataset.py; grep -n "rtype\\|'band'\\|features.json\\|def \\|races_unified" pipeline.py | head -60; grep -n "def \\|CANDS\\|json.dump\\|races_unified" /workspace/banma_fieldlevel/scripts/fl_features.py /workspace/banma_fieldlevel/scripts/01_build.py | head -40`});
+console.log(r.stdout.slice(0,8000));

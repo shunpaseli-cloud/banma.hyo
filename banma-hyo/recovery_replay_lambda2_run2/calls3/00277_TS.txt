@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /home/workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data; ls past | head -3; ls past | tail -3; ls past | wc -l; ls racecards | head -2; ls racecards | wc -l; grep -n "jockey_count" ../*.js | head -8; grep -rn "jockey_count" ../lib 2>/dev/null | head -5`,block_until_ms:30000});
+console.log(r.stdout.slice(0,3000));

@@ -1,0 +1,65 @@
+2027-01-01T20:56:29+09:00
+<cursor_untrusted_data_redacted source="TS">
+"""Build kit v2 (previous-day point-in-time banding). Does NOT touch ../../shared. Writes prevday_v2/kit/.
+Bands:
+  band_prev = from the PREVIOUS-DAY predicted moisture:  yhat = a + b*L + c*log1p(P0)  (OLS fitted ONLY on selection-period rows with point-in-time P0, i.e. 2024-01-20..2024-12-31)
+              L = last official reading of the previous meeting day (known after that meeting), P0 = rain mm forecast for the race day ISSUED THE DAY BEFORE (previous_runs day1).
+              rows before 2024-01-20 (P0 is only a historical forecast, not point-in-time): yhat = L (raw carry-over, no fitted coefficient).
+              rows without L (first meeting day of the data, 2023-01-02): band 'unk' (production box kept).
+  band_off  = official_moisture_pct (NAR official; each race's latest measurement before the start). Allowed (not post-race, not S2).
+Dropped from the kit: S1 (morning stage1 of race day), S2 (1R-corrected), band_pre, band_pre_9am, R_s1_9am_moisture, R_s2_prerace_moisture."""
+import json, shutil, hashlib, sys
+from pathlib import Path
+import numpy as np, pandas as pd
+ROOT = Path("/workspace/banma_band_winner_profiles"); SH = ROOT / "shared"; V2 = ROOT / "prevday_v2"; KIT = V2 / "kit"
+SEL_END = "2024-12-31"; PIT_START = "2024-01-20"
+def cls(x): return np.where(x < 1.8, "normal", np.where(x < 3.0, "rain", "heavy"))
+def prev_meeting_last(dates, race_no, official):
+    """last-race official reading of the most recent EARLIER meeting day (strictly before the race date), from raw per-race readings."""
+    df = pd.DataFrame(dict(date=dates, rn=race_no, y=official)); last = df.sort_values(["date", "rn"]).groupby("date").y.last()
+    ds = list(last.index); prev = {d: (last[ds[i - 1]] if i > 0 else np.nan) for i, d in enumerate(ds)}
+    return np.array([prev[d] for d in dates])
+def make_band_prev(date, race_no, official, p0, coef=None):
+    """returns (yhat, band, coef). coef fitted on date<=SEL_END & date>=PIT_START rows only if coef is None."""
+    L = prev_meeting_last(date, race_no, official); lp0 = np.log1p(p0)
+    pit = (date >= PIT_START) & np.isfinite(lp0) & np.isfinite(L)
+    if coef is None:
+        m = pit & (date <= SEL_END); X = np.c_[np.ones(m.sum()), L[m], lp0[m]]; coef = np.linalg.lstsq(X, official[m], rcond=None)[0]
+    yhat = np.where(pit, coef[0] + coef[1] * L + coef[2] * np.where(np.isfinite(lp0), lp0, 0), L)
+    band = np.where(np.isfinite(yhat), cls(np.nan_to_num(yhat)), "unk")
+    return yhat, band, coef, L
+if __name__ == "__main__":
+    for f in ["candidate_space.py", "eval.py", "lib_frame.py", "payouts.csv", "feature_registry.json", "preregistration.json", "README.md"]:
+        shutil.copy(SH / f, KIT / (f if f not in ("preregistration.json", "README.md") else "old_v1_" + f))
+    shutil.copytree(SH / "frozen", KIT / "frozen", dirs_exist_ok=True)
+    R = pd.read_csv(SH / "races.csv"); F = pd.read_csv(SH / "features.csv.gz")
+    date = R.date.values; off = R.official_moisture_pct.values.astype(float); p0 = R.fc_prevday_P0_mm.values.astype(float)
+    yhat, bp, coef, L = make_band_prev(date, R.race_no.values, off, p0)
+    # independent check of the column shipped in v1 kit
+    ok = np.isfinite(R.prev_meeting_last_moisture.values); print("prev_meeting_last recomputed == v1 column:", (np.abs(L[ok] - R.prev_meeting_last_moisture.values[ok]) < 1e-9).mean(), "unknown:", (~np.isfinite(L)).sum())
+    R["pred_prevday_moisture"] = np.round(yhat, 4); R["band_prev"] = bp; R["band_off"] = cls(off); R["prev_meeting_last_L"] = L
+    R = R.drop(columns=["s1", "s2", "s2_real", "band_pre", "band_pre_9am"])
+    R.to_csv(KIT / "races.csv", index=False)
+    F = F.drop(columns=["R_s2_prerace_moisture", "R_s1_9am_moisture", "band_pre"]); F["band_off"] = F.rid.map(R.set_index("rid").band_off); F["band_prev"] = F.rid.map(R.set_index("rid").band_prev)
+    F.to_csv(KIT / "features.csv.gz", index=False)
+    reg = json.load(open(SH / "feature_registry.json")); reg["RFEATS"] = [r for r in reg["RFEATS"] if r not in ("R_s2_prerace_moisture", "R_s1_9am_moisture")]; json.dump(reg, open(KIT / "feature_registry.json", "w"), indent=1, ensure_ascii=False)
+    # eval.py v2: gate 110%, banding column explicit, 'wet' = rain+heavy only (unk excluded)
+    s = open(SH / "eval.py").read()
+    s = s.replace("GATE_ROI = 1.20", "GATE_ROI = 1.10").replace('band_col="band_pre"', 'band_col="band_prev"')
+    s = s.replace('((bc != "normal") if band_pre == "wet" else (bc == band_pre))', '(np.isin(bc, ["rain", "heavy"]) if band_pre == "wet" else (bc == band_pre))')
+    s = s.replace("Adoption gate (user, 21:55): confirmation ROI > 120%", "Adoption gate (v2, 23:0x): confirmation ROI > 110%")
+    assert "1.10" in s and "np.isin" in s; open(KIT / "eval.py", "w").write(s)
+    json.dump(dict(coef=[float(x) for x in coef], names=["const", "L_prev_meeting_last", "log1p_P0_prevday"], fit_rows="selection (<=2024-12-31) & P0 point-in-time (>=2024-01-20)"), open(KIT / "band_prev_model.json", "w"), indent=1)
+    # unit tables per banding
+    out = []
+    for bc in ("band_prev", "band_off"):
+        for L_ in ("Y", "O_normal"):
+            for b in ("normal", "rain", "heavy", "wet"):
+                m = (R.layer == L_) & (np.isin(R[bc], ["rain", "heavy"]) if b == "wet" else R[bc] == b); s_ = m & (R.period == "sel"); c_ = m & (R.period == "con")
+                out.append(dict(banding=bc, layer=L_, band=b, sel_races=int(s_.sum()), sel_days=R.date[s_].nunique(), sel_prod_hits=int(R.prod_hit[s_].sum()), sel_prod_roi=R.prod_pay[s_].sum() / max(s_.sum(), 1) / 600,
+                                con_races=int(c_.sum()), con_days=R.date[c_].nunique(), con_prod_hits=int(R.prod_hit[c_].sum()), con_prod_roi=R.prod_pay[c_].sum() / max(c_.sum(), 1) / 600))
+    U = pd.DataFrame(out); U["eligible"] = (U.sel_races >= 150) & (U.sel_days >= 40) & (U.con_races >= 100); U.to_csv(KIT / "units.csv", index=False)
+    pd.set_option("display.width", 250); print(U.round(3).to_string()); print("coef", coef)
+[kept] r
+[cells[27]]
+</cursor_untrusted_data_redacted>

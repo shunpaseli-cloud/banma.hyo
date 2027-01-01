@@ -1,0 +1,384 @@
+# 2023–2026年：自信度別三連単BOX成績（t244u）
+
+## 最重要：成績の意味
+
+現行λ最終モデル（通常/雨）を固定し、公式実測条件で再計算した事後バックテスト。2026年学習入力1,049Rが混ざる。2023–2025も後年に選択・学習した係数を遡って適用している。当時の保存予想・純粋な未見性能ではない。再学習なし。各R6点×100円=600円、公式三連単の実払戻を使用。
+
+## 対象範囲
+
+|年|公表R|確定対象R|取止めR|未確定/未来R|開催日（確定）|期間|
+|---|---:|---:|---:|---:|---:|---|
+|2023|1788|1788|0|0|149|2023-01-02〜2023-12-30|
+|2024|1788|1788|0|0|149|2024-01-02〜2024-12-30|
+|2025|1692|1656|36|0|139|2025-01-02〜2025-12-30|
+|2026|1536|1519|5|12|127|2026-01-02〜2026-11-07|
+
+主対象計6,751R。2026旧1049Rは全件包含し、公式から470Rを追加。2023旧umanity1788Rもrace_idで全件一致。11/6・7の24Rは公式払戻と既存確定結果が全件一致。重複race_id/horseNoなし、実測水分・三連単払戻欠損0R、confidence欠損0R。2025取止め36R、2026取止め5Rと11/8未確定12Rは主表から除外。
+
+## 全レースを購入した主表
+
+見送りも含め全対象Rを600円ずつ購入する仮想成績。現行仕様では見送りのconfidenceを最大.25へ下げるため、<.5帯には多くの見送りが含まれる。
+
+|年|自信度帯|R|的中|的中率|投資円|払戻円|回収率|
+|---|---|---:|---:|---:|---:|---:|---:|
+|2023|>=0.8|24|1|4.17%|14,400|18,530|128.68%|
+|2023|0.7–<0.8|65|1|1.54%|39,000|4,310|11.05%|
+|2023|0.6–<0.7|34|1|2.94%|20,400|22,450|110.05%|
+|2023|0.5–<0.6|16|1|6.25%|9,600|6,090|63.44%|
+|2023|<0.5|1649|41|2.49%|989,400|696,050|70.35%|
+|2023|missing_or_invalid|0|0|—|0|0|—|
+|2023|ALL|1788|45|2.52%|1,072,800|747,430|69.67%|
+|2024|>=0.8|25|0|0.00%|15,000|0|0.00%|
+|2024|0.7–<0.8|56|1|1.79%|33,600|5,440|16.19%|
+|2024|0.6–<0.7|44|2|4.55%|26,400|15,290|57.92%|
+|2024|0.5–<0.6|8|0|0.00%|4,800|0|0.00%|
+|2024|<0.5|1655|29|1.75%|993,000|576,030|58.01%|
+|2024|missing_or_invalid|0|0|—|0|0|—|
+|2024|ALL|1788|32|1.79%|1,072,800|596,760|55.63%|
+|2025|>=0.8|20|0|0.00%|12,000|0|0.00%|
+|2025|0.7–<0.8|44|1|2.27%|26,400|24,870|94.20%|
+|2025|0.6–<0.7|42|0|0.00%|25,200|0|0.00%|
+====HIST
+# ばん馬表 過去の急落（スランプ）調査 2023-01-02〜2026-12-13（読み取り専用）
+
+作成: 2026-12-13 夜（JST）／出力先: /workspace/banma_hist_slumps_2023_26/ ／ コード・本番設定・repo・gh-pages・水分ログは変更していない（保護3ファイルにも触れていない）。
+
+## 0. データと前提（何を何で数えたか）
+- 指標は三連単3頭BOXの的中本数（600円/R、ROIは参考）。1日=1開催日（暦日ではなく開催日の並び順で連続を数える）。
+- **バックテスト再現（2023-01-02〜2026-11-07、564開催日・6,751R）**: T-73 の 94案検証で使った本番再現（/workspace/banma_moisture_4band/、chosen.pkl の OB_PREV_t2.5_w0.5 = 現行本番 v3/257）の1レースごとの結果。再現値は確認期間 257本/3,175R（8.09
+- **ライブ保存予想（2026-11-08〜12-13、15開催日・180R）**: repo の confidence-results.json（保存済み予想の tickets）と verified_results.json（NAR公式確定結果）を突き合わせて自前で採点。11-08〜12-06 は per_race.csv の published 行と1R単位で全件
+- 期間の区別: 2023–24 = 選定期間（in-sample、ウォークフォワード学習の立ち上がり期間も含む）、2025-01-01〜2026-11-07 = 確認期間。選定期間の的中率は 5.26% と低く、確認期間は 8.09%。
+- 特徴量の制約: 発走前に確定する情報と NAR公式実測水分だけ。S2推定・結果・払戻・人気・オッズ・v5d_TIOPは使っていない。
+- 利用できなかったもの（未取得は推測せず NA）: ライブ日の前日帯 yhat（保存は 12/13 の 2.233 のみ）、12/13 の公式実測（1R=2.8% のみ。ログの actual は未記入）、11/14 以外の posthoc 層（11/14 は出走表の馬齢から層を判定）、並行
+- 「基準 8.09%」は確認期間の 257/3,175。選定期間の実績は 5.26% なので、全期間に 8.09% を当てはめると不調日が実績より少なく見積もられる。そのため基準は 8.09% 固定と期間別（5.26% / 8.09%）の両方で出した。
+
+## 1. 区間別サマリー
+| segment | days | races | hits | hit_rate_pct | roi_pct | zero_hit_days | zero_day_share_pct |
+|---|---|---|---|---|---|---|---|
+| backtest all 2023-01-02..2026-11-07 (v3/257 replay) | 564 | 6751 | 445 | 6.59 | 82.7 | 269 | 47.7 |
+|   select 2023-24 (in-sample) | 298 | 3576 | 188 | 5.26 | 73.4 | 163 | 54.7 |
+|   confirm 2025-01-01..2026-11-07 | 266 | 3175 | 257 | 8.09 | 93.3 | 106 | 39.8 |
+|   calendar 2023 (backtest part) | 149 | 1788 | 101 | 5.65 | 76.3 | 79 | 53.0 |
+|   calendar 2024 (backtest part) | 149 | 1788 | 87 | 4.87 | 70.4 | 84 | 56.4 |
+|   calendar 2025 (backtest part) | 139 | 1656 | 133 | 8.03 | 89.1 | 57 | 41.0 |
+|   calendar 2026 (backtest part) | 127 | 1519 | 124 | 8.16 | 97.9 | 49 | 38.6 |
+| live 2026-11-08..12-13 (15 days; 2 posthoc) | 15 | 180 | 11 | 6.11 | 86.7 | 8 | 53.3 |
+|   live-saved only (13 days) | 13 | 156 | 8 | 5.13 | 52.3 | 8 | 61.5 |
+|   live 11-16..12-13 incl posthoc 12/12 | 12 | 144 | 4 | 2.78 | 22.1 | 8 | 66.7 |
+
+
+## 2. 過去のスランプ一覧（0本が4開催日以上連続）と条件
+- 定義: 0本の開催日が連続（開催日の並び）。2日以上の連続は全部で 69件（バックテスト）、うち 4日以上が13件。全件は slump_runs_ge2_zero_days.csv、5日ローリングで1本以下の窓を束ねたエピソード（23件）は slump_episodes_roll5_le1h
+
+## banma_2way_combo_20261213/outputs/hit_overlap_251_detail.csv 17
+  H: band_src,kind,rid,date,race_no,layer,band,band_prev,band_off,official_moisture_pct,pred_prevday_moisture,prod_hit,combo_hit,prod_pay_yen,combo_pay_yen,race_trifecta_pay_yen,top3
+  R: band_prev,gained,20250131-R11,2025-01-31,11,≥4歳平場,雨,rain,normal,1.4,1.9418,0,1,0,7830,7830,2-8-9
+## banma_age_models/outputs/race_index.csv 13
+  H: rid,date,year,layer,subtype,method,recommended,leak1049,field_size,current_order,current_box,card_order,official_top3
+  R: 20230102-R01,2023-01-02,2023,O_normal,pure_O,card_score_age4_M1,0,0,9,4-9-1-8-5-7-3-6-2,4-9-1,4-9-1-8-5-7-3-6-2,5-7-8
+## banma_alt_methods_20261214/deep/outputs/prod_v3_per_race.csv 7
+  H: rid,date,layer,period,v3_hit,v3_pay,kit_pay_t3
+  R: 20230102-R01,2023-01-02,O_normal,sel,0,0,17450
+## banma_alt_methods_20261214/deep/outputs/confirm_per_race.csv 14
+  H: rid,date,layer,v3_hit,v3_pay,DEEP_OVERALL_hit,DEEP_OVERALL_pay,DEEP_OVERALL_box,DEEP_MLP_EMB_hit,DEEP_MLP_EMB_pay,DEEP_MLP_EMB_box,DEEP_SET_EMB_hit,DEEP_SET_EMB_pay,DEEP_SET_EMB_box
+  R: 20250102-R01,2025-01-02,O_normal,1,4570,0,0,3-4-7,0,0,3-4-7,0,0,3-4-7
+## banma_alt_methods_20261214/elo/outputs/per_race_confirm.csv 20
+  H: rid,date,layer,period,top3,prod_box,prod_hit,prod_pay,A_STAR_box,B_KIT_box,B_STAR_box,C_STAR_box,A_STAR_hit,B_KIT_hit,B_STAR_hit,C_STAR_hit,A_STAR_pay,B_KIT_pay,B_STAR_pay,C_STAR_pay
+  R: 20230102-R01,2023-01-02,O_normal,sel,5-7-8,1-4-9,0,0,7-8-9,1-4-9,1-4-9,1-4-9,0,0,0,0,0,0,0,0
+## banma_alt_methods_20261214/ltr/outputs/confirm_per_race.csv 19
+  H: rid,date,layer,top3,prod_box,prod_hit,prod_pay,lgb_lambdarank_016_box,lgb_lambdarank_016_hit,lgb_lambdarank_016_pay,lgb_xendcg_050_box,lgb_xendcg_050_hit,lgb_xendcg_050_pay,xgb_ndcg_082_box,xgb_ndcg_082_hit,xgb_ndcg_082_pay,xgb_pairwise_097_box,xgb_pairwise_097_hit,xgb_pairwise_097_pay
+  R: 20250102-R01,2025-01-02,O_normal,1-4-7,1-4-7,1,4570.0,1-4-7,1,4570,1-4-7,1,4570,1-4-7,1,4570,1-4-7,1,4570
+## banma_alt_methods_20261214/ltr/outputs/races_prod_v3.csv 29
+  H: rid,date,layer,field,own_harness_OWN,lag,race_no,top3,pays,ri,band_official,period,prod_box,prod_hit,prod_pay,fc_prevday_P0_mm,fc_prevday_P1_mm,prev_meeting_last_moisture,fc_pit_flag,official_moisture_pct,official_moisture_source,lag_moisture_pct,pred_prevday_moisture,band_prev,band_off,prev_meeting_last_L,inYo_con,inYo_sel,eval
+  R: 20230102-R01,2023-01-02,O_normal,9,1.9,2.2,1,5-7-8,5-7-8:17450,0,rain,sel,1-4-9,0,0,,,,,1.9,races_moisture.csv (NAR公式、status=final),2.2,,unk,rain,,False,False,True
+## banma_band_types_2023_26/outputs/per_race.csv 28
+  H: rid,date,race_no,layer,layer_ja,class_name,type,n_box_in_top3,hit,pay,official_moisture_pct,official_moisture_source,band,effective_moisture_pct,effective_moisture_kind,lag_moisture_pct,s2_has,box,top3,n_scratch_or_dnf,box_scratch_or_dnf,scratch_umaban,box_source,period,source_kind,hold,is_A,subtype
+  R: 20230102-R01,2023-01-02,1,O_normal,≥4歳平場,pure_O,A,0,0,0,1.9,races_moisture.csv (NAR公式、status=final),1%台,2.2,LAG_fallback,2.2,0,4-9-1,5-7-8,0,0,,harness_R_cur_S2both+keep_current,select,harness,,1,nan
+## banma_band_winner_profiles/outputs/leak_d2/races.csv 24
+  H: rid,date,layer,field,own,lag,s1,s2,s2_real,race_no,top3,pays,ri,band_official,band_pre,band_pre_9am,period,prod_box,prod_hit,prod_pay,fc_prevday_P0_mm,fc_prevday_P1_mm,prev_meeting_last_moisture,fc_pit_flag
+  R: 20230102-R01,2023-01-02,O_normal,9,1.9,2.2,2.2,2.2,0,1,5-7-8,5-7-8:17450,0,rain,rain,rain,sel,1-4-9,0,0,,,,
+## banma_band_winner_profiles/outputs/leak_d0/races.csv 24
+  H: rid,date,layer,field,own,lag,s1,s2,s2_real,race_no,top3,pays,ri,band_official,band_pre,band_pre_9am,period,prod_box,prod_hit,prod_pay,fc_prevday_P0_mm,fc_prevday_P1_mm,prev_meeting_last_moisture,fc_pit_flag
+  R: 20230102-R01,2023-01-02,O_normal,9,1.9,2.2,2.2,2.2,0,1,5-7-8,5-7-8:17450,0,rain,rain,rain,sel,1-4-9,0,0,,,,
+## banma_band_winner_profiles/outputs/leak_2025/races.csv 24
+  H: rid,date,layer,field,own,lag,s1,s2,s2_real,race_no,top3,pays,ri,band_official,band_pre,band_pre_9am,period,prod_box,prod_hit,prod_pay,fc_prevday_P0_mm,fc_prevday_P1_mm,prev_meeting_last_moisture,fc_pit_flag
+  R: 20230102-R01,2023-01-02,O_normal,9,1.9,2.2,2.2,2.2,0,1,5-7-8,5-7-8:17450,0,rain,rain,rain,sel,1-4-9,0,0,,,,
+## banma_band_winner_profiles/outputs/leak_d1/races.csv 24
+  H: rid,date,layer,field,own,lag,s1,s2,s2_real,race_no,top3,pays,ri,band_official,band_pre,band_pre_9am,period,prod_box,prod_hit,prod_pay,fc_prevday_P0_mm,fc_prevday_P1_mm,prev_meeting_last_moisture,fc_pit_flag
+  R: 20230102-R01,2023-01-02,O_normal,9,1.9,2.2,2.2,2.2,0,1,5-7-8,5-7-8:17450,0,rain,rain,rain,sel,1-4-9,0,0,,,,
+## banma_band_winner_profiles/shared/races.csv 27
+  H: rid,date,layer,field,own_harness_OWN,lag,s1,s2,s2_real,race_no,top3,pays,ri,band_official,band_pre,band_pre_9am,period,prod_box,prod_hit,prod_pay,fc_prevday_P0_mm,fc_prevday_P1_mm,prev_meeting_last_moisture,fc_pit_flag,official_moisture_pct,official_moisture_source,lag_moisture_pct
+  R: 20230102-R01,2023-01-02,O_normal,9,1.9,2.2,2.2,2.2,0,1,5-7-8,5-7-8:17450,0,rain,rain,rain,sel,1-4-9,0,0,,,,,1.9,races_moisture.csv (NAR公式、status=final),2.2
+## banma_band_winner_profiles/prevday_v2/kit/races.csv 26
+  H: rid,date,layer,field,own_harness_OWN,lag,race_no,top3,pays,ri,band_official,period,prod_box,prod_hit,prod_pay,fc_prevday_P0_mm,fc_prevday_P1_mm,prev_meeting_last_moisture,fc_pit_flag,official_moisture_pct,official_moisture_source,lag_moisture_pct,pred_prevday_moisture,band_prev,band_off,prev_meeting_last_L
+  R: 20230102-R01,2023-01-02,O_normal,9,1.9,2.2,1,5-7-8,5-7-8:17450,0,rain,sel,1-4-9,0,0,,,,,1.9,races_moisture.csv (NAR公式、status=final),2.2,,unk,rain,
+## banma_box4_analysis/november6.csv 9
+  H: race_id,confidence,saved_before_start,top3,rank4,rank4_name,actual_top3,box3,box4
+  R: 20261106-R04,0.744,False,[3, 4, 6],8,ツカサブルージェイ,[6, 5, 3],{'N': 1, 'hits': 0, 'hit_pct': 0.0, 'investment_yen': 600, 'payout_yen': 0, 'ROI_pct': 0.0, 'net_yen': -600},{'N': 1, 'hits': 0, 'hit_pct': 0.0, 'investment_yen': 2400, 'payout_yen': 0, 'ROI_pct': 0.0, 'net_yen': -2400}
+## banma_card_horse_score_experiment/prediction_rows.csv 30
+  H: model,rid,date,rtype,n,pdf_verified,box_pl,box_prod,top_ticket,box_pl_mass,hit_pl,ret_pl,hit_prod,ret_prod,tt_hit,tt_ret,top1_win,top1_in3,n_top3_in_box,spearman,ll_win,ll_unif,rand_hit,hit_rule,ret_rule,hit_pop,ret_pop,hit_C,ret_C,box_pl_eq_prod
+  R: M1,20230102-R01,2023-01-02,pure_O,9,False,[1, 4, 9],[4, 9, 1],[4, 9, 1],0.05738094266609717,0,0,0,0,0,0,0,0,0,-0.11666666666666665,2.2442370356742405,2.1972245773362196,0.011904761904761904,0,0,0,0,0,0,1
+## banma_class_form/outputs/base_reproduction.csv 9
+  H: rid,date,layer,box,hit,pay,leak1049,prod_box,box29
+  R: 20230102-R01,2023-01-02,O_normal,1-4-9,0,0,0,1-4-9,8-7-9
+## banma_class_form/outputs/per_race.csv 11
+  H: rid,date,layer,candidate,base_box,cand_box,base_hit,cand_hit,base_pay,cand_pay,leak1049
+  R: 20230102-R01,2023-01-02,O_normal,C1_cls_wfin4,1-4-9,1-4-9,0,0,0,0,0
+## banma_confidence_backtest_2023_2026/race_predictions.csv 20
+  H: race_id,date,year,moisture,confidence,recommended,confidence_source,axis_past_form,box_umaban,hit,winning_tickets,stake_yen,return_yen,official_trifecta_payouts,model,model_kind,training_segment,has_memuro,source_url,confidence_band
+  R: 20230102-R01,2023-01-02,2023,1.9,0.25,False,baseline,0.4037,[1, 2, 3],False,0,600,0,[{"combo": [5, 7, 8], "yen": 17450}],rain,frozen_final_retrospective,before_or_outside_training_source,False,https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2023%2f01%2f02&k_raceNo=1&k_babaCode=3,<0.5
+## banma_confidence_band_analysis/race_details.csv 26
+  H: race_id,race_date,race_no,version,snapshot_saved_at,scheduled_start_at,timing,recommended,confidence,confidence_band,confidence_source,calibration_stats,tickets,ticket_count,ticket_definition_valid,source_file,prediction_status,cohort,hit,winning_tickets,stake_yen,return_yen,official_trifecta,official_top3,result_status,result_source_urls
+  R: 20261106-R12,2026-11-06,12,legacy-20261106T190648,2026-11-06T19:06:48+09:00,2026-11-06T20:40:00+09:00,prestart,True,0.763,0.7–<0.8,065_070|eq9|wet|normal,{"N": 37, "hit_pct": 8.108, "ROI_pct": 201.67},[[9, 8, 4], [9, 4, 8], [8, 9, 4], [8, 4, 9], [4, 9, 8], [4, 8, 9]],6,True,/workspace/banma_confidence_band_analysis/inputs/legacy_recommendations.json,persisted_legacy,prestart_main,False,0,600,0,[{"combo": [9, 8, 6], "yen": 7870}],[9, 8, 6],final,["https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/Ra
+## banma_confidence_box4_gt08/race_details.csv 29
+  H: race_id,date,year,confidence_raw,box3,box4,fourth_umaban,fourth_name,official_top3_finishers,official_trifecta_payouts,hit3,hit4,winning_tickets3,winning_tickets4,stake3_yen,stake4_yen,return3_yen,return4_yen,profit3_yen,profit4_yen,incremental_stake_yen,incremental_return_yen,incremental_profit_yen,additional_hit,training_segment,has_memuro,source_url,tickets3,tickets4
+  R: 20230103-R11,2023-01-03,2023,0.844,[5, 8, 3],[5, 8, 3, 2],2,ミソギホマレ,[{"finish": 2, "umaban": 2, "name": "ミソギホマレ"}, {"finish": 1, "umaban": 3, "name": "サクラヒメ"}, {"finish": 3, "umaban": 8, "name": "オーシャンウイナー"}],[{"combo": [3, 2, 8], "yen": 2310}],False,True,0,1,600,2400,0,2310,-600,-90,1800,2310,510,True,before_or_outside_training_source,False,https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2023%2f01%2f03&k_raceNo=11&k_babaCode=3,[[3, 5, 8], [3, 8, 5], [5, 3, 8], [5, 8, 3], 
+## banma_confidence_box4_gt08/additional_hits.csv 29
+  H: race_id,date,year,confidence_raw,box3,box4,fourth_umaban,fourth_name,official_top3_finishers,official_trifecta_payouts,hit3,hit4,winning_tickets3,winning_tickets4,stake3_yen,stake4_yen,return3_yen,return4_yen,profit3_yen,profit4_yen,incremental_stake_yen,incremental_return_yen,incremental_profit_yen,additional_hit,training_segment,has_memuro,source_url,tickets3,tickets4
+  R: 20230103-R11,2023-01-03,2023,0.844,[5, 8, 3],[5, 8, 3, 2],2,ミソギホマレ,[{"finish": 2, "umaban": 2, "name": "ミソギホマレ"}, {"finish": 1, "umaban": 3, "name": "サクラヒメ"}, {"finish": 3, "umaban": 8, "name": "オーシャンウイナー"}],[{"combo": [3, 2, 8], "yen": 2310}],False,True,0,1,600,2400,0,2310,-600,-90,1800,2310,510,True,before_or_outside_training_source,False,https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2023%2f01%2f03&k_raceNo=11&k_babaCode=3,[[3, 5, 8], [3, 8, 5], [5, 3, 8], [5, 8, 3], 
+## banma_daily_slump_20261213/baseline_per_race_prod256_v3257.csv 7
+  H: variant,rid,date,layer,period,hit,pay
+  R: PROD_256,20230102-R02,2023-01-02,≤3歳,sel,0,0.0
+## banma_daily_slump_20261213/race_level_20261108_1213_enriched.csv 49
+  H: date,race_no,rid,origin,snapshot_timing,saved_at,snap_ver,which,model_moist,moist_src,v2_eff,recommended,conf,box_method,box_reason,is_graded,card_ver,graded_ver,field,race_name,hit_flag,hit,trifecta_yen,box,top3,n_scr,pr_layer,pr_hit,pr_official,log_actual,has_age4_meta,layer,official,overlap,box_nonfin,n_nonfin,stake,ret,month_regime,band_off,moist_for_base,p_layer,p_layer_heavy,p_overall,m3,p_l,p_lm,table_hit_pct,tri
+  R: 2026-11-08,1,20261108-R01,prestart,prestart,2026-11-08T06:42:09+09:00,pred-20261213T061630JST-5ecb44eab312,rain,1.9,captured_weather,,0,0.25,,,0,,,10,帯広1R ちゃむさんじゅっさい記念Ｃ２−３（２２０万円未満）,,0,0,9-8-10,10-9-5,0,≤3歳,0.0,2.0,2.0,0,≤3歳,2.0,2,0,0,600,0,旧(29特徴/card_score),2%台,2.0,0.0679501698754246,0.0705882352941176,0.0705511811023622,1.8–3.0,0.06908267270668177,0.06911764705882353,8.457,25010
+## banma_daily_slump_20261213/counterfactual_oldprod_0b798fb_1204_1205.csv 11
+  H: rid,date,old_box,old_hit,old_overlap,old_rec,new_box,new_hit,new_overlap,layer,same_box
+  R: 20261204-R01,2026-12-04,2-10-8,0,2,1,8-5-10,0,1,≤3歳,0
+## banma_daily_slump_20261213/baseline257_con_per_race_with_moisture.csv 12
+  H: variant,rid,date,layer,period,hit,pay,official_moisture_pct,band,n_box_in_top3,box_scratch_or_dnf,m3
+  R: OB_PREV_t2.5_w0.5,20250102-R02,2025-01-02,≤3歳,con,0,0.0,2.5,2%台,1,0,1.8–3.0
+## banma_daily_slump_20261213/race_level_20261106_1213.csv 31
+  H: date,race_no,rid,origin,snapshot_timing,saved_at,snap_ver,which,model_moist,moist_src,v2_eff,recommended,conf,box_method,box_reason,is_graded,card_ver,graded_ver,field,race_name,hit_flag,hit,trifecta_yen,box,top3,n_scr,pr_layer,pr_hit,pr_official,log_actual,has_age4_meta
+  R: 2026-11-06,1,20261106-R01,postrace,postrace,2026-11-08T06:42:09+09:00,pred-20261213T061630JST-5ecb44eab312,rain,2.8,race_input_measured,,0,0.25,,,0,,,10,帯広1R エゾノー杯Ｃ２−５（２２０万円未満）,,0,0,8-2-10,3-4-8,0,≤3歳,0.0,2.8,,0
+## banma_daily_slump_20261213/race_level_1204_1213_with_payout_conditional.csv 51
+  H: date,race_no,rid,origin,snapshot_timing,saved_at,snap_ver,which,model_moist,moist_src,v2_eff,recommended,conf,box_method,box_reason,is_graded,card_ver,graded_ver,field,race_name,hit_flag,hit,trifecta_yen,box,top3,n_scr,pr_layer,pr_hit,pr_official,log_actual,has_age4_meta,layer,official,overlap,box_nonfin,n_nonfin,stake,ret,month_regime,band_off,moist_for_base,p_layer,p_layer_heavy,p_overall,m3,p_l,p_lm,table_hit_pct,tri,pb,p_cond
+  R: 2026-12-04,1,20261204-R01,prestart,prestart,2026-12-04T10:03:53+09:00,pred-20261213T061630JST-5ecb44eab312,rain,3.1,moisture_v2,3.1,0,0.25,y_signals,y_layer_signals,0,card-score-age4-v1,graded5-age4-v1,10,帯広1R Ｃ２−２（220万円未満）,,0,0,8-5-10,2-10-7,1,≤3歳,0.0,4.2,4.2,0,≤3歳,4.2,1,0,1,600,0,新(+9案y_signals/AGE4_ELO),4%台,4.2,0.0679501698754246,0.0743801652892562,0.0705511811023622,≥3.0,0.0690826727066817,0.0909090909090909,8.457,5320,<1万,0.13689482470784642
+## banma_daily_slump_20261213/counterfactual_1213_morning_vs_v2.csv 10
+  H: rid,morning_box,morning_hit,morning_overlap,morning_rec,v2_box,v2_hit,v2_overlap,v2_rec,top3
+  R: 20261213-R09,2-7-6,0,1,False,2-7-6,0,1,0,2-1-9
+## banma_exp_high_moisture/outputs/races.csv 13
+  H: rid,date,layer,subtype,field,actual,s2,s2_has,lag,order,hit,pay,top3
+  R: 20230102-R01,2023-01-02,O_normal,pure_O,9,2.2,2.2,0,2.2,4-9-1-8-5-7-3-6-2,0,0,5-7-8
+## banma_fav_flop/outputs/flagged_rows.csv 79
+  H: rid,date,year,layer,leak1049,umaban,pred_rank,pred_score,score_z,gap_to_next_frac,in_official_top3,in_box,status,finish,miss,box,tri_hit,tri_yen,recommended,field_size,official_top3,high_win10,high_win10_20,high_t35,high_t35_70,high_career_t3,high_career_win,high_t310,high_ability,female,gelding,male,bw_drop_ge15,bw_drop_ge20,bw_up_ge15,bw_up_ge20,bw_abs_ge25,class_up,class_down,sled_up_ge20,sled_up_ge10,poor_moist_apt,moist_mismatch,wet_poor_apt,dry_poor_apt,last_dnf,decline_form,decline_vs_career,rest_le7,rest_ge35,rest_ge28,age_le2,age_eq3,age_ge8,few_starts_lt5,wrel_heavy_ge15,wrel_light_le_m15,jockey_changed,scratch_hist_pos,HA_female,HA_bw_drop_ge15,HA_bw_up_ge15,HA_class_up,HA_class_down,HA_sled_up_ge20,HA_poor_moist,HA_moist_mismatch,HA_wet_poor,HA_dry_poor,HA_decline_form,HA_decline_vs_career,HA_rest_le7,HA_rest_ge35,HA_age_le2,HA_age_ge8,HA_jockey_changed,HA_wrel_heavy,HA_wrel_
+  R: 20230102-R01,2023-01-02,2023,O_normal,0,4,1,0.0995128435184835,1.4951832166347447,0.1339274529900001,0,1,finished,9.0,1,4-9-1,0,0.0,0,9,5-7-8,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+## banma_fav_flop/outputs/race_level.csv 13
+  H: rid,date,year,layer,method,recommended,leak1049,field_size,box,official_top3,tri_hit,tri_yen,n_starters
+  R: 20230102-R01,2023-01-02,2023,O_normal,card_score_age4_M1,0,0,9,4-9-1,5-7-8,0,0.0,9
+## banma_fav_flop/outputs/horse_rows.csv 81
+  H: rid,date,year,layer,method,recommended,leak1049,umaban,name,pred_rank,pred_score,score_frac,finish,status,in_official_top3,in_box,field_size,box,tri_hit,tri_yen,official_top3,age,sex,sex_male,sex_gelding,sled_weight,body_weight,body_weight_change,body_weight_change_src,est_moist,moist_bucket,class_rel,class_step,popularity,trainer,trainer_affil,farm,days_since,career_starts,career_wins,career_top3,career_win_rate,career_top3_rate,win_rate_10c,top3_rate_10c,n10c,jockey_changed,last_dnf_can,top3_streak,win_streak,same_moist_gap_last5,same_moist_gap_prev,horse_starts,same_moist_bucket_n,same_moist_bucket_fin_mean,sled_change_prev,sled_change_vs_last3mean,horse_win_streak,horse_win_rate_10,jockey_win_rate_100,last5_fin_mean,last5_fin_std,horse_prev_fin_mean,same_jockey_n,same_jockey_fin_mean,jockey_count,win_rate5,top3_rate5,log_days_since,last_dnf,scratch_hist,w_rel,w_delta_prev,form_last1,
+  R: 20230102-R01,2023-01-02,2023,O_normal,card_score_age4_M1,0,0,4,ホクショウケンシ,1,0.09951284351848359,1.0,9,finished,0,1,9,4-9-1,0,0.0,5-7-8,6.0,牡,1,0,660.0,1053.0,-4.0,official,2.2,wet_ge1.8,lower,kumi,3,村上慎,ばんえい,井内昭夫,3,25,0,7,0.0,0.28,0.0,0.5,10,1,0,2,0,-0.1241005291005291,-0.004199735449735509,24,15,0.33399470899470896,0.0,6.666666666666629,0,0.0,0.08,0.45809523809523806,0.3217638463051989,0.33819444444444446,1,0.1428571428571429,964,0.03428571428571429,0.5285714285714286,1.3862943611198906,0.0,0.0,4
+## banma_fav_sub2_axis_exclusion/per_race_sub2.csv 26
+  H: race_id,date,fav,fav_odds,fav_finish,order,fav_in_box,fav_axis,pU,pS,pred_S1,NEVER_box,NEVER_hit,NEVER_ret,R_BOX_box,R_BOX_hit,R_BOX_ret,R_AXIS_box,R_AXIS_hit,R_AXIS_ret,COMBO_U70_box,COMBO_U70_hit,COMBO_U70_ret,COMBO_S1_70_box,COMBO_S1_70_hit,COMBO_S1_70_ret
+  R: 2023-01-03:03:05,2023-01-03,[6],1.6,4.0,[6, 8, 7, 1, 3, 5, 4, 9, 2],True,True,,,,[6, 8, 7],0,0,[8, 7, 1],0,0,[8, 7, 1],0,0,[6, 8, 7],0,0,[6, 8, 7],0,0
+## banma_fieldlevel/outputs/per_race_real.csv 20
+  H: rid,date,layer,random_expected,prod_box,prod_hit,control_box,control_hit,R1_diffmean_box,R1_diffmean_hit,R2_difftop3_box,R2_difftop3_hit,R3_z_box,R3_z_hit,R4_pct_box,R4_pct_hit,R5_elo_box,R5_elo_hit,R6_tpr_box,R6_tpr_hit
+  R: 20230102-R01,2023-01-02,O_normal,0.0119,4-9-1,0,4-9-1,0,4-9-1,0,4-9-1,0,4-9-1,0,4-9-1,0,9-4-1,0,4-9-1,0
+## banma_full_backtest/outputs/race_level_backtest.csv 18
+  H: rid,date,year,layer,band,graded,src,box,hit,pay,leak1049,memrobo,memrobo_in_box,forced_box,forced_pay,rec,tri_max,graded_n_train
+  R: 20230102-R01,2023-01-02,2023,O_normal,O,,card_M1,1-4-9,0,0,0,0,,,,0,17450,
+## banma_gate_review/outputs/nov_live_gates.csv 15
+  H: race_id,band,box_method,box,hit,payout,cur_rec,confidence,axis_pf,margin34_live,card_mass,model_moist,best_gate,second_gate,conf_timing
+  R: 20261108-R01,Y,model29(pre card-score),8-9-10,0,0,0,0.25,0.6257,0.0151,,1.9,0,0,postrace
+## banma_gate_review/outputs/moisture_scenario_races.csv 34
+  H: race_id,date,band,split,m_lag,rain_lag,model_lag,box_lag,hit29_lag,pay29_lag,conf_lag,rec_lag,hitprod_lag,payprod_lag,m_formula,rain_formula,model_formula,box_formula,hit29_formula,pay29_formula,conf_formula,rec_formula,hitprod_formula,payprod_formula,m_actual,rain_actual,model_actual,box_actual,hit29_actual,pay29_actual,conf_actual,rec_actual,hitprod_actual,payprod_actual
+  R: 20230102-R01,2023-01-02,O,train,2.2,1,rain,8-7-9,0,0,0.25,0,0,0,2.2,1,rain,8-7-9,0,0,0.25,0,0,0,1.9,1,rain,8-7-9,0,0,0.25,0,0,0
+## banma_gate_review/outputs/race_level_dataset.csv 30
+  H: race_id,date,year,band,memuro,field_size,is_grade,grade_official,moist_lag,moist_actual,model29,axis_pf,margin34,margin12,old_conf,old_src,recommended,box29,hit29,pay29,boxcard,hitcard,paycard,card_mass,card_gap34,boxprod,box_source,hit,pay,prod_pop_sum
+  R: 20230102-R01,2023-01-02,2023,O,0,9,1,,2.2,1.9,rain,0.489545177045177,0.04667308926561142,0.030495057833934247,0.25,065_070,0,8-7-9,0,0,1-4-9,0,0,0.05738094266609717,0.020164361252301602,1-4-9,card_M1,0,0,15
+## banma_graded_career/test_boxes.csv 7
+  H: rid,date,grp,name,variant,box,payout
+  R: 20260102-R08,2026-01-02,age4,第48回帯広記念(BG1),card,2-1-3,0
+## banma_half_split/outputs/reconstructed_races.csv 16
+  H: source,race_id,date,year,race_no,half,band,recommended,hit,pay,box,box_source,kind,conf_timing,pdf_unverified_2023q1,band_origin
+  R: reconstructed_walkforward,20230102-R01,2023-01-02,2023,1,前半,O,0,0,0,1-4-9,card_M1,,,1,
+## banma_half_split/outputs/posthoc_reference_races.csv 16
+  H: source,race_id,date,year,race_no,half,band,recommended,hit,pay,box,box_source,kind,conf_timing,pdf_unverified_2023q1,band_origin
+  R: posthoc_reference,20261106-R01,2026-11-06,2026,1,前半,M,0,0,0,2-8-10,,事後再計算,postrace,0,reconstructed_dataset_crossref
+## banma_half_split/outputs/genuine_prerace_races.csv 16
+  H: source,race_id,date,year,race_no,half,band,recommended,hit,pay,box,box_source,kind,conf_timing,pdf_unverified_2023q1,band_origin
+  R: genuine_prerace,20261108-R01,2026-11-08,2026,1,前半,Y,0,0,0,8-9-10,model29(pre card-score),当日発走前,postrace,0,
+## banma_heavy_track/explore_loop_20261201/outputs/per_race_final_T1_O.csv 20
+  H: rid,date,layer,own_official,A0_hit,O_T1_bw_hx_hit,O_T1_bw_r0_hit,O_T1_bw_r05_hit,O_T1_bw_r2_hit,O_T1_any_hx_hit,O_T1_any_r0_hit,O_T1_any_r05_hit,O_T1_any_r2_hit,O_T1_m12_r05_hit,O_T1_m12_hx_hit,O_T1_chaos_r0_hit,O_T1_chaos_r05_hit,O_T1r2_chaos_r025_hit,O_T1r2_chaos_any_r0_hit,O_T1r2_chaos_r0_m12hx_hit
+  R: 20230102-R01,2023-01-02,O_normal,1.9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+## banma_heavy_track/explore_loop_20261201/outputs/per_race_final_selected.csv 21
+  H: rid,date,layer,own_official,A0_hit,T1_Y_sel_m12_w025_hit,T1_O_sel_chaos_r0_hit,T1_combo_sel_hit,T1_Y_r1pick_m12_w05_hit,T1_Y_bw_x0_hit,T1_Y_bw_w05_hit,T1_O_bw_hx_hit,T1_O_bw_r0_hit,T2_sel_s2sw_thr20_hit,T2_r1pick_trown_s2sw_hit,T2_trown_hit,T2_trown_v1feat_hit,T2_int_s2_trown_hit,T2_s2sw_int_hit,T3_sel_field3_soft4_hit,T3_exp3_soft15_hit
+  R: 20230102-R01,2023-01-02,O_normal,1.9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+## banma_heavy_track/explore_loop_20261201/outputs/per_race_final_T3.csv 17
+  H: rid,date,layer,own_official,A0_hit,T3_season4_soft2_hit,T3_season4_soft4_hit,T3_raceno3_soft2_hit,T3_raceno3_soft4_hit,T3_field3_soft2_hit,T3_field3_soft4_hit,T3_exp3_soft2_hit,T3_exp3_soft4_hit,T3_season4_hard_hit,T3r2_field3_soft15_hit,T3r2_season4_soft15_hit,T3r2_exp3_soft15_hit
+  R: 20230102-R01,2023-01-02,O_normal,1.9,0,0,0,0,0,0,0,0,0,0,0,0,0
+## banma_heavy_track/explore_loop_20261201/outputs/per_race_final_T2.csv 14
+  H: rid,date,layer,own_official,A0_hit,T2_trown_hit,T2_trown_v1feat_hit,T2_trown_s2sw_hit,T2_int_s2_trown_hit,T2_s2_int_trown_hit,T2r2_s2sw_int_hit,T2r2_s2sw_sep_hit,T2r2_s2sw_thr16_hit,T2r2_s2sw_thr20_hit
+  R: 20230102-R01,2023-01-02,O_normal,1.9,0,0,0,0,0,0,0,0,0,0
+## banma_heavy_track/explore_loop_20261201/outputs/per_race_r1_t3.csv 14
+  H: rid,date,layer,own_official,A0_hit,T3_season4_soft2_hit,T3_season4_soft4_hit,T3_raceno3_soft2_hit,T3_raceno3_soft4_hit,T3_field3_soft2_hit,T3_field3_soft4_hit,T3_exp3_soft2_hit,T3_exp3_soft4_hit,T3_season4_hard_hit
+  R: 20230102-R01,2023-01-02,O_normal,1.9,0,0,0,0,0,0,0,0,0,0
+## banma_heavy_track/explore_loop_20261201/outputs/per_race_r1_t1.csv 20
+  H: rid,date,layer,own_official,A0_hit,A0_rerun_hit,T1_bw_x0_hit,T1_bw_w025_hit,T1_bw_w05_hit,T1_bw_w2_hit,T1_any_x0_hit,T1_any_w025_hit,T1_any_w05_hit,T1_any_w2_hit,T1_sled_x0_hit,T1_sled_w05_hit,T1_m12_w05_hit,T1_m12_w2_hit,T1_chaos_x0_hit,T1_chaos_w05_hit
+  R: 20230102-R01,2023-01-02,O_normal,1.9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+## banma_heavy_track/explore_loop_20261201/outputs/per_race_r1_t2.csv 10
+  H: rid,date,layer,own_official,A0_hit,T2_trown_hit,T2_trown_v1feat_hit,T2_trown_s2sw_hit,T2_int_s2_trown_hit,T2_s2_int_trown_hit
+  R: 20230102-R01,2023-01-02,O_normal,1.9,0,0,0,0,0,0
+## banma_heavy_track/explore_loop_20261201/outputs/per_race_r1_t1combo.csv 6
+  H: rid,date,layer,own_official,A0_hit,T1_combo_hit
+  R: 20230102-R01,2023-01-02,O_normal,1.9,0,0
+## banma_heavy_track/explore_loop_20261201/outputs/per_race_final_T1_Y.csv 27
+  H: rid,date,layer,own_official,A0_hit,T1_bw_x0_hit,T1_bw_w025_hit,T1_bw_w05_hit,T1_bw_w2_hit,T1_any_x0_hit,T1_any_w025_hit,T1_any_w05_hit,T1_any_w2_hit,T1_sled_x0_hit,T1_sled_w05_hit,T1_m12_w05_hit,T1_m12_w2_hit,T1_chaos_x0_hit,T1_chaos_w05_hit,T1r2_m12_w075_hit,T1r2_m12_w025_hit,T1r2_m12_x0_hit,T1r2_sled_w025_hit,T1r2_m12w05_sledx0_hit,T1r2_m12w05_bwx0_hit,T1r3_m12_w0125_hit,T1r3_m12_w0375_hit
+  R: 20230102-R01,2023-01-02,O_normal,1.9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+## banma_heavy_track/explore_loop_20261201/outputs/per_race_r1_t1O.csv 17
+  H: rid,date,layer,own_official,A0_hit,O_T1_bw_hx_hit,O_T1_bw_r0_hit,O_T1_bw_r05_hit,O_T1_bw_r2_hit,O_T1_any_hx_hit,O_T1_any_r0_hit,O_T1_any_r05_hit,O_T1_any_r2_hit,O_T1_m12_r05_hit,O_T1_m12_hx_hit,O_T1_chaos_r0_hit,O_T1_chaos_r05_hit
+  R: 20230102-R01,2023-01-02,O_normal,1.9,0,0,0,0,0,0,0,0,0,0,0,0,0
+## banma_hist_slumps_2023_26/backtest_per_race_v2_v3.csv 16
+  H: rid,grp,v2_hit,v2_pay,v3_hit,v3_pay,y_model_used,date,race_no,layer_ja,official_moisture_pct,period,source_kind,pred_prevday_moisture,band_prev,pay_v2
+  R: 20230102-R01,O_normal,0,0.0,0,0.0,,2023-01-02,1,≥4歳平場,1.9,select,harness,,unk,0.0
+## banma_hist_slumps_2023_26/live_model_moisture_check.csv 16
+  H: rid,date,asOf,kind,which,moist,msel,msrc,timing,snap,official_moisture_pct,hit,layer,err,bm,bo
+  R: 20261108-R01,2026-11-08,2026-11-01,final,rain,1.9,1.9,captured_weather,forecast,prestart,2.0,0,≤3歳,-0.10000000000000009,R,R
+## banma_hist_slumps_2023_26/all_per_race_2023_20261213.csv 13
+  H: date,race_no,rid,scoring,layer,hit,pay,hit_v2,off,yhat,band_prev,y_model,period
+  R: 2023-01-02,1,20230102-R01,backtest_replay,≥4歳平場,0,0.0,0,1.9,,unk,,select
+## banma_hist_slumps_2023_26/live_per_race_20261108_1213.csv 15
+  H: date,race_no,rid,source,snap_ts,snap_timing,layer,hit,pay,recommended,official_moisture_pct,model_which,prevday_yhat,per_race_hit,top3
+  R: 2026-11-08,1,20261108-R01,live_saved,2026-11-08T06:42:09+09:00,prestart,≤3歳,0,0,0,2.0,rain,,0.0,10-9-5
+## banma_interactions/outputs/per_race.csv 38
+  H: rid,date,layer,Y:A0_hit,Y:I1_u_m_hit,Y:I2a_ratio_hit,Y:I2b_ratio_rel_hit,Y:I2c_rel_x_hit,Y:I3a_cls_l5_hit,Y:I3b_cls_f1_hit,Y:I4a_m_sledchg_hit,Y:I4b_age_sled_hit,Y:I4c_m_l5_hit,Y:I4d_field_u_hit,Y:I4e_m_bodyrel_hit,Y:I4f_m_sledrel_hit,Y:C1_all_hit,Y:C2_core_hit,Y:C3_seltop:I2b_ratio_rel+I4a_m_sledchg+I3a_cls_l5_hit,O:A0_hit,O:I1_u_m_hit,O:I2a_ratio_hit,O:I2b_ratio_rel_hit,O:I2c_rel_x_hit,O:I2d_raw_hit,O:I3a_cls_l5_hit,O:I3b_cls_f1_hit,O:I4a_m_sledchg_hit,O:I4b_age_sled_hit,O:I4c_m_l5_hit,O:I4d_field_u_hit,O:I4e_m_bodyrel_hit,O:I4f_m_sledrel_hit,O:C1_all_hit,O:C2_core_hit,O:C3_seltop:I3b_cls_f1+I2a_ratio+I2b_ratio_rel_hit,B:B_naive_hit,final_hit
+  R: 20230102-R01,2023-01-02,O_normal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+## banma_jockey/outputs/per_race_real.csv 29
+  H: rid,date,layer,field,nofeature_expected_hit,control_box,A1_cat_m100_box,A2_cat_m500_box,B1_rate365_k30_box,B2_rate365_k30_n_box,B3_rate365_raw_n_box,B4_rateall_k30_n_box,b_prod_recorded_box,control_hit,A1_cat_m100_hit,A2_cat_m500_hit,B1_rate365_k30_hit,B2_rate365_k30_n_hit,B3_rate365_raw_n_hit,B4_rateall_k30_n_hit,b_prod_recorded_hit,control_pay,A1_cat_m100_pay,A2_cat_m500_pay,B1_rate365_k30_pay,B2_rate365_k30_n_pay,B3_rate365_raw_n_pay,B4_rateall_k30_n_pay,b_prod_recorded_pay
+  R: 20230102-R01,2023-01-02,O_normal,9,0.011905,4-9-1,9-4-1,9-4-1,4-9-1,4-9-1,4-9-1,4-9-1,4-9-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+## banma_knn_rejection_validation/race_details.csv 40
+  H: race_id,date,year,moisture,confidence,recommended,confidence_source,axis_past_form,box_umaban,hit,winning_tickets,stake_yen,return_yen,official_trifecta_payouts,model,model_kind,training_segment,has_memuro,source_url,old_confidence,old_band,new_band,nearest_n,nearest_status,eligible,hit_rate,roi_multiple,neighbor_hits,neighbor_firsthalf_n,neighbor_firsthalf_hits,neighbor_lasthalf_n,neighbor_lasthalf_hits,neighbor_max_distance,neighbor_ids,neighbor_hit_ids,wilson_lower,neighbor_both_halves_hit,fixed_consistency_pass,walkforward_pass,fullperiod_posthoc_pass
+  R: 20230102-R01,2023-01-02,2023,1.9,0,False,baseline,0.4037,[1, 2, 3],False,0,600,0,[{"combo": [5, 7, 8], "yen": 17450}],rain,frozen_final_retrospective,before_or_outside_training_source,False,https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2023%2f01%2f02&k_raceNo=1&k_babaCode=3,0.25,<.5,<.5,0,insufficient_history,0,0,0,0,0,0,0,0,,[],[],0.0,False,False,False,False
+## banma_lambda_confidence_experiment/race_summary.csv 20
+  H: race_id,date,year,strict_eligible,eligibility_reason,model_month,model_max_training_date,feature_history_max_date,moisture_proxy,band,recommended_gate,recommended_usable,confidence_score,box,hit,stake_yen,return_yen,neighbor_n,effective_n,hold_reasons
+  R: 20230102-R01,2023-01-02,2023,True,complete_unchanged_field,2023-01,2022-12-30,2022-12-30,2.3249999999999997,hold,False,False,,[8, 7, 9],False,600,0,8,7.268013454658058,["raw_n_below30", "effective_n_below20", "fewer_than2_hit_dates", "half_effective_n_below5"]
+## banma_mixed_class/outputs/box_per_race.csv 11
+  H: rid,date,layer,hit,pay,mixed,n_higher_in_box,n_higher_field,n_top_in_box,n_top_field,n
+  R: 20230102-R01,2023-01-02,O_normal,0,0,True,0,1,0,1,9
+## banma_moisture_bands/outputs/race_level.csv 35
+  H: rid,date,year,race_no,layer,recommended,leak1049,period,pred_origin,field_size,box,tri_hit,tri_yen,moisture_actual,moisture_status,band2_actual,band3_actual,rain_bin_actual,rain_nb_actual,has_pred_c,season_group,pred_C_raw,pred_C_rounded,pred_C_M7_raw,pred_C_M7_rounded,err_C,err_C_M7,abs_err_C,abs_err_C_M7,band2_pred_C,band3_pred_C,rain_bin_pred_C,band2_pred_C_M7,band3_pred_C_M7,rain_bin_pred_C_M7
+  R: 20230102-R01,2023-01-02,2023,1,O_normal,0,0,before_frozen_train,walkforward_reconstructed,9,4-9-1,0,0.0,1.9,final,[0, 2),[0, 3),>=1.8,[1.8, 2.0),0,,,,,,,,,,,,,,,
+## banma_moisture_pairs.csv 23
+  H: race_id,date,race_no,saved_at_asia_tokyo,start_at_asia_tokyo,saved_before_start,stored_moisture,stored_value_class,forecast_moisture_pct,forecast_issued_at,actual_moisture_pct,actual_band,forecast_band,error_pp,absolute_error_pp,stored_input_minus_official_pp,recommended,source_url,weather,memro_participant,hit,trifecta_payout_available,return_yen
+  R: 20261106-R01,2026-11-06,1,2026-11-06T19:06:48+09:00,2026-11-06T14:20:00+09:00,False,2.8,measured_input_not_forecast,,,2.8,wet_1.8_lt3,unknown,,,0.0,False,https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f11%2f06&k_raceNo=1&k_babaCode=3,晴,False,False,True,0
+## banma_moisture_usage/outputs/race_boxes.csv 34
+  H: rid,date,layer,official_top3,current_box,recommended,leak1049,th_1.2_box,th_1.5_box,th_1.8_box,th_2.0_box,th_2.5_box,th_3.0_box,th_3.5_box,never_rain_box,always_rain_box,th_1.2_hit,th_1.5_hit,th_1.8_hit,th_2.0_hit,th_2.5_hit,th_3.0_hit,th_3.5_hit,never_rain_hit,always_rain_hit,th_1.2_rain,th_1.5_rain,th_1.8_rain,th_2.0_rain,th_2.5_rain,th_3.0_rain,th_3.5_rain,never_rain_rain,always_rain_rain
+  R: 20230102-R01,2023-01-02,O_normal,5-7-8,4-9-1,0,0,4-9-1,4-9-1,4-9-1,4-9-1,4-9-1,4-9-1,4-9-1,4-9-1,4-9-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+## banma_nov2026_summary/per_race.csv 28
+  H: race_id,date,race_no,race_name,kind,snapshot_timing,confidence_timing,recommended,confidence,box,top3,trifecta_combo,trifecta_yen,hit,stake,payout,included,exclusion_reason,result_status,dead_heat,abnormal,box_abnormal,n_in_money,set_equals_in_money,snapshot_saved_at,scheduled_start_at,snapshot_version,prediction_origin
+  R: 20261106-R01,2026-11-06,1,帯広1R エゾノー杯Ｃ２−５（２２０万円未満）,事後再計算,postrace,postrace,false,0.25,8-2-10,3-4-8,3-4-8,25840,false,600,0,True,,final,,,,3,False,2026-11-08T06:42:09+09:00,2026-11-06T14:20:00+09:00,pred-20261122T102402JST-236d05d42703,snapshot
+## banma_nov_summary/nov_races.csv 13
+  H: race_id,date,kind,recommended,confidence,box,top3,hit,stake,payout,saved_at,conf_timing,snapshot_version
+  R: 20261106-R01,2026-11-06,事後再計算,False,0.25,2-8-10,3-4-8,0,600,0,2026-11-08T06:42:09+09:00,postrace,pred-20261115T095331JST-52d7d4cd93c4
+## banma_nov_summary_v2/nov_races.csv 19
+  H: race_id,date,race_no,kind,snapshot_timing,confidence_timing,recommended,confidence,box,top3,trifecta_combo,trifecta_yen,hit,stake,payout,snapshot_saved_at,scheduled_start_at,snapshot_version,prediction_origin
+  R: 20261106-R01,2026-11-06,1,事後再計算,postrace,postrace,False,0.25,8-2-10,3-4-8,3-4-8,25840,0,600,0,2026-11-08T06:42:09+09:00,2026-11-06T14:20:00+09:00,pred-20261115T095331JST-52d7d4cd93c4,
+## banma_rain_review_20261206/outputs/per_race.csv 63
+  H: rid,date,layer,gate_s2,lag_prev_official,own_official,B_cur_box,B_norm_box,R_rainonly_box,R_A0_old_box,R_cur_S2both_box,F1_d90_box,F1_d180_box,F1_d365_box,F1_r20_box,F1_r50_box,F1_r100_box,F1_lam085_box,F1_lam097_box,F2_g20_box,F2_g25_box,F2_g35_box,F2_g40_box,F2_g25_l30_box,F2_g35_l30_box,F3_sep_box,F3_sep_nodecay_box,F3_sep_r10_box,F3_int_ownfeat_box,F3_int_moist_box,F3_int_r10_box,F5_rain_d180_box,F5_rain_thr15_box,F5_rain_thr22_box,B_cur_hit,B_norm_hit,R_rainonly_hit,R_A0_old_hit,R_cur_S2both_hit,F1_d90_hit,F1_d180_hit,F1_d365_hit,F1_r20_hit,F1_r50_hit,F1_r100_hit,F1_lam085_hit,F1_lam097_hit,F2_g20_hit,F2_g25_hit,F2_g35_hit,F2_g40_hit,F2_g25_l30_hit,F2_g35_l30_hit,F3_sep_hit,F3_sep_nodecay_hit,F3_sep_r10_hit,F3_int_ownfeat_hit,F3_int_moist_hit,F3_int_r10_hit,F5_rain_d180_hit,F5_rain_thr15_hit,F5_rain_thr22_hit,trifecta_yen_if_hit_B_cur
+  R: 20230102-R01,2023-01-02,O_normal,2.2,2.2,1.9,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,9-4-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+## banma_rebuild/outputs/per_race_orders.csv 51
+  H: rid,date,layer,subtype,keep_current,A0,cur_repro,D_lam090,D_lam095,D_lam098,D_nodecay,D_win250,F_bw,F_card,F_card_bw,S_logit,S_pl,S_pl_box,L_noloop_cur,O_ridge36,O_ridge_full,H_base,H_norain,H_rain25,H_heavy30,L_noloop,L_weekly,L_monthly,L_win120,L_errw1,L_missw,cur_repro@stage1,H_base@stage1,H_norain@stage1,H_rain25@stage1,H_heavy30@stage1,cur_repro@stage2,H_base@stage2,H_norain@stage2,H_rain25@stage2,H_heavy30@stage2,cur_repro@prevobs,H_base@prevobs,H_norain@prevobs,H_rain25@prevobs,H_heavy30@prevobs,L_fbjs,COMPOSITE,X_COMPOSITE_Yonly,X_PL_lam098,X_PL_nodecay_win250
+  R: 20230102-R01,2023-01-02,O_normal,pure_O,4-9-1-8-5-7-3-6-2,4-9-1-8-5-7-3-6-2,4-9-1-8-5-7-3-6-2,4-9-1-8-5-7-3-6-2,4-9-1-8-5-7-3-6-2,4-9-1-8-5-7-3-6-2,4-9-1-8-5-7-3-6-2,4-9-1-8-5-7-3-6-2,4-9-1-8-5-7-3-6-2,4-9-1-8-5-7-3-6-2,4-9-1-8-5-7-3-6-2,4-9-1-8-5-7-3-6-2,4-9-1-8-5-7-3-6-2,4-9-1-8-5-7-3-6-2,4-9-1-8-5-7-3-6-2,8-9-7-5-6-4-1-3-2,9-8-7-5-6-4-1-3-2,8-9-7-5-6-4-1-3-2,8-9-7-5-4-3-6-1-2,8-9-7-5-4-3-6-1-2,8-9-7-5-6-4-1-3-2,8-9-7-5-6-4-1-3-2,8-9-7-5-6-4-1-3-2,8-9-7-5-6-4-1-3-2,8-9-5-4-3-7-1-6-2,8-9-7-5-6-
+## banma_record4_lambda_features/per_race.csv 47
+  H: rid,date,rtype,graded,n,box_C,hit_C,ret_C,box_C_raw_min5,hit_C_raw_min5,ret_C_raw_min5,box_C_pct_min5,hit_C_pct_min5,ret_C_pct_min5,box_C_raw_min10,hit_C_raw_min10,ret_C_raw_min10,box_C_pct_min10,hit_C_pct_min10,ret_C_pct_min10,box_C_raw_min5_with2022,hit_C_raw_min5_with2022,ret_C_raw_min5_with2022,box_C_pct_min5_with2022,hit_C_pct_min5_with2022,ret_C_pct_min5_with2022,box_M1,hit_M1,ret_M1,box_M1_raw_min5,hit_M1_raw_min5,ret_M1_raw_min5,box_M1_pct_min5,hit_M1_pct_min5,ret_M1_pct_min5,box_M1_raw_min10,hit_M1_raw_min10,ret_M1_raw_min10,box_M1_pct_min10,hit_M1_pct_min10,ret_M1_pct_min10,box_M1_raw_min5_with2022,hit_M1_raw_min5_with2022,ret_M1_raw_min5_with2022,box_M1_pct_min5_with2022,hit_M1_pct_min5_with2022,ret_M1_pct_min5_with2022
+  R: 20230102-R01,2023-01-02,pure_O,False,9,7-8-9,0,0.0,7-8-9,0,0.0,7-8-9,0,0.0,7-8-9,0,0.0,7-8-9,0,0.0,7-8-9,0,0.0,7-8-9,0,0.0,1-4-9,0,0.0,1-4-9,0,0.0,1-4-9,0,0.0,1-4-9,0,0.0,1-4-9,0,0.0,1-4-9,0,0.0,1-4-9,0,0.0
+## banma_record_rank_features/per_race.csv 65
+  H: rid,date,rtype,n,pdf_period,box_C,hit_C,ret_C,box_M1,hit_M1,ret_M1,box_1b_Cbonus_min5,hit_1b_Cbonus_min5,ret_1b_Cbonus_min5,box_1b_M1bonus_min5,hit_1b_M1bonus_min5,ret_1b_M1bonus_min5,box_2b_Cpct_min5,hit_2b_Cpct_min5,ret_2b_Cpct_min5,box_2a_M2a_min5,hit_2a_M2a_min5,ret_2a_M2a_min5,box_1b_Cbonus_min10,hit_1b_Cbonus_min10,ret_1b_Cbonus_min10,box_1b_M1bonus_min10,hit_1b_M1bonus_min10,ret_1b_M1bonus_min10,box_2b_Cpct_min10,hit_2b_Cpct_min10,ret_2b_Cpct_min10,box_2a_M2a_min10,hit_2a_M2a_min10,ret_2a_M2a_min10,box_1b_Cbonus_min5_with2022,hit_1b_Cbonus_min5_with2022,ret_1b_Cbonus_min5_with2022,box_1b_M1bonus_min5_with2022,hit_1b_M1bonus_min5_with2022,ret_1b_M1bonus_min5_with2022,box_2b_Cpct_min5_with2022,hit_2b_Cpct_min5_with2022,ret_2b_Cpct_min5_with2022,box_2a_M2a_min5_with2022,hit_2a_M2a_min5_with2022,ret_2a_M2a_min5_with2022,axisC_min5_starts,axisC_min5_top3rate,axisC_min5_group,axisM1_min
+  R: 20230102-R01,2023-01-02,pure_O,9,False,7-8-9,0,0.0,1-4-9,0,0.0,7-8-9,0,0.0,1-4-9,0,0.0,7-8-9,0,0.0,1-4-9,0,0.0,7-8-9,0,0.0,1-4-9,0,0.0,7-8-9,0,0.0,1-4-9,0,0.0,7-8-9,0,0.0,1-4-9,0,0.0,7-8-9,0,0.0,1-4-9,0,0.0,0,,insufficient,0,,insufficient,0,,insufficient,0,,insufficient,26,0.34615384615384615,gt30,25,0.28,le30
+## banma_results_20261116/comparison_table.csv 12
+  H: R,発走,レース名,判定,自信度,BOX,着順1-3,三連複,三連単,的中,払戻円,備考
+  R: 1,14:25,ゆたか生誕５５周年記念Ｃ２－７,推奨,0.368,3-1-6,3-4-5,3-4-5 1420円,3-4-5 4620円,不的中,0,
+## banma_results_20261121/comparison_table.csv 17
+  H: race_id,race_no,recommended,confidence,snapshot_box,predjson_box,box_same_as_predjson,top3,trifecta_combo,trifecta_yen,trio_combo,trio_yen,hit,stake,payout,snapshot_saved_at,snapshot_timing
+  R: 20261121-R01,1,True,0.725,5-2-8,5-2-8,True,2-5-8,5-8-2,5930,2-5-8,880,1,600,5930,2026-11-20T21:11:10+09:00,prestart
+## banma_roi_based/outputs/per_race.csv 69
+  H: rid,date,layer,A0_box,A0_bet,A0_pay,R_Y_logpay_box,R_Y_logpay_bet,R_Y_logpay_pay,R_Y_sqrtpay_box,R_Y_sqrtpay_bet,R_Y_sqrtpay_pay,R_Y_linpay_box,R_Y_linpay_bet,R_Y_linpay_pay,R_Y_upset2_box,R_Y_upset2_bet,R_Y_upset2_pay,R_Y_paytarget_box,R_Y_paytarget_bet,R_Y_paytarget_pay,R_O_logpay_box,R_O_logpay_bet,R_O_logpay_pay,R_O_sqrtpay_box,R_O_sqrtpay_bet,R_O_sqrtpay_pay,B_ev_top4_box,B_ev_top4_bet,B_ev_top4_pay,B_ev_top5_box,B_ev_top5_bet,B_ev_top5_pay,B_ev_top4_cap_box,B_ev_top4_cap_bet,B_ev_top4_cap_pay,B_ev_top4_field_box,B_ev_top4_field_bet,B_ev_top4_field_pay,B_ev_top4_m10_box,B_ev_top4_m10_bet,B_ev_top4_m10_pay,B_fix_124_box,B_fix_124_bet,B_fix_124_pay,B_fix_134_box,B_fix_134_bet,B_fix_134_pay,C_layer80_box,C_layer80_bet,C_layer80_pay,C_cell80_box,C_cell80_bet,C_cell80_pay,C_cell100_box,C_cell100_bet,C_cell100_pay,C_cellm80_box,C_cellm80_bet,C_cellm80_pay,R_combo_box,R_combo_bet,R_combo_p
+  R: 20230102-R01,2023-01-02,O_normal,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0,4-9-8,1,0,4-1-8,1,0,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0,4-9-1,1,0
+## banma_seasonal_4season_20261214/season_year_compare.csv 16
+  H: 季節,年,レース数,開催日数,本番v3_的中,SEL_PICK_的中,的中差,新規的中,外れた分,本番v3_的中率%,SEL_PICK_的中率%,本番v3_払戻円,SEL_PICK_払戻円,本番v3_ROI%,SEL_PICK_ROI%,ROI差pt
+  R: 冬,2025,460,39,38,40,2,2,0,8.26,8.7,247250,253560,89.58,91.87,2.29
+## banma_seasonal_4season_20261214/season_compare.csv 16
+  H: 季節,層,レース数,開催日数,本番v3_的中,SEL_PICK_的中,的中差,新規的中,外れた分,本番v3_的中率%,SEL_PICK_的中率%,本番v3_払戻円,SEL_PICK_払戻円,本番v3_ROI%,SEL_PICK_ROI%,ROI差pt
+  R: 冬,全層,760,64,66,67,1,2,1,8.68,8.82,400700,394470,87.87,86.51,-1.36
+## banma_seasonal_4season_20261214/changed_races.csv 11
+  H: date,rid,layer,season,year,prod_hit,sel_hit,変化,prod_pay,sel_pay,払戻差
+  R: 2025-02-17,20250217-R08,O,冬,2025,0,1,新規的中,0,1140,1140
+## banma_seasonal_4season_20261214/per_race_confirm.csv 11
+  H: rid,date,layer,prod_hit,prod_pay,sel_hit,sel_pay,month,season,year,ym
+  R: 20250102-R02,2025-01-02,Y,0,0,0,0,1,冬,2025,2025-01
+## banma_seasonal_why_20261214/outputs/diff_races_hit_changed.csv 22
+  H: rid,date,R,period,season,official_moisture,band,field,class_raw,sled_min,sled_max,prevday_yhat,box_prod,box_sel,finish_123,trifecta_pay_yen,outcome,prod_pay,sel_pay,out_prod,in_sel,finish_order_123
+  R: 20230204-R11,2023-02-04,11,sel,冬,1.9,雨(1.8-3.0),10,オープン,770.0,800.0,2.1,4-6-7,3-4-6,3-4-6,7020,gain,0,7020,7,3,6-4-3
+## banma_shadow/results/age4_per_race.csv 28
+  H: race_id,date,race_no,layer,saved_before_post,history_complete,control_matches_production,eligible,reason,prod_box,control_box,AGE4_BASE_box,AGE4_C1_LIVE_box,AGE4_ELO_box,result_123,trifecta_yen,prod_hit,prod_return,AGE4_BASE_hit,AGE4_BASE_return,AGE4_C1_LIVE_hit,AGE4_C1_LIVE_return,AGE4_ELO_hit,AGE4_ELO_return,plus9_hit,plus9_return,snapshot_file,settled_at
+  R: 20261204-R01,2026-12-04,1,≤3歳,1,1,1,0,not_pure_O_flat,8-5-10,8-5-10,8-5-10,8-5-10,8-5-10,2-10-7,5320,0,0,0,0,0,0,0,0,0,0,20261204_age4.json,2026-12-06T21:33:59+09:00
+## banma_shadow/results/per_race_results.csv 24
+  H: race_id,date,race_no,scheduled_start_at,snapshot_file,snapshot_created_at,saved_before_post,control_matches_production,y_layer,shadow_path,gate_pct,official_moisture_pct,differs,prod_box,shadow_box,result_123,trifecta_yen,prod_hit,prod_return,shadow_hit,shadow_return,prod_version_paired,prod_box_published_at_settle,settled_at
+  R: 20261204-R01,2026-12-04,1,2026-12-04T13:55:00+09:00,20261204_pre.json,2026-12-04T12:42:44+09:00,1,1,1,heavy_int,3.1,4.2,0,8-5-10,8-5-10,2-10-7,5320,0,0,0,0,pred-20261204T101041JST-21e2dbab6164,8-5-10,2026-12-06T21:33:56+09:00
+## banma_shadow/dryrun/results_vs_control_20261128_20261129_20261130.csv 22
+  H: race_id,date,race_no,scheduled_start_at,snapshot_file,snapshot_created_at,saved_before_post,control_matches_production,y_layer,shadow_path,gate_pct,official_moisture_pct,differs,prod_box,shadow_box,result_123,trifecta_yen,prod_hit,prod_return,shadow_hit,shadow_return,settled_at
+  R: 20261128-R01,2026-11-28,1,2026-11-28T14:10:00+09:00,20261128_dryrun_force20261128_153144.json,2026-12-01T15:31:44+09:00,1,0,1,rain_own,2.5,3.5,0,8-9-10,8-9-10,9-8-10,3350,1,3350,1,3350,2026-12-01T15:33:44+09:00
+## banma_shadow/dryrun/age4_results_20261128_20261129_20261130.csv 28
+  H: race_id,date,race_no,layer,saved_before_post,history_complete,control_matches_production,eligible,reason,prod_box,control_box,AGE4_BASE_box,AGE4_C1_LIVE_box,AGE4_ELO_box,result_123,trifecta_yen,prod_hit,prod_return,AGE4_BASE_hit,AGE4_BASE_return,AGE4_C1_LIVE_hit,AGE4_C1_LIVE_return,AGE4_ELO_hit,AGE4_ELO_return,plus9_hit,plus9_return,snapshot_file,settled_at
+  R: 20261128-R01,2026-11-28,1,≤3歳,0,1,1,0,not_pure_O_flat,9-10-8,9-10-8,9-10-8,9-10-8,9-10-8,9-8-10,3350,1,3350,1,3350,1,3350,1,3350,1,3350,20261128_age4_dryrun_141435.json,2026-12-02T14:17:37+09:00
+## banma_shadow/dryrun/results_vs_published_20261128_20261129_20261130.csv 22
+  H: race_id,date,race_no,scheduled_start_at,snapshot_file,snapshot_created_at,saved_before_post,control_matches_production,y_layer,shadow_path,gate_pct,official_moisture_pct,differs,prod_box,shadow_box,result_123,trifecta_yen,prod_hit,prod_return,shadow_hit,shadow_return,settled_at
+  R: 20261128-R01,2026-11-28,1,2026-11-28T14:10:00+09:00,20261128_dryrun_force20261128_153144.json,2026-12-01T15:31:44+09:00,1,0,1,rain_own,2.5,3.5,0,9-10-8,8-9-10,9-8-10,3350,1,3350,1,3350,2026-12-01T15:33:44+09:00
+## banma_sled_moisture/outputs/race_level.csv 36
+  H: rid,date,period,layer,race_no,official_moisture_pct,band4,lt1,prod252_hit,prod252_pay,box,n_box_in_top3,is_A,miss_type,n_card,n_starter,sled_mean,sled_median,sled_sd,sled_mean_starter,sled_median_starter,sled_sd_starter,resid_mean,resid_mean_starter,resid_season_mean,age_mean,class_raw,class_nunique,season_days,box_sled_weight_mean,box_sled_rel_mean,box_sled_change_prev_mean,box_sled_change_vs_last3mean_mean,box_sled_vs_best_top3_mean,box_sled_rel_n,box_sled_change_prev_n
+  R: 20230102-R01,2023-01-02,sel,O_normal,1,1.9,1%台,False,0,0,5-8-9,2,0,C,9.0,9.0,655.5555555555555,660.0,8.819171036881968,655.5555555555555,660.0,8.819171036881968,34.41294436984592,34.41294436984592,-0.967435205121357,6.555555555555555,B4-9,1.0,276,660.0,4.444444444444457,16.666666666666668,16.666666666666668,-10.0,3,3
+## banma_sled_moisture/race_spread/race_spread_level.csv 59
+  H: rid,date,period,layer,race_no,official_moisture_pct,band4,lt1,prod252_hit,prod252_pay,box,n_box_in_top3,is_A,miss_type,n_card,n_starter,sled_mean,sled_median,sled_sd,sled_mean_starter,sled_median_starter,sled_sd_starter,resid_mean,resid_mean_starter,resid_season_mean,age_mean,class_raw,class_nunique,season_days,box_sled_weight_mean,box_sled_rel_mean,box_sled_change_prev_mean,box_sled_change_vs_last3mean_mean,box_sled_vs_best_top3_mean,box_sled_rel_n,box_sled_change_prev_n,prod255_hit,prod255_pay,box255,band3,period2,n_st,sled_mean_st,spread_range,spread_sd,spread_tb3,age_sd,cv_pct,range_pct,tb3_pct,rho_sled_fin,slope_good_per10kg,spread_t,h255,p255,h256,p256,box255b,box256
+  R: 20230102-R01,2023-01-02,sel,O_normal,1,1.9,1%台,False,0,0,5-8-9,2,0,C,9.0,9.0,655.5555555555555,660.0,8.819171036881968,655.5555555555555,660.0,8.819171036881968,34.41294436984592,34.41294436984592,-0.967435205121357,6.555555555555555,B4-9,1.0,276,660.0,4.444444444444457,16.666666666666668,16.666666666666668,-10.0,3,3,0,0,1-4-9,雨,sel,9,655.5555555555555,20.0,8.819171036881958,13.333333333333371,1.666666666666667,1.345297276812502,3.0508474576271185,2.0338983050847514,0.4140393356054125,-0.1607142
+## banma_third_horse/outputs/race_level.csv 28
+  H: rid,date,year,layer,method,recommended,leak1049,period,field_size,box,ranks_top6,official_top3,n_box_in_top3,n_official_top3,near_type,missed_umaban,missed_ranks,sub_umaban,sub_ranks,miss_which,score1,score3,score4,gap34,gap34_frac,tri_hit,tri_yen,wide_hit_points
+  R: 20230102-R01,2023-01-02,2023,O_normal,card_score_age4_M1,0,0,before_frozen_train,9,4-9-1,4-9-1-8-5-7,5-7-8,0,3,zero_of_three,4-9-1,1-2-3,5-7-8,5-6-4,,0.09951284351848359,-0.3661524155381014,-0.5254715495059676,0.15931913396786623,0.08695272250067346,0,0.0,0
+## banma_third_horse/outputs/candidate_hits.csv 64
+  H: rid,date,year,layer,leak1049,keep_rank3_hit,always_rank4_hit,always_rank5_hit,swap_if_gap_le_0.10range_hit,swap_if_gap_le_0.20range_hit,swap_if_rank4_prevform_better_hit,swap_if_rank4_last5_better_hit,best_prevform_3to4_hit,best_prevform_3to5_hit,best_last5_mean_3to5_hit,lowest_last5_std_3to5_hit,prefer_class_drop_3to5_hit,prefer_class_drop_2dan_3to5_hit,lightest_sled_3to5_hit,youngest_3to5_hit,best_jockey_wr_3to5_hit,most_popular_3to5_hit,oracle_rank4_hit,oracle_rank4to5_hit,oracle_rank4to6_hit,oracle_any_remaining_hit,keep_rank3_pay,always_rank4_pay,always_rank5_pay,swap_if_gap_le_0.10range_pay,swap_if_gap_le_0.20range_pay,swap_if_rank4_prevform_better_pay,swap_if_rank4_last5_better_pay,best_prevform_3to4_pay,best_prevform_3to5_pay,best_last5_mean_3to5_pay,lowest_last5_std_3to5_pay,prefer_class_drop_3to5_pay,prefer_class_drop_2dan_3to5_pay,lightest_sled_3to5_pay,youngest_3to5_pay,best_
+  R: 20230102-R01,2023-01-02,2023,O_normal,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1
+## banma_third_horse/outputs/horse_rows.csv 37
+  H: rid,date,year,layer,method,recommended,leak1049,umaban,name,pred_rank,pred_score,score_frac,finish,status,in_official_top3,in_box,role,near_type,popularity,age,sled_weight,body_weight,est_moist,sex_male,horse_prev_fin_mean,last5_fin_mean,last5_fin_std,horse_win_rate_10,jockey_win_rate_100,same_jockey_fin_mean,same_moist_bucket_fin_mean,sled_change_prev,class_rel,class_step,q_now,prev_q,prev_fin_group
+  R: 20230102-R01,2023-01-02,2023,O_normal,card_score_age4_M1,0,0,4,ホクショウケンシ,1,0.09951284351848359,1.0,9,finished,0,1,box_miss,zero_of_three,3,6,660,1053,2.2,1,0.33819444444444446,0.45809523809523806,0.3217638463051989,0,0.08,0.1428571428571429,0.33399470899470896,0,lower,kumi,0.23668639053254428,0.2307692307692307,2-3
+## banma_top2_miss/outputs/race_top2.csv 25
+  H: rid,date,year,layer,recommended,leak1049,field_size,old_conf,conf_bucket,axis_pf,pf_bucket,moist_bucket,pattern,r1_in,r2_in,r1_finish_bin,r2_finish_bin,r1_finish,r2_finish,gap12_frac,gap13_frac,tri_hit,tri_yen,box,official_top3
+  R: 20230102-R01,2023-01-02,2023,O_normal,0,0,9,0.25,le_0.25,0.489545177045177,lt_0.50,wet_ge1.8,both_out,0,0,big_8plus,mid_5to7,9,7,0.13392745299000017,0.2541493983837386,0,0.0,4-9-1,5-7-8
+## banma_top2_miss/outputs/top2_rows.csv 58
+  H: rid,date,year,layer,method,recommended,leak1049,field_size,old_conf,conf_bucket,axis_pf,pf_bucket,moist_bucket,umaban,name,pred_rank,pred_score,score_frac,gap12,gap12_frac,gap13,gap13_frac,gap_to_next,gap_to_next_frac,finish,status,in_official_top3,finish_bin,popularity,pop_minus_rank,age,sled_weight,sled_change_prev,sled_change_vs_last3mean,est_moist,horse_prev_fin_mean,last5_fin_mean,last5_fin_std,horse_win_rate_10,horse_win_streak,horse_starts,jockey_win_rate_100,same_jockey_n,same_jockey_fin_mean,same_moist_bucket_fin_mean,class_rel,class_step,prev_fin_group,days_since,jockey_changed,jockey,top3_streak,win_streak_hist,n_prior,near_type,tri_hit,tri_yen,box
+  R: 20230102-R01,2023-01-02,2023,O_normal,card_score_age4_M1,0,0,9,0.25,le_0.25,0.489545177045177,lt_0.50,wet_ge1.8,4,ホクショウケンシ,1,0.09951284351848359,1.0,0.24538858831848176,0.13392745299000017,0.465665259056585,0.2541493983837386,0.24538858831848176,0.13392745299000017,9,finished,0,big_8plus,3,2,6,660,0,6.666666666666629,2.2,0.33819444444444446,0.45809523809523806,0.3217638463051989,0,0,24,0.08,1,0.1428571428571429,0.33399470899470896,lower,kumi,2-3,3,1,村上章,2,0,25,zero_of_three,0,0.0,4-9-1
+## banma_type_weights_2023_26/outputs/per_race.csv 45
+  H: rid,date,layer,type,n_box_in_top3,box,official_top3,finish_top3,n_starters,n_finished,n_dnf,n_dq,n_unknown_nonfinish,n_box_missing_from_field,n_box_nonfinish,official_moisture,method,contrast_kind,body_g1_mean,body_g2_mean,body_g1_n,body_g2_n,body_delta,sled_g1_mean,sled_g2_mean,sled_g1_n,sled_g2_n,sled_delta,bwchg_g1_mean,bwchg_g2_mean,bwchg_g1_n,bwchg_g2_n,bwchg_delta,body_dev_g1_mean,body_dev_g2_mean,body_dev_g1_n,body_dev_g2_n,body_dev_delta,sled_dev_g1_mean,sled_dev_g2_mean,sled_dev_g1_n,sled_dev_g2_n,sled_dev_delta,g1_n_horses,g2_n_horses
+  R: 20230102-R01,2023-01-02,O_normal,A,0,9-4-1,5-7-8,5-7-8,9,9,0,0,0,0,0,1.9,card_score_age4_M1,box_vs_top3,1028.6666666666667,1034.0,3,3,-5.3333333333332575,653.3333333333334,653.3333333333334,3,3,0.0,1.6666666666666667,5.333333333333333,3,3,-3.666666666666666,-11.111111111111162,-5.777777777777828,3,3,-5.333333333333334,-2.2222222222222094,-2.2222222222222094,3,3,0.0,3,3
+## banma_type_weights_2023_26/outputs/horse_rows.csv 23
+  H: rid,date,layer,type,umaban,name,fin,status,place_group,is_box,is_top3,is_box_miss,is_unboxed_top3,body,sled,bw_chg_prev,body_dev,sled_dev,bwchg_dev,body_rank_heavy,sled_rank_heavy,body_pct_heavy,sled_pct_heavy
+  R: 20230102-R01,2023-01-02,O_normal,A,1,サカノハルヒメ,4.0,finished,4plus,1.0,0,1.0,0.0,1121.0,640.0,6.0,81.22222222222217,-15.555555555555543,4.555555555555555,1.0,8.5,1.0,0.0625
+## banma_u4_redesign/outputs/race_level_best_rule.csv 27
+  H: rid,date,layer,src,period,leak1049,top2,base3,u_swap,new3,base_hit,new_hit,base_pay,new_pay,T,miss,A1_ens_set,A2_ens_third,B_gap34,B_gapsum,B_entropy,D_cond_upset,D_cond_boxmiss,E_form_compress,E_weight_compress,H_meta_swapgain,F_meta_T
+  R: 20230102-R01,2023-01-02,O,card_M1,train,0,4-9,1,1,1,0,0,0.0,0.0,0,1,0.0,0.0,-0.29445,-0.87996,0.9447,0.38558,0.5,-0.15029,-8.31479,,
+## banma_u4_third_horse/outputs/race_level_third_horse.csv 15
+  H: rid,date,layer,src,period,top2,base_third,split_third,split_hit,base_hit,split_pay,base_pay,wf_third,wf_hit,wf_pay
+  R: 20230102-R01,2023-01-02,O,card_M1,train,4-9,1,8,0,0,0.0,0.0,,,
+## banma_umaban/outputs/per_race.csv 27
+  H: rid,date,layer,PROD_box,A0_box,U1_cat3_box,U2_onehot_box,U3_ordraw_box,U4_ordrel_box,U5_te_pool_box,U6_te_lf_box,U7_int_box,Y_drop_box,B_naive_box,SELECTED_box,PROD_hit,A0_hit,U1_cat3_hit,U2_onehot_hit,U3_ordraw_hit,U4_ordrel_hit,U5_te_pool_hit,U6_te_lf_hit,U7_int_hit,Y_drop_hit,B_naive_hit,SELECTED_hit
+  R: 20230102-R01,2023-01-02,O_normal,4-9-1,4-9-1,4-9-8,4-9-8,4-9-8,4-9-8,4-9-1,4-9-1,4-9-8,4-9-1,8-7-4,4-9-8,0,0,0,0,0,0,0,0,0,0,0,0
+## banma_uncertainty/outputs/race_scores_test_and_cal.csv 27
+  H: rid,date,band,period,pool_n,nb_last_date,S1,S2,S3,S3b,S4,pS1,pS2,pS3,pS4,U1,U2,U3,U4,U5,hit,pay,tri,upset,rec,card_mass,field_size
+  R: 20240102-R02,2024-01-02,Y,cal,649,2023-12-30,2.9389102214403127,3.7418313309820865,0.6369047619047619,0.48,-0.012255712460662815,0.7905511811023622,0.662992125984252,0.6803149606299213,0.6645669291338583,0.7112860892388451,0.6996062992125984,0.9593919620135742,0.6645669291338583,0.6724409448818898,0,0.0,117590,1,0,0.05467038661752906,9
+## banma_uncertainty_3layer/outputs/race_scores.csv 30
+  H: rid,date,layer,band,src,period,pool_n,nb_last_date,S1,S2,S3,S3b,S4,pS1,pS2,pS3,pS3b,pS4,U1,U2,U3,U4,U5,hit,pay,tri,upset,rec,card_mass,field_size
+  R: 20240102-R02,2024-01-02,Y,Y,model29,cal,1021,2023-12-30,2.8036326886984413,3.633916656016603,0.6649047619047619,0.44,-0.012255712460662815,0.806420233463035,0.622568093385214,0.896887159533074,0.4961089494163424,0.6579961464354528,0.7752918287937743,0.745967908204194,0.9656730099899046,0.6579961464354528,0.7774416529842634,0,0.0,117590,1,0,0.05467038661752906,9
+## banma_weekday/outputs/reconstructed_races.csv 22
+  H: rid,date_str,year,weekday,week_group,layer,race_no,hit,pay,rec,is_graded,src,field_size,field_bin,moist_actual,moist_bin,is_national_holiday,holiday_name,meet_kind,leak1049,pdf_unverified_2023q1,box
+  R: 20230102-R01,2023-01-02,2023,月,月,≥4歳,1,0,0.0,0,0,card_M1,9,9頭,1.9,水分≥1.8%,1,振替休日,年末年始,0,1,1-4-9
+## banma_weekday/outputs/real_prerace_races.csv 17
+  H: race_id,date_str,weekday,week_group,race_no,race_name,hit,pay,rec,layer,is_graded,min_age,field_size,holiday_name,is_national_holiday,included,snapshot_timing
+  R: 20261108-R01,2026-11-08,日,日,1,帯広1R ちゃむさんじゅっさい記念Ｃ２−３（２２０万円未満）,0,0.0,0,≤3歳,0.0,3.0,10.0,,0,True,prestart
+## banma_wide_trio/outputs/live_per_race.csv 25
+  H: rid,date,year,layer,method,recommended,pred_origin,snapshot_saved_at,rank4_source,ranks,box,wide_src,trio_src,tri_src,wide_yen,wide_hit_points,wide_hit,wide_stake,trio_yen,trio_hit,trio_stake,tri_yen,tri_hit,tri_stake,result_status
+  R: 20261108-R01,2026-11-08,2026,all_model29_before_card_effective,model29,0,real_prestart_snapshot,2026-11-08T06:42:09+09:00,snapshot_pred_rank,9-8-10-6,9-8-10,official_pdf_audit,official_pdf_audit,official_pdf_audit,860,1,1,300,0,0,300,0,0,600,final
+## banma_wide_trio/outputs/per_race.csv 42
+  H: rid,date,year,layer,band,graded,method,src,recommended,leak1049,period,field_size,pred_origin,rank1,rank2,rank3,rank4,ranks,box,box_eq_top3,wide_bets,trio_bets,payout_ok,wide_yen,wide_hit_points,wide_hit,wide_stake,trio_yen,trio_hit,trio_stake,tri_yen,tri_hit,tri_stake,scratch_in_top4,sel4_status,score1,score2,score3,score4,graded_n_train,axis_pf,old_conf
+  R: 20230102-R01,2023-01-02,2023,O_normal,O,0,card_score_age4_M1,card_M1,0,0,before_frozen_train,9,walkforward_reconstructed,4,9,1,8,4-9-1-8,4-9-1,1,4-9 1-4 1-9,1-4-9 4-8-9 1-4-8,1,0,0,0,300,0,0,300,0,0,600,0,finished|finished|finished|finished,0.099513,-0.145876,-0.366152,-0.525472,,0.489545177045177,0.25
+## banma_y_wet_gap1s1_analysis_20261214/outputs/y_wet_prevband_race_table.csv 68
+  H: ri,rid,date,period,month,field,race_no,s1_raw,R_s1,off_moist,prev_yhat,band_off,band_s2,R_class_val,class_raw,sled_mean,sled_sd,age_mean,gap_mean,gap_sd,gap_missing,corr_zgap_prodscore,corr_term_prodscore,term_absmax,prod_hit,cand_hit,prod_pay,cand_pay,real_pay,changed,prod_box,cand_box,top3,cat,season,s1_bin,s1_sign,field_bin,class_bin,sled_bin,off_bin,year,c_prev_time_gap1,c_z_prev_time_gap1,c_elo,c_age,c_sled_weight,c_form_last1,c_class_up,c_prev_body_weight,c_horse_win_rate_10,c_days_since_last,p_prev_time_gap1,p_z_prev_time_gap1,p_elo,p_age,p_sled_weight,p_form_last1,p_class_up,p_prev_body_weight,p_horse_win_rate_10,p_days_since_last,field_elo,field_age,field_sled_weight,field_form_last1,field_horse_win_rate_10,field_prev_time_gap1
+  R: 85,20230115-R02,2023-01-15,sel,1,9,2,1.7,-0.1731101559258612,1.7,2.0,normal,normal,-0.0894947793130771,3歳D-5,515.5555555555555,12.570787221094179,3.0,0.12360057038803499,0.09979247029633477,0,-0.7151725131337122,-0.7151725131337123,0.042368837942035144,0,0,0,0,7030,False,7-8-9,7-8-9,3-8-9,neither,冬(12-2月),1.5-1.8,S1<=平均1.80%(term promotes big-gap),8-9頭,(-0.643, -0.0895],軽(下位1/3),公式<1.8,2023,0.09949624420646407,-0.24154453848063748,1487.713969901225,3.0,503.3333333333333,0.4583333333333333,0.3333

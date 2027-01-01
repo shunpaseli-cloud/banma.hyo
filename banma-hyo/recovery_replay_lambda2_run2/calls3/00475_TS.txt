@@ -1,0 +1,12 @@
+import { read } from "bot/box";
+import { parse } from "lib/csv";
+const E=parse((await read({path:N+"/mde_sigma_empirical.csv",limit:100000})).content.replace(/^\ufeff/,""),{headers:true}) as any[];
+const S=parse((await read({path:N+"/mde_sim.csv",limit:10000})).content.replace(/^\ufeff/,""),{headers:true}) as any[];
+var EE=E, SS=S;
+for(const sl of ["全体","≤3歳","≥4歳平場","重賞"]) for(const p of ["2024年","2025年","2026年","2024〜2026年"]) console.log(sl,p, S.filter((x:any)=>x.slice===sl&&x.period===p).map((x:any)=>`f${x.f}:${x.mde_hits}/${x.mde_roi}`).join(" "));
+// empirical: slice-specific, among candidates with changed_frac>0 in that slice (exclude M1-M6 unknown)
+const unk=new Set(["M1","M2（重賞込み）","M3","M4","M5","M6"]);
+for(const sl of ["全体","≤3歳","≥4歳平場","重賞"]) for(const p of ["2024年","2025年","2026年","2024〜2026年"]){
+  const xs=E.filter((x:any)=>x.slice===sl&&x.period===p&&!unk.has(x.candidate)&&+x.changed_frac>0&&x.base==="v4e相当");
+  console.log("EMP",sl,p,xs.map((x:any)=>`${x.candidate}(${(+x.changed_frac*100).toFixed(1)}%):${x.mde_hits}/${x.mde_roi}`).join(" "));
+}

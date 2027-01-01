@@ -1,0 +1,72 @@
+---
+pid: 188637
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('frontend/src/predictionSnapshot.js');s=p.read_text().replace(\" const fetchLatest=(url,options={})=>fetcher(url,{...options,signal:AbortSignal.timeout(15000)})\", \" const fetchLatest=async(url,options={})=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{return await fetcher(url,{...options,signal:controller.signal})}finally{clearTimeout(timer)}}\")\ns=s.replace(\"crypto.randomUUID().slice(0,8)\",\"(crypto.randomUUID?.()||Math.random().toString(16).slice(2)).slice(0,8)\");p.write_text(s)\np=Path('frontend/tests/readable-ui.mjs');s=p.read_text().replace(\"console.log('PASS readable UI: 15 frozen comments,\", \"console.log('PASS readable UI: current shared comments,\");p.write_text(s)\nPY\nnode frontend/scripts/generate_prediction_snapshot.mjs --apply && cd frontend && npm test && npm run build -- --base=/banma.hyo/ --manifest && node tests/measure-ui.mjs dist /workspace/banma-shared-snapshot-size.json"
+title: "Refresh the publishable shared snapshot with the latest actual weather, preserve the prior version, and validate/build the exact final data"
+status: failed   
+started_at: 2026-11-07T21:40:38.870Z
+running_for_ms: 10203    
+---
+{"version":"pred-20261108T064040JST-7b54ee8ddc00","apply":true,"outputDir":"/workspace/banma-prepared-snapshot","total":36,"recommended":14,"missing":0,"prestart":12,"postrace":24,"models":{"learned_model.json":"877b650d3f340d403ad61667c415c8ee2f1967e76a928466ee31d4436edb55a5","learned_model_rain.json":"470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b","learned_weights.json":"8a2a3030cf474bd9f48ec62fd4492a611547fca72e2b9a3ca60e5f1d94b59de7"}}
+
+> banma-hyo-frontend@0.1.0 test
+> node tests/confidence-date.mjs && node tests/race-results.mjs && node tests/confidence-results.mjs && node tests/official-finishes.mjs && node tests/readable-ui.mjs && node tests/shared-snapshot.mjs && python3 -m unittest discover -s tests -p test_moisture_log.py
+
+PASS: 8 available dates plus empty date; 9 recommendations, date isolation, confidence order, shared date picker and URL date.
+PASS: 24R official results/payout consistency; unknown states remain unavailable; saved BOX settlement; missing/refunds/cancelled/partial; no training writes.
+REFERENCE snapshot settlement (not actual purchases or proven pre-race): {"recommended":8,"hit":0,"miss":8,"unavailable":0,"stake":4800,"return":0,"learningHorses":230}
+PASS: common current recommendation version, exact metadata/tickets, postrace-only reference, unknown future returns, bytewise legacy archive and independent old prestart 7R/0 hits.
+PASS official finishes: both target component markups, unchanged data, shared classes, scoped wrapping CSS and responsive clamp calculations (not browser-computed styles).
+[{"width":320,"baselinePx":13.6,"rankPx":24,"numberPx":20,"namePx":18.4},{"width":375,"baselinePx":13.6,"rankPx":25.1,"numberPx":20,"namePx":18.95},{"width":880,"baselinePx":13.6,"rankPx":32,"numberPx":24,"namePx":22}]
+PASS readable UI: current shared comments, no numeric rationale, confidence/6 tickets/payouts retained, lazy disclosure open/close, top3/all finishes, post-start/pending separation, single result section, route/date preservation, unchanged model.
+PASS shared snapshot: all36 exact CLI replay; normal/confidence/results/detail same version/top3/score/confidence/6 tickets; Nov8 R4 4-10-8/.744; one concurrent calculation; stable load order; latest-input refresh; immutable history; stale/version mismatch/missing weather; strict prestart boundary; no auto learning.
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.055s
+
+OK
+
+> banma-hyo-frontend@0.1.0 build
+> vite build --base=/banma.hyo/ --manifest
+
+vite v5.4.21 building for production...
+transforming...
+✓ 88 modules transformed.
+rendering chunks...
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) /workspace/banma-confidence-dates/frontend/src/data/races_from_pdf.json is dynamically imported by /workspace/banma-confidence-dates/frontend/src/predictionSnapshot.js but also statically imported by /workspace/banma-confidence-dates/frontend/src/dataSource.js, dynamic import will not move module into another chunk.
+
+computing gzip size...
+dist/index.html                                 0.38 kB │ gzip:   0.29 kB
+dist/.vite/manifest.json                        2.48 kB │ gzip:   0.49 kB
+dist/assets/index-DPQ5Wd_F.css                  7.27 kB │ gzip:   2.16 kB
+dist/assets/ConfidenceRank-CGlO4gId.js          1.00 kB │ gzip:   0.70 kB
+dist/assets/RaceLearning-DXocyrug.js            1.32 kB │ gzip:   0.90 kB
+dist/assets/ConfidenceResults-DmMDVp78.js       2.08 kB │ gzip:   1.30 kB
+dist/assets/RaceList-D_kd9227.js                3.56 kB │ gzip:   1.87 kB
+dist/assets/RaceListTools-DH4a0tKy.js           6.32 kB │ gzip:   3.63 kB
+dist/assets/calculateSnapshot-CPBufiGw.js      12.80 kB │ gzip:   5.15 kB
+dist/assets/RecommendationCard-CtegleJe.js     51.95 kB │ gzip:  12.65 kB
+dist/assets/index-hwd-Ad6A.js                 811.29 kB │ gzip: 136.73 kB
+dist/assets/feedback-NjGhokzo.js            1,433.09 kB │ gzip: 273.29 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.75s
+file:///workspace/banma-confidence-dates/frontend/tests/measure-ui.mjs:35
+   const visit=key=>{if(included.has(key))return;included.add(key);for(const dep of manifest[key].imports||[])visit(dep)}
+                                                                                                  ^
+
+TypeError: Cannot read properties of undefined (reading 'imports')
+    at visit (file:///workspace/banma-confidence-dates/frontend/tests/measure-ui.mjs:35:99)
+    at file:///workspace/banma-confidence-dates/frontend/tests/measure-ui.mjs:36:39
+
+Node.js v24.22.1
+
+---
+exit_code: 1
+elapsed_ms: 10202
+ended_at: 2026-11-07T21:40:49.072Z
+---

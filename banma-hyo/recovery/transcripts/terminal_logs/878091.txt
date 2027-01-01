@@ -1,0 +1,32 @@
+---
+pid: 443277
+cwd: "/workspace/banma_rain_review_20261206/scripts"
+command: "sleep 40; cd /workspace/banma_rain_review_20261206; tail -12 outputs/run_log.txt; python3 - <<'EOF'\nimport numpy as np\nP='/workspace/banma_heavy_track/explore_loop_20261201/outputs/raw_scores/'\nfor mine,theirs in [('B_cur','T2_int_s2_trown'),('R_A0_old','A0'),('R_rainonly','T2_trown'),('R_cur_S2both','T2r2_s2sw_int'),('F3_sep','T2r2_s2sw_sep')]:\n    a=np.load(f'outputs/raw_scores/Y__{mine}.npz',allow_pickle=True); b=np.load(P+f'Y__{theirs}.npz',allow_pickle=True)\n    ra,rb=a['raw'],b['raw']; m=np.isfinite(ra)|np.isfinite(rb)\n    print(mine,theirs, np.array_equal(np.isnan(ra),np.isnan(rb)), float(np.nanmax(np.abs(ra-rb))), (a['used']==b['used']).mean())\nEOF"
+title: "Check reproduction vs prior runs"
+status: succeeded
+started_at: 2026-12-06T11:59:24.106Z
+running_for_ms: 40154    
+---
+20:59:07 F2_g25_l30 done 23.9
+20:59:11 F2_g20 done 28.8
+20:59:15 F2_g35_l30 done 19.6
+20:59:20 F3_sep done 18.5
+20:59:21 F3_sep_nodecay done 19.0
+20:59:24 F3_sep_r10 done 18.2
+20:59:28 F3_int_ownfeat done 20.9
+20:59:30 F3_int_moist done 18.9
+20:59:35 F3_int_r10 done 19.5
+20:59:35 F5_rain_d180 done 15.4
+20:59:40 F5_rain_thr22 done 15.9
+20:59:41 F5_rain_thr15 done 20.4
+B_cur T2_int_s2_trown True 0.0 1.0
+R_A0_old A0 True 0.0 1.0
+R_rainonly T2_trown True 0.0 1.0
+R_cur_S2both T2r2_s2sw_int True 0.0 1.0
+F3_sep T2r2_s2sw_sep True 0.3551340204476172 0.9795714050361809
+
+---
+exit_code: 0
+elapsed_ms: 40154
+ended_at: 2026-12-06T12:00:04.260Z
+---

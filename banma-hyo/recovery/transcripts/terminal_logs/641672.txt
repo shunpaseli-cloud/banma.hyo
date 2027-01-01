@@ -1,0 +1,25 @@
+---
+pid: 691363
+cwd: "/home/workdir/banma-v2-rebuild/experiments"
+command: "while kill -0 675065 2>/dev/null; do sleep 20; done; echo BAG_DONE; cat /home/workdir/banma-v2-rebuild/experiments/outputs/train_phase2_bag.log"
+title: "Wait for bag training to finish"
+status: succeeded
+started_at: 2026-12-29T04:36:40.625Z
+running_for_ms: 1140174  
+---
+BAG_DONE
+[  305.1s] Split1_sel2025 done
+[  697.6s] Split1_test2026 done
+[ 1078.6s] Split2_sel2026H1 done
+[ 1505.7s] Split2_test2026H2 done
+[ 1724.9s] Split3_Fold2024 done
+[ 1882.9s] Split3_Fold2024_innerSel2023H2 done
+[ 2175.0s] Split3_Fold2025 done
+[ 2545.2s] Split3_Fold2026 done
+[ 2548.1s] all done
+
+---
+exit_code: 0
+elapsed_ms: 1140174
+ended_at: 2026-12-29T04:55:40.799Z
+---

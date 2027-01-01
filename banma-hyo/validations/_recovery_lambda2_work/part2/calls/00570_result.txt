@@ -1,0 +1,117 @@
+2027-01-01T22:00:03+09:00
+<cursor_untrusted_data_redacted source="TS">
+"""Walk-forward engine for rebuild candidates (shared)."""
+import csv, json, datetime
+from collections import defaultdict
+from pathlib import Path
+import numpy as np
+
+AM = Path("/workspace/banma_age_models/outputs")
+OUT = Path("/workspace/banma_rebuild/outputs")
+K = 0.05; WARM = 10; Y_SUBS = ("pure_2", "pure_3", "mixed_3_4plus")
+EVAL_START = "2023-01-02"
+
+
+class Data:
+    def __init__(self):
+        a = np.load(AM / "horse_arrays.npz"); b = np.load(OUT / "rebuild_arrays.npz")
+        self.X29, self.Xex, self.y = a["X29"], a["Xex"], a["y"]
+        self.u, self.mem, self.hs, self.m, self.fin = a["u"], a["mem"], a["hs"], a["m"], a["fin"]
+        self.Xcard, self.BW, self.FB, self.M1, self.M2 = b["Xcard"], b["BW"], b["FB"], b["M1"], b["M2"]
+        self.M3 = b["M3"] if "M3" in b.files else np.full(len(self.y), np.nan)
+        f29 = json.load(open(AM / "build_meta.json"))["features29"]
+        self.f29 = f29
+        self.ci = {k: f29.index(k) for k in ("est_moist", "moist_x_body", "moist_x_sled", "body_weight", "sled_weight")}
+        idx = list(csv.DictReader(open(AM / "horse_index.csv")))
+        self.rid = np.array([r["rid"] for r in idx]); self.date = np.array([r["date"] for r in idx])
+        self.sub = np.array([r["subtype"] for r in idx])
+        self.days = sorted(set(self.date.tolist())); di = {d: i for i, d in enumerate(self.days)}
+        self.DN = np.array([di[d] for d in self.date]); self.first_eval = di[EVAL_START]
+        self.races = list(csv.DictReader(open(AM / "race_index.csv")))
+        self.layer_of = {r["rid"]: r["layer"] for r in self.races}
+        self.by_rid = defaultdict(list)
+        for i, r in enumerate(self.rid): self.by_rid[r].append(i)
+        _, self.rg = np.unique(self.rid, return_inverse=True)
+        self.is_y = np.isin(self.sub, list(Y_SUBS)); self.is_o = self.sub == "pure_O"
+        self.row_layer = np.array([self.layer_of.get(r, "warm") for r in self.rid])
+        self.top3 = (np.nan_to_num(self.fin, nan=99) <= 3).astype(float)
+        d0 = [datetime.date.fromisoformat(d) for d in self.days]
+        self.week = np.array([x.isocalendar()[0] * 100 + x.isocalendar()[1] for x in d0])
+        self.month = np.array([x.year * 100 + x.month for x in d0])
+
+    def msrc(self, src):
+
+def apply(model, Xa):
+    kind, mu, sd, b = model
+    Z = (np.where(np.isnan(Xa), mu, Xa) - mu) / np.maximum(sd, 1e-9)
+    if kind == "pl": return Z @ b
+    return b[0] + Z @ b[1:]
+
+
+def order_ridge(u, raw, mem, hs):
+    adj = np.maximum(raw, 0.001) - np.where(mem == 1, 0.0, K * np.minimum(hs, 3.0))
+    o = np.lexsort((u, -adj))
+    if np.any(mem == 1): o = np.array([i for i in o if mem[i] == 1] + [i for i in o if mem[i] != 1])
+    return [int(x) for x in u[o]]
+
+
+def order_plain(u, s, mem, harville=False):
+    o = list(np.lexsort((u, -s)))
+    if np.any(mem == 1):
+        return [int(u[i]) for i in [i for i in o if mem[i] == 1] + [i for i in o if mem[i] != 1]]
+    if harville and len(o) > 3:
+        p = np.exp(s - s.max()); p = p / p.sum()
+        from itertools import combinations, permutations
+        best, bs = None, -1
+        for c in combinations(o[:5], 3):
+            t = 0.0
+            for a, bb, cc in permutations(c):
+                t += p[a] * p[bb] / max(1 - p[a], 1e-12) * p[cc] / max(1 - p[a] - p[bb], 1e-12)
+            if t > bs + 1e-15: bs, best = t, c
+        best = sorted(best, key=lambda i: o.index(i))
+        o = list(best) + [i for i in o if i not in best]
+    return [int(u[i]) for i in o]
+
+
+def run_pool(D, cfg, train_mask, pred_mask):
+    """Returns raw score per row (NaN when unavailable) for pred_mask rows, honoring cfg."""
+    X = D.features(cfg.get("feats", ["29", "ex"]), cfg.get("msrc", "actual"))
+    msw = D.msrc(cfg.get("msrc", "actual"))  # switching moisture for current rows
+    mtr = D.m  # training rows: official actual (known after the race)
+    lam = cfg.get("lam", 0.92); win = cfg.get("win"); sched = cfg.get("sched", "D")
+[15,289 chars — full output in outputs[2] (this session; oldest evicted); filter/slice in code instead of printing raw payloads]
+                if cfg.get("h_wet_races"): pm_ = _recent_races(D, pm_, cfg["h_wet_races"])
+                if pm_.sum() < 30: continue
+                mh = B.fit_ridge(Xh[pm_], y[pm_], wh[pm_], lam=h_ridge)
+                if mh is not None: raw[hc] = B.apply(mh, X[hc]); used[hc] = "h"
+            else:
+                if cfg.get("h_wet_races"):
+                    keep_h = _recent_races(D, ph & hl, cfg["h_wet_races"])
+                    ph = ph & (~hl | keep_h)
+                    if cfg.get("h_wet_nodecay"): wh = np.where(hl, 1.0, wh)
+                if not (ph & hl).any(): continue
+                Xfit = XiT if not cfg.get("h_trfeat_own") else XiT
+                mh = B.fit_ridge(Xfit[ph], y[ph], wh[ph], lam=h_ridge)
+                if mh is not None:
+                    cols = cfg.get("h_int_cols")
+                    ci = [D.names.index(c) for c in cols] if cols else list(range(X.shape[1]))
+                    raw[hc] = B.apply(mh, np.hstack([X[hc], X[hc][:, ci]])); used[hc] = "hi"
+    return raw, used
+
+
+orders_from = B.orders_from
+['est_moist', 'sled_weight', 'body_weight', 'age', 'sex_male', 'sex_gelding', 'field', 'race_no', 'gate', 'umaban', 'jockey_count', 'horse_starts', 'horse_prev_fin_mean', 'moist_x_body', 'moist_x_sled', 'body_x_sled', 'last5_fin_std', 'last5_fin_mean', 'same_jockey_n', 'same_jockey_fin_mean', 'same_moist_bucket_n', 'same_moist_bucket_fin_mean', 'sled_change_prev', 'sled_change_vs_last3mean', 'horse_win_streak', 'horse_win_rate_10', 'jockey_win_streak', 'jockey_win_rate_100', 'is_grade']
+['features29', 'extra_names', 'n_rows', 'n_eval_races', 'eval_subtypes', 'eval_layers', 'warmup_2022_subtypes', 'missing_card_races', 'y_other_eval', 'form_last1_non_nan', 'class_up_non_nan', 'no_popularity_in_29']
+/workspace/banma_age_models:
+NOTES.md
+outputs
+scripts
+
+/workspace/banma_age_models/scripts:
+01_build_dataset.py
+02_walkforward.py
+03_evaluate.py
+{"rain": 1.8, "tr_rain": "OWNTR", "sw": "LAG", "heavy": 3.0, "hmode": "int", "hgate": "S2"}
+[kept] r
+[cells[2]]
+</cursor_untrusted_data_redacted>

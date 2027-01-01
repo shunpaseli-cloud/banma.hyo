@@ -1,0 +1,12 @@
+import { shell, read, writeFile } from "bot/box";
+let t=(await read({path:O+"/stageD_evaluate_v4mb.py",limit:5000})).content;
+const rep=(a:string,b:string)=>{ if(!t.includes(a)) throw new Error("missing: "+a); t=t.split(a).join(b); };
+rep("W=f'{OUT}/d4'; os.makedirs(W,exist_ok=True)","W=f'{OUT}/d4b'\nif os.path.exists(f'{OUT}/horse_scores_2019_2026_v4b.csv'): raise SystemExit('horse_scores_2019_2026_v4b.csv は既にある（上書きしない）')\nos.makedirs(W,exist_ok=True)");
+rep("RR.loc[RR.pre_moist.isna(),'pre_moist']=RR.pre_moist_v3","RR.loc[RR.pre_moist.isna(),'pre_moist']=RR.pre_moist_v3\n# v4b: ≥4歳平場の class_up 補正と水分帯の水分は v3 のまま（2023年12月31日まで前の開催日の最終レース、2024年1月1日から既存ログの前日予測 band_prevday）\nRR['pre_moist_s1']=RR['pre_moist']; RR['pre_moist']=RR['pre_moist_v3']");
+rep("p=f'{OUT}/horse_scores_2019_2026_v4.csv'","p=f'{OUT}/horse_scores_2019_2026_v4b.csv'");
+rep("'horse_scores_2019_2026_v4.csv は既にある（上書きしない）'","'horse_scores_2019_2026_v4b.csv は既にある（上書きしない）'");
+rep("'D ＋graded5（係数は開催日前の重賞で学習）＝v3採用'","'D ＋graded5（係数は開催日前の重賞で学習）＝v4b採用'");
+t=t.replace('"""【水分差し替え版','"""【v4b: ≤3歳は v4（直前レースの公式水分）、≥4歳平場の class_up 補正水分は v3 のまま。stageD_evaluate_v4mb.py の写し。出力は d4b/ と horse_scores_2019_2026_v4b.csv】\n【元の説明: 水分差し替え版');
+await writeFile({path:O+"/stageD_evaluate_v4b.py",contents:t});
+const r=await shell({command:`cd ${O}; PYTHONDONTWRITEBYTECODE=1 python3 stageD_evaluate_v4b.py > log_D_v4b.txt 2>&1; echo exit=$?; head -25 log_D_v4b.txt; grep -A14 "^year layer" log_D_v4b.txt`,block_until_ms:780000});
+console.log(r.stdout.slice(-6000), r.stderr);

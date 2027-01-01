@@ -1,0 +1,14 @@
+2027-01-01T23:19:23+09:00
+<cursor_untrusted_data_redacted source="TS">
+    obs=cache[d]; st=str(int(r.start_time)).zfill(4) if pd.notna(r.start_time) else None
+                                                                 ^^^^^^^^^^^^
+AttributeError: 'Pandas' object has no attribute 'start_time'
+e657cd397eccf5ca
+5194e13b06009d75
+470165d1cbf0e1b4
+Fri Jan  1 23:19:24 JST 2027
+ Plan: Super
+Weekly usage limit: 50.6% used. This limit is shared with the other apps on their plan, so it isn'
+[kept] D, r, u
+[cells[8]]
+</cursor_untrusted_data_redacted>

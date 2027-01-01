@@ -1,0 +1,11 @@
+import { read, shell } from "bot/box";
+import { parse } from "lib/csv";
+const src=(await read({path:N+"/evaluate_v2.py"})).content;
+console.log(src.split("\n").filter(l=>/check|abs\(|max\(/i.test(l)).join("\n").slice(0,1500));
+const rows=parse((await read({path:N+"/results.csv",limit:5000})).content.replace(/^\ufeff/,""),{headers:true}) as any[];
+globalThis.R=rows;
+console.log(rows.length, [...new Set(rows.map(r=>r.version))], [...new Set(rows.map(r=>r.period))]);
+// salvage: slices where method >= v4e in both hits and roi in selection period
+const key=(r:any)=>r.period+"|"+r.slice;
+const base=new Map(rows.filter(r=>r.version==="v4e相当").map(r=>[key(r),r]));
+for(const r of rows){ if(r.version.startsWith("M")&&r.period.includes("2021-2023")){const b=base.get(key(r)); if(+r.hits>=+b.hits&&+r.roi>=+b.roi) {const c=base.get("2024-2026（確認）|"+r.slice); const rc=rows.find(x=>x.version===r.version&&key(x)==="2024-2026（確認）|"+r.slice); console.log(r.version,r.slice,`${r.hits}/${r.roi} vs ${b.hits}/${b.roi}`,"確認",`${rc.hits}/${rc.roi} vs ${c.hits}/${c.roi}`);}}}

@@ -1,0 +1,16 @@
+---
+pid: 1286783
+cwd: "/home/workdir/banma-v2-rebuild"
+command: "cd /home/workdir/banma-v2-rebuild/experiments && ../.venv/bin/python - <<'EOF' 2>&1 | grep -v -i warning | grep -v 'df\\['\nimport features_phase3 as F3, train_phase2 as T, train_phase4_nop as N\ndf=F3.load_phase3_table()\ntr=df[(df.date>='2023-01-01')&(df.date<='2023-12-31')]\nfor extra in [[], list(T.NEW)]:\n    pp=N.PPNoP(extra).fit_transform_setup(tr)\n    X=pp.transform(tr)\n    print(len(extra), X.shape, [c for c in X.columns if c.startswith('j')])\nEOF"
+title: "Check jockey columns in model matrix"
+status: succeeded
+started_at: 2027-01-01T09:58:43.367Z
+running_for_ms: 34062    
+---
+[   13.4s] n features 192
+
+---
+exit_code: 0
+elapsed_ms: 34061
+ended_at: 2027-01-01T09:59:17.429Z
+---

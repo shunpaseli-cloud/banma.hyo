@@ -1,0 +1,88 @@
+<cursor_untrusted_data_redacted source="TS">
+2:"""本番予想の保存後に、重賞レースだけ並行ベース再建 P4_layer_rule の3頭BOXへ差し替える（2027年1月1日 16:10 ユーザー決定「重賞は再建のを使おう」）。
+3:- 重賞の判定は本番保存 races.csv の layer（本番 selection_meta.is_grade）を使う。
+12:- 2027年1月1日 16:12 ユーザー判断: 本番の重賞には P4_basebag+P3rank を使う。model 列に対象モデル名を含む行だけを使う（表記ゆれは NFKC・小文字・空白除去の部分一致で吸収）。
+15:- 2027年1月1日 19:20 ユーザー指示「メムロボブサップは固定で入れといて」: ops/prod/fixed_horses.json の固定馬が、本番の重賞判定レースに出走していて、
+17:  3番目は P4 で差し替えたレースなら P4 の umaban3（並び順）、P4 で差し替えなかった重賞なら本番 box_rank_order の3番目。重賞以外は変えない。
+44:        layers = {hnorm(x) for x in c.get('layers', ['重賞'])}
+45:        return names, layers, 'ok'
+60:    for k in ('box', 'box_p4_layer_rule', 'p4_box', 'box_p4', 'trifecta_box', 'top3', 'box3', '3頭box', '買い目'):
+115:    for k in ('box', 'box_p4_layer_rule', 'p4_box', 'box_p4', 'trifecta_box', 'top3', 'box3', '3頭box', '買い目'):
+137:        for k in ('layer', '層', 'race_layer', 'レイヤー'):
+145:        lst.append({'box': b, 'layer': lay, 'model': model, 'order': parse_box_ordered(q, cols)})
+196:    fixed_names, fixed_layers, fixed_status = load_fixed()
+206:    graded = [r['race_id'] for r in races if r.get('layer') == '重賞' or str(r.get('is_grade')) == 'True']
+223:        is_g = r.get('layer') == '重賞' or str(r.get('is_grade')) == 'True'
+226:            reason = '重賞以外：本番のまま'
+232:                reason = {'rebuild_row_missing': '再建ファイルに無い重賞：本番のまま',
+233:                          'target_model_row_missing': f'再建ファイルに対象モデル（{target}）の行が無い重賞：本番のまま',
+237:                qb = q['box']; qlay = q['layer']; qmodel = q['model']
+244:                    eff, src, reason = qb, 'rebuild_p4_graded', f'重賞：再建 {qmodel} に差し替え'
+245:        # 固定馬ガード（2027年1月1日 19:20 ユーザー指示）。重賞判定のレースだけ。
+246:        if is_g and fixed_names and (not fixed_layers or '重賞' in fixed_layers or hnorm(r.get('layer')) in fixed_layers):
+264:                    'layer': r.get('layer', ''), 'prod_graded': int(is_g), 'box': bstr(eff), 'prod_orig_box': bstr(pb),
+265:                    'box_source': src, 'replaced': int(eff != pb), 'p4_box': bstr(qb) if qb else '', 'p4_layer': qlay,
+266:                    'layer_agree': ('' if not qlay else int(qlay == r.get('layer'))), 'p4_model': qmodel, 'target_model': target, 'reason': reason})
+270:           'rule': '本番が重賞と判定したレースだけ、再建 box_p4_graded.csv のうち model 列に対象モデルを含む行の3頭BOXに差し替える。再建ファイルに無いレース・重賞以外は本番のまま。レースは見送らない。',
+271:           'decision': '2027年1月1日 16:10 ユーザー「重賞は再建のを使おう」、16:12 本番の重賞は P4_basebag+P3rank', 'race_skips': race_skips,
+272:           'graded_judgement': '本番保存 races.csv の layer==重賞（prod_predict.layer_of: selection_meta.is_grade）',
+277:           'fixed_horse_guard': {'file': str(FIXED_FILE), 'status': fixed_status, 'horses': sorted(fixed_names), 'layers': sorted(fixed_layers),
+====
+3:朝の保存で本番保存（prod_predict.py）と重賞差し替え（graded_p4_apply.py、固定馬ガード込み）の後に実行する。
+5: 1. 重賞は graded_p4_boxes.csv の box（再建 P4＋固定馬ガード）のまま。合議は使わない。
+6: 2. 重賞以外で、朝の水分 moisture_model_pct が 1.8 以上 3.0 未満のレースは合議BOX R1（Borda）。
+12: 再建順位 rp = share_for_lambda/daily_<YYYYMMDD>/horse_scores.csv の score 降順、同点は馬番昇順（毎日の share は NP_blend。検証は P4_layer_rule）。
+14:層: 本番の layer が重賞でも、再建 share の layer が重賞でなく、かつ重賞差し替えが行われていないレース（例: 名前に「ばんえい記念」を含む平場）は、再建の層で扱う。
+82:        share_layer = S[rid][0].get('layer', '') if rid in S else ''
+84:        if r['layer'] == '重賞' and (graded_applied or not share_layer or share_layer == '重賞'): lay = '重賞'
+85:        elif r['layer'] == '重賞': lay = share_layer
+86:        else: lay = r['layer']
+88:               'layer_prod': r['layer'], 'layer': lay, 'moisture_pct': '' if m is None else m,
+====FIX
+14:4. **重賞を P4 に差し替えた版は、本番アプリより1本多いだけ**（重賞15Rで1的中・46.44%）。全体の結論は変わらない。
+36:- P4: `layer_hybrid_prod_p4_20270101/race_level_base_p4.csv` の box_p4（ウォークフォワード）。main 期間の重賞15Rすべてにある。本番が1月2日から使う P4_basebag+P3rank（固定候補）は2024〜2026年を学習に含むので、過去の評価には使っていない。
+44:| 全体 | 本番（重賞P4） | 1189 | 56 | 4.71% | 130.38% | 71.43% | 143 |
+59:| 重賞 | 本番アプリ | 15 | 0 | 0% | 0% | — | 1 |
+60:| 重賞 | 本番（重賞P4） | 15 | 1 | 6.67% | 46.44% | — | 1 |
+61:| 重賞 | H_prev_all3 | 15 | 0 | 0% | 0% | — | 0 |
+62:| 重賞 | F1〜F4 | 15 | 2 | 13.33% | 140.44% | — | 0 |
+93:| 重賞（3R） | 0 / 0% | 0 / 0% | 0 / 0% | 0 / 0% | 0 / 0% |
+120:| 重賞（15R） | 同じ（両方0的中） | 同じ | 同じ | — |
+128:- 層ごとの組み合わせ（**事後**、`out/T7_layer_combos_posthoc.csv`）: どの組み合わせも「全部 H」（92 / 148.42%）を超えない。本番アプリを入れるほど悪くなる（例: ≤3歳=H・≥4歳平場=本番で 70 / 148.20%）。重賞だけ本番にしても、0頭絡みが1つ増えるだけで的中・回収率は同じ。
+134:| 本番（重賞P4） | 不採用（56 / 130.38%） | 両方で負け | 不採用（14 / 80.83%） |
+158:| 　うち11月14日〜12月3日 | ≤3歳 32/64、≥4歳平場 11/30、重賞 1/2 |
+159:| 　うち12月4日〜12月21日 | ≤3歳 9/53、≥4歳平場 28/29、重賞 2/2 |
+PUBLISH_PREDICTIONS.md
+README.md
+ROUTINE_PROMPTS.md
+THREE_WAY.md
+added_shadows_20270101
+added_shadows_age4_wtdiff30_20270101
+added_shadows_h2_20270101
+added_shadows_h2lam1_20270101
+backup_3way_20270101
+backup_consensus_rain_20270101
+backup_fixed_horse_20270101
+backup_graded_p4_20270101
+backup_graded_p4_model_20270101
+backup_layer_hybrid_20270101
+cache
+comments
+disable_skip_shadows_20270101
+lib
+locks
+prod
+protected_before.sha256
+protected_before.time
+run_moisture_1r_correction.sh
+run_moisture_morning.sh
+run_moisture_night.sh
+run_prod_prediction_save.sh
+run_shadow_settle.sh
+runs
+tests
+three_way_test_prepare_20270101.py
+work
+[kept] r
+[cells[21]]
+</cursor_untrusted_data_redacted>

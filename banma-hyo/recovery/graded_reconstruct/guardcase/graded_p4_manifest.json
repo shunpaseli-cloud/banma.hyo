@@ -1,0 +1,34 @@
+{
+ "kind": "prod_graded_p4_replacement",
+ "target_model": "P4_basebag+P3rank",
+ "date": "2027-01-02",
+ "mode": "dryrun",
+ "saved_at": "2027-01-01T23:14:41+09:00",
+ "prod_dir": "/workspace/banma-hyo/recovery/graded_reconstruct/guardcase",
+ "rule": "本番が重賞と判定したレースだけ、再建 box_p4_graded.csv のうち model 列に対象モデルを含む行の3頭BOXに差し替える。再建ファイルに無いレース・重賞以外は本番のまま。レースは見送らない。",
+ "decision": "2027年1月1日 16:10 ユーザー「重賞は再建のを使おう」、16:12 本番の重賞は P4_basebag+P3rank",
+ "race_skips": [],
+ "graded_judgement": "本番保存 races.csv の layer==重賞（prod_predict.layer_of: selection_meta.is_grade）",
+ "rebuild_file": "/nonexistent.csv",
+ "rebuild_file_sha256": null,
+ "rebuild_status": "rebuild_p4_graded_missing",
+ "skip_log": "/workspace/banma-hyo/recovery/graded_reconstruct/test_20270102/ops_root/ops/runs/graded_p4/skip_20270102.jsonl",
+ "prod_races_sha256": "5ebb200bf55bdbc0811f290ddb0dc0174f228afd1ab2a782a2e0bd97a87ba018",
+ "graded_races_prod": [
+  "20270102-R08",
+  "20270102-R12"
+ ],
+ "replaced_races": [],
+ "changed_races": [],
+ "notes": [
+  "固定馬ガード未適用（fixed_horses_missing）: /workspace/banma-hyo/recovery/graded_reconstruct/test_20270102/ops_root/ops/prod/fixed_horses.json"
+ ],
+ "fixed_horse_guard": {
+  "file": "/workspace/banma-hyo/recovery/graded_reconstruct/test_20270102/ops_root/ops/prod/fixed_horses.json",
+  "status": "fixed_horses_missing",
+  "horses": [],
+  "layers": [],
+  "instruction": "2027年1月1日 19:20 ユーザー「メムロボブサップは固定で入れといて」",
+  "applied": []
+ }
+}

@@ -1,0 +1,29 @@
+---
+pid: 957962
+cwd: "/home/workdir/banma-hyo/validations"
+command: "cd /home/workdir/banma-hyo/validations/selpick_r_series_20261220/scripts && ls -la . ../outputs; python3 02_dump_O_features.py; echo rc=$?"
+status: succeeded
+started_at: 2026-12-20T00:58:19.405Z
+running_for_ms: 47359    
+---
+.:
+total 28
+drwxr-xr-x 2 box box  4096 Dec 20 09:57 .
+drwxr-xr-x 4 box box  4096 Dec 20 09:56 ..
+-rw-r--r-- 1 box box 12297 Dec 20 09:57 01_dump_Y_features.py
+-rw-r--r-- 1 box box  1080 Dec 20 09:57 02_dump_O_features.py
+
+../outputs:
+total 5620
+drwxr-xr-x 2 box box    4096 Dec 20 09:57 .
+drwxr-xr-x 4 box box    4096 Dec 20 09:56 ..
+-rw-r--r-- 1 box box     525 Dec 20 09:56 protected_before.txt
+-rw-r--r-- 1 box box 5740518 Dec 20 09:57 y_features_20261214.npz
+8678 ['w_rel', 'w_delta_prev', 'w_minus_best_top3', 'best_top3_missing', 'female', 'age_months', 'form_last1', 'form_avg3', 'win_rate5', 'top3_rate5', 'log_starts', 'log_days_since', 'no_history', 'last_dnf', 'class_change', 'class_unknown_or_switch', 'scratch_hist', 'R5_elo_0', 'R5_elo_1'] 20261214-R12 {'no': 1, 'band': 'O', 'finish': 9, 'status': 'finished', 'pop': None, 'f': {'w_rel': np.float64(3.0), 'w_delta_prev': 0.0, 'w_minus_best_top3': -45.0, 'best_top3_missing': 0.0, 'female': 0.0, 'age_months': 104.79632063074901, 'form_last1': 0.375, 'form_avg3': 0.6964285714285715, 'win_rate5': 0.03428571428571429, 'top3_rate5': 0.09999999999999999, 'log_starts': 4.859812404361672, 'log_days_since': 2.70805020110221, 'no_history': 0.0, 'last_dnf': 0.0, 'class_change': 0.0, 'class_unknown_or_switch': 0.0, 'scratch_hist': 0.0, 'jockey_top3_365': 0.3873106060606061, 'R5_elo_0': -0.0007584838993534504, 'R5_elo_1': -0.22377571908108393}}
+rc=0
+
+---
+exit_code: 0
+elapsed_ms: 47359
+ended_at: 2026-12-20T00:59:06.764Z
+---

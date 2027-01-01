@@ -1,0 +1,16 @@
+2027-01-01T17:03:28+09:00
+<cursor_untrusted_data_redacted source="TS">
+32:def is_graded(rid):
+33-    n=nk(AR.name.get(rid,''))
+34-    return AR.kind.get(rid,'')=='重賞' or bool(re.search(r'BG[123]',n)) or any(k in n for k in KW)
+35-# ---- 水分（発走前） ----
+36-def pre_moist(rid):
+37-    d=RR.date[rid]; l=RR.lag_moist[rid]
+38-    if d>='2024-01-01':
+30:STARTER = {"finished", "did_not_finish", "disqualified"}
+31:GRADES = {"BG1", "BG2", "BG3"}
+既存重賞レース数 65 20230430-R11 20261108-R11
+{'BG3': 224, 'BG2': 219, 'BG1': 105}
+[kept] r
+[cells[27]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,74 @@
+import { shell, writeFile } from "bot/box";
+let head=ev.split("evaluate=G['evaluate']")[0].replace(/"""ydecay2 評価[\s\S]*?"""/,'"""o_half 評価（preregistered_o_half.json）。ydecay2_evaluate.py の写し。≥4歳平場だけ O を差し替え、重賞・≤3歳は v4e のまま。\n出力: o_half_results.csv, o_half_race_level.csv, o_half_selection.json（新規名）"""').replace("'yd2E'","'ohE'");
+const body=`evaluate=G['evaluate']; C=G['C']; yl=G['yl']; RR=G['RR']; rebuild=G['rebuild']; band=G['band']
+F=pd.read_pickle(f'{OLD}/B_feat_v5mb.pkl'); hs=np.minimum(F.horse_win_streak.fillna(0).values,3.0); d=C.date.astype(str).values
+def Y(nm): return rebuild(np.load(f'{N}/cache/{nm}.npz',allow_pickle=True)['raw'],hs)
+def Oo(nm): return np.load(f'{N}/cache/{nm}.npz')['so']
+base=C.score.values.astype(float); m=(d>='2021-01-01'); fl=(C.layer.values=='≥4歳平場')
+print('確認 o_half_M2chk vs O_half1 最大差',np.nanmax(np.abs(Oo('o_half_M2chk')[m&~yl]-Oo('O_half1')[m&~yl])))
+yb=Y('Y_base'); ob=Oo('O_base'); oh=Oo('O_half1')
+def zr(v):
+    s=pd.Series(v); g=s.groupby(C.rid.values); return ((s-g.transform('mean'))/g.transform('std').replace(0,1)).values
+p6=0.5*zr(ob)+0.5*zr(oh)
+def vec(o): return np.where(yl,yb,np.where(fl,o,ob))
+M={'v4e相当':vec(ob),'M2flat（参照: 半減期1年を平場のみ）':vec(oh),'P1 季節重みなし':vec(Oo('o_half_P1')),'P2 季節違い0.25':vec(Oo('o_half_P2')),'P3 重み下限0.25':vec(Oo('o_half_P3')),
+   'P4 有効量下限600':vec(Oo('o_half_P4')),'P5 年初のみ半減期2年':vec(Oo('o_half_P5')),'P6 base×M2 z平均':vec(p6)}
+CAND=[k for k in M if k.startswith('P')]
+RL=[]
+for vn,v in M.items():
+    X=evaluate(v,'2021-01-01','2026-12-21',vn); miss=int(X.miss.sum()); X=X[X.miss==0]; X['version']=vn; X['missing']=miss; RL.append(X)
+BR=pd.read_csv(f'{V}/one_hit_vs_zero_hit_20261228/_baseline_race.csv')
+BR=BR[(BR.date>='2023-01-02')&(BR.date<='2026-12-21')].copy()
+BR['band']=[band(RR.pre_moist[r]) if r in RR.index else 'unk' for r in BR.rid]; BR['version']='H_prev_all3'; BR['missing']=0
+RL.append(BR[['rid','date','layer','band','hit','pay','zero','version','missing','box']])
+RL=pd.concat(RL); RL['year']=RL.date.astype(str).str[:4]; RL.to_csv(f'{N}/o_half_race_level.csv',index=False,encoding='utf-8-sig')
+a=RL[RL.version=='v4e相当'].set_index('rid'); g=RL[RL.version==list(M)[1]].set_index('rid').reindex(a.index)
+print('M2flat: 重賞・≤3歳で BOX が v4e と違うレース',int(((a.box!=g.box)&(a.layer!='≥4歳平場')).sum()))
+def agg(x):
+    n=len(x)
+    if n==0: return dict(races=0)
+    pp=np.sort(x.pay.values)[::-1]
+    return dict(races=n,hits=int(x.hit.sum()),hit_rate=round(x.hit.mean()*100,2),roi=round(x.pay.sum()/(n*600)*100,2),roi_ex_top3=round((x.pay.sum()-pp[:3].sum())/((n-3)*600)*100,2) if n>3 else None,zero=int(x.zero.sum()))
+PER={'2021-2023（選択）':('2021','2023'),'2024-2026（確認）':('2024','2026'),**{y:(y,y) for y in ['2021','2022','2023','2024','2025','2026']}}
+res=[]
+for vn,g0 in RL.groupby('version',sort=False):
+    for pn,(a_,b_) in PER.items():
+        g=g0[(g0.year>=a_)&(g0.year<=b_)]
+        if len(g)==0: continue
+        res.append(dict(version=vn,period=pn,slice='全体',missing=int(g0.missing.iloc[0]),**agg(g)))
+        for L in ['≤3歳','≥4歳平場','重賞']: res.append(dict(version=vn,period=pn,slice=L,**agg(g[g.layer==L])))
+        for bd in ['乾<1.8','雨1.8-2.9','重≥3.0']: res.append(dict(version=vn,period=pn,slice='水分帯 '+bd,**agg(g[g.band==bd])))
+        gf=g[g.layer=='≥4歳平場']
+        for bd in ['乾<1.8','雨1.8-2.9','重≥3.0']: res.append(dict(version=vn,period=pn,slice='≥4歳平場×'+bd,**agg(gf[gf.band==bd])))
+R=pd.DataFrame(res); R.to_csv(f'{N}/o_half_results.csv',index=False,encoding='utf-8-sig')
+T=R[R.slice=='全体'].set_index(['version','period']); b=T.loc[('v4e相当','2021-2023（選択）')]
+cand=[]
+for vn in CAND:
+    x=T.loc[(vn,'2021-2023（選択）')]
+    if x.hits>=b.hits and x.roi>=b.roi: cand.append((float(x.roi),vn))
+chosen=max(cand)[1] if cand else None
+def conf(vn):
+    out={}
+    for y in ['2024','2025','2026']:
+        x=T.loc[(vn,y)]; e=T.loc[('v4e相当',y)]; h=T.loc[('H_prev_all3',y)]
+        out[y]=dict(hits=int(x.hits),roi=float(x.roi),v4e=[int(e.hits),float(e.roi)],H=[int(h.hits),float(h.roi)],ok=bool(x.hits>=e.hits and x.roi>=e.roi and x.hits>=h.hits and x.roi>=h.roi))
+    return out
+summary={}
+for vn in list(M)[1:]:
+    x=T.loc[(vn,'2021-2023（選択）')]; c=conf(vn); nok=sum(v['ok'] for v in c.values())
+    sel_ok=bool(x.hits>=b.hits and x.roi>=b.roi); roi_only=bool(x.roi>=b.roi and x.hits<b.hits)
+    verdict=('参照' if vn.startswith('M2') else ('本命' if (sel_ok and nok>=2 and vn==chosen) else ('回収率改善のみ' if roi_only else ('選択期間は基準以上・確認で不成立' if sel_ok else '不採用'))))
+    summary[vn]=dict(sel_hits=int(x.hits),sel_roi=float(x.roi),sel_ok=sel_ok,roi_only_in_selection=roi_only,confirm=c,confirm_years_ok=nok,verdict=verdict)
+json.dump(dict(chosen=chosen,candidates=[v for _,v in sorted(cand,reverse=True)],baseline_selection=dict(hits=int(b.hits),roi=float(b.roi)),methods=summary),open(f'{N}/o_half_selection.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+print('chosen',chosen,cand)
+for vn,s in summary.items(): print(vn,s['sel_hits'],s['sel_roi'],{y:(v['hits'],v['roi'],v['ok']) for y,v in s['confirm'].items()},s['verdict'])
+for vn in M:
+    for pn in PER:
+        try:
+            x=R[(R.version==vn)&(R.period==pn)&(R.slice=='≥4歳平場')].iloc[0]; t=T.loc[(vn,pn)]
+            print('平場',vn,pn,x.hits,x.roi,x.roi_ex_top3,x.zero,'| 全体',t.hits,t.roi,t.roi_ex_top3)
+        except Exception: pass
+`;
+await writeFile({path:N+"/o_half_evaluate.py",contents:head+body});
+const r=await shell({command:`cd ${N}; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 o_half_evaluate.py 2>&1 | grep -v Warn | tail -80`,block_until_ms:780000});
+console.log(r.stdout.slice(-9000));

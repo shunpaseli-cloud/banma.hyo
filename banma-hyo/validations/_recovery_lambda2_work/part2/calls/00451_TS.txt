@@ -1,0 +1,5 @@
+import { read, shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const N="/home/workdir/banma-hyo/validations/recency_weighted_20270101";
+const [u,s]=await Promise.all([checkSubscriptionUsage({} as any), shell({command:`cd /home/workdir/banma-hyo && sha256sum -c ${N}/protected_before.sha256 --quiet && echo CHECK_OK; ls ${N} | grep season_near; date; uptime`})]);
+console.log(JSON.stringify(u).match(/[\d.]+% used/)?.[0], s.stdout);

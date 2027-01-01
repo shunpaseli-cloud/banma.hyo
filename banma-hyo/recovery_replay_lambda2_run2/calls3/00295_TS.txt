@@ -1,0 +1,6 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const [u,r]=await Promise.all([checkSubscriptionUsage({} as any),shell({command:`cd /home/workdir/banma-hyo; P=${O}; test -e $P/protected_after_v4d.sha256 && echo EXISTS || sha256sum $(awk '{print $2}' $P/protected_before_v4d.sha256) > $P/protected_after_v4d.sha256; cmp $P/protected_before_v4d.sha256 $P/protected_after_v4d.sha256 && echo SHA_SAME; wc -l < $P/protected_after_v4d.sha256; cd $P; python3 -c "
+import pandas as pd;S=pd.read_csv('d4d/D3_summary.csv');print(S[S.period.isin(['2024','2025','2026(〜12/21)'])&(S.slice=='≤3歳')][['period','races','hits','hit_rate','roi','zero']].to_string(index=False))"`,block_until_ms:120000})]);
+console.log(JSON.stringify(u).slice(0,80)); console.log(r.stdout);

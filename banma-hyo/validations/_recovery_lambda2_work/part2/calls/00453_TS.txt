@@ -1,0 +1,24 @@
+import { read, writeFile, shell } from "bot/box";
+let e=(await read({path:N+"/o_half_evaluate.py"})).content;
+e=e.replace(/"""o_half 評価[\s\S]*?"""/,'"""season_near 評価（preregistered_season_near.json）。o_half_evaluate.py の写し。O方式は ≥4歳平場だけ、Y方式は ≤3歳だけ差し替え、重賞は常に v4e。冬/冬以外の集計を追加。\n出力: season_near_results.csv, season_near_race_level.csv, season_near_selection.json（新規名）"""').replace("'ohE'","'snE'");
+e=e.replace("print('確認 o_half_M2chk vs O_half1 最大差',np.nanmax(np.abs(Oo('o_half_M2chk')[m&~yl]-Oo('O_half1')[m&~yl])))","wm=pd.Series(d).str[5:7].isin(['12','01','02']).values\nprint('確認 O3 冬以外の平場 vs O_base 最大差',np.nanmax(np.abs(Oo('season_near_O3')[m&fl&~wm]-Oo('O_base')[m&fl&~wm])),' O4 冬以外の平場 vs O_half1 最大差',np.nanmax(np.abs(Oo('season_near_O4')[m&fl&~wm]-Oo('O_half1')[m&fl&~wm])))");
+e=e.replace("def vec(o): return np.where(yl,yb,np.where(fl,o,ob))","def vec(o): return np.where(yl,yb,np.where(fl,o,ob))\ndef vecy(yy): return np.where(yl,yy,ob)");
+e=e.replace(/M=\{'v4e相当':vec\(ob\)[\s\S]*?\}\nCAND=\[k for k in M if k.startswith\('P'\)\]/,
+"M={'v4e相当':vec(ob),'O1 季節近接の半減期':vec(Oo('season_near_O1')),'O2 連続季節カーネル':vec(Oo('season_near_O2')),'O3 冬だけ前年冬を保つ':vec(Oo('season_near_O3')),'O4 冬は前年冬保持・他は半減期1年':vec(Oo('season_near_O4')),\n   'Y1 0.92^n＋季節近接0.02':vecy(Y('season_near_Y1')),'Y2 0.92^n＋季節近接0.10':vecy(Y('season_near_Y2'))}\nCAND=[k for k in M if k!='v4e相当']");
+e=e.replace("p6=0.5*zr(ob)+0.5*zr(oh)\n","");
+e=e.replace("RL=pd.concat(RL); RL['year']=RL.date.astype(str).str[:4]; RL.to_csv(f'{N}/o_half_race_level.csv'","RL=pd.concat(RL); RL['year']=RL.date.astype(str).str[:4]; RL['winter']=RL.date.astype(str).str[5:7].isin(['12','01','02']); RL.to_csv(f'{N}/season_near_race_level.csv'");
+e=e.replace("print('M2flat: 重賞・≤3歳で BOX が v4e と違うレース',int(((a.box!=g.box)&(a.layer!='≥4歳平場')).sum()))",
+"for k in list(M)[1:]:\n    g=RL[RL.version==k].set_index('rid').reindex(a.index); print(k,'BOX変化',int((a.box!=g.box).sum()),'うち重賞',int(((a.box!=g.box)&(a.layer=='重賞')).sum()))");
+e=e.replace("        gf=g[g.layer=='≥4歳平場']\n","        for wn,wv in [('冬',True),('冬以外',False)]:\n            gw=g[g.winter==wv]; res.append(dict(version=vn,period=pn,slice=wn+' 全体',**agg(gw)))\n            for L in ['≤3歳','≥4歳平場']: res.append(dict(version=vn,period=pn,slice=wn+' '+L,**agg(gw[gw.layer==L])))\n        gf=g[g.layer=='≥4歳平場']\n");
+e=e.replace("R=pd.DataFrame(res); R.to_csv(f'{N}/o_half_results.csv'","R=pd.DataFrame(res); R.to_csv(f'{N}/season_near_results.csv'");
+e=e.replace("open(f'{N}/o_half_selection.json'","open(f'{N}/season_near_selection.json'");
+e=e.replace("verdict=('参照' if vn.startswith('M2') else ('本命'","verdict=(('本命'").replace("'不採用'))))","'不採用')))");
+e=e.replace(/for vn in M:\n    for pn in PER:[\s\S]*$/,`for vn in M:
+    for pn in ['2021-2023（選択）','2024-2026（確認）']:
+        g=lambda sl: R[(R.version==vn)&(R.period==pn)&(R.slice==sl)].iloc[0]
+        print(vn,pn,' '.join(f"{sl}:{g(sl).hits}/{g(sl).roi}/{g(sl).roi_ex_top3}/{g(sl).zero}" for sl in ['全体','≤3歳','≥4歳平場','冬 ≤3歳','冬以外 ≤3歳','冬 ≥4歳平場','冬以外 ≥4歳平場']))
+`);
+if(/o_half/.test(e.replace(/o_half_evaluate/g,""))) console.log("o_half leftover:", e.match(/.*o_half.*/g));
+await writeFile({path:N+"/season_near_evaluate.py",contents:e});
+const r=await shell({command:`cd ${N}; for i in $(seq 1 60); do grep -q done season_near_log_Y1.txt && break; sleep 10; done; tail -n1 season_near_log_Y1.txt; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 season_near_evaluate.py 2>&1 | grep -v Warn | tail -40`,block_until_ms:780000});
+console.log(r.stdout.slice(-8000));

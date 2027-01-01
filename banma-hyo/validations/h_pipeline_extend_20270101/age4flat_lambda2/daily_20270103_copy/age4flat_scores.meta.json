@@ -1,0 +1,107 @@
+{
+ "date": "2027-01-03",
+ "created_at": "2027-01-01T21:54:45.845097+09:00",
+ "output": "/workspace/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2/daily_20270103_copy/age4flat_scores.csv",
+ "races": 7,
+ "horses": 67,
+ "scored": [
+  {
+   "rid": "20270103-R01",
+   "layer": "O_normal",
+   "box": [
+    1,
+    3,
+    8
+   ]
+  },
+  {
+   "rid": "20270103-R05",
+   "layer": "O_normal",
+   "box": [
+    3,
+    6,
+    7
+   ]
+  },
+  {
+   "rid": "20270103-R07",
+   "layer": "O_normal",
+   "box": [
+    1,
+    5,
+    6
+   ]
+  },
+  {
+   "rid": "20270103-R08",
+   "layer": "O_normal",
+   "box": [
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "rid": "20270103-R09",
+   "layer": "O_normal",
+   "box": [
+    2,
+    4,
+    7
+   ]
+  },
+  {
+   "rid": "20270103-R10",
+   "layer": "O_normal",
+   "box": [
+    3,
+    7,
+    9
+   ]
+  },
+  {
+   "rid": "20270103-R12",
+   "layer": "O_normal(countdown)",
+   "box": [
+    1,
+    4,
+    9
+   ]
+  }
+ ],
+ "skipped": {
+  "20270103-R02": "Y",
+  "20270103-R03": "Y",
+  "20270103-R04": "Y",
+  "20270103-R06": "Y",
+  "20270103-R11": "O_graded"
+ },
+ "provisional": true,
+ "provisional_note": "仮: 2027-01-02 の結果未反映（前日の出走表はあるが結果が未取り込み）・水分も前の開催日 2026-12-30 基準",
+ "history_last_date": "2026-12-30",
+ "official_json": [
+  "/workspace/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2/official/obihiro_2026_11.json",
+  "/workspace/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2/official/obihiro_2026_12.json"
+ ],
+ "official_added_races": 252,
+ "fetch_official": null,
+ "moisture": {
+  "prev_meeting": "2026-12-30",
+  "L": 2.9,
+  "P0_mm": 0.3,
+  "P0_source": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.917397&longitude=143.1454&hourly=precipitation_previous_day1&timezone=Asia%2FTokyo&start_date=2027-01-03&end_date=2027-01-03",
+  "yhat": 2.2689989502455314,
+  "formula": "const+b*L+c*log1p(P0)",
+  "weight": 0.25
+ },
+ "birth_unmatched": 0,
+ "birth_ambiguous": 0,
+ "model": {
+  "path": "/workspace/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2/frozen_model_oct_nov2026.json",
+  "month": "2026-11",
+  "frozen": true,
+  "n_train": 3610
+ },
+ "card_dir": "/workspace/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2/racecard/20270103",
+ "rules": "O_H50(2026-11 frozen) - 0.605*w(yhat)*z_in_race(class_up); w=0.5 if yhat>=2.5, 0.25 if >=1.8; PL 3-horse BOX; countdown races (O_graded in card, 'まであと') treated as O_normal"
+}

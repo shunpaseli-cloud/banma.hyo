@@ -1,0 +1,3 @@
+import { read } from "bot/box";
+const r=await read({path:"/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/s5_y_variants.py"});
+console.log(r.content);

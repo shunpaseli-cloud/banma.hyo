@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma_rain_review_20261206/scripts; ls; grep -n "def feats\\|def ms\\|EX\\|names\\|horse_arrays\\|def y\\|self.y\\|is_y\\|row_layer" engine_base.py | head -60`});
+console.log(r.stdout.slice(0,5000));

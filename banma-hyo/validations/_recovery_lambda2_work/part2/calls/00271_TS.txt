@@ -1,0 +1,10 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /home/workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data; for f in learned_model_y_signals_p9.json learned_model.json learned_model_rain.json; do echo == $f; sha256sum $f | cut -c1-16; python3 -c "
+import json;d=json.load(open('$f'))
+def sh(d,dep=0):
+  for k,v in list(d.items())[:25]:
+    if isinstance(v,dict): print('  '*dep+k,'{'); sh(v,dep+1) if dep<1 else print('  '*dep+' keys',list(v.keys())[:12])
+    elif isinstance(v,list): print('  '*dep+k,'list',len(v), str(v[:3])[:120])
+    else: print('  '*dep+k,str(v)[:200])
+sh(d)"; done`,block_until_ms:60000});
+console.log(r.stdout.slice(0,7000),r.stderr.slice(-500));

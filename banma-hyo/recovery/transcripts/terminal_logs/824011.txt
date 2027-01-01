@@ -1,0 +1,54 @@
+---
+pid: 524936
+cwd: "/home/workdir/banma-hyo/data/banei_dataset_2023_20261214"
+command: "cd /home/workdir/banma-hyo/data/banei_dataset_2023_20261214 && python3 scripts/build_dataset.py > work/build_out.txt 2>&1; echo exit $?; sha256sum /workspace/banma_official_pdf_audit_2023_onward/clean_results_2023_onward.json /workspace/banma_official_pdf_audit_2023_onward/audit_lib.py /workspace/banma_band_types_2023_26/outputs/per_race.csv /workspace/banma_band_winner_profiles/shared/payouts.csv > work/inputs_sha256_after.txt; diff work/inputs_sha256_before.txt work/inputs_sha256_after.txt && echo HASH_SAME; python3 - <<'PY'\nimport json,csv,collections\nO='/home/workdir/banma-hyo/data/banei_dataset_2023_20261214/'\nV=json.load(open(O+'validation_report.json'))\nfor k in ['summary_new','summary_existing','summary_combined','file_rows','new_races_per_day','kit_payouts_compare','kitformat_new_same_set_duplicates','moisture_new_per_race_vs_nar','overlap_2026_11_08_vs_clean','new_top3_vs_trifecta_mismatch','fetch_failures']: print(k, json.dumps(V[k],ensure_ascii=False))\nprint('weather_missing',len(V['weather_missing_races']),sorted(set(k[:10] for k in V['weather_missing_races'])))\nprint('layer',V['layer_check_vs_per_race']['agree'],V['layer_check_vs_per_race']['disagree'])\nw=list(csv.DictReader(open(O+'weather_prerace_jma.csv')))\nprint(collections.Counter(x['source'] for x in w)); print([x for x in w if x['date']=='2026-12-14'][:2]); print(min(int(x['minutes_before_post']) for x in w), max(int(x['minutes_before_post']) for x in w))\nprint(collections.Counter(x['weather']=='' for x in w))\ne=list(csv.DictReader(open(O+'entries_pre.csv'))); print(e[-1])\nprint(collections.Counter(x['label_status'] for x in csv.DictReader(open(O+'labels_results_horse.csv')) if x['race_key']>='2026-11-08'))\nPY\ndu -sh .; ls -la"
+status: succeeded
+started_at: 2026-12-14T14:38:27.443Z
+running_for_ms: 459564   
+---
+exit 0
+HASH_SAME
+summary_new {"days": 16, "races": 192, "races_final": 192, "races_canceled": 0, "horse_entries": 1842, "payout_rows": 2299, "trifecta_rows": 194, "weather_rows": 192, "moisture_rows_nonnull": 192, "layers": {"Y": 131, "O_normal": 59, "O_graded": 2}}
+summary_existing {"days": 566, "races": 6792, "races_final": 6751, "races_canceled": 41, "horse_entries": 63793, "payout_rows": 80099, "trifecta_rows": 6793, "weather_rows": 6792, "moisture_rows_nonnull": 6768, "layers": {"O_normal": 2872, "Y": 3860, "O_graded": 60}}
+summary_combined {"days": 582, "races": 6984, "races_final": 6943, "races_canceled": 41, "horse_entries": 65635, "payout_rows": 82398, "trifecta_rows": 6987, "weather_rows": 6984, "moisture_rows_nonnull": 6960, "layers": {"O_normal": 2931, "Y": 3991, "O_graded": 62}}
+file_rows {"races_pre.csv": 6984, "race_moisture_official.csv": 6984, "weather_prerace_jma.csv": 6984, "entries_pre.csv": 65635, "entries_raceday_bodyweight.csv": 65635, "labels_results_horse.csv": 65635, "labels_results_race.csv": 6984, "labels_payouts.csv": 82398, "labels_trifecta_payouts_kitformat.csv": 6965, "market_BANNED_for_features.csv": 148146}
+new_races_per_day {"2026-11-08": 12, "2026-11-14": 12, "2026-11-15": 12, "2026-11-16": 12, "2026-11-21": 12, "2026-11-22": 12, "2026-11-23": 12, "2026-11-28": 12, "2026-11-29": 12, "2026-11-30": 12, "2026-12-04": 12, "2026-12-05": 12, "2026-12-06": 12, "2026-12-12": 12, "2026-12-13": 12, "2026-12-14": 12}
+kit_payouts_compare {"kit_rows": 6771, "mine_rows_same_rids": 6793, "identical": false, "only_kit": 0, "only_mine": 21}
+kitformat_new_same_set_duplicates [["20261204-R12", "1-2-4"]]
+moisture_new_per_race_vs_nar {"compared": 144, "diff": []}
+overlap_2026_11_08_vs_clean {"races": 12, "mismatches": []}
+new_top3_vs_trifecta_mismatch []
+fetch_failures []
+weather_missing 0 []
+layer 6884 11
+Counter({'JMA etrn hourly_s1 帯広(47417)': 6972, 'JMA AMeDAS 10分値JSON 帯広(20432) 正時値': 12})
+[{'race_key': '2026-12-14:03:01', 'rid': '20261214-R01', 'date': '2026-12-14', 'race_no': '1', 'post_time_JST': '13:45', 'source': 'JMA AMeDAS 10分値JSON 帯広(20432) 正時値', 'obs_time_JST': '2026-12-14 13:00', 'minutes_before_post': '45', 'temp_C': '-1.1', 'precip_mm_1h': '0.0', 'precip_mm_3h_to_obs': '0.0', 'precip_mm_day_to_obs': '0.0', 'humidity_pct': '58', 'dewpoint_C': '', 'wind_ms': '0.7', 'wind_dir': '南', 'pressure_hPa': '1013.8', 'sunshine_h': '1.0', 'snowfall_cm_1h': '0', 'snow_depth_cm': '17', 'weather': '', 'precip_flag_raw': ''}, {'race_key': '2026-12-14:03:02', 'rid': '20261214-R02', 'date': '2026-12-14', 'race_no': '2', 'post_time_JST': '14:15', 'source': 'JMA AMeDAS 10分値JSON 帯広(20432) 正時値', 'obs_time_JST': '2026-12-14 13:00', 'minutes_before_post': '75', 'temp_C': '-1.1', 'precip_mm_1h': '0.0', 'precip_mm_3h_to_obs': '0.0', 'precip_mm_day_to_obs': '0.0', 'humidity_pct': '58', 'dewpoint_C': '', 'wind_ms': '0.7', 'wind_dir': '南', 'pressure_hPa': '1013.8', 'sunshine_h': '1.0', 'snowfall_cm_1h': '0', 'snow_depth_cm': '17', 'weather': '', 'precip_flag_raw': ''}]
+20 75
+Counter({False: 6959, True: 25})
+{'race_key': '2026-12-14:03:12', 'rid': '20261214-R12', 'date': '2026-12-14', 'race_no': '12', 'horse_no': '10', 'gate': '8', 'name': 'ハゴロモビクトリー', 'derived_horse_identity': '00c587de1ecdbfd699f0', 'birth_date': '20190327', 'sex': '牡', 'age': '7', 'coat': '鹿毛', 'sire': 'インフィニティー', 'dam': 'イーグルゼンシン', 'damsire': 'カツリキ', 'jockey': '阿部武', 'jockey_affiliation': 'ばんえい', 'trainer': '西邑春', 'trainer_affiliation': 'ばんえい', 'owner': '井上修', 'breeder': '中村弥市', 'sled_weight_kg': '680.0', 'career_record_prerace': '16-14-14-85', 'track_record_prerace': '16-14-14-85', 'jockey_record_raw': '1-0-0-3', 'best_time_raw': '1:28.6'}
+Counter({'finished': 1815, 'did_not_finish': 14, 'disqualified': 5, 'withdrawn': 5, 'excluded': 3})
+71M	.
+total 52700
+drwxr-xr-x 5 box box     4096 Dec 14 23:18 .
+drwxr-xr-x 4 box box     4096 Dec 14 23:02 ..
+-rw-r--r-- 1 box box     4238 Dec 14 23:18 README.md
+-rw-r--r-- 1 box box 18665181 Dec 14 23:45 entries_pre.csv
+-rw-r--r-- 1 box box 10833661 Dec 14 23:45 entries_raceday_bodyweight.csv
+-rw-r--r-- 1 box box  3788935 Dec 14 23:45 labels_payouts.csv
+-rw-r--r-- 1 box box  3783857 Dec 14 23:45 labels_results_horse.csv
+-rw-r--r-- 1 box box   427570 Dec 14 23:45 labels_results_race.csv
+-rw-r--r-- 1 box box   179978 Dec 14 23:45 labels_trifecta_payouts_kitformat.csv
+-rw-r--r-- 1 box box  9474946 Dec 14 23:45 market_BANNED_for_features.csv
+-rw-r--r-- 1 box box  1725533 Dec 14 23:45 race_moisture_official.csv
+-rw-r--r-- 1 box box  3873155 Dec 14 23:45 races_pre.csv
+drwxr-xr-x 5 box box     4096 Dec 14 23:02 raw
+drwxr-xr-x 2 box box     4096 Dec 14 23:09 scripts
+-rw-r--r-- 1 box box     7286 Dec 14 23:45 validation_report.json
+-rw-r--r-- 1 box box  1156121 Dec 14 23:45 weather_prerace_jma.csv
+drwxr-xr-x 2 box box     4096 Dec 14 23:46 work
+
+---
+exit_code: 0
+elapsed_ms: 459564
+ended_at: 2026-12-14T14:46:07.007Z
+---

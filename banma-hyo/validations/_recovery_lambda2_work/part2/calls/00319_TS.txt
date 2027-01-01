@@ -1,0 +1,6 @@
+import { shell, read } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const [u,r,lf]=await Promise.all([checkSubscriptionUsage({} as any),shell({command:`cd /home/workdir/banma-hyo; P=${O}; sha256sum -c $P/protected_after_v4e.sha256 --quiet && echo START_SAME; test -e $P/protected_before_v4f.sha256 || cp $P/protected_after_v4e.sha256 $P/protected_before_v4f.sha256; ls $P/horse_scores_2019_2026_v4f.csv 2>&1; ls /workspace/banma_band_winner_profiles/prevday_v2/kit/; python3 -c "
+import pandas as pd;F=pd.read_csv('/workspace/banma_band_winner_profiles/prevday_v2/kit/features.csv.gz',nrows=3);print(list(F.columns))"`,block_until_ms:60000}),read({path:"/workspace/banma_band_winner_profiles/prevday_v2/kit/lib_frame.py"})]);
+console.log(JSON.stringify(u).slice(0,80)); console.log(r.stdout.slice(0,3000)); console.log(lf.content.slice(0,4000));

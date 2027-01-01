@@ -1,0 +1,22 @@
+---
+pid: 382374
+cwd: "/home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/repo/frontend"
+command: "cd /home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/repo/frontend && grep -l 'moisture_prediction_log.json' dist/assets/*.js; for f in $(grep -l 'moisture_prediction_log.json' dist/assets/*.js); do echo == $f; grep -o '.\\{300\\}moisture_prediction_log.json.\\{700\\}' $f | head -2; done"
+title: "Find refreshSnapshot code in built assets"
+status: succeeded
+started_at: 2026-12-28T04:00:55.835Z
+running_for_ms: 35157    
+---
+dist/assets/gradedScoreAge4-BPkLPxZZ.js
+dist/assets/index-CjV_y5tR.js
+== dist/assets/gradedScoreAge4-BPkLPxZZ.js
+1 (issued the day before)"},yhat:1.84472,yhat_round1:1.8,formula:"const + b*L + c*log1p(P0)",band:"rain",wet:!0,fallback:null,computed_at:"2026-12-20T20:40:20+09:00",moisture_log_sha256:"89d2f1930050471dd541c42401b2fe5adc2488af292e7c4a2b8f9edd9c323d34",note:"L は 12/20 12R の NAR 公式実測 2.2%（gh-pages の moisture_prediction_log.json は 12/20 の公式実測が未記録のため band_prevday.py は L 欠損と判定。NAR RaceMarkTable 12/20 R12 の「馬場：2.2」を使用）。",saved_for:"history_refresh_20261220_eod",saved_at:"2026-12-20T20:40:20+09:00"},"2026-12-28":{race_date:"2026-12-28",band_source:"prevday",model_version:"band-prev-v2-20261206",L:2.1,L_status:"ok",L_date:"2026-12-21",L_race_no:12,L_source_url:"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f12%2f21&k_babaCode=3&k_raceNo=12",expected_prev_meeting:"2026-12-21",P0_mm:2.2,P0_status:"ok",P0:{status:"ok",P0_mm:2.2,hourly:[0,0,0,0,0,0,0,.1,.2,0,.1,.2,.3,.4,.3,.3,.1,.1,0,0,.1,0,0,0],source_url:"https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.917397&longitude=143.
+== dist/assets/index-CjV_y5tR.js
+istory に保存。learned_model*.json・水分ログ不変。 2026-12-28T11:51:18+09:00 前走馬体重（prev-body-weight）を本番投入：learnScore.js の body_weight を過去の公式レース結果の前走公式馬体重（レース日より前の最新の正の公式計量値、欠損・初出走は null で学習平均補完）に変更。当日計量馬体重は取得・使用しない。Y層（≤3歳 p9）の騎手履歴は有効、非Y層は騎手系定数のまま（after_y_only 維持）。保護モデルは再学習せず重み不変。12/28 発走前予想12Rを再生成（水分は gh-pages moisture_prediction_log.json の最新 v2 stage1 09:00 JST 保存: 1〜5R 2.8%, 6〜12R 2.7%）。12/28 の117頭すべてに前走公式馬体重あり（null 0頭）。買い目の組合せ変更は1Rのみ（9-1-7→9-1-5）、3Rは同一3頭で並び順のみ変更（9-8-2→9-2-8）、推奨は3R・5R・9Rのまま。12/21 以前の保存行は内容不変（snapshot_version のみ更新）。前版 pred-20261228T054642JST-425f7e169f5d は prediction-history に保存。learned_model*.json・水分ログ不変。 2026-12-28T12:47:16+09:00 12/28 馬場水分3.1%（実測扱い）で発走前予想12Rを再計算：全12R track_moisture=3.1（measured_pct 3.1, model_selection_pct 3.1, source race_input_measured, model.which rain）。前走公式馬体重（prev_official）仕様・after_y_only・エンジンは前版のまま不変。保護モデルは再学習せず重み不変。気象入力は前版 11:51 生成と同じ weather_now_0546。買い目変更: 1R 9-1-5→9-1-7, 2R 8-4-6→4-7-5, 3R 9-2-8→8-2-6, 4R 7-6-5→7-8-6, 5R 2-3-7→2-5-1, 6R 7-5-6→6-1-5, 8R 9-6-3→9-6-2。7R・9R〜12R は不変
+prevday_1221:{L:2.2,P0_mm:0,yhat:1.84472,band:"rain"},refreshed_at_asia_tokyo:"2026-12-20T20:41:24+09:00",point_in_time:"history <= 2026-12-20 only; replaced rows = 2026-12-21 only"},moisture_latest_1221:{moisture_log_sha256:"430050579a62159a70b726c4eddcfd20d7ef947bb010eb1a56054b1c91cdeb5e",source:"moisture_prediction_log.json races[*].v2.effective (stage1, saved 2026-12-21T08:54:11+09:00)",values:{"20261221-R01":2.3,"20261221-R02":2.3,"20261221-R03":2.3,"20261221-R04":2.3,"20261221-R05":2.3,"20261221-R06":2.3,"20261221-R07":2.2,"20261221-R08":2.2,"20261221-R09":2.2,"20261221-R10":2.2,"20261221-R11":2.2,"20261221-R12":2.2},band_gate:"band_prevday unchanged (yhat=1.84472 rain)",replaced_rows:"2026-12-21 only (all prestart at 2026-12-21T12:13:45+09:00)",refreshed_at_asia_tokyo:"2026-12-21T12:13:45+09:00"},pipeline_fix_1228:{variant:"after_y_only",body_weight:"当日計量値のみ。未公表・欠損は null（学習平均補完）。前走馬体重フォールバック廃止。12/28 は計量前のため 117/117 頭 null。",jockey_history:"frontend/src/data/jockey_history.json（through 20261221, 8714R）を Y層 
+
+---
+exit_code: 0
+elapsed_ms: 35157
+ended_at: 2026-12-28T04:01:30.992Z
+---

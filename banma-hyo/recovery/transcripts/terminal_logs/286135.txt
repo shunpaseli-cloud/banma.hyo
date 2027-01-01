@@ -1,0 +1,19 @@
+---
+pid: 515508
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\nimport json,collections\nO=Path('/workspace/banma_official_pdf_audit_2023_onward');p=O/'obihiro_2026_11.json';print('freshfile',p.exists())\nif p.exists():\n a=json.loads(p.read_text());print(a['counts']);print('dates',dict(collections.Counter(r['競走年月日'] for r in a['tables']['racelist'])));print('Nov8 statuses',dict(collections.Counter((h['着順'] if h['着順'] else h['着差']) for h in a['tables']['horselist'] if h['競走年月日']=='20261108')))\nPY\npython3 /workspace/banma_official_pdf_audit_2023_onward/audit_results.py > /workspace/banma_official_pdf_audit_2023_onward/audit.log 2> /workspace/banma_official_pdf_audit_2023_onward/audit_errors.log"
+title: "Confirm November 8 official results are final and rerun the repaired read-only source audit"
+status: succeeded
+started_at: 2026-11-09T00:12:38.956Z
+running_for_ms: 12789    
+---
+freshfile True
+{'racelist': 60, 'payback': 60, 'horselist': 579}
+dates {'20261101': 12, '20261102': 12, '20261106': 12, '20261107': 12, '20261108': 12}
+Nov8 statuses {'10': 9, '4': 12, '8': 12, '9': 11, '3': 12, '6': 12, '7': 12, '5': 12, '2': 12, '1': 12, '競走中止': 1}
+
+---
+exit_code: 0
+elapsed_ms: 12788
+ended_at: 2026-11-09T00:12:51.744Z
+---

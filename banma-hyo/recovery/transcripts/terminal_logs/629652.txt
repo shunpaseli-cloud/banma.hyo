@@ -1,0 +1,14 @@
+---
+pid: 14778
+cwd: "/workspace/banma_payout_regression"
+command: "cd /workspace/banma_payout_regression && python3 - <<'EOF'\ns=open('evaluate.py').read()\ns=s.replace(\"GROUPS={'G_le3':('Y','M'),'G_ge4':('O',)}\",\"GROUPS={'G':'G','L3':'L3','L4':'L4'}  # 3層: 重賞(全年齢)/非重賞で3歳以下を含む/非重賞で全頭4歳以上\")\ns=s.replace(\"rows=[r for r in R if r['group'] in gs]\",\"rows=[r for r in R if r['layer']==gs]\")\ns=s.replace(\"\"\"    for name,kind,tgt in SPECS:\n        best=None\n        for hp in GRID[kind]:\"\"\",\"\"\"    for name,kind,tgt in SPECS:\n        best=None\n        grid=GRID[kind] if (kind=='ridge' or gn!='G') else list(itertools.product([0.03,0.1],[3,7],[5,10]))\n        for hp in grid:\"\"\")\nopen('evaluate.py','w').write(s)\nm=open('metrics.py').read()\nm=m.replace(\"\"\"for fsn in ('MAIN','MAIN_no_nstarters','OPTIMISTIC'):\n    R[f'{fsn}|ALL'],*_=run(fsn,['G_le3','G_ge4'],boot=(fsn!='MAIN_no_nstarters'))\n    R[f'{fsn}|G_le3'],*_=run(fsn,['G_le3'],boot=(fsn!='MAIN_no_nstarters'))\n    R[f'{fsn}|G_ge4'],*_=run(fsn,['G_ge4'],boot=(fsn!='MAIN_no_nstarters'))\n    for sg in ('Y','M'): R[f'{fsn}|{sg}'],*_=run(fsn,['G_le3'],subgroups=(sg,),boot=(fsn=='MAIN'))\nfor g,gn in (('ALL',['G_le3','G_ge4']),('G_le3',['G_le3']),('G_ge4',['G_ge4'])):\n    R[f'MAIN_ex1049|{g}'],*_=run('MAIN',gn,exclude_leak=True,boot=False)\"\"\",\"\"\"for fsn in ('MAIN','MAIN_no_nstarters','OPTIMISTIC'):\n    for L in ('G','L3','L4'):\n        R[f'{fsn}|{L}'],*_=run(fsn,[L],boot=(fsn!='MAIN_no_nstarters'))\n    R[f'{fsn}|ALL3layers'],*_=run(fsn,['G','L3','L4'],boot=(fsn=='MAIN'))\nfor sg in ('Y','M'): R[f'MAIN|L3_{sg}_supp'],*_=run('MAIN',['L3'],subgroups=(sg,),boot=False)\nfor L in ('G','L3','L4'):\n    R[f'MAIN_ex1049|{L}'],*_=run('MAIN',[L],exclude_leak=True,boot=False)\"\"\")\nm=m.replace(\"for gn in ('G_le3','G_ge4'):\\n    te,yte,P,br=pred_rows[('MAIN',gn)]\",\"for gn in ('G','L3','L4'):\\n    te,yte,P,br=pred_rows[('MAIN',gn)]\")\nopen('metrics.py','w').write(m)\nEOF\nrg -n \"G_le3|G_ge4\" evaluate.py metrics.py; (python3 evaluate.py > evaluate.log 2>&1 && python3 metrics.py > metrics.log 2>&1; echo EXIT $? >> metrics.log) &"
+status: succeeded
+started_at: 2026-11-20T12:15:29.078Z
+running_for_ms: 5043     
+---
+
+---
+exit_code: 0
+elapsed_ms: 5043
+ended_at: 2026-11-20T12:15:34.121Z
+---

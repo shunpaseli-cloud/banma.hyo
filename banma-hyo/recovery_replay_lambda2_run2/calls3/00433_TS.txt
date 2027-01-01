@@ -1,0 +1,5 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const r=await shell({command:`cd ${N}; for i in $(seq 1 70); do n=$(grep -l done ydecay2_log_*.txt 2>/dev/null | wc -l); [ $n -ge 3 ] && break; sleep 10; done; cat ydecay2_log_*.txt; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 ydecay2_evaluate.py 2>&1 | grep -v Warn | tail -30`,block_until_ms:780000});
+const u=await checkSubscriptionUsage({} as any);
+console.log(r.stdout.slice(-6000), JSON.stringify(u).match(/[\d.]+% used/)?.[0]);

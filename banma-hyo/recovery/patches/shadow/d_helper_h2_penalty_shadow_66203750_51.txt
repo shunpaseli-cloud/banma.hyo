@@ -1,0 +1,108 @@
+<cursor_untrusted_data_redacted source="TS">
+{
+ "kind": "prod_prediction",
+ "mode": "dryrun",
+ "date": "2026-12-28",
+ "saved_at": "2026-12-28T09:30:00+09:00",
+ "run_started_at": "2027-01-01T09:31:19+09:00",
+ "generated_at_engine": "2026-12-28T09:30:00+09:00",
+ "information_cutoff": "2026-12-28T09:30:00+09:00",
+ "first_post": "2026-12-28T13:50:00+09:00",
+ "saved_races": 12,
+ "skipped_after_start": [],
+ "engine": {
+  "repo": "shunpaseli-cloud/banma.hyo",
+  "main_commit": "2db72723aab0cc258a692bbc5f8dff420a49e117",
+  "function": "src/calculateSnapshot.js calculateRows",
+  "protected_sha256": {
+   "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
+   "learned_model_y_signals_p9.json": "5194e13b06009d7527f4bde7bffa3ec7765c66ada4b689f324290566e0851ca3",
+   "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b"
+  }
+ },
+ "inputs": {
+  "racecard": [
+   {
+    "url": "https://banei-keiba.or.jp/data/shpdf/000000/18/0000001801/run1.pdf",
+    "retrieved_at": "2027-01-01T09:21:23+09:00",
+    "last_modified": "Sat, 26 Dec 2026 05:01:06 GMT",
+    "sha256": "e667bd32f0c0a207ea920f3d5e18fa8e784b2e40821fbe1f063449d12519dd2a"
+   },
+   {
+    "url": "https://banei-keiba.or.jp/data/shpdf/000000/18/0000001801/run2.pdf",
+    "retrieved_at": "2027-01-01T09:21:27+09:00",
+    "last_modified": "Sat, 26 Dec 2026 05:01:06 GMT",
+    "sha256": "cf058a4ce3fa147ebda97a55fd5c4f5c931fef5001caa756704106dca118ee4d"
+   }
+  ],
+  "schedule": {
+   "source": "https://www.keiba.go.jp/Keib
+race_id,umaban,name,age,sex,sled_weight,jockey,weight_reduction,score,pred_rank,in_box,body_weight_used,body_weight_source,prev_bw_race_id
+20261228-R01,9,ヒメトラマリア,3,牝,640,西謙一,,0.7437,1,1,1010,prev_official,20261214-R05
+20261228-R01,1,キタサカエクオン,3,牡,660,阿部優哉,,0.7062,2,1,1045,prev_official,20261214-R05
+race_id,race_no,post_time,race_name,layer,field_size,box,box_rank_order,recommended,confidence,status,model_kind,model_which,moisture_model_pct,moisture_source,v2_stage,bw_prev_official,bw_missing,is_grade,memrobo_axis
+20261228-R01,1,13:50,帯広1R りずな生誕記念Ｃ１－６,≤3歳,9,1-5-9,9-1-5,False,0.25,available,final,rain,2.8,moisture_v2,stage1,9,0,False,False
+20261228-R02,2,14:20,帯広2R 石油じゃぶじゃぶ同好会杯２歳Ｄ－４,≤3歳,10,4-6-8,8-4-6,False,0.25,available,final,rain,2.8,moisture_v2,stage1,10,0,False,False
+<class 'dict'> 2
+('generated', '2026-12-28T09:30:00+09:00')
+
+#!/usr/bin/env python3
+"""特徴量作成（発走前 point-in-time）。入力は読み取り専用。出力はこのフォルダのみ。
+- 2019〜2021年走歴: 共有 history_2019_2021.csv（ラムダ2 a_history_2019_2022_v2 の2019〜2021年と全行一致を確認済み）
+- 2022年以降の過去走: ラムダ2 a_history（2022年）と基準の出走記録（2023年〜）。過去走としてのみ使用
+- 生涯通算: 月次データ b の pre_career_*（発走前累積、2019年より前も含む）
+- 能力検査: ability_test_results_v3.csv。当該レース日より前の検査だけ
+使わない: オッズ、人気、当日馬体重、レース後水分（当該レース）、騎手×馬、厩舎×騎手
+"""
+import pandas as pd, numpy as np
+OUT='/home/workdir/banma-hyo/validations/history2019_ability_test_20270101/'
+SH='/home/workdir/banma-v2-rebuild/share_for_lambda/'
+V='/home/workdir/banma-hyo/validations'
+
+base=pd.read_pickle(V+'/missed_horse_profile_20270101/horse_dataset.pkl')
+dig=pd.read_pickle(V+'/dug_data_effect_20270101/horse_features.pkl')
+bk=dig[['rid','umaban','horse_key']].drop_duplicates(['rid','umaban'])
+base=base.merge(bk,on=['rid','umaban'],how='left')
+assert base.horse_key.notna().all()
+base['date']=base.date.astype(str)
+base['birth_year']=base.horse_key.str.extract(r'_(\d{4})')[0].astype(int)
+base['birth_date']=pd.to_datetime(base.horse_key.str.extract(r'_(\d{8})')[0])
+
+b=pd.read_csv('/home/workdir/banma-hyo/data_dig_lambda2/outputs/b_runner_prerace_attrs_2019_2026_v2.csv', low_memory=False)
+b['date']=b.date.astype(str)
+a=pd.read_csv('/home/workdir/banma-hyo/data_dig_lambda2/outputs/a_history_2019_2022_v2.csv', low_memory=False)
+h=pd.read_csv(SH+'history_2019_2021.csv', low_memory=False)
+
+# ---------- past starts table (horse_key, date, age, finish, time, margin) ----------
+bm=b[['rid','umaban','horse_key','birth_date']].drop_duplicates(['rid','umaban'])
+a2=a[a.date.astype(str)<'2022'].copy()
+assert a2.horse_key.notna().all()
+P1=pd.DataFrame(dict(horse_key=a2.horse_key, date=a2.date.astype(str), age=a2.pre_age, finish=a2.post_finish,
+                     time=a2.post_time_sec, src='2019_2021'))
+a22=a[a.date.astype(str).str[:4]=='2022'].copy()
+P2=pd.DataFrame(dict(horse_key=a22.horse_key, date=a22.date.astype(str), age=a22.pre_age, finish=a22.post_finish,
+                     time=a22.post_time_sec, src='2022'))
+bb=base[['horse_key','date','age','finish','rid','umaban']].copy()
+P3=pd.DataFrame(dict(horse_key=bb.horse_key, date=bb.date, age=bb.age, finish=bb.finish, time=np.nan, src='2023_'))
+P=pd.concat([P1,P2,P3],ignore_index=True)
+P['started']=P.finish.notna() | (P.src=='2019_2021')  # cancelled rows kept as listed; filter below
+# 2019 cancelled races: exclude
+canc=set(h.loc[h.race_status=='cancelled','rid'])
+P=P[~((P.src=='2019_2021') & False)]
+P['top3']=(P.finish<=3).astype(float); P.loc[P.finish.isna(),'top3']=np.nan
+P['win']=(P.finish==1).astype(float); P.loc[P.finish.isna(),'win']=np.nan
+P['dt']=pd.to_datetime(P.date)
+
+# debut info per horse: first listed start in data 2019+
+b['dt']=pd.to_datetime(b.date)
+first=b.sort_values(['horse_key','dt']).groupby('horse_key').head(1).set_index('horse_key')
+debut_date=first.dt.where(first.pre_career_starts==0)  # NaT if debut before 2019
+debut_age=first.pre_age.where(first.pre_career_starts==0)
+
+# lifetime career from monthly pre_career (pre-race cumulative)
+life=b.drop_duplicates(['rid','umaban']).set_index(['rid','umaban'])
+
+# ---------- ability ----------
+[kept] D, r
+[cells[3]]
+</cursor_untrusted_data_redacted>

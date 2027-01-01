@@ -1,0 +1,14 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const [r,u]=await Promise.all([shell({command:`cd ${N}; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 evaluate_v2.py 2>&1 | grep 最大差`,block_until_ms:780000}), checkSubscriptionUsage({} as any)]);
+console.log(r.stdout, JSON.stringify(u).slice(0,600));
+const vers=[...new Set(R.map((r:any)=>r.version))];
+const f=(r:any)=>r?`${r.hits} / ${r.hit_rate}% / ${r.roi} / ${r.roi_ex_top3} / ${r.zero}`:"—";
+let md="";
+for(const per of ["2021-2023（選択）","2024-2026（確認）","2021","2022","2023","2024","2025","2026"]){
+  md+=`\n#### ${per}\n\n| 版 | 全体 | ≤3歳 | ≥4歳平場 | 重賞 | 乾<1.8 | 雨1.8-2.9 | 重≥3.0 |\n|---|---|---|---|---|---|---|---|\n`;
+  for(const v of vers){const g=(s:string)=>R.find((x:any)=>x.version===v&&x.period===per&&x.slice===s);
+    if(!g("全体"))continue;
+    md+=`| ${v} | ${["全体","≤3歳","≥4歳平場","重賞","水分帯 乾<1.8","水分帯 雨1.8-2.9","水分帯 重≥3.0"].map(s=>f(g(s))).join(" | ")} |\n`;}
+}
+var TABLES=md; console.log(md.length, md.slice(0,1200));

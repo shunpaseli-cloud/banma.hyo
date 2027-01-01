@@ -1,0 +1,18 @@
+---
+pid: 477566
+cwd: "/workspace/banma_exp_rain_regressor_2023"
+command: "cd /workspace/banma_exp_rain_regressor_2023 && cat > scripts/01_build.py <<'EOF'\n\"\"\"Race-level dataset 2023+ (read-only on all sources).\"\"\"\nimport csv, json, datetime as dt, collections\nfrom pathlib import Path\nimport numpy as np\nROOT = Path(__file__).resolve().parents[1]; OUT = ROOT / 'outputs'\nTR = '/workspace/banma_src_moisture_v2/frontend/analysis/moisture_v2/training_races.csv'\nW = json.load(open('/workspace/banma_moisture_review/work/weather_daily.json')); HF, PR = W['histfc'], W['prevrun_d1']\nTUE = '/workspace/banma_exp_anchor_gap/tue_cmp/outputs/moisture_tue_variants.csv'\nD = lambda s: dt.date.fromisoformat(s)\nact = {}\nfor r in csv.DictReader(open(TR)):\n    if r['status'] != 'canceled' and r['moisture'] not in ('', None): act[(r['date'], int(r['race_no']))] = float(r['moisture'])\ndays = sorted({k[0] for k in act})\nbyday = {d: sorted((no, y) for (dd, no), y in act.items() if dd == d) for d in days}\nprev = {t: days[i - 1] for i, t in enumerate(days) if i}\ndef tue_cut(p, t):\n    x = D(p) + dt.timedelta(1)\n    while x <= D(t):\n        if x.weekday() == 1: return True\n        x += dt.timedelta(1)\n    return False\ntue = {(r['date'], int(r['race_no'])): r for r in csv.DictReader(open(TUE))}\n# harness production gate moisture S2 (race level) from moisture_sources.npz\nS = np.load('/workspace/banma_exp_anchor_gap/inputs/moisture_sources.npz')\nrid = [r['rid'] for r in csv.DictReader(open('/workspace/banma_age_models/outputs/horse_index.csv'))]\ns2 = {}; lag = {}\nfor i, r in enumerate(rid):\n    k = (f\"{r[:4]}-{r[4:6]}-{r[6:8]}\", int(r.split('-R')[1]))\n    s2.setdefault(k, S['S2'][i]); lag.setdefault(k, S['LAG'][i])\nrows = []\nfor t in days:\n    if t not in prev or t > '2026-11-16': continue\n    y1 = (D(t) - dt.timedelta(1)).isoformat()\n    pit = t >= '2024-01-20'\n    if y1 not in HF or t not in HF or (pit and t not in PR): continue\n    p = prev[t]; pv = byday[p]\n    for no, y in byday[t]:\n        tc = tue.get((t, no)); v = s2.get((t, no), np.nan)\n        rows.append(dict(date=t, race_no=no, actual=y, prev_meeting=p, gap_days=(D(t) - D(p)).days, opener=int(tue_cut(p, t)),\n                         prev_last=pv[-1][1], pit=int(pit), P0=PR[t]['precipitation_sum'] if pit else HF[t]['precipitation_sum'],\n                         P0_hf=HF[t]['precipitation_sum'], P1=HF[y1]['precipitation_sum'], doy=D(t).timetuple().tm_yday,\n                         prod_S2=('' if not np.isfinite(v) else float(v)), harness_LAG=('' if not np.isfinite(lag.get((t, no), np.nan)) else float(lag[(t, no)])),\n                         varA_s1=float(tc['A_s1']) if tc else '', varA_s2=float(tc['A_s2']) if tc else ''))\nwith open(OUT / 'dataset.csv', 'w', newline='') as f:\n    w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)\nprint(len(rows), collections.Counter((r['date'][:4], r['pit']) for r in rows))\nprint('prod_S2 present', collections.Counter((r['date'][:4], r['prod_S2'] != '') for r in rows))\nprint('skipped days', [t for t in days if t in prev and t <= '2026-11-16' and t not in {r['date'] for r in rows}])\nEOF\npython3 scripts/01_build.py"
+title: "Build dataset"
+status: succeeded
+started_at: 2026-12-06T12:42:51.889Z
+running_for_ms: 85968    
+---
+6787 Counter({('2023', 0): 1776, ('2024', 1): 1680, ('2025', 1): 1656, ('2026', 1): 1567, ('2024', 0): 108})
+prod_S2 present Counter({('2023', False): 1776, ('2024', True): 1680, ('2025', True): 1656, ('2026', True): 1519, ('2024', False): 108, ('2026', False): 48})
+skipped days []
+
+---
+exit_code: 0
+elapsed_ms: 85968
+ended_at: 2026-12-06T12:44:17.857Z
+---

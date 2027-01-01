@@ -1,0 +1,25 @@
+---
+pid: 911316
+cwd: "/workspace"
+command: "python3 /home/workdir/banma-hyo/validations/v3_replay_20261108_1214/scripts/03_walk_O.py"
+title: "Build card 17 + R5_elo features and run O_normal PROD & O_H50 walk-forward through 2026-12-14"
+status: failed   
+started_at: 2026-12-19T21:45:42.683Z
+running_for_ms: 46032    
+---
+Loaded races_unified_20261214: 8678 races
+Built card features: 8678 races (34.1s)
+Traceback (most recent call last):
+  File "/home/workdir/banma-hyo/validations/v3_replay_20261108_1214/scripts/03_walk_O.py", line 120, in <module>
+    main()
+    ~~~~^^
+  File "/home/workdir/banma-hyo/validations/v3_replay_20261108_1214/scripts/03_walk_O.py", line 69, in main
+    vals = G[f"{r['rid']}|{x['no']}"]
+           ~^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: tuple indices must be integers or slices, not str
+
+---
+exit_code: 1
+elapsed_ms: 46032
+ended_at: 2026-12-19T21:46:28.714Z
+---

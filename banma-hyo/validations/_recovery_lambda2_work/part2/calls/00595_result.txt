@@ -1,0 +1,131 @@
+2027-01-01T22:08:05+09:00
+<cursor_untrusted_data_redacted source="TS">
+383 01_build_dataset.py
+#!/usr/bin/env python3
+"""Build age-layer dataset: lambda 29 features + extras, subtypes, current ranks, card M1, payouts."""
+from __future__ import annotations
+
+import csv
+import json
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+OUT = Path("/workspace/banma_age_models/outputs")
+LAM = Path("/workspace/anauma/chaos_lambda/horse_rows.json")
+UNI = Path("/workspace/banma_card_horse_score_experiment/races_unified.json")
+CARD = Path("/workspace/banma_card_horse_score_experiment/walkforward_preds.json")
+FEAT = Path("/workspace/banma_card_horse_score_experiment/features.json")
+TH_RACE = Path("/workspace/banma_third_horse/outputs/race_level.csv")
+TH_HORSE = Path("/workspace/banma_third_horse/outputs/horse_rows.csv")
+PAY = Path("/workspace/banma_wide_trio/outputs/official_payouts.json")
+
+
+def subtype_of(ages):
+    ages = [int(a) for a in ages if a is not None]
+    if not ages:
+        return "unknown"
+    has2 = any(a <= 2 for a in ages)
+    has3 = any(a == 3 for a in ages)
+    has4 = any(a >= 4 for a in ages)
+    if has2 and not has3 and not has4:
+        return "pure_2"
+    if has3 and not has2 and not has4:
+        return "pure_3"
+    if has3 and has4 and not has2:
+        return "mixed_3_4plus"
+    if has2 and (has3 or has4):
+        return "mixed_2_plus"
+    if has4 and not has2 and not has3:
+        return "pure_O"
+    return "other"
+
+
+def main():
+    D = json.load(open(LAM))
+    feats29 = D["features"]
+    assert "popularity" not in [f.lower() for f in feats29]
+    assert not any("odds" in f.lower() or "fav" in f.lower() for f in feats29)
+    age_i = feats29.index("age")
+    last5_i = feats29.index("last5_fin_mean")
+    sled_i = feats29.index("sled_weight")
+
+    # races_unified for horse key, class, history
+    uni = json.load(open(UNI))
+    uni_by = {r["rid"]: r for r in uni}
+
+    # history walk in date order (no same-day leak)
+    hist = defaultdict(list)  # key -> list of prior starts
+    class_hist = {}  # key -> (date, ctype, cval) last
+    extras_map = {}  # (rid, umaban) -> extras
+
+    bydate = defaultdict(list)
+    for r in uni:
+        bydate[r["date"]].append(r)
+
+    for date in sorted(bydate):
+        pending = []
+        for race in bydate[date]:
+            starters = [h for h in race["horses"] if h.get("starter")]
+            n = len(starters)
+            for h in starters:
+                key = h["key"]
+                H = hist[key]
+                last = H[-1] if H else None
+                form_last1 = last["nf"] if last and last["nf"] is not None else None
+                t3s = 0
+                if H:
+                    for x in reversed(H):
+                        if x["top3"]:
+                            t3s += 1
+                        else:
+                            break
+                prev_c = class_hist.get(key)
+                class_up = class_down = None
+                if prev_c and race.get("ctype") and prev_c[1] == race.get("ctype") and prev_c[2] is not None and race.get("cval") is not None:
+                    if race["cval"] < prev_c[2]:
+                        class_up, class_down = 1.0, 0.0
+                    elif race["cval"] > prev_c[2]:
+                        class_up, class_down = 0.0, 1.0
+                    else:
+                        class_up, class_down = 0.0, 0.0
+                extras_map[(race["rid"], int(h["no"]))] = dict(
+                    key=key,
+                    form_last1=form_last1,
+                    top3_streak=float(t3s),
+                    class_up=class_up,
+                    class_down=class_down,
+                )
+            pending.append((race, starters))
+        for race, starters in pending:
+            n = max(len(starters), 1)
+            for h in starters:
+                dnf = h.get("status") in ("did_not_finish", "disqualified") or h.get("finish") is None
+                fin = None if dnf else h.get("finish")
+                if dnf:
+                    nf = None
+                    top3 = False
+                else:
+                    nf = (n - fin) / (n - 1) if n > 1 else 1.0
+                    top3 = fin is not None and fin <= 3
+                hist[h["key"]].append(dict(date=date, nf=nf, top3=top3, dnf=dnf))
+                class_hist[h["key"]] = (date, race.get("ctype"), race.get("cval"))
+
+    # current ranks for 6751
+    current_rank = {}
+    official_top3 = {}
+    race_meta = {}
+    with open(TH_HORSE) as f:
+        for row in csv.DictReader(f):
+            current_rank[(row["rid"], int(row["umaban"]))] = dict(
+                pred_rank=int(row["pred_rank"]),
+                pred_score=float(row["pred_score"]) if row["pred_score"] not in ("", None) else None,
+8486 2026-11-07
+{'race_id': '20261107-R12', 'date': '2026-11-07', 'year': 2026, 'race_no': 12, 'name': 'Ｃ１－３', 'post_time': '2026-11-07T20:30:00+09:00', 'moisture': 2.1, 'distance': 200.0, 'published_entries': 10, 'listed_horses': 10, 'actual_starters': 10, 'status': 'eligible', 'horse_status_counts': {'finished': 10}, 'unknown_statuses': [], 'winners': 1, 'top3': 3, 'trifecta_payouts': [{'combo': [7, 9, 8], 'yen': 26440}], 'source_url': 'https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2f11%2f07&k_raceNo=12&k_babaCode=3'}
+{'horse_id': '20261107-R12-01', 'name': 'ジェイパワー', 'birth_date': '20230429', 'umaban': 1, 'gate': 1.0, 'sex': '牡', 'age': 3.0, 'sled_weight': 640.0, 'body_weight': 999.0, 'jockey': '中村太', 'finish': 8, 'status': 'finished'}
+['中原蓮', '中山直', '中村太', '今井千', '吉田理', '大友一', '大橋優', '小畑盛', '尾瀬雄', '島津新', '村上章', '松本秀', '渡来心', '臼杵龍', '船山蔵']
+jockey 中原蓮 中村太 今井千 吉田理 大友一 大橋優 小畑盛 尾瀬雄 島津新 村上章 渡来心 臼杵龍 船山蔵 菊池一 西将太 西謙一 赤塚健 金田利 鈴木恵 長澤幸 阿部優 阿部武
+[kept] r
+[cells[7]]
+</cursor_untrusted_data_redacted>

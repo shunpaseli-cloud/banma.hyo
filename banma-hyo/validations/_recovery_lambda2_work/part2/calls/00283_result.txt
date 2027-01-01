@@ -1,0 +1,31 @@
+2027-01-01T16:30:57+09:00
+<cursor_untrusted_data_redacted source="TS">
+  153 stageB_features_v3mb.py
+   29 stageB_patch_v4mb.py
+   37 stageB_patch_v5mb.py
+  219 total
+3:"""【水分差し替え版・est_moist を直前レースの公式水分に】baseline_backfill_2019_2022_lambda2 の同名スクリプトの写し。入力Aは元フォルダを読むだけ。
+7:代わりにしたもの: est_moist は「直前の開催日の最終レースの公式水分」（発走前に確定。本番の気象推定式は2019〜2022年の発走前予報が無い）。
+12:OUT=os.path.dirname(os.path.abspath(__file__)); SRC='/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2'
+14:R=pd.read_pickle(f'{SRC}/A_races.pkl'); H=pd.read_pickle(f'{SRC}/A_horses.pkl')
+15:ST=pd.read_csv('/home/workdir/banma-hyo/data_dig_lambda2/outputs/d_status_history_v4.csv',usecols=['rid','umaban','post_status'])
+17:BS=pd.read_csv('/home/workdir/banma-hyo/data_dig_lambda2/outputs/b_runner_prerace_attrs_2019_2026_v2.csv',usecols=['rid','umaban','pre_sled_kg'])
+31:MM=pd.read_csv(f'{OUT}/s2_race_moisture.csv',encoding='utf-8-sig').set_index('rid')
+86:                est_moist=mo,sled_weight=sl,body_weight=bw,sex_male=float(h.sex=='牡'),sex_gelding=float(h.sex=='セ'),field=n,race_no=int(rid[-2:]),gate=h.gate,
+142:            hist[h.key].append(dict(date=rc.date,y=y,jk=h.jockey,mb=mb(mo),sl=h.sled,bw=h.body_weight,nf=((n-h.finish)/(n-1) if n>1 else 0.5) if fin_ok else None,
+152:F.to_pickle(f'{OUT}/B_feat_v3mb.pkl'); RR.to_pickle(f'{OUT}/B_race_v3mb.pkl')
+stageB_patch_v4mb.py:5:(1) jockey_count: 既存は「出走表キャッシュの先頭（2022年1月）からの騎乗数、同日の前のレースも含む」。
+stageB_patch_v4mb.py:12:F=pd.read_pickle(f'{OUT}/B_feat_v3mb.pkl'); A=pd.read_pickle(f'{SRC}/A_horses.pkl'); R=pd.read_pickle(f'{SRC}/A_races.pkl').set_index('rid')
+stageB_patch_v4mb.py:21:F4=F.copy(); print('jockey_count 差し替え: 欠け',int(np.isnan(c).sum())); F4['jockey_count']=np.where(np.isnan(c),F.jockey_count.values,c)
+stageB_patch_v4mb.py:29:F4.to_pickle(f'{OUT}/B_feat_v4mb.pkl')
+stageB_patch_v5mb.py:9:F=pd.read_pickle(f'{OUT}/B_feat_v4mb.pkl'); A=pd.read_pickle(f'{SRC}/A_horses.pkl'); R=pd.read_pickle(f'{SRC}/A_races.pkl').set_index('rid')
+stageB_patch_v5mb.py:37:F5.to_pickle(f'{OUT}/B_feat_v5mb.pkl')
+existing body vs same-day A_horses (1.0, 78809)
+mine body vs same-day (0.0422, 77308)
+existing vs mine (0.0422, 77308)
+PP keys ['raw', 'used', 'model_of_row', 'design', 'mu', 'sd', 'b', 'kind', 'train_day']
+prev-weight design vs mine (rows with design) (1.0, 34850) vs existing (0.0381, 34844)
+PP jockey_count vs existing (1.0, 36022) vs mine (0.0013, 36022)
+[kept] O, r
+[cells[28]]
+</cursor_untrusted_data_redacted>

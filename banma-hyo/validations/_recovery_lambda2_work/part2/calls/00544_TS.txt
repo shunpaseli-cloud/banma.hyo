@@ -1,0 +1,30 @@
+import { writeFile, shell } from "bot/box";
+await writeFile({path:W+"/s6_check_daily.py",contents:`import sys, json, pandas as pd, numpy as np
+W='${W}'; sys.path.insert(0,W); import age4flat_daily as AD
+P=pd.read_csv(f'{W}/age4flat_scores_20270102_20270103_provisional.csv')
+res={}
+for tag in ('20270102','20270103'):
+    D=pd.read_csv(f'{W}/daily_check_{tag}_yhat_fixed.csv'); Pp=P[P.レース.str.startswith(tag)]
+    m=D.merge(Pp,on=['レース','馬'],suffixes=('','_prov'))
+    res[tag]=dict(daily_races=D.レース.nunique(), prov_races=Pp.レース.nunique(), matched_rows=len(m), maxdiff=float((m.スコア-m.スコア_prov).abs().max()),
+        box_same=int((m.groupby('レース').apply(lambda g:(g.BOXの3頭==g.BOXの3頭_prov).all())).sum()), new_races=sorted(set(D.レース)-set(Pp.レース)))
+O=pd.read_csv('/home/workdir/banma-hyo/ops/h_daily/out/20270103/age4flat_scores.csv'); F=pd.read_csv(f'{W}/daily_check_20270103_yhat_fixed.csv')
+res['ops_vs_fixed_20270103']=dict(rows=len(O), maxdiff=float((O.スコア-F.スコア).abs().max()))
+print(json.dumps(res,ensure_ascii=False,indent=1))
+A=pd.concat([pd.read_csv(f'{W}/daily_check_{t}_yhat_fixed.csv') for t in ('20270102','20270103')]); A=A[A.レース.str.endswith('-R12')].copy()
+A.loc[A.日付=='2027-01-02','暫定']=''
+A['層の扱い']='ばんえい記念カウントダウン平場（出走表ではO_graded）→≥4歳平場として凍結版で点数化'
+A.to_csv(f'{W}/age4flat_scores_20270102_20270103_R12_addendum.csv',index=False,encoding='utf-8-sig')
+print(A.groupby('レース').agg(n=('馬','size'),box=('BOXの3頭','first'),yhat=('水分_前日帯yhat','first'),w=('補正重み','first'),note=('暫定','first')).to_string())
+# official JSON conversion check vs canonical_ext (Dec)
+h,moist,added=AD.load_history([str(AD.H/'official/obihiro_2026_12.json')])
+E={r['race_id']:r for r in json.load(open(AD.H/'canonical_races_ext.json'))}
+U0,_,_=AD.load_history([]); u0={r['rid']:r for r in U0}
+# reconvert independently: treat Dec races as new by removing them
+import copy
+ok=0; bad=[]
+hd,_,_=AD.load_history([]) 
+print('moist from json == canonical moisture', sum(1 for rid,(d,n,m) in moist.items() if rid in E and E[rid].get('moisture')==m), 'of', sum(1 for rid in moist if rid>='20261201' and rid in E))
+`});
+const r=await shell({command:`cd ${W}; timeout 600 python3 s6_check_daily.py 2>&1 | tail -30`, block_until_ms:620000});
+console.log(r.stdout.slice(-4000));

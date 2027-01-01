@@ -1,0 +1,29 @@
+---
+pid: 266221
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\nfrom pathlib import Path\nimport subprocess,json\np=Path('frontend/package.json');current=json.loads(p.read_text());s=subprocess.check_output(['git','show','HEAD:frontend/package.json'],text=True);old=json.loads(s)\ns=s.replace(json.dumps(old['scripts']['test']),json.dumps(current['scripts']['test']))\ns=s.replace('\"preview\": \"vite preview\"','\"preview\": \"vite preview\", \"prebuild\": \"node scripts/sync_comment_style.mjs\", \"pretest\": \"node scripts/sync_comment_style.mjs\"')\nassert json.loads(s)==current;p.write_text(s)\nPY\ngit add frontend/package.json frontend/src/components/SelectionComment.jsx frontend/src/data/learned_model.json frontend/src/styles/theme.css frontend/tests/readable-ui.mjs frontend/docs/comment-style.md frontend/public/comment-style.json frontend/scripts/sync_comment_style.mjs frontend/src/data/comment_style.json frontend/tests/short-comments.mjs && git diff --cached --check && git -c user.name='Grok Bot' -c user.email='bot@users.noreply.github.com' commit -m 'Use short grounded per-horse newspaper comments from model presentation metadata' && git push -u origin feat/short-horse-comments"
+title: "Commit and push only the10 tested comment/model-metadata files; preserve prediction data/history/logs and exclude unrelated node_modules"
+status: succeeded
+started_at: 2026-11-08T02:46:12.443Z
+running_for_ms: 1829     
+---
+[feat/short-horse-comments 031e88a] Use short grounded per-horse newspaper comments from model presentation metadata
+ 10 files changed, 253 insertions(+), 22 deletions(-)
+ create mode 100644 frontend/docs/comment-style.md
+ create mode 100644 frontend/public/comment-style.json
+ create mode 100644 frontend/scripts/sync_comment_style.mjs
+ create mode 100644 frontend/src/data/comment_style.json
+ create mode 100644 frontend/tests/short-comments.mjs
+remote: 
+remote: Create a pull request for 'feat/short-horse-comments' on GitHub by visiting:        
+remote:      https://github.com/shunpaseli-cloud/banma.hyo/pull/new/feat/short-horse-comments        
+remote: 
+To https://github.com/shunpaseli-cloud/banma.hyo.git
+ * [new branch]      feat/short-horse-comments -> feat/short-horse-comments
+branch 'feat/short-horse-comments' set up to track 'origin/feat/short-horse-comments'.
+
+---
+exit_code: 0
+elapsed_ms: 1828
+ended_at: 2026-11-08T02:46:14.271Z
+---

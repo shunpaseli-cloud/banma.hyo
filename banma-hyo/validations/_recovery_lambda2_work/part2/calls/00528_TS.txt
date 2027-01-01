@@ -1,0 +1,39 @@
+import { writeFile, shell } from "bot/box";
+await writeFile({path:W+"/s3_agree_v2.py",contents:`#!/usr/bin/env python3
+"""凍結版の正しい定義: H_prev ≥4歳平場 = o_base O_H50 + (o_boxes PROD.score − PROD.base)。s2 の比較相手（PROD.score）を差し替えて再集計。"""
+import sys, json, pickle, itertools
+import numpy as np, pandas as pd
+sys.path.insert(0, "/workspace/banma_exp_age4_retrain/scripts")
+from common import *
+OUT = "/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2"
+exec(open(f"{OUT}/s2_score.py").read().split("# ---------- (1)")[0].split("D = pickle.load")[0])
+ob = np.load("/workspace/banma_seasonal_v3_20261214/outputs/o_base.npz"); K = Kit()
+bx = pickle.load(open('/workspace/banma_seasonal_why_20261214/outputs/o_boxes.pkl', 'rb'))
+delta = bx['PROD']['score'] - bx['PROD']['base']
+A = pd.read_csv(f"{OUT}/agree_horse_oct_nov7.csv"); AR = pd.read_csv(f"{OUT}/agree_race_oct_nov7.csv")
+PERM = list(itertools.permutations(range(3)))
+def plbox(s):
+    s = np.asarray(s, float); p = np.exp(s - s.max()); p /= p.sum(); best = None; bv = -1
+    for c in itertools.combinations(range(len(s)), 3):
+        t = sum(p[c[a]] * p[c[b]] / (1 - p[c[a]]) * p[c[cc]] / (1 - p[c[a]] - p[c[b]]) for a, b, cc in PERM)
+        if t > bv: bv = t; best = c
+    return best
+ridx = {rid: i for i, rid in enumerate(K.races.rid.values)}
+ff = []; boxes = []
+for rid, g in A.groupby("rid", sort=False):
+    i = ridx[rid]; s_, e_ = K.start[i], K.end[i]; fz = ob["O_H50"][s_:e_] + delta[s_:e_]; ff.extend(fz); u = list(K.u[s_:e_])
+    boxes.append((rid, "-".join(map(str, sorted(u[j] for j in plbox(fz))))))
+A["frozen_final_v2"] = ff; B = dict(boxes); AR["box_frozen_v2"] = AR.rid.map(B)
+ext_box = AR.box_ext
+AR["same_v2"] = ext_box == AR.box_frozen_v2
+A.to_csv(f"{OUT}/agree_horse_oct_nov7_v2.csv", index=False); AR.to_csv(f"{OUT}/agree_race_oct_nov7_v2.csv", index=False)
+res = {}
+for nm, m, mr in (("Nov1-7", A.date >= "2026-11-01", AR.date >= "2026-11-01"), ("Oct", A.date < "2026-11-01", AR.date < "2026-11-01")):
+    a = A[m]; ar = AR[mr]
+    res[nm] = dict(races=int(len(ar)), horses=int(len(a)), corr_base=float(np.corrcoef(a.ext_base, a.frozen_base)[0, 1]), maxdiff_base=float((a.ext_base - a.frozen_base).abs().max()),
+                   corr_final=float(np.corrcoef(a.ext_final, a.frozen_final_v2)[0, 1]), maxdiff_final=float((a.ext_final - a.frozen_final_v2).abs().max()), box_agree=float(ar.same_v2.mean()),
+                   n_box_mismatch=int((~ar.same_v2).sum()), prod_pkl_box_vs_hprev_box_agree=float((ar.box_frozen_pkl == ar.box_frozen_v2).mean()))
+print(json.dumps(res, indent=1)); json.dump(res, open(f"{OUT}/agree_v2.json", "w"), indent=1)
+`});
+const r=await shell({command:`cd ${W}; timeout 600 python3 s3_agree_v2.py 2>&1 | tail -30`, block_until_ms:620000});
+console.log(r.stdout.slice(-4000));

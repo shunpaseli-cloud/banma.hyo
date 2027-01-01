@@ -1,0 +1,36 @@
+---
+pid: 858131
+cwd: "/workspace/anauma"
+command: "cd /workspace/anauma && python3 -u sanrentan_box3_curated.py 2>&1 | tee curated_run.log"
+title: "Run curated 1000-loop BOX search"
+status: succeeded
+started_at: 2026-11-06T03:31:20.185Z
+running_for_ms: 1500927  
+---
+built 6703 races in 5.1s {'2023': 1788, '2024': 1788, '2025': 1656, '2026': 1471}
+popularity coverage by year: {'2023': 1788}
+=== CURATED FULL 1000 ===
+curated L1 best=0.5148 recipe=R12_hole_mix feats=['sd5', 'age', 'rr', 'jk', 'bad5'] th={'avg5': ('avg5', None, 6.0001, None)} rank_min=None ntried=13 combos_seen=8 1s
+curated L100 best=0.8112 recipe=R15_all_curated feats=['avg5', 'sd5', 'age', 'rr', 'mrr', 'bwz', 'jk', 'jstreak', 'bad5'] th={'avg5': ('avg5', None, 6.0001, None), 'age': ('age', None, 5.0001, None), 'bwd': ('bwd', -10.0, None, None), 'moist': ('moist', 2.0, None, None)} rank_min=None ntried=1201 combos_seen=244 120s
+curated L200 best=0.8112 recipe=R15_all_curated feats=['avg5', 'sd5', 'age', 'rr', 'mrr', 'bwz', 'jk', 'jstreak', 'bad5'] th={'avg5': ('avg5', None, 6.0001, None), 'age': ('age', None, 5.0001, None), 'bwd': ('bwd', -10.0, None, None), 'moist': ('moist', 2.0, None, None)} rank_min=None ntried=2401 combos_seen=245 264s
+curated L300 best=0.8112 recipe=R15_all_curated feats=['avg5', 'sd5', 'age', 'rr', 'mrr', 'bwz', 'jk', 'jstreak', 'bad5'] th={'avg5': ('avg5', None, 6.0001, None), 'age': ('age', None, 5.0001, None), 'bwd': ('bwd', -10.0, None, None), 'moist': ('moist', 2.0, None, None)} rank_min=None ntried=3601 combos_seen=245 408s
+curated L400 best=0.8112 recipe=R15_all_curated feats=['avg5', 'sd5', 'age', 'rr', 'mrr', 'bwz', 'jk', 'jstreak', 'bad5'] th={'avg5': ('avg5', None, 6.0001, None), 'age': ('age', None, 5.0001, None), 'bwd': ('bwd', -10.0, None, None), 'moist': ('moist', 2.0, None, None)} rank_min=None ntried=4801 combos_seen=245 550s
+curated L500 best=0.8331 recipe=R15_all_curated feats=['avg5', 'sd5', 'age', 'rr', 'mrr', 'bwz', 'jk', 'jstreak', 'bad5'] th={'avg5': ('avg5', None, 6.0001, None), 'age': ('age', None, 5.0001, None), 'bwd': ('bwd', -10.0, None, None), 'moist': ('moist', 2.0, None, None)} rank_min=None ntried=6001 combos_seen=245 693s
+curated L600 best=0.8331 recipe=R15_all_curated feats=['avg5', 'sd5', 'age', 'rr', 'mrr', 'bwz', 'jk', 'jstreak', 'bad5'] th={'avg5': ('avg5', None, 6.0001, None), 'age': ('age', None, 5.0001, None), 'bwd': ('bwd', -10.0, None, None), 'moist': ('moist', 2.0, None, None)} rank_min=None ntried=7201 combos_seen=245 835s
+curated L700 best=0.8331 recipe=R15_all_curated feats=['avg5', 'sd5', 'age', 'rr', 'mrr', 'bwz', 'jk', 'jstreak', 'bad5'] th={'avg5': ('avg5', None, 6.0001, None), 'age': ('age', None, 5.0001, None), 'bwd': ('bwd', -10.0, None, None), 'moist': ('moist', 2.0, None, None)} rank_min=None ntried=8401 combos_seen=245 977s
+curated L800 best=0.8331 recipe=R15_all_curated feats=['avg5', 'sd5', 'age', 'rr', 'mrr', 'bwz', 'jk', 'jstreak', 'bad5'] th={'avg5': ('avg5', None, 6.0001, None), 'age': ('age', None, 5.0001, None), 'bwd': ('bwd', -10.0, None, None), 'moist': ('moist', 2.0, None, None)} rank_min=None ntried=9601 combos_seen=245 1117s
+curated L900 best=0.8331 recipe=R15_all_curated feats=['avg5', 'sd5', 'age', 'rr', 'mrr', 'bwz', 'jk', 'jstreak', 'bad5'] th={'avg5': ('avg5', None, 6.0001, None), 'age': ('age', None, 5.0001, None), 'bwd': ('bwd', -10.0, None, None), 'moist': ('moist', 2.0, None, None)} rank_min=None ntried=10801 combos_seen=245 1259s
+curated L1000 best=0.8331 recipe=R15_all_curated feats=['avg5', 'sd5', 'age', 'rr', 'mrr', 'bwz', 'jk', 'jstreak', 'bad5'] th={'avg5': ('avg5', None, 6.0001, None), 'age': ('age', None, 5.0001, None), 'bwd': ('bwd', -10.0, None, None), 'moist': ('moist', 2.0, None, None)} rank_min=None ntried=12001 combos_seen=245 1400s
+null-explore...
+  null rep 10/40 max=1.0233
+  null rep 20/40 max=1.0233
+  null rep 30/40 max=1.0233
+  null rep 40/40 max=1.0233
+DONE ROI 98.9 bonf 1.0 nexpl_p 0.04878048780487805 unique_combos 245
+wrote summary_sanrentan_box3_curated.md
+
+---
+exit_code: 0
+elapsed_ms: 1500927
+ended_at: 2026-11-06T03:56:21.112Z
+---

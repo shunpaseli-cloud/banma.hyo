@@ -1,0 +1,25 @@
+---
+pid: 522723
+cwd: "/workspace"
+command: "python3 - <<'PY'\nimport json, os, glob\n\nbase = '/home/workdir/banma-hyo'\nfor p in glob.glob(base + '/**/races_from_pdf.json', recursive=True)[:5]:\n    print(\"races_from_pdf:\", p)\nfor p in glob.glob(base + '/**/*pred*2026-12-28*.json', recursive=True)[:5]:\n    print(\"pred1228:\", p)\nfor p in glob.glob(base + '/**/*saved_predictions*.json', recursive=True)[:5]:\n    print(\"saved_pred:\", p)\nfor p in glob.glob(base + '/**/*comment*.js*', recursive=True)[:5]:\n    print(\"comment_file:\", p)\nPY"
+title: "Find exact paths for 12月28日 race and prediction files"
+status: succeeded
+started_at: 2026-12-28T11:14:20.595Z
+running_for_ms: 46568    
+---
+races_from_pdf: /home/workdir/banma-hyo/validations/proposal1_prod_20261227/repo/frontend/src/data/races_from_pdf.json
+races_from_pdf: /home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/repo/frontend/src/data/races_from_pdf.json
+races_from_pdf: /home/workdir/banma-hyo/validations/prev_weight_prod_deploy_20261228/baseline_wt/frontend/src/data/races_from_pdf.json
+races_from_pdf: /home/workdir/banma-hyo/validations/feature29_leak_audit_20261227/work_copy/src/data/races_from_pdf.json
+races_from_pdf: /home/workdir/banma-hyo/validations/pipeline_deploy_20261228/before_src/frontend/src/data/races_from_pdf.json
+comment_file: /home/workdir/banma-hyo/frontend/node_modules/@babel/traverse/lib/path/comments.js
+comment_file: /home/workdir/banma-hyo/frontend/node_modules/@babel/traverse/lib/path/comments.js.map
+comment_file: /home/workdir/banma-hyo/frontend/node_modules/node_modules/@babel/traverse/lib/path/comments.js
+comment_file: /home/workdir/banma-hyo/frontend/node_modules/node_modules/@babel/traverse/lib/path/comments.js.map
+comment_file: /home/workdir/banma-hyo/frontend/node_modules/node_modules/node_modules/@babel/traverse/lib/path/comments.js
+
+---
+exit_code: 0
+elapsed_ms: 46568
+ended_at: 2026-12-28T11:15:07.163Z
+---

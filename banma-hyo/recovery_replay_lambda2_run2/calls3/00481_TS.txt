@@ -1,0 +1,8 @@
+import { shell, read } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const H="/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101";
+const S="/workspace/banma_seasonal_v3_20261214";
+const N="/home/workdir/banma-hyo/validations/recency_weighted_20270101";
+const [u,s,r]=await Promise.all([checkSubscriptionUsage({} as any), shell({command:`cd /home/workdir/banma-hyo && sha256sum -c ${N}/protected_before.sha256 --quiet && echo CHECK_OK; date`}),
+ shell({command:`ls -la ${H} | head -50; echo ===; ls ${S} | head -50; ls ${S}/outputs | head -60; echo ===; rg -l "O_H50" ${S} 2>/dev/null | head -20`})]);
+console.log(JSON.stringify(u).match(/[\d.]+% used/)?.[0], s.stdout, r.stdout.slice(0,6000), r.stderr.slice(0,300));

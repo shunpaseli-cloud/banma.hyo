@@ -1,0 +1,34 @@
+---
+pid: 266801
+cwd: "/workspace/banma-confidence-date-pages"
+command: "git fetch origin gh-pages && git merge --ff-only FETCH_HEAD && python3 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,shutil,subprocess\nroot=Path('/workspace/banma-confidence-date-pages');artifact=Path('/workspace/banma-short-comments-build')\nassert not subprocess.check_output(['git','status','--porcelain'],cwd=root,text=True)\nprotected={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and '.git' not in p.parts and p.suffix in ['.json','.csv']}\nPath('/workspace/banma-comments-deploy-protected.json').write_text(json.dumps(protected,indent=2)+'\\n')\nfor name in ['index.html','404.html']:shutil.copyfile(artifact/'index.html',root/name)\nfor p in (artifact/'assets').iterdir():\n if p.suffix in ['.js','.css']:shutil.copyfile(p,root/'assets'/p.name)\nshutil.copyfile(artifact/'comment-style.json',root/'comment-style.json')\nfor name,sha in protected.items():assert hashlib.sha256((root/name).read_bytes()).hexdigest()==sha,name\nfiles=['index.html','404.html','comment-style.json']+[str(Path('assets')/p.name) for p in (artifact/'assets').iterdir() if p.suffix in ['.js','.css']]\nsubprocess.run(['git','add',*files],cwd=root,check=True)\nprint('PASS protected deployment JSON/CSV',len(protected),'including every prediction/history and current moisture/result file')\nPY\ngit diff --cached --check && git -c user.name='Grok Bot' -c user.email='bot@users.noreply.github.com' commit -m 'Deploy short per-horse newspaper comments from source031e88a; prediction data and numeric models unchanged' && git push origin HEAD:gh-pages"
+title: "Deploy only new UI assets/HTML and comment-style metadata atop the current live branch; preserve every existing JSON/history/moisture/result byte and all prediction assets"
+status: succeeded
+started_at: 2026-11-08T02:47:05.762Z
+running_for_ms: 2040     
+---
+From https://github.com/shunpaseli-cloud/banma.hyo
+ * branch            gh-pages   -> FETCH_HEAD
+Already up to date.
+PASS protected deployment JSON/CSV 39 including every prediction/history and current moisture/result file
+[deploy/confidence-by-date ae6b211] Deploy short per-horse newspaper comments from source031e88a; prediction data and numeric models unchanged
+ 13 files changed, 121 insertions(+), 4 deletions(-)
+ create mode 100644 assets/ConfidenceRank-BPHfVy8h.js
+ create mode 100644 assets/ConfidenceResults-F_KNCwSw.js
+ create mode 100644 assets/RaceLearning-BSzoBTXn.js
+ create mode 100644 assets/RaceList-vlsqNAZq.js
+ create mode 100644 assets/RaceListTools-CoJMXfVQ.js
+ create mode 100644 assets/RecommendationCard-CuYhy2WY.js
+ create mode 100644 assets/calculateSnapshot-Barp83o-.js
+ create mode 100644 assets/feedback-DAbS4P8u.js
+ create mode 100644 assets/index-DMRqwBp_.js
+ create mode 100644 assets/index-_KFAA8E1.css
+ create mode 100644 comment-style.json
+To https://github.com/shunpaseli-cloud/banma.hyo.git
+   6d9e4c9..ae6b211  HEAD -> gh-pages
+
+---
+exit_code: 0
+elapsed_ms: 2039
+ended_at: 2026-11-08T02:47:07.801Z
+---

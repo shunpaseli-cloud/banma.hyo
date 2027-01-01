@@ -1,0 +1,8 @@
+import { checkSubscriptionUsage } from "bot/support";
+const um=JSON.stringify(await checkSubscriptionUsage({} as any)).match(/([\d.]+)% used/)?.[1];
+const xs=EE.filter((x:any)=>x.slice==="全体"&&x.period==="2024〜2026年"&&!unk.has(x.candidate)&&+x.changed_frac>0.005);
+const a=xs.map((x:any)=>+x.mde_hits/Math.sqrt(+x.changed_frac)).sort((p:number,q:number)=>p-q);
+const x1=EE.filter((x:any)=>x.slice==="全体"&&["2024年","2025年","2026年"].includes(x.period)&&!unk.has(x.candidate)&&+x.changed_frac>0.005);
+const a1=x1.map((x:any)=>+x.mde_hits/Math.sqrt(+x.changed_frac)).sort((p:number,q:number)=>p-q);
+var UM=um, A3=a[Math.floor(a.length/2)], A1=a1[Math.floor(a1.length/2)];
+console.log(um, a.map((v:number)=>v.toFixed(0)).join(","), "med3",A3.toFixed(1),"med1",A1.toFixed(1));

@@ -1,0 +1,70 @@
+2027-01-01T16:48:33+09:00
+<cursor_untrusted_data_redacted source="TS">
+import sys, json, pickle, importlib.util as iu, numpy as np, pandas as pd
+ROOT = "/workspace/banma_seasonal_why_20261214"; OUT = f"{ROOT}/outputs"
+sp = iu.spec_from_file_location("SL", "/home/workdir/banma-hyo/validations/v3_weight_sweep_20261213/scripts/sweeplib.py"); SL = iu.module_from_spec(sp); sp.loader.exec_module(SL)
+K = SL.K; ONm = SL.ONm; ri = SL.ri
+OB = np.load(f"{OUT}/o_base_recomputed.npz")
+import itertools
+C_ = {n: np.array(list(itertools.combinations(range(n), 3))) for n in range(3, 17)}
+PERM = list(itertools.permutations(range(3)))
+def pl_boxes(S):
+    box = np.full((len(K.races), 3), -1)
+    for (kind, n), (L, rows) in K.G.items():
+        if kind != "PL": continue
+        m_ = ONm[L]; Ls = L[m_]; 
+        if not len(Ls): continue
+        rr = rows[m_]; SS = S[rr]; U = K.u[rr]
+        p = np.exp(SS - SS.max(1, keepdims=True)); p /= p.sum(1, keepdims=True); C = C_[n]; t = np.zeros((len(Ls), len(C)))
+        for a, b, c in PERM:
+            pa, pb, pc = p[:, C[:, a]], p[:, C[:, b]], p[:, C[:, c]]
+            t += pa * pb / np.maximum(1 - pa, 1e-12) * pc / np.maximum(1 - pa - pb, 1e-12)
+        bi = np.argmax(t, 1); box[Ls] = np.sort(U[np.arange(len(Ls))[:, None], C[bi]], axis=1)
+    return box
+wv = np.where(ONm & (SL.YH_K >= 2.5), 0.5, np.where(ONm & (SL.YH_K >= 1.8), 0.25, 0.0))
+res = {}
+P0 = pickle.load(open("/workspace/banma_seasonal_v3_20261214/outputs/per_race_hits.pkl", "rb"))
+for v in ["PROD", "O_S0", "O_H50", "O_H25"]:
+    nb = SL.BASE0 if v == "PROD" else np.where(np.isfinite(OB[v]), OB[v], SL.BASE0)
+    K.base = nb; h, p = K.run(SL.A1 * wv[ri], ONm); box = pl_boxes(nb + SL.A1 * wv[ri]); K.base = SL.BASE0
+    hp = P0["OR"][v]
+    print(v, "hits/pay match saved seasonal trial:", bool(np.array_equal(h, hp[0]) and np.array_equal(p, hp[1])), "box-hit agree", int(((box == K.t3m).all(1) & K.t3ok & ONm).sum()), "hit", int(h[ONm].sum()))
+    res[v] = dict(hit=h, pay=p, box=box, base=nb, score=nb + SL.A1 * wv[ri])
+pickle.dump(res, open(f"{OUT}/o_boxes.pkl", "wb"))
+
+/workspace/banma_band_winner_profiles/prevday_v2/kit/candidate_space.py:7:def singles(): return [(h,) for h in H]                                                                    # H only (an R-only term is constant within a race -> no effect)
+/workspace/banma_band_winner_profiles/prevday_v2/kit/candidate_space.py:8:def twoway(): return [c for c in itertools.combinations(H, 2)] + [(h, r) for h in H for r in R]             # H x H, H x R
+/workspace/banma_band_winner_profiles/prevday_v2/kit/candidate_space.py:9:def threeway(): return list(itertools.combinations(H, 3)) + [(a, b, r) for a, b in itertools.combinations(H, 2) for r in R] + [(h, r1, r2) for h in H for r1, r2 in itertools.combinations(R, 2)]
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py:6:    adj = K.adjustment(["z_sled_weight", "R_s2_prerace_moisture"], layer="Y", sign=+1, w=0.5)   # per-horse adjustment (row-aligned with K.feat)
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py:22:    def __init__(self):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py:50:    def run(self, adj, mask):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py:51:        """adj: per-row adjustment; mask: bool per race -> returns (hit, pay) arrays for ALL races (non-masked = production)."""
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py:74:    # ---- terms / adjustments ----
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py:75:    def scale(self, layer):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py:80:    def term(self, items):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py:87:    def adjustment(self, items, layer, sign=1, w=0.5):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py:92:    def gate_mask(self, layer, band_pre, period=None, band_col="band_prev"):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py:97:    def summarize(self, adj, layer, band_pre, period, band_col="band_prev", boot=True):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py:98:        """hits / ROI of the adjusted box vs production on the gated races of (layer, band_pre) in the period. band_col must stay 'band_pre' for any proposal."""
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py:109:    def gate_pass(res):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py:113:def boot_diff(dates, Hb, Ha, Pb, Pa, seed=SEED):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py:121:def holm(ps):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/eval.py:125:def bh(ps):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/lib_frame.py:10:def band(m):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/lib_frame.py:15:def plbox(u):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/lib_frame.py:22:    def __init__(self):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/lib_frame.py:38:    def col(self, c): return self.A[:, self.cols.index(c)]
+/workspace/banma_band_winner_profiles/prevday_v2/kit/lib_frame.py:39:    def z(self, v):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/lib_frame.py:48:    def zcol(self, c):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/lib_frame.py:51:    def scale(self, L, base=None):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/lib_frame.py:55:    def box(self, i, score):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/lib_frame.py:61:    def evaluate(self, score, idx):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/lib_frame.py:68:def stats(H, P, TA):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/lib_frame.py:71:def boot(dates, Hb, Ha, Pb, Pa, Tb, Ta, seed=SEED):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/lib_frame.py:82:def holm(ps):
+/workspace/banma_band_winner_profiles/prevday_v2/kit/lib_frame.py:86:def bh(ps):
+months 48 first [('2023-01', 707), ('2023-02', 827)] 10.8 s
+置き換え行 65410 うち有限 27699
+[kept] a, r
+[cells[10]]
+</cursor_untrusted_data_redacted>

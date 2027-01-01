@@ -1,0 +1,754 @@
+[shim python3 -c 
+import json;d=json.load(open('validations/adjusted_time_salvage_20261228/protected_before.json'));print(len(d));[print(k,v['sha256'][:12]) for k,v in list(d.items())[:12]]]
+[shim python3 -c 
+import sys,time;sys.path.insert(0,'../adjusted_time_salvage_20261228')
+t=time.time()
+from engine import Data,agg
+import pandas as pd
+D=Data();print('load',time.time()-t);t=time.time()
+E=D.evaluate();print('eval',time.time()-t)
+print(agg(E,E.hit>-1)); print(E.band.value_counts().to_dict(), E.method.value_counts().to_dict() if 'method' in E else '')
+import collections;print(collections.Counter(r['rc']['method'] for r in D.RR))
+B=pd.read_csv('../adjusted_time_salvage_20261228/baseline_race_outcomes.csv',encoding='utf-8-sig');print((B.box.values==E.box.values).mean(), B.hit.sum(), B.zero.sum())
+]
+[shim python3 verify_pit.py]
+[shim python3 run_partial_adoption.py]
+[shim python3 -c 
+import pandas as pd;H=pd.read_pickle('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/validations/zero_hit_structure_deep_dive_20261228/_horses_enriched2.pkl');print(list(H.columns));print(H[['horse','date','sled','moisture','layer','time_sec','status']].head(3))]
+[shim python3 -c 
+import pandas as pd
+H=pd.read_pickle('validations/zero_hit_structure_deep_dive_20261228/_horses_enriched2.pkl');print(H[['horse','horse_key','hkey','hkey2','race_name','race_cond']].head(3).to_string())
+print(H.groupby('layer').race_cond.agg(lambda s:s.value_counts().head(4).to_dict()))
+print(H[H.layer=='重賞'].race_name.drop_duplicates().head(8).tolist())
+A=pd.read_csv('data_dig_lambda2/outputs/a_history_2019_2022_v2.csv')
+print(A.pre_race_cond.value_counts().head(12).to_dict())
+print(A[A.pre_race_name.str.contains('ＢＧ|重賞|記念',na=False)].pre_race_name.drop_duplicates().head(10).tolist())
+print(A.post_time_sec.notna().mean(), A.post_moisture_pct.notna().mean(), A.pre_sled_kg.notna().mean(), A.horse_key.nunique())
+print('overlap names', len(set(A.horse)&set(H.horse)), H.horse.nunique())
+]
+[shim python3 build_time_features_hist2019.py]
+[shim python3 run_partial_adoption_hist2019.py]
+[shim python3 run_partial_adoption_hist2019.py]
+[shim python3 -c 
+import pandas as pd
+R=pd.read_csv('results_all_slices.csv')
+pd.set_option('display.width',250)
+for kind in ['通算(2023前半除く)','層','水分帯_公式','水分帯_発走前','半期','層×発走前水分帯']:
+    x=R[(R.kind==kind)&(R['mode']=='前向き')&R.candidate.isin(['基準','A','B','C','A_cell','B_cell','C_cell','C_stable'])]
+    print('##',kind); print(x.pivot_table(index='slice',columns='candidate',values=['hits'],aggfunc='first').to_string())
+    print(x.pivot_table(index='slice',columns='candidate',values=['roi'],aggfunc='first').to_string())
+    print(x.pivot_table(index='slice',columns='candidate',values=['zero'],aggfunc='first').to_string())
+]
+[shim python3 -c 
+import pandas as pd
+F=pd.read_csv('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/forward_selection_log.csv')
+for _,r in F[F.candidate.isin(['A','B','C','C_stable'])].iterrows(): print(r.half,r.candidate,r.selection[:230])
+]
+[shim python3 make_report_tables.py]
+[shim python3 -c 
+import pandas as pd
+R=pd.read_csv('results_all_slices_hist2019.csv')
+x=R[R.kind.isin(['通算','通算(2023前半除く)'])][['mode','kind','candidate','hits','hit_rate','roi','zero','d_hits','d_roi','d_zero']]
+print(x[x.kind=='通算'].to_string()); print(x[(x.kind!='通算')&(x['mode']=='前向き')].to_string())
+for kind in ['層','水分帯_発走前','半期']:
+    y=R[(R['mode']=='前向き')&(R.kind==kind)&R.candidate.isin(['基準','A','C','B_cell','C_stable'])]
+    print(y.pivot_table(index='slice',columns='candidate',values='d_hits' if False else 'hits',aggfunc='first').to_string())
+]
+[shim python3 -c 
+import pandas as pd
+R=pd.read_csv('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/results_all_slices.csv')
+for kind in ['水分帯_発走前','半期','層×発走前水分帯']:
+    y=R[(R['mode']=='前向き')&(R.kind==kind)&R.candidate.isin(['基準','A','B','C','B_cell','C_stable'])]
+    print(y.pivot_table(index='slice',columns='candidate',values=['hits','roi','zero'],aggfunc='first').round(0).astype(int).to_string())
+]
+[shim python3 -c 
+import pandas as pd
+R=pd.read_csv('results_all_slices_hist2019.csv')
+for kind in ['層','半期','層×発走前水分帯','水分帯_公式']:
+    y=R[(R['mode']=='前向き')&(R.kind==kind)&R.candidate.isin(['基準','A','A_cell'])]
+    print(y.pivot_table(index='slice',columns='candidate',values=['hits','roi','zero'],aggfunc='first').round(1).to_string())
+y=R[(R['mode']=='事後選択')&(R.kind=='層')&R.candidate.isin(['基準','C_cell','C_stable'])]
+print(y.pivot_table(index='slice',columns='candidate',values=['hits','roi','zero'],aggfunc='first').round(1).to_string())
+]
+[shim python3 -c 
+import pandas as pd
+F=pd.read_csv('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/forward_selection_log_hist2019.csv')
+for _,r in F[F.candidate=='A'].iterrows(): print(r.half,r.selection[:120])
+]
+[shim python3 -c import json,sys;d=json.load(sys.stdin);[print(k,v.get('feature'),v.get('params'),v.get('mult')) for k,v in d.items()]]
+[shim python3 -c 
+import pandas as pd
+B=pd.read_csv('validations/adjusted_time_salvage_20261228/baseline_race_outcomes.csv',encoding='utf-8-sig')
+def s(m):
+    x=B[m];return len(x),x.hit.sum(),round(x.pay.sum()/(600*len(x))*100,2),x.zero.sum()
+for a in ['2023-01-01','2023-07-01','2024-01-01','2024-07-01','2025-01-01','2025-07-01','2026-01-01']:
+    for b in ['2026-12-31','2025-12-31','2026-06-30']:
+        r=s((B.date>=a)&(B.date<=b))
+        if abs(r[1]-362)<=3 or abs(r[3]-532)<=3: print(a,b,r)
+]
+[shim python3 run_risk_flag.py]
+[shim python3 -c 
+import pandas as pd
+pd.set_option('display.width',260)
+R=pd.read_csv('results_all_slices.csv')
+x=R[(R.kind=='通算')][['mode','scheme','part','action','ver','flagged','flagged_zero_rate','base_zero_rate','flagged_base_hits','bought','hits','hit_rate','roi','roi_ex_top3','zero','d_hits','d_roi']]
+print(x[x['mode']=='前向き'].sort_values('roi',ascending=False).to_string(index=False))
+print(x[x['mode']=='事後選択'].sort_values('roi',ascending=False).head(16).to_string(index=False))
+D=pd.read_csv('signal_deciles_2024_2026.csv')
+print(D[(D.ver=='hist')&(D.feat=='z_time_w3')].pivot_table(index='decile',columns='part',values=['zero_rate','roi']).to_string())
+]
+[shim python3 -c 
+import pandas as pd
+pd.set_option('display.width',260)
+R=pd.read_csv('results_all_slices.csv')
+F=R[R['mode']=='前向き']
+# overall summary per action x part x ver x scheme: roi diff
+p=F[F.kind=='通算'].pivot_table(index=['part','action'],columns=['ver','scheme'],values='d_roi').round(2)
+print(p.to_string())
+p=F[F.kind=='通算'].pivot_table(index=['part','action'],columns=['ver','scheme'],values='d_hits')
+print(p.to_string())
+cols=['slice','flagged','bought','hits','hit_rate','roi','roi_ex_top3','zero','base_hits','base_roi','base_roi_ex_top3']
+for (pk,act,ver,sc) in [('slow(上位3頭の遅さ)','box4','hist','移動窓1年'),('slow(上位3頭の遅さ)','box4','hist','拡大型'),('gap(差)','skip','hist','拡大型'),('gap(差)','skip','hist','移動窓1年')]:
+    y=F[(F.part==pk)&(F.action==act)&(F.ver==ver)&(F.scheme==sc)&(F.kind!='通算')]
+    print('##',pk,act,ver,sc); print(y[['kind']+cols].to_string(index=False))
+]
+[shim python3 -c 
+import pandas as pd
+L=pd.read_csv('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/validations/risk_flag_0hit_20270101_lambda2/forward_selection_log.csv')
+print(L[(L.ver=='hist')&L.part.isin(['slow(上位3頭の遅さ)','gap(差)'])&L.action.isin(['box4','skip'])][['split','part','action','chosen','train_roi','train_flagged','test_flagged']].to_string(index=False))
+]
+[shim python3 -c 
+import pandas as pd
+pd.set_option('display.width',260)
+R=pd.read_csv('results_all_slices.csv')
+F=R[R['mode']=='前向き']
+y=F[(F.part=='slow(上位3頭の遅さ)')&(F.action=='box4')&(F.ver=='orig')&(F.kind!='通算')]
+print(y[['scheme','kind','slice','flagged','hits','roi','roi_ex_top3','zero','base_hits','base_roi']].to_string(index=False))
+z=F[(F.kind=='水分帯_発走前')&(F.slice=='雨1.8-2.9')&(F.action=='box4')]
+print(z[['scheme','part','ver','flagged','hits','roi','roi_ex_top3','base_hits','base_roi']].to_string(index=False))
+]
+[shim python3 make_report_tables.py]
+[shim python3 -c 
+import json
+p=json.load(open('results_20261228_21/repo/frontend/src/data/prediction_snapshot.json'))
+r=p['races'][-1]; print(list(r.keys())); print(json.dumps(r.get('selection_meta'),ensure_ascii=False)[:600]); 
+for k in r:
+  if k not in ('selection_comment','selection_meta'): print(k, json.dumps(r[k],ensure_ascii=False)[:300])
+print(len(p['races']), p['races'][0]['race_date'], p['races'][-1]['race_date'])
+]
+[shim python3 select_rule_2023.py]
+[shim python3 -c 
+import json,pandas as pd
+b=json.load(open('results_20261228_21/repo/frontend/src/data/band_prevday.json'));d=b['days']['2026-12-21'];print({k:(v if not isinstance(v,(dict,list)) else '...') for k,v in d.items()})
+RD=pd.read_csv('validations/missed_horse_profile_20270101/race_dataset.csv',encoding='utf-8-sig')
+print('dates with >1 prerace value', (RD.groupby('date').prerace_moist.nunique()>1).sum())
+A=pd.read_csv('validations/rain_slow_4box_fixed_20270101_lambda2/eval_run_1/added_races.csv')
+print(A.groupby('ver').date.apply(lambda s: sorted(s[s>='2026-11-01'].unique())).to_dict())
+print(A.groupby(['ver']).date.agg(['min','max','nunique']))
+]
+[shim python3 verify_shadow.py]
+[shim python3 -c 
+import pandas as pd; RD=pd.read_csv('missed_horse_profile_20270101/race_dataset.csv',encoding='utf-8-sig')
+x=RD[RD.date>='2026-11-01'].groupby('date')[['prerace_moist','pred_prevday_moisture','prev_meeting_last_moisture','prerace_src','band_prerace']].first(); print(x.to_string())
+print(RD.prerace_moist.isna().sum())]
+[shim python3 -c 
+import pandas as pd; R=pd.read_csv('verify/verify_summary_v2.csv'); print(R[['ver','date','moisture','card','races','expected','got','match','missing','extra']].to_string()); print(R.match.value_counts())]
+[shim python3 shadow_rule.py --date 2026-12-21 --scores verify/baseline_scores_as_horse_scores.csv --card /workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/results_20261228_21/repo/frontend/src/data/racecards/racecard_2026-12-21.json --version hist]
+[shim python3 -c 
+import pandas as pd
+A=pd.read_csv('eval_run_1/added_races.csv')
+for ver,g in A.groupby('ver'):
+    g=g.assign(gain=g.box4_pay-g.base_pay)
+    print(ver,'added',len(g),'box4 hits',int(g.box4_hit.sum()),'base hits',int(g.base_hit.sum()),'extra stake',len(g)*1800,'gain total',g.gain.sum())
+    print(g.sort_values('gain',ascending=False)[['rid','layer','prerace_moist','add_umaban','base_pay','box4_pay','gain']].head(6).to_string(index=False))
+    t=g.sort_values('gain',ascending=False)
+    print('gain excl top1',t.gain.iloc[1:].sum(),'excl top3',t.gain.iloc[3:].sum())
+]
+[shim python3 build_pedigree_features.py]
+[shim python3 build_pedigree_features_v2.py]
+[shim python3 coverage_pedcsv.py]
+[shim python3 coverage_pedcsv.py]
+[shim python3 predictive_power.py]
+[shim python3 run_pedigree_eval.py]
+[shim python3 -c 
+import pandas as pd
+pd.set_option('display.width',250)
+R=pd.read_csv('results_all_slices.csv'); F=R[R['mode']=='前向き']
+print(F[(F.kind!='通算')&(F.candidate.isin(['基準','z_sire_t3','z_sire_win','z_combo','z_damsire_t3']))].pivot_table(index=['kind','slice'],columns=['scheme','candidate'],values='roi').round(1).to_string())
+print(F[(F.kind!='通算')&(F.candidate.isin(['基準','z_sire_t3','z_sire_win','z_combo','z_damsire_t3']))].pivot_table(index=['kind','slice'],columns=['scheme','candidate'],values='hits').to_string())
+print(F[(F.d_roi>0)&(F.candidate!='基準')][['scheme','candidate','kind','slice','races','hits','roi','roi_ex_top3','base_roi_ex_top3','d_hits','d_roi']].to_string(index=False))
+L=pd.read_csv('forward_selection_log.csv'); print(L[L.candidate.isin(['全特徴量から選択','z_sire_t3','z_sire_win'])].to_string(index=False))
+G=pd.read_csv('grid_posthoc_2024_2026.csv'); print(G.sort_values('roi',ascending=False).head(8).to_string(index=False))
+]
+[shim python3 make_report_tables.py]
+[shim python3 -c 
+import pandas as pd; g=pd.read_csv('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/validations/pedigree_20270101_lambda2/roi_improvement_grid_posthoc.csv'); print(g[['feature','part','scope','w','hits','roi','roi_ex_top3','区分']].to_string(index=False))]
+[shim python3 -c 
+import pandas as pd
+T=pd.read_pickle('validations/pedigree_20270101_lambda2/_pedigree_features_v2.pkl')
+print(T.columns.tolist()[:40])
+T['y']=T.rid.str[:4]
+print(T[T.own_n<=2].groupby('y').size().to_dict())
+]
+[shim python3 select_rule_2023.py]
+[shim python3 -c 
+import pandas as pd; c=pd.read_csv('eval_run_1/conflicts.csv'); print(c.groupby('ver').size().to_dict())
+A=pd.read_csv('eval_run_1/added_races.csv'); print('added',len(A),'box4 hits',A.box4_hit.sum(),'base hits',A.base_hit.sum(),'median box4 pay of new hits', A[(A.box4_hit==1)&(A.base_hit==0)].box4_pay.median(), 'n new', ((A.box4_hit==1)&(A.base_hit==0)).sum())
+]
+[shim python3 -c 
+import pandas as pd
+B=pd.read_csv('adjusted_time_salvage_20261228/baseline_race_outcomes.csv',encoding='utf-8-sig')
+for a,b in [('2024-01-01','2026-12-31'),('2023-01-01','2026-12-31'),('2023-01-01','2023-12-31')]:
+    x=B[(B.date>=a)&(B.date<=b)&(B.layer=='≤3歳')]; print(a,b,len(x),x.hit.sum(),round(x.pay.sum()/(600*len(x))*100,2),x.zero.sum())
+]
+[shim python3 build_features.py]
+[shim python3 select_freeze_2023.py]
+[shim python3 -c 
+import pandas as pd
+G=pd.read_csv('eval_run_1/grid_posthoc_2024_2026.csv'); S=pd.read_csv('selection_grid_2023_le3.csv')
+M=G.merge(S[['feature_set','w','composite_2023','roi_2023','hits_2023']],on=['feature_set','w'])
+print((M.le3_roi>112.76).sum(),'of 70 beat 112.76 posthoc'); print((M.le3_hits>163).sum(),'beat hits')
+print(M.sort_values('le3_roi',ascending=False).head(8)[['feature_set','w','le3_hits','le3_roi','le3_roi_ex_top3','le3_zero','roi_2023','composite_2023']].to_string(index=False))
+print(M[M.feature_set.isin(['owner','dnf','breeder','jockey'])].sort_values(['feature_set','w'])[['feature_set','w','le3_hits','le3_roi','le3_roi_ex_top3','le3_zero','hits_2023','roi_2023']].to_string(index=False))
+print('corr roi2023 vs posthoc',M.roi_2023.corr(M.le3_roi).round(3))
+]
+[shim python3 -c 
+import pandas as pd
+d=pd.read_csv('jockey_penalty_prod_20261227/replay_horse_scores.csv',encoding='utf-8-sig')
+print(d.columns.tolist()); print(d.groupby(['method','source']).race_id.nunique())
+print(d.date.min(), d.date.max())
+]
+[shim python3 -]
+[shim python3 -c print('')]
+[shim python3 -c 
+import pickle,numpy as np
+b=pickle.load(open('/workspace/banma_seasonal_why_20261214/outputs/o_boxes.pkl','rb'))
+d=b['PROD']['score']-b['PROD']['base']; d=d[np.isfinite(d)]
+u,c=np.unique(np.round(d,4),return_counts=True); print(list(zip(u,c))[:20], len(d))
+]
+[shim python3 -]
+[shim python3 stageA_build_data.py]
+[shim python3 -c 
+import pandas as pd
+d=pd.read_csv('d_status_history_v4.csv',usecols=lambda c: c.startswith('post') or c in ('rid','umaban'))
+print(d.columns.tolist()); 
+for c in d.columns[2:]:
+  if d[c].dtype==object: print(c, d[c].value_counts().head(8).to_dict())
+]
+[shim python3 -c 
+import pandas as pd
+d=pd.read_csv('d_status_history_v4.csv',usecols=['rid','umaban','post_status','post_status_raw','post_finish'])
+print(d.post_status.value_counts(dropna=False).to_dict()); print(d[d.post_finish.isna()].post_status_raw.value_counts().head(10).to_dict())
+]
+[shim python3 stageB_features.py]
+[shim python3 stageC_scores.py]
+[shim python3 -c 
+import numpy as np,pandas as pd,json
+s=np.load('C_o_score.npz')['score']; print(np.isfinite(s).sum())
+print(json.load(open('C_o_info.json'))[:5])
+S=pd.read_pickle('C_horse_scores.pkl'); print(S.groupby('layer').score.apply(lambda v: np.isfinite(v).mean()))
+]
+[shim python3 -c 
+import pandas as pd,numpy as np
+F=pd.read_pickle('B_feat.pkl')
+FO=['w_rel','w_delta_prev','w_minus_best_top3','best_top3_missing','female','age_months','c_form_last1','form_avg3','win_rate5','top3_rate5','log_starts','log_days_since','no_history','last_dnf','class_change','class_unknown_or_switch','scratch_hist','elo_0','elo_1']
+print(F[FO].isna().sum()[lambda s:s>0])
+]
+[shim python3 stageC_scores_v2.py]
+[shim python3 -c 
+import pandas as pd,numpy as np
+S=pd.read_pickle('C_horse_scores_v2.pkl'); print(S.groupby([S.date.str[:4],'layer']).score.apply(lambda v: round(np.isfinite(v).mean(),3)).unstack())]
+[shim python3 -c 
+import pandas as pd,numpy as np
+H=pd.read_pickle('A_horses.pkl'); F=pd.read_pickle('B_feat.pkl')
+print(H.groupby(H.rid.str[:4]).sled.apply(lambda v: v.isna().mean()).round(3).to_dict())
+print(F.groupby(F.rid.str[:4]).w_rel.apply(lambda v: v.isna().mean()).round(3).to_dict())
+print(F[F.w_rel.isna()&F.sled_weight.notna()][['rid','age','sled_weight']].head())
+]
+[shim python3 -c 
+import pandas as pd,numpy as np
+b=pd.read_csv('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/data_dig_lambda2/outputs/b_runner_prerace_attrs_2019_2026_v2.csv',usecols=['rid','umaban','pre_burden_raw','pre_sled_kg'])
+print(b.groupby(b.rid.str[:4]).pre_sled_kg.apply(lambda v: v.isna().mean()).round(3).to_dict())
+print(b[b.pre_sled_kg.isna()].pre_burden_raw.value_counts(dropna=False).head(8).to_dict())
+H=pd.read_pickle('A_horses.pkl'); m=H.merge(b,on=['rid','umaban']); print(m[m.sled.isna()].status.value_counts().to_dict())
+]
+[shim python3 -]
+[shim python3 stageB_features_v2.py]
+[shim python3 stageC_scores_v3.py]
+[shim python3 -c 
+import pandas as pd
+F=pd.read_pickle('B_feat_v2.pkl'); print(F[['sled_weight','w_rel','body_weight']].isna().mean().round(4).to_dict())]
+[shim python3 stageB_features_v3.py]
+[shim python3 stageC_scores_v4.py]
+[shim python3 -c 
+import pandas as pd
+F=pd.read_pickle('B_feat_v3.pkl'); print(F[['sled_weight','w_rel','body_weight']].isna().mean().round(4).to_dict())]
+[shim python3 stageD_evaluate.py]
+[shim python3 -c 
+import pandas as pd
+B=pd.read_csv('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/validations/one_hit_vs_zero_hit_20261228/_baseline_race.csv')[['rid','layer']]
+R=pd.read_pickle('B_race_v3.pkl')[['rid','layer','kind','sub']]
+M=B.merge(R,on='rid',suffixes=('_b','_r'))
+print(pd.crosstab([M.layer_b],[M.layer_r,M.kind]))
+print(pd.crosstab(M.layer_b,M['sub']))
+]
+[shim python3 stageD_evaluate_v2.py]
+[shim python3 E_select_freeze.py]
+[shim python3 -c 
+import json; r=json.load(open('frozen_rule_2019_2023.json'))
+print(r['saved_at_jst']); print(json.dumps(r['baseline_selection'],ensure_ascii=False))
+for k,v in r['chosen'].items():
+    print(k, None if v is None else {kk:vv for kk,vv in v.items() if kk not in ('models',)})
+]
+[shim python3 evaluate_once_ef.py]
+[shim python3 F_reaggregate.py]
+[shim python3 -c 
+import pandas as pd
+w=pd.read_csv('feature29_importance_20261227/_wf_rows.csv'); w['y']=w.date.astype(str).str[:4]
+print(w.groupby('y').raw.apply(lambda v: v.notna().sum()).to_dict())
+]
+[shim python3 -c 
+import pandas as pd
+A=pd.read_csv('D2_agreement.csv'); print(A[A.year=='全期間'].to_string(index=False))
+S=pd.read_csv('D2_summary.csv'); print(S[S.period.isin(['2020','2021','2022','2020-2022'])&S.slice.str.startswith('水分')].to_string(index=False))
+]
+[shim python3 -c 
+import pandas as pd
+R=pd.read_pickle('A_races.pkl'); print(R.groupby(R.date.str[:4]).moist.agg(['max','mean']).round(2).to_dict())
+G=pd.read_csv('E_selection_grid.csv'); print(G[G.rule=='R3_H2減点'][['selection','cand','composite','hits','roi','zero']].to_string(index=False))
+]
+[shim python3 compare_and_selftest.py]
+[shim python3 -c 
+import pandas as pd; pd.set_option('display.width',250)
+print(pd.read_csv('diff_vs_grokbot_races.csv').to_string(index=False))]
+[shim python3 -c 
+import json;m=json.load(open('shadow_out/20261228/s0.5/boxes.json'))['meta'];print(m['date'],m['prod_dir'],m['prod_mode'],m['prod_saved_at'],m['races'],m['changed'],m['not_reproduced'])]
+[shim python3 -c 
+import json;m=json.load(open('shadow_out/20261229/s0.5/boxes.json'))['meta'];print(m['date'],m['prod_dir'],m['prod_mode'],m['prod_saved_at'],m['races'],m['changed'],m['not_reproduced'])]
+[shim python3 -c 
+import json;m=json.load(open('shadow_out/20261230/s0.5/boxes.json'))['meta'];print(m['date'],m['prod_dir'],m['prod_mode'],m['prod_saved_at'],m['races'],m['changed'],m['not_reproduced'])]
+[shim python3 -c 
+import json;m=json.load(open('shadow_out/20270102/s0.5/boxes.json'))['meta'];print(m['date'],m['prod_dir'],m['prod_mode'],m['prod_saved_at'],m['races'],m['changed'],m['not_reproduced'])]
+[shim python3 -c 
+import pickle,numpy as np
+b=pickle.load(open('/workspace/banma_seasonal_why_20261214/outputs/o_boxes.pkl','rb'))
+d=b['PROD']['score']-b['PROD']['base']; f=np.isfinite(d); print('nonzero share',np.mean(np.abs(d[f])>1e-12), 'uniq wv-ish', np.unique(np.round(np.abs(d[f]),3))[:5])
+]
+[shim python3 -c 
+import numpy as np; a=np.load('/workspace/banma_age_models/outputs/horse_arrays.npz'); print(a.files, a['X29'].shape)]
+[shim python3 -c 
+import numpy as np
+for p in ['retrain_prevweight_jockey_20261228/_wf_prev_jkhist.npz','feature29_importance_20261227/_wf_models.npz']:
+    z=np.load(p,allow_pickle=True); print(p,{k:z[k].shape for k in z.files})
+]
+[shim python3 -c 
+import json;m=json.load(open('jockey_penalty_prod_20261227/repo/frontend/src/data/learned_model.json'));g=m['graded5_age4'];print({k:(v if k!='coefficients' else v) for k,v in g.items() if k not in ('training',)})]
+[shim python3 v3_ablation_part1.py]
+[shim python3 v3_ablation_part1_v2.py]
+[shim python3 v3_feature_compare.py]
+[shim python3 -c 
+import json;g=json.load(open('grade_races.json'));print(g.keys()); print(g.get('name_keywords')); d=g.get('dates') or []; print(len(d), d[:3], d[-3:])]
+[shim python3 -c 
+import pandas as pd;H=pd.read_pickle('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/A_horses.pkl');print(H.sex.value_counts().to_dict())]
+[shim python3 -c 
+import pandas as pd
+for f in ['B_feat_v3.pkl','A_horses.pkl','A_races.pkl','B_race_v3.pkl','C_horse_scores_v4.pkl']:
+  d=pd.read_pickle(f);print(f,d.shape,list(d.columns)[:60])]
+[shim python3 stageB_patch_v4.py]
+[shim python3 v3_ablation_part2.py]
+[shim python3 v3/_tmp_classup_diag.py]
+[shim python3 -c 
+import json;u=json.load(open('/workspace/banma_card_horse_score_experiment/races_unified.json'));L=u if isinstance(u,list) else u.get('races',u);
+L=list(L.values()) if isinstance(L,dict) else L
+x=[r for r in L if '2022-12' in str(r.get('date',r.get('d','')))][:3]
+for r in x: print({k:r[k] for k in r if k not in ('horses','runners','h')})
+]
+[shim python3 stageB_patch_v5.py]
+[shim python3 stageC_scores_v5.py]
+[shim python3 v3_ablation_part3.py]
+[shim python3 -c 
+import json;m=json.load(open('data/learned_model_age4_elo_h50.json'));g=m.get('graded5_age4');print(json.dumps(g,ensure_ascii=False)[:1500])]
+[shim python3 -c 
+import pandas as pd;B=pd.read_csv('_baseline_race.csv');print(list(B.columns));g=B[B.layer=='重賞'];print(len(g));
+for c in B.columns:
+  if B[c].dtype==object and B[c].nunique()<30: print(c, g[c].value_counts().to_dict())
+]
+[shim python3 -c 
+import sys;sys.path.insert(0,'feature29_importance_20261227');import baseline_check as BC,collections
+R=BC.load_races();c=collections.Counter((r['layer'],r['method'],r.get('source')) for r in R);print(c)]
+[shim python3 stageD_evaluate_v3.py]
+[shim python3 v3/_tmp_diag2.py]
+[shim python3 -c 
+import json;W=json.load(open('analysis/moisture_v2/training_weather_daily.json'));print(type(W), list(W)[:5] if isinstance(W,dict) else len(W))
+d=W.get('days',W) if isinstance(W,dict) else W
+k=sorted(d) if isinstance(d,dict) else None; print(k[:2],k[-2:],len(k)); print(d[k[0]])
+print({kk:(str(v)[:200]) for kk,v in W.items() if kk!='days'} if isinstance(W,dict) else '')
+]
+[shim python3 s1_fetch_etrn.py]
+[shim python3 -]
+[shim python3 _chk_est.py]
+[shim python3 _chk_est2.py]
+[shim python3 s2_moisture.py]
+[shim python3 s2_moisture.py]
+[shim python3 stageB_features_v3mb.py]
+[shim python3 stageB_patch_v4mb.py]
+[shim python3 stageB_patch_v5mb.py]
+[shim python3 stageC_scores_v5mb.py]
+[shim python3 stageD_evaluate_v4mb.py]
+[shim python3 ablation_mb.py]
+[shim python3 -c 
+import pandas as pd;d=pd.read_csv('time_features_hist2019.csv');print(d.shape, d.columns.tolist()[:40]); print(d.rid.str[:4].value_counts().sort_index().to_dict())]
+[shim python3 s4a_time_features.py]
+[shim python3 s2b_submodel.py]
+[shim python3 s4_select_freeze.py]
+[shim python3 s4_select_freeze.py]
+[shim python3 s4_evaluate_once.py]
+[shim python3 _s4_tables.py]
+[shim python3 -c 
+import pandas as pd;pd.set_option('display.width',250)
+S=pd.read_csv('d4b/D3_summary.csv');S=S[S.races>0]
+print(S[S.period.isin(['2019','2020','2021','2022','2019-2022','2024-2026(〜12/21)'])][['period','slice','races','hits','hit_rate','roi','zero','roi_ex_top3','in1','in2','in3']].to_string(index=False))
+]
+[shim python3 -c 
+import numpy as np;P=np.load('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/validations/feature29_importance_20261227/_wf_models.npz',allow_pickle=True);print({k:P[k].shape for k in P.files})]
+[shim python3 -c 
+import json;print(json.load(open('outputs/run_configs.json'))['B_cur'])]
+[shim python3 -c 
+import numpy as np;s=np.load('../inputs/moisture_sources.npz');print({k:(s[k].shape, float(np.isfinite(s[k]).mean())) for k in s.files})]
+[shim python3 -c 
+import pandas as pd,numpy as np
+I=pd.read_csv('/workspace/banma_age_models/outputs/horse_index.csv');print(I.columns.tolist());print(I.date.min(),I.date.max(),len(I)); print(I.subtype.value_counts().to_dict())
+s=np.load('/workspace/banma_rain_review_20261206/inputs/moisture_sources.npz');I['S2']=s['S2'];I['OWN']=s['OWN'];I['LAG']=s['LAG']
+print(I.groupby(I.date.str[:4]).agg(s2=('S2',lambda x:x.notna().mean()),own=('OWN',lambda x:x.notna().mean())).to_string())
+print(I[I.S2.notna()].date.min())
+F=pd.read_pickle('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/B_race_v3mb.pkl');print(F['sub'].value_counts().to_dict())
+]
+[shim python3 s5_y_variants.py]
+[shim python3 -c 
+import pandas as pd;F=pd.read_pickle('B_feat_v5mb.pkl');C=pd.read_pickle('C_horse_scores_v5mb.pkl');print([c for c in F.columns if 'streak' in c]);print(list(C.columns))]
+[shim python3 s5_eval.py]
+[shim python3 s5_y_variants.py V10 V11 V12]
+[shim python3 -]
+[shim python3 s5_eval.py]
+[shim python3 s5_build_c5c.py]
+[shim python3 stageD_evaluate_v4c.py]
+[shim python3 -]
+[shim python3 -]
+[shim python3 -c 
+import pandas as pd
+for v in ['d4b','d4c']:
+  S=pd.read_csv(v+'/D3_summary.csv'); print(v,S[S.period.str.startswith('2026')&(S.slice=='≤3歳')][['period','races','hits','hit_rate','roi','zero']].to_string(index=False))]
+[shim python3 -c 
+import pandas as pd;S=pd.read_csv('d4c/D3_summary.csv');print(S[S.period.isin(['2019','2020','2021','2022'])&(S.slice=='全体')][['period','races','hits','roi','zero']].to_string(index=False))]
+[shim python3 -c 
+import numpy as np;z=np.load('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/validations/feature29_importance_20261227/_wf_models.npz',allow_pickle=True)
+for k in z.files: print(k,z[k].shape,z[k].dtype)
+]
+[shim python3 -c 
+import pandas as pd
+for f in ['_features29_full.pkl','_features29_prod.pkl']:
+  d=pd.read_pickle(f); print(f,type(d), getattr(d,'shape',None)); 
+  if hasattr(d,'columns'): print(list(d.columns))
+  elif isinstance(d,dict): print(list(d.keys())[:20])
+]
+[shim python3 -c 
+import json;m=json.load(open('/workspace/banma_age_models/outputs/build_meta.json'));print(m.keys());print(m['features29']);print({k:v for k,v in m.items() if k!='features29'})]
+[shim python3 -c 
+import pandas as pd;F=pd.read_pickle('B_feat_v5mb.pkl');print(F.shape);print(list(F.columns))]
+[shim python3 s6_feat_compare.py]
+[shim python3 s6_swap.py]
+[shim python3 -]
+[shim python3 -]
+[shim python3 -c 
+import pandas as pd;B=pd.read_csv('_baseline_race.csv');X=B[(B.layer=='≤3歳')&~B.modeled];print(X.date.min(),X.date.max(),X.date.nunique());print(B[B.modeled].date.max())]
+[shim python3 -]
+[shim python3 -]
+[shim python3 -c 
+import json;d=json.load(open('pred_20261228_draft/prod_snapshot/frontend/src/data/learned_model_y_signals_p9.json'));print(list(d.keys())[:30]);print({k:(v if not isinstance(v,(list,dict)) else type(v).__name__+str(len(v))) for k,v in d.items()})]
+[shim python3 -c 
+import json;d=json.load(open('pred_20261228_draft/prod_snapshot/frontend/src/data/learned_model.json'));print(list(d.keys())[:30]);print({k:(v if not isinstance(v,(list,dict)) else type(v).__name__+str(len(v))) for k,v in d.items()})]
+[shim python3 -c 
+import json;d=json.load(open('pred_20261228_draft/prod_snapshot/frontend/src/data/learned_model_rain.json'));print(list(d.keys())[:30]);print({k:(v if not isinstance(v,(list,dict)) else type(v).__name__+str(len(v))) for k,v in d.items()})]
+[shim python3 -c 
+import json;d=json.load(open('learned_model_y_signals_p9.json'))
+def sh(d,dep=0):
+  for k,v in list(d.items())[:25]:
+    if isinstance(v,dict): print('  '*dep+k,'{'); sh(v,dep+1) if dep<1 else print('  '*dep+' keys',list(v.keys())[:12])
+    elif isinstance(v,list): print('  '*dep+k,'list',len(v), str(v[:3])[:120])
+    else: print('  '*dep+k,str(v)[:200])
+sh(d)]
+[shim python3 -c 
+import json;d=json.load(open('learned_model.json'))
+def sh(d,dep=0):
+  for k,v in list(d.items())[:25]:
+    if isinstance(v,dict): print('  '*dep+k,'{'); sh(v,dep+1) if dep<1 else print('  '*dep+' keys',list(v.keys())[:12])
+    elif isinstance(v,list): print('  '*dep+k,'list',len(v), str(v[:3])[:120])
+    else: print('  '*dep+k,str(v)[:200])
+sh(d)]
+[shim python3 -c 
+import json;d=json.load(open('learned_model_rain.json'))
+def sh(d,dep=0):
+  for k,v in list(d.items())[:25]:
+    if isinstance(v,dict): print('  '*dep+k,'{'); sh(v,dep+1) if dep<1 else print('  '*dep+' keys',list(v.keys())[:12])
+    elif isinstance(v,list): print('  '*dep+k,'list',len(v), str(v[:3])[:120])
+    else: print('  '*dep+k,str(v)[:200])
+sh(d)]
+[shim python3 -]
+[shim python3 -]
+[shim python3 -c 
+import json
+for f in ['learned_model.json','learned_model_rain.json','learned_model_y_signals_p9.json']:
+  d=json.load(open(f)); print('==',f); 
+  for k in ['method','train_days','train_rows','last_result_date','trained_at','asOf','moisture_threshold','target','y','label','rain_rule','window','heavy_int','features']:
+    if k in d: v=d[k]; print(k, (json.dumps(v,ensure_ascii=False)[:700] if not isinstance(v,dict) else list(v.keys())))
+  print([k for k in d.keys()][:40])
+  print('final finish len b', len(d['final']['finish']['b']))
+]
+[shim python3 s6_151.py]
+[shim python3 -]
+[shim python3 -c 
+import json,glob
+ds=[]
+for f in sorted(glob.glob('data/past/races_*.json')):
+  d=json.load(open(f)); ds+= [r.get('date') or r.get('race_date') for r in d]
+ds=[x for x in ds if x]; print(len(ds), min(ds), max(ds))]
+[shim python3 s6_151_diag2.py]
+[shim python3 s6_151_diag2.py]
+[shim python3 s6_swap_eval.py]
+[shim python3 -]
+[shim python3 -]
+[shim python3 -]
+[shim python3 -]
+[shim python3 stageB_features_a22.py]
+[shim python3 stageB_patch_a22.py]
+[shim python3 -]
+[shim python3 s6_v4d.py]
+[shim python3 -]
+[shim python3 s5_build_c5d.py]
+[shim python3 stageD_evaluate_v4d.py]
+[shim python3 -]
+[shim python3 -c 
+import pandas as pd;S=pd.read_csv('d4d/D3_summary.csv');print(S[S.period.isin(['2024','2025','2026(〜12/21)'])&(S.slice=='≤3歳')][['period','races','hits','hit_rate','roi','zero']].to_string(index=False))]
+[shim python3 -c 
+import pandas as pd;B=pd.read_csv('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/validations/one_hit_vs_zero_hit_20261228/_baseline_race.csv');print(B.date.min(),B.date.max(),len(B));b=B[B.date>='2024-01-01'];print(len(b),b.hit.sum(),b.pay.sum()/len(b)/6,b.zero.sum())]
+[shim python3 s7_hit_gap.py]
+[shim python3 -]
+[shim python3 s7_o_feat_compare.py]
+[shim python3 s7_o_walk.py]
+[shim python3 -]
+[shim python3 s7_o_stage.py]
+[shim python3 s7_build_c5e.py]
+[shim python3 -]
+[shim python3 stageD_evaluate_v4e.py]
+[shim python3 -]
+[shim python3 s7_hit_gap_v4e.py]
+[shim python3 -c 
+import pandas as pd
+X=pd.read_csv('s7_hit_gap_races_v4e.csv',encoding='utf-8-sig')
+for g,s in X.groupby('grp'): print(g,len(s),'うち2026年11月8日以降',(s.rid>='20261108').sum())
+B=pd.read_csv('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/validations/one_hit_vs_zero_hit_20261228/_baseline_race.csv'); b=B[(B.layer=='≥4歳平場')&(B.date>='2026-11-08')]; print('≥4 saved period races',len(b))
+]
+[shim python3 -c 
+import pandas as pd;F=pd.read_csv('/workspace/banma_band_winner_profiles/prevday_v2/kit/features.csv.gz',nrows=3);print(list(F.columns))]
+[shim python3 -c 
+import csv,collections;R=list(csv.DictReader(open('frozen/races.csv')));print(list(R[0].keys()));g=[r for r in R if r['layer']=='O_graded'];print(len(g),g[0]['rid'],g[-1]['rid'])]
+[shim python3 -]
+[shim python3 -]
+[shim python3 -]
+[shim python3 -c 
+import json;d=json.load(open('/workspace/banma_card_horse_score_experiment/walkforward_preds.json'));print(list(d.keys()));m=d['M1'];print([k for k in m.keys()][:10]); print({k:(v if not isinstance(v,(dict,list)) else type(v).__name__+str(len(v))) for k,v in m.items()})]
+[shim python3 -c 
+import pandas as pd;G=pd.read_csv('graded_walkforward_predictions.csv');print(len(G),G.date.min(),G.date.max());print(G.groupby('model_fitted').date.agg(['min','max','count']));print(G.history_truncated.value_counts());print(G.groupby(G.date.str[:4]).n_train.max())]
+[shim python3 -]
+[shim python3 s8_graded.py]
+[shim python3 s8_graded_diag.py]
+[shim python3 -c 
+import pandas as pd,numpy as np
+X=pd.read_csv('s8_graded_logit_compare.csv')
+for f in ['n_prior_starts','prior_graded_count','career_win_rate_before','last5_mean_norm_finish']:
+    d=X[[f+'_exist',f+'_v4e',f+'_a22']].dropna()
+    print(f); print(d.head(6).to_string()); print('diff v4e-exist', (d[f+'_v4e']-d[f+'_exist']).describe()[['mean','min','50%','max']].round(3).to_dict(), 'ratio', (d[f+'_v4e']/d[f+'_exist'].replace(0,np.nan)).median())
+]
+[shim python3 s8b_graded.py]
+[shim python3 s8b_graded.py]
+[shim python3 -c 
+import pandas as pd,numpy as np
+C=pd.read_csv('s8b_logit_feat_check.csv')
+m=~np.isclose(C.n_prior_starts_e,C.n_prior_starts_m)&C.n_prior_starts_e.notna()
+print('不一致',m.sum(),'レース',C[m].rid.nunique()); print((C.n_prior_starts_m-C.n_prior_starts_e)[m].value_counts().head(8).to_dict())
+print(C[m].rid.value_counts().head(10).to_dict())
+g=C.prior_graded_count_m-C.prior_graded_count_e; print('graded差',g.value_counts().head(10).to_dict())
+print(C.groupby(C.rid.str[:6]).apply(lambda d:(d.prior_graded_count_m-d.prior_graded_count_e).mean()).round(2).to_dict())
+]
+[shim python3 -]
+[shim python3 s8b_graded.py]
+[shim python3 s8b_probe.py]
+[shim python3 s8b_probe.py]
+[shim python3 s8b_graded.py]
+[shim python3 s8b_graded.py]
+[shim python3 -]
+[shim python3 stageD_evaluate_v4f.py save]
+[shim python3 -]
+[shim python3 -c 
+import pandas as pd; R=pd.read_pickle('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/A_races.pkl'); print(R.date.min(), R.date.max(), len(R))]
+[shim python3 stageB_features_a20.py]
+[shim python3 stageB_features_a21.py]
+[shim python3 stageB_patch_a21.py]
+[shim python3 stageB_patch_a20.py]
+[shim python3 -c 
+import pandas as pd
+F=pd.read_pickle('B_feat_v5mb.pkl'); print([c for c in ['elo_0','elo_1','w_rel','horse_win_streak','class_up','finish'] if c in F.columns], len(F))
+R=pd.read_pickle('B_race_v3mb.pkl'); print(R.columns.tolist()[:30]); print(R['sub'].value_counts().to_dict())
+C=pd.read_pickle('C_horse_scores_v5e.pkl'); print(len(C), C.columns.tolist()); print((C.rid.values==F.rid.values).all(), (C.umaban.values==F.umaban.values).all())
+]
+[shim python3 s9_longhist.py S_exp_2023]
+[shim python3 -c 
+import numpy as np,pandas as pd
+C=pd.read_pickle('C_horse_scores_v5e.pkl'); d=C.date.astype(str).values
+a=np.load('s9_cache/S_exp_2023.npz',allow_pickle=True); w=np.load('s6_cache/W4.npz',allow_pickle=True); o=np.load('s7_cache/O_a22.npz')['score']
+m=(d>='2023-01-01')&(d<='2023-12-31')&(C.layer.values=='≤3歳')
+print('Y 2023 行',m.sum(),'両方有限',int((np.isfinite(a['raw'])&np.isfinite(w['raw'])&m).sum()),'最大差',np.nanmax(np.abs(a['raw'][m]-w['raw'][m])),'used一致',np.mean(a['used'][m]==w['used'][m]))
+mo=(d>='2023-01-01')&(d<='2023-12-31')&(C.layer.values!='≤3歳')
+print('O 2023 行',mo.sum(),'最大差',np.nanmax(np.abs(a['so'][mo]-o[mo])),'NaN',int(np.isnan(a['so'][mo]).sum()))
+]
+[shim python3 s9_longhist.py L_exp]
+[shim python3 s9_longhist.py S_roll_2023]
+[shim python3 s9_longhist.py L_roll]
+[shim python3 s9_longhist.py 2021]
+[shim python3 s9_longhist.py 2022]
+[shim python3 s9_longhist2.py L_exp]
+[shim python3 s9_longhist2.py L_roll]
+[shim python3 s9_longhist2.py 2021]
+[shim python3 s9_longhist2.py 2022]
+[shim python3 s9_longhist2.py 2023]
+[shim python3 -c 
+import numpy as np,pandas as pd
+C=pd.read_pickle('C_horse_scores_v5e.pkl'); d=C.date.astype(str).values; L=C.layer.values
+w=np.load('s6_cache/W4.npz',allow_pickle=True)['raw']; o=np.load('s7_cache/O_a22.npz')['score']; ob=np.load('C_o_score_v5mb.npz')['score']
+a=np.load('s9_cache2/S_exp_2023.npz'); b=np.load('s9_cache2/L_exp.npz')
+m=(d>='2023-01-01')&(d<='2023-12-31')&(L=='≤3歳'); print('S_exp_2023 Y vs W4 最大差',np.nanmax(np.abs(a['raw'][m]-w[m])))
+m=(d>='2020-01-01')&(d<='2022-12-31')&(L=='≤3歳'); print('L_exp 2020-22 Y vs W4 最大差',np.nanmax(np.abs(b['raw'][m]-w[m])),'有限',int(np.isfinite(b['raw'][m]).sum()),int(np.isfinite(w[m]).sum()))
+m=(d>='2020-01-01')&(d<='2022-12-31')&(L!='≤3歳'); print('L_exp 2020-22 O vs v5mb 最大差',np.nanmax(np.abs(b['so'][m]-ob[m])))
+m=(d>='2023-01-01')&(L!='≤3歳'); print('L_exp 2023- O vs O_a22 最大差(違って当然)',np.nanmax(np.abs(b['so'][m]-o[m])))
+]
+[shim python3 s9_eval.py]
+[shim python3 -]
+[shim python3 s9_report_tables.py]
+[shim python3 stageB_features_a23.py]
+[shim python3 stageB_features_a24.py]
+[shim python3 stageB_features_a25.py]
+[shim python3 stageB_patch_a23.py]
+[shim python3 stageB_patch_a25.py]
+[shim python3 stageB_patch_a24.py]
+[shim python3 s10_orun.py L19]
+[shim python3 s10_orun.py A20 A21 A22]
+[shim python3 s10_orun.py L19_noseason L19_noelo]
+[shim python3 s10_orun.py L19_roll*]
+[shim python3 s10_orun.py L19_half*]
+[shim python3 s10_orun.py P_20*]
+[shim python3 s10_orun.py P_noseason_*]
+[shim python3 s10_orun.py P_noelo_*]
+[shim python3 s10_eval.py]
+[shim python3 s10_more.py]
+[shim python3 -c 
+import pandas as pd; R=pd.read_csv('s10_results.csv')
+print(R[R.period.isin(['2021-2023','2024-2026'])].to_string(index=False))]
+[shim python3 -c 
+import pandas as pd; R=pd.read_csv('s10_results.csv',dtype={'period':str})
+R=R[R.period.isin(['2021-2023','2024-2026'])]
+for _,x in R.iterrows(): print(x.version[:22],x.period,x.slice,int(x.races),int(x.hits),x.hit_rate,x.roi,x.roi_ex_top3,int(x.zero),sep='|')
+]
+[shim python3 s10_report_tables.py]
+[shim python3 -c 
+import pandas as pd
+A=pd.read_pickle('/workspace/banma-hyo/recovery_replay_lambda2_run3/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/A_horses.pkl'); print(A.columns.tolist())
+F=pd.read_pickle('B_feat_v5mb.pkl'); print([c for c in F.columns if 'elo' in c or c in ('key','log_starts','no_history','age_months')])
+print(F[['elo_0','elo_1']].describe().round(3).to_string())]
+[shim python3 s11_orun.py PE_20* PER_20*]
+[shim python3 s11_orun.py P_20* PR_20*]
+[shim python3 s11_orun.py PH_20* PHR_20*]
+[shim python3 s11_orun.py PEH_20* PEHR_20*]
+[shim python3 s11_orun.py L19 L19R]
+[shim python3 s11_orun.py L19H L19HR]
+[shim python3 s11_orun.py A22 A22R A22E A22ER]
+[shim python3 s11_orun.py A22H A22HR A22EH A22EHR]
+[shim python3 s11_eval.py]
+[shim python3 s11_report_tables.py]
+[shim python3 s12_elo.py 24 1500 0]
+[shim python3 -c 
+import numpy as np,pandas as pd
+F=pd.read_pickle('B_feat_v5mb.pkl'); e=np.load('s12_elo/elo_K24_R1500_H0.npz')
+for c in ['elo_0','elo_1']: print(c,'最大差',np.nanmax(np.abs(e[c]-F[c].values)),'NaN',int(np.isnan(e[c]).sum()))]
+[shim python3 s12_elo.py 12 1500 0]
+[shim python3 s12_elo.py 12 1500 365]
+[shim python3 s12_elo.py 12 1450 0]
+[shim python3 s12_elo.py 12 1500 730]
+[shim python3 s12_elo.py 12 1450 365]
+[shim python3 s12_elo.py 12 1450 730]
+[shim python3 s12_elo.py 12 1400 0]
+[shim python3 s12_elo.py 12 1400 365]
+[shim python3 s12_elo.py 24 1500 0]
+[shim python3 s12_elo.py 12 1400 730]
+[shim python3 s12_elo.py 24 1500 365]
+[shim python3 s12_elo.py 24 1500 730]
+[shim python3 s12_elo.py 24 1450 0]
+[shim python3 s12_elo.py 24 1450 365]
+[shim python3 s12_elo.py 24 1450 730]
+[shim python3 s12_elo.py 24 1400 0]
+[shim python3 s12_elo.py 24 1400 365]
+[shim python3 s12_elo.py 24 1400 730]
+[shim python3 s12_elo.py 36 1500 0]
+[shim python3 s12_elo.py 36 1500 365]
+[shim python3 s12_elo.py 36 1500 730]
+[shim python3 s12_elo.py 36 1450 0]
+[shim python3 s12_elo.py 36 1450 365]
+[shim python3 s12_elo.py 36 1450 730]
+[shim python3 s12_elo.py 36 1400 0]
+[shim python3 s12_elo.py 36 1400 365]
+[shim python3 s12_elo.py 36 1400 730]
+[shim python3 s12_elo.py 48 1500 0]
+[shim python3 s12_elo.py 48 1500 730]
+[shim python3 s12_elo.py 48 1500 365]
+[shim python3 s12_elo.py 48 1450 0]
+[shim python3 s12_elo.py 48 1450 365]
+[shim python3 s12_elo.py 48 1450 730]
+[shim python3 s12_elo.py 48 1400 0]
+[shim python3 s12_elo.py 48 1400 730]
+[shim python3 s12_elo.py 48 1400 365]
+[shim python3 s12_orun.py [{"nm":"G_elo_K12_R1500_H0_roll","tag":"L","elo":"elo_K12_R1500_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K12_R1450_H365_roll","tag":"L","elo":"elo_K12_R1450_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K12_R1400_H730_roll","tag":"L","elo":"elo_K12_R1400_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K24_R1450_H0_roll","tag":"L","elo":"elo_K24_R1450_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K24_R1400_H365_roll","tag":"L","elo":"elo_K24_R1400_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K36_R1500_H730_roll","tag":"L","elo":"elo_K36_R1500_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K36_R1400_H0_roll","tag":"L","elo":"elo_K36_R1400_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K48_R1500_H365_roll","tag":"L","elo":"elo_K48_R1500_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K48_R1450_H730_roll","tag":"L","elo":"elo_K48_R1450_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"PELR_2021","tag":"a20","elo":"L","ls":true,"plo":"2021-01-01","phi":"2021-12-31","roll":365},{"nm":"PELR_2025","tag":"a24","elo":"L","ls":true,"plo":"2025-01-01","phi":"2025-12-31","roll":365}]]
+[shim python3 s12_orun.py [{"nm":"G_elo_K12_R1500_H730_exp","tag":"L","elo":"elo_K12_R1500_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K12_R1400_H0_exp","tag":"L","elo":"elo_K12_R1400_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K24_R1500_H365_exp","tag":"L","elo":"elo_K24_R1500_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K24_R1450_H730_exp","tag":"L","elo":"elo_K24_R1450_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K36_R1500_H0_exp","tag":"L","elo":"elo_K36_R1500_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K36_R1450_H365_exp","tag":"L","elo":"elo_K36_R1450_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K36_R1400_H730_exp","tag":"L","elo":"elo_K36_R1400_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K48_R1450_H0_exp","tag":"L","elo":"elo_K48_R1450_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K48_R1400_H365_exp","tag":"L","elo":"elo_K48_R1400_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"PEL_2023","tag":"a22","elo":"L","ls":true,"plo":"2023-01-01","phi":"2023-12-31","roll":null}]]
+[shim python3 s12_orun.py [{"nm":"G_elo_K12_R1450_H0_roll","tag":"L","elo":"elo_K12_R1450_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K12_R1400_H365_roll","tag":"L","elo":"elo_K12_R1400_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K24_R1500_H730_roll","tag":"L","elo":"elo_K24_R1500_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K24_R1400_H0_roll","tag":"L","elo":"elo_K24_R1400_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K36_R1500_H365_roll","tag":"L","elo":"elo_K36_R1500_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K36_R1450_H730_roll","tag":"L","elo":"elo_K36_R1450_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K48_R1500_H0_roll","tag":"L","elo":"elo_K48_R1500_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K48_R1450_H365_roll","tag":"L","elo":"elo_K48_R1450_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K48_R1400_H730_roll","tag":"L","elo":"elo_K48_R1400_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"PELR_2024","tag":"a23","elo":"L","ls":true,"plo":"2024-01-01","phi":"2024-12-31","roll":365}]]
+[shim python3 s12_orun.py [{"nm":"G_elo_K12_R1500_H365_roll","tag":"L","elo":"elo_K12_R1500_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K12_R1450_H730_roll","tag":"L","elo":"elo_K12_R1450_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K24_R1500_H0_roll","tag":"L","elo":"elo_K24_R1500_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K24_R1450_H365_roll","tag":"L","elo":"elo_K24_R1450_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K24_R1400_H730_roll","tag":"L","elo":"elo_K24_R1400_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K36_R1450_H0_roll","tag":"L","elo":"elo_K36_R1450_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K36_R1400_H365_roll","tag":"L","elo":"elo_K36_R1400_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K48_R1500_H730_roll","tag":"L","elo":"elo_K48_R1500_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K48_R1400_H0_roll","tag":"L","elo":"elo_K48_R1400_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"PELR_2022","tag":"a21","elo":"L","ls":true,"plo":"2022-01-01","phi":"2022-12-31","roll":365},{"nm":"PELR_2026","tag":"a25","elo":"L","ls":true,"plo":"2026-01-01","phi":"2026-12-31","roll":365}]]
+[shim python3 s12_orun.py [{"nm":"G_elo_K12_R1500_H730_roll","tag":"L","elo":"elo_K12_R1500_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K12_R1400_H0_roll","tag":"L","elo":"elo_K12_R1400_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K24_R1500_H365_roll","tag":"L","elo":"elo_K24_R1500_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K24_R1450_H730_roll","tag":"L","elo":"elo_K24_R1450_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K36_R1500_H0_roll","tag":"L","elo":"elo_K36_R1500_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K36_R1450_H365_roll","tag":"L","elo":"elo_K36_R1450_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K36_R1400_H730_roll","tag":"L","elo":"elo_K36_R1400_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K48_R1450_H0_roll","tag":"L","elo":"elo_K48_R1450_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"G_elo_K48_R1400_H365_roll","tag":"L","elo":"elo_K48_R1400_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":365},{"nm":"PELR_2023","tag":"a22","elo":"L","ls":true,"plo":"2023-01-01","phi":"2023-12-31","roll":365}]]
+[shim python3 s12_orun.py [{"nm":"G_elo_K12_R1500_H0_exp","tag":"L","elo":"elo_K12_R1500_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K12_R1450_H365_exp","tag":"L","elo":"elo_K12_R1450_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K12_R1400_H730_exp","tag":"L","elo":"elo_K12_R1400_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K24_R1450_H0_exp","tag":"L","elo":"elo_K24_R1450_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K24_R1400_H365_exp","tag":"L","elo":"elo_K24_R1400_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K36_R1500_H730_exp","tag":"L","elo":"elo_K36_R1500_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K36_R1400_H0_exp","tag":"L","elo":"elo_K36_R1400_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K48_R1500_H365_exp","tag":"L","elo":"elo_K48_R1500_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K48_R1450_H730_exp","tag":"L","elo":"elo_K48_R1450_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"PEL_2021","tag":"a20","elo":"L","ls":true,"plo":"2021-01-01","phi":"2021-12-31","roll":null},{"nm":"PEL_2025","tag":"a24","elo":"L","ls":true,"plo":"2025-01-01","phi":"2025-12-31","roll":null}]]
+[shim python3 s12_orun.py [{"nm":"G_elo_K12_R1500_H365_exp","tag":"L","elo":"elo_K12_R1500_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K12_R1450_H730_exp","tag":"L","elo":"elo_K12_R1450_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K24_R1500_H0_exp","tag":"L","elo":"elo_K24_R1500_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K24_R1450_H365_exp","tag":"L","elo":"elo_K24_R1450_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K24_R1400_H730_exp","tag":"L","elo":"elo_K24_R1400_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K36_R1450_H0_exp","tag":"L","elo":"elo_K36_R1450_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K36_R1400_H365_exp","tag":"L","elo":"elo_K36_R1400_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K48_R1500_H730_exp","tag":"L","elo":"elo_K48_R1500_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K48_R1400_H0_exp","tag":"L","elo":"elo_K48_R1400_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"PEL_2022","tag":"a21","elo":"L","ls":true,"plo":"2022-01-01","phi":"2022-12-31","roll":null},{"nm":"PEL_2026","tag":"a25","elo":"L","ls":true,"plo":"2026-01-01","phi":"2026-12-31","roll":null}]]
+[shim python3 s12_orun.py [{"nm":"G_elo_K12_R1450_H0_exp","tag":"L","elo":"elo_K12_R1450_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K12_R1400_H365_exp","tag":"L","elo":"elo_K12_R1400_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K24_R1500_H730_exp","tag":"L","elo":"elo_K24_R1500_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K24_R1400_H0_exp","tag":"L","elo":"elo_K24_R1400_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K36_R1500_H365_exp","tag":"L","elo":"elo_K36_R1500_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K36_R1450_H730_exp","tag":"L","elo":"elo_K36_R1450_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K48_R1500_H0_exp","tag":"L","elo":"elo_K48_R1500_H0","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K48_R1450_H365_exp","tag":"L","elo":"elo_K48_R1450_H365","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"G_elo_K48_R1400_H730_exp","tag":"L","elo":"elo_K48_R1400_H730","ls":false,"plo":"2020-01-01","phi":"2022-12-31","roll":null},{"nm":"PEL_2024","tag":"a23","elo":"L","ls":true,"plo":"2024-01-01","phi":"2024-12-31","roll":null}]]
+[shim python3 s12_grid_select.py]
+[shim python3 s12_orun.py [{"nm":"A22EL","tag":"a22","elo":"L","ls":true,"plo":"2023-01-01","phi":"2026-12-31","roll":null},{"nm":"A22ELR","tag":"a22","elo":"L","ls":true,"plo":"2023-01-01","phi":"2026-12-31","roll":365}]]
+[shim python3 -c 
+import numpy as np; a=np.load('s12_cache/A22EL.npz')['so']; b=np.load('s12_cache/PEL_2023.npz')['so']; m=np.isfinite(b); print('A22EL vs PEL_2023 (2023) 最大差',np.nanmax(np.abs(a[m]-b[m])))]
+[shim python3 s12_eval.py]
+[shim python3 s12_report_tables.py]
+[shim python3 run_models.py Y_base]
+[shim python3 run_models.py Y_roll730]
+[shim python3 run_models.py Y_roll365]
+[shim python3 run_models.py Y_cal05]
+[shim python3 run_models.py O_base]
+[shim python3 run_models.py O_half05]
+[shim python3 run_models.py O_half2]
+[shim python3 run_models.py O_roll365]
+[shim python3 run_models.py O_roll730]
+[shim python3 run_models.py O_half1]
+[shim python3 evaluate.py]
+[shim python3 evaluate_v2.py]
+[shim python3 evaluate_v2.py]
+[shim python3 evaluate_v2.py]
+[shim python3 ydecay_run_models.py 0.88]
+[shim python3 ydecay_run_models.py 0.90]
+[shim python3 ydecay_run_models.py 0.92]
+[shim python3 ydecay_evaluate.py]
+[shim python3 ydecay_evaluate.py]
+[shim python3 ydecay_evaluate.py]
+[shim python3 ydecay2_run_models.py 0.93 0.93]
+[shim python3 ydecay2_run_models.py 0.92 0.90]
+[shim python3 ydecay2_run_models.py 0.92 0.92]

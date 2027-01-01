@@ -1,0 +1,5 @@
+import { shell, writeFile } from "bot/box";
+const W="/workspace/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2";
+const B="/workspace/banma-hyo/validations/h_pipeline_extend_20270101/h_base_jan02";
+const g=await shell({command:`grep -n "body_weight\\|bodyWeight\\|体重" /workspace/anauma/chaos_lambda/dump_features.mjs | head -8; grep -n "body_weight\\|bodyWeight\\|体重" /workspace/banma-hyo-recover-main/frontend/src/learnCore.js | head -6; ls ${B} 2>&1`});
+console.log(g.stdout);

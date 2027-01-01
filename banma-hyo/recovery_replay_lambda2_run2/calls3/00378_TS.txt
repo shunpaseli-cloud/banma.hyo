@@ -1,0 +1,5 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const [r,u]=await Promise.all([shell({command:`cd /home/workdir/banma-hyo; ls ${O}/report_longhist_age4_diag.md ${O}/protected_before_lh4.sha256 ${O}/B_feat_v5mb_a2[345].pkl 2>&1 | head; B=${O}/protected_before_v4f.sha256; sha256sum -c $B --quiet && echo CHECK_OK; awk '{print $2}' $B | xargs sha256sum > ${O}/protected_before_lh4.sha256 && wc -l < ${O}/protected_before_lh4.sha256; date '+%m月%d日 %H:%M'`}), checkSubscriptionUsage({})]);
+console.log(r.stdout, r.stderr.slice(-300)); console.log(u.slice(0,120));

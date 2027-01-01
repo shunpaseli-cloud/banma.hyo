@@ -1,0 +1,10 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const V="/home/workdir/banma-hyo/validations";
+const [u,r]=await Promise.all([checkSubscriptionUsage({} as any), shell({command:`cd /home/workdir/banma-hyo; P=${O}; ls $P/protected_before_v4d.sha256 2>&1; sha256sum -c $P/protected_before_v4c.sha256 --quiet && echo START_SAME; test -e $P/protected_before_v4d.sha256 || sha256sum $(awk '{print $2}' $P/protected_before_v4c.sha256) > $P/protected_before_v4d.sha256; cmp $P/protected_before_v4c.sha256 $P/protected_before_v4d.sha256 && echo SAME_AS_V4C;
+ls -la ${V}/feature29_importance_20261227/ | head -50; python3 -c "
+import numpy as np;z=np.load('${V}/feature29_importance_20261227/_wf_models.npz',allow_pickle=True)
+for k in z.files: print(k,z[k].shape,z[k].dtype)
+"; head -3 ${V}/feature29_importance_20261227/_wf_rows.csv; wc -l ${V}/feature29_importance_20261227/_wf_rows.csv`,block_until_ms:120000})]);
+console.log(JSON.stringify(u).slice(0,110)); console.log(r.stdout.slice(0,6000), r.stderr.slice(-800));

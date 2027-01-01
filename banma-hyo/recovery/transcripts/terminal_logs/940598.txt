@@ -1,0 +1,20 @@
+---
+pid: 232028
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('/workspace/banma_confidence_backtest_2023_2026/summarize.py');s=p.read_text().replace('History before2022 is unavailable/left-truncated;','History before2022 was not collected in this analysis and is left-truncated;');p.write_text(s)\nPY\npython3 /workspace/banma_confidence_backtest_2023_2026/summarize.py > /workspace/banma_confidence_backtest_2023_2026/summary_progress.txt 2>&1\npython3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,zipfile\nO=Path('/workspace/banma_confidence_backtest_2023_2026');d=json.loads((O/'confidence_backtest.json').read_text());checks=json.loads((O/'hash_validation.json').read_text())\nassert all(c['unchanged'] and hashlib.sha256(Path(c['path']).read_bytes()).hexdigest()==c['before_sha256'] for c in checks)\n# Core analysis bundle includes the normalized data, frozen modules/models and all audit/result files,\n# but excludes duplicated raw all-course monthly ZIPs and derived monthly extracts.\np=Path('/workspace/banma_confidence_backtest_2023_2026_bundle.zip');files=[]\nwith zipfile.ZipFile(p,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:\n for f in sorted(O.rglob('*')):\n  if not f.is_file() or 'cache' in f.relative_to(O).parts or '__pycache__' in f.relative_to(O).parts or f.name.startswith('obihiro_') or f.suffix=='.txt':continue\n  z.write(f,arcname=O.name+'/'+str(f.relative_to(O)));files.append(f)\nwith zipfile.ZipFile(p) as z:assert z.testzip() is None\nprint('Bundle',p,'bytes',p.stat().st_size,'files',len(files),'sha256',hashlib.sha256(p.read_bytes()).hexdigest())\nprint('PROTECTED SHA256 ALL UNCHANGED',len(checks));print('MODEL',d['model_sha256']);print('COVERAGE',[(c['year'],c['completed_result_races']) for c in d['race_coverage']['coverage']]);print('QA',json.loads((O/'qa_validation.json').read_text()))\nPY"
+title: "Finalize the reproducible attachment bundle and verify all production/model hashes remain unchanged"
+status: succeeded
+started_at: 2026-11-07T23:11:23.043Z
+running_for_ms: 1788     
+---
+Bundle /workspace/banma_confidence_backtest_2023_2026_bundle.zip bytes 12001247 files 39 sha256 64bb2ec85b950ae349456ea9668d212a17818ac400aa183116a3905c2fdc793a
+PROTECTED SHA256 ALL UNCHANGED 161
+MODEL 877b650d3f340d403ad61667c415c8ee2f1967e76a928466ee31d4436edb55a5
+COVERAGE [(2022, 1735), (2023, 1788), (2024, 1788), (2025, 1656), (2026, 1519)]
+QA {'annual_pool_additivity': 'PASS', 'six_ticket_stake_payout_reconciliation': 'PASS', 'independent_python_model_dot_product_cases': 251, 'independent_model_numeric_check': 'PASS', 'prior_feature_chronology_assertions': 62883, 'original_source_model_hash_unchanged': True}
+
+---
+exit_code: 0
+elapsed_ms: 1788
+ended_at: 2026-11-07T23:11:24.831Z
+---

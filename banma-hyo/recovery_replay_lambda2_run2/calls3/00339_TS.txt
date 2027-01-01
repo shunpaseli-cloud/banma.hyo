@@ -1,0 +1,3 @@
+import { read, grep, shell } from "bot/box";
+const [a,b]=await Promise.all([read({path:O+"/stageD_evaluate_v4e.py",offset:50,limit:45}), shell({command:`cd ${O}; grep -n "WF2\\|WF3\\|def fit_logit\\|gfeat\\|GX2\\|def \\|# ----" s8_graded.py | head -60; wc -l s8_graded.py`})]);
+console.log(a.content); console.log(b.stdout);

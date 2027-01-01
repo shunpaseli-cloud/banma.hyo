@@ -1,0 +1,11 @@
+import { shell } from "bot/box";
+const r=await shell({command:`grep -rln "frame.npz" /workspace/banma_band_winner_profiles --include=*.py 2>/dev/null | head; cd /home/workdir/banma-hyo/validations; python3 - <<'E'
+import pandas as pd, collections
+d=pd.read_csv('jockey_penalty_prod_20261227/replay_horse_scores.csv',encoding='utf-8-sig'); g=d.groupby('race_id').first()
+B=pd.read_csv('one_hit_vs_zero_hit_20261228/_baseline_race.csv').set_index('rid'); G=B[B.layer=='重賞']
+t=g.loc[G.index]; print(len(t)); print(t.groupby(['method','source']).size())
+import csv; R={r['rid']:r['layer'] for r in csv.DictReader(open('/workspace/banma_band_winner_profiles/prevday_v2/kit/frozen/races.csv'))}
+print(collections.Counter(R.get(x,'none') for x in G.index))
+RR=pd.read_pickle('moisture_backfill_2019_2022_lambda2/B_race_v3mb.pkl').set_index('rid'); print(collections.Counter((R.get(x,'none'),RR['sub'].get(x)) for x in G.index))
+E`,block_until_ms:60000});
+console.log(r.stdout.slice(0,4000),r.stderr.slice(-500));

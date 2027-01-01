@@ -1,0 +1,15 @@
+---
+pid: 525349
+cwd: "/workspace"
+command: "python3 /workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py > /workspace/banma_official_pdf_audit_2023_onward/parse_final.log && PYTHONPATH=/workspace/banma_official_pdf_audit_2023_onward/vendor python3 /workspace/banma_official_pdf_audit_2023_onward/independent_pdf_check.py > /workspace/banma_official_pdf_audit_2023_onward/independent_check.log && python3 /workspace/banma_official_pdf_audit_2023_onward/audit_results.py > /workspace/banma_official_pdf_audit_2023_onward/audit.log 2> /workspace/banma_official_pdf_audit_2023_onward/audit_errors.log && python3 /workspace/banma_official_pdf_audit_2023_onward/make_report.py > /workspace/banma_official_pdf_audit_2023_onward/report_build.log 2> /workspace/banma_official_pdf_audit_2023_onward/report_errors.log && python3 /workspace/banma_official_pdf_audit_2023_onward/package_audit.py > /workspace/banma_official_pdf_audit_2023_onward/package.log"
+title: "Run the final PDF parsing, independent extraction, source reconciliation, saved-JSON QA and compact deliverable packaging pipeline"
+status: succeeded
+started_at: 2026-11-09T00:32:44.958Z
+running_for_ms: 47789    
+---
+
+---
+exit_code: 0
+elapsed_ms: 47788
+ended_at: 2026-11-09T00:33:32.746Z
+---

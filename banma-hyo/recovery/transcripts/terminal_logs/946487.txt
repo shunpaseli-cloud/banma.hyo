@@ -1,0 +1,57 @@
+---
+pid: 97362
+cwd: "/workspace/banma_prod_change_20261213_4band/repo/frontend"
+command: "cd /workspace/banma_prod_change_20261213_4band/repo/frontend && for t in confidence-date race-results confidence-results official-finishes readable-ui shared-snapshot short-comments original-confidence-table prediction-persistence results-no-scroll card-score-age4 graded5-age4 racecard-view recent-form posthoc-results moisture-v2 y-signals-model plus9-age4-elo age4-classup-wet age4-classup-prevday age4-classup-tiered age3-heavy-classup; do node tests/$t.mjs >/dev/null 2>&1; echo -n \"$t=$? \"; done; echo; cd .. && git fetch -q origin && git log --oneline -3 origin/gh-pages && git show --stat --format=%s 9e064c1 | head -30 && git ls-tree --name-only origin/gh-pages | head -30"
+status: succeeded
+started_at: 2026-12-13T00:57:43.617Z
+running_for_ms: 88997    
+---
+confidence-date=0 race-results=0 confidence-results=0 official-finishes=0 readable-ui=1 shared-snapshot=0 short-comments=0 original-confidence-table=0 prediction-persistence=0 results-no-scroll=0 card-score-age4=0 graded5-age4=0 racecard-view=0 recent-form=0 posthoc-results=0 moisture-v2=1 y-signals-model=0 plus9-age4-elo=0 age4-classup-wet=0 age4-classup-prevday=0 age4-classup-tiered=0 age3-heavy-classup=0 
+9e064c1 Deploy 16b24f3 age3-heavy-classup-v1-prevday (≤3歳 × 前日帯 yhat≥2.7 class_up w0.5): code bundle only; prediction snapshot/history, band_prevday.json, moisture log, verified results, learned_model*.json unchanged (12/13-14 rows unchanged by the new rule)
+90bedbd Deploy 4edf77f age4-classup-wet-v2-prevday (前日帯 w0.25) + 12/13-14 re-prediction pred-20261213T061630JST-5ecb44eab312 (12/13 R9-R12 overlay; R11/R12 BOX changed); morning version kept in history; moisture log/verified results/learned_model*.json unchanged
+3bc5bf1 Deploy 0552a3f: 12/12 official results (12R final) + 事後生成 predictions; saved predictions/learned_model*.json and moisture log unchanged
+Deploy 16b24f3 age3-heavy-classup-v1-prevday (≤3歳 × 前日帯 yhat≥2.7 class_up w0.5): code bundle only; prediction snapshot/history, band_prevday.json, moisture log, verified results, learned_model*.json unchanged (12/13-14 rows unchanged by the new rule)
+
+ assets/ConfidenceRank-8DJVpO29.js     |  1 +
+ assets/ConfidenceResults-DMbedPlm.js  |  1 +
+ assets/RaceCardsView-CHJMhyk1.js      |  1 +
+ assets/RaceLearning-BBB3Rgba.js       |  1 +
+ assets/RaceList-CMf_7Nat.js           |  2 ++
+ assets/RaceListTools-qzvDCH-l.js      |  1 +
+ assets/RecentFormBody-DPI7zwQ_.js     |  1 +
+ assets/RecentFormInline-CKXMT0ov.js   |  2 ++
+ assets/RecommendationCard-CJf2Zd1N.js |  1 +
+ assets/age3ClassUpHeavy-gMdVyoXC.js   |  1 +
+ assets/boxSelection-DaZanKvs.js       |  1 +
+ assets/calculateSnapshot-H5lBpjpq.js  |  1 +
+ assets/confidenceTable-bRJRnYfy.js    |  1 +
+ assets/feedback-BzM6JK9_.js           |  1 +
+ assets/index-CWzL_PoK.js              | 41 +++++++++++++++++++++++++++++++++++
+ assets/raceResults-C999tisi.js        |  1 +
+ index.html                            |  2 +-
+ 17 files changed, 59 insertions(+), 1 deletion(-)
+.nojekyll
+404.html
+assets
+band_prevday.json
+comment-style.json
+confidence-results.json
+confidence-table.json
+feedback-inputs.json
+index.html
+moisture_model_v2.json
+moisture_prediction_log.json
+posthoc
+prediction-history
+prediction-snapshot.json
+prediction-version.json
+racecards
+recommendations.json
+results.json
+verified-results.json
+
+---
+exit_code: 0
+elapsed_ms: 88997
+ended_at: 2026-12-13T00:59:12.613Z
+---

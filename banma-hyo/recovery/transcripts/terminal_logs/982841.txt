@@ -1,0 +1,45 @@
+---
+pid: 290310
+cwd: "/workspace/banma_ghp_dec6"
+command: "UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'\nOUT=/workspace/banma_results_20261204_05_publish/raw\n# All sportsnavi result pages\nfor r in $(seq 1 12); do\n  rr=$(printf '%02d' $r)\n  curl -sS -A \"$UA\" -L --compressed -o \"$OUT/sportsnavi/20261204_r${rr}.html\" -w \"sn 12/4 R$rr %{http_code} %{size_download}\\n\" \\\n    \"https://sports.yahoo.co.jp/keiba_local/race/result/202612040301${rr}\"\n  curl -sS -A \"$UA\" -L --compressed -o \"$OUT/sportsnavi/20261205_r${rr}.html\" -w \"sn 12/5 R$rr %{http_code} %{size_download}\\n\" \\\n    \"https://sports.yahoo.co.jp/keiba_local/race/result/202612050302${rr}\"\ndone\n# Official result PDFs\nfor id in 0000001790 0000001791; do\n  for part in res1 res2; do\n    curl -sS -A \"$UA\" -L --compressed -D \"$OUT/pdf/${id}_${part}.hdr\" -o \"$OUT/pdf/${id}_${part}.pdf\" -w \"pdf $id $part %{http_code} %{size_download} %{content_type}\\n\" \\\n      \"https://banei-keiba.or.jp/data/shpdf/000000/17/${id}/${part}.pdf\"\n  done\ndone\n# Also try 1789 just in case\nfor id in 0000001789 0000001792; do\n  curl -sS -A \"$UA\" -L -D \"$OUT/pdf/${id}_res1.hdr\" -o \"$OUT/pdf/${id}_res1.pdf\" -w \"probe $id %{http_code} %{size_download} %{content_type}\\n\" \\\n    \"https://banei-keiba.or.jp/data/shpdf/000000/17/${id}/res1.pdf\"\ndone\n"
+title: "Fetch all Sportsnavi results and official result PDFs"
+status: succeeded
+started_at: 2026-12-06T01:26:33.214Z
+running_for_ms: 52029    
+---
+sn 12/4 R01 200 28331
+sn 12/5 R01 200 28433
+sn 12/4 R02 200 28313
+sn 12/5 R02 200 28295
+sn 12/4 R03 200 28269
+sn 12/5 R03 200 28253
+sn 12/4 R04 200 28409
+sn 12/5 R04 200 28415
+sn 12/4 R05 200 28452
+sn 12/5 R05 200 28345
+sn 12/4 R06 200 28412
+sn 12/5 R06 200 28429
+sn 12/4 R07 200 28370
+sn 12/5 R07 200 28453
+sn 12/4 R08 200 28492
+sn 12/5 R08 200 28364
+sn 12/4 R09 200 28403
+sn 12/5 R09 200 28555
+sn 12/4 R10 200 28356
+sn 12/5 R10 200 28402
+sn 12/4 R11 200 28367
+sn 12/5 R11 200 28235
+sn 12/4 R12 200 28414
+sn 12/5 R12 200 28314
+pdf 0000001790 res1 200 831184 application/pdf
+pdf 0000001790 res2 200 832605 application/pdf
+pdf 0000001791 res1 200 812809 application/pdf
+pdf 0000001791 res2 200 814223 application/pdf
+probe 0000001789 200 28802 text/html; charset=UTF-8
+probe 0000001792 200 28802 text/html; charset=UTF-8
+
+---
+exit_code: 0
+elapsed_ms: 52028
+ended_at: 2026-12-06T01:27:25.243Z
+---

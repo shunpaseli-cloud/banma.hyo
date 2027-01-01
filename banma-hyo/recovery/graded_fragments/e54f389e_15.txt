@@ -1,0 +1,133 @@
+<cursor_untrusted_data_redacted source="TS">
+#!/usr/bin/env python3
+"""本番予想の保存後に、重賞レースだけ並行ベース再建 P4_layer_rule の3頭BOXへ差し替える（2027年1月1日 16:10 ユーザー決定「重賞は再建のを使おう」）。
+- 重賞の判定は本番保存 races.csv の layer（本番 selection_meta.is_grade）を使う。
+- 再建の入力: /home/workdir/banma-v2-rebuild/share_for_lambda/daily_<YYYYMMDD>/box_p4_graded.csv（読むだけ）。
+  環境変数 BANMA_P4_GRADED_FILE でファイルを直接指定、BANMA_REBUILD_SHARE で share フォルダを差し替えできる（試運転用）。
+  既存の box.csv は使わない。
+- 出力（新規ファイルのみ、既存は上書きしない）: <prod_dir>/graded_p4_boxes.csv と <prod_dir>/graded_p4_manifest.json
+  box 列＝差し替え後の本番BOX、prod_orig_box 列＝差し替え前の本番BOX、box_source 列＝由来（prod / rebuild_p4_graded）。
+  元の races.csv・horses.csv・rows.json は変更しない。
+- 再建ファイルが無い・読めない日は本番BOXのまま記録し、ops/runs/graded_p4/skip_<YYYYMMDD>.jsonl に残す（エラーにしない）。
+- レースは見送らない。
+- 2027年1月1日 16:12 ユーザー判断: 本番の重賞には P4_basebag+P3rank を使う。model 列に対象モデル名を含む行だけを使う（表記ゆれは NFKC・小文字・空白除去の部分一致で吸収）。
+  対象モデルは環境変数 BANMA_GRADED_PROD_MODEL（既定 P4_basebag+P3rank）。NP_blend の行では差し替えない。
+  対象モデルの行が無い日・レースは本番のまま、ops/runs/graded_p4/skip_<YYYYMMDD>.jsonl に理由を残す。
+- 2027年1月1日 19:20 ユーザー指示「メムロボブサップは固定で入れといて」: ops/prod/fixed_horses.json の固定馬が、本番の重賞判定レースに出走していて、
+  差し替え後のBOXに入っていなければ、そのBOXの3番目を固定馬に替える。替えたら box_source の末尾に +fixed_horse を付け、manifest の notes と fixed_horse_guard に書く。
+  3番目は P4 で差し替えたレースなら P4 の umaban3（並び順）、P4 で差し替えなかった重賞なら本番 box_rank_order の3番目。重賞以外は変えない。
+  設定ファイルが無い・読めないときはガードをかけず notes に残す（差し替え自体は止めない）。
+  --copy-data-ro-after: 差し替えの後で /home/workdir/banma-v2-rebuild/data_ro/prod_scores_<YYYYMMDD>/ に graded_p4_boxes.csv と graded_p4_manifest.json を追加する（既存ファイルは上書きしない）。
+usage: graded_p4_apply.py --date YYYY-MM-DD [--mode live|dryrun] --prod-dir DIR [--model NAME] [--copy-data-ro-after]
+"""
+import sys, os, re, json, csv, hashlib, argparse, pathlib, unicodedata
+from datetime import datetime, timezone, timedelta
+sys.dont_write_bytecode = True
+JST = timezone(timedelta(hours=9))
+ROOT = pathlib.Path('/home/workdir/banma-hyo')
+OPS = ROOT / 'ops'
+SHARE = pathlib.Path(os.environ.get('BANMA_REBUILD_SHARE', '/home/workdir/banma-v2-rebuild/share_for_lambda'))
+OUT_CSV = 'graded_p4_boxes.csv'
+OUT_MAN = 'graded_p4_manifest.json'
+DATA_RO = pathlib.Path(os.environ.get('BANMA_DATA_RO', '/home/workdir/banma-v2-rebuild/data_ro'))
+DEFAULT_PROD_MODEL = 'P4_basebag+P3rank'
+FIXED_FILE = pathlib.Path(os.environ.get('BANMA_FIXED_HORSES_FILE', str(OPS / 'prod' / 'fixed_horses.json')))
+FIXED_MARK = '+fixed_horse'
+
+def hnorm(s): return unicodedata.normalize('NFKC', str(s or '')).strip()
+
+def load_fixed():
+    """(固定馬名の集合（NFKC）, 適用層の集合, 状態)"""
+    if not FIXED_FILE.is_file(): return set(), set(), 'fixed_horses_missing'
+    try:
+        c = json.loads(FIXED_FILE.read_text(encoding='utf-8'))
+        names = {hnorm(x) for x in c.get('fixed_horses', []) if hnorm(x)}
+        layers = {hnorm(x) for x in c.get('layers', ['重賞'])}
+        return names, layers, 'ok'
+[17,749 chars — full output in outputs[4] (this session; oldest evicted); filter/slice in code instead of printing raw payloads]
+   "event": "created",
+   "enabled": true
+  }
+ ]
+}
+# consensus_box_20270101
+
+基準 H_prev_all3 と再建 P4_layer_rule の合議BOX（R1〜R4）の検証。結論は本命なし。詳細は report.md。
+
+- preregistered_rules.json / .sha256 / .time：評価前に固定したルール
+- evaluate.py：評価スクリプト（入力は読み取り専用）
+- race_level_consensus.csv：レース別のBOXと結果
+- summary_overall_layers.csv、breakdown_year_half_moisture.csv、agreement_overlap_breakdown.csv、bootstrap_meeting_day.csv、judgement.csv、top3_contribution.csv、reference_2023H2.csv
+
+## 影の記録
+shadow_rule.py は作っていない（本命・有望ルールなし）。
+再建の毎日の share_for_lambda/daily_<日付>/horse_scores.csv は、1月2日分で確かめたところ NP_blend のスコア（forward_pred_graded_cand_20270102.csv の NP_blend 列と完全一致）。P4_basebag+P3rank ではない。過去の P4_layer_rule とは2024〜2026年で上位3頭が96.0%一致。
+README.md
+box.csv
+box_p4_graded.csv
+box_p4_graded_new_20270101162456.csv
+box_p4_graded_v1.csv
+horse_scores.csv
+__pycache__
+_bench.py
+_p2peek.py
+_p2peek2.py
+_p5_chk.py
+_p5_chk2.py
+_p5_chk3.py
+_p5_chk4.py
+_p5_chk5.py
+_p5_cols.py
+_p5_cols2.py
+_p5_cols3.py
+_p5_cols4.py
+_p5_edit.py
+_p5_edit2.py
+_p5_edit3.py
+_peek.py
+_peek10.py
+_peek11.py
+_peek12.py
+_peek13.py
+_peek14.py
+_peek15.py
+_peek16.py
+_peek17.py
+_peek18.py
+_peek19.py
+_peek2.py
+_peek3.py
+_peek4.py
+_peek5.py
+_peek6.py
+_peek7.py
+_peek8.py
+_peek9.py
+audit_data.py
+build_report_phase1.py
+compare_forward_v1_v2.py
+eval_harness.py
+eval_phase2_quick.py
+evaluate_phase1.py
+evaluate_phase2.py
+evaluate_phase3.py
+evaluate_phase4.py
+features.py
+features_phase2.py
+features_phase3.py
+features_phase4_time.py
+features_phase5_at.py
+features_phase5_nk.py
+features_phase5_young.py
+freeze_phase4.py
+frozen_candidate
+frozen_candidate_graded
+frozen_scoring.py
+outputs
+p5y5b_age_breakdown.py
+p5y_age2_year.py
+p5y_concentration.py
+p5y_diffpicks.py
+[kept] r5
+[cells[4]]
+</cursor_untrusted_data_redacted>

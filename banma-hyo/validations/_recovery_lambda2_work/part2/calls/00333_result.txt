@@ -1,0 +1,41 @@
+2027-01-01T16:56:41+09:00
+<cursor_untrusted_data_redacted source="TS">
+     'C ＋雨のclass_up補正':dict(classup=True,graded=False),
+     'D ＋graded5（係数は開催日前の重賞で学習）＝v4e採用':dict(classup=True,graded='wf'),
+     'E 参考: ＋graded5（本番係数・期間内学習）':dict(classup=True,graded='prod')}
+BRC=pd.read_csv(f'{V}/one_hit_vs_zero_hit_20261228/_baseline_race.csv').set_index('rid')
+BH=pd.read_csv(f'{V}/one_hit_vs_zero_hit_20261228/_baseline_horse_scores.csv'); BHs={(r,int(u)):s for r,u,s in zip(BH.rid,BH.umaban,BH.score)}
+res={c:[] for c in CFG}; keep={}
+for rid,g in grp.items():
+    if rid not in pays or len(g)<3 or not np.isfinite(g.score.values).all(): continue
+    for c,cfg in CFG.items():
+        s=score_of(rid,g,cfg); bi=box_of(rid,g,s); u=g.umaban.values
+        b=frozenset(int(u[k]) for k in bi); ps_=pays[rid]; hp=[y for cc,y in ps_ if cc==b]
+        t3=frozenset().union(*[cc for cc,y in ps_]); dh=len(ps_)>1
+        bs='-'.join(map(str,sorted(b))); same=np.nan; cr=np.nan
+        if rid in BRC.index:
+            same=float(bs==BRC.box[rid]); e=np.array([BHs.get((rid,int(x)),np.nan) for x in u])
+            if np.isfinite(e).all() and np.std(e)>0 and np.std(s)>0: cr=pd.Series(s).rank().corr(pd.Series(e).rank())
+        res[c].append(dict(rid=rid,date=RR.date[rid],year=RR.date[rid][:4],layer=RR.layer[rid],band_prerace=band(RR.pre_moist[rid]),pre_moist=RR.pre_moist[rid],
+            moist_official=RR.moist_official[rid],box=bs,hit=int(bool(hp)),pay=float(sum(hp)),zero=int((not hp) and (not dh) and len(b&t3)==0),n_in=len(b&t3),deadheat=dh,
+121:def box_of(rid,g,s):
+122-    u=g.umaban.values; mem=g.mem.values.astype(bool); mi=int(np.where(mem)[0][0]) if mem.any() else None
+123-    if RR.layer[rid]=='≥4歳平場': return tuple(sorted(plbox(s,mi)))
+124-    return topbox(u,s,mi)
+125-def band(m): return 'unk' if m!=m else ('乾<1.8' if m<1.8 else ('雨1.8-2.9' if m<3.0 else '重≥3.0'))
+126-CFG={'C0 参考: class_up の水分は v3 のまま（2023年まで直前開催・2024年から既存の前日予測）':dict(classup=True,graded='wf',mv3=True),
+127-     'B 特徴修正のみ（補正なし・重賞はPL効用上位3）':dict(classup=False,graded=False),
+                                   name kind   same
+rid                                                
+20230102-R08        第４５回 帯広記念４歳以上オープン別定   重賞  False
+20230103-R11           第１６回 天馬賞５歳オープン定量   重賞   True
+20230129-R11  第３３回 ヒロインズカップ４歳以上牝馬オープン別定   重賞   True
+20230219-R11     第４４回 チャンピオンカップ４歳以上選抜別定   重賞   True
+20230312-R11        第４４回 ポプラ賞４・５歳オープン別定   重賞  False
+20230320-R11      第５５回 ばんえい記念４歳以上オープン定量   重賞  False
+kind
+重賞    60
+Name: count, dtype: int64
+[kept] O, r
+[cells[14]]
+</cursor_untrusted_data_redacted>

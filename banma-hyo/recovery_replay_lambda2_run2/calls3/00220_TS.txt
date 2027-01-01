@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /home/workdir/banma-hyo/validations; ls -la moisture_backfill_2019_2022_lambda2/ | grep -i horse; ls -la baseline_backfill_2019_2022_lambda2/ | grep horse_scores; grep -n "horse_scores_2019" moisture_backfill_2019_2022_lambda2/stageD_evaluate_v4mb.py`});
+console.log(r.stdout);

@@ -1,0 +1,23 @@
+---
+pid: 210470
+cwd: "/workspace/banma-confidence-dates/frontend"
+command: "node /workspace/verify-shared-banma.mjs"
+title: "Verify the published release byte-for-byte, old immutable archives, protected public data, fresh-weather shared-store R4 consistency across three SSR views, and post-race disclosures"
+status: failed   
+started_at: 2026-11-07T22:28:59.618Z
+running_for_ms: 3834     
+---
+file:///workspace/verify-shared-banma.mjs:39
+ const pastHtml=renderToStaticMarkup(createElement(Results,{date:'2026-11-07'}));if(!pastHtml.includes('事後再計算')||!pastHtml.includes('事前成績に含めません'))throw new Error('Past-race warning missing')
+                                                                                                                                                        ^
+
+Error: Past-race warning missing
+    at file:///workspace/verify-shared-banma.mjs:39:153
+
+Node.js v24.22.1
+
+---
+exit_code: 1
+elapsed_ms: 3834
+ended_at: 2026-11-07T22:29:03.452Z
+---

@@ -1,0 +1,8 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const D="/workspace/banma-hyo-recover-main/frontend/src/data";
+const [s,u,g]=await Promise.all([
+ shell({command:`date; sha256sum ${D}/learned_model.json ${D}/learned_model_y_signals_p9.json ${D}/learned_model_rain.json; ls /workspace/banma-hyo/validations/; ls /workspace/banma-hyo/recovery/ -R | head; ls /workspace | head -100`}),
+ checkSubscriptionUsage({} as any).then(String),
+ shell({command:`cd /workspace/banma-hyo/recovery/transcripts; wc -l lambda2.jsonl; head -c 1500 lambda2.jsonl; echo; for k in moisture_backfill recency_weighted data_dig_lambda2 v4e frozen_rule_v4 preregistered o_half season_near boot_o3o4 mde_; do echo "$k $(grep -c $k lambda2.jsonl) $(grep -c $k heiko_rebuild.jsonl)"; done`})]);
+console.log(s.stdout, u.slice(0,300), g.stdout.slice(0,4000));

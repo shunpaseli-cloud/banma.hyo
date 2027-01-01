@@ -1,0 +1,38 @@
+---
+pid: 456133
+cwd: "/workspace/banma_exp_moisture_bias/scripts"
+command: "cd /workspace/banma_exp_moisture_bias/scripts && cat > 05_splice.py <<'E'\nimport sys, json, warnings\nfrom pathlib import Path\nimport numpy as np\nsys.path.insert(0, str(Path(__file__).parent)); import engine_mb as A\nwarnings.filterwarnings(\"ignore\")\nSIB = Path(\"/workspace/banma_rain_review_20261206/outputs\"); D = A.Data(); ymask = D.row_layer == \"Y\"\ncls = lambda src: (lambda m: np.where(m >= 3.0, 2, np.where(m >= 1.8, 1, 0)))(D.ms(src))\nc0 = cls(\"S2\"); fl = set()\nfor v in A.VARS: fl |= set(D.rid[ymask & (c0 != cls(\"S2_\" + v))].tolist())\nm = ymask & np.isin(D.rid, list(fl)); CFG = dict(feats=[\"29\", \"ex\"], rain=1.8, tr_rain=\"OWNTR\", heavy=3.0, hmode=\"int\", sw=\"S2\", hgate=\"S2\")\nwith np.errstate(all=\"ignore\"): raw, _ = A.run_pool(D, CFG, D.is_y, m)\nsib = np.load(SIB / \"raw_scores\" / \"Y__R_cur_S2both.npz\")[\"raw\"]\no1 = A.orders_from(D, raw, {}, sorted(fl)); o0 = A.orders_from(D, sib, {}, sorted(fl))\nr = dict(races=len(fl), box_identical=sum(1 for x in fl if (o1[x] or [])[:3] == (o0[x] or [])[:3]), full_order_identical=sum(1 for x in fl if o1[x] == o0[x]),\n         max_abs_raw_diff=float(np.nanmax(np.abs(raw[m] - sib[m]))))\njson.dump(r, open(A.OUT / \"splice_check.json\", \"w\"), indent=1); print(r)\nE\nOMP_NUM_THREADS=1 python3 05_splice.py; python3 06_leak.py"
+status: succeeded
+started_at: 2026-12-06T12:17:25.165Z
+running_for_ms: 33873    
+---
+{'races': 662, 'box_identical': 662, 'full_order_identical': 662, 'max_abs_raw_diff': 2.220446049250313e-16}
+{
+ "a_scramble_post2025": {
+  "pre_races": 1680,
+  "B0": 0,
+  "B1": 0,
+  "C1": 0,
+  "C1c": 0,
+  "C2": 0,
+  "C2c": 0,
+  "C3": 0,
+  "C3L2": 0,
+  "post_values_changed_C3": 2896
+ },
+ "b_per_race_future_perturbation": {
+  "checked_races": 300,
+  "mismatches": {
+   "C1": 0,
+   "C2": 0,
+   "C3": 0,
+   "C3L2": 0
+  }
+ }
+}
+
+---
+exit_code: 0
+elapsed_ms: 33872
+ended_at: 2026-12-06T12:17:59.037Z
+---

@@ -1,0 +1,6 @@
+import { read, shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const N="/home/workdir/banma-hyo/validations/recency_weighted_20270101";
+const OLD="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const [u,s,o]=await Promise.all([checkSubscriptionUsage({} as any), shell({command:`cd /home/workdir/banma-hyo && sha256sum -c ${N}/protected_before.sha256 --quiet && echo CHECK_OK; ls ${N} | grep o_half; date`}), read({path:OLD+"/s10_orun.py"})]);
+console.log(JSON.stringify(u).match(/[\d.]+% used/)?.[0], s.stdout); console.log(o.content.split("_fx={}")[0]);

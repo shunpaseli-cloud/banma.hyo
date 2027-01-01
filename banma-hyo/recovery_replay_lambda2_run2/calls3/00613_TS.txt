@@ -1,0 +1,8 @@
+import { writeFile } from "bot/box";
+const M=(globalThis as any).M;
+function fmt(m:any){ return (m.content||[]).map((c:any)=>{ if(c.type==="text") return `[${m.role} text] `+c.text; if(c.type==="tool_use") return `[tool_use ${c.name}] `+JSON.stringify(c.input); if(c.type==="tool_result") return `[tool_result ${c.name}] `+(typeof c.result==="string"?c.result:JSON.stringify(c.result)); return ""; }).join("\n"); }
+const out=M.filter((m:any)=>m.position>=60).map((m:any)=>`\n##### ${m.position} ${m.role}\n`+fmt(m)).join("\n");
+await writeFile({path:"/workspace/banma-hyo/validations/_recovery_lambda2_work/transcript_from60.txt",contents:out});
+console.log(out.length);
+// print data_dig section user messages/briefs
+for(const m of M.filter((m:any)=>[62,65,122,152,177,180,218,233].includes(m.position))) console.log(`\n##### ${m.position}\n`+fmt(m).slice(0,3500));

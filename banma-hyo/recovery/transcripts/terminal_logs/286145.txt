@@ -1,0 +1,16 @@
+---
+pid: 522678
+cwd: "/workspace"
+command: "cat > /workspace/banma_official_pdf_audit_2023_onward/check_latest_pdf.py <<'PY'\n\"\"\"One late check of the actual published link, never guessed repeated404s.\"\"\"\nfrom pathlib import Path\nimport urllib.request,urllib.parse,json,datetime,hashlib,subprocess\nfrom bs4 import BeautifulSoup\nO=Path(__file__).resolve().parent;day='2026-11-08';tag=day.replace('-','');url='https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_babaCode=3&k_raceDate=2026%2F11%2F08';now=lambda:datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat();r={'date':day,'discovery_page':url,'checked_at_JST':now()}\nwith urllib.request.urlopen(url,timeout=40) as f:b=f.read()\n(O/'cache/refund_20261108_latecheck.html').write_bytes(b);s=BeautifulSoup(b,'html.parser');anchors=[a for a in s.find_all('a',href=True) if 'seisekipdf' in a['href'] and '競走成績表' in a.get_text()]\nif len(anchors)==1:\n u=urllib.parse.urljoin(url,anchors[0]['href']);r['url']=u\n with urllib.request.urlopen(u,timeout=60) as f:pdf=f.read()\n assert pdf.startswith(b'%PDF');p=O/'cache'/f'{tag}_obihiro.pdf';p.write_bytes(pdf);subprocess.run(['pdftotext','-layout',str(p),str(p.with_suffix('.txt'))],check=True);r.update(status='downloaded',retrieved_at_JST=now(),sha256=hashlib.sha256(pdf).hexdigest(),bytes=len(pdf),path=str(p.relative_to(O)),pages=p.with_suffix('.txt').read_text().count('\\f'))\nelse:r.update(status='not_yet_published_link',matching_links=len(anchors))\n(O/'nov8_pdf_provenance.json').write_text(json.dumps(r,ensure_ascii=False,indent=2));print(r)\nPY\ncat > /workspace/banma_official_pdf_audit_2023_onward/confirm_canceled_days.py <<'PY'\nfrom pathlib import Path\nimport urllib.request,urllib.parse,json,datetime,time\nfrom bs4 import BeautifulSoup\nO=Path(__file__).resolve().parent;out=[]\nfor d in ['2025-04-26','2025-12-15']:\n u='https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?'+urllib.parse.urlencode({'k_babaCode':3,'k_raceDate':d.replace('-','/')});p=O/'cache'/('refund_'+d.replace('-','')+'_canceled.html')\n if p.exists():b=p.read_bytes()\n else:\n  with urllib.request.urlopen(u,timeout=40) as f:b=f.read()\n  p.write_bytes(b);time.sleep(.9)\n s=BeautifulSoup(b,'html.parser');out.append({'date':d,'url':u,'checked_at_JST':datetime.datetime.now().astimezone().isoformat(),'PDF_links':[urllib.parse.urljoin(u,a['href']) for a in s.find_all('a',href=True) if 'seisekipdf' in a['href']],'daily_page_text':s.get_text(' ',strip=True),'cancellation_status_basis':'Official monthly horselist着差=競走取止め for all12races; original ZIP bytes independently confirmed'})\n(O/'whole_canceled_day_evidence.json').write_text(json.dumps(out,ensure_ascii=False,indent=1));print([(x['date'],x['PDF_links']) for x in out])\nPY\npython3 /workspace/banma_official_pdf_audit_2023_onward/confirm_canceled_days.py"
+title: "Confirm that the two wholly canceled days publish no PDF link, and prepare one later actual-link check for November 8"
+status: succeeded
+started_at: 2026-11-09T00:27:09.035Z
+running_for_ms: 2438     
+---
+[('2025-04-26', []), ('2025-12-15', [])]
+
+---
+exit_code: 0
+elapsed_ms: 2437
+ended_at: 2026-11-09T00:27:11.472Z
+---

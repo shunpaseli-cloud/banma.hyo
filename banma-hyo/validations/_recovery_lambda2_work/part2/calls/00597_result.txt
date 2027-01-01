@@ -1,0 +1,101 @@
+2027-01-01T22:08:14+09:00
+<cursor_untrusted_data_redacted source="TS">
+        x = [np.nan if v is None else float(v) for v in r["x"]]
+        race_ages[r["rid"]].append(x[age_i] if not np.isnan(x[age_i]) else None)
+        tmp.append((r, x))
+
+    race_sub = {}
+    for rid, ages in race_ages.items():
+        race_sub[rid] = subtype_of(ages)
+
+    y_races_2022 = 0
+    for r, x in tmp:
+        rid, u = r["rid"], int(r["u"])
+        sub = race_sub[rid]
+        # layer for 2023+ from meta; for 2022 infer
+        if rid in race_meta:
+            layer = race_meta[rid]["layer"]
+        else:
+            if sub in ("pure_2", "pure_3", "mixed_3_4plus", "mixed_2_plus"):
+                layer = "Y"
+            elif sub == "pure_O":
+                layer = "O_2022"
+            else:
+                layer = "other_2022"
+        ex = extras_map.get((rid, u), {})
+        last5 = x[last5_i]
+        form_last1 = ex.get("form_last1")
+        if form_last1 is not None:
+            form_last1 = float(form_last1)
+        form_slope = None
+        if form_last1 is not None and not np.isnan(last5):
+            form_slope = form_last1 - last5
+        class_up = ex.get("class_up")
+        class_down = ex.get("class_down")
+        moist = r["m"]
+        wet = moist is not None and moist >= 1.8
+        if class_up is None:
+            wet_x = None
+        else:
+            wet_x = 1.0 if (wet and class_up == 1.0) else 0.0
+        row = dict(
+            rid=rid,
+            date=r["d"],
+            u=u,
+            mem=int(r["mem"]),
+            hs=r["hs"] if r["hs"] is not None else 0,
+            m=moist,
+            y=r["y"],
+            fin=r["fin"],
+            x=x,
+            form_last1=form_last1,
+            form_slope=form_slope,
+            top3_streak=ex.get("top3_streak", 0.0),
+            class_up=class_up,
+            class_down=class_down,
+            wet_x_class_up=wet_x,
+            sled=x[sled_i],
+            age=x[age_i],
+            layer=layer,
+            subtype=sub,
+        )
+        rows.append(row)
+
+    # sled_rel_band within race
+    by_rid = defaultdict(list)
+    for i, row in enumerate(rows):
+        by_rid[row["rid"]].append(i)
+    for rid, idxs in by_rid.items():
+        bands = defaultdict(list)
+        for i in idxs:
+            a = rows[i]["age"]
+            if a is None or (isinstance(a, float) and np.isnan(a)):
+                b = "unk"
+            else:
+                b = "Y" if a <= 3 else "O"
+            sled = rows[i]["sled"]
+            if sled is not None and not (isinstance(sled, float) and np.isnan(sled)):
+                bands[b].append(sled)
+        means = {b: float(np.mean(vs)) for b, vs in bands.items() if vs}
+        for i in idxs:
+            a = rows[i]["age"]
+            b = "unk" if a is None or (isinstance(a, float) and np.isnan(a)) else ("Y" if a <= 3 else "O")
+            sled = rows[i]["sled"]
+            if b in means and sled is not None and not (isinstance(sled, float) and np.isnan(sled)):
+                rows[i]["sled_rel_band"] = float(sled - means[b])
+            else:
+                rows[i]["sled_rel_band"] = None
+
+    # current / card / official on 2023+ eval races
+    eval_rids = set(race_meta)
+    cur_box_ok = 0
+    for rid in eval_rids:
+        # verify current box reconstruct
+        pass
+
+    # compact arrays saved as npz + sidecar csv for races
+    n = len(rows)
+    X29 = np.array([row["x"] for row in rows], dtype=float)
+[kept] r
+[cells[9]]
+</cursor_untrusted_data_redacted>

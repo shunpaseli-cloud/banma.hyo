@@ -1,0 +1,87 @@
+<cursor_untrusted_data_redacted source="TS">
+date,race_id,race_no,post_time,race_name,layer,moisture_pre_start,moisture_band,decision,prod_box,box,points,stake_yen,strength,lam,changed,reproduced_at_s0,penalized_horses,h2_matched,note
+2026-12-28,20261228-R01,1,13:50,帯広1R りずな生誕記念Ｃ１－６,≤3歳,2.8,雨1.8〜<3.0%,本番3頭BOX,1-5-9,1-5-9,6,600,0.5,1.0,0,1,0,0,
+2026-12-28,20261228-R02,2,14:20,帯広2R 石油じゃぶじゃぶ同好会杯２歳Ｄ－４,≤3歳,2.8,雨1.8〜<3.0%,本番3頭BOX,4-6-8,4-6-8,6,600,0.5,1.0,0,1,0,0,
+['kind', 'mode', 'date', 'saved_at', 'based_on_prod', 'based_on_prod_saved_at', 'prod_sha256', 'saved_races', 'skipped_after_start', 'policy', 'strength', 'lam', 'rule', 'role', 'frozen_rule_sha256', 'shadow_rule_sha256', 'history_sha256', 'prod_input_sha256', 'source_archive', 'command', 'changed_races', 'not_reproduced', 'caveat', 'dryrun_note']
+shadow_records/_dryrun/prod:
+20261228
+20261229
+20261230
+
+shadow_records/prod_backfill_20261228_30/days/20261228/prod:
+horses.csv
+inputs
+manifest.json
+races.csv
+rows.json
+
+shadow_records/prod_backfill_20261228_30/days/20261229/prod:
+horses.csv
+inputs
+manifest.json
+races.csv
+rows.json
+
+shadow_records/prod_backfill_20261228_30/days/20261230/prod:
+horses.csv
+inputs
+manifest.json
+races.csv
+rows.json
+extra_3checks_20261227
+feature29_importance_20261227
+feature29_leak_audit_20261227
+feature29_weight_opt_20261228
+gap_2vs5_decomposition_20261228
+h2h_feature_trial_20261228
+horse_moisture_band_20261228
+jockey_and_sled_affinity_20261228
+jockey_penalty_prod_20261227
+jockey_weekly_2023_2026
+m31_prod_deploy_20261228
+miss_analysis_2023_2026
+miss_deep_dive_2023_2026
+miss_deep_dive_20261228
+miss_proposals_backtest_20261227
+moist_x_body_ablation_20261228
+moisture_01pct_bands_20261228
+moisture_backfill_2019_2022_lambda2
+moisture_backup_20261229
+moisture_planB_deep_dive_20261228
+moisture_planC_deep_dive_20261228
+moisture_run_20261229
+one_hit_vs_zero_hit_20261228
+opp_strength_retrain_20261228
+past_logs_salvage_audit_20261228
+pipeline_deploy_20261228
+pipeline_fix_weight_jockey_20261228
+pred_20261228_draft
+prev_finish_exclude_filter_20261227
+prev_weight_prod_deploy_20261228
+proposal1_prod_20261227
+recalc_20261228_m31
+results_page_m31_fix_20261228
+results_tap_detail_20261228
+retrain_prevweight_jockey_20261228
+two_hit_near_miss_20261228
+zero_base_raw_features_20261228
+zero_hit_day_cluster_20261227
+zero_hit_deep_dive_20261227
+zero_hit_structure_deep_dive_20261228
+validations/baseline_backfill_2019_2022_lambda2/D2_agreement.csv
+validations/baseline_backfill_2019_2022_lambda2/D2_agreement_by_race.csv
+validations/baseline_backfill_2019_2022_lambda2/D2_race_level.csv
+validations/baseline_backfill_2019_2022_lambda2/D2_summary.csv
+validations/baseline_backfill_2019_2022_lambda2/D_agreement.csv
+validations/baseline_backfill_2019_2022_lambda2/D_agreement_by_race.csv
+validations/baseline_backfill_2019_2022_lambda2/D_race_level.csv
+validations/baseline_backfill_2019_2022_lambda2/D_summary.csv
+validations/baseline_backfill_2019_2022_lambda2/E_selection_grid.csv
+validations/baseline_backfill_2019_2022_lambda2/horse_scores_2019_2026.csv
+validations/baseline_backfill_2019_2022_lambda2/horse_scores_2019_2026_v3.csv (128302, 16) ['race_id', 'date', 'layer', 'umaban', 'name', 'age', 'sex', 'sled_weight', 'jockey', 'weight_reduction', 'score', 'pred_rank', 'in_box', 'body_weight_used', 'body_weight_source', 'prev_bw_race_id']
+2019-01-01 2026-12-30 41190 0.9885426571682436
+validations/moisture_backfill_2019_2022_lambda2/horse_scores_2019_2026_v3.csv (128302, 16) ['race_id', 'date', 'layer', 'umaban', 'name', 'age', 'sex', 'sled_weight', 'jockey', 'weight_reduction', 'score', 'pred_rank', 'in_box', 'body_weight_used', 'body_weight_source', 'prev_bw_race_id']
+2019-01-01 2026-12-30 41190 0.9885426571682436
+[kept] s
+[cells[16]]
+</cursor_untrusted_data_redacted>

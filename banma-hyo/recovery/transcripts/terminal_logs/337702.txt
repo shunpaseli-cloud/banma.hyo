@@ -1,0 +1,33 @@
+---
+pid: 271845
+cwd: "/home/workdir/banma-hyo"
+command: "cd /home/workdir/banma-hyo\ngit checkout main\n# Put site in docs/ on main\nrm -rf docs\nmkdir -p docs\ncp -a frontend/dist/. docs/\ncp docs/index.html docs/404.html\ntouch docs/.nojekyll\n# optional: drop results.json from docs to keep smaller\n# keep it for scraper fallback\ngit add docs\ngit -c user.name='banma-bot' -c user.email='banma-bot@users.noreply.github.com' commit -m \"Add docs/ for GitHub Pages publish (scraper speedup build)\"\ngit push origin main 2>&1 | tail -15\n\n# Point Pages to main /docs\ngh api --method PUT repos/shunpaseli-cloud/banma.hyo/pages -H \"Accept: application/vnd.github+json\" \\\n  -f build_type=legacy -f 'source[branch]=main' -f 'source[path]=/docs' 2>&1\nsleep 20\ngh api repos/shunpaseli-cloud/banma.hyo/pages --jq '{status,source}'\ngh api repos/shunpaseli-cloud/banma.hyo/pages/builds --jq '.[0:3]|map({status,commit,error:.error.message,created_at})'\nfor i in 1 2 3 4 5 6 7 8 9 10; do\n  st=$(gh api repos/shunpaseli-cloud/banma.hyo/pages --jq .status)\n  js=$(curl -sS https://shunpaseli-cloud.github.io/banma.hyo/ | rg -o 'assets/index-[^\"]+\\.js' | head -1)\n  echo \"$i $st $js\"\n  [ \"$js\" = \"assets/index-DEEIWw43.js\" ] && break\n  [ \"$st\" = \"built\" ] && break\n  [ \"$st\" = \"errored\" ] && [ $i -gt 2 ] && break\n  sleep 8\ndone\n"
+title: "Publish via main/docs Pages source"
+status: succeeded
+started_at: 2026-11-01T09:08:54.145Z
+running_for_ms: 39724    
+---
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+[main f3ef825] Add docs/ for GitHub Pages publish (scraper speedup build)
+ 7 files changed, 56 insertions(+), 58 deletions(-)
+ create mode 100644 docs/.nojekyll
+ create mode 100644 docs/404.html
+ create mode 100644 docs/assets/index-DEEIWw43.js
+ create mode 100644 docs/assets/index-DIPhIMdq.css
+ create mode 100644 docs/index.html
+ create mode 100644 docs/results.json
+ delete mode 100644 docs/skip_rule_decision.md
+To https://github.com/shunpaseli-cloud/banma.hyo.git
+   efef60e..f3ef825  main -> main
+{"source":{"branch":"main","path":"/docs"},"status":"errored"}
+[{"commit":"712038eea15686ec251d32f0c2405d1c6ef139a2","created_at":"2026-11-01T09:46:32Z","error":"Page build failed.","status":"errored"},{"commit":"712038eea15686ec251d32f0c2405d1c6ef139a2","created_at":"2026-11-01T09:42:11Z","error":"Page build failed.","status":"errored"},{"commit":"0c00fcf4df32256d554236942ce3dce6f1e9de9f","created_at":"2026-11-01T09:38:26Z","error":"Page build failed.","status":"errored"}]
+1 errored assets/index-CQwRKhCg.js
+2 errored assets/index-CQwRKhCg.js
+3 errored assets/index-CQwRKhCg.js
+
+---
+exit_code: 0
+elapsed_ms: 39724
+ended_at: 2026-11-01T09:09:33.869Z
+---

@@ -1,0 +1,60 @@
+import { writeFile, shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+await writeFile({path:W+"/README_daily.md",contents:`# age4flat_daily.py：≥4歳平場（H_prev_all3 凍結版）の毎朝スコア
+
+## 何をするか
+- 出走表、前日までの結果、前日帯の水分 yhat から、≥4歳平場の各馬のスコア・順位・3頭BOXを出します。
+- 計算は凍結した O_H50（2026年11月のモデル、frozen_model_oct_nov2026.json）に、class_up 補正（−0.605×w×レース内z）を加えたものです。w は yhat が2.5以上で0.5、1.8以上で0.25です。BOXは PL（Plackett-Luce）の3頭です。再学習はしません。
+- 対象レースは、出走表の layer が O_normal のレースと、カウントダウン平場（「ばんえい記念まであと○日」。出走表では O_graded）です。どちらも全頭4歳以上のレースに限ります。それ以外の重賞（例：1月3日11Rの天馬賞）は除外し、meta.json の skipped に記録します。
+- 出力先は \`/home/workdir/banma-hyo/ops/h_daily/out/<YYYYMMDD>/age4flat_scores.csv\` と、同じ場所の \`age4flat_scores.meta.json\` です。
+  - 列は既存の点数CSVと同じです：日付、レース、馬、スコア、順位、BOXの3頭、O_H50基礎、class_up、水分_前日帯yhat、補正重み、暫定。
+  - 同名ファイルが既にあるときは、上書きせずに終了コード3で止まります。
+
+## 必要な前提ファイル（すべて読むだけ）
+- 出走表：\`racecard_grokbot/fetch_racecard_kit.py\` が出す \`entries_YYYYMMDD.csv\`（既定の場所は \`racecard_grokbot/test_YYYYMMDD/\`。\`--card-dir\` で変更可）
+- 結果の履歴
+  - \`/workspace/banma_card_horse_score_experiment/races_unified.json\`（〜11月8日）
+  - \`h_pipeline_extend_20270101/canonical_races_ext.json\`（〜12月30日）
+  - それ以降の結果は、公式月次JSON（\`obihiro_YYYY_MM.json\`、tables 形式）を \`--official-json\` で渡すか、\`--fetch-official\` で取得します。
+- 凍結係数：\`age4flat_lambda2/frozen_model_oct_nov2026.json\`
+- Python のコード：\`/workspace/banma_card_horse_score_experiment/pipeline.py\`、\`/workspace/banma_fieldlevel/scripts/fl_features.py\`（\`--fetch-official\` を使うときは \`/workspace/banma_confidence_backtest_2023_2026/fetch_official_monthly.py\` も）
+
+## 水分 yhat
+- \`--yhat 2.27\` のように渡すと、その値を使います。
+- 渡さないときは 0.777＋0.485×L＋0.322×log1p(P0) で自動計算します。
+  - L は、前の開催日の最終レースの公式水分です（取り込んだ結果から取ります）。
+  - P0 は、Open-Meteo の previous_day1（前日発行の予報、帯広、0〜23時の合計）です。取得できなければ yhat＝L とします。
+- 本番の band_prevday.json の値を使う場合は、その yhat を \`--yhat\` で渡してください。
+
+## 仮の値の扱い
+- 前日（対象日の1日前）の出走表が racecard_grokbot/ にあるのに、その日の結果が取り込まれていないときは「仮の値」として扱います。
+- その場合は、CSVの「暫定」列と meta.json の provisional / provisional_note に明記し、ログにも【仮の値】と出します。
+
+## コマンド例
+\`\`\`
+cd /home/workdir/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2
+# 1月3日（1月2日の結果を月次ZIPから自動取得。取得先は age4flat_lambda2/official_daily/）
+python3 age4flat_daily.py --date 2027-01-03 --fetch-official
+# 結果JSONを自分で渡し、yhat も指定する場合
+python3 age4flat_daily.py --date 2027-01-03 --official-json official_daily/obihiro_2027_01.json --yhat 2.31
+# 出力先を変える場合（試験用）
+python3 age4flat_daily.py --date 2027-01-03 --out /tmp/x/age4flat_scores.csv
+\`\`\`
+
+## 朝の手順（例：1月3日）
+1. 当日の出走表を取ります：\`python3 racecard_grokbot/fetch_racecard_kit.py ...\`（\`entries_20270103.csv\` を作る）
+2. 1月2日の結果を取り込みます。
+   - \`--fetch-official\` を付けると 2027年1月の月次ZIPを取得します。
+   - 別の方法で得た公式月次JSONがあれば \`--official-json\` で渡します。
+3. 実行します：\`python3 age4flat_daily.py --date 2027-01-03 --fetch-official\`
+4. ログに【仮の値】が出ていないこと、meta.json の history_last_date が 2027-01-02 になっていることを確認します。
+5. 注意：試運転で作った \`ops/h_daily/out/20270103/\` が既にあります。そのままでは上書きできずに止まるので、確定版を同じ場所に出すには、試運転のファイルを退避する（人の判断）か、\`--out\` で別の場所に出してください。
+
+## 確認済みのこと（1月1日）
+- 1月2日・1月3日の1〜10Rは、既存の暫定CSVと最大差0.0で、BOXも6/6・6/6一致しました（yhat を同じ値にした場合）。
+- 自動計算の yhat（1月3日：L 2.9、P0 0.3、yhat 2.269）でも、固定値と最大差0.0でした。
+- 公式月次JSONの取り込み（--official-json）は、12月分の144Rで canonical_races_ext と完全一致しました。
+- --fetch-official は、2027年1月の月次ZIPがまだ無いため未検証です。
+`});
+const [r,u]=await Promise.all([shell({command:`cd /home/workdir/banma-hyo && sha256sum -c ${W}/protected_before.sha256 > ${W}/protected_after_check_daily.txt 2>&1; grep -vc ': OK$' ${W}/protected_after_check_daily.txt; ls ${W}/age4flat_scores_20270102_20270103_R12_addendum.csv /home/workdir/banma-hyo/ops/h_daily/out/20270103/; head -c 700 /home/workdir/banma-hyo/ops/h_daily/out/20270103/age4flat_scores.meta.json`}), checkSubscriptionUsage({} as any)]);
+console.log(r.stdout, String(u).slice(0,120));

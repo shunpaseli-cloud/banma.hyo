@@ -1,0 +1,19 @@
+2027-01-01T15:09:01+09:00
+<cursor_untrusted_data_redacted source="TS">
+23:def load_races():
+24-    d=pd.read_csv(REPLAY,encoding='utf-8-sig')
+25-    rides=pd.read_csv(RIDES,encoding='utf-8-sig')
+26-    lay=rides.groupby('race_id').layer.first().to_dict()
+--
+47:def box_idx(rc,s):
+48-    if rc['method']=='age4_pl':
+49-        return tuple(sorted(plbox(s, rc['mi'])))
+50-    order=sorted(range(len(rc['u'])), key=lambda k:(-s[k], rc['u'][k]))
+--
+77:        for L in ['3層合計','≤3歳','≥4歳平場','重賞']:
+78-            m=pm if L=='3層合計' else pm&(D.layer==L)
+79-            n=int(m.sum())
+80-            out[(pn,L)]=dict(races=n,hits=int(D.hit[m].sum()),zero=int((D.cat[m]=='0頭絡み').sum()),roi=round(D.pay[m].sum()/(n*STAKE)*100,2) if n else None)
+[kept] r
+[cells[21]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,39 @@
+---
+pid: 62500
+cwd: "/workspace"
+command: "/tmp/inpvenv/bin/python << 'PY'\nfrom pathlib import Path\np = Path(\"/tmp/power_work/build.py\")\ns = p.read_text()\nold = '''    if vel_screen is not None and (abs(vel_screen[0]) + abs(vel_screen[1])) >= 1.6:\n        vx, vy = screen_to_plate_vel(H, vel_screen)\n        alpha = motion_blur_alpha(alpha, vx, vy, scale=0.70, cap=28.0)\n'''\nnew = '''    plate_vel = None\n    if vel_screen is not None and (abs(vel_screen[0]) + abs(vel_screen[1])) >= 1.6:\n        plate_vel = screen_to_plate_vel(H, vel_screen)\n        alpha = motion_blur_alpha(alpha, plate_vel[0], plate_vel[1], scale=0.70, cap=28.0)\n'''\nassert old in s\ns = s.replace(old, new)\nold2 = '''    edited = np.clip(edited, 0, 255).astype(np.uint8)\n\n    # Warp the interior back; keep original border / dashes / bolts\n'''\nnew2 = '''    edited = np.clip(edited, 0, 255).astype(np.uint8)\n    # When the plate itself is moving, smear the whole interior (metal + ink)\n    # so the fill isn't sharper than the original motion-blurred plate.\n    if plate_vel is not None:\n        vx, vy = plate_vel\n        mag = min(28.0, 0.55 * (vx * vx + vy * vy) ** 0.5)\n        if mag >= 1.0:\n            edited = motion_blur_alpha(edited.astype(np.float32), vx, vy, scale=0.55, cap=24.0)\n            # motion_blur_alpha on 3ch works via filter2D\n            if edited.ndim == 3:\n                edited = np.clip(edited, 0, 255).astype(np.uint8)\n            else:\n                edited = np.clip(edited, 0, 255).astype(np.uint8)\n\n    # Warp the interior back; keep original border / dashes / bolts\n'''\n# Wait, motion_blur_alpha is designed for 2D float alpha. filter2D works on 3ch too if I call it right.\n# Let me just use cv2.filter2D in a small helper inline instead of overloading motion_blur_alpha.\nassert old2 in s\n# I'll do a cleaner version\ns = s.replace(old2, '''    edited = np.clip(edited, 0, 255).astype(np.uint8)\n    if plate_vel is not None:\n        evx, evy = plate_vel\n        if (evx * evx + evy * evy) ** 0.5 >= 1.8:\n            # reuse the 2d kernel builder by blurring each channel\n            tmp = edited.astype(np.float32)\n            for c in range(3):\n                tmp[:,:,c] = motion_blur_alpha(tmp[:,:,c], evx, evy, scale=0.55, cap=22.0)\n            edited = np.clip(tmp, 0, 255).astype(np.uint8)\n\n    # Warp the interior back; keep original border / dashes / bolts\n''')\np.write_text(s)\nimport py_compile\npy_compile.compile(str(p), doraise=True)\nprint('ok')\nPY\n# full plate + audio in parallel\n/tmp/inpvenv/bin/python /tmp/power_work/build.py --stage plate\n"
+title: "Add motion smear on moving plates; start full plate pass"
+status: succeeded
+started_at: 2026-11-26T03:46:10.761Z
+running_for_ms: 52786    
+---
+ok
+  plate f0 applied=True pw=72.1
+  plate f24 applied=True pw=72.2
+  plate f48 applied=True pw=73.1
+  plate f72 applied=True pw=75.7
+  plate f96 applied=True pw=81.4
+  plate f120 applied=False pw=0.0
+  plate f144 applied=True pw=34.9
+  plate f167 applied=True pw=94.6
+  plate f168 applied=True pw=96.4
+  plate f180 applied=True pw=102.8
+  plate f192 applied=True pw=97.8
+  plate f214 applied=True pw=82.3
+  plate f215 applied=True pw=81.2
+  plate f216 applied=True pw=81.1
+  plate f228 applied=True pw=82.3
+  plate f240 applied=True pw=85.1
+  plate f264 applied=True pw=88.3
+  plate f288 applied=True pw=91.8
+  plate f312 applied=True pw=89.8
+  plate f324 applied=True pw=87.3
+  plate f336 applied=True pw=85.3
+plate done
+plate qc written
+
+---
+exit_code: 0
+elapsed_ms: 52785
+ended_at: 2026-11-26T03:47:03.546Z
+---

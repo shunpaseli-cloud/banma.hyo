@@ -1,0 +1,15 @@
+---
+pid: 527554
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\nimport json\nO=Path('/workspace/banma_official_pdf_audit_2023_onward');p=O/'check_latest_pdf.py';s=p.read_text();s=s.replace(\"import urllib.request,urllib.parse,json,datetime,hashlib,subprocess\", \"import urllib.request,urllib.parse,json,datetime,hashlib,subprocess,sys\")\nneedle=\"with urllib.request.urlopen(url,timeout=40) as f:b=f.read()\";insert=\"\"\"# Already downloaded actual evidence takes priority over a stale HTML link list.\nexisting=O/'cache'/f'{tag}_obihiro.pdf';mp=O/'nov8_pdf_provenance.json'\nif existing.exists() and mp.exists():\n previous=json.loads(mp.read_text())\n if previous.get('status')=='downloaded' and hashlib.sha256(existing.read_bytes()).hexdigest()==previous.get('sha256'):\n  print('Verified actual PDF cache reuse',previous);sys.exit(0)\n\"\"\";s=s.replace(needle,insert+needle);p.write_text(s)\np=O/'README.txt';s=p.read_text().replace('最新PDF取得は通常の\\n公式払戻ページに実リンクがある場合だけ行います。','最新PDF取得は通常の\\n公式払戻ページの実リンク、または多数の実開催日で確認した公式URL形式\\nで既知開催日を1回だけ確認します。HTMLリンク欠如だけでPDF不存在とは\\n判断していません。');p.write_text(s)\np=O/'manifest.json';m=json.loads(p.read_text());m['latest_day_PDF']='2026Nov8 actualPDF HTTP200 acquired2026Nov9 09:36JST at validated official daily path; HTML link list was stale/absent. No repeated404 or access-block workaround.';p.write_text(json.dumps(m,ensure_ascii=False,indent=2))\nPY\npython3 /workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py > /workspace/banma_official_pdf_audit_2023_onward/parse_final.log && PYTHONPATH=/workspace/banma_official_pdf_audit_2023_onward/vendor python3 /workspace/banma_official_pdf_audit_2023_onward/render_validation_samples.py > /workspace/banma_official_pdf_audit_2023_onward/render_final.log && PYTHONPATH=/workspace/banma_official_pdf_audit_2023_onward/vendor python3 /workspace/banma_official_pdf_audit_2023_onward/independent_pdf_check.py > /workspace/banma_official_pdf_audit_2023_onward/independent_check.log && python3 /workspace/banma_official_pdf_audit_2023_onward/audit_results.py > /workspace/banma_official_pdf_audit_2023_onward/audit.log 2> /workspace/banma_official_pdf_audit_2023_onward/audit_errors.log && python3 /workspace/banma_official_pdf_audit_2023_onward/make_report.py > /workspace/banma_official_pdf_audit_2023_onward/report_build.log 2> /workspace/banma_official_pdf_audit_2023_onward/report_errors.log && python3 /workspace/banma_official_pdf_audit_2023_onward/package_audit.py > /workspace/banma_official_pdf_audit_2023_onward/package.log"
+title: "Include the successfully acquired November 8 PDF and rebuild all verification, metadata, correction and deliverable outputs"
+status: succeeded
+started_at: 2026-11-09T00:37:26.509Z
+running_for_ms: 49503    
+---
+
+---
+exit_code: 0
+elapsed_ms: 49503
+ended_at: 2026-11-09T00:38:16.012Z
+---

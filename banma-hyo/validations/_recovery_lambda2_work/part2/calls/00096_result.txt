@@ -1,0 +1,66 @@
+2027-01-01T13:52:54+09:00
+<cursor_untrusted_data_redacted source="TS">
+53:    uni_by = {r["rid"]: r for r in uni}
+70:                key = h["key"]
+91:                    key=key,
+153:    pay = json.load(open(PAY))
+155:    # assemble rows from lambda (includes 2022 warmup)
+168:    y_races_2022 = 0
+172:        # layer for 2023+ from meta; for 2022 infer
+179:                layer = "O_2022"
+181:                layer = "other_2022"
+203:            hs=r["hs"] if r["hs"] is not None else 0,
+205:            y=r["y"],
+257:    Xex = np.array([[np.nan if row[k] is None else float(row[k]) for k in extra_names] for row in rows], dtype=float)
+258:    y = np.array([np.nan if row["y"] is None else float(row["y"]) for row in rows], dtype=float)
+264:        hs=np.array([row["hs"] for row in rows], dtype=float),
+273:        Xex=Xex,
+274:        y=y,
+277:        hs=meta["hs"],
+291:    for rid, info in sorted(race_meta.items(), key=lambda kv: (kv[1]["date"], kv[0])):
+293:        cur_hs = [(current_rank[(rid, u)]["pred_rank"], u) for u in set(k[1] for k in current_rank if k[0] == rid)]
+307:    for rid, info in sorted(race_meta.items(), key=lambda kv: (kv[1]["date"], kv[0])):
+321:            card_pairs.sort(key=lambda t: (-t[0], t[1]))
+361:    all_sub_2022 = Counter(race_sub[rid] for rid in race_sub if rid not in eval_rids)
+371:        warmup_2022_subtypes=dict(all_sub_2022),
+374:        form_last1_non_nan=int(np.isfinite(Xex[:, 0]).sum()),
+375:        class_up_non_nan=int(np.isfinite(Xex[:, 3]).sum()),
+  383 banma_age_models/scripts/01_build_dataset.py
+  239 banma_age_models/scripts/02_walkforward.py
+  363 banma_age_models/scripts/03_evaluate.py
+  985 total
+
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/raceResults-uV7ygMBJ.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/raceResults-YNGlsZKv.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/index-Ba6G2sbL.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/index-B14piD6V.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/skip_rules-BVLTHx_y.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/index-Dwy8EU9r.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/index-XIetHwGv.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/boxSelection-XW1NLBFS.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/raceResults-BeCLzlfB.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/raceResults-CLinwWUl.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/raceResults-B8meXceZ.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/index-BfABxbmS.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/index-WjdPVqiW.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/skip_rules-DdoD_fUB.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/raceResults-CsLcUsAZ.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/raceResults-Ba0P-qqr.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/raceResults-ClAcyypC.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/raceResults-CxQ5ahfw.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/raceResults-xPV4rsiZ.js
+/workspace/banma-ghp-moisture-stage2-20261204/wt/assets/index-CEhW3EEX.js
+
+/workspace/banma_seasonal_v3_20261214/scripts/02_o_walk.py
+/workspace/banma_seasonal_v3_20261214/scripts/03_eval.py
+/workspace/banma_seasonal_v3_20261214/scripts/05_chart.py
+/workspace/banma_seasonal_v3_20261214/scripts/04_leak.py
+/workspace/banma_roi_compare_all_20261214/build.py
+/workspace/banma_composite_score_20261214/report_build.py
+/workspace/banma_composite_score_20261214/more.py
+/workspace/banma_composite_score_20261214/tables.py
+/workspace/banma_seasonal_4season_20261214/analyze.py
+/workspace/banma_seasonal_why_20261214/scripts/01_recompute_params.py
+[kept] r
+[cells[12]]
+</cursor_untrusted_data_redacted>

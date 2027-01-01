@@ -1,0 +1,18 @@
+---
+pid: 513675
+cwd: "/workspace/banma_alt_methods_20261214/deep"
+command: "for i in $(seq 1 50); do grep -q done /workspace/banma_alt_methods_20261214/deep/outputs/10_select_grid.log && break; sleep 20; done; date; tail -3 /workspace/banma_alt_methods_20261214/deep/outputs/10_select_grid.log"
+status: succeeded
+started_at: 2026-12-14T14:22:40.371Z
+running_for_ms: 1001177  
+---
+Mon Dec 14 23:39:21 JST 2026
+23:16:15 60 240 330
+23:22:30 80 240 705
+23:35:49 100 240 1504
+
+---
+exit_code: 0
+elapsed_ms: 1001177
+ended_at: 2026-12-14T14:39:21.548Z
+---

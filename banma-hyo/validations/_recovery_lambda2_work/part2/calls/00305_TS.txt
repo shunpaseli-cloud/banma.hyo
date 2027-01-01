@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd ${O}; sed -n 20,128p stageD_evaluate_v4d.py`});
+console.log(r.stdout.slice(0,9000));

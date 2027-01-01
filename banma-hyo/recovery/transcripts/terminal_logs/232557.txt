@@ -1,0 +1,19 @@
+---
+pid: 236759
+cwd: "/workspace/banma_stamina_data_survey_20261214/samples/nar_csv_2026_12"
+command: "cd /workspace; python3 - <<'EOF'\nimport glob,os\nfiles=[f for f in glob.glob('/workspace/**/*',recursive=True)+glob.glob('/home/workdir/**/*',recursive=True) if os.path.isfile(f) and f.endswith(('.html','.htm','.json','.txt','.csv')) and 'node_modules' not in f]\nprint('files',len(files))\nhits=[]\nfor f in files:\n    try:\n        if os.path.getsize(f)>30_000_000: continue\n        s=open(f,encoding='utf-8',errors='replace').read()\n    except Exception as e: continue\n    if ('オッズ' in s) and any(t in s for t in ['12月19日','12月20日','12月21日','2026-12-19','2026-12-20','2026-12-21','20261219','20261220','20261221']) and ('競走成績' in s or '通過順' in s or '単勝オッズ' in s):\n        hits.append(f)\nprint('hits',len(hits))\nfor h in hits[:40]: print(h)\nn=0\nfor f in glob.glob('/workspace/banma_results_20261114/raw/*.html'):\n    s=open(f,encoding='utf-8',errors='replace').read()\n    i=s.find('通過順'); j=s.find('払戻金',i)\n    if i>=0 and j>i: n+=1\nprint('nov14 umanity result pages', n)\nEOF"
+title: "Retry search for late December odds"
+status: succeeded
+started_at: 2026-12-27T12:43:02.021Z
+running_for_ms: 58659    
+---
+files 22752
+hits 1
+/workspace/banma_stamina_data_survey_20261214/samples/netkeiba_shutuba_past.html
+nov14 umanity result pages 12
+
+---
+exit_code: 0
+elapsed_ms: 58659
+ended_at: 2026-12-27T12:44:00.680Z
+---

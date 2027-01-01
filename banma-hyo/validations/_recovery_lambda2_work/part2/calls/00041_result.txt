@@ -1,0 +1,101 @@
+2027-01-01T11:26:35+09:00
+<cursor_untrusted_data_redacted source="TS">
+racecard_2026-12-13.json
+racecard_2026-12-14.json
+racecard_2026-12-19.json
+racecard_2026-12-20.json
+racecard_2026-12-21.json
+racecards/racecard_2026-12-21.json
+{
+  "schema": "banma-racecard-v1",
+  "meta": {
+    "date": "2026-12-21",
+    "meeting": "令和8年度 帯広市 第19回 ばんえい競馬 3日目",
+    "kai": 19,
+    "nichime": 3,
+    "gate_open": null,
+    "fetched_at": "2026-12-20T04:20:59+09:00",
+    "primary_source": "official_pdf+nar_debatable",
+    "cross_checks": [
+      "banei-keiba.or.jp 出走表PDF 開催ID 0000001800",
+      "keiba.go.jp DebaTable / RaceList（変更欄・取消の有無は取得時点の表示）",
+      "sports.yahoo.co.jp 帯広 202612210303 01–12"
+    ],
+    "odds_note": "馬体重・オッズ・人気は未使用のため null。",
+    "races": 12,
+    "entries": 113,
+    "mismatch_after_correction": 0
+  },
+  "races": [
+    {
+      "race_id": "20261221-R01",
+      "race_date": "2026-12-21",
+      "race_no": 1,
+      "post_time": "13:55",
+      "close_time": "13:53",
+      "race_name": "堅二＆うた子結婚４０周年祭Ｃ２－３",
+      "subtitle": null,
+      "pdf_heading": "堅二&うた子結婚40周年祭",
+      "grade": null,
+      "class": "C2-3",
+      "prize_band": "220万円未満",
+      "condition": "C2-3 220万未満 規定",
+      "nar_condition": "ダート 200m(直)  混合 3歳以上 規定  *電話投票コード:03# 賞金 1着300,000円 2着111,000円 3着63,000円 4着33,000円 5着18,000円 ",
+      "distance_m": 200,
+      "surface": "直線",
+      "head_count": 9,
+      "layer": "≤3歳",
+      "verification": {
+        "pdf_head_count": 9,
+        "nar
+---
+{
+ "schema": "band_prevday/v1",
+ "model": {
+  "version": "band-prev-v2-20261206",
+  "coef": [
+   0.7770628077596384,
+   0.48529863341640816,
+   0.3223385080660951
+  ],
+  "names": [
+   "const",
+   "L_prev_meeting_last",
+   "log1p_P0_prevday"
+  ],
+  "threshold_wet": 1.8,
+  "threshold_heavy": 3,
+  "source": "/workspace/banma_band_winner_profiles/prevday_v2/kit/band_prev_model.json (OLS, selection 2024-01-20..2024-12-31 rows with point-in-time P0)"
+ },
+ "policy": "日付ごとに発走前に一度保存。上書きしない（差し替えは理由付きで history に旧値を残す）。S2・当日公式実測・発走後情報は不使用。",
+ "days": {
+  "2026-12-13": {
+   "race_date": "2026-12-13",
+   "band_source": "prevday",
+   "model_version": "band-prev-v2-20261206",
+   "L": 3,
+   "L_
+---
+{
+ "schema_version": 2,
+ "meta": {
+  "version": "pred-20261228T125738JST-4ea8b8324121",
+  "generated_at_asia_tokyo": "2026-12-28T12:57:38+09:00",
+  "snapshot_saved_at": "2026-12-28T12:57:38+09:00",
+  "config": "plus_hjz BOX123 pf≥0.65 k=0.05",
+  "timezone": "Asia/Tokyo",
+  "source_races_sha256": "d72b506235a76ff7523cffdfa5b5058dade085bb300f4a9162674775a8bdbe94",
+  "models": {
+   "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
+   "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b",
+   "learned_weights.json": "8a2a3030cf474bd9f48ec62fd4492a611547fca72e2b9a3ca60e5f1d94b59de7",
+   "card_history_age4.json": "76f8c4ffd10074e040edd1d079607879fef633d2cc159cd4d07d5a4e5f030ef9",
+   "learned_model_y_signals.json": "
+_dryrun
+prod_backfill_20261228_30
+races_1792.json
+races_1793.json
+races_1794.json
+[kept] r2
+[cells[1]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,16 @@
+---
+pid: 1064689
+cwd: "/home/workdir/banma-v2-rebuild/data_scraped/raw/pdf"
+command: "cd /home/workdir/banma-v2-rebuild/data_scraped/raw/pdf; for d in $(ls | grep -E '^(2019|2020|2021)'); do p=$(pdfinfo $d/res2.pdf 2>/dev/null | awk '/Pages/{print $2}'); t=$(pdftotext -layout $d/res2.pdf - 2>/dev/null | head -3 | tr -d ' \\n' | cut -c1-12); n=$(pdftotext -layout $d/res2.pdf - 2>/dev/null | grep -c '制裁\\|事故'); echo \"$d $p $n $t\"; done > /tmp/fmt.txt; awk '{print substr($1,1,7), $2>5, $3>0}' /tmp/fmt.txt | sort | uniq -c"
+title: "Classify cached PDF formats by month"
+status: succeeded
+started_at: 2027-01-01T04:11:16.381Z
+running_for_ms: 50283    
+---
+awk: line 1: syntax error at or near ,
+
+---
+exit_code: 0
+elapsed_ms: 50283
+ended_at: 2027-01-01T04:12:06.663Z
+---

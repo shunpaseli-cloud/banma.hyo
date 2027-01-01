@@ -1,0 +1,43 @@
+---
+pid: 485787
+cwd: "/workspace/banma_interactions/scripts"
+command: "cd /workspace/banma_interactions/scripts; cat > 04_leak_audit.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Leak audit: scramble results dated >= 2025-01-01 (Y: y/fin/top3 random; O: finish shuffled within race),\nrerun A0 and C1_all, check that every prediction before 2025 is bit-identical to the clean run.\nAlso static check: ix_engine source never references result columns.\"\"\"\nimport sys, json, re, copy\nimport numpy as np\nsys.path.insert(0, __import__(\"os\").path.dirname(__file__)); import ix_engine as X\nimport importlib; RO = importlib.import_module(\"02_run_O\")\nOUT = X.OUT; CUT = \"2025-01-01\"; rng = np.random.default_rng(7); res = {}\nD = X.Data(); fut = D.date >= CUT\nD.y = D.y.copy(); D.y[fut & np.isfinite(D.y)] = rng.random((fut & np.isfinite(D.y)).sum())\nD.fin = np.where(fut, rng.integers(1, 11, len(D.fin)).astype(float), D.fin); D.top3 = (D.fin <= 3).astype(float)\nCF = json.load(open(OUT / \"run_configs_Y.json\"))\nfor n in (\"A0\", \"C1_all\"):\n    with np.errstate(all=\"ignore\"): raw, _ = X.E.run_pool(D, CF[n], D.is_y, D.row_layer == \"Y\")\n    ref = np.load(OUT / \"raw_scores\" / f\"Y__{n}.npz\")[\"raw\"]; m = (~fut) & np.isfinite(ref)\n    res[f\"Y_{n}\"] = dict(rows_pre2025=int(m.sum()), identical=int((raw[m] == ref[m]).sum()), post2025_changed=int((np.abs(raw[fut & np.isfinite(ref)] - ref[fut & np.isfinite(ref)]) > 1e-12).sum()))\nfr0, _ = X.OE.load(); fr1 = copy.deepcopy(fr0)\nfor r in fr1:\n    if r[\"date\"] >= CUT:\n        fins = [x[\"finish\"] for x in r[\"rows\"]]; p = rng.permutation(len(fins))\n        for x, j in zip(r[\"rows\"], p): x[\"finish\"] = fins[j]\nfr, miss, ALL = RO.prepare(fr1)\nfor n in (\"A0\", \"C1_all\"):\n    p = X.OE.walk_O(fr, feats=X.OE.P.F1 + RO.feat_names(RO.CF[n], ALL)); ref = json.load(open(OUT / \"o_preds\" / f\"{n}.json\"))\n    pre = [k for k in ref if k < \"20250101\"]; post = [k for k in ref if k >= \"20250101\"]\n    res[f\"O_{n}\"] = dict(races_pre2025=len(pre), identical=sum(p[k] == ref[k] for k in pre), post2025_changed=sum(p[k] != ref[k] for k in post))\nsrc = open(__file__.replace(\"04_leak_audit.py\", \"ix_engine.py\")).read().split(\"def cand_cols\")[0] + open(__file__.replace(\"04_leak_audit.py\", \"ix_engine.py\")).read().split(\"def cand_cols\")[1]\ncode = \"\\n\".join(l for l in src.splitlines() if not l.strip().startswith(('\"\"\"', \"#\")) and \"No result columns\" not in l and \"or V1\" not in l and \"race (last5\" not in l)\nres[\"static_result_refs_in_ix_engine\"] = sorted(set(re.findall(r\"\\b(D\\.fin|D\\.y|D\\.top3|finish|popularity|odds|pop)\\b\", code)))\nres[\"popularity_or_odds_features\"] = [k for k in X.OE.P.F1 if \"pop\" in k or \"odds\" in k]\nres[\"all_pass\"] = all(v[\"identical\"] == v.get(\"rows_pre2025\", v.get(\"races_pre2025\")) for k, v in res.items() if isinstance(v, dict)) and not res[\"static_result_refs_in_ix_engine\"]\njson.dump(res, open(OUT / \"leakage_audit.json\", \"w\"), ensure_ascii=False, indent=1); print(json.dumps(res, ensure_ascii=False, indent=1))\nEOF\nsleep 60; cat ../outputs/run_log_Y.txt ../outputs/run_log_O.txt"
+status: succeeded
+started_at: 2026-12-02T03:26:00.967Z
+running_for_ms: 60085    
+---
+12:25:16 I2a_ratio done 57.1
+12:25:20 I2b_ratio_rel done 60.3
+12:25:20 A0 done 61.3
+12:25:21 I1_u_m done 61.9
+12:25:54 I2c_rel_x done 38.0
+12:25:56 I4a_m_sledchg done 35.4
+12:26:03 I3b_cls_f1 done 42.7
+12:26:03 I3a_cls_l5 done 43.7
+12:26:42 I4c_m_l5 done 45.6
+12:26:45 I4b_age_sled done 50.9
+12:26:49 I4d_field_u done 46.2
+12:26:49 I4e_m_bodyrel done 45.9
+unmapped card rows 117
+unmapped card rows 117
+unmapped card rows 117
+12:25:11 A0 done 28.1
+12:25:12 I2a_ratio done 28.1
+12:25:13 I1_u_m done 28.7
+12:25:35 I2b_ratio_rel done 23.4
+12:25:35 I2c_rel_x done 23.2
+12:25:37 I2d_raw done 24.7
+12:25:59 I3b_cls_f1 done 23.7
+12:25:59 I3a_cls_l5 done 24.7
+12:26:03 I4a_m_sledchg done 25.5
+12:26:32 I4b_age_sled done 33.2
+12:26:33 I4c_m_l5 done 33.6
+12:26:34 I4d_field_u done 31.3
+12:26:55 I4f_m_sledrel done 22.0
+12:26:56 I4e_m_bodyrel done 23.6
+
+---
+exit_code: 0
+elapsed_ms: 60085
+ended_at: 2026-12-02T03:27:01.052Z
+---

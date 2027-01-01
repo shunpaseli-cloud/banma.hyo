@@ -1,0 +1,62 @@
+---
+pid: 265747
+cwd: "/workspace/banma-confidence-dates/frontend"
+command: "npm run build -- --base=/banma.hyo/ --manifest --outDir /workspace/banma-short-comments-build && python3 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\nroot=Path('/workspace/banma-confidence-dates/frontend');base=json.loads(Path('/workspace/banma-comments-baseline/protected-hashes.json').read_text());checked=[]\nfor name,sha in base.items():\n if name=='src/data/learned_model.json':continue\n assert hashlib.sha256((root/name).read_bytes()).hexdigest()==sha,name;checked.append(name)\nprint('PASS',len(checked),'existing source/public JSON/CSV unchanged, including all prediction/history/weather/result/log data; only authorized learned_model comment field differs')\nPY\ngit diff --stat && git diff --check"
+title: "Build the comment-only release and verify every existing JSON/history/data file stays unchanged except the expressly authorized model metadata field"
+status: succeeded
+started_at: 2026-11-08T02:45:30.044Z
+running_for_ms: 2718     
+---
+
+> banma-hyo-frontend@0.1.0 prebuild
+> node scripts/sync_comment_style.mjs
+
+Comment metadata synced; predictive payload unchanged: 877b650d3f340d403ad61667c415c8ee2f1967e76a928466ee31d4436edb55a5
+
+> banma-hyo-frontend@0.1.0 build
+> vite build --base=/banma.hyo/ --manifest --outDir /workspace/banma-short-comments-build
+
+vite v5.4.21 building for production...
+
+(!) outDir /workspace/banma-short-comments-build is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+transforming...
+✓ 89 modules transformed.
+rendering chunks...
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) /workspace/banma-confidence-dates/frontend/src/data/races_from_pdf.json is dynamically imported by /workspace/banma-confidence-dates/frontend/src/predictionSnapshot.js but also statically imported by /workspace/banma-confidence-dates/frontend/src/dataSource.js, dynamic import will not move module into another chunk.
+
+computing gzip size...
+../../banma-short-comments-build/index.html                                 0.38 kB │ gzip:   0.29 kB
+../../banma-short-comments-build/.vite/manifest.json                        2.48 kB │ gzip:   0.49 kB
+../../banma-short-comments-build/assets/index-_KFAA8E1.css                  7.54 kB │ gzip:   2.22 kB
+../../banma-short-comments-build/assets/ConfidenceRank-BPHfVy8h.js          1.00 kB │ gzip:   0.70 kB
+../../banma-short-comments-build/assets/RaceLearning-BSzoBTXn.js            1.32 kB │ gzip:   0.91 kB
+../../banma-short-comments-build/assets/ConfidenceResults-F_KNCwSw.js       2.08 kB │ gzip:   1.30 kB
+../../banma-short-comments-build/assets/RaceList-vlsqNAZq.js                3.56 kB │ gzip:   1.88 kB
+../../banma-short-comments-build/assets/RaceListTools-CoJMXfVQ.js           6.32 kB │ gzip:   3.63 kB
+../../banma-short-comments-build/assets/calculateSnapshot-Barp83o-.js      12.80 kB │ gzip:   5.15 kB
+../../banma-short-comments-build/assets/RecommendationCard-CuYhy2WY.js     53.96 kB │ gzip:  13.96 kB
+../../banma-short-comments-build/assets/index-DMRqwBp_.js                 811.75 kB │ gzip: 136.94 kB
+../../banma-short-comments-build/assets/feedback-DAbS4P8u.js            1,433.09 kB │ gzip: 273.29 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.33s
+PASS 61 existing source/public JSON/CSV unchanged, including all prediction/history/weather/result/log data; only authorized learned_model comment field differs
+ frontend/node_modules                        |  1 -
+ frontend/package.json                        | 19 ++++++++++--
+ frontend/src/components/SelectionComment.jsx | 43 ++++++++++++++++++----------
+ frontend/src/data/learned_model.json         |  2 +-
+ frontend/src/styles/theme.css                |  5 ++++
+ frontend/tests/readable-ui.mjs               | 10 +++----
+ 6 files changed, 55 insertions(+), 25 deletions(-)
+
+---
+exit_code: 0
+elapsed_ms: 2718
+ended_at: 2026-11-08T02:45:32.762Z
+---

@@ -1,0 +1,7 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${N}; cat log_O_*.txt; cd ${OLD}; python3 -c "
+import pandas as pd
+RR=pd.read_pickle('B_race_v3mb.pkl'); print(RR.columns.tolist()); print(RR['sub'].value_counts().to_dict())
+F=pd.read_pickle('B_feat_v5mb.pkl'); print(F.columns.tolist()[:80])
+"`});
+console.log(r.stdout.slice(0,4000), r.stderr.slice(-500));

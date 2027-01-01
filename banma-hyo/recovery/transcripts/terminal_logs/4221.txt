@@ -1,0 +1,27 @@
+---
+pid: 536508
+cwd: "/workspace/banma_fieldlevel/scripts"
+command: "cd /workspace/banma_exp_age4_retrain/scripts; cat > 06_leak_check.py <<'E'\nfrom common import *\nimport importlib, time, pickle\nM = importlib.import_module(\"02_retrain_eval\")\nreal = M.fr; t0 = time.time()\nraces0 = F.load_races()\ndef build_fr(races):\n    fr = P.build_features(races)\n    b, rel = F.build(races)\n    for r in fr:\n        for x in r[\"rows\"]:\n            d = rel[(r[\"rid\"], int(x[\"no\"]))]\n            for cand in F.CANDS:\n                for k, v in zip(F.colnames(cand), d[cand]): x[\"f\"][k] = v\n    return fr\n# 0) rebuilding from raw reproduces the stored features exactly\nfr0 = build_fr(races0)\nmx = 0\nfor a, b in zip(real, fr0):\n    assert a[\"rid\"] == b[\"rid\"]\n    for x, y in zip(a[\"rows\"], b[\"rows\"]):\n        for k in M.FEATS_ELO: mx = max(mx, abs(x[\"f\"][k] - y[\"f\"][k]))\nprint(\"rebuild max|diff| vs stored features\", mx, time.time() - t0, flush=True)\nout = dict(rebuild_max_abs_diff=mx)\ndef run_all(fr):\n    M.fr = fr; res = {}\n    for name in (\"S23_24_elo\", \"WF23_elo\", \"WF23_allraces\", \"S22_24_elo\"):\n        p, m = M.VARS[name](); res[name] = (p, m)\n    return res\nbase = run_all(fr0)\nfor tag, kw in ((\"perturb_from_2025-01-01\", dict(from_date=\"2025-01-01\")), (\"perturb_from_2025-06-01\", dict(from_date=\"2025-06-01\")), (\"perturb_single_day_2025-03-02\", dict(only_date=\"2025-03-02\"))):\n    rp = F.perturb(races0, **kw); frp = build_fr(rp); pert = run_all(frp)\n    cut = kw.get(\"from_date\") or kw.get(\"only_date\")\n    for name in base:\n        pb, mb = base[name]; pp, mp = pert[name]\n        before = [rid for rid in pb if rid[:8] < cut.replace(\"-\", \"\")]\n        diff_before = max((np.max(np.abs(np.array(pb[r]) - np.array(pp[r]))) for r in before), default=0.0)\n        after = [rid for rid in pb if rid[:8] >= cut.replace(\"-\", \"\")]\n        n_after_changed = sum(1 for r in after if np.max(np.abs(np.array(pb[r]) - np.array(pp[r]))) > 1e-9)\n        beta_same = None\n        if \"beta\" in mb: beta_same = max(abs(mb[\"beta\"][k] - mp[\"beta\"][k]) for k in mb[\"beta\"])\n        out[f\"{tag}|{name}\"] = dict(races_before_cut=len(before), max_abs_score_diff_before_cut=float(diff_before), races_on_or_after_cut=len(after), changed_on_or_after=n_after_changed, max_abs_beta_diff=beta_same)\n        print(tag, name, out[f\"{tag}|{name}\"], flush=True)\n# training-window assertions\nM.fr = real\ntr = M.sel_train(\"pure\", \"2023-01-01\", \"2024-12-31\"); out[\"S23_24_train_window\"] = dict(n=len(tr), min=min(r[\"date\"] for r in tr), max=max(r[\"date\"] for r in tr), contains_con_race=any(r[\"date\"] >= \"2025-01-01\" for r in tr))\njson.dump(out, open(f\"{OUT}/leak_check.json\", \"w\"), indent=1, default=float)\nE\npython3 06_leak_check.py 2>&1 | tail -30"
+status: succeeded
+started_at: 2026-12-06T14:06:16.145Z
+running_for_ms: 280915   
+---
+rebuild max|diff| vs stored features 0 36.94631028175354
+perturb_from_2025-01-01 S23_24_elo {'races_before_cut': 2217, 'max_abs_score_diff_before_cut': 0.0, 'races_on_or_after_cut': 1413, 'changed_on_or_after': 1365, 'max_abs_beta_diff': 0.0}
+perturb_from_2025-01-01 WF23_elo {'races_before_cut': 1174, 'max_abs_score_diff_before_cut': 0.0, 'races_on_or_after_cut': 1413, 'changed_on_or_after': 1365, 'max_abs_beta_diff': None}
+perturb_from_2025-01-01 WF23_allraces {'races_before_cut': 1174, 'max_abs_score_diff_before_cut': 0.0, 'races_on_or_after_cut': 1413, 'changed_on_or_after': 1365, 'max_abs_beta_diff': None}
+perturb_from_2025-01-01 S22_24_elo {'races_before_cut': 2217, 'max_abs_score_diff_before_cut': 0.0, 'races_on_or_after_cut': 1413, 'changed_on_or_after': 1365, 'max_abs_beta_diff': 0.0}
+perturb_from_2025-06-01 S23_24_elo {'races_before_cut': 2589, 'max_abs_score_diff_before_cut': 0.0, 'races_on_or_after_cut': 1041, 'changed_on_or_after': 1033, 'max_abs_beta_diff': 0.0}
+perturb_from_2025-06-01 WF23_elo {'races_before_cut': 1546, 'max_abs_score_diff_before_cut': 0.0, 'races_on_or_after_cut': 1041, 'changed_on_or_after': 1033, 'max_abs_beta_diff': None}
+perturb_from_2025-06-01 WF23_allraces {'races_before_cut': 1546, 'max_abs_score_diff_before_cut': 0.0, 'races_on_or_after_cut': 1041, 'changed_on_or_after': 1033, 'max_abs_beta_diff': None}
+perturb_from_2025-06-01 S22_24_elo {'races_before_cut': 2589, 'max_abs_score_diff_before_cut': 0.0, 'races_on_or_after_cut': 1041, 'changed_on_or_after': 1033, 'max_abs_beta_diff': 0.0}
+perturb_single_day_2025-03-02 S23_24_elo {'races_before_cut': 2445, 'max_abs_score_diff_before_cut': 0.0, 'races_on_or_after_cut': 1185, 'changed_on_or_after': 1144, 'max_abs_beta_diff': 0.0}
+perturb_single_day_2025-03-02 WF23_elo {'races_before_cut': 1402, 'max_abs_score_diff_before_cut': 0.0, 'races_on_or_after_cut': 1185, 'changed_on_or_after': 1144, 'max_abs_beta_diff': None}
+perturb_single_day_2025-03-02 WF23_allraces {'races_before_cut': 1402, 'max_abs_score_diff_before_cut': 0.0, 'races_on_or_after_cut': 1185, 'changed_on_or_after': 1144, 'max_abs_beta_diff': None}
+perturb_single_day_2025-03-02 S22_24_elo {'races_before_cut': 2445, 'max_abs_score_diff_before_cut': 0.0, 'races_on_or_after_cut': 1185, 'changed_on_or_after': 1144, 'max_abs_beta_diff': 0.0}
+
+---
+exit_code: 0
+elapsed_ms: 280915
+ended_at: 2026-12-06T14:10:57.060Z
+---

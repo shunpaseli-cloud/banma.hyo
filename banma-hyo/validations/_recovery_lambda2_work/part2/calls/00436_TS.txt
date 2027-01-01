@@ -1,0 +1,14 @@
+import { shell, writeFile } from "bot/box";
+await writeFile({path:N+"/ydecay2_diff.py",contents:`import pandas as pd
+N='${N}'
+R=pd.read_csv(f'{N}/ydecay2_race_level.csv'); v=R[R.version=='v4e相当'].set_index('rid')
+for nm in ['A（0.93 全部分）','B（重のみ0.90）']:
+    x=R[R.version==nm].set_index('rid'); x=x.loc[v.index]
+    dif=x.box!=v.box; g=(x.hit-v.hit)
+    print(nm,'BOX変化',int(dif.sum()),'的中増',int((g>0).sum()),'的中減',int((g<0).sum()))
+    for yy in ['2021','2022','2023','2024','2025','2026']:
+        s=v.year.astype(str)==yy; print(' ',yy,'変化',int((dif&s).sum()),'増',int(((g>0)&s).sum()),'減',int(((g<0)&s).sum()),'払戻差',round(float((x.pay-v.pay)[s].sum())))
+    top=(x.pay-v.pay).sort_values().head(3); print('  払戻減 上位', [(r,int(p)) for r,p in top.items()])
+`});
+const r=await shell({command:`cd ${N}; PYTHONDONTWRITEBYTECODE=1 python3 ydecay2_diff.py`});
+console.log(r.stdout,r.stderr.slice(-400));

@@ -1,0 +1,16 @@
+---
+pid: 510388
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('/workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py');s=p.read_text();s=s.replace(\"row_re=re.compile(r'^\\\\s*(?:(\\\\d{1,2})\\\\s+)?(\\\\d)\\\\s+(\\\\d{1,2})\\\\s+(.+?)\\\\s+(\\\\d{3}\\\\.\\\\d)\\\\s+(.*)$')\", \"row_re=re.compile(r'^\\\\s*(?:(\\\\d{1,2})\\\\s+)?(\\\\d)\\\\s+(\\\\d{1,2})\\\\s+(\\\\S+)\\\\s+(.*)$')\")\ns=s.replace(\"rank,gate,no,name,weight,rest=m.groups();status=\", \"rank,gate,no,name,rest=m.groups();wm=re.match(r'(\\\\d{3,4}\\\\.\\\\d)\\\\s+',rest);weight=float(wm.group(1)) if wm else None;status=\")\ns=s.replace('sled_weight_kg=float(weight)','sled_weight_kg=weight')\ns=s.replace(\"weight_rule='別定' if '別定' in cc else '規定' if '規定' in cc else None\", \"weight_rule='別定' if '別定' in cc else '規定' if '規定' in cc else '定量' if '定量' in cc else None\")\np.write_text(s)\nPY\npython3 /workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py"
+title: "Parse finish rows even when the PDF omits four-digit sled weights, and recognize fixed-weight conditions"
+status: succeeded
+started_at: 2026-11-09T00:03:48.423Z
+running_for_ms: 3031     
+---
+{'days': 247, 'races': 2964, 'horse_rows': 27819, 'races_with_issues': 0}
+
+---
+exit_code: 0
+elapsed_ms: 3031
+ended_at: 2026-11-09T00:03:51.454Z
+---

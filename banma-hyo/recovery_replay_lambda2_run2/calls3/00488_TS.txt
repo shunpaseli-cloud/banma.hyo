@@ -1,0 +1,3 @@
+import { shell, read } from "bot/box";
+const [a,b,c]=await Promise.all([read({path:"/workspace/banma_seasonal_why_20261214/scripts/02_boxes.py"}), shell({command:`grep -n "o_boxes\\|age4_pl\\|class_up\\|O_H50" /home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/build_replay.py | head -30`}), shell({command:`grep -n "o_boxes\\|class_up\\|O_H50" /home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/s7_o_stage.py | head -20`})]);
+console.log(a.content.slice(0,6000)); console.log("====BR",b.stdout); console.log("====S7",c.stdout);

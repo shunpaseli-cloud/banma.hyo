@@ -1,0 +1,11 @@
+2027-01-01T20:56:47+09:00
+<cursor_untrusted_data_redacted source="TS">
+2:import sys, json, csv
+15:hf = pd.read_csv(ROOT / "outputs/horse_features.csv.gz")
+16:keep = ["rid", "umaban", "gate_card", "sex_male", "sex_gelding", "class_val", "class_raw", "horse_starts", "prev_body_weight", "prev_body_weight_src", "bw_last_change", "bw_trend3",
+25:D = json.load(open("/workspace/banma_official_pdf_audit_2023_onward/clean_results_2023_onward.json"))
+26:def tsec(s):
+53:_pr = pd.read_csv("/workspace/banma_band_types_2023_26/outputs/per_race.csv")[["rid", "official_moisture_pct", "official_moisture_source", "lag_moisture_pct"]]
+[kept] r
+[cells[30]]
+</cursor_untrusted_data_redacted>

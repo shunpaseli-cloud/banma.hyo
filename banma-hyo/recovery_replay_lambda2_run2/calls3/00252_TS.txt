@@ -1,0 +1,6 @@
+import { shell, read, writeFile } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+let t=(await shell({command:`cat ${O}/report_v4c.md`})).stdout;
+t=t.replace("- 年別の全体: 2019年 110的中/1,499R、2020年 93/45.69%、2021年 132/84.47%、2022年 105/97.64%。2019年の全体回収率は d4c/D3_summary.csv にある。年別×層別×水分帯の数値もすべて同じ CSV にある。","- 年別の全体（的中/回収率/0頭絡み）: 2019年 110/82.65%/133、2020年 93/45.69%/145、2021年 132/84.47%/153、2022年 105/97.64%/163。年別×層別×水分帯の数値はすべて d4c/D3_summary.csv にある。");
+await writeFile({path:O+"/report_v4c.md",contents:t});
+console.log(t.includes("82.65"), JSON.stringify(await checkSubscriptionUsage({} as any)).slice(0,120));

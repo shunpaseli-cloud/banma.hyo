@@ -1,0 +1,7 @@
+import { shell } from "bot/box";
+const r=await shell({command:`ls -laR /workspace/banma-hyo/validations/h_pipeline_extend_20270101 | head -30; echo ===; grep -n "def month\\|url\\|http\\|OUT\\|cache" /workspace/banma_confidence_backtest_2023_2026/fetch_official_monthly.py | head -30; echo; python3 -c "
+import json
+for p in ['/workspace/banma_confidence_backtest_2023_2026/obihiro_2026_11.json','/workspace/banma_official_pdf_audit_2023_onward/obihiro_2026_11.json']:
+  d=json.load(open(p)); rl=d['tables']['racelist']; print(p, len(rl), min(r['競走年月日'] for r in rl), max(r['競走年月日'] for r in rl), list(d)[:6])
+"`});
+console.log(r.stdout.slice(0,6000));

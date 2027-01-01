@@ -1,0 +1,8 @@
+import { read } from "bot/box";
+const f=await read({path:"/workspace/banma-hyo/recovery/transcripts/lambda2.jsonl", limit:100000});
+const M=f.content.split("\n").filter(Boolean).map(l=>JSON.parse(l));
+(globalThis as any).M=M;
+console.log(M.length);
+for (const m of M){ for (const c of m.content||[]){ 
+ if(m.role==="user" && c.type==="text"){ console.log("U",m.position, c.text.replace(/\s+/g," ").slice(0,160)); }
+}}

@@ -1,0 +1,35 @@
+---
+pid: 868688
+cwd: "/home/workdir/banma-hyo/validations/miss_deep_dive_20261228"
+command: "cd /home/workdir/banma-v2-rebuild/experiments && (nohup ../.venv/bin/python rebuild_features.py > outputs/rebuild_features.log 2>&1 &) ; sleep 280; tail -c 5000 outputs/rebuild_features.log"
+status: succeeded
+started_at: 2026-12-31T23:56:55.306Z
+running_for_ms: 280044   
+---
+12月21日 馬体重補完 113 名前不一致 0
+rows 65525 fwd 462 unmapped jockeys [] excluded [{'rid': '20261229-R11', 'umaban': 7, 'horse': 'ハゴロモゴールド'}]
+part1 done [-7.7777777777777715, 2.0, 7.777777777777828]
+comeback done
+zero_base done
+finalize done
+{"fwd_rows": 462, "fwd_races": 48, "fwd_by_date": {"2026-12-28": 117, "2026-12-29": 114, "2026-12-30": 116, "2027-01-02": 115}, "prev_bw_missing_with_prev": 7, "no_prev": 0, "moisture_missing": {"prev_moisture": 40, "moist_prev_race_same_day": 462, "moist_prevday_mean": 345, "prev_moist_vs_prevrace": 345, "band_n_prev": 40}, "excluded": [{"rid": "20261229-R11", "umaban": 7, "horse": "ハゴロモゴールド"}], "unmapped_jockeys": [], "match_summary": {"n_cols": 216, "exact_ge_0999": 203, "corr_ge_099": 216}}
+                         column      n  exact_match      corr           mae  na_ref  na_new    model
+202      prev_moist_vs_prevrace  16438     0.980046  0.999670  3.012725e-03     406     280  着順モデルのみ
+77     moist_prev_race_same_day  16438     0.981202  1.000000  0.000000e+00    1658    1349       両方
+203       prev_moist_vs_prevday  16438     0.985826  1.000000  3.151151e-18     513     280  着順モデルのみ
+78           moist_prevday_mean  16438     0.985826  1.000000  3.096704e-18     233       0       両方
+213  prev_moist_vs_prevrace__rp  16438     0.992335  1.000000  0.000000e+00     406     280  着順モデルのみ
+212   prev_moist_vs_prevrace__z  16438     0.992335  1.000000  2.429542e-18     536     410  着順モデルのみ
+64                  prev_bw_rel  16438     0.998844  0.999970  1.124333e-02     387     384       両方
+150                  prev_bw__z  16438     0.998844  0.999981  1.679779e-04     387     384       両方
+156             prev_bw_rel__dm  16438     0.998844  0.999970  1.124333e-02     387     384       両方
+152                 prev_bw__dm  16438     0.998844  0.999970  1.124333e-02     387     384       両方
+154              prev_bw_rel__z  16438     0.998844  0.999981  1.679779e-04     387     384       両方
+151                 prev_bw__rp  16438     0.998966  0.999980  4.751719e-05     387     384       両方
+155             prev_bw_rel__rp  16438     0.998966  0.999980  4.751719e-05     387     384       両方
+
+---
+exit_code: 0
+elapsed_ms: 280044
+ended_at: 2027-01-01T00:01:35.350Z
+---

@@ -1,0 +1,16 @@
+---
+pid: 514375
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\nO=Path('/workspace/banma_official_pdf_audit_2023_onward');s=Path('/workspace/banma_relative_weight_2024_2025/fetch_official_monthly.py').read_text().replace(\"O=pathlib.Path('/workspace/banma_relative_weight_2024_2025')\",\"O=pathlib.Path(__file__).resolve().parent\")\n# Keep the documented export implementation but prevent the old24-month driver from executing.\ns=s.split(\"if __name__=='__main__':\")[0]+\"\\nif __name__=='__main__':\\n month(2026,11)\\n\"\n(O/'fetch_official_monthly_snapshot.py').write_text(s)\nPY\npython3 /workspace/banma_official_pdf_audit_2023_onward/fetch_official_monthly_snapshot.py"
+title: "Refresh only the documented November official monthly export into the new audit cache to complete November 8 results"
+status: succeeded
+started_at: 2026-11-09T00:10:12.982Z
+running_for_ms: 2161     
+---
+2026_11 {'racelist': 60, 'payback': 60, 'horselist': 579} dates 5
+
+---
+exit_code: 0
+elapsed_ms: 2161
+ended_at: 2026-11-09T00:10:15.143Z
+---

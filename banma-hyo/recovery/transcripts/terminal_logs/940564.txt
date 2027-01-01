@@ -1,0 +1,54 @@
+---
+pid: 177976
+cwd: "/workspace/banma-confidence-dates"
+command: "cat > /workspace/banma-audit-weights.mjs <<'JS'\nimport {createServer} from '/workspace/banma-confidence-dates/frontend/node_modules/vite/dist/node/index.js'\nimport fs from 'node:fs/promises'\nconst root='/workspace/banma-confidence-dates/frontend',memory=new Map();globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}\nconst server=await createServer({root,optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true},plugins:[{name:'analysis-only-card-count',enforce:'pre',transform(code,id){if(id.endsWith('/src/learnScore.js'))return code+'\\nexport const analysisCardCount=cards.length\\n'}}]})\ntry{\n const learn=await server.ssrLoadModule('/src/learnScore.js'),feedback=await server.ssrLoadModule('/src/feedback.js'),mo=await server.ssrLoadModule('/src/moisture.js'),{dayInfo}=await server.ssrLoadModule('/src/lib/paginate.js'),{buildRaceRecommendation}=await server.ssrLoadModule('/src/selectionReason.js')\n const weather=JSON.parse(await fs.readFile('/workspace/banma-forecast-investigation.json','utf8'));globalThis.fetch=async()=>({json:async()=>weather});await mo.loadForecast()\n const races=['2026-11-06','2026-11-07','2026-11-08'].flatMap(d=>dayInfo(d).races)\n const calculate=()=>races.map(r=>{const race=structuredClone(r),preds=feedback.predict(race),rec=buildRaceRecommendation(race,preds);return {id:r.race_id,top3:rec.selection_meta.top3,confidence:rec.confidence,recommended:rec.recommended,model:preds[0].model}})\n const before=calculate();memory.set('banma.weights',JSON.stringify(Object.fromEntries(feedback.FEATURES.map((name,i)=>[name,(i+1)*1000000]))));memory.set('banma.results',JSON.stringify(Object.fromEntries(races.flatMap(r=>r.entries.map(e=>[`${r.race_id}|${e.horse_id}|${e.jockey}`,1])))))\n const after=calculate(),differences=before.filter((r,i)=>JSON.stringify(r)!==JSON.stringify(after[i])).length\n const report={viteLearnScoreHistoricalCards:learn.analysisCardCount,localStorageWeightAndResultPerturbation:{races:before.length,rankingConfidenceDifferences:differences},allUseLearnedFinalModel:before.every(r=>r.model?.kind==='final')}\n await fs.writeFile('/workspace/banma-storage-glob-audit.json',JSON.stringify(report,null,2));console.log(report)\n}finally{await server.close()}\nJS\nnode /workspace/banma-audit-weights.mjs && git diff e652aae 5596ad4 -- frontend/src/main.jsx frontend/src/forecastReady.js && git show ca4405b:frontend/src/data/recommendations.json | sha256sum && git show ca4405b:frontend/src/data/learned_model.json | sha256sum && git show ca4405b:frontend/src/data/learned_model_rain.json | sha256sum"
+title: "Test only in-memory storage changes and historical-card guard behavior; audit UI forecast timing and original snapshot model hashes"
+status: succeeded
+started_at: 2026-11-07T21:21:40.396Z
+running_for_ms: 1383     
+---
+Re-optimizing dependencies because vite config has changed
+{
+  viteLearnScoreHistoricalCards: 0,
+  localStorageWeightAndResultPerturbation: { races: 36, rankingConfidenceDifferences: 0 },
+  allUseLearnedFinalModel: true
+}
+diff --git a/frontend/src/forecastReady.js b/frontend/src/forecastReady.js
+new file mode 100644
+index 0000000..3fc0a11
+--- /dev/null
++++ b/frontend/src/forecastReady.js
+@@ -0,0 +1,9 @@
++let ready
++export function forecastReady() {
++  if (import.meta.env.SSR) return Promise.resolve()
++  // Preserve the prediction views' existing forecast-before-predict timing.
++  ready ||= import('./moisture.js').then(({loadForecast})=>Promise.race([
++    loadForecast(),new Promise(resolve=>setTimeout(resolve,4000)),
++  ])).catch(()=>undefined)
++  return ready
++}
+diff --git a/frontend/src/main.jsx b/frontend/src/main.jsx
+index d17f988..baded0d 100644
+--- a/frontend/src/main.jsx
++++ b/frontend/src/main.jsx
+@@ -1,8 +1,6 @@
+ import React from 'react'
+ import { createRoot } from 'react-dom/client'
+ import App from './App.jsx'
+-import { loadForecast } from './moisture.js'
+ import './styles/theme.css'
+-// 帯広の天気予報(Open-Meteo)を最大4秒待ってから描画。失敗/オフラインでも同梱気象データで動作
+-Promise.race([loadForecast(), new Promise(r => setTimeout(r, 4000))]).finally(() =>
+-  createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>))
++// The shell and saved-result view do not wait on weather or load prediction models.
++createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>)
+49a6ee850e6e7624938c0df4e2df36b5a740abd8393aabf84b531cf690043f52  -
+877b650d3f340d403ad61667c415c8ee2f1967e76a928466ee31d4436edb55a5  -
+470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b  -
+
+---
+exit_code: 0
+elapsed_ms: 1382
+ended_at: 2026-11-07T21:21:41.778Z
+---

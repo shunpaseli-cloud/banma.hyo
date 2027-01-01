@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma_rain_review_20261206/scripts; sed -n 9,40p engine_base.py; sed -n 57,125p engine_base.py; echo ====MINE; sed -n 20,35p /home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/stageC_scores_v5mb.py | cut -c1-400; python3 -c "
+import numpy as np;s=np.load('../inputs/moisture_sources.npz');print({k:(s[k].shape, float(np.isfinite(s[k]).mean())) for k in s.files})"`});
+console.log(r.stdout.slice(-12000));

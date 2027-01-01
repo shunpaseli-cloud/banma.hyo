@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`sleep 740; ls /workspace/banma-hyo/data_dig_lambda2/raw_jma10min | wc -l`, block_until_ms:770000});
+console.log(r.stdout);

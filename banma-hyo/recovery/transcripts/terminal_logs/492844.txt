@@ -1,0 +1,21 @@
+---
+pid: 945043
+cwd: "/home/workdir/banma-hyo/validations"
+command: "cd /home/workdir/banma-hyo/validations/o_normal_ev_box_20261220 && sed -n 1,39p ../v3_replay_20261108_1214/scripts/03_walk_O.py | grep -n import; cat > scripts/01b_dump_card.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Dump card 17 features + R5_elo (read-only reuse of 03_walk_O.py upstream).\"\"\"\nimport sys, os, json\nos.environ.setdefault(\"OMP_NUM_THREADS\",\"1\")\nfor p in [\"/workspace/banma_band_winner_profiles/shared\",\"/workspace/banma_heavy_track/explore_loop_20261201/scripts\",\"/workspace/banma_fieldlevel/scripts\",\"/workspace/banma_card_horse_score_experiment\"]:\n    sys.path.insert(0,p)\nimport numpy as np, pipeline as P, fl_features as F\nSRC=\"/home/workdir/banma-hyo/validations/v3_replay_20261108_1214/outputs\"\nuni=json.load(open(f\"{SRC}/races_unified_20261214.json\"))\nfr=P.build_features(uni)\n_,rel=F.build(uni)\nelo_cols=F.colnames(\"R5_elo\")\nout={}\nfor r in fr:\n    rows={}\n    for x in r[\"rows\"]:\n        f={k:(None if x[\"f\"].get(k) is None or not np.isfinite(float(x[\"f\"][k])) else float(x[\"f\"][k])) for k in P.F1 if k in x[\"f\"]}\n        v=rel[(r[\"rid\"],int(x[\"no\"]))][\"R5_elo\"]\n        for k,val in zip(elo_cols,v): f[k]=float(val)\n        rows[int(x[\"no\"])]=f\n    out[r[\"rid\"]]=dict(date=r[\"date\"],rtype=r.get(\"rtype\"),rows=rows)\njson.dump(out,open(\"outputs/card_features_20261214.json\",\"w\"))\nk=next(iter(out)); print(len(out), k, out[k][\"rtype\"], list(out[k][\"rows\"].items())[0])\nEOF\npython3 scripts/01b_dump_card.py"
+status: succeeded
+started_at: 2026-12-20T00:43:21.146Z
+running_for_ms: 50178    
+---
+3:import sys, os, json, time
+10:import numpy as np
+11:from scipy.optimize import minimize
+12:import pipeline as P
+13:import fl_features as F
+14:import o_engine as OE
+8678 20220102-R01 pure_O (1, {'w_rel': -8.571428571428555, 'w_delta_prev': 0.0, 'w_minus_best_top3': 0.0, 'best_top3_missing': 1.0, 'female': 1.0, 'age_months': 45.170827858081466, 'form_last1': 0.5, 'form_avg3': 0.5, 'win_rate5': 0.12, 'top3_rate5': 0.35, 'log_starts': 0.0, 'log_days_since': 5.902633333401366, 'no_history': 1.0, 'last_dnf': 0.0, 'class_change': 0.0, 'class_unknown_or_switch': 1.0, 'scratch_hist': 0.0, 'R5_elo_0': 0.0, 'R5_elo_1': 0.0})
+
+---
+exit_code: 0
+elapsed_ms: 50178
+ended_at: 2026-12-20T00:44:11.324Z
+---

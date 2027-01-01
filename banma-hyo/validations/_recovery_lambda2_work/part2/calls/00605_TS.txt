@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma-hyo/recovery/transcripts; ls -la; for f in *.jsonl; do echo "== $f"; grep -o "_wf_prev_jkhist[^\\"]\\{0,80\\}" $f | sort | uniq -c | head -5; grep -o "after_y_only[^\\"]\\{0,120\\}" $f | sort | uniq -c | sort -rn | head -5; grep -o "_horse_level_h_prev_all3[^\\"]\\{0,60\\}" $f | sort | uniq -c | head -3; done`});
+console.log(r.stdout.slice(0,5000));

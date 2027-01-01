@@ -1,0 +1,15 @@
+---
+pid: 88914
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\np='/workspace/banma_wet_weight_analysis/analyze.py';s=open(p).read().replace(\"else e.get('着順表記')) for e in r['着順']]\", \"else (e.get('着順表記') or e.get('着差'))) for e in r['着順']]\")\nopen(p,'w').write(s)\nPY\npython3 /workspace/banma_wet_weight_analysis/analyze.py > /workspace/banma_wet_weight_analysis/run_output.json"
+title: "Preserve actual nonfinishers in the race denominator"
+status: succeeded
+started_at: 2026-11-07T09:15:01.931Z
+running_for_ms: 5214     
+---
+
+---
+exit_code: 0
+elapsed_ms: 5214
+ended_at: 2026-11-07T09:15:07.145Z
+---

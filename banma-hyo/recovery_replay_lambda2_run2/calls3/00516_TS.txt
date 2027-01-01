@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`ls /workspace/banma_exp_high_moisture/scripts/; rg -n "dataset.npz" /workspace/banma_exp_high_moisture/scripts | head -5; rg -ln "class_up" /workspace --type py 2>/dev/null | grep -v "banma_band\\|high_moisture" | head -30`, block_until_ms:120000});
+console.log(r.stdout.slice(0,4000));

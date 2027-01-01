@@ -1,0 +1,81 @@
+2027-01-01T17:00:23+09:00
+<cursor_untrusted_data_redacted source="TS">
+n_prior_starts
+    n_prior_starts_exist  n_prior_starts_v4e  n_prior_starts_a22
+45                  11.0                40.0                28.0
+46                  12.0                40.0                35.0
+47                  14.0                40.0                38.0
+48                  12.0                40.0                37.0
+49                  14.0                40.0                28.0
+50                  13.0                40.0                36.0
+diff v4e-exist {'mean': -1.921, 'min': -47.0, '50%': -1.0, 'max': 31.0} ratio 0.975609756097561
+prior_graded_count
+    prior_graded_count_exist  prior_graded_count_v4e  prior_graded_count_a22
+45                       3.0                    19.0                    15.0
+46                       3.0                     7.0                     7.0
+47                       3.0                     9.0                     9.0
+48                       3.0                    17.0                    16.0
+49                       3.0                    15.0                    10.0
+50                       1.0                    11.0                    10.0
+diff v4e-exist {'mean': 1.882, 'min': -8.0, '50%': 1.0, 'max': 18.0} ratio 1.125
+career_win_rate_before
+    career_win_rate_before_exist  career_win_rate_before_v4e  career_win_rate_before_a22
+45                      0.545455                       0.425                    0.535714
+46                      0.250000                       0.175                    0.200000
+47                      0.214286                       0.125                    0.131579
+48                      0.083333                       0.100                    0.108108
+49                      0.071429                       0.125                    0.107143
+50                      0.000000                       0.075                    0.027778
+diff v4e-exist {'mean': 0.003, 'min': -0.15, '50%': 0.0, 'max': 0.244} ratio 1.0
+last5_mean_norm_finish
+    last5_mean_norm_finish_exist  last5_mean_norm_finish_v4e  last5_mean_norm_finish_a22
+45                      0.155556                    0.155556                    0.155556
+46                      0.321429                    0.321429                    0.321429
+47                      0.514286                    0.514286                    0.514286
+48                      0.404365                    0.404365                    0.404365
+49                      0.382143                    0.382143                    0.382143
+50                      0.666667                    0.666667                    0.666667
+diff v4e-exist {'mean': 0.003, 'min': 0.0, '50%': 0.0, 'max': 0.057} ratio 1.0
+date,canonical_id,horse_id,name,grade,finish,win,top3,field_size,p_top3_model,p_top3_null,p_win_model,p_win_null,model_fitted,n_train,history_truncated,last5_mean_norm_finish,last5_win_rate,career_win_rate_before,last_start_finish,days_since_last,prior_graded_count,n_prior_starts
+2023-04-30,2023-04-30:03:11,79b9f4ac88fb7428e920,カイセドクター,BG2,4,0,0,10,,0.3,,0.1,False,0,False,,,,,,,
+2023-04-30,2023-04-30:03:11,215700ee8cfed761431f,コマサンブラック,BG2,5,0,0,10,,0.3,,0.1,False,0,False,,,,,,,
+2023-04-30,2023-04-30:03:11,34fda8c2f4a8aa5b2d9c,インビクタ,BG2,1,1,1,10,,0.3,
+analyze_graded.py
+banma_age4_graded_analysis.zip
+graded_age4_starts.csv
+graded_walkforward_predictions.csv
+report.md
+results.json
+38:def norm_finish(finish, field_size):
+91:            "mean_norm_finish": None,
+97:    norm_vals = [s["norm_finish"] for s in starts if s["norm_finish"] is not None]
+104:        "mean_norm_finish": float(np.mean(norm_vals)) if norm_vals else None,
+114:        for m in ("win_rate", "renzai_rate", "top3_rate", "mean_finish", "mean_norm_finish"):
+239:                "norm_finish": norm_finish(finish, field_size_all),
+270:        last5_mean_norm = float(np.mean([s["norm_finish"] for s in last5 if s["norm_finish"] is not None])) if last5 else None
+274:        career_wins = sum(1 for s in prior if s["finish"] == 1 and s["status"] == "finished")
+275:        career_win_rate = (career_wins / career_n) if career_n else None
+279:        prior_graded = sum(1 for s in prior if s["is_graded"])
+280:        prior_graded_ext = sum(1 for s in prior if s["is_graded_ext"])
+286:            "n_prior_starts": career_n,
+289:            "last5_mean_norm_finish": last5_mean_norm,
+291:            "career_win_rate_before": career_win_rate,
+294:            "prior_graded_count": prior_graded,
+295:            "prior_graded_ext_count": prior_graded_ext,
+309:        feat["score_career_wr"] = career_win_rate
+380:                "diff_mean_norm_finish": (sg["mean_norm_finish"] - so["mean_norm_finish"])
+381:                if sg["mean_norm_finish"] is not None and so["mean_norm_finish"] is not None
+401:            "mean_diff_mean_norm_finish_graded_minus_ordinary": mean_diff("diff_mean_norm_finish"),
+434:    for sk in ("score_last5_inv", "score_last5_norm_inv", "score_career_wr", "score_last5_wr", "prior_graded_count"):
+435:        # for prior_graded_count higher may or may not be better — still report spearman
+440:            rows_sc.append({**r, "_score": r[sk] if sk != "prior_graded_count" else r[sk]})
+449:        # For AUC, higher score should predict top3. prior_graded_count as-is.
+459:        "last5_mean_norm_finish",
+461:        "career_win_rate_before",
+464:        "prior_graded_count",
+465:        "n_prior_starts",
+684:        "norm_finish",
+687:        "n_prior_starts",
+[kept] r
+[cells[17]]
+</cursor_untrusted_data_redacted>

@@ -1,0 +1,27 @@
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd ${O}; cat log_s6.txt|tail -2; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import json, numpy as np, pandas as pd, glob
+SNAP='/home/workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data'
+S=pd.read_csv('s6_151_sources.csv'); T=set(S.rid)
+F=pd.read_pickle('B_feat_v5mb.pkl'); F=F[F.rid.isin(T)].set_index(['rid','umaban'])
+races=json.load(open(SNAP+'/prediction_snapshot.json'))['races']
+for f in sorted(glob.glob(SNAP+'/posthoc/*.json')): races+=json.load(open(f))['races']
+rows=[]
+for x in races:
+  if x['race_id'] not in T: continue
+  for p in x['predictions']:
+    u=int(str(p['horse_id']).split('-')[-1])
+    for c in p.get('top_contribs') or []:
+      nm=c['name'].replace('*heavy','')
+      if nm in F.columns and (x['race_id'],u) in F.index and c.get('value') is not None:
+        rows.append(dict(rid=x['race_id'],u=u,col=nm,prod=float(c['value']),mine=float(F.loc[(x['race_id'],u),nm])))
+D=pd.DataFrame(rows).drop_duplicates(['rid','u','col'])
+D['eq']=np.isclose(D['prod'],D.mine,rtol=1e-3,atol=1e-3)
+g=D.groupby('col').agg(n=('eq','size'),eq=('eq','mean'),prod_mean=('prod','mean'),mine_mean=('mine','mean'))
+print(g.sort_values('n',ascending=False).to_string())
+for c in ['est_moist','jockey_count','horse_starts','body_weight','body_x_sled']:
+  print(c, D[D.col==c][['rid','u','prod','mine']].head(5).to_string(index=False))
+D.to_csv('s6_151_contrib_values.csv',index=False,encoding='utf-8-sig')
+E`,block_until_ms:120000});
+console.log(r.stdout.slice(-7000),r.stderr.slice(-800));

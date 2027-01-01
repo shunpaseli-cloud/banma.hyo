@@ -1,0 +1,7 @@
+import { shell, read, writeFile } from "bot/box";
+const p="/workspace/banma-hyo/data_dig_lambda2/build_w1_recovery.py";
+const c=(await read({path:p})).content;
+await writeFile({path:p,contents:c.replace("    s=s.strip().replace(')','')","    s=s.strip()\n    if s=='--': return 0.0  # 気象庁の「--」は現象なし\n    s=s.replace(')','')")});
+await new Promise(r=>setTimeout(r,700000));
+const r=await shell({command:`ls /workspace/banma-hyo/data_dig_lambda2/raw_jma10min | wc -l; tail -1 /workspace/banma-hyo/data_dig_lambda2/jma_fetch.log`});
+console.log(r.stdout);

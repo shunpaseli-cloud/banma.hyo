@@ -1,0 +1,52 @@
+{
+ "rebuilt": {
+  "models": "capture_walkforward_models.py（t211 transcript 14行目から復元）: raw・used が /workspace/banma_rain_review_20261206/outputs/raw_scores/Y__B_cur.npz とビット一致。モデル930個（n 564・r 331・hi 35）。最後のモデルは n=2026-11-06 の926、r=2026-11-07 の929、hi=2026-08-01 の863（ラムダの記録と同じID）",
+  "features_A1_X29": "78,909/78,909行が age_models horse_arrays.npz と完全一致（本番 learnCore.js を dump_features_ext.mjs で再実行）",
+  "features_A2_Xex": "78,909/78,909行が完全一致（01_build_dataset.py と同じ規則）",
+  "y_rows": 36022,
+  "y_races": 3832,
+  "prev_weight_missing_rows": 1126,
+  "lambda_record_before_loss": "transcript 143・145行目: feature_rows_equal 36022/36022、horse_score_equal 35670/36022、races 3832、box_same 3827/3832、max_abs_diff 0.0278（保存済み H との比較）。今回の作り直しも同じ 36,022行・3,832R の構成"
+ },
+ "reference_candidates": {
+  "kit_frozen_prod_box": {
+   "verdict": "不採用（当日体重版）",
+   "evidence": "kit README「本番BOXは本番の定義のまま（≤3歳は当日体重と水分予測を使う）」。当日体重版の raw に同じ仕上げをかけると、3,832R中3,803RでBOX一致。前走体重版との一致は3,431R",
+   "box_agree_prevweight": "3431/3832",
+   "box_agree_sameday": "3803/3832"
+  },
+  "raw_H_PREV_h3_0": {
+   "verdict": "不採用（重ゲートを前日帯に替えた実験版、当日体重）",
+   "evidence": "banma_exp_age3_heavy_prevday/report.md「S2除去（B）… H_PREV_h3.0」",
+   "box_agree_vs_rebuilt": "3331/3832"
+  },
+  "raw_H_PREVL_h3_0": {
+   "verdict": "不採用（同上、L のみ版）",
+   "box_agree_vs_rebuilt": "3293/3832"
+  },
+  "C1_prevweight_live": {
+   "verdict": "不採用（≥4歳平場のモデル）",
+   "evidence": "NOTES.md「≥4歳平場 非重賞 1,377R」、run.py は walk_O（O層）"
+  }
+ },
+ "agreement": {
+  "status": "未確認（比べる相手が残っていない）",
+  "races_checked": 0,
+  "full_match": null,
+  "box_agree": null,
+  "max_diff": null,
+  "note": "凍結版 H_prev_all3 の ≤3歳（前走体重版）の保存スコアに当たるものは、3候補のどれでもない。一致の確認はできていない。"
+ },
+ "jan02_y": {
+  "status": "未検証のため v3 CSV は作らない",
+  "file": "y_rebuild/h_prev_y_20270102_UNVERIFIED.csv",
+  "MORN": 2.9,
+  "MORN_source": "1月2日の朝S1は1月1日22時台には存在しない（本番の保存は当日9時ごろ）。規則どおり、前の開催日（12月30日）の最終公式水分2.9（keiba.go.jp 月次ZIP、12月30日12R の馬場）を使い、雨モデル929",
+  "boxes_unverified": {
+   "R02": "2-4-9",
+   "R03": "7-8-9",
+   "R04": "1-7-10",
+   "R06": "2-3-10"
+  }
+ }
+}

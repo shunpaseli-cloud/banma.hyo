@@ -1,0 +1,5 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const u=await checkSubscriptionUsage({} as any);
+const r=await shell({command:`sleep 200; cat ${"/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2"}/log_s4_select.txt | tail -5`,block_until_ms:300000});
+console.log(JSON.stringify(u).match(/\d+(\.\d+)?% used/)?.[0], r.stdout);

@@ -1,0 +1,41 @@
+---
+pid: 20787
+cwd: "/workspace"
+command: "# Fix keyframe 147 (and 84 is already close enough)\npython3 - << 'PY'\nfrom pathlib import Path\np=Path('/tmp/shiretoko_work/build.py')\nt=p.read_text()\nold=\"    147: [[62.0, 705.0], [105.0, 718.0], [100.0, 776.0], [57.0, 762.0]],  # est, QC\"\nnew=\"    147: [[58.0, 703.0], [97.0, 716.0], [92.0, 775.0], [53.0, 761.0]],\"\nif old not in t:\n    raise SystemExit('pattern not found')\np.write_text(t.replace(old,new,1))\nprint('patched')\nPY\n# Run the build — compositing 337 frames may take a few minutes\n/tmp/inpvenv/bin/python /tmp/shiretoko_work/build.py\n"
+title: "Patch keyframe 147 and run full build"
+status: succeeded
+started_at: 2026-11-26T01:27:33.005Z
+running_for_ms: 41954    
+---
+patched
+interpolating quads...
+quads for 321 frames
+loading plate...
+loading frames...
+compositing...
+  composited 0/337
+  composited 24/337
+  composited 48/337
+  composited 72/337
+  composited 96/337
+  composited 120/337
+  composited 144/337
+  composited 168/337
+  composited 192/337
+  composited 216/337
+  composited 240/337
+  composited 264/337
+  composited 288/337
+  composited 312/337
+  composited 336/337
+video frames done
+audio...
+HPSS on mid...
+audio written /tmp/shiretoko_work/audio_unified.wav dur 14.041666666666666 peak 0.645050048828125
+ALL DONE
+
+---
+exit_code: 0
+elapsed_ms: 41954
+ended_at: 2026-11-26T01:28:14.959Z
+---

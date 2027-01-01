@@ -1,0 +1,9 @@
+import { shell } from "bot/box";
+const g=await shell({command:`grep -n "__main__\\|^[a-z_A-Z].*(" /workspace/banma_card_horse_score_experiment/pipeline.py | grep -v "^.*def \\|^.*import" | head`});
+console.log(g.stdout);
+const run=(args:string)=>shell({command:`cd ${W}; timeout 700 python3 age4flat_daily.py ${args} 2>&1 | tail -8`, block_until_ms:720000});
+const rs=await Promise.all([
+ run(`--date 2027-01-02 --yhat 2.5045921393133606 --out ${W}/daily_check_20270102_yhat_fixed.csv`),
+ run(`--date 2027-01-03 --yhat 2.2689989502455314 --out ${W}/daily_check_20270103_yhat_fixed.csv`),
+ run(`--date 2027-01-03`)]);
+rs.forEach(r=>console.log(r.stdout.slice(-1500)));

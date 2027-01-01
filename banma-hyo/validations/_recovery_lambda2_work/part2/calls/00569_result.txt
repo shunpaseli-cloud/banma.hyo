@@ -1,0 +1,93 @@
+2027-01-01T21:59:55+09:00
+<cursor_untrusted_data_redacted source="TS">
+  141 engine_rr.py
+  226 engine_base.py
+  367 total
+2:import csv, json, datetime
+13:class Data:
+14:    def __init__(self):
+15:        a = np.load(AM / "horse_arrays.npz"); b = np.load(OUT / "rebuild_arrays.npz")
+20:        f29 = json.load(open(AM / "build_meta.json"))["features29"]
+23:        idx = list(csv.DictReader(open(AM / "horse_index.csv")))
+28:        self.races = list(csv.DictReader(open(AM / "race_index.csv")))
+40:    def msrc(self, src):
+46:    def features(self, fs, msrc="actual"):
+57:def standardize(Xa):
+64:def fit_ridge(Xa, ya, w, lam=1.0):
+75:def fit_logit(Xa, ya, w, lam=1.0, b0=None, iters=4):
+88:def fit_pl(Xa, fin, rg, w, lam=1.0, b0=None, iters=4):
+121:def apply(model, Xa):
+128:def order_ridge(u, raw, mem, hs):
+135:def order_plain(u, s, mem, harville=False):
+153:def run_pool(D, cfg, train_mask, pred_mask):
+167:    def subs_has(mask):
+185:            def fit(mask, tag):
+219:def orders_from(D, raw, cfg, rids):
+====
+28:class Data(B.Data):
+29:    def __init__(self):
+31:        s = np.load(INP / "moisture_sources.npz")
+39:    def ms(self, name):
+46:    def feats(self, fs, msrc):
+57:def _subs_has(D, mask):
+61:def _recent_races(D, mask, n):
+73:def run_pool(D, cfg, train_mask, pred_mask):
+===
+# ばん馬表 雨モデル（重馬場モデル）見直しの並行検証（2026-12-06 JST、実験のみ・本番変更なし）
+
+**事後のウォークフォワード再構成であり、発走前に保存したスナップショットではない。** 本番（gh-pages、ソース、learned_model.json e657cd39…、learned_model_y_signals_p9.json 5194e13b…、learned_model_rain.json 470165d1…）は読み取りのみ。人気・オッズ・v5d_TIOP 不使用。`/home/workdir/banma-hyo/` はこのパソコンに無いため、ここ（/workspace/banma_rain_review_20261206/）で作業。
+
+## 雨モデルが効く層（コードで確認: banma_src_dec6_r04 = 本番ソース afd8616）
+- BOX に効くのは **3歳以下層だけ**（`ySignalsScore.js` の ySignalsP9Pack: 発走前ゲート ≥3.0% → 重馬場交互作用モデル、≥1.8% → 雨モデル、それ以外 → 通常）。
+- 4歳以上平場（age4_elo）と重賞（graded5）の BOX は水分を入力に使わない（`age4Elo.js` / `cardScoreAge4.js` / `gradedScoreAge4.js` に水分参照なし）。→ 全28案でこの2層の箱は完全に同一（表2）。
+- 別系統: 29特徴モデル（自信度・★推奨・軸の判定、age4_elo も card も使えない時の BOX フォールバック）は learned_model_rain.json（1.8%）で切り替わる。今回の BOX 検証の対象外。
+
+## 枠組み
+- データ: 2023-01-02〜2026-11-07 の 6,751R（暖機 2022）。**2026-11-08 以降（直近の 11/14〜12/6 開催）はこのデータセットに入っていない。**
+- 選定 2023–24（3,576R、うち3歳以下 2,066R）、確認 2025–26（3,175R、うち3歳以下 1,766R）。
+- 主指標: 三連単3頭BOX的中率。回収率は 600円/R の参考。
+- 開催日ブロック bootstrap 1,000回（的中CI seed 20261201、差 seed 20261202）、Bonferroni（25候補）併記。
+- 現行雨モデル B_cur は本番 +9案（T2_int_s2_trown）と同じ設定で、過去の生スコアと**ビット一致**で再現（max|diff|=0）。12/3以前の本番（A0）、雨のみ版も過去run とビット一致。
+- 4歳以上平場 = banma_fieldlevel の R5_elo（age4_elo 相当）ウォークフォワード箱、重賞 = graded5 合成（candidate_orders keep_current）。
+- 点時点: 予測行の切替は直前公式（LAG）か v2 発走前予測 S2（2024-01-20 より前は LAG）だけ。自レース公式は過去レースの学習ラベル/学習特徴にだけ使う。
+- 事前登録: `outputs/preregistration.json`（20:57:55 JST、候補を走らせる前、sha256 は preregistration.sha256）。
+
+## 結論
+- **本番に入れる価値がある案はなし。** 事前登録の規則（2023–24 で選び 2025–26 で現行より下限>0）を満たした族はゼロ。2025–26 で現行を上回った案も1つもない（最良は同数）。
+- 2023–24 では「通常モデルのみ」が現行より良い（3歳以下 94 対 83、+0.53pt [+0.10, +1.02]）。2025–26 では逆に現行が良い（121 対 112、差 −0.51pt [−1.15, +0.17]）。全期間では 206 対 204 でほぼ同じ。期間で向きが入れ替わるので、どちらかに寄せる根拠は弱い。
+- 現行（+9案）は 2025–26 の結果を見て採用された経緯があるため、2025–26 の現行の良さには選び方の偏りが入っている。
+- 重馬場ゲート（発走前S2 ≥3.0%）が立ったレースは 2023–24 で70R（現行0本・通常0本）、2025–26 で102R（現行7本・通常3本）。
+- しきい値を下げる（2.0%/2.5%）と 2025–26 で明確に悪化（2.0%: −0.62pt [−1.15, −0.17]、2.5%: −0.45pt [−1.01, −0.06]）。上げる（3.5%/4.0%）と重馬場分岐がほぼ/全く使われなくなり、−2〜−3本。
+- 直近の湿潤データに寄せる案（日数窓・直近重馬場NR・減衰）、湿潤実測での再フィット案は、2025–26 で 0〜−3本、どれも差は誤差内。
+
+詳細表は `outputs/summary_tables.md`。
+
+## リーク点検（outputs/leakage_audit.json）
+2025-01-01 以降の行の着順・目的変数と全水分系列（OWN/LAG/S1/S2/V1/HYB）を並べ替えて8案を再実行。2025年より前の3歳以下の予測 19,322 行がすべてビット一致（使ったモデル種別も一致）。
+
+## 再現
+```
+cd /workspace/banma_rain_review_20261206/scripts
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 00_prereg.py          # (raw_scores が空のときだけ書ける)
+python3 01_run.py all 6       # 28案 並列、各15〜30秒
+python3 02_evaluate.py; python3 03_leak_audit.py B_cur,B_norm,F1_d365,F2_g20,F3_sep_r10,F5_rain_thr22,F3_int_ownfeat,F1_r50; python3 04_report.py
+```
+/workspace/banma_rain_review_20261206/inputs:
+moisture_sources.npz
+moisture_sources_meta.json
+
+/workspace/banma_rain_review_20261206/outputs:
+eval_log.txt
+evaluation.json
+leakage_audit.json
+per_race.csv
+preregistration.json
+preregistration.sha256
+raw_scores
+run_configs.json
+run_log.txt
+summary_tables.md
+[kept] r
+[cells[1]]
+</cursor_untrusted_data_redacted>

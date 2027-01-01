@@ -1,0 +1,56 @@
+---
+pid: 1337357
+cwd: "/home/workdir/banma-hyo/validations/continuous_moisture_feature_20261228"
+command: "python3 - << 'EOF'\nfrom pathlib import Path\np = Path('/home/workdir/banma-hyo/validations/leak_check_20270101/scripts/morning_align_trial.py')\ns = p.read_text()\nold = '''        hs = P2['design'][idx, 24]\n        pen = np.where(r['mem'], 0.0, 0.05 * np.minimum(np.nan_to_num(hs, nan=0.0), 3.0))\n        s0 = np.maximum(raw, 0.001) - pen'''\nnew = '''        s0 = np.maximum(raw, 0.001) - r['pen']'''\nif old not in s:\n    raise SystemExit('pattern missing')\np.write_text(s.replace(old, new, 1))\nprint('patched')\nEOF\npython3 /home/workdir/banma-hyo/validations/leak_check_20270101/scripts/morning_align_trial.py"
+title: "Fix penalty and rerun morning trial"
+status: succeeded
+started_at: 2027-01-01T10:48:31.494Z
+running_for_ms: 2980941  
+---
+patched
+[    0.6s] bucket original a22
+[   29.3s] bucket a
+[   54.8s] bucket b
+[   91.6s] H_prev baseline reproduced 456
+[  359.7s] H_prev rescore matches
+[  865.3s] H_prev replaced rows 36022 36022
+[ 1346.0s] H_prev scored
+[ 1346.8s] v4e walkforward start
+[ 1570.2s] v4e raw max diff vs W4 3.858691144387194e-12 used match 1.0
+[ 1570.2s] bucket v5mb original
+[ 2972.3s] saved-model reapply max diff 8.881784197001252e-16
+[ 2974.8s] v4e score rebuild max diff 3.858691144387194e-12
+[ 2980.2s] v4e box match 1.0 n 13730 RL 13730
+      model          variant layer  races  hits    roi  zero  hits_base  roi_base  zero_base  d_hits  d_roi  d_zero  box_changed
+H_prev_all3               現行    全体   5191   362  96.59   532        NaN       NaN        NaN     NaN    NaN     NaN          NaN
+H_prev_all3               現行   ≤3歳   2928   163 112.76   349        NaN       NaN        NaN     NaN    NaN     NaN          NaN
+H_prev_all3               現行 ≥4歳平場   2184   192  77.44   180        NaN       NaN        NaN     NaN    NaN     NaN          NaN
+H_prev_all3               現行    重賞     79     7  27.00     3        NaN       NaN        NaN     NaN    NaN     NaN          NaN
+H_prev_all3     (a) 前開催日最終公式    全体   5191   352  85.18   530      362.0     96.59      532.0   -10.0 -11.41    -2.0        492.0
+H_prev_all3     (a) 前開催日最終公式   ≤3歳   2928   153  92.52   347      163.0    112.76      349.0   -10.0 -20.24    -2.0        492.0
+H_prev_all3     (a) 前開催日最終公式 ≥4歳平場   2184   192  77.44   180      192.0     77.44      180.0     0.0   0.00     0.0          0.0
+H_prev_all3     (a) 前開催日最終公式    重賞     79     7  27.00     3        7.0     27.00        3.0     0.0   0.00     0.0          0.0
+H_prev_all3 (b) 朝のS1、無い日は(a)    全体   5191   349  86.76   538      362.0     96.59      532.0   -13.0  -9.83     6.0        451.0
+H_prev_all3 (b) 朝のS1、無い日は(a)   ≤3歳   2928   150  95.33   355      163.0    112.76      349.0   -13.0 -17.43     6.0        451.0
+H_prev_all3 (b) 朝のS1、無い日は(a) ≥4歳平場   2184   192  77.44   180      192.0     77.44      180.0     0.0   0.00     0.0          0.0
+H_prev_all3 (b) 朝のS1、無い日は(a)    重賞     79     7  27.00     3        7.0     27.00        3.0     0.0   0.00     0.0          0.0
+        v4e               現行    全体   5191   357  97.29   521        NaN       NaN        NaN     NaN    NaN     NaN          NaN
+        v4e               現行   ≤3歳   2928   156 111.39   341        NaN       NaN        NaN     NaN    NaN     NaN          NaN
+        v4e               現行 ≥4歳平場   2184   196  79.48   177        NaN       NaN        NaN     NaN    NaN     NaN          NaN
+        v4e               現行    重賞     79     5  67.19     3        NaN       NaN        NaN     NaN    NaN     NaN          NaN
+        v4e     (a) 前開催日最終公式    全体   5191   353  85.75   511      357.0     97.29      521.0    -4.0 -11.54   -10.0        495.0
+        v4e     (a) 前開催日最終公式   ≤3歳   2928   152  90.93   331      156.0    111.39      341.0    -4.0 -20.46   -10.0        495.0
+        v4e     (a) 前開催日最終公式 ≥4歳平場   2184   196  79.48   177      196.0     79.48      177.0     0.0   0.00     0.0          0.0
+        v4e     (a) 前開催日最終公式    重賞     79     5  67.19     3        5.0     67.19        3.0     0.0   0.00     0.0          0.0
+        v4e (b) 朝のS1、無い日は(a)    全体   5191   348  90.79   528      357.0     97.29      521.0    -9.0  -6.50     7.0        471.0
+        v4e (b) 朝のS1、無い日は(a)   ≤3歳   2928   147  99.87   348      156.0    111.39      341.0    -9.0 -11.52     7.0        471.0
+        v4e (b) 朝のS1、無い日は(a) ≥4歳平場   2184   196  79.48   177      196.0     79.48      177.0     0.0   0.00     0.0          0.0
+        v4e (b) 朝のS1、無い日は(a)    重賞     79     5  67.19     3        5.0     67.19        3.0     0.0   0.00     0.0          0.0
+[ 2980.4s] eval races 5191 S1 missing 336
+[ 2980.4s] done
+
+---
+exit_code: 0
+elapsed_ms: 2980940
+ended_at: 2027-01-01T11:38:12.434Z
+---

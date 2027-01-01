@@ -1,0 +1,37 @@
+2027-01-01T15:16:18+09:00
+<cursor_untrusted_data_redacted source="TS">
+if not os.path.exists(f'{OUT}/C_y_raw_v5.npz'):
+    t=time.time()
+    X=F[F29+EX7].values.astype(float); n=len(F)
+    y=np.array([1-(f-1)/max(m-1,1) if f==f else np.nan for f,m in zip(F.finish.values,F.field.values)])
+    days=sorted(F.date.unique()); di={d:i for i,d in enumerate(days)}; DN=F.date.map(di).values
+    is_y=F['sub'].isin(['pure_2','pure_3','mixed_3_4plus','mixedY']).values; pred=(F.layer=='≤3歳').values
+    tr=is_y&np.isfinite(y); own=F.own_moist.values; sw=F.est_moist.values
+    def subs_has(mask):
+        c=np.bincount(DN[mask],minlength=len(days))>0; return np.concatenate([[0],np.cumsum(c)[:-1]])
+    days_before=subs_has(tr); rain_before=subs_has(tr&(own>=1.8)); heavy_before=subs_has(tr&(own>=3.0))
+    hl=(own>=3.0); XiT=np.hstack([X,X*hl[:,None]])
+    raw=np.full(n,np.nan); used=np.array(['']*n,dtype=object)
+    for i in range(len(days)):
+        cur=(DN==i)&pred
+        if days_before[i]<10 or not cur.any(): continue
+        past=tr&(DN<i); w=0.92**((i-1-DN).astype(float))
+        mn=fit_ridge(X[past],y[past],w[past])
+        if mn is None: continue
+        raw[cur]=apply(mn,X[cur]); used[cur]='n'
+        if rain_before[i]>=10:
+            pr=past&(own>=1.8)
+            if pr.sum()>=10:
+                mr=fit_ridge(X[pr],y[pr],w[pr]); rc=cur&(sw>=1.8)
+                if mr is not None and rc.any(): raw[rc]=apply(mr,X[rc]); used[rc]='r'
+        if heavy_before[i]>=10:
+            hc=cur&(sw>=3.0)
+            if hc.any() and (past&hl).any():
+                mh=fit_ridge(XiT[past],y[past],w[past],lam=1.0)
+                if mh is not None: raw[hc]=apply(mh,np.hstack([X[hc],X[hc]])); used[hc]='hi'
+    np.savez(f'{OUT}/C_y_raw_v5.npz',raw=raw,used=used.astype(str))
+    print('Y done',round(time.time()-t,1),'s', pd.Series(used).value_counts().to_dict(),flush=True)
+# ---------- O (PL, 月次) ----------
+[kept] c
+[cells[9]]
+</cursor_untrusted_data_redacted>

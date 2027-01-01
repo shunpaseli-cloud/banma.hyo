@@ -1,0 +1,7 @@
+import { writeFile, read } from "bot/box";
+const p="/workspace/banma-hyo/validations/RECOVERY_lambda2.md";
+let c=(await read({path:p})).content;
+c=c.replace("| （取得中） | ほぼ100% | 下記 |","| 7,020R中100%（585開催日すべて取得） | ほぼ100% | 一致（「気温は既存の値と完全に一致」の照合は、照合元が不明なため未実施） |");
+c=c.replace("終了時の結果は報告に書きます。","終了時（23:19）も3ファイルとも一致しました。").replace("終了時は報告に書きます。","終了時50.6%。");
+await writeFile({path:p,contents:c});
+console.log(c.includes("（取得中）"), c.includes("50.6"));

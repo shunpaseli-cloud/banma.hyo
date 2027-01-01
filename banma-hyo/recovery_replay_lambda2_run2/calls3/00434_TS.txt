@@ -1,0 +1,5 @@
+import { writeFile, shell } from "bot/box";
+const e2=e.replace("ydecay2_box_agreement.csv（新規名）","ydecay2_box_agreement.csv（新規名）\"\"\"");
+await writeFile({path:N+"/ydecay2_evaluate.py",contents:e2});
+const r=await shell({command:`cd ${N}; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 ydecay2_evaluate.py 2>&1 | grep -v Warn | tail -30`,block_until_ms:780000});
+console.log(r.stdout.slice(-6000));

@@ -1,0 +1,680 @@
+#!/usr/bin/env python3
+"""外部資料から抜き出した3案の検証（preregistered.json に従う）。入力は読むだけ。出力はこのフォルダの新規ファイル。"""
+import os, json, itertools
+import numpy as np, pandas as pd
+OUT = os.path.dirname(os.path.abspath(__file__))
+V = '/home/workdir/banma-hyo/validations'; MB = f'{V}/moisture_backfill_2019_2022_lambda2'
+HYO = '/home/workdir/banma-hyo'
+STAKE = 600.0
+LAYERS = ['≤3歳', '≥4歳平場', '重賞']
+
+T = pd.read_pickle(f'{V}/loop_redo_protocol_20270101/real_run_prep/horse_features_loop_redo_v4e.pkl').reset_index(drop=True)
+F = pd.read_pickle(f'{MB}/B_feat_v5mb.pkl').reset_index(drop=True)
+assert (F.rid.values == T.rid.values).all() and (F.umaban.values == T.umaban.values).all()
+T['name'] = F.name.values
+T['mem'] = T.mem.values.astype(bool)
+S = pd.read_csv(f'{MB}/horse_scores_2019_2026_v4e.csv').rename(columns={'race_id': 'rid'})
+chk = T.merge(S[['rid', 'umaban', 'score']], on=['rid', 'umaban'], suffixes=('', '_s'))
+assert len(chk) == len(T) and np.allclose(chk.score, chk.score_s, equal_nan=True)
+
+RL = pd.read_csv(f'{MB}/d4e/D3_race_level.csv'); RL = RL[RL.date <= '2026-12-21'].copy()
+RL['band'] = RL.band_prerace.map({'乾<1.8': '乾<1.8%', '雨1.8-2.9': '雨1.8〜2.9%', '重≥3.0': '重≥3.0%'}).fillna('不明')
+RL['year'] = RL.date.str[:4].astype(int)
+races = RL.rid.tolist(); ridx = {r: i for i, r in enumerate(races)}
+T = T[T.rid.isin(ridx)].copy()
+T['k'] = T.rid.map(ridx)
+T = T.iloc[np.argsort(T.k.values, kind='mergesort')].reset_index(drop=True)
+
+# ---------- 発走前特徴 ----------
+# 公式馬体重（レース後の結果に載る当日値）を、前走・前々走の値としてだけ使う
+A = pd.read_csv(f'{HYO}/data_dig_lambda2/outputs/a_history_2019_2022_v2.csv')[['rid', 'umaban', 'post_body_weight']].rename(columns={'post_body_weight': 'bw'})
+Z = pd.read_csv(f'{V}/zero_hit_deep_dive_20261227/_horse_level.csv').drop_duplicates(['race_id', 'umaban'])[['race_id', 'umaban', 'body_weight']].rename(columns={'race_id': 'rid', 'body_weight': 'bw'})
+BW = pd.concat([A, Z]).drop_duplicates(['rid', 'umaban'])
+T = T.merge(BW, on=['rid', 'umaban'], how='left')
+T['bw'] = pd.to_numeric(T.bw, errors='coerce')
+assert len(T) == T[['rid', 'umaban']].drop_duplicates().shape[0]
+T = T.iloc[np.argsort(T.k.values, kind='mergesort')].reset_index(drop=True)
+T['d'] = pd.to_datetime(T.date)
+T = T.sort_values(['horse_key', 'd', 'rid'], kind='mergesort').reset_index(drop=True)
+g = T.groupby('horse_key', sort=False)
+# 直近5走の着順（着順の無い走＝取消などは飛ばして、着順のある過去走を5つまで）
+fin_hist = []
+mean5 = np.full(len(T), np.nan); std5 = np.full(len(T), np.nan)
+bw1 = np.full(len(T), np.nan); bw2 = np.full(len(T), np.nan)
+for key, idx in g.indices.items():
+    fins = []; bws = []
+    dates = T.d.values[idx]
+    for j, i in enumerate(idx):
+        # 同じ日の前のレースは無い前提だが、同じ日付なら使わない
+        past_f = fins; past_b = bws
+        if j > 0 and dates[j] == dates[j-1]:
+            pass
+        last5 = past_f[-5:]
+        if len(last5) >= 1: mean5[i] = np.mean(last5)
+        if len(last5) >= 2: std5[i] = np.std(last5, ddof=1)
+        if len(past_b) >= 1: bw1[i] = past_b[-1]
+        if len(past_b) >= 2: bw2[i] = past_b[-2]
+        f = T.finish.values[i]
+        if np.isfinite(f): fins.append(f)
+        b = T.bw.values[i]
+        if np.isfinite(b): bws.append(b)
+    for i, (a, b) in enumerate(SL):
+        if not VALID[i]: out.append(None); continue
+        s = scores[a:b]; u = U[a:b]
+        bi = tuple(sorted(plbox(s, MI[i]))) if RLAYER[i] == '≥4歳平場' else topbox(u, s, MI[i])
+        out.append('-'.join(map(str, sorted(int(u[k]) for k in bi))))
+    return out
+def settle(boxlist):
+    n = len(races); hit = np.zeros(n); pay = np.zeros(n); zero = np.zeros(n)
+    for i, bx in enumerate(boxlist):
+        if bx is None: continue
+        b = set(int(x) for x in bx.split('-')); hp = [y for c, y in PAYS[i] if c == b]
+        hit[i] = int(bool(hp)); pay[i] = sum(hp); zero[i] = int((not hp) and (not DH[i]) and len(b & TOP3[i]) == 0)
+    return hit, pay, zero
+
+base_box = boxes_from(BASE_S)
+bh, bp, bz = settle(base_box)
+ok = (bh == RL.hit.values) & np.isclose(bp, RL.pay.values)
+print('v4e BOX再現', int(ok[VALID].sum()), '/', int(VALID.sum()), 'valid', int(VALID.sum()), 'races', len(races))
+
+E = pd.read_csv(f'{V}/adjusted_time_salvage_20261228/baseline_race_outcomes.csv').set_index('rid')
+res = {'v4e': dict(box=base_box, hit=bh, pay=bp, zero=bz)}
+ex_box = [E.box.get(r, None) for r in races]
+res['H_prev_all3'] = dict(box=ex_box, hit=np.array([E.hit.get(r, np.nan) for r in races], float),
+                          pay=np.array([E.pay.get(r, np.nan) for r in races], float),
+                          zero=np.array([E.zero.get(r, np.nan) for r in races], float))
+variants = {}
+for lam in (0.1, 0.25, 0.5):
+    variants[f'E1_l{lam}'] = ('E1', BASE_S + lam * score_sd * Z1)
+    variants[f'E2_l{lam}'] = ('E2', BASE_S + lam * score_sd * Z2)
+    variants[f'E3up_l{lam}'] = ('E3', BASE_S + lam * score_sd * Z3u)
+    variants[f'E3down_l{lam}'] = ('E3', BASE_S + lam * score_sd * Z3d)
+validations/zero_hit_structure_deep_dive_20261228/_horses_enriched2.pkl (65063, 313)
+['rid', 'date', 'layer', 'modeled', 'umaban', 'score', 'finish', 'lowj', 'mem', 'race_no', 'horse_key', 'horse', 'age', 'status', 'field', 'moisture', 'band', 'top3', 'win', 'sled', 'jockey', 'h_n', 'h_top3', 'h_top3_sh', 'h_fin', 'j_n', 'j_top3_sh', 'same_prev_jockey', 'prev_bw', 'bw_today_ref', 'horse_oh', 'bw_today', 'mem_s', 'model_rank', 'in_box', 'placed', 'cat_', 'prev_bad_ref', 'archetype_code', 'archetype', 'trifecta_pay', 'fin_eff', 'is_top3', 'is_win', 'opp_strength', 'race_mean_sled', 'rel_sled', 'has_prev', 'prev_date', 'prev_rid', 'prev_finish', 'prev_fin_eff', 'prev_field', 'prev_dnf', 'prev_moisture', 'prev_band', 'prev_sled', 'prev_rel_sled', 'prev_jockey', 'prev_j_top3_sh', 'prev_opp_strength', 'prev_layer', 'prev_bw_calc', 'bw_before_prev', 'days_since', 'career_starts', 'career_top3', 'career_win', 'career_mean_fin', 'p25_n', 'p25_top3', 'p25_win', 'p25_mean_fin', 'p25_best_fin', 'before_prev_n', 'before_prev_top3', 'band_n_cur', 'band_top3_cur', 'band_n_prev', 'band_top3_prev', 'prev_margin_sec', 'prev_bad', 'period', 'year', 'moist_diff', 'moist_absdiff', 'prev_extreme_dry', 'prev_extreme_heavy', 'prev_extreme', 'band_changed', 'band_fit_diff', 'sled_diff', 'rel_sled_diff', 'opp_diff', 'jockey_change', 'jockey_upgrade', 'prev_bw_change', 'prev_finish_ratio', 'layer_change', 'rank', 'past_form', 'pf_n', 'hkey', 'sd_race', 'hkey2', 'last5_n', 'last5_fs_mean', 'last5_fs_std', 'prev25_fs_mean', 'career_fs_mean', 'career_n_hist', 'win_streak', 'top3_streak', 'win_rate_10', 'sled_last3_mean', 'form_slope', 'sex', 'j_win_sh', 'j_fin_sh', 'p_n', 'p_top3_sh', 'p_win_sh', 'p_fin_sh', 'p_dtop3_h', 'p_dtop3_j', 'rel_top3_sh', 'rel_n', 'abs_top3_sh', 'h_win_sh', 'h_fin_sh', 'prev_fs', 'no_prev', 'sled_change_vs_last3', 'umaban_rel', 'sex_male', 'sex_gelding', 'is_le3', 'is_graded', 'pair_n', 'prev_bw_rel', 'rel_sled_calc', 'prev_fs__rp', 'prev_fs__z', 'prev_finish_ratio__rp', 'prev_finish_ratio__z', 'last5_fs_mean__rp', 'last5_fs_mean__z', 'last5_fs_std__rp', 'last5_fs_std__z', 'prev25_fs_mean__rp', 'prev25_fs_mean__z', 'career_fs_mean__rp', 'career_fs_mean__z', 'career_top3__rp', 'career_top3__z', 'career_win__rp', 'career_win__z', 'past_form__rp', 'past_form__z', 'win_streak__rp', 'win_streak__z', 'top3_streak__rp', 'top3_streak__z', 'win_rate_10__rp', 'win_rate_10__z', 'form_slope__rp', 'form_slope__z', 'p25_best_fin__rp', 'p25_best_fin__z', 'opp_diff__rp', 'opp_diff__z', 'opp_strength__rp', 'opp_strength__z', 'prev_opp_strength__rp', 'prev_opp_strength__z', 'j_top3_sh__rp', 'j_top3_sh__z', 'j_win_sh__rp', 'j_win_sh__z', 'prev_j_top3_sh__rp', 'prev_j_top3_sh__z', 'jockey_upgrade__rp', 'jockey_upgrade__z', 'jockey_change__rp', 'jockey_change__z', 'same_prev_jockey__rp', 'same_prev_jockey__z', 'p_top3_sh__rp', 'p_top3_sh__z', 'p_win_sh__rp', 'p_win_sh__z', 'pair_n__rp', 'pair_n__z', 'p_dtop3_h__rp', 'p_dtop3_h__z', 'sled__rp', 'sled__z', 'rel_sled_calc__rp', 'rel_sled_calc__z', 'sled_diff__rp', 'sled_diff__z', 'sled_change_vs_last3__rp', 'sled_change_vs_last3__z', 'prev_bw__rp', 'prev_bw__z', 'prev_bw_rel__rp', 'prev_bw_rel__z', 'prev_bw_change__rp', 'prev_bw_change__z', 'age__rp', 'age__z', 'career_starts__rp', 'career_starts__z', 'days_since__rp', 'days_since__z', 'umaban__rp', 'umaban__z', 'umaban_rel__rp', 'umaban_rel__z', 'moist_diff__rp', 'moist_diff__z', 'band_top3_cur__rp', 'band_top3_cur__z', 'band_fit_diff__rp', 'band_fit_diff__z', 'layer_change__rp', 'layer_change__z', 'no_prev__rp', 'no_prev__z', 'sex_male__rp', 'sex_male__z', 'sex_gelding__rp', 'sex_gelding__z', 'n_runners', 't_audit', 'trainer', 'gate', 'status_audit', 't_pdf', 'time_sec', 'win_time', 'margin_sec', 'adj_time', 'adj_time_vs_win', 'hkey_', 'prev_time', 'prev_margin', 'prev_adj_time', 'prev_adj_margin', 'prev_rid_chk', 'best3_adj_time', 'best3_margin', 'prev2_finish', 'prev_adj_time_rank', 'prev_adj_time_rel', 'best3_adj_time_rank', 'best3_adj_time_rel', 'prev_margin_rank', 'prev_margin_rel', 'best3_margin_rank', 'best3_margin_rel', 'prev_adj_margin_rank', 'prev_adj_margin_rel', 'post_time', 'weather_txt', 'race_name', 'race_cond', 'withdrawn', 'excluded', 'meeting_day', 'prize1', 'temp_c', 'post_time_T', 'night', 'post_hour', 'precip_day', 'rh_day', 'sled_per_bw', 'sled_per_bw_rank', 'n_scratch_race', 'adj_scratch', 'placed_', 'cat', 'gate3', 'ryear', 't3', 'trainer_top3_prior', 'trainer_prior_n', 'trainer_30d_n', 'trainer_30d_top3', 'stable_runners', 'trainer_top3_rel', 'trainer_30d_rel', 'score_z', 'short_rotation', 'mid_gap', 'long_gap', 'opp_weaker', 'opp_harder', 'prev_bad_improve', 'prev_dnf_f', 'clock_top3', 'prev_close', 'moist_wetter', 'moist_drier', 'sled_down', 'jock_up', 'no_prev_f', 'thin', 'multi_stable', 'sled_bw_rel', 'h2h_vs_box', 'h2h_beat_box']
+                                                  0                          1
+rid                                    20230102-R01               20230102-R01
+date                                     2023-01-02                 2023-01-02
+layer                                         ≥4歳平場                      ≥4歳平場
+modeled                                       False                      False
+umaban                                            1                          2
+score                                     -0.198917                  -1.543766
+finish                                          4.0                        8.0
+lowj                                          False                      False
+mem                                           False                      False
+race_no                                           1                          1
+horse_key                          サカノハルヒメ|20160419              オトコギ|20130328
+horse                                       サカノハルヒメ                       オトコギ
+age                                             7.0                       10.0
+status                                     finished                   finished
+field                                           9.0                        9.0
+moisture                                        1.9                        1.9
+band                                            wet                        wet
+top3                                            0.0                        0.0
+win                                             0.0                        0.0
+sled                                          640.0                      660.0
+jockey                                         船山蔵人                       菊池一樹
+h_n                                             0.0                        0.0
+h_top3                                          NaN                        NaN
+h_top3_sh                                       0.3                        0.3
+h_fin                                           NaN                        NaN
+j_n                                             0.0                        0.0
+j_top3_sh                                       0.3                        0.3
+same_prev_jockey                                NaN                        NaN
+prev_bw                                         NaN                        NaN
+bw_today_ref                                 1121.0                     1002.0
+horse_oh                                    サカノハルヒメ                       オトコギ
+bw_today                                     1121.0                     1002.0
+mem_s                                         False                      False
+model_rank                                      3.0                        9.0
+in_box                                         True                      False
+placed                                        False                      False
+cat_                                           0頭絡み                       0頭絡み
+prev_bad_ref                                    NaN                        NaN
+archetype_code                                    A                          A
+archetype                 A 惜敗境界型（取りこぼしがすべてモデル4〜6位）  A 惜敗境界型（取りこぼしがすべてモデル4〜6位）
+trifecta_pay                                17450.0                    17450.0
+fin_eff                                         4.0                        8.0
+is_top3                                         0.0                        0.0
+is_win                                          0.0                        0.0
+opp_strength                                    0.3                        0.3
+race_mean_sled                           655.555556                 655.555556
+rel_sled                                 -15.555556                   4.444444
+has_prev                                        0.0                        0.0
+prev_date                                       NaN                        NaN
+prev_rid                                        NaN                        NaN
+prev_finish                                     NaN                        NaN
+prev_fin_eff                                    NaN                        NaN
+prev_field                                      NaN                        NaN
+prev_dnf                                        NaN                        NaN
+prev_moisture                                   NaN                        NaN
+prev_band                                       NaN                        NaN
+prev_sled                                       NaN                        NaN
+prev_rel_sled                                   NaN                        NaN
+prev_jockey                                     NaN                        NaN
+prev_j_top3_sh                                  NaN                        NaN
+prev_opp_strength                               NaN                        NaN
+prev_layer                                      NaN                        NaN
+prev_bw_calc                                    NaN                        NaN
+bw_before_prev                                  NaN                        NaN
+days_since                                      NaN                        NaN
+career_starts                                   0.0                        0.0
+career_top3                                     NaN                        NaN
+career_win                                      NaN                        NaN
+career_mean_fin                                 NaN                        NaN
+p25_n                                           NaN                        NaN
+p25_top3                                        NaN                        NaN
+p25_win                                         NaN                        NaN
+p25_mean_fin                                    NaN                        NaN
+p25_best_fin                                    NaN                        NaN
+before_prev_n                                   NaN                        NaN
+before_prev_top3                                NaN                        NaN
+band_n_cur                                      NaN                        NaN
+band_top3_cur                                   NaN                        NaN
+band_n_prev                                     NaN                        NaN
+band_top3_prev                                  NaN                        NaN
+prev_margin_sec                                 NaN                        NaN
+prev_bad                                        NaN                        NaN
+period                                        train                      train
+year                                           2023                       2023
+moist_diff                                      NaN                        NaN
+moist_absdiff                                   NaN                        NaN
+prev_extreme_dry                                0.0                        0.0
+prev_extreme_heavy                              0.0                        0.0
+prev_extreme                                    0.0                        0.0
+band_changed                                    1.0                        1.0
+band_fit_diff                                   NaN                        NaN
+sled_diff                                       NaN                        NaN
+rel_sled_diff                                   NaN                        NaN
+opp_diff                                        NaN                        NaN
+jockey_change                                   NaN                        NaN
+jockey_upgrade                                  NaN                        NaN
+prev_bw_change                                  NaN                        NaN
+prev_finish_ratio                               NaN                        NaN
+layer_change                                    NaN                        NaN
+rank                                              3                          9
+past_form                                  0.403727                   0.291486
+pf_n                                             23                         22
+hkey                               サカノハルヒメ|20160419              オトコギ|20130328
+sd_race                                    0.571932                   0.571932
+hkey2                              サカノハルヒメ|20160419              オトコギ|20130328
+last5_n                                           5                          5
+last5_fs_mean                              0.421429                   0.101587
+last5_fs_std                               0.203791                   0.087863
+prev25_fs_mean                             0.383929                    0.09127
+career_fs_mean                             0.403727                   0.291486
+career_n_hist                                    23                         22
+win_streak                                        0                          0
+top3_streak                                       0                          0
+win_rate_10                                     0.1                        0.1
+sled_last3_mean                               630.0                      650.0
+form_slope                                 0.142857                        0.0
+sex                                               牝                          牡
+j_win_sh                                        0.1                        0.1
+j_fin_sh                                        0.5                        0.5
+p_n                                             0.0                        0.0
+p_top3_sh                                       0.3                        0.3
+p_win_sh                                        0.1                        0.1
+p_fin_sh                                        0.5                        0.5
+p_dtop3_h                                       0.0                        0.0
+p_dtop3_j                                       0.0                        0.0
+rel_top3_sh                                     0.3                        0.3
+rel_n                                           0.0                        0.0
+abs_top3_sh                                     0.3                        0.3
+h_win_sh                                        0.1                        0.1
+h_fin_sh                                        0.5                        0.5
+prev_fs                                         NaN                        NaN
+no_prev                                           1                          1
+sled_change_vs_last3                           10.0                       10.0
+umaban_rel                                 0.111111                   0.222222
+sex_male                                        0.0                        1.0
+sex_gelding                                     0.0                        0.0
+is_le3                                            0                          0
+is_graded                                         0                          0
+pair_n                                          0.0                        0.0
+prev_bw_rel                                     NaN                        NaN
+rel_sled_calc                            -15.555556                   4.444444
+prev_fs__rp                                     NaN                        NaN
+prev_fs__z                                      NaN                        NaN
+prev_finish_ratio__rp                           NaN                        NaN
+prev_finish_ratio__z                            NaN                        NaN
+last5_fs_mean__rp                             0.625                        0.0
+last5_fs_mean__z                            0.45973                   -1.73948
+last5_fs_std__rp                                0.5                        0.0
+last5_fs_std__z                              0.0091                  -1.427591
+prev25_fs_mean__rp                             0.75                        0.0
+prev25_fs_mean__z                           0.39286                  -1.454214
+career_fs_mean__rp                            0.625                      0.125
+career_fs_mean__z                          0.260856                  -1.149551
+career_top3__rp                                 NaN                        NaN
+career_top3__z                                  NaN                        NaN
+career_win__rp                                  NaN                        NaN
+career_win__z                                   NaN                        NaN
+past_form__rp                                 0.625                      0.125
+past_form__z                               0.260856                  -1.149551
+win_streak__rp                                  0.5                        0.5
+win_streak__z                                   NaN                        NaN
+top3_streak__rp                               0.375                      0.375
+top3_streak__z                            -0.471405                  -0.471405
+win_rate_10__rp                               0.875                      0.875
+win_rate_10__z                             1.333333                   1.333333
+form_slope__rp                               0.6875                       0.25
+form_slope__z                              0.341389                  -0.586158
+p25_best_fin__rp                                NaN                        NaN
+p25_best_fin__z                                 NaN                        NaN
+opp_diff__rp                                    NaN                        NaN
+opp_diff__z                                     NaN                        NaN
+opp_strength__rp                                0.5                        0.5
+opp_strength__z                                 NaN                        NaN
+prev_opp_strength__rp                           NaN                        NaN
+prev_opp_strength__z                            NaN                        NaN
+j_top3_sh__rp                                   0.5                        0.5
+j_top3_sh__z                                    NaN                        NaN
+j_win_sh__rp                                    0.5                        0.5
+j_win_sh__z                                     NaN                        NaN
+prev_j_top3_sh__rp                              NaN                        NaN
+prev_j_top3_sh__z                               NaN                        NaN
+jockey_upgrade__rp                              NaN                        NaN
+jockey_upgrade__z                               NaN                        NaN
+jockey_change__rp                               NaN                        NaN
+jockey_change__z                                NaN                        NaN
+same_prev_jockey__rp                            NaN                        NaN
+same_prev_jockey__z                             NaN                        NaN
+p_top3_sh__rp                                   0.5                        0.5
+p_top3_sh__z                                    NaN                        NaN
+p_win_sh__rp                                    0.5                        0.5
+p_win_sh__z                                     NaN                        NaN
+pair_n__rp                                      0.5                        0.5
+pair_n__z                                       NaN                        NaN
+p_dtop3_h__rp                                   0.5                        0.5
+p_dtop3_h__z                                    NaN                        NaN
+sled__rp                                     0.0625                      0.625
+sled__z                                   -1.763834                   0.503953
+rel_sled_calc__rp                            0.0625                      0.625
+rel_sled_calc__z                          -1.763834                   0.503953
+sled_diff__rp                                   NaN                        NaN
+sled_diff__z                                    NaN                        NaN
+sled_change_vs_last3__rp                     0.4375                     0.4375
+sled_change_vs_last3__z                   -0.467764                  -0.467764
+prev_bw__rp                                     NaN                        NaN
+prev_bw__z                                      NaN                        NaN
+prev_bw_rel__rp                                 NaN                        NaN
+prev_bw_rel__z                                  NaN                        NaN
+prev_bw_change__rp                              NaN                        NaN
+prev_bw_change__z                               NaN                        NaN
+age__rp                                      0.6875                        1.0
+age__z                                     0.266667                   2.066667
+career_starts__rp                               0.5                        0.5
+career_starts__z                                NaN                        NaN
+days_since__rp                                  NaN                        NaN
+days_since__z                                   NaN                        NaN
+umaban__rp                                      0.0                      0.125
+umaban__z                                 -1.460593                  -1.095445
+umaban_rel__rp                                  0.0                      0.125
+umaban_rel__z                             -1.460593                  -1.095445
+moist_diff__rp                                  NaN                        NaN
+moist_diff__z                                   NaN                        NaN
+band_top3_cur__rp                               NaN                        NaN
+band_top3_cur__z                                NaN                        NaN
+band_fit_diff__rp                               NaN                        NaN
+band_fit_diff__z                                NaN                        NaN
+layer_change__rp                                NaN                        NaN
+layer_change__z                                 NaN                        NaN
+no_prev__rp                                     0.5                        0.5
+no_prev__z                                      NaN                        NaN
+sex_male__rp                                 0.0625                      0.625
+sex_male__z                               -1.763834                   0.503953
+sex_gelding__rp                                 0.5                        0.5
+sex_gelding__z                                  NaN                        NaN
+n_runners                                         9                          9
+t_audit                                       122.4                      136.8
+trainer                                         村上慎                        西邑春
+gate                                            1.0                        2.0
+status_audit                               finished                   finished
+t_pdf                                           NaN                        NaN
+time_sec                                      122.4                      136.8
+win_time                                      109.7                      109.7
+margin_sec                                     12.7                       27.1
+adj_time                                  -8.823096                   7.024568
+adj_time_vs_win                           11.252336                       27.1
+hkey_                                       サカノハルヒメ                       オトコギ
+prev_time                                       NaN                        NaN
+prev_margin                                     NaN                        NaN
+prev_adj_time                                   NaN                        NaN
+prev_adj_margin                                 NaN                        NaN
+prev_rid_chk                                    NaN                        NaN
+best3_adj_time                                  NaN                        NaN
+best3_margin                                    NaN                        NaN
+prev2_finish                                    NaN                        NaN
+prev_adj_time_rank                              NaN                        NaN
+prev_adj_time_rel                               NaN                        NaN
+best3_adj_time_rank                             NaN                        NaN
+best3_adj_time_rel                              NaN                        NaN
+prev_margin_rank                                NaN                        NaN
+prev_margin_rel                                 NaN                        NaN
+best3_margin_rank                               NaN                        NaN
+best3_margin_rel                                NaN                        NaN
+prev_adj_margin_rank                            NaN                        NaN
+prev_adj_margin_rel                             NaN                        NaN
+post_time                                     12:55                      12:55
+weather_txt                                       晴                          晴
+race_name                          ヨシムネの今年もキーン杯Ｂ４－９           ヨシムネの今年もキーン杯Ｂ４－９
+race_cond                                混合　4歳以上 規定                 混合　4歳以上 規定
+withdrawn                                       0.0                        0.0
+excluded                                        0.0                        0.0
+meeting_day                                     1.0                        1.0
+prize1                                     270000.0                   270000.0
+temp_c                                         -5.8                       -5.8
+post_time_T                                   12:55                      12:55
+night                                           0.0                        0.0
+post_hour                                      12.0                       12.0
+precip_day                                      NaN                        NaN
+rh_day                                          NaN                        NaN
+sled_per_bw                                     NaN                        NaN
+sled_per_bw_rank                                NaN                        NaN
+n_scratch_race                                    0                          0
+adj_scratch                                       0                          0
+placed_                                       False                      False
+cat                                            0頭絡み                       0頭絡み
+gate3                                         False                      False
+ryear                                          2023                       2023
+t3                                              0.0                        0.0
+trainer_top3_prior                              NaN                        NaN
+trainer_prior_n                                 0.0                        0.0
+trainer_30d_n                                   0.0                        0.0
+trainer_30d_top3                                NaN                        NaN
+stable_runners                                  2.0                        1.0
+trainer_top3_rel                                NaN                        NaN
+trainer_30d_rel                                 NaN                        NaN
+score_z                                    0.587141                  -1.764271
+short_rotation                                  NaN                        NaN
+mid_gap                                         NaN                        NaN
+long_gap                                        NaN                        NaN
+opp_weaker                                      NaN                        NaN
+opp_harder                                      NaN                        NaN
+prev_bad_improve                                NaN                        NaN
+prev_dnf_f                                      NaN                        NaN
+clock_top3                                      NaN                        NaN
+prev_close                                      NaN                        NaN
+moist_wetter                                    NaN                        NaN
+moist_drier                                     NaN                        NaN
+sled_down                                       NaN                        NaN
+jock_up                                         NaN                        NaN
+no_prev_f                                       1.0                        1.0
+thin                                            1.0                        1.0
+multi_stable                                    1.0                        0.0
+sled_bw_rel                                     NaN                        NaN
+h2h_vs_box                                      NaN                        NaN
+h2h_beat_box                                    NaN                        NaN
+validations/zero_hit_structure_deep_dive_20261228/_race_level_features.pkl (6959, 165)
+['rid', 'date', 'layer', 'hit', 'pay', 'zero', 'box', 'deadheat', 'placed', 'k_placed', 'n_placed', 'cat', 'trifecta_pay', 'race_no', 'moisture', 'field', 'modeled', 'year', 'month', 'k', 'n_runners', 'sd', 'gap12_sd', 'gap13_sd', 'gap23_sd', 'gap34_sd', 'gap35_sd', 'gap36_sd', 'top3_vs_rest_sd', 'entropy', 'top3_mass', 'box_mean_score_z', 'box_rank_sum', 'box_is_123', 'box_sled_up_max', 'box_sled_up_mean', 'box_sled_up30_n', 'box_sled_up50_n', 'box_days_max', 'box_days_mean', 'box_layoff60_n', 'box_short7_n', 'box_noprev_n', 'box_thin_n', 'box_career_min', 'box_career_mean', 'box_prevwin_n', 'box_prevtop3_n', 'box_prevbad_n', 'box_age_mean', 'box_age_max', 'box_pf_mean', 'box_pf_min', 'box_jockey_change_n', 'box_opp_harder_mean', 'box_placed_n', 'box_failed_n', 'axis_umaban', 'axis_pf', 'axis_mem', 'race_mem', 'axis_rank_is_box', 'race_noprev_share', 'race_thin_share', 'race_prevbad_share', 'race_career_mean', 'race_age_mean', 'out_prevbad_n', 'moist_absdiff_race', 'moist_prev_race_same_day', 'moist_jump_intraday', 'moist_prevday_mean', 'moist_jump_prevday', 'prod_reco', 'p_train2325', 'p_learn2324', 'p_val2025', 'p_test2026', 'p_check', 'post_hour', 'temp_c', 'precip_day', 'rh_day', 'weather_txt', 'race_name', 'race_cond', 'n_scratch_race', 'meeting_day', 'night', 'is0', 'is1', 'is2', 'is3', 'gate3', 'reco_1229', 'season', 'rband', 'fband', 'mband', 'tband', 'night_', 'pband', 'box_age', 'box_career', 'box_days', 'box_prev_finish', 'box_opp_diff', 'box_moist_diff', 'box_moist_absdiff', 'box_sled_diff', 'box_prev_margin', 'box_prev_adj_margin', 'box_clock_rank', 'box_prevclock_rank', 'box_prev_dnf', 'box_jockey_upgrade', 'box_sled_per_bw', 'box_noprev', 'box_layoff60', 'box_short7', 'box_prevbad', 'box_score_z', 'box_last5', 'box_career_top3', 'box_debut_or_thin', 'out_clock_rank', 'out_prev_margin', 'out_days', 'out_opp_diff', 'out_prev_finish', 'po_n', 'po_rank_mean', 'po_rank_max', 'po_rank_min', 'po_clock_rank', 'po_prev_margin', 'po_days', 'po_opp_diff', 'po_prev_finish', 'po_jockey_upgrade', 'po_score_z', 'fb_finish_mean', 'fb_n', 'clock_rank_gap_box_minus_out', 'placed_clock_rank', 'placed_clock_top3_n', 'box_clock_top3_n', 'clock_top3_outside_n', 'po_clock_top3_n', 'po_clock_rank_x', 'po_h2h', 'box_h2h_na', 'po_model_rank_mean', 'po_model_rank_max', 'po_model_rank_min', 'po_n_x', 'box_failed_finish', 'box_failed_n_x', 'placed_prev_margin', 'box_clock_bad_n', 'over', 'hidden2', 'hidden1', 'ztype2', 'sdq']
+                                                     0                         1
+rid                                       20230102-R01              20230102-R02
+date                                        2023-01-02                2023-01-02
+layer                                            ≥4歳平場                       ≤3歳
+hit                                                  0                         0
+pay                                                0.0                       0.0
+zero                                                 1                         0
+box                                              1-4-9                     3-8-9
+deadheat                                         False                     False
+placed                                           5-7-8                     2-5-8
+k_placed                                             0                         1
+n_placed                                             3                         3
+cat                                               0頭絡み                      1頭絡み
+trifecta_pay                                     17450                     86550
+race_no                                              1                         2
+moisture                                           1.9                       1.9
+field                                                9                         9
+modeled                                          False                      True
+year                                              2023                      2023
+month                                                1                         1
+k                                                    0                         1
+n_runners                                            9                         9
+sd                                            0.539223                  0.111749
+gap12_sd                                      0.102821                  0.032044
+gap13_sd                                      0.560549                  0.501765
+gap23_sd                                      0.457728                  0.469721
+gap34_sd                                      0.032459                  0.830757
+gap35_sd                                      0.366893                  1.104337
+gap36_sd                                      0.438196                  1.729414
+top3_vs_rest_sd                               1.443274                  1.931886
+entropy                                       0.873538                  0.806518
+top3_mass                                     0.609578                  0.758075
+box_mean_score_z                              0.962183                  1.287924
+box_rank_sum                                         6                         6
+box_is_123                                           1                         1
+box_sled_up_max                                    NaN                       NaN
+box_sled_up_mean                                   NaN                       NaN
+box_sled_up30_n                                      0                         0
+box_sled_up50_n                                      0                         0
+box_days_max                                       NaN                       NaN
+box_days_mean                                      NaN                       NaN
+box_layoff60_n                                       0                         0
+box_short7_n                                         0                         0
+box_noprev_n                                         3                         3
+box_thin_n                                           3                         3
+box_career_min                                     0.0                       0.0
+box_career_mean                                    0.0                       0.0
+box_prevwin_n                                        0                         0
+box_prevtop3_n                                       0                         0
+box_prevbad_n                                        0                         0
+box_age_mean                                       6.0                       3.0
+box_age_max                                        7.0                       3.0
+box_pf_mean                                   0.386978                  0.531162
+box_pf_min                                    0.338194                  0.497166
+box_jockey_change_n                                  0                         0
+box_opp_harder_mean                                NaN                       NaN
+box_placed_n                                         0                         1
+box_failed_n                                         3                         2
+axis_umaban                                          9                         8
+axis_pf                                       0.419012                  0.582071
+axis_mem                                         False                     False
+race_mem                                         False                     False
+axis_rank_is_box                                     1                         1
+race_noprev_share                                  1.0                       1.0
+race_thin_share                                    1.0                       1.0
+race_prevbad_share                                 0.0                       0.0
+race_career_mean                                   0.0                       0.0
+race_age_mean                                 6.555556                       3.0
+out_prevbad_n                                        0                         0
+moist_absdiff_race                                 NaN                       NaN
+moist_prev_race_same_day                           NaN                       1.9
+moist_jump_intraday                                NaN                       0.0
+moist_prevday_mean                                 NaN                       NaN
+moist_jump_prevday                                 NaN                       NaN
+prod_reco                                        False                     False
+p_train2325                                       True                      True
+p_learn2324                                       True                      True
+p_val2025                                        False                     False
+p_test2026                                       False                     False
+p_check                                          False                     False
+post_hour                                         12.0                      13.0
+temp_c                                            -5.8                      -5.6
+precip_day                                         NaN                       NaN
+rh_day                                             NaN                       NaN
+weather_txt                                          晴                         晴
+race_name                             ヨシムネの今年もキーン杯Ｂ４－９                ぐるぐる杯３歳Ｄ－５
+race_cond                                   混合　4歳以上 規定                  混合　3歳 規定
+n_scratch_race                                       0                         0
+meeting_day                                        1.0                       1.0
+night                                              0.0                       0.0
+is0                                                  1                         0
+is1                                                  0                         1
+is2                                                  0                         0
+is3                                                  0                         0
+gate3                                            False                      True
+reco_1229                                        False                      True
+season                                        冬(12-2月)                  冬(12-2月)
+rband                                             1-3R                      1-3R
+fband                                               9頭                        9頭
+mband                                          1.5-1.9                   1.5-1.9
+tband                                           -10〜-5                    -10〜-5
+night_                                              昼間                        昼間
+pband                                              NaN                       NaN
+box_age                                            6.0                       3.0
+box_career                                         0.0                       0.0
+box_days                                           NaN                       NaN
+box_prev_finish                                    NaN                       NaN
+box_opp_diff                                       NaN                       NaN
+box_moist_diff                                     NaN                       NaN
+box_moist_absdiff                                  NaN                       NaN
+box_sled_diff                                      NaN                       NaN
+box_prev_margin                                    NaN                       NaN
+box_prev_adj_margin                                NaN                       NaN
+box_clock_rank                                     NaN                       NaN
+box_prevclock_rank                                 NaN                       NaN
+box_prev_dnf                                       NaN                       NaN
+box_jockey_upgrade                                 NaN                       NaN
+box_sled_per_bw                                    NaN                       NaN
+box_noprev                                         1.0                       1.0
+box_layoff60                                       0.0                       0.0
+box_short7                                         0.0                       0.0
+box_prevbad                                        0.0                       0.0
+box_score_z                                   0.907155                  1.214266
+box_last5                                     0.405873                  0.636905
+box_career_top3                                    NaN                       NaN
+box_debut_or_thin                                  1.0                       1.0
+out_clock_rank                                     NaN                       NaN
+out_prev_margin                                    NaN                       NaN
+out_days                                           NaN                       NaN
+out_opp_diff                                       NaN                       NaN
+out_prev_finish                                    NaN                       NaN
+po_n                                               3.0                       2.0
+po_rank_mean                                       5.0                       6.0
+po_rank_max                                        6.0                       7.0
+po_rank_min                                        4.0                       5.0
+po_clock_rank                                      NaN                       NaN
+po_prev_margin                                     NaN                       NaN
+po_days                                            NaN                       NaN
+po_opp_diff                                        NaN                       NaN
+po_prev_finish                                     NaN                       NaN
+po_jockey_upgrade                                  NaN                       NaN
+po_score_z                                    0.323925                  -0.46523
+fb_finish_mean                                6.666667                       6.5
+fb_n                                               3.0                       2.0
+clock_rank_gap_box_minus_out                       NaN                       NaN
+placed_clock_rank                                  NaN                       NaN
+placed_clock_top3_n                                0.0                       0.0
+box_clock_top3_n                                   0.0                       0.0
+clock_top3_outside_n                               0.0                       0.0
+po_clock_top3_n                                    0.0                       0.0
+po_clock_rank_x                                    NaN                       NaN
+po_h2h                                             NaN                       NaN
+box_h2h_na                                         NaN                       NaN
+po_model_rank_mean                                 5.0                       6.0
+po_model_rank_max                                  6.0                       7.0
+po_model_rank_min                                  4.0                       5.0
+po_n_x                                             3.0                       2.0
+box_failed_finish                             6.666667                       6.5
+box_failed_n_x                                     3.0                       2.0
+placed_prev_margin                                 NaN                       NaN
+box_clock_bad_n                                    0.0                       0.0
+over                                              True                      True
+hidden2                                          False                     False
+hidden1                                          False                     False
+ztype2                        A BOX過大評価型(時計上位3にBOX馬なし)  A BOX過大評価型(時計上位3にBOX馬なし)
+sdq                                           sdQ4(割れ)                      sdQ2
+validations/zero_hit_structure_deep_dive_20261228/_races_enriched.pkl (6979, 102)
+['rid', 'date', 'layer', 'hit', 'pay', 'zero', 'box', 'deadheat', 'placed', 'k_placed', 'n_placed', 'cat', 'trifecta_pay', 'race_no', 'moisture', 'field', 'modeled', 'year', 'month', 'k', 'n_runners', 'sd', 'gap12_sd', 'gap13_sd', 'gap23_sd', 'gap34_sd', 'gap35_sd', 'gap36_sd', 'top3_vs_rest_sd', 'entropy', 'top3_mass', 'box_mean_score_z', 'box_rank_sum', 'box_is_123', 'box_sled_up_max', 'box_sled_up_mean', 'box_sled_up30_n', 'box_sled_up50_n', 'box_days_max', 'box_days_mean', 'box_layoff60_n', 'box_short7_n', 'box_noprev_n', 'box_thin_n', 'box_career_min', 'box_career_mean', 'box_prevwin_n', 'box_prevtop3_n', 'box_prevbad_n', 'box_age_mean', 'box_age_max', 'box_pf_mean', 'box_pf_min', 'box_jockey_change_n', 'box_opp_harder_mean', 'box_placed_n', 'box_failed_n', 'axis_umaban', 'axis_pf', 'axis_mem', 'race_mem', 'axis_rank_is_box', 'race_noprev_share', 'race_thin_share', 'race_prevbad_share', 'race_career_mean', 'race_age_mean', 'out_prevbad_n', 'moist_absdiff_race', 'moist_prev_race_same_day', 'moist_jump_intraday', 'moist_prevday_mean', 'moist_jump_prevday', 'prod_reco', 'p_train2325', 'p_learn2324', 'p_val2025', 'p_test2026', 'p_check', 'post_hour', 'temp_c', 'precip_day', 'rh_day', 'weather_txt', 'race_name', 'race_cond', 'n_scratch_race', 'meeting_day', 'night', 'is0', 'is1', 'is2', 'is3', 'gate3', 'reco_1229', 'season', 'rband', 'fband', 'mband', 'tband', 'night_', 'pband']
+                                         0             1
+rid                           20230102-R01  20230102-R02
+date                            2023-01-02    2023-01-02
+layer                                ≥4歳平場           ≤3歳
+hit                                      0             0
+pay                                    0.0           0.0
+zero                                     1             0
+box                                  1-4-9         3-8-9
+deadheat                             False         False
+placed                               5-7-8         2-5-8
+k_placed                                 0             1
+n_placed                                 3             3
+cat                                   0頭絡み          1頭絡み
+trifecta_pay                         17450         86550
+race_no                                  1             2
+moisture                               1.9           1.9
+field                                    9             9
+modeled                              False          True
+year                                  2023          2023
+month                                    1             1
+k                                        0             1
+n_runners                                9             9
+sd                                0.539223      0.111749
+gap12_sd                          0.102821      0.032044
+gap13_sd                          0.560549      0.501765
+gap23_sd                          0.457728      0.469721
+gap34_sd                          0.032459      0.830757
+gap35_sd                          0.366893      1.104337
+gap36_sd                          0.438196      1.729414
+top3_vs_rest_sd                   1.443274      1.931886
+entropy                           0.873538      0.806518
+top3_mass                         0.609578      0.758075
+box_mean_score_z                  0.962183      1.287924
+box_rank_sum                             6             6
+box_is_123                               1             1
+box_sled_up_max                        NaN           NaN
+box_sled_up_mean                       NaN           NaN
+box_sled_up30_n                          0             0
+box_sled_up50_n                          0             0
+box_days_max                           NaN           NaN
+box_days_mean                          NaN           NaN
+box_layoff60_n                           0             0
+box_short7_n                             0             0
+box_noprev_n                             3             3
+box_thin_n                               3             3
+box_career_min                         0.0           0.0
+box_career_mean                        0.0           0.0
+box_prevwin_n                            0             0
+box_prevtop3_n                           0             0
+box_prevbad_n                            0             0
+box_age_mean                           6.0           3.0
+box_age_max                            7.0           3.0
+box_pf_mean                       0.386978      0.531162
+box_pf_min                        0.338194      0.497166
+box_jockey_change_n                      0             0
+box_opp_harder_mean                    NaN           NaN
+box_placed_n                             0             1
+box_failed_n                             3             2
+axis_umaban                              9             8
+axis_pf                           0.419012      0.582071
+axis_mem                             False         False
+race_mem                             False         False
+axis_rank_is_box                         1             1
+race_noprev_share                      1.0           1.0
+race_thin_share                        1.0           1.0
+race_prevbad_share                     0.0           0.0
+race_career_mean                       0.0           0.0
+race_age_mean                     6.555556           3.0
+out_prevbad_n                            0             0
+moist_absdiff_race                     NaN           NaN
+moist_prev_race_same_day               NaN           1.9
+moist_jump_intraday                    NaN           0.0
+moist_prevday_mean                     NaN           NaN
+moist_jump_prevday                     NaN           NaN
+prod_reco                            False         False
+p_train2325                           True          True
+p_learn2324                           True          True
+p_val2025                            False         False
+p_test2026                           False         False
+p_check                              False         False
+post_hour                             12.0          13.0
+temp_c                                -5.8          -5.6
+precip_day                             NaN           NaN
+rh_day                                 NaN           NaN
+weather_txt                              晴             晴
+race_name                 ヨシムネの今年もキーン杯Ｂ４－９    ぐるぐる杯３歳Ｄ－５
+race_cond                       混合　4歳以上 規定      混合　3歳 規定
+n_scratch_race                           0             0
+meeting_day                            1.0           1.0
+night                                  0.0           0.0
+is0                                      1             0
+is1                                      0             1
+is2                                      0             0
+is3                                      0             0
+gate3                                False          True
+reco_1229                            False          True
+season                            冬(12-2月)      冬(12-2月)
+rband                                 1-3R          1-3R
+fband                                   9頭            9頭
+mband                              1.5-1.9       1.5-1.9
+tband                               -10〜-5        -10〜-5
+night_                                  昼間            昼間
+pband                                  NaN           NaN

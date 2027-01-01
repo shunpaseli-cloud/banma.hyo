@@ -1,0 +1,46 @@
+{
+ "kind": "prod_graded_p4_replacement",
+ "target_model": "P4_basebag+P3rank",
+ "date": "2027-01-02",
+ "mode": "dryrun",
+ "saved_at": "2027-01-01T23:14:51+09:00",
+ "prod_dir": "/workspace/banma-hyo/recovery/graded_reconstruct/test_20270102c",
+ "rule": "本番が重賞と判定したレースだけ、再建 box_p4_graded.csv のうち model 列に対象モデルを含む行の3頭BOXに差し替える。再建ファイルに無いレース・重賞以外は本番のまま。レースは見送らない。",
+ "decision": "2027年1月1日 16:10 ユーザー「重賞は再建のを使おう」、16:12 本番の重賞は P4_basebag+P3rank",
+ "race_skips": [
+  {
+   "race_id": "20270102-R12",
+   "reason": "rebuild_row_missing",
+   "models_for_race": []
+  }
+ ],
+ "graded_judgement": "本番保存 races.csv の layer==重賞（prod_predict.layer_of: selection_meta.is_grade）",
+ "rebuild_file": "/workspace/banma-v2-rebuild/share_for_lambda/daily_20270102/box_p4_graded.csv",
+ "rebuild_file_sha256": "27ac2cef4089918e27fd9fa6f60a2f6e1b5d8f02e1b9c16c62844fb0aaa84e94",
+ "rebuild_status": "ok",
+ "skip_log": "/workspace/banma-hyo/recovery/graded_reconstruct/test_20270102/ops_root/ops/runs/graded_p4/skip_20270102.jsonl",
+ "prod_races_sha256": "b02bb405353600bb240264fdbbc6587e6ca50d39d9f632dd09da288cd174c33f",
+ "graded_races_prod": [
+  "20270102-R08",
+  "20270102-R12"
+ ],
+ "replaced_races": [
+  "20270102-R08"
+ ],
+ "changed_races": [
+  "20270102-R08"
+ ],
+ "notes": [],
+ "fixed_horse_guard": {
+  "file": "/workspace/banma-hyo/recovery/graded_reconstruct/test_20270102/ops_root/ops/prod/fixed_horses.json",
+  "status": "ok",
+  "horses": [
+   "メムロボブサップ"
+  ],
+  "layers": [
+   "重賞"
+  ],
+  "instruction": "2027年1月1日 19:20 ユーザー「メムロボブサップは固定で入れといて」",
+  "applied": []
+ }
+}

@@ -1,0 +1,2 @@
+import { read } from "bot/box";
+const a=await read({path:"/workspace/banma_third_horse/scripts/01_build_horse_rows.py",offset:75,limit:60}); console.log(a.content);

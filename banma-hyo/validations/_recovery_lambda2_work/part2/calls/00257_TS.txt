@@ -1,0 +1,4 @@
+import { shell, read } from "bot/box";
+const r=await read({path:"/workspace/banma_rain_review_20261206/scripts/engine_base.py",limit:90});
+const s=await shell({command:`cd /workspace/banma_age_models; ls; ls outputs | head -40; grep -rn "Xex\\|X29" --include=*.py . | head -20`});
+console.log(r.content); console.log(s.stdout.slice(0,4000));

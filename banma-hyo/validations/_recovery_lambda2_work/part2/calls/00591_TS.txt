@@ -1,0 +1,7 @@
+import { read } from "bot/box";
+const f2=await read({path:"/workspace/banma-hyo/t211_transcript.txt", limit:30});
+const L2=f2.content.split("\n").filter(Boolean);
+const j2=JSON.parse(L2[14]); const res=j2.message.content.find((x:any)=>x.type==="tool_result").result as string;
+const s=res.indexOf("=====\n"); var CAP=res.slice(s+6).replace(/\n\[kept\][\s\S]*$/,"").replace(/<\/cursor_untrusted_data_redacted>[\s\S]*$/,"");
+var BC=res.slice(res.indexOf("#!/usr/bin/env python3"), s);
+console.log(CAP.length, CAP.slice(0,1500)); console.log("BC", BC.length);

@@ -1,0 +1,68 @@
+---
+pid: 183527
+cwd: "/workspace/banma-confidence-dates/frontend"
+command: "cat > frontend/src/predictionVersion.js <<'JS'\nimport version from './data/prediction_version.json'\nexport const SNAPSHOT_META=version\nexport function versionStatus(expected,published){return typeof published?.version!=='string'?'unverified':published.version===expected?'current':'mismatch'}\nJS\npython3 - <<'PY'\nfrom pathlib import Path\np=Path('frontend/src/predictionSnapshot.js');s=p.read_text().replace(\"import version from './data/prediction_version.json'\\nexport const SNAPSHOT_META=version\", \"import {SNAPSHOT_META as version} from './predictionVersion.js'\\nexport {SNAPSHOT_META,versionStatus} from './predictionVersion.js'\");s=s[:s.index('export function versionStatus')] if 'export function versionStatus' in s else s;p.write_text(s)\np=Path('frontend/src/App.jsx');s=p.read_text().replace(\"import { forecastReady } from './forecastReady.js'\", \"import SnapshotInfo from './components/SnapshotInfo.jsx'\")\ns=s.replace(\"lazy(()=>Promise.all([import('./components/RaceList.jsx'),forecastReady()]).then(([view])=>view))\", \"lazy(()=>import('./components/RaceList.jsx'))\")\ns=s.replace(\"lazy(()=>Promise.all([import('./components/ConfidenceRank.jsx'),forecastReady()]).then(([view])=>view))\", \"lazy(()=>import('./components/ConfidenceRank.jsx'))\")\ns=s.replace(\"  const [date,\", \"  const [versionBlocked,setVersionBlocked]=useState(false)\\n  const [date,\")\ns=s.replace('      <main>', '      <SnapshotInfo onBlocked={setVersionBlocked}/>\\n      <main>\\n       {versionBlocked?<p className=\"notice\" role=\"alert\">保存版が一致しないため予想表示を停止しています。新版へ自動更新中です。</p>:<>')\ns=s.replace('      </main>', '       </>}\\n      </main>');p.write_text(s)\np=Path('frontend/src/components/ConfidenceResults.jsx');s=p.read_text().replace('href={`./confidence-results.json?v=${SNAPSHOT_META.version}`}', 'href={`./prediction-history/${SNAPSHOT_META.version}/prediction-snapshot.json`}');p.write_text(s)\nPY\ncat > frontend/src/components/SnapshotInfo.jsx <<'JS'\nimport {useEffect,useState} from 'react'\nimport Disclosure from './Disclosure.jsx'\nimport {SNAPSHOT_META,versionStatus} from '../predictionVersion.js'\nexport function reloadTarget(href,publishedVersion){const target=new URL(href);if(target.searchParams.get('_snapshot')===publishedVersion)return null;target.searchParams.set('_snapshot',publishedVersion);return target.href}\nexport default function SnapshotInfo({onBlocked}){\n const [status,setStatus]=useState('checking')\n useEffect(()=>{\n  const controller=new AbortController()\n  fetch(`${import.meta.env.BASE_URL}prediction-version.json?check=${Date.now()}`,{cache:'no-store',signal:controller.signal}).then(r=>{if(!r.ok)throw new Error('Version unavailable');return r.json()}).then(published=>{\n   const next=versionStatus(SNAPSHOT_META.version,published);setStatus(next);onBlocked?.(next==='mismatch')\n   if(next==='mismatch'){const target=reloadTarget(location.href,published.version);if(target)location.replace(target)}\n  }).catch(error=>{if(error.name!=='AbortError')setStatus('unverified')})\n  return()=>controller.abort()\n },[onBlocked])\n const old=SNAPSHOT_META.legacy?.prestart_summary\n const prefix=`${import.meta.env.BASE_URL}prediction-history/`\n return <aside className=\"snapshot-info\" data-snapshot-version={SNAPSHOT_META.version}>\n  <p className=\"meta\">共通保存版 {SNAPSHOT_META.version}<br/>保存 {SNAPSHOT_META.generated_at_asia_tokyo} JST。天候が変わっても、この版の主予想は変わりません。</p>\n  {status==='unverified'&&<p className=\"notice\">最新版の確認はできませんでした。同一の保存版を表示しており、ライブ再計算は行いません。</p>}\n  {status==='mismatch'&&<p className=\"notice\">新しい保存版への更新が必要です。自動更新できない場合は、このページを開き直してください。</p>}\n  <Disclosure label=\"保存版の出典・旧版の事前成績\">\n   <p>11/6・7の新版は事後再計算です。現在取得した気象による参考照合で、当時の予想や事前成績には置き換えません。11/8は発走前保存です。</p>\n   {old&&<p>旧保存版の事前照合: {old.races}R／的中{old.hits}R · 想定投資 ¥{old.stake_yen.toLocaleString()}／払戻 ¥{old.return_yen.toLocaleString()}。新版とは合算しません。</p>}\n   <p>旧保存値はCLIの書出しであり、当時のブラウザ表示履歴そのものを証明するものではありません。</p>\n   <p><a href={`${prefix}${SNAPSHOT_META.version}/prediction-snapshot.json`}>この版の予想・気象・モデルhash</a> · <a href={`${prefix}${SNAPSHOT_META.version}/weather.json`}>取得した気象raw</a> · <a href={`${import.meta.env.BASE_URL}${SNAPSHOT_META.legacy.path}manifest.json`}>旧版の保全manifest</a></p>\n  </Disclosure>\n </aside>\n}\nJS\n# Keep result/learning tools optional; they may not recompute the displayed prediction.\ncat > frontend/src/components/RaceListTools.jsx <<'JS'\nimport {useState} from 'react'\nimport {accuracyReport,resetModel} from '../feedback.js'\nimport {autoFetchAll} from '../scraper.js'\nexport default function RaceListTools({races,onResults}){\n const [busy,setBusy]=useState(false),[msg,setMsg]=useState(''),acc=accuracyReport()\n const run=async()=>{if(busy)return;setBusy(true);try{const value=await autoFetchAll(races);if(value.skipped)setMsg(`取得間隔の制限中（あと${value.wait}秒）`);else{setMsg(`結果取得 ${value.results.filter(r=>r.ok).length}R。共通保存版の主予想は変更しません。`);onResults?.(value.results)}}catch(error){setMsg(String(error))}finally{setBusy(false)}}\n return <div><p>端末内の学習件数 {acc.n}。学習は主表示の保存版を更新しません。</p><button className=\"link\" disabled={busy} onClick={run}>結果を自動取得</button><button className=\"link\" onClick={()=>{resetModel();setMsg('端末内の学習をリセットしました。共通保存版は不変です。')}}>端末内の学習をリセット</button>{msg&&<p>{msg}</p>}</div>\n}\nJS\ncat > frontend/src/components/RaceList.jsx <<'JS'\nimport {useState,lazy,Suspense} from 'react'\nimport {listRaces} from '../lib/paginate.js'\nimport RaceCard from './RaceCard.jsx'\nimport Disclosure from './Disclosure.jsx'\nconst RaceListTools=lazy(()=>import('./RaceListTools.jsx'))\nconst PAGE=2\nexport default function RaceList({date}){\n const [races,setRaces]=useState(()=>listRaces({limit:PAGE,offset:0,date})),[status,setStatus]=useState({})\n const more=()=>{const next=listRaces({limit:PAGE,offset:races.items.length,date});setRaces(current=>({...next,items:[...current.items,...next.items]}))}\n return <section><div className=\"count\">{races.items.length} / {races.total} レース表示中</div>\n  {races.items.map(r=><RaceCard key={r.race_id} race={r} fetchStatus={status[r.race_id]}/>)}\n  {races.has_more?<button className=\"more\" onClick={more}>もっと見る</button>:<p className=\"end\">全レースを表示しました</p>}\n  <Disclosure label=\"結果取得・学習ツール\"><Suspense fallback={<p>ツールを読み込み中…</p>}><RaceListTools races={races.items} onResults={results=>setStatus(Object.fromEntries(results.map(r=>[r.race_id,r])))}/></Suspense></Disclosure>\n </section>\n}\nJS\npython3 - <<'PY'\nfrom pathlib import Path\np=Path('frontend/src/scraper.js');s=p.read_text().replace(\"import { predict, updateWithResult } from './feedback.js'\", \"import {savePrediction,updateWithResult} from './feedback.js'\\nimport {snapshotForRace} from './predictionSnapshot.js'\")\ns=s.replace('    predict(race, true) // 予想を保存してから結果で学習\\n    const _pr = predict(race); const _u = updateWithResult(race, results)', \"    const snapshot=snapshotForRace(race.race_id)\\n    if(snapshot?.prediction_status!=='available')throw new Error('保存予想なし。ライブ再計算での代替は行いません。')\\n    const _pr=snapshot.predictions\\n    for(const p of _pr)savePrediction(race.race_id,p.horse_id,p.score,p.pred_rank,p.features)\\n    const _u=updateWithResult(race,results)\")\np.write_text(s)\np=Path('frontend/src/styles/theme.css');s=p.read_text()+'''\\n.snapshot-info { margin:12px 0 20px; overflow-wrap:anywhere; }\\n.snapshot-info>.meta { line-height:1.75; }\\n.conf-band-title { font-size:1.05rem; padding-bottom:6px; border-bottom:1px solid var(--line); }\\n''';p.write_text(s)\nPY\nnpm run build -- --base=/banma.hyo/ --manifest"
+title: "Add automatic snapshot-version/cache repair, preserved legacy-performance disclosure and fully lazy learning tools without any primary live prediction"
+status: succeeded
+started_at: 2026-11-07T21:32:33.601Z
+running_for_ms: 3015     
+---
+--: line 1: frontend/src/predictionVersion.js: No such file or directory
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'frontend/src/predictionSnapshot.js'
+--: line 17: frontend/src/components/SnapshotInfo.jsx: No such file or directory
+--: line 48: frontend/src/components/RaceListTools.jsx: No such file or directory
+--: line 58: frontend/src/components/RaceList.jsx: No such file or directory
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'frontend/src/scraper.js'
+
+> banma-hyo-frontend@0.1.0 build
+> vite build --base=/banma.hyo/ --manifest
+
+vite v5.4.21 building for production...
+transforming...
+✓ 80 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 0.38 kB │ gzip:   0.29 kB
+dist/.vite/manifest.json                        1.91 kB │ gzip:   0.43 kB
+dist/assets/index-07BaJkyE.css                  7.09 kB │ gzip:   2.12 kB
+dist/assets/ConfidenceRank-D7SusPBx.js          0.97 kB │ gzip:   0.68 kB
+dist/assets/RaceLearning-CsdLU9gH.js            1.35 kB │ gzip:   0.93 kB
+dist/assets/ConfidenceResults-B-fzUE0h.js       2.01 kB │ gzip:   1.26 kB
+dist/assets/moisture-BTvoEkZD.js               10.27 kB │ gzip:   2.76 kB
+dist/assets/index-CbGxD0p-.js                 353.01 kB │ gzip:  74.83 kB
+dist/assets/RecommendationCard-C4iaOv22.js    499.70 kB │ gzip:  69.04 kB
+dist/assets/RaceList-Dn5LVCxj.js            1,431.12 kB │ gzip: 274.29 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.33s
+
+---
+exit_code: 0
+elapsed_ms: 3015
+ended_at: 2026-11-07T21:32:36.616Z
+---

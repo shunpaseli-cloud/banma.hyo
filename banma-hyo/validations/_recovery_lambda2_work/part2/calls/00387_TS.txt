@@ -1,0 +1,9 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const [r,u]=await Promise.all([shell({command:`cd /home/workdir/banma-hyo; ls ${O}/report_elo_mix_histlen.md ${O}/protected_before_emh.sha256 ${O}/s11_* 2>&1 | head -3; B=${O}/protected_after_lh4.sha256; sha256sum -c $B --quiet && echo CHECK_OK; awk '{print $2}' $B | xargs sha256sum > ${O}/protected_before_emh.sha256; wc -l < ${O}/protected_before_emh.sha256; cd ${O}; python3 -c "
+import pandas as pd
+A=pd.read_pickle('/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/A_horses.pkl'); print(A.columns.tolist())
+F=pd.read_pickle('B_feat_v5mb.pkl'); print([c for c in F.columns if 'elo' in c or c in ('key','log_starts','no_history','age_months')])
+print(F[['elo_0','elo_1']].describe().round(3).to_string())"; grep -n "elo" stageB_features_a22.py | head -20`}), checkSubscriptionUsage({})]);
+console.log(r.stdout.slice(-4000), r.stderr.slice(-300)); console.log(u.slice(0,100));

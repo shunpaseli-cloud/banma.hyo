@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`find / -name "sweeplib*" -not -path "/proc/*" 2>/dev/null | head; rg -n "YH_K|YH_Y" /workspace /home/workdir/banma-hyo -g '*.md' -g '*.json' -g '*.txt' 2>/dev/null | head -15; rg -ln "yh_k|YH\\b|prevday.*moist" /workspace/banma_alt_methods_20261214/elo/scripts/01_prod.py; rg -n "YH_K" /workspace/banma_alt_methods_20261214/elo/scripts/01_prod.py | head`, block_until_ms:180000});
+console.log(r.stdout.slice(0,5000));

@@ -1,0 +1,15 @@
+---
+pid: 521200
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('/workspace/banma_official_pdf_audit_2023_onward/parse_pdfs.py');s=p.read_text().replace(\"(\\\\d(?:[ \\\\t　]*\\\\d)?)\", \"(\\\\d(?:[ \\\\t　]*\\\\d){0,3})\");s=s.replace(\"rn=int(re.sub(r'\\\\s+','',h.group(1)));issues=[]\", \"rawrn=re.sub(r'\\\\s+','',h.group(1));rn=int(rawrn[:2]) if len(rawrn)==4 and rawrn[:2]==rawrn[2:] else int(rawrn);issues=[]\")\np.write_text(s)\nPY\nPYTHONPATH=/workspace/banma_official_pdf_audit_2023_onward/vendor python3 /workspace/banma_official_pdf_audit_2023_onward/independent_pdf_check.py > /workspace/banma_official_pdf_audit_2023_onward/independent_check.log 2> /workspace/banma_official_pdf_audit_2023_onward/independent_check_errors.log"
+title: "Normalize MuPDF's duplicated overprinted two-digit headings (1010,1111,1212) and repeat independent verification"
+status: succeeded
+started_at: 2026-11-09T00:24:03.154Z
+running_for_ms: 7303     
+---
+
+---
+exit_code: 0
+elapsed_ms: 7302
+ended_at: 2026-11-09T00:24:10.456Z
+---

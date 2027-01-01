@@ -1,0 +1,52 @@
+---
+pid: 984527
+cwd: "/home/workdir/banma-hyo/validations/k_top3mass_forward_20261220"
+command: "cd /home/workdir/banma-hyo/validations/k_top3mass_forward_20261220 && cat > /tmp/chk_y.py <<'PY'\nimport numpy as np, pandas as pd\na=np.load('../v3_replay_20261108_1214/outputs/y_data_and_raw_20261214.npz',allow_pickle=True)\nb=np.load('work/y_data_and_raw_ext.npz',allow_pickle=True)\nka={(r,u):i for i,(r,u) in enumerate(zip(a['rid'],a['u']))}\nmx={}\nfor j,(r,u) in enumerate(zip(b['rid'],b['u'])):\n    i=ka.get((r,u))\n    if i is None: continue\n    for k in ['N','R','H','mem','hs','class_up','LAG','OWN','S2_eff']:\n        x,y=a[k][i],b[k][j]\n        if np.isnan(x) and np.isnan(y): continue\n        d=abs(float(x)-float(y)) if not (np.isnan(x) or np.isnan(y)) else 999\n        mx[k]=max(mx.get(k,0),d)\n    if a['layer'][i]!=b['layer'][j]: mx['layer']=mx.get('layer',0)+1\nprint(mx)\ndf=pd.DataFrame({k:b[k] for k in ['rid','date','layer','subtype','LAG','OWN','S2_raw','S2_eff']}).drop_duplicates('rid')\nprint(df[df.date>='2026-12-19'].to_string())\nPY\npython3 /tmp/chk_y.py"
+status: succeeded
+started_at: 2026-12-20T01:21:46.769Z
+running_for_ms: 2068530  
+---
+{'mem': 0, 'hs': 0, 'LAG': 0, 'S2_eff': 0, 'class_up': 0, 'OWN': 0, 'N': 0, 'R': 0, 'H': 0}
+                rid        date     layer        subtype  LAG  OWN  S2_raw  S2_eff
+80743  20261219-R01  2026-12-19         Y         pure_3  2.6  NaN     NaN     2.6
+80753  20261219-R02  2026-12-19         Y         pure_2  2.4  NaN     NaN     2.4
+80763  20261219-R03  2026-12-19         Y         pure_2  2.4  NaN     NaN     2.4
+80773  20261219-R04  2026-12-19         Y         pure_2  2.4  NaN     NaN     2.4
+80783  20261219-R05  2026-12-19         Y         pure_2  2.4  NaN     NaN     2.4
+80792  20261219-R06  2026-12-19         Y  mixed_3_4plus  2.4  NaN     NaN     2.4
+80802  20261219-R07  2026-12-19         Y  mixed_3_4plus  2.4  NaN     NaN     2.4
+80811  20261219-R08  2026-12-19         Y         pure_3  2.4  NaN     NaN     2.4
+80820  20261219-R09  2026-12-19         Y  mixed_3_4plus  2.4  NaN     NaN     2.4
+80830  20261219-R10  2026-12-19  O_normal         pure_O  2.4  NaN     NaN     2.4
+80840  20261219-R11  2026-12-19  O_normal         pure_O  2.4  NaN     NaN     2.4
+80850  20261219-R12  2026-12-19  O_normal         pure_O  2.4  NaN     NaN     2.4
+80860  20261220-R01  2026-12-20         Y         pure_3  2.4  NaN     NaN     2.4
+80869  20261220-R02  2026-12-20         Y         pure_2  1.6  NaN     NaN     1.6
+80879  20261220-R03  2026-12-20         Y         pure_2  1.6  NaN     NaN     1.6
+80889  20261220-R04  2026-12-20  O_normal         pure_O  1.6  NaN     NaN     1.6
+80899  20261220-R05  2026-12-20  O_normal         pure_O  1.6  NaN     NaN     1.6
+80908  20261220-R06  2026-12-20  O_normal         pure_O  1.6  NaN     NaN     1.6
+80918  20261220-R07  2026-12-20         Y         pure_2  1.6  NaN     NaN     1.6
+80928  20261220-R08  2026-12-20         Y         pure_2  1.6  NaN     NaN     1.6
+80938  20261220-R09  2026-12-20  O_normal         pure_O  1.6  NaN     NaN     1.6
+80947  20261220-R10  2026-12-20  O_normal         pure_O  1.6  NaN     NaN     1.6
+80957  20261220-R11  2026-12-20  O_normal         pure_O  1.6  NaN     NaN     1.6
+80967  20261220-R12  2026-12-20  O_normal         pure_O  1.6  NaN     NaN     1.6
+80976  20261221-R01  2026-12-21         Y         pure_3  1.6  NaN     NaN     1.6
+80985  20261221-R02  2026-12-21         Y         pure_2  1.6  NaN     NaN     1.6
+80994  20261221-R03  2026-12-21         Y         pure_2  1.6  NaN     NaN     1.6
+81003  20261221-R04  2026-12-21         Y         pure_2  1.6  NaN     NaN     1.6
+81013  20261221-R05  2026-12-21         Y  mixed_3_4plus  1.6  NaN     NaN     1.6
+81022  20261221-R06  2026-12-21         Y         pure_3  1.6  NaN     NaN     1.6
+81032  20261221-R07  2026-12-21  O_normal         pure_O  1.6  NaN     NaN     1.6
+81042  20261221-R08  2026-12-21         Y         pure_2  1.6  NaN     NaN     1.6
+81052  20261221-R09  2026-12-21  O_normal         pure_O  1.6  NaN     NaN     1.6
+81061  20261221-R10  2026-12-21  O_normal         pure_O  1.6  NaN     NaN     1.6
+81071  20261221-R11  2026-12-21  O_normal         pure_O  1.6  NaN     NaN     1.6
+81079  20261221-R12  2026-12-21  O_graded         pure_O  1.6  NaN     NaN     1.6
+
+---
+exit_code: 0
+elapsed_ms: 2068530
+ended_at: 2026-12-20T03:25:51.015Z
+---

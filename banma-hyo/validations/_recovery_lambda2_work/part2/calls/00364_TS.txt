@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${O}; for f in s9_build_a20.log s9_build_a21.log; do echo == $f; tail -n 4 $f; done; ls -la B_feat_v*mb_a2[01].pkl B_race_v3mb_a2[01].pkl`});
+console.log(r.stdout);

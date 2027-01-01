@@ -1,0 +1,103 @@
+import { shell, writeFile } from "bot/box";
+await writeFile({path:N+"/mde_run.py",contents:`#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""mde: 最小検出差と候補の位置表（preregistered_mde.json）。既存の race-level 出力を読むだけ（再学習なし）。
+出力: mde_sigma_empirical.csv, mde_sim.csv, mde_positions.csv（新規名）"""
+import numpy as np, pandas as pd
+N='${N}'; V='${V}'; K=1.959964+0.841621; B=10000
+L=pd.read_csv(f'{N}/season_near_v3_race_level.csv'); L['date']=L.date.astype(str)
+base=L[L.version=='v4e相当'].set_index('rid')[['date','layer','band','hit','pay','box']].copy()
+base['year']=base.date.str[:4]
+def nb(b):
+    if isinstance(b,(frozenset,set)): return '-'.join(map(str,sorted(b)))
+    return str(b)
+CAND={}
+def from_rl(path,ver,name,src):
+    x=pd.read_csv(path); x=x[x.version==ver].set_index('rid')
+    CAND[name]=dict(src=src,hit=x.hit,pay=x.pay,box=x.box.astype(str) if 'box' in x else None,base='v4e')
+rl=lambda f:f'{N}/{f}'
+for v,nm in [('M1 O半減期0.5年','M1'),('M2 O半減期1年','M2（重賞込み）'),('M3 O半減期2年','M3'),('M4 学習窓1年','M4'),('M5 学習窓2年','M5'),('M6 層別（O 1年・Y 暦0.5年）','M6')]:
+    from_rl(rl('race_level.csv'),v,nm,'recency_weighted_20270101/race_level.csv')
+x=pd.read_csv(rl('o_half_race_level.csv'))
+for v in x.version.unique():
+    if v.startswith('M2flat') or v.startswith('P'): from_rl(rl('o_half_race_level.csv'),v,v.split('（')[0].split(' ')[0],'recency_weighted_20270101/o_half_race_level.csv')
+for v in ['O1 季節近接の半減期','O2 連続季節カーネル','O3 冬だけ前年冬を保つ','O4 冬は前年冬保持・他は半減期1年','Y1 0.92^n＋季節近接0.02','Y2 0.92^n＋季節近接0.10']:
+    from_rl(rl('season_near_v3_race_level.csv'),v,v.split(' ')[0],'recency_weighted_20270101/season_near_v3_race_level.csv')
+for v,nm in [('D090（0.90^n）','D090'),('D088（0.88^n）','D088')]: from_rl(rl('ydecay_race_level.csv'),v,nm,'recency_weighted_20270101/ydecay_race_level.csv')
+for v,nm in [('A（0.93 全部分）','A093'),('B（重のみ0.90）','B重0.90')]: from_rl(rl('ydecay2_race_level.csv'),v,nm,'recency_weighted_20270101/ydecay2_race_level.csv')
+po=pd.read_pickle(f'{V}/loop_redo_protocol_20270101/real_run_v4e_1/_race_out.pkl'); races=po['races']
+for c in ['C10','C14']:
+    cf=po['race_out'][c]['conf']; asm=po['race_out'][c]['asm']['expanding']
+    d=pd.Series(races).map(base.date).fillna('').values
+    useconf=np.array([x>='2024-01-01' for x in d])
+    h=np.where(useconf,cf['hit'],asm['hit']); p=np.where(useconf,cf['pay'],asm['pay']); bx=[nb(cf['box'][i]) if useconf[i] else nb(asm['box'][i]) for i in range(len(races))]
+    CAND[c]=dict(src='loop_redo_protocol_20270101/real_run_v4e_1/_race_out.pkl（2024年以降は conf、2023年以前は asm expanding）',hit=pd.Series(h,index=races),pay=pd.Series(p,index=races),box=pd.Series(bx,index=races),base='v4e')
+pw=pd.read_pickle(f'{V}/payout_weighted_20270101/v4e_component_weighted/_results.pkl'); pr=pw['races']
+for k,nm in [('B_sqrt_≥4歳平場のみ','配当重み ≥4歳平場 sqrt'),('B_cap_≥4歳平場のみ','配当重み ≥4歳平場 上限付き')]:
+    r=pw['RES'][k]; CAND[nm]=dict(src='payout_weighted_20270101/v4e_component_weighted/_results.pkl',hit=pd.Series(r['hit'],index=pr),pay=pd.Series(r['pay'],index=pr),box=pd.Series([nb(b) for b in r['box']],index=pr),base='v4e')
+cs=pd.read_csv(f'{V}/consensus_box_20270101/race_level_consensus.csv').set_index('rid')
+HB=dict(hit=cs.base_h,pay=cs.base_p,box=cs.box_base.astype(str),band=cs.band_prerace,layer=cs.layer,date=cs.date.astype(str))
+for rr in ['R1','R2']: CAND[f'合議BOX {rr}']=dict(src='consensus_box_20270101/race_level_consensus.csv',hit=cs[f'{rr}_h'],pay=cs[f'{rr}_p'],box=cs[f'box_{rr}'].astype(str),base='H')
+# 照合: 配当重み・C10 の v4e 再現（C0）
+c0=pw['RES']['C0_対照_重みなし再計算']; s=pd.Series(c0['hit'],index=pr).reindex(base.index); print('配当重み C0 vs v4e 的中不一致',int((s!=base.hit).sum()))
+PER={'2021〜2023年':('2021','2023'),'2024年':('2024','2024'),'2025年':('2025','2025'),'2026年':('2026','2026'),'2024〜2026年':('2024','2026')}
+SL=['全体','≤3歳','≥4歳平場','重賞','雨1.8-2.9']
+def frame(name):
+    c=CAND[name]
+    if c['base']=='v4e':
+        f=base.copy(); f['hA']=c['hit'].reindex(f.index); f['pA']=c['pay'].reindex(f.index); f['bA']=c['box'].reindex(f.index) if c['box'] is not None else None
+    else:
+        f=pd.DataFrame(dict(date=HB['date'],layer=HB['layer'],band=HB['band'],hit=HB['hit'],pay=HB['pay'],box=HB['box'])); f['year']=f.date.str[:4]
+        f['hA']=c['hit']; f['pA']=c['pay']; f['bA']=c['box']
+    f=f[f.hA.notna()&(f.date<='2026-12-21')]
+    return f
+rng=np.random.default_rng(20270101); WM={}
+def W(days,key):
+    if key not in WM:
+        D=len(days); idx=rng.integers(0,D,size=(B,D)); M=np.zeros((B,D),np.float32)
+        for b in range(B): M[b]=np.bincount(idx[b],minlength=D)
+        WM[key]=M
+    return WM[key]
+rows=[]
+for name,c in CAND.items():
+    f=frame(name)
+    for pn,(a,b) in PER.items():
+        g=f[(f.year>=a)&(f.year<=b)]
+        if len(g)==0: continue
+        days=np.array(sorted(g.date.unique())); di={d:i for i,d in enumerate(days)}; Wm=W(days,(c['base'],pn,len(days)))
+        for sl in SL:
+            y=g if sl=='全体' else (g[g.band==sl] if sl.startswith('雨') else g[g.layer==sl])
+            if len(y)==0: continue
+            dd=y.date.map(di).values.astype(int)
+            dh=np.bincount(dd,weights=(y.hA-y.hit).values,minlength=len(days)); dp=np.bincount(dd,weights=(y.pA-y.pay).values,minlength=len(days)); nr=np.bincount(dd,minlength=len(days)).astype(float)
+            Hs=Wm@dh; Ns=Wm@nr; R=np.where(Ns>0,(Wm@dp)/(Ns*600)*100,np.nan)
+            chg=float((y.bA.astype(str)!=y.box.astype(str)).mean()) if y.bA is not None else np.nan
+            rows.append(dict(candidate=name,base=('v4e相当' if c['base']=='v4e' else 'H_prev_all3'),period=pn,slice=sl,races=len(y),changed_frac=round(chg,4),
+               hits_base=int(y.hit.sum()),hits_cand=int(y.hA.sum()),d_hits=float(y.hA.sum()-y.hit.sum()),sd_hits=round(float(np.std(Hs)),3),
+               roi_base=round(y.pay.sum()/(len(y)*6),2),roi_cand=round(y.pA.sum()/(len(y)*6),2),d_roi=round((y.pA.sum()-y.pay.sum())/(len(y)*6),3),sd_roi=round(float(np.nanstd(R)),3),src=c['src']))
+E=pd.DataFrame(rows); E['mde_hits']=(K*E.sd_hits).round(2); E['mde_roi']=(K*E.sd_roi).round(2)
+E.to_csv(f'{N}/mde_sigma_empirical.csv',index=False,encoding='utf-8-sig')
+# 方法B シミュレーション
+rs=np.random.default_rng(20270101); sim=[]
+for pn,(a,b) in PER.items():
+    g=base[(base.year>=a)&(base.year<=b)&(base.date<='2026-12-21')]
+    for sl in ['全体','≤3歳','≥4歳平場','重賞']:
+        y=g if sl=='全体' else g[g.layer==sl]
+        n=len(y); h=y.hit.values.astype(float); p=y.pay.values
+        grp=(y.layer+'|'+y.year).values; ug={k:np.where(grp==k)[0] for k in np.unique(grp)}
+        for fr in [0.02,0.05,0.10,0.25,0.50,1.00]:
+            DH=[];DR=[]
+            for it in range(2000):
+                ch=rs.random(n)<fr; hA=h.copy(); pA=p.copy()
+                for k,ix in ug.items():
+                    m=ix[ch[ix]]
+                    if len(m): j=rs.choice(ix,len(m)); hA[m]=h[j]; pA[m]=p[j]
+                DH.append(hA.sum()-h.sum()); DR.append((pA.sum()-p.sum())/(n*6))
+            sim.append(dict(period=pn,slice=sl,races=n,f=fr,sd_hits=round(float(np.std(DH)),3),sd_roi=round(float(np.std(DR)),3),mde_hits=round(K*float(np.std(DH)),2),mde_roi=round(K*float(np.std(DR)),2)))
+S=pd.DataFrame(sim); S.to_csv(f'{N}/mde_sim.csv',index=False,encoding='utf-8-sig')
+pd.set_option('display.width',250); pd.set_option('display.max_rows',500)
+print(S[S.f==0.10].to_string())
+print(E[(E.period=='2024〜2026年')&(E.slice.isin(['全体','≥4歳平場']))][['candidate','slice','changed_frac','d_hits','mde_hits','d_roi','mde_roi']].to_string())
+`});
+const r=await shell({command:`cd ${N}; PYTHONDONTWRITEBYTECODE=1 timeout 760 python3 mde_run.py 2>&1 | grep -v Warn | tail -80`,block_until_ms:780000});
+console.log(r.stdout.slice(-10000), r.stderr.slice(-400));

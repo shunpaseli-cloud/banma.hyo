@@ -1,0 +1,18 @@
+---
+pid: 739276
+cwd: "/workspace/banma_record_rank_features"
+command: "cd /workspace/banma_record_rank_features && cat > leakage_audit.py <<'E'\nimport json, sys, numpy as np, copy; sys.path.insert(0,'.')\nimport card_pipeline as P, build as B\nraces=json.load(open(B.U)); base=json.load(open('wf_preds.json')); baserec=json.load(open('record_features.json'))['min5']\nF2a=P.F1+['top3_rank_pct','top3_rank_missing']\ndates=sorted({r['date'] for r in races if r['date']>='2023-01-01'})\nrng=np.random.default_rng(280); sample=sorted(rng.choice([d for d in dates if d[8:]>='10'],4,replace=False).tolist())\nout=[]\nfor D in sample:\n    rp=copy.deepcopy(races); g=np.random.default_rng(11)\n    for r in rp:\n        if r['date']>=D:\n            st=[h for h in r['horses'] if h['starter']]; perm=g.permutation(len(st))+1\n            for h,f in zip(st,perm): h['finish']=int(f); h['status']='finished'\n    fr=P.build_features(rp); rec=B.record_feats(rp); fr=B.attach(fr,rec,5)\n    preds,_=P.walk_forward(fr,F2a,only_months=[D[:7]])\n    key=D.replace('-','')\n    same=[x for x in preds if x[:8]==key]; later=[x for x in preds if x[:8]>key]\n    recsame=all([dict(no=x['no'],rec=x['rec'],pct=x['f']['top3_rank_pct'],miss=x['f']['top3_rank_missing']) for x in r['rows']]==baserec[r['rid']]['rows'] for r in fr if r['date']==D)\n    o=dict(date=D,races_on_date=len(same),preds_bit_identical=all(preds[x]==base['M2a_min5'][x] for x in same),record_features_identical=bool(recsame),\n           later_races_in_month=len(later),later_preds_changed=sum(preds[x]!=base['M2a_min5'][x] for x in later))\n    print(o,flush=True); out.append(o)\n# explicit date check: every stored record feature's last start < race date\nbad=sum(1 for rid,r in baserec.items() for x in r['rows'] if x['rec'].get('last') and x['rec']['last']>=r['date'])\njson.dump(dict(method='finishes of all races dated >= D randomized; record stats + card features rebuilt; month refit; same-day predictions must be bit-identical, later same-month predictions expected to change',\n  checks=out,history_last_start_not_before_race_date_violations=bad,standardization='card_pipeline.walk_forward computes mu/sd from training months (date < month start) only',\n  all_pass=all(x['preds_bit_identical'] and x['record_features_identical'] for x in out) and bad==0),open('leakage_audit.json','w'),indent=1)\nE\nsleep 60; cat run_wf.log"
+title: "Write leakage audit; check progress"
+status: succeeded
+started_at: 2026-11-09T12:16:17.714Z
+running_for_ms: 60110    
+---
+features 8498 33.52730202674866
+M1 68.80831980705261
+min5 98.72377228736877
+
+---
+exit_code: 0
+elapsed_ms: 60109
+ended_at: 2026-11-09T12:17:17.823Z
+---

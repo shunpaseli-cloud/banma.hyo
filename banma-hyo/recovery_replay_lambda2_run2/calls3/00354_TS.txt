@@ -1,0 +1,4 @@
+import { read, writeFile, shell } from "bot/box";
+let s=(await read({path:O+"/stageD_evaluate_v4e.py",limit:400})).content;
+// read returns with line numbers? check
+console.log(s.slice(0,120));

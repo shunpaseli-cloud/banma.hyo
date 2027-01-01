@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`rg -n "YH_K|A1|sweeplib|wv" /workspace/banma_seasonal_v3_20261214/scripts/03_eval.py /workspace/banma_winter_temp_moisture_20261214/scripts/wlib.py | head -30`});
+console.log(r.stdout.slice(0,5000));

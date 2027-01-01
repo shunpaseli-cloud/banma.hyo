@@ -1,0 +1,358 @@
+{
+ "protocol": "protocol.md",
+ "status": "draft_not_frozen",
+ "max_candidates_total": 24,
+ "max_single_candidates": 20,
+ "max_combinations": 4,
+ "max_grid_points_per_candidate": 3,
+ "selection_years": [
+  2020,
+  2021,
+  2022,
+  2023
+ ],
+ "warmup_years": [
+  2019
+ ],
+ "splits": [
+  "expanding",
+  "rolling2y"
+ ],
+ "baseline_source": {
+  "2020": "reconstructed",
+  "2021": "reconstructed",
+  "2022": "reconstructed",
+  "2023": "existing_H_prev_all3"
+ },
+ "votes_required": 6,
+ "votes_total": 8,
+ "holm_alpha_roi": 0.2,
+ "bootstrap_reps": 2000,
+ "bootstrap_seed": 20270101,
+ "layer_guard": {
+  "min_races": 500,
+  "roi_drop_pt": 3,
+  "layers": [
+   "≤3歳",
+   "≥4歳平場"
+  ]
+ },
+ "start_conditions": {
+  "period": "2023-01-02..2026-12-21",
+  "full": {
+   "overall": 80,
+   "≤3歳": 75,
+   "≥4歳平場": 72
+  },
+  "fallback_A": {
+   "overall": 70,
+   "≤3歳": 70,
+   "≥4歳平場": 65
+  }
+ },
+ "candidates": [
+  {
+   "id": "C01",
+   "kind": "feature",
+   "side": "penalty_only",
+   "scope": "all",
+   "desc": "H2減点のみ lam1 強さ0.5",
+   "grid": [
+    "lam1_s0.5"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C02",
+   "kind": "feature",
+   "side": "penalty_only",
+   "scope": "all",
+   "desc": "H2減点のみ lam100 強さ0.5",
+   "grid": [
+    "lam100_s0.5"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C03",
+   "kind": "feature",
+   "side": "penalty_only",
+   "scope": "all",
+   "desc": "H2減点のみ lam100 強さ0.25",
+   "grid": [
+    "lam100_s0.25"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C04",
+   "kind": "feature",
+   "side": "penalty_only",
+   "scope": "≥4歳平場",
+   "desc": "H2減点のみを≥4歳平場だけに適用",
+   "grid": [
+    "lam1_s0.5",
+    "lam100_s0.5"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C05",
+   "kind": "feature",
+   "side": "penalty_only",
+   "scope": "≤3歳",
+   "desc": "H2減点のみを≤3歳だけに適用",
+   "grid": [
+    "lam1_s0.5",
+    "lam100_s0.5"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C06",
+   "kind": "feature",
+   "side": "bonus_only",
+   "scope": "all",
+   "desc": "H2の加点側だけ",
+   "grid": [
+    "lam1_s0.5",
+    "lam100_s0.5"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C07",
+   "kind": "feature",
+   "side": "penalty_only",
+   "scope": "all",
+   "desc": "生涯通算成績の減点のみ",
+   "grid": [
+    "w0.1",
+    "w0.2",
+    "w0.3"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C08",
+   "kind": "feature",
+   "side": "penalty_only",
+   "scope": "all",
+   "desc": "過去の出走取消回数の減点",
+   "grid": [
+    "w0.05",
+    "w0.1",
+    "w0.2"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C09",
+   "kind": "feature",
+   "side": "bonus_only",
+   "scope": "≤3歳",
+   "desc": "≤3歳で中止の少ない馬に加点",
+   "grid": [
+    "w0.05",
+    "w0.1",
+    "w0.2"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C10",
+   "kind": "feature",
+   "side": "bonus_only",
+   "scope": "≤3歳",
+   "desc": "≤3歳で生産牧場＋馬主の過去3着内率に加点",
+   "grid": [
+    "w0.05",
+    "w0.1",
+    "w0.2"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C11",
+   "kind": "feature",
+   "side": "both",
+   "scope": "all",
+   "desc": "制裁・事故メモ（斜行、能力再検査）の履歴",
+   "grid": [
+    "w0.05",
+    "w0.1",
+    "w0.2"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C12",
+   "kind": "feature",
+   "side": "both",
+   "scope": "all",
+   "desc": "騎手の過去3着内率",
+   "grid": [
+    "w0.05",
+    "w0.1",
+    "w0.2"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C13",
+   "kind": "moisture_switch",
+   "side": "n/a",
+   "scope": "≤3歳",
+   "desc": "重帯は必ず雨モデルを使う",
+   "grid": [
+    "fixed"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C14",
+   "kind": "moisture_switch",
+   "side": "n/a",
+   "scope": "≤3歳",
+   "desc": "雨帯でモデルをなだらかに切り替える",
+   "grid": [
+    "ramp_narrow",
+    "ramp_wide"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C15",
+   "kind": "moisture_switch",
+   "side": "n/a",
+   "scope": "all",
+   "desc": "切替の水分を前日予測と直前レースの中間にする",
+   "grid": [
+    "mid"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C16",
+   "kind": "model_structure",
+   "side": "n/a",
+   "scope": "≤3歳",
+   "desc": "≤3歳リッジの正則化の強さ",
+   "grid": [
+    "lam_x0.5",
+    "lam_x1",
+    "lam_x2"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C17",
+   "kind": "model_structure",
+   "side": "n/a",
+   "scope": "≥4歳平場",
+   "desc": "≥4歳平場PLの季節重みH50の有無",
+   "grid": [
+    "H50_on",
+    "H50_off"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C18",
+   "kind": "model_structure",
+   "side": "n/a",
+   "scope": "≤3歳",
+   "desc": "学習の減衰0.92^経過開催日数を変える",
+   "grid": [
+    "0.88",
+    "0.92",
+    "0.96"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C19",
+   "kind": "layer_split",
+   "side": "n/a",
+   "scope": "重賞",
+   "desc": "重賞を≥4歳平場モデルのスコアで代用",
+   "grid": [
+    "age4_pl"
+   ],
+   "stake": "3頭BOX"
+  },
+  {
+   "id": "C20",
+   "kind": "bet_addon",
+   "side": "n/a",
+   "scope": "all",
+   "desc": "雨帯×slowのときだけ4頭目を足す（補う版）",
+   "grid": [
+    "frozen_threshold"
+   ],
+   "stake": "条件付き4頭BOX"
+  }
+ ],
+ "excluded": [
+  {
+   "item": "能力検査",
+   "reason": "history2019_ability_test: 拡大型341的中・89.95%、移動窓343・94.30%"
+  },
+  {
+   "item": "血統の加点",
+   "reason": "pedigree: 前向き18通りすべて回収率−2.2〜−20.0pt"
+  },
+  {
+   "item": "若駒×父勝率の4頭目",
+   "reason": "young_sire_4th: 回収率87.53%"
+  },
+  {
+   "item": "補正持ち時計",
+   "reason": "adjusted_time_salvage: 前向き71〜83%"
+  },
+  {
+   "item": "2019年からの学習期間延長ブレンド",
+   "reason": "history2019_ability_test: 344的中・86.03%"
+  },
+  {
+   "item": "目的関数の置き換え",
+   "reason": "objective_resweep: PL 76.98%、NDCG 82.14%、Top-3 77.46%"
+  },
+  {
+   "item": "再建ボットの単一CatBoost",
+   "reason": "rebuild_data_usability: 最良94.36%"
+  },
+  {
+   "item": "B1＋乾馬場対戦歴",
+   "reason": "forward_check_b1_h2h: 357的中・88.32%"
+  },
+  {
+   "item": "A+B+C 3点セット",
+   "reason": "abc_set_check: 前向き≤3歳 回収率−7.13pt"
+  },
+  {
+   "item": "4〜10位の型による入れ替え",
+   "reason": "missed_horse_profile: 23通りすべて的中が基準未満"
+  },
+  {
+   "item": "生産牧場の過去勝率の全体加点",
+   "reason": "data_dig v4: 341的中・87.94%"
+  },
+  {
+   "item": "無条件の4頭目・重馬場×補正時計の4頭目",
+   "reason": "fourth_horse_*: 回収率低下"
+  },
+  {
+   "item": "見送り・フィルタ全般",
+   "reason": "ユーザー指示 1月1日 14:59「レースを絞るのはなし」"
+  },
+  {
+   "item": "騎手×馬の相性、厩舎×騎手のコンビ",
+   "reason": "却下済み"
+  },
+  {
+   "item": "オッズ、人気、当日馬体重",
+   "reason": "発走前データ限定"
+  }
+ ]
+}

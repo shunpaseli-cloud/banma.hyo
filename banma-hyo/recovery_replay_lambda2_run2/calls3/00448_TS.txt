@@ -1,0 +1,25 @@
+import { read, writeFile, shell } from "bot/box";
+import { parse } from "lib/csv";
+import { checkSubscriptionUsage } from "bot/support";
+const um=JSON.stringify(await checkSubscriptionUsage({} as any)).match(/([\d.]+)% used/)?.[1];
+const R=parse((await read({path:N+"/o_half_results.csv",limit:8000})).content.replace(/^\ufeff/,""),{headers:true}) as any[];
+const vers=[...new Set(R.map((r:any)=>r.version))];
+const f=(r:any)=>r&&r.races&&r.races!=="0"?`${r.hits} / ${r.hit_rate}% / ${r.roi} / ${r.roi_ex_top3} / ${r.zero}`:"—";
+const SL=["全体","≥4歳平場","≤3歳","重賞","水分帯 乾<1.8","水分帯 雨1.8-2.9","水分帯 重≥3.0","≥4歳平場×乾<1.8","≥4歳平場×雨1.8-2.9","≥4歳平場×重≥3.0"];
+let md="";
+for(const per of ["2021-2023（選択）","2024-2026（確認）","2021","2022","2023","2024","2025","2026"]){
+  md+=`\n#### ${per}\n\n| 版 | ${SL.join(" | ")} |\n|${"---|".repeat(SL.length+1)}\n`;
+  for(const v of vers){const g=(s:string)=>R.find((x:any)=>x.version===v&&x.period===per&&x.slice===s); if(!g("全体"))continue; md+=`| ${v} | ${SL.map(s=>f(g(s))).join(" | ")} |\n`;}}
+const dg=(await read({path:N+"/o_half_diag.csv"})).content.replace(/^\ufeff/,"");
+const D=parse(dg,{headers:true}) as any[];
+const drow=(lab:string,k:string)=>`| ${lab} | ${D.map((x:any)=>x[k]).join(" | ")} |\n`;
+let dt=`| 観点 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |\n|---|---|---|---|---|---|---|\n`;
+dt+=drow("平場レース数","races")+drow("v4e 平場 的中数","v4e_hits")+drow("M2 平場 的中数","M2_hits")+drow("v4e 平場 回収率","v4e_roi")+drow("M2 平場 回収率","M2_roi")
++drow("D1 履歴なしの割合%","D1_no_history")+drow("D1 前走から730日超の割合%","D1_gap_over730")+drow("D1 平場初出走の割合%","D1_new_in_flat")
++drow("D2 乾%","D2_dry")+drow("D2 雨%","D2_rain")+drow("D2 重%","D2_heavy")
++drow("D3 class_change≠0 の割合%","D3_class_change_nz")+drow("D3 クラス（cval）の種類数","D3_n_cval")
++drow("D4 払戻差の合計（M2−v4e, 円）","D4_dpay_total")+drow("D4 得した上位3レース（円）","D4_dpay_top3_gain")+drow("D4 損した上位3レース（円）","D4_dpay_top3_loss")+drow("D4 上位3レース（得・損）を除いた差（円）","D4_dpay_ex_extremes")
++drow("D5 冬（12〜2月）の的中差","D5_dh_winter")+drow("D5 冬以外の的中差","D5_dh_other")+drow("D5 冬の払戻差（円）","D5_dpay_winter")+drow("D5 冬以外の払戻差（円）","D5_dpay_other")
++drow("D6 学習レース数（月平均）","D6_n_train")+drow("D6 季節重みのみの Σw","D6_sumw_base")+drow("D6 半減期1年での Σw","D6_sumw_half1")+drow("D6 残る重みの割合","D6_ratio")
++drow("D7 BOX が変わったレース","D7_changed")+drow("D7 変わった割合%","D7_changed_pct")+drow("D7 的中が増えた","D7_gain")+drow("D7 的中が減った","D7_loss")+drow("D7 増えた分の払戻（円）","D7_gain_pay")+drow("D7 減った分の払戻（円）","D7_loss_pay")+drow("D7 変化レースの平均頭数","D7_chg_mean_n")+drow("D7 変化レースのうち重%","D7_chg_heavy")+drow("D7 変化レースのうち冬%","D7_chg_winter");
+var MD=md, DT=dt, UM=um; console.log(md.length, dt.length, um);

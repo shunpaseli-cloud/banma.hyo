@@ -1,0 +1,15 @@
+---
+pid: 108842
+cwd: "/workspace"
+command: "set -e\nOUT=/workspace/banma_u4_display/screenshots\nCHROME='google-chrome-stable --headless=new --disable-gpu --no-sandbox --disable-dev-shm-usage --hide-scrollbars --force-device-scale-factor=1'\n\nshot() {\n  local w=\"$1\" h=\"$2\" name=\"$3\" url=\"$4\"\n  local dir=\"/tmp/chrome-ss/$name\"\n  rm -rf \"$dir\"\n  mkdir -p \"$dir\"\n  # virtual-time-budget lets the SPA render; dump-dom confirms no U4 in the live DOM\n  $CHROME --user-data-dir=\"$dir\" --window-size=\"${w},${h}\" \\\n    --virtual-time-budget=20000 \\\n    --screenshot=\"$OUT/${name}.png\" \\\n    --dump-dom \\\n    \"$url\" > \"$OUT/${name}.dom.html\" 2>\"$OUT/${name}.chrome.log\"\n  echo \"WROTE $OUT/${name}.png $(wc -c < \"$OUT/${name}.png\") bytes  dom=$(wc -c < \"$OUT/${name}.dom.html\")\"\n}\n\n# prediction + results at 1280 and ~320\nshot 1280 1800 pred-1123-1280 \"https://shunpaseli-cloud.github.io/banma.hyo/?date=2026-11-23\"\nshot 320 2200 pred-1123-320 \"https://shunpaseli-cloud.github.io/banma.hyo/?date=2026-11-23\"\nshot 1280 1800 results-1123-1280 \"https://shunpaseli-cloud.github.io/banma.hyo/?view=results&date=2026-11-23\"\nshot 320 2200 results-1123-320 \"https://shunpaseli-cloud.github.io/banma.hyo/?view=results&date=2026-11-23\"\n\necho '=== U4 in dumped DOM? ==='\nrg -n 'U4|u4-reference|迷い度|未記録|U4版|買い目未使用' \"$OUT\"/*.dom.html || echo 'no U4 strings in any dumped DOM'\necho '=== page titles / key markers ==='\nrg -n 'ばん馬表|11/23|2026-11-23|推奨|見送り|結果|三連' \"$OUT\"/*.dom.html | head -40\nls -la \"$OUT\"\n"
+title: "Screenshot live 11/23 prediction and results at 1280 and 320"
+status: failed   
+started_at: 2026-11-24T12:02:46.860Z
+running_for_ms: 172436   
+---
+
+---
+exit_code: unknown
+elapsed_ms: 172436
+ended_at: 2026-11-24T12:05:39.296Z
+---

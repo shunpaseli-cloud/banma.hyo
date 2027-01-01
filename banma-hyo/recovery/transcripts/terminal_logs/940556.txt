@@ -1,0 +1,54 @@
+---
+pid: 171686
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('frontend/tests/readable-ui.mjs');s=p.read_text().replace(\"  assert.equal(JSON.stringify(data),before)\",\"\"\"  const unavailableRace={race_id:'unknown',race_date:'2099-01-01',race_no:1,entries:[]}\n  for(const [status,label] of [['cancelled','競走取止'],['not_held','非開催']]){\n    const html=render(RaceResult,{race:unavailableRace,resultOverride:{status,finishes:[]}})\n    assert.ok(html.includes(label));assert.ok(!html.includes('不的中')&&!html.includes('¥0')&&!html.includes('結果待ち'))\n  }\n  assert.equal(JSON.stringify(data),before)\"\"\");p.write_text(s)\nPY\ncd frontend && node tests/readable-ui.mjs && cd .. && git add frontend/package.json frontend/src/App.jsx frontend/src/components/ConfidenceRank.jsx frontend/src/components/ConfidenceResults.jsx frontend/src/components/DatePicker.jsx frontend/src/components/OfficialFinishes.jsx frontend/src/components/RaceCard.jsx frontend/src/components/RaceDetail.jsx frontend/src/components/RaceList.jsx frontend/src/components/RaceResult.jsx frontend/src/components/Disclosure.jsx frontend/src/components/RecommendationCard.jsx frontend/src/components/SelectionComment.jsx frontend/src/forecastReady.js frontend/src/main.jsx frontend/src/styles/theme.css frontend/src/trioPayout.jsx frontend/tests/confidence-date.mjs frontend/tests/confidence-results.mjs frontend/tests/official-finishes.mjs frontend/tests/race-results.mjs frontend/tests/measure-ui.mjs frontend/tests/readable-ui.mjs frontend/tests/render-resolved.mjs && git diff --cached --check && git diff --cached --stat && git commit -m \"Simplify recommendation UI and defer prediction-only bundles\" && git push -u origin feat/readable-light-ui"
+title: "Commit only presentation/tests and push the UI improvement branch once"
+status: failed   
+started_at: 2026-11-07T21:09:46.196Z
+running_for_ms: 1330     
+---
+PASS readable UI: 15 frozen comments, no numeric rationale, confidence/6 tickets/payouts retained, lazy disclosure open/close, top3/all finishes, post-start/pending separation, single result section, route/date preservation, unchanged model.
+ frontend/package.json                          |   2 +-
+ frontend/src/App.jsx                           |  32 ++--
+ frontend/src/components/ConfidenceRank.jsx     | 109 +-------------
+ frontend/src/components/ConfidenceResults.jsx  |  42 ++----
+ frontend/src/components/DatePicker.jsx         |  26 ++--
+ frontend/src/components/Disclosure.jsx         |  12 ++
+ frontend/src/components/OfficialFinishes.jsx   |  25 ++--
+ frontend/src/components/RaceCard.jsx           | 102 +++++--------
+ frontend/src/components/RaceDetail.jsx         |  50 ++-----
+ frontend/src/components/RaceList.jsx           |  11 +-
+ frontend/src/components/RaceResult.jsx         |  31 ++--
+ frontend/src/components/RecommendationCard.jsx |  22 +++
+ frontend/src/components/SelectionComment.jsx   |  18 +++
+ frontend/src/forecastReady.js                  |   9 ++
+ frontend/src/main.jsx                          |   6 +-
+ frontend/src/styles/theme.css                  | 195 ++++++++++++++-----------
+ frontend/src/trioPayout.jsx                    |  38 ++---
+ frontend/tests/confidence-date.mjs             |   9 +-
+ frontend/tests/confidence-results.mjs          |  10 +-
+ frontend/tests/measure-ui.mjs                  |  44 ++++++
+ frontend/tests/official-finishes.mjs           |   4 +-
+ frontend/tests/race-results.mjs                |   2 +-
+ frontend/tests/readable-ui.mjs                 |  97 ++++++++++++
+ frontend/tests/render-resolved.mjs             |  11 ++
+ 24 files changed, 476 insertions(+), 431 deletions(-)
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: unable to auto-detect email address (got 'box@grok-bot-vm-480327128.(none)')
+
+---
+exit_code: 128
+elapsed_ms: 1329
+ended_at: 2026-11-07T21:09:47.525Z
+---

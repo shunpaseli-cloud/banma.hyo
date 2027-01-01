@@ -1,0 +1,122 @@
+---
+pid: 438302
+cwd: "/workspace/banma-confidence-dates/frontend"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tests/confidence-results.mjs');s=p.read_text();old=\"if(date==='2026-11-08'){assert.equal(counts.pending,rows.length);for(const row of rows)assert.equal(reconcileBox(row.result,predictionOf(row)).returnYen,null);assert.ok(!html.includes('払戻 ¥0')&&!html.includes('収支'))}\";new=\"if(date==='2026-11-08'){const pending=rows.filter(row=>row.result.status!=='final'||!row.result.payouts?.trifecta?.length);assert.equal(counts.pending,pending.length);for(const row of pending)assert.equal(reconcileBox(row.result,predictionOf(row)).returnYen,null);assert.ok(!html.includes('払戻 ¥0')&&!html.includes('収支'))}\";assert old in s;p.write_text(s.replace(old,new))\nPY\nnode scripts/export_result_inputs.mjs && BANMA_HEADLESS=0 npm test && npm run build"
+title: "Export result inputs without training, run complete regression suite and build unchanged prediction engine with new results"
+status: succeeded
+started_at: 2026-11-08T11:22:49.799Z
+running_for_ms: 13915    
+---
+Exported 35 race inputs; no training performed
+
+> banma-hyo-frontend@0.1.0 pretest
+> node scripts/sync_comment_style.mjs
+
+Comment metadata synced; predictive payload unchanged: 877b650d3f340d403ad61667c415c8ee2f1967e76a928466ee31d4436edb55a5
+
+> banma-hyo-frontend@0.1.0 test
+> node tests/confidence-date.mjs && node tests/race-results.mjs && node tests/confidence-results.mjs && node tests/official-finishes.mjs && node tests/readable-ui.mjs && node tests/shared-snapshot.mjs && python3 -m unittest discover -s tests -p test_moisture_log.py && node tests/short-comments.mjs && node tests/original-confidence-table.mjs && node tests/prediction-persistence.mjs && node tests/results-no-scroll.mjs
+
+PASS: 8 available dates plus empty date; 14 recommendations, date isolation, confidence order, shared date picker and URL date.
+PASS: 24R official results/payout consistency; unknown states remain unavailable; saved BOX settlement; missing/refunds/cancelled/partial; no training writes.
+REFERENCE snapshot settlement (not actual purchases or proven pre-race): {"recommended":8,"hit":0,"miss":8,"unavailable":0,"stake":4800,"return":0,"learningHorses":230}
+PASS: common current recommendation version, exact metadata/tickets, postrace-only reference, unknown future returns, bytewise legacy archive and independent old prestart 7R/0 hits.
+PASS official finishes: both target component markups, unchanged data, shared classes, scoped wrapping CSS and responsive clamp calculations (not browser-computed styles).
+[{"width":320,"baselinePx":13.6,"rankPx":24,"numberPx":20,"namePx":18.4},{"width":375,"baselinePx":13.6,"rankPx":25.1,"numberPx":20,"namePx":18.95},{"width":880,"baselinePx":13.6,"rankPx":32,"numberPx":24,"namePx":22}]
+PASS readable UI: current shared comments, no numeric rationale, confidence/6 tickets/payouts retained, lazy disclosure open/close, top3/all finishes, post-start/pending separation, single result section, route/date preservation, unchanged predictive model data (comment metadata allowed).
+PASS shared snapshot: all36 exact CLI replay; normal/confidence/results/detail same version/top3/score/confidence/6 tickets; Nov8 R4 4-10-8/.744 original table; one concurrent calculation; stable load order; latest-input refresh; immutable history; stale/version mismatch/missing weather; strict prestart boundary; no auto learning.
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.056s
+
+OK
+{
+  "pass": "short newspaper capsules, model metadata only, all36 exact replay, all4 shared views, no numerical rationale/fabrication, fallback/skip/negative-evidence guards",
+  "notes": 108,
+  "unique": 29,
+  "max_characters": 41,
+  "model_before": "877b650d3f340d403ad61667c415c8ee2f1967e76a928466ee31d4436edb55a5",
+  "model_after": "f50896e88bffe77475904d32d12280178b150f6c3cc18a5eeea5ad71dc57250f",
+  "numeric_parameters_sha256": "3b20528d5641cf6e96eeac8df244afee7411c2c408ce873c55af409040b5f3b8",
+  "same_input_36_sha256": "f79c8c0788dd7b0393216496e79a8214e648c1b9c4bd9c59bab38255c2a9bce0",
+  "example": [
+    {
+      "umaban": 4,
+      "name": "フジノメグミ",
+      "score": 0.5817,
+      "past_form": 0.6677,
+      "role": "axis",
+      "text": "近走の評価が後押しする。軸に据え、組合せの中心として期待する。",
+      "evidence_feature": "horse_prev_fin_mean",
+      "evidence_source": "saved_positive_contribution"
+    },
+    {
+      "umaban": 10,
+      "name": "イワキエスポワール",
+      "score": 0.5639,
+      "past_form": 0.3518,
+      "role": "partner",
+      "text": "馬体の評価を手掛かりにしたい。軸に続く相手として、組合せに加えたい。",
+      "evidence_feature": "body_weight",
+      "evidence_source": "saved_positive_contribution"
+    },
+    {
+      "umaban": 8,
+      "name": "キングジョー",
+      "score": 0.5081,
+      "past_form": 0.4672,
+      "role": "cover",
+      "text": "馬体の要素も選定の支えになる。上位評価の一角として、相手に押さえる。",
+      "evidence_feature": "body_weight",
+      "evidence_source": "saved_positive_contribution"
+    }
+  ]
+}
+{"pass":"exact original source/table; lookup fallback and old corrections parity; original R4 .744; all36 saved/current-input rankings/scores/BOX/gates/comments unchanged;29features and original model payload unchanged; no nearest runtime/assets; stable shared-store/persistence retained","lookup_cases":1452,"fallback_modes":["baseline","coarse","joint","pf_only"],"correction_cases":192,"table_sha256":"1406e81faaf37601bca1fc93734c1d9b9d796165ea7753a21bf3924f7dfab254","sample":{"confidence":0.744,"source":"065_070|ge10|wet|normal","stats":{"N":62,"hit_pct":4.839,"ROI_pct":304.73}},"baseline_current_generated_jst":"2026-11-08T14:50:38.138+09:00"}
+{"pass":"stable input/result/day content versions; no unused-day churn; minimal immutable records; original timestamps retained; quota fallback/no-history-deletion; honest total failure; malformed record guard; desktop container/table geometry","full_snapshot_bytes":546330,"compact_record_bytes":26269,"reduction_pct":95.19173393370308}
+{"pass":"compact Results3 BOX numbers beside ordered actual3; all36 unchanged records/12R order; default no6-ticket/name clutter; full details/tickets/comments preserved; no clip/scroll/sticky CSS; old redirect; static320/375/1280 width budget","widths":[{"viewport":320,"table":294,"numberCell":91,"numeralSlot":26.333333333333332,"r":48,"verdict":64},{"viewport":375,"table":349,"numberCell":118.5,"numeralSlot":35.5,"r":48,"verdict":64},{"viewport":1280,"table":846,"numberCell":367,"numeralSlot":118.33333333333333,"r":48,"verdict":64}]}
+
+> banma-hyo-frontend@0.1.0 prebuild
+> node scripts/sync_comment_style.mjs
+
+Comment metadata synced; predictive payload unchanged: 877b650d3f340d403ad61667c415c8ee2f1967e76a928466ee31d4436edb55a5
+
+> banma-hyo-frontend@0.1.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 92 modules transformed.
+rendering chunks...
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) /workspace/banma-confidence-dates/frontend/src/data/races_from_pdf.json is dynamically imported by /workspace/banma-confidence-dates/frontend/src/predictionSnapshot.js but also statically imported by /workspace/banma-confidence-dates/frontend/src/dataSource.js, dynamic import will not move module into another chunk.
+
+computing gzip size...
+dist/index.html                                    0.36 kB │ gzip:   0.28 kB
+dist/assets/index-ibJIuyS8.css                     9.84 kB │ gzip:   2.70 kB
+dist/assets/confidenceTable-B1cbyrD4.js            0.85 kB │ gzip:   0.48 kB
+dist/assets/ConfidenceRank-CJqn7DiT.js             1.23 kB │ gzip:   0.76 kB
+dist/assets/RaceLearning-CgMX7KwM.js               1.34 kB │ gzip:   0.92 kB
+dist/assets/calculateSnapshot-DVI1xWTL.js          1.35 kB │ gzip:   0.86 kB
+dist/assets/RaceList-B2bzwyFN.js                   3.62 kB │ gzip:   1.92 kB
+dist/assets/predictionPersistence-Dwa8umof.js      4.39 kB │ gzip:   1.84 kB
+dist/assets/RecommendationCard-DY9AKJxH.js         4.82 kB │ gzip:   2.58 kB
+dist/assets/ConfidenceResults-fPh2zMz9.js          5.54 kB │ gzip:   2.63 kB
+dist/assets/RaceListTools-DFfwpyJC.js              6.34 kB │ gzip:   3.64 kB
+dist/assets/selectionReason-B7sdE0L3.js           11.58 kB │ gzip:   4.53 kB
+dist/assets/memrobo-Cpzi8pFa.js                   14.86 kB │ gzip:   5.69 kB
+dist/assets/raceResults-ByrAQ5D6.js               81.14 kB │ gzip:  15.78 kB
+dist/assets/index-CitcTbce.js                    818.59 kB │ gzip: 138.94 kB
+dist/assets/feedback-B6iyHkz1.js               1,418.41 kB │ gzip: 267.24 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.99s
+
+---
+exit_code: 0
+elapsed_ms: 13915
+ended_at: 2026-11-08T11:23:03.714Z
+---

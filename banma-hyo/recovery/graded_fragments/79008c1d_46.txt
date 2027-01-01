@@ -1,0 +1,134 @@
+<cursor_untrusted_data_redacted source="TS">
+total 68
+drwxr-xr-x  6 box box  4096 Jan  1 19:07 .
+drwxr-xr-x 87 box box  4096 Jan  1 19:30 ..
+-rw-r--r--  1 box box   341 Jan  1 19:00 apply.log
+-rw-r--r--  1 box box 10485 Jan  1 19:00 apply_0102.py
+drwxr-xr-x  6 box box  4096 Jan  1 19:04 baseline
+-rw-r--r--  1 box box   564 Jan  1 19:05 baseline_readable.log
+-rw-r--r--  1 box box  2854 Jan  1 19:06 build.log
+-rw-r--r--  1 box box  2193 Jan  1 19:07 deploy_ghpages.sh
+drwxr-xr-x  7 box box  4096 Jan  1 19:07 ghp
+-rw-r--r--  1 box box   882 Jan  1 19:07 ghp_diff_names.txt
+-rw-r--r--  1 box box   246 Jan  1 19:07 ghp_keep_after.txt
+-rw-r--r--  1 box box   246 Jan  1 19:07 ghp_keep_before.txt
+-rw-r--r--  1 box box     0 Jan  1 19:07 ghp_push_err_1.txt
+lrwxrwxrwx  1 box box    54 Jan  1 19:00 node_modules -> /home/workdir/banma-hyo/ops/work/node_env/node_modules
+drwxr-xr-x  6 box box  4096 Jan  1 18:56 repo
+drwxr-xr-x  6 box box  4096 Jan  1 19:06 site_build
+-rw-r--r--  1 box box  2721 Jan  1 19:04 test.log
+e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893  /home/workdir/banma-hyo/ops/work/main_ro/frontend/src/data/learned_model.json
+470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b  /home/workdir/banma-hyo/ops/work/main_ro/frontend/src/data/learned_model_rain.json
+5194e13b06009d7527f4bde7bffa3ec7765c66ada4b689f324290566e0851ca3  /home/workdir/banma-hyo/ops/work/main_ro/frontend/src/data/learned_model_y_signals_p9.json
+e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893  /home/workdir/banma-hyo/results_20261228_21/repo/frontend/src/data/learned_model.json
+470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b  /home/workdir/banma-hyo/results_20261228_21/repo/frontend/src/data/learned_model_rain.json
+5194e13b06009d7527f4bde7bffa3ec7765c66ada4b689f324290566e0851ca3  /home/workdir/banma-hyo/results_20261228_21/repo/frontend/src/data/learned_model_y_signals_p9.json
+e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893  /home/workdir/banma-hyo/validations/age3_gate2_prod_20261228/repo/frontend/src/data/learned_model.json
+470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b  /home/workdir/banma-hyo/validations/age3_gate2_prod_20261228/repo/frontend/src/data/learned_model_rain.json
+5194e13b06009d7527f4bde7bffa3ec7765c66ada4b689f324290566e0851ca3  /home/workdir/banma-hyo/validations/age3_gate2_prod_20261228/repo/frontend/src/data/learned_model_y_signals_p9.json
+e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893  /home/workdir/banma-hyo/validations/default_results_view_20261228/baseline/frontend/src/data/learned_model.json
+===
+#!/usr/bin/env python3
+"""本番予想の保存後に、重賞レースだけ並行ベース再建 P4_layer_rule の3頭BOXへ差し替える（2027年1月1日 16:10 ユーザー決定「重賞は再建のを使おう」）。
+- 重賞の判定は本番保存 races.csv の layer（本番 selection_meta.is_grade）を使う。
+- 再建の入力: /home/workdir/banma-v2-rebuild/share_for_lambda/daily_<YYYYMMDD>/box_p4_graded.csv（読むだけ）。
+  環境変数 BANMA_P4_GRADED_FILE でファイルを直接指定、BANMA_REBUILD_SHARE で share フォルダを差し替えできる（試運転用）。
+  既存の box.csv は使わない。
+- 出力（新規ファイルのみ、既存は上書きしない）: <prod_dir>/graded_p4_boxes.csv と <prod_dir>/graded_p4_manifest.json
+  box 列＝差し替え後の本番BOX、prod_orig_box 列＝差し替え前の本番BOX、box_source 列＝由来（prod / rebuild_p4_graded）。
+  元の races.csv・horses.csv・rows.json は変更しない。
+- 再建ファイルが無い・読めない日は本番BOXのまま記録し、ops/runs/graded_p4/skip_<YYYYMMDD>.jsonl に残す（エラーにしない）。
+- レースは見送らない。
+- 2027年1月1日 16:12 ユーザー判断: 本番の重賞には P4_basebag+P3rank を使う。model 列に対象モデル名を含む行だけを使う（表記ゆれは NFKC・小文字・空白除去の部分一致で吸収）。
+  対象モデルは環境変数 BANMA_GRADED_PROD_MODEL（既定 P4_basebag+P3rank）。NP_blend の行では差し替えない。
+  対象モデルの行が無い日・レースは本番のまま、ops/runs/graded_p4/skip_<YYYYMMDD>.jsonl に理由を残す。
+- 2027年1月1日 19:20 ユーザー指示「メムロボブサップは固定で入れといて」: ops/prod/fixed_horses.json の固定馬が、本番の重賞判定レースに出走していて、
+  差し替え後のBOXに入っていなければ、そのBOXの3番目を固定馬に替える。替えたら box_source の末尾に +fixed_horse を付け、manifest の notes と fixed_horse_guard に書く。
+  3番目は P4 で差し替えたレースなら P4 の umaban3（並び順）、P4 で差し替えなかった重賞なら本番 box_rank_order の3番目。重賞以外は変えない。
+  設定ファイルが無い・読めないときはガードをかけず notes に残す（差し替え自体は止めない）。
+  --copy-data-ro-after: 差し替えの後で /home/workdir/banma-v2-rebuild/data_ro/prod_scores_<YYYYMMDD>/ に graded_p4_boxes.csv と graded_p4_manifest.json を追加する（既存ファイルは上書きしない）。
+usage: graded_p4_apply.py --date YYYY-MM-DD [--mode live|dryrun] --prod-dir DIR [--model NAME] [--copy-data-ro-after]
+"""
+import sys, os, re, json, csv, hashlib, argparse, pathlib, unicodedata
+from datetime import datetime, timezone, timedelta
+sys.dont_write_bytecode = True
+JST = timezone(timedelta(hours=9))
+ROOT = pathlib.Path('/home/workdir/banma-hyo')
+OPS = ROOT / 'ops'
+SHARE = pathlib.Path(os.environ.get('BANMA_REBUILD_SHARE', '/home/workdir/banma-v2-rebuild/share_for_lambda'))
+OUT_CSV = 'graded_p4_boxes.csv'
+OUT_MAN = 'graded_p4_manifest.json'
+DATA_RO = pathlib.Path(os.environ.get('BANMA_DATA_RO', '/home/workdir/banma-v2-rebuild/data_ro'))
+DEFAULT_PROD_MODEL = 'P4_basebag+P3rank'
+FIXED_FILE = pathlib.Path(os.environ.get('BANMA_FIXED_HORSES_FILE', str(OPS / 'prod' / 'fixed_horses.json')))
+FIXED_MARK = '+fixed_horse'
+
+def hnorm(s): return unicodedata.normalize('NFKC', str(s or '')).strip()
+
+def load_fixed():
+    """(固定馬名の集合（NFKC）, 適用層の集合, 状態)"""
+    if not FIXED_FILE.is_file(): return set(), set(), 'fixed_horses_missing'
+    try:
+        c = json.loads(FIXED_FILE.read_text(encoding='utf-8'))
+        names = {hnorm(x) for x in c.get('fixed_horses', []) if hnorm(x)}
+        layers = {hnorm(x) for x in c.get('layers', ['重賞'])}
+        return names, layers, 'ok'
+    except Exception as e:
+        return set(), set(), f'fixed_horses_read_error: {type(e).__name__}: {e}'
+
+def ordered(s):
+    return [int(x) for x in re.split(r'[-,\s/]+', str(s or '').strip()) if x.strip().isdigit()]
+
+def parse_box_ordered(q, cols):
+    """P4 のBOXを並び順（umaban1, umaban2, umaban3）のまま返す。"""
+    for pre in ('umaban', 'uma', 'horse_no', 'box', 'u', 'n', '馬番', '馬'):
+        ks = [k for k in cols if re.fullmatch(pre + r'_?\d', k)]
+        if len(ks) >= 3:
+            ks = sorted(ks, key=lambda k: int(re.findall(r'\d', k)[-1]))[:3]
+            vals = [nk(q.get(k)) for k in ks]
+            if all(v.isdigit() for v in vals): return [int(v) for v in vals]
+    for k in ('box', 'box_p4_layer_rule', 'p4_box', 'box_p4', 'trifecta_box', 'top3', 'box3', '3頭box', '買い目'):
+===
+#!/usr/bin/env python3
+"""開催日の夜の答え合わせ: 保存済みの本番予想・B1シャドー・4頭目シャドー・並行ベース再建BOXを、
+NAR公式の確定着順・三連単払戻と突き合わせて、的中・回収・0頭絡みを記録する（保存済み予想は読むだけ）。
+usage: settle.py --date YYYY-MM-DD [--root shadow_records] [--results official_results.json]
+出力: <root>/settle/<YYYYMMDD>/settle_<HHMMSS>.json と summary_<HHMMSS>.md（毎回新規）、
+      <root>/settle/ledger.csv（(date, system, race_id) が無い確定レースだけ追記。既存行は変えない）"""
+import sys, os, csv, json, argparse, subprocess, pathlib
+from datetime import datetime, timezone, timedelta
+JST = timezone(timedelta(hours=9))
+ROOT = pathlib.Path('/home/workdir/banma-hyo')
+REBUILD = pathlib.Path('/home/workdir/banma-v2-rebuild/share_for_lambda')   # 読むだけ
+FETCH = os.environ.get('BANMA_FETCH_RESULTS', '/workspace/banma_scripts/fetch_banei_results.py')
+LAYERS = ['≤3歳', '≥4歳平場', '重賞']
+
+def rcsv(p):
+    with open(p, encoding='utf-8-sig') as f: return list(csv.DictReader(f))
+def boxset(s): return frozenset(int(x) for x in str(s).split('-') if x.strip())
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--date', required=True); ap.add_argument('--root', default=str(ROOT / 'shadow_records')); ap.add_argument('--results')
+    a = ap.parse_args(); D = a.date; DN = D.replace('-', ''); root = pathlib.Path(a.root)
+    ts = datetime.now(JST); out_dir = root / 'settle' / DN; out_dir.mkdir(parents=True, exist_ok=True)
+    stamp = ts.strftime('%H%M%S')
+    if a.results: res = json.load(open(a.results)); src = a.results
+    else:
+        rp = out_dir / f'official_results_{stamp}.json'
+        p = subprocess.run([sys.executable, FETCH, D, str(rp)], capture_output=True, text=True)
+        if p.returncode != 0 or not rp.exists():
+            print(json.dumps({'status': 'results_fetch_failed', 'date': D, 'stderr': p.stderr[-500:]}, ensure_ascii=False)); return 10
+        res = json.load(open(rp)); src = str(rp)
+    official = {}
+    for r in res.get('races', []):
+        rid = f"{DN}-R{int(r['race_no']):02d}"
+        if r.get('status') != '確定' or not r.get('三連単'): official[rid] = None; continue
+        pays = [(frozenset(int(x) for x in p['組合せ'].split('-')), int(p['払戻円'])) for p in r['三連単']]
+        top3 = frozenset(int(h['馬番']) for h in (r.get('top3') or []))
+        official[rid] = {'pays': pays, 'top3': top3 | frozenset().union(*[c for c, _ in pays]), 'deadheat': len(pays) > 1}
+    def judge(rid, box):
+        o = official.get(rid)
+        if o is None: return None
+[kept] B, r
+[cells[0]]
+</cursor_untrusted_data_redacted>

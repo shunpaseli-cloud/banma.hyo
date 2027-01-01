@@ -1,0 +1,8 @@
+import { shell, read, writeFile } from "bot/box";
+const p="/workspace/banma-hyo/data_dig_lambda2/fetch_jma10min_recovery.py";
+let c=(await read({path:p})).content;
+c=c.replace("        continue\n    open(p+'.tmp'","        continue\n    except Exception as e:\n        print('ERR',d,repr(e),flush=True); time.sleep(10); continue\n    open(p+'.tmp'");
+c=c.replace("for d in dates:","for d in dates+dates:");
+await writeFile({path:p,contents:c});
+const r=await shell({command:`cd /workspace/banma-hyo/data_dig_lambda2 && grep -n "except" fetch_jma10min_recovery.py && (nohup python3 fetch_jma10min_recovery.py >> jma_fetch.log 2>&1 &); sleep 30; ls raw_jma10min | wc -l`});
+console.log(r.stdout, r.stderr);

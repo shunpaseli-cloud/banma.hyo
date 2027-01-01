@@ -1,0 +1,4 @@
+import { readTranscript } from "bot/memory";
+const M=(globalThis as any).M;
+const m=M.find((m:any)=>m.position===293); const s=JSON.stringify(m.content); const ids=[...new Set(s.match(/sand-subagent-[0-9a-f-]+/g))]; console.log(ids, s.slice(0,1500));
+try{ const t=await readTranscript({in:ids[0], limit:3}); console.log(JSON.stringify(t).slice(0,1500)); }catch(e){console.log(String(e))}

@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`sleep 600; ls /workspace/banma-hyo/data_dig_lambda2/raw_jma10min | wc -l; grep -c ERR /workspace/banma-hyo/data_dig_lambda2/jma_fetch.log`, block_until_ms:700000});
+console.log(r.stdout);

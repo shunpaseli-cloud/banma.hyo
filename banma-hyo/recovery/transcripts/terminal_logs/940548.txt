@@ -1,0 +1,44 @@
+---
+pid: 169466
+cwd: "/workspace/banma-confidence-dates/frontend"
+command: "npm run build -- --base=/banma.hyo/ --manifest && node tests/measure-ui.mjs dist /workspace/banma-ui-after.json"
+title: "Build split production assets and measure new bundle and initial SSR DOM size"
+status: succeeded
+started_at: 2026-11-07T21:06:42.809Z
+running_for_ms: 3321     
+---
+
+> banma-hyo-frontend@0.1.0 build
+> vite build --base=/banma.hyo/ --manifest
+
+vite v5.4.21 building for production...
+transforming...
+✓ 82 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 0.38 kB │ gzip:   0.29 kB
+dist/.vite/manifest.json                        2.09 kB │ gzip:   0.45 kB
+dist/assets/index-07BaJkyE.css                  7.09 kB │ gzip:   2.12 kB
+dist/assets/RecommendationCard-LL62_-Xx.js      1.51 kB │ gzip:   0.78 kB
+dist/assets/ConfidenceRank-BuOoj5WD.js          2.05 kB │ gzip:   1.21 kB
+dist/assets/moisture-BowexZgg.js               10.07 kB │ gzip:   2.67 kB
+dist/assets/RaceList-DsqXG9pX.js               11.54 kB │ gzip:   5.88 kB
+dist/assets/ConfidenceResults-BQNKmLh8.js      55.15 kB │ gzip:  10.86 kB
+dist/assets/RaceResult-DgUj7fxS.js            133.63 kB │ gzip:  24.08 kB
+dist/assets/index-KfLwtpgN.js                 353.03 kB │ gzip:  74.82 kB
+dist/assets/trioPayout-DFGh7jVI.js          1,436.90 kB │ gzip: 275.65 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.72s
+{"dom":{"confidenceResults":{"elements":356,"htmlBytes":15097},"confidence":{"elements":359,"htmlBytes":15743},"races":{"elements":139,"htmlBytes":6171},"detail":{"elements":6,"htmlBytes":416}},"assets":[{"file":"ConfidenceRank-BuOoj5WD.js","bytes":2358,"gzipBytes":1212},{"file":"ConfidenceResults-BQNKmLh8.js","bytes":69828,"gzipBytes":10858},{"file":"RaceList-DsqXG9pX.js","bytes":12749,"gzipBytes":5882},{"file":"RaceResult-DgUj7fxS.js","bytes":170446,"gzipBytes":24079},{"file":"RecommendationCard-LL62_-Xx.js","bytes":1578,"gzipBytes":778},{"file":"index-07BaJkyE.css","bytes":7087,"gzipBytes":2118},{"file":"index-KfLwtpgN.js","bytes":383618,"gzipBytes":74824},{"file":"moisture-BowexZgg.js","bytes":10071,"gzipBytes":2672},{"file":"trioPayout-DFGh7jVI.js","bytes":1596691,"gzipBytes":275651}],"totalJsBytes":2247339,"totalJsGzipBytes":395956}
+✘ [ERROR] The build was canceled
+
+
+---
+exit_code: 0
+elapsed_ms: 3320
+ended_at: 2026-11-07T21:06:46.129Z
+---

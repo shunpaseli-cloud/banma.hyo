@@ -1,0 +1,17 @@
+---
+pid: 1298840
+cwd: "/home/workdir/banma-hyo/validations/recency_weighted_20270101"
+command: "cd /home/workdir/banma-hyo/validations/recency_weighted_20270101; python3 - <<'EOF' 2>&1 | grep -v Warn | tail -5\nOLD='/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2'\nsrc=open(f'{OLD}/s9_eval.py',encoding='utf-8').read().split('VAR={')[0]\nG={'__file__':f'{OLD}/s9_eval.py','__name__':'x'}; exec(compile(src,'s9','exec'),G)\nC=G['C']; print(C.columns.tolist()[:30], len(C)); import pandas as pd; F=pd.read_pickle(f'{OLD}/B_feat_v5mb.pkl'); print(len(F), (C.rid.values==F.rid.values).all() if 'rid' in C else 'norid')\nprint(type(G['RR']), G['RR'].columns.tolist())\nEOF"
+status: succeeded
+started_at: 2027-01-01T10:12:47.360Z
+running_for_ms: 46369    
+---
+['rid', 'date', 'layer', 'umaban', 'name', 'finish', 'mem', 'lowj', 'raw_y', 'used_y', 'score_o', 's0', 'score'] 128302
+128302 True
+<class 'pandas.DataFrame'> ['date', 'layer', 'sub', 'n', 'moist_official', 'lag_moist', 'kind', 'ctype', 'cval', 'name', 'pre_moist_v3', 'pre_moist', 'pre_moist_s1']
+
+---
+exit_code: 0
+elapsed_ms: 46368
+ended_at: 2027-01-01T10:13:33.728Z
+---

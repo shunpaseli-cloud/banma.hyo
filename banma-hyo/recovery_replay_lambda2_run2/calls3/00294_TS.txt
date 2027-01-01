@@ -1,0 +1,14 @@
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd ${O}; python3 - <<'E'
+import pandas as pd
+pd.set_option('display.width',250)
+for v in ['d4c','d4d']:
+  A=pd.read_csv(f'{v}/D3_agreement_by_config.csv'); print(v,A[A.config.str.startswith('D')][['layer','box_same','box_same_rate','mean_rank_corr']].to_string(index=False))
+  Y=pd.read_csv(f'{v}/D3_agreement.csv'); print(Y.pivot(index='layer',columns='year',values='box_same_rate').to_string())
+S=pd.read_csv('d4d/D3_summary.csv'); C=pd.read_csv('d4c/D3_summary.csv')
+k=['period','slice']; M=S.merge(C,on=k,suffixes=('','_c'))
+cols=['period','slice','races','hits','hit_rate','roi','zero','hits_c','roi_c','zero_c','roi_ex_top3','roi_ex_top3_c']
+print(M[M.period.isin(['2019','2020','2021','2022','2019-2022','2024-2026(〜12/21)'])][cols].to_string(index=False))
+E`,block_until_ms:60000});
+console.log(r.stdout.slice(-9000));

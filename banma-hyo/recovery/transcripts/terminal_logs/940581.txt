@@ -1,0 +1,64 @@
+---
+pid: 189587
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('frontend/src/predictionSnapshot.js');s=p.read_text().replace(\"export function forecastFingerprint(snapshot,raw){return JSON.stringify({daily:raw?.daily,models:snapshot.meta.models,source:snapshot.meta.source_races_sha256,config:snapshot.meta.config})}\",\"export function forecastFingerprint(snapshot,raw){const daily=raw?.daily;return JSON.stringify({days:daily?.time?.map((date,i)=>[date,daily.precipitation_sum?.[i],daily.relative_humidity_2m_mean?.[i],daily.et0_fao_evapotranspiration?.[i]]),models:snapshot.meta.models,engine:snapshot.meta.engine,source:snapshot.meta.source_races_sha256,config:snapshot.meta.config})}\")\ns=s.replace(\"JSON.stringify(candidate.meta.models)!==JSON.stringify(compiled.models)||\", \"JSON.stringify(candidate.meta.models)!==JSON.stringify(compiled.models)||candidate.meta.engine!==compiled.engine||\")\ns=s.replace(\"JSON.stringify(base.meta.models)!==JSON.stringify(compiled.models)\", \"(JSON.stringify(base.meta.models)!==JSON.stringify(compiled.models)||base.meta.engine!==compiled.engine)\")\np.write_text(s)\np=Path('frontend/scripts/generate_prediction_snapshot.mjs');s=p.read_text();needle=\" const protectedFiles=\";i=s.index(needle);s=s[:i]+\" const engineFiles=['feedback.js','learnScore.js','learnCore.js','moisture.js','memrobo.js','trio.js','selectionReason.js','calculateSnapshot.js','snapshotPolicy.js']\\n const engine=sha(Buffer.concat(await Promise.all(engineFiles.map(name=>fs.readFile(path.join(ROOT,'src',name))))))\\n\"+s[i:]\ns=s.replace('generated,weather,models,rows','generated,weather,models,engine,rows').replace('source_races_sha256:sha(source),models,weather','source_races_sha256:sha(source),models,engine,weather').replace('generated_at_asia_tokyo:generated,models,weather_status','generated_at_asia_tokyo:generated,models,engine,weather_status')\np.write_text(s)\np=Path('frontend/tests/measure-ui.mjs');s=p.read_text().replace(\"const visit=key=>{if(included.has(key))return;\", \"const visit=key=>{if(!manifest[key]||included.has(key))return;\")\ns=s.replace(\"{race,preds:predict(race)}\", \"{rec:(await server.ssrLoadModule('/src/predictionSnapshot.js')).snapshotForRace(race.race_id)}\")\np.write_text(s)\np=Path('frontend/tests/shared-snapshot.mjs');s=p.read_text();needle=\" assert.equal(immutableHistory.length,1)\";s=s.replace(needle,needle+\"\\n store.acceptSnapshot(original);assert.equal(store.adoptLocalSnapshot(),true);assert.equal(store.getSnapshotState().snapshot.meta.version,updated.meta.version,'revisit/other tab adopts the same latest shared history')\")\n# Check quota failure without deleting any prior immutable history.\nneedle=\" assert.equal(memory.has('banma.feedback'),false,'no automatic learning')\"\ns=s.replace(needle,\"\"\" const priorHistory=[...memory].filter(([key])=>key.startsWith('banma.snapshot.history.'))\n const moreWeather=structuredClone(weather);moreWeather.daily.precipitation_sum[moreWeather.daily.time.indexOf('2026-11-08')]+=10\n const quotaFetcher=async url=>url.includes('prediction-version.json')?{ok:true,json:async()=>pointer}:{ok:true,json:async()=>moreWeather}\n const savedSet=localStorage.setItem;localStorage.setItem=()=>{throw new Error('quota')}\n await store.refreshSnapshot({force:true,fetcher:quotaFetcher,calculate});localStorage.setItem=savedSet\n assert.equal(store.getSnapshotState().persistence,'unavailable');assert.deepEqual([...memory].filter(([key])=>key.startsWith('banma.snapshot.history.')),priorHistory,'never overwrite/delete prior histories on quota failure')\n assert.ok(render(Info,{date:'2026-11-08',view:'races'}).includes('精度検証用記録としては扱えません'))\n\"\"\"+needle)\np.write_text(s)\nPY\nnode frontend/scripts/generate_prediction_snapshot.mjs --apply && cd frontend && npm test && npm run build -- --base=/banma.hyo/ --manifest && node tests/measure-ui.mjs dist /workspace/banma-shared-snapshot-size.json"
+title: "Record engine fingerprints, test cross-tab/revisit adoption and quota-safe histories, then regenerate and build the final latest shared version"
+status: succeeded
+started_at: 2026-11-07T21:42:08.530Z
+running_for_ms: 10299    
+---
+{"version":"pred-20261108T064209JST-5e5a68d2cf47","apply":true,"outputDir":"/workspace/banma-prepared-snapshot","total":36,"recommended":14,"missing":0,"prestart":12,"postrace":24,"models":{"learned_model.json":"877b650d3f340d403ad61667c415c8ee2f1967e76a928466ee31d4436edb55a5","learned_model_rain.json":"470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b","learned_weights.json":"8a2a3030cf474bd9f48ec62fd4492a611547fca72e2b9a3ca60e5f1d94b59de7"}}
+
+> banma-hyo-frontend@0.1.0 test
+> node tests/confidence-date.mjs && node tests/race-results.mjs && node tests/confidence-results.mjs && node tests/official-finishes.mjs && node tests/readable-ui.mjs && node tests/shared-snapshot.mjs && python3 -m unittest discover -s tests -p test_moisture_log.py
+
+PASS: 8 available dates plus empty date; 9 recommendations, date isolation, confidence order, shared date picker and URL date.
+PASS: 24R official results/payout consistency; unknown states remain unavailable; saved BOX settlement; missing/refunds/cancelled/partial; no training writes.
+REFERENCE snapshot settlement (not actual purchases or proven pre-race): {"recommended":8,"hit":0,"miss":8,"unavailable":0,"stake":4800,"return":0,"learningHorses":230}
+PASS: common current recommendation version, exact metadata/tickets, postrace-only reference, unknown future returns, bytewise legacy archive and independent old prestart 7R/0 hits.
+PASS official finishes: both target component markups, unchanged data, shared classes, scoped wrapping CSS and responsive clamp calculations (not browser-computed styles).
+[{"width":320,"baselinePx":13.6,"rankPx":24,"numberPx":20,"namePx":18.4},{"width":375,"baselinePx":13.6,"rankPx":25.1,"numberPx":20,"namePx":18.95},{"width":880,"baselinePx":13.6,"rankPx":32,"numberPx":24,"namePx":22}]
+PASS readable UI: current shared comments, no numeric rationale, confidence/6 tickets/payouts retained, lazy disclosure open/close, top3/all finishes, post-start/pending separation, single result section, route/date preservation, unchanged model.
+PASS shared snapshot: all36 exact CLI replay; normal/confidence/results/detail same version/top3/score/confidence/6 tickets; Nov8 R4 4-10-8/.744; one concurrent calculation; stable load order; latest-input refresh; immutable history; stale/version mismatch/missing weather; strict prestart boundary; no auto learning.
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.057s
+
+OK
+
+> banma-hyo-frontend@0.1.0 build
+> vite build --base=/banma.hyo/ --manifest
+
+vite v5.4.21 building for production...
+transforming...
+✓ 88 modules transformed.
+rendering chunks...
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) /workspace/banma-confidence-dates/frontend/src/data/races_from_pdf.json is dynamically imported by /workspace/banma-confidence-dates/frontend/src/predictionSnapshot.js but also statically imported by /workspace/banma-confidence-dates/frontend/src/dataSource.js, dynamic import will not move module into another chunk.
+
+computing gzip size...
+dist/index.html                                 0.38 kB │ gzip:   0.29 kB
+dist/.vite/manifest.json                        2.48 kB │ gzip:   0.49 kB
+dist/assets/index-DPQ5Wd_F.css                  7.27 kB │ gzip:   2.16 kB
+dist/assets/ConfidenceRank-Sdgx-CYA.js          1.00 kB │ gzip:   0.70 kB
+dist/assets/RaceLearning-BwVVVY0T.js            1.32 kB │ gzip:   0.91 kB
+dist/assets/ConfidenceResults-DeT4AIaM.js       2.08 kB │ gzip:   1.30 kB
+dist/assets/RaceList-DSBNIgWL.js                3.56 kB │ gzip:   1.88 kB
+dist/assets/RaceListTools-OcD04uQJ.js           6.32 kB │ gzip:   3.63 kB
+dist/assets/calculateSnapshot-C0ygHhc1.js      12.80 kB │ gzip:   5.15 kB
+dist/assets/RecommendationCard-DWZVug-p.js     51.95 kB │ gzip:  12.66 kB
+dist/assets/index-DG5VxDfa.js                 811.75 kB │ gzip: 136.94 kB
+dist/assets/feedback-DMvLabaL.js            1,433.09 kB │ gzip: 273.29 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.81s
+{"dom":{"confidenceResults":{"elements":362,"htmlBytes":16759},"confidence":{"elements":242,"htmlBytes":11246},"races":{"elements":133,"htmlBytes":6152},"detail":{"elements":6,"htmlBytes":477}},"assets":[{"file":"ConfidenceRank-Sdgx-CYA.js","bytes":1131,"gzipBytes":700},{"file":"ConfidenceResults-DeT4AIaM.js","bytes":2429,"gzipBytes":1301},{"file":"RaceLearning-BwVVVY0T.js","bytes":1572,"gzipBytes":907},{"file":"RaceList-DSBNIgWL.js","bytes":4036,"gzipBytes":1877},{"file":"RaceListTools-OcD04uQJ.js","bytes":6907,"gzipBytes":3626},{"file":"RecommendationCard-DWZVug-p.js","bytes":59110,"gzipBytes":12656},{"file":"calculateSnapshot-C0ygHhc1.js","bytes":13922,"gzipBytes":5153},{"file":"feedback-DMvLabaL.js","bytes":1591731,"gzipBytes":273289},{"file":"index-DG5VxDfa.js","bytes":878689,"gzipBytes":136935},{"file":"index-DPQ5Wd_F.css","bytes":7272,"gzipBytes":2163}],"totalJsBytes":2559527,"totalJsGzipBytes":436444,"routeJs":{"shell":{"files":["assets/index-DG5VxDfa.js"],"requests":1,"bytes":878689,"gzipBytes":136935},"confidenceResults":{"files":["assets/index-DG5VxDfa.js","assets/ConfidenceResults-DeT4AIaM.js","assets/RecommendationCard-DWZVug-p.js"],"requests":3,"bytes":940228,"gzipBytes":150892},"confidence":{"files":["assets/index-DG5VxDfa.js","assets/ConfidenceRank-Sdgx-CYA.js","assets/RecommendationCard-DWZVug-p.js"],"requests":3,"bytes":938930,"gzipBytes":150291},"races":{"files":["assets/index-DG5VxDfa.js","assets/RaceList-DSBNIgWL.js","assets/RecommendationCard-DWZVug-p.js"],"requests":3,"bytes":941835,"gzipBytes":151468}}}
+
+---
+exit_code: 0
+elapsed_ms: 10299
+ended_at: 2026-11-07T21:42:18.829Z
+---

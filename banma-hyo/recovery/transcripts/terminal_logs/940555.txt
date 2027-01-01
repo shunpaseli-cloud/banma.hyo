@@ -1,0 +1,19 @@
+---
+pid: 171341
+cwd: "/workspace/banma-confidence-dates/frontend"
+command: "node tests/measure-ui.mjs dist /workspace/banma-ui-after.json && python3 - <<'PY'\nimport json\nfrom pathlib import Path\nb=json.loads(Path('/workspace/banma-ui-before.json').read_text());a=json.loads(Path('/workspace/banma-ui-after.json').read_text())\nprint('DOM reductions:',{k:round((1-a['dom'][k]['elements']/v['elements'])*100,1) for k,v in b['dom'].items()})\nprint('Route JS:',a['routeJs']);print('saved-results gzip reduction %',round((1-a['routeJs']['confidenceResults']['gzipBytes']/b['totalJsGzipBytes'])*100,1))\nPY"
+title: "Calculate final per-route transfer counts and before/after reduction percentages"
+status: succeeded
+started_at: 2026-11-07T21:09:10.207Z
+running_for_ms: 1153     
+---
+{"dom":{"confidenceResults":{"elements":356,"htmlBytes":15097},"confidence":{"elements":359,"htmlBytes":15743},"races":{"elements":139,"htmlBytes":6201},"detail":{"elements":6,"htmlBytes":410}},"assets":[{"file":"ConfidenceRank-BZ7MjFDP.js","bytes":2358,"gzipBytes":1212},{"file":"ConfidenceResults-CTkGpUXT.js","bytes":69828,"gzipBytes":10859},{"file":"RaceList-D_4CpNTv.js","bytes":12995,"gzipBytes":5958},{"file":"RaceResult-gJWMHbkC.js","bytes":170534,"gzipBytes":24105},{"file":"RecommendationCard-D5UWmV7f.js","bytes":1578,"gzipBytes":780},{"file":"index-07BaJkyE.css","bytes":7087,"gzipBytes":2118},{"file":"index-C5lScj_5.js","bytes":383663,"gzipBytes":74841},{"file":"moisture-BowexZgg.js","bytes":10071,"gzipBytes":2672},{"file":"trioPayout-D1wAloeq.js","bytes":1596691,"gzipBytes":275650}],"totalJsBytes":2247718,"totalJsGzipBytes":396077,"routeJs":{"shell":{"files":["assets/index-C5lScj_5.js"],"requests":1,"bytes":383663,"gzipBytes":74841},"confidenceResults":{"files":["assets/index-C5lScj_5.js","assets/ConfidenceResults-CTkGpUXT.js","assets/RecommendationCard-D5UWmV7f.js","assets/RaceResult-gJWMHbkC.js"],"requests":4,"bytes":625603,"gzipBytes":110585},"confidence":{"files":["assets/index-C5lScj_5.js","assets/ConfidenceRank-BZ7MjFDP.js","assets/RecommendationCard-D5UWmV7f.js","assets/RaceResult-gJWMHbkC.js","assets/trioPayout-D1wAloeq.js","assets/moisture-BowexZgg.js"],"requests":6,"bytes":2164895,"gzipBytes":379260},"races":{"files":["assets/index-C5lScj_5.js","assets/RaceList-D_4CpNTv.js","assets/trioPayout-D1wAloeq.js","assets/moisture-BowexZgg.js","assets/RaceResult-gJWMHbkC.js"],"requests":5,"bytes":2173954,"gzipBytes":383226}}}
+DOM reductions: {'confidenceResults': 35.7, 'confidence': 45.6, 'races': 68.0, 'detail': 98.9}
+Route JS: {'shell': {'files': ['assets/index-C5lScj_5.js'], 'requests': 1, 'bytes': 383663, 'gzipBytes': 74841}, 'confidenceResults': {'files': ['assets/index-C5lScj_5.js', 'assets/ConfidenceResults-CTkGpUXT.js', 'assets/RecommendationCard-D5UWmV7f.js', 'assets/RaceResult-gJWMHbkC.js'], 'requests': 4, 'bytes': 625603, 'gzipBytes': 110585}, 'confidence': {'files': ['assets/index-C5lScj_5.js', 'assets/ConfidenceRank-BZ7MjFDP.js', 'assets/RecommendationCard-D5UWmV7f.js', 'assets/RaceResult-gJWMHbkC.js', 'assets/trioPayout-D1wAloeq.js', 'assets/moisture-BowexZgg.js'], 'requests': 6, 'bytes': 2164895, 'gzipBytes': 379260}, 'races': {'files': ['assets/index-C5lScj_5.js', 'assets/RaceList-D_4CpNTv.js', 'assets/trioPayout-D1wAloeq.js', 'assets/moisture-BowexZgg.js', 'assets/RaceResult-gJWMHbkC.js'], 'requests': 5, 'bytes': 2173954, 'gzipBytes': 383226}}
+saved-results gzip reduction % 72.0
+
+---
+exit_code: 0
+elapsed_ms: 1152
+ended_at: 2026-11-07T21:09:11.359Z
+---

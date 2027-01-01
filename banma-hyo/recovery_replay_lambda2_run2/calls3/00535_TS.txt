@@ -1,0 +1,18 @@
+import { writeFile, shell } from "bot/box";
+await writeFile({path:W+"/s5_strata.py",contents:`import json, pandas as pd, numpy as np
+OUT='/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2'; H='/home/workdir/banma-hyo/validations/h_pipeline_extend_20270101'
+S=pd.read_csv(f'{OUT}/age4flat_race_summary_20261108_20261230.csv')
+E={r['race_id']:r.get('moisture') for r in json.load(open(f'{H}/canonical_races_ext.json'))}
+S['off']=S.rid.map(E); band=lambda m: 'normal(<1.8)' if m<1.8 else ('rain(1.8-3.0)' if m<3.0 else 'heavy(>=3.0)')
+S['band_off']=S.off.map(band); S['band_w']=S.w.map({0.0:'補正なし',0.25:'w0.25',0.5:'w0.5'})
+S['month']=S.date.str[:7]
+def agg(g): return pd.Series(dict(R=len(g), 的中=int(g.hit.sum()), 的中率=round(g.hit.mean()*100,1), 回収率=round(g.pay.sum()/600/len(g)*100,1), 頭0=int((g.inbox_top3==0).sum()), 頭1=int((g.inbox_top3==1).sum()), 頭2=int((g.inbox_top3==2).sum()), 頭3=int((g.inbox_top3==3).sum()),
+    朝版的中=int(g.hit_morn.sum()), 朝版回収率=round(g.pay_morn.sum()/600/len(g)*100,1)))
+res={'全体':agg(S).to_dict()}
+for c in ['band_off','band_w','month']:
+    res[c]={k:agg(g).to_dict() for k,g in S.groupby(c)}
+print(json.dumps(res,ensure_ascii=False,indent=0)); json.dump(res,open(f'{OUT}/strata_20261108_20261230.json','w'),ensure_ascii=False,indent=1)
+d=S[S.box.astype(str)!=S.box_morn.astype(str)][['date','rid','w','w_morn','box','box_morn','hit','hit_morn','pay','pay_morn']]; print(d.to_string())
+`});
+const r=await shell({command:`cd ${W}; python3 s5_strata.py 2>&1 | tail -60`});
+console.log(r.stdout.slice(-6000));

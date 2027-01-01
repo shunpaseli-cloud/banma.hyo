@@ -1,0 +1,17 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const [u,r]=await Promise.all([checkSubscriptionUsage({} as any),shell({command:`cd ${O}; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import sys,numpy as np,pandas as pd; sys.path.insert(0,'.'); import s5_eval as SE
+T=set(pd.read_csv('s6_151_sources.csv').rid); out=[]
+v3=np.load('s5_cache/V3.npz')
+for nm in ['W0','W1','W2','W3','W4','W5']:
+  z=np.load(f's6_cache/{nm}.npz',allow_pickle=True); a,yr,kd,X=SE.evaluate(z['raw'],z['used'],nm)
+  m=~X.rid.isin(T); a['excl151']=f"{int(X.same[m].sum())}/{int(m.sum())} {X.same[m].mean()*100:.1f}"
+  for d in yr: a['y'+d['year']]=d['rate']
+  for d in kd: a['k_'+d['existing_submodel'][:2]]=d['rate']
+  a['pre2023_rows_same_as_v4c']=bool(np.allclose(np.nan_to_num(z['raw'][np.array(SE.F.rid.str[:4]<'2023')]),np.nan_to_num(v3['raw'][np.array(SE.F.rid.str[:4]<'2023')])))
+  out.append(a)
+R=pd.DataFrame(out); R.to_csv('s6_v4d_eval.csv',index=False,encoding='utf-8-sig'); pd.set_option('display.width',250); print(R.drop(columns=['races']).to_string(index=False))
+E`,block_until_ms:300000})]);
+console.log(JSON.stringify(u).slice(0,80)); console.log(r.stdout.slice(-3000),r.stderr.slice(-800));

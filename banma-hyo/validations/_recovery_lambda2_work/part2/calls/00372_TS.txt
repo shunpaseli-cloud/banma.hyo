@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const [r,u]=await Promise.all([shell({command:`cd ${O}; head -2 protected_before_v4f.sha256; wc -l protected_before_v4f.sha256; awk '{print $2}' protected_before_v4f.sha256 | xargs sha256sum > protected_after_v4f.sha256; wc -l protected_after_v4f.sha256; diff <(sort -k2 protected_before_v4f.sha256) <(sort -k2 protected_after_v4f.sha256) && echo SHA_SAME; grep -c "learned_model" protected_after_v4f.sha256`}), checkSubscriptionUsage({})]);
+console.log(r.stdout, r.stderr.slice(-300)); console.log(u.slice(0,200));

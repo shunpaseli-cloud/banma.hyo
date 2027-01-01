@@ -1,0 +1,90 @@
+2027-01-01T16:46:57+09:00
+<cursor_untrusted_data_redacted source="TS">
+    np.savez(f'{OUT}/C_y_raw_v5mb.npz',raw=raw,used=used.astype(str))
+    print('Y done',round(time.time()-t,1),'s', pd.Series(used).value_counts().to_dict(),flush=True)
+# ---------- O (PL, 月次) ----------
+FO=['w_rel','w_delta_prev','w_minus_best_top3','best_top3_missing','female','age_months','c_form_last1','form_avg3','win_rate5','top3_rate5','log_starts','log_days_since','no_history','last_dnf','class_change','class_unknown_or_switch','scratch_hist','elo_0','elo_1']
+def pl_negll_w(beta,X,M,O,lam,rw):
+    U=X@beta; U=np.where(M,U,-1e9); ll=0.0; G=np.zeros_like(beta); avail=M.copy(); R=np.arange(len(X))
+    for k in range(3):
+        Ua=np.where(avail,U,-1e9); mx=Ua.max(1,keepdims=True); E=np.exp(Ua-mx)*avail; S=E.sum(1,keepdims=True); Pp=E/S; ch=O[:,k]
+        ll+=(rw*(U[R,ch]-(mx[:,0]+np.log(S[:,0])))).sum(); G+=(rw[:,None]*X[R,ch]).sum(0)-np.einsum('r,ri,rif->f',rw,Pp,X); avail[R,ch]=False
+    return -ll+lam*beta@beta, -G+2*lam*beta
+if not os.path.exists(f'{OUT}/C_o_score_v5mb.npz'):
+    t=time.time()
+    Fo=F.copy(); Fo['band']=np.where(Fo.age<=3,'Y','O')
+    races=[]
+    for rid,g in Fo.groupby('rid',sort=True):
+        d=g.date.iloc[0]; races.append(dict(rid=rid,date=d,sub=g['sub'].iloc[0],layer=g.layer.iloc[0],idx=g.index.values,Xf=np.nan_to_num(g[FO].values.astype(float)),fin=g.finish.values,band=g.band.values))
+    isW=lambda d: d[5:7] in ('12','01','02')
+    months=sorted({r['date'][:7] for r in races}); score=np.full(len(F),np.nan); info=[]
+    for mo in months:
+        start=mo+'-01'; s=isW(start)
+        trr=[r for r in races if r['date']<start and r['sub']=='pure_O']
+        ev=[r for r in races if r['date'][:7]==mo and r['layer'] in ('≥4歳平場','重賞')]
+        if not ev: continue
+        if len(trr)<30: info.append((mo,'fallback')); continue
+        A=np.vstack([r['Xf'] for r in trr]); mu=A.mean(0); sd=A.std(0); sd[sd<1e-9]=1.0
+        X=[];M=[];Oo=[];W=[]
+        for r in trr:
+            fin=r['fin']; o=[i for _,i in sorted((f,i) for i,f in enumerate(fin) if f==f)]
+            if len(o)<3 or len(fin)<3: continue
+            x=np.zeros((10,len(FO))); m=np.zeros(10,bool); k=min(len(fin),10)
+            x[:k]=(r['Xf'][:k]-mu)/sd; m[:k]=True
+            o=[i for i in o if i<10]
+            if len(o)<3: continue
+            X.append(x);M.append(m);Oo.append(o[:3]);W.append(1.0 if isW(r['date'])==s else 0.5)
+        X=np.array(X);M=np.array(M);Oo=np.array(Oo);W=np.array(W)
+        beta=minimize(pl_negll_w,np.zeros(len(FO)),args=(X,M,Oo,1.0,W),jac=True,method='L-BFGS-B',options=dict(maxiter=500)).x
+        for r in ev: score[r['idx']]=((r['Xf']-mu)/sd)@beta
+        info.append((mo,len(X)))
+    np.savez(f'{OUT}/C_o_score_v5mb.npz',score=score); json.dump(info,open(f'{OUT}/C_o_info_v5mb.json','w'))
+    print('O done',round(time.time()-t,1),'s',flush=True)
+# ---------- 合成 ----------
+yr=np.load(f'{OUT}/C_y_raw_v5mb.npz',allow_pickle=True); os_=np.load(f'{OUT}/C_o_score_v5mb.npz')
+S=pd.DataFrame(dict(rid=F.rid,date=F.date,layer=F.layer,umaban=F.umaban,name=F.name,finish=F.finish,mem=F.mem,lowj=F.lowj,raw_y=yr['raw'],used_y=yr['used'],score_o=os_['score']))
+score=np.full(len(F),np.nan)
+m=(F.layer=='≤3歳').values
+s0=np.maximum(S.raw_y.values,0.001)-np.where(F.mem.values,0.0,0.05*np.minimum(F.horse_win_streak.fillna(0).values,3.0))
+S['s0']=np.where(m,s0,S.score_o.values)
+sd=S.groupby('rid').s0.transform(lambda v: float(np.std(v)))
+S['score']=np.where(m, S.s0-np.where(S.lowj&~S.mem,0.05*sd,0.0), S.s0)
+S.loc[np.isnan(S.raw_y.values)&m,'score']=np.nan
+S.to_pickle(f'{OUT}/C_horse_scores_v5mb.pkl'); print('scored rows',int(np.isfinite(S.score).sum()),'/',len(S))
+
+01_repro.py
+02_retrain_eval.py
+03_eval.py
+04_overlay_bands.py
+05_prod_repro.py
+06_leak_check.py
+07_adoption.py
+08_report.py
+common.py
+lib_eval.py
+22 /workspace/banma_exp_age4_retrain/scripts/common.py
+import sys, json, os
+os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+sys.path.insert(0, "/workspace/banma_band_winner_profiles/shared")
+sys.path.insert(0, "/workspace/banma_heavy_track/explore_loop_20261201/scripts")
+sys.path.insert(0, "/workspace/banma_fieldlevel/scripts")
+sys.path.insert(0, "/workspace/banma_card_horse_score_experiment")
+import numpy as np
+import o_engine as OE            # read-only reuse of the production-equivalent walk-forward PL code
+import pipeline as P
+import fl_features as F
+from eval import Kit
+OUT = "/workspace/banma_exp_age4_retrain/outputs"
+FEATS_ELO = list(P.F1) + F.colnames("R5_elo")
+FEATS_CARD = list(P.F1)
+def load_frame():
+    fr, _ = OE.load()
+    G = json.load(open("/workspace/banma_fieldlevel/outputs/fl_card_real.json"))
+    cols = [c for cand in F.CANDS for c in F.colnames(cand)]
+    for r in fr:
+        for x in r["rows"]:
+            for k, v in zip(cols, G[f"{r['rid']}|{x['no']}"]): x["f"][k] = v
+    return fr
+[kept] a, b
+[cells[4]]
+</cursor_untrusted_data_redacted>

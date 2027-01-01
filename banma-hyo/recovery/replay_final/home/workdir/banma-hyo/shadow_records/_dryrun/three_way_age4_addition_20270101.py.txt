@@ -1,0 +1,134 @@
+REFERENCE = LIVE / 'three_way' / 'reference_20270101.csv'
+REFCOLS = ['period_start', 'period_end', 'layer', 'system', 'races', 'hits', 'hit_rate_pct',
+           'stake_yen', 'return_yen', 'roi_pct', 'zero', 'source']
+AGE4_LABEL = '≥4歳平場：再建P4（影・並走中）'
+
+def create_reference():
+    """固定の過去参考表を一度だけ作成する。夜の処理からは呼ばない。"""
+    refuse_symlink(REFERENCE)
+    if REFERENCE.exists():
+        print(json.dumps({'status': 'reference_exists', 'file': str(REFERENCE)}, ensure_ascii=False)); return 0
+    cs = 'validations/consensus_box_20270101/race_level_consensus.csv'
+    ps = 'validations/prod_app_backtest_20270101/out/T1_main_layers.csv'
+    raw = rcsv(ROOT / cs)
+    if len({r['rid'] for r in raw}) != len(raw): raise ValueError('過去参考データのレースIDが重複')
+    rows = []
+    def num(v):
+        x = float(v)
+        if not x.is_integer(): raise ValueError(f'整数でない値: {v}')
+        return int(x)
+    periods = [('2024-01-01', '2026-12-21'), ('2026-05-04', '2026-12-21')]
+    for a, b in periods:
+        xs = [r for r in raw if a <= r['date'] <= b]
+        unknown = {r['layer'] for r in xs} - set(LAYERS[1:])
+        if unknown: raise ValueError(f'過去参考データの層が不明: {unknown}')
+        for layer in LAYERS:
+            ys = [r for r in xs if layer == '全体' or r['layer'] == layer]
+            for k, name in [('base', '基準 H_prev_all3'), ('p4', '再建P4')]:
+                n = len(ys)
+                h = sum(num(r[k + '_h']) for r in ys)
+                pay = sum(num(r[k + '_p']) for r in ys)
+                z = sum(num(r[k + '_z']) for r in ys)
+                rows.append(dict(zip(REFCOLS, [a, b, layer, name, n, h, pct(h, n), 600*n, pay, pct(pay, 600*n), z, cs])))
+    prod = [r for r in rcsv(ROOT / ps) if r['system'] == 'PROD']
+    if sorted(r['group'] for r in prod) != sorted(LAYERS): raise ValueError('本番アプリPRODの層が不足または重複')
+    pm = {r['group']: r for r in prod}
+    if num(pm['全体']['races']) != 1189: raise ValueError('本番アプリPRODが1,189Rではない')
+    for layer in LAYERS:
+        r = pm[layer]; n = num(r['races']); h = num(r['hits']); pay = num(r['payout'])
+        if num(r['stake']) != 600*n: raise ValueError('本番アプリPRODの賭け金が600円/Rではない')
+        rows.append(dict(zip(REFCOLS, ['2026-05-04', '2026-12-21', layer, '本番アプリ（PROD）',
+                                      n, h, pct(h, n), 600*n, pay, pct(pay, 600*n), num(r['zero']), ps])))
+    REFERENCE.parent.mkdir(parents=True, exist_ok=True)
+    tmp = REFERENCE.parent / ('.reference_tmp_' + now().strftime('%Y%m%d_%H%M%S_%f'))
+    with open(tmp, 'x', encoding='utf-8', newline='') as f: f.write(csvtext(REFCOLS, rows))
+    os.link(tmp, REFERENCE)
+    os.unlink(tmp)
+    print(json.dumps({'status': 'reference_created', 'file': str(REFERENCE), 'rows': len(rows)}, ensure_ascii=False))
+    return 0
+
+def metric_line(label, x):
+    def v(n, suffix=''): return '—' if n is None or n == '' else f'{n}{suffix}'
+    return (f"| {label} | {x['races']} | {x['hits']} | {v(x['hit_rate_pct'], '%')} | "
+            f"{v(x['roi_pct'], '%')} | {x['zero']} |")
+
+def age4_summary(run, days):
+    rows = []
+    for day in days:
+        dn = day['date'].replace('-', '')
+        H = None
+        for kind in ('shadow_H_prev_all3', 'H_prev_all3'):
+            p = run.root / kind / dn / 'races.csv'
+            if p.is_file():
+                H = run.read(p, dn)
+                break
+        for r in day['rows']:
+            if r['layer'] != '≥4歳平場': continue
+            x = dict(r)
+            if r.get('rebuild_source') != 'box.csv:box_P4_layer_rule':
+                for m in ('hit', 'pay', 'zero', 'n_in_top3'): x['rebuild_' + m] = ''
+            h = (H or {}).get(r['race_id'])
+            hb = run.box(h.get('box'), f"{r['race_id']} H_prev_all3") if h else None
+            j = judge(r['_off'], hb) if r['_off'] is not None and hb is not None else None
+            for m in ('hit', 'pay', 'zero', 'n_in_top3'):
+                x['base_' + m] = j[m] if j is not None else ''
+            rows.append(x)
+    out = []
+    for comp in ('all_available', 'common'):
+        if comp == 'common':
+            keys = ['prod', 'base', 'rebuild'] if any(r['base_hit'] != '' for r in rows) else ['prod', 'rebuild']
+            xs = [r for r in rows if all(r[k + '_hit'] != '' for k in keys)]
+        else:
+            xs = rows
+        for k, name in [('prod', '本番'), ('base', '基準 H_prev_all3'), ('rebuild', AGE4_LABEL), ('shadow', '影（旧本番）')]:
+            out.append({'comparison': comp, **{'system': k, 'label': name}, **agg(xs, k)})
+    return out
+
+AGE4COLS = ['comparison', 'system', 'label', 'races', 'hits', 'hit_rate_pct', 'stake_yen', 'return_yen', 'roi_pct', 'zero']
+
+def age4_markdown(D, start, rows):
+    md = [f'## {AGE4_LABEL}', '',
+          f'≥4歳平場の再建P4は本番に入れていない影の記録です。BOXは daily_<日付>/box.csv の box_P4_layer_rule。累積期間: {jp(start)}〜{jp(D)}。', '']
+    base_exists = any(x['system'] == 'base' and int(x['races']) > 0 for x in rows)
+    comps = ['all_available']
+    a = [x for x in rows if x['comparison'] == 'all_available' and x['system'] != 'shadow' and (base_exists or x['system'] != 'base')]
+    c = [x for x in rows if x['comparison'] == 'common' and x['system'] != 'shadow' and (base_exists or x['system'] != 'base')]
+    if any(x != y for x, y in [(p[k], q[k]) for p, q in zip(a, c) for k in ('races', 'hits', 'return_yen', 'zero')]):
+        comps.append('common')
+    for comp in comps:
+        if comp == 'common':
+            md += ['比較対象がそろった同じレースのみ：', '']
+        md += ['| 系列 | R | 的中 | 的中率 | 回収率 | 0頭絡み |', '|---|---:|---:|---:|---:|---:|']
+        for x in rows:
+            if x['comparison'] != comp: continue
+            if x['system'] == 'base' and not base_exists:
+                md.append('| 基準 H_prev_all3 | — | 保存なし | — | — | — |')
+            else:
+                label = f"**{x['label']}**" if x['system'] == 'rebuild' else x['label']
+                md.append(metric_line(label, x))
+        md.append('')
+    base_n = next(x['races'] for x in rows if x['comparison'] == 'all_available' and x['system'] == 'base')
+    if not base_exists:
+        md += ['基準 H_prev_all3 は、この期間の毎日の保存データがないため累積を計算していません。過去の成績は末尾の参考表を参照してください。別に、合議前の本番（影・旧本番）の累積を載せています。', '']
+    else:
+        md += [f'基準 H_prev_all3 は保存済みの日次BOXで集計（{base_n}R）。影（旧本番）は合議前の本番で、基準 H_prev_all3 とは別です。', '']
+    return md
+
+def reference_markdown(rows):
+    md = ['## 過去の参考成績（固定）', '',
+          '毎晩同じ参考表です。2027年1月2日以降の日次・累積には含めません。回収率は1R 600円。', '']
+    periods = []
+    for r in rows:
+        p = (r['period_start'], r['period_end'])
+        if p not in periods: periods.append(p)
+    for a, b in periods:
+        md += [f'### {jp(a)}〜{jp(b)}', '', '| 層 | 系列 | R | 的中 | 的中率 | 回収率 | 0頭絡み |', '|---|---|---:|---:|---:|---:|---:|']
+        for layer in LAYERS:
+            for r in rows:
+                if (r['period_start'], r['period_end']) == (a, b) and r['layer'] == layer:
+                    md.append(f'| {layer} ' + metric_line(r['system'], r))
+        md.append('')
+    md += ['- 注記：基準は、その日の前のレースの公式水分を使った版です。朝の水分の版は、2024〜2026年で349的中・86.76%です。',
+           '- 本番アプリ（PROD）は2026年5月4日〜12月21日の1,189Rです。同じ期間の基準・再建P4は1,195Rで、対象レース数が異なります。', '']
+    return md
+

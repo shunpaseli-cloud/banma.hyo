@@ -1,0 +1,12 @@
+import pandas as pd
+pd.set_option('display.width',250); pd.set_option('display.max_rows',300)
+T1=pd.read_csv('t1_involvement_breakdown.csv', encoding='utf-8-sig')
+T1['share']=(T1.share*100).round(2)
+print(T1[['period','layer','k','n_period','n','share','hits','mean_trifecta_pay','roi','deadheat_n']].round(2).to_string())
+T2=pd.read_csv('t2_race_factors_train_test.csv', encoding='utf-8-sig')
+print(T2[(T2.layer=='3層合計')&T2.replicated][['comparison','label','train_auc','train_p','train_d','test_auc','test_p','test_d']].round(4).to_string())
+T2h=pd.read_csv('t2_box_horse_factors_train_test.csv', encoding='utf-8-sig')
+print(T2h[(T2h.layer=='3層合計')&T2h.replicated][['comparison','label','train_auc','train_p','test_auc','test_p']].round(4).to_string())
+print(pd.read_csv('t3_race_type_presence.csv', encoding='utf-8-sig').to_string())
+T3=pd.read_csv('t3_intruder_types.csv', encoding='utf-8-sig')
+print(T3[(T3.layer=='3層合計')&(T3.period!='全体')&(T3.k!='3頭絡み')][['period','k','type','n_intruders','n','share','per_race']].round(3).to_string())

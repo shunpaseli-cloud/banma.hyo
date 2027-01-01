@@ -1,0 +1,19 @@
+2027-01-01T15:16:43+09:00
+<cursor_untrusted_data_redacted source="TS">
+12:OUT = Path("/workspace/banma_age_models/outputs")
+13:LAM = Path("/workspace/anauma/chaos_lambda/horse_rows.json")
+14:UNI = Path("/workspace/banma_card_horse_score_experiment/races_unified.json")
+15:CARD = Path("/workspace/banma_card_horse_score_experiment/walkforward_preds.json")
+16:FEAT = Path("/workspace/banma_card_horse_score_experiment/features.json")
+17:TH_RACE = Path("/workspace/banma_third_horse/outputs/race_level.csv")
+18:TH_HORSE = Path("/workspace/banma_third_horse/outputs/horse_rows.csv")
+19:PAY = Path("/workspace/banma_wide_trio/outputs/official_payouts.json")
+43:    D = json.load(open(LAM))
+192:        moist = r["m"]
+193:        wet = moist is not None and moist >= 1.8
+204:            m=moist,
+265:        m=np.array([np.nan if row["m"] is None else float(row["m"]) for row in rows], dtype=float),
+278:        m=meta["m"],
+[kept] r
+[cells[12]]
+</cursor_untrusted_data_redacted>

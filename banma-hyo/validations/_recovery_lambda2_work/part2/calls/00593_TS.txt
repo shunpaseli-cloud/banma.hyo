@@ -1,0 +1,9 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${B}; python3 -c "
+import numpy as np, pandas as pd
+z=np.load('_wf_models.npz',allow_pickle=True); k=z['kind']; mor=z['model_of_row']
+d=pd.read_csv('/workspace/banma_age_models/outputs/horse_index.csv').date.values
+for kk in ['n','r','hi']:
+  rows=np.where((mor>=0)&(k[np.maximum(mor,0)]==kk))[0]; i=rows[np.argmax(d[rows])]; print(kk, d[i], mor[i])
+"; ls /workspace/banma-hyo-recover-main/frontend/src/data | head -60; ls /workspace/banma-hyo-recover-main | head; ls /workspace/banma-hyo-recover-main/frontend/public | head -30`});
+console.log(r.stdout.slice(0,5000));

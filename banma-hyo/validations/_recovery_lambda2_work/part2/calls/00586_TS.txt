@@ -1,0 +1,50 @@
+import { shell, writeFile } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+await writeFile({path:B+"/agree_h_base_v2.json",contents:JSON.stringify({
+ age3:{status:"中止（1月2日の点数は作っていない）",races_checked:0,full_match:0,max_diff:null,
+  cause:["凍結版との比較対象である保存済みの ≤3歳スコア one_hit_vs_zero_hit_20261228/_horse_level_h_prev_all3.csv が、/home/workdir の消失でなくなった。/workspace と /mnt/bot/workspace にも無い（find と rg で確認）。3,795Rの全頭一致は、比べる相手が無いため確認できない。",
+   "同じく消えたもの：feature29_importance_20261227/_wf_models.npz（日次モデルの係数。model 926/929/863 を含む）、retrain_prevweight_jockey_20261228/_wf_prev_jkhist.npz（前走の公式馬体重の3列、after_y_only 騎手履歴）、_race_boxes_by_condition.csv、ラムダの延長データ（horse_arrays_ext、dump_features_ext.mjs、canonical_races_ext、moisture_sources_ext）",
+   "作業記録に残っているもの：h_static_y.py（消失前の記録の117行目と、138・144行目の修正）、engine.py と baseline_check.py の一部（12・14行目）、capture_walkforward_models.py（14行目。/workspace に残る Y__B_cur.npz とビット一致で B_cur を再現する）。retrain_prevweight_jockey_20261228 のスクリプトの中身は、記録に無い。"],
+  recoverable_next:"capture_walkforward_models.py を復元すれば、モデル 926/929/863 の係数は再生成できる見込み。ただし、前走体重の列と騎手履歴の作り方、1月2日分の29特徴（本番 learnCore の featureVec）の延長を作り直す必要がある。何より比較対象が無いので、一致の検証ができない。"},
+ age4flat:{races:7,horses:68,agree_le_nov7:{races:63,horses:605,max_diff_base:0.0,max_diff_final:5.5e-5,box:"63/63"}},
+ graded:{R08:"重賞・対象外（確定形では再建の P4 に差し替え）"},
+ morn_jan02:{used:"未使用（≤3歳を作っていないため）",note:"ご指定の規則なら、S1 が無い場合は12月30日の最終水分2.9で雨モデル。1月2日のS1は、手元の本番ログ（12月28日まで）には無い。"}
+},null,1)});
+await writeFile({path:B+"/report_v2.md",contents:`# 1月2日 H_prev_all3 の土台（第2版、1月1日22:1x JST）
+
+## 結論
+- ≤3歳（R02・R03・R04・R06）は、1月2日の点数を作らずに止めました。
+  - 凍結版の比較相手である保存済みの ≤3歳スコア（_horse_level_h_prev_all3.csv）が、/home/workdir の消失でなくなりました。/workspace には残っていません。
+  - そのため、3,795Rの全頭一致は確認できません。確認したレースは0、全頭一致も0、最大差は算出できません。
+  - 日次モデルの係数（_wf_models.npz、model 926/929/863）と、前走体重・騎手履歴の設計（_wf_prev_jkhist.npz）も消えています。
+- ≥4歳平場は7R・68頭で、消失前と同じ値です。11月7日以前の一致は 63/63レース、最大差 5.5e-5 です。
+- 8R 帯広記念は「重賞・対象外」として、点数を空欄にしました。
+
+## 出力
+- h_base_scores_20270102.csv
+  - 12R・115頭分の行があり、点数が入っているのは ≥4歳平場の7R・68頭です。
+  - ≤3歳の4R（40頭）は「未作成」、8Rは「重賞・対象外」として、どちらも点数は空欄です。
+- agree_h_base_v2.json
+- 既存の h_base_scores_20270102_age4flat_only.csv、agree_h_base.json、report.md は変更していません。
+
+## 1月2日のBOX
+R01 7-9-10 ／ R05 2-5-9 ／ R07 1-4-6 ／ R09 4-8-9 ／ R10 1-4-8 ／ R11 2-3-10 ／ R12 1-3-5 ／ R02・R03・R04・R06 は未作成 ／ R08 は対象外
+
+## 作業記録から戻せるものと、戻せないもの
+- 戻せるもの
+  - h_static_y.py（検査Aと検査B、凍結モデルの選び方、finalize）
+  - capture_walkforward_models.py。/workspace/banma_rain_review_20261206/outputs/raw_scores/Y__B_cur.npz とのビット一致を、スクリプト内で確かめる作りです。
+- 戻せないもの
+  - retrain_prevweight_jockey_20261228 のスクリプト（前走の公式馬体重の列と、after_y_only 騎手履歴の作り方）
+  - ラムダの29特徴の延長（dump_features_ext.mjs と、1月2日分の本番 featureVec の出力）
+  - 凍結版の保存済み H（比較の相手）
+
+## 次に取れる道（判断が必要です）
+1. 比較相手を作り直す：消失前のラムダの出力が、ほかのコンピューターやバックアップに残っていないかを確認する。
+2. 係数の再生成だけを先に進める：capture_walkforward_models.py を戻し、B_cur とのビット一致を確かめたうえで、model 926/929/863 を取り出す。これは一致の検証にはならず、あくまで途中の段階です。
+
+## salvage候補
+- 消失前の transcript に残っている集計値（3,795R一致など）は、比べる相手にはなりません。今後は、保存済み H のような比較の基準を /workspace と別の場所に二重に置くことを提案します。
+`});
+const [s,u]=await Promise.all([shell({command:`cd /workspace && sha256sum -c ${W}/protected_3files_start.sha256 | grep -c ': OK$'; ls /workspace/banma-hyo/ops/h_daily/out/20270103/`}), checkSubscriptionUsage({} as any).then(String)]);
+console.log(s.stdout, u.slice(0,80));

@@ -1,0 +1,30 @@
+{
+ "status": "≤3歳・重賞は作業中止（下記の原因）。≥4歳平場のみ出力",
+ "age4flat": {
+  "races_jan02": 7,
+  "horses": 68,
+  "agree_le_nov7": {
+   "races": 63,
+   "horses": 605,
+   "maxdiff_base": 0,
+   "maxdiff_final": 0.000055,
+   "box_agree": "63/63"
+  },
+  "source": "age4flat_lambda2/agree.json"
+ },
+ "age3": {
+  "status": "未作成",
+  "cause": "凍結版 ≤3歳（B_cur ridge, 29特徴）は本番 learnCore.js featureVec の body_weight（当日馬体重）と moist_x_body・body_x_sled を入力に使う（dump_features.mjs 35行 bw = N(e.body_weight)、engine_base.ci）。1月2日朝の発走前には当日体重が無く、使用も禁止のため、凍結版と同じ定義では点数を作れない。前走体重などでの代用は凍結版と別物になり、一致確認の対象外。"
+ },
+ "graded": {
+  "status": "未作成",
+  "cause": "凍結版の重賞は graded5 合成（本番 gradedScoreAge4.js 相当、candidate_orders keep_current）。kit には保存済みの base と BOX しかなく、新しい日付へ延長する生成コードの再現と一致確認は未着手。≤3歳が止まった時点で、指示に従い作業を止めた。"
+ },
+ "moisture": {
+  "yhat": 2.5045921393133606,
+  "L": 2.9,
+  "prev_meeting": "2026-12-30",
+  "P0_mm": 1.7,
+  "weight": 0.5
+ }
+}

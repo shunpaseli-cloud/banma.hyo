@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`find /workspace /mnt/bot/workspace -iname "*h_prev*" 2>/dev/null | head; rg -l --max-count 1 "h_prev_all3|H_prev_all3" /workspace -g '!*.txt' -g '!node_modules' 2>/dev/null | head -20`, block_until_ms:240000});
+console.log(r.stdout||"(none)");

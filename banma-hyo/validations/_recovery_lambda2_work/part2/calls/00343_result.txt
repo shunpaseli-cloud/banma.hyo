@@ -1,0 +1,12 @@
+2027-01-01T17:01:36+09:00
+<cursor_untrusted_data_redacted source="TS">
+[note] `box.shell` waits at most 780000 ms (13 minutes) in one call, so block_until_ms 900000 was taken as 780000.
+s8b_graded.py
+Traceback (most recent call last):
+  File "/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/s8b_graded.py", line 13, in <module>
+    T=G['T']; BR=G['BR']; pays=G['pays']; fit_logit=G['fit_logit']; cls_delta=G['cls_delta']; box_str=G['box_str']; F=G['F']
+                                                                                                                      ~^^^^^
+KeyError: 'F'
+[kept] py, r
+[cells[24]]
+</cursor_untrusted_data_redacted>

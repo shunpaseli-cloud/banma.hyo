@@ -1,0 +1,29 @@
+---
+pid: 184487
+cwd: "/workspace"
+command: "python3 - <<'PY'\nimport pandas as pd,numpy as np,statsmodels.api as sm,statsmodels.formula.api as smf\nh=pd.read_csv('/workspace/banma_relative_weight_2024_2025/selected_horse_rows.csv');h['upper']=(h.relative_group=='upper').astype(int);h['band']=pd.Categorical(h.band,categories=['<2','>=2'])\nfor k in ['win','top3']:\n f=k+' ~ upper*C(band) + C(age)+C(sex)+C(month)+C(year)+C(race_class)+field_size';m=smf.glm(f,h,family=sm.families.Binomial()).fit(cov_type='cluster',cov_kwds={'groups':h.race_id},maxiter=100)\n print(k,'upper main',m.params['upper'],m.pvalues['upper'])\n print('wet',m.t_test('upper + upper:C(band)[T.>=2] = 0').summary())\nPY"
+title: "Check whether age-sex-class adjustment changes the observed relative-load association"
+status: succeeded
+started_at: 2026-11-07T21:34:08.528Z
+running_for_ms: 2633     
+---
+win upper main -0.17530486433455594 0.015055846894332713
+wet                              Test for Constraints                             
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+c0            -0.2523      0.090     -2.793      0.005      -0.429      -0.075
+==============================================================================
+top3 upper main -0.14384607962482826 0.006828487368870807
+wet                              Test for Constraints                             
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+c0            -0.1276      0.066     -1.940      0.052      -0.257       0.001
+==============================================================================
+
+---
+exit_code: 0
+elapsed_ms: 2633
+ended_at: 2026-11-07T21:34:11.161Z
+---

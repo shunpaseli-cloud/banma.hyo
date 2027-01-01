@@ -1,0 +1,17 @@
+---
+pid: 490020
+cwd: "/home/workdir/banma-hyo/validations/moisture_planC_deep_dive_20261228"
+command: "cd /home/workdir/banma-hyo/validations/moisture_planC_deep_dive_20261228 && python3 -c \"print('a')\nimport sys; sys.path.insert(0,'.')\nfrom common import *\nprint('loaded', len(R))\nprint(pd.Series(RUSED).value_counts().to_dict())\n\" ; echo rc=$?"
+title: "Load common module and print usage"
+status: succeeded
+started_at: 2026-12-28T10:43:24.273Z
+running_for_ms: 310780   
+---
+Terminated
+rc=143
+
+---
+exit_code: 0
+elapsed_ms: 310780
+ended_at: 2026-12-28T10:48:35.053Z
+---

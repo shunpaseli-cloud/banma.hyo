@@ -1,0 +1,36 @@
+2027-01-01T20:54:07+09:00
+<cursor_untrusted_data_redacted source="TS">
+README_v2.md
+__pycache__
+band_prev_model.json
+candidate_space.py
+eval.py
+feature_registry.json
+features.csv.gz
+frozen
+lib_frame.py
+old_v1_README.md
+old_v1_preregistration.json
+payouts.csv
+preregistration_v2.json
+preregistration_v2.sha256
+races.csv
+units.csv
+10:def band(m):
+15:def plbox(u):
+22:    def __init__(self):
+33:        self.u = self.A[:, 1].astype(int); self.base = self.A[:, 2]; self.mem = self.A[:, 3]
+38:    def col(self, c): return self.A[:, self.cols.index(c)]
+39:    def z(self, v):
+48:    def zcol(self, c):
+51:    def scale(self, L, base=None):
+52:        base = self.base if base is None else base
+53:        sds = [np.std(base[self.start[i]:self.end[i]]) for i in range(len(self.races)) if self.layer[i] == L and self.per[i] == "sel"]
+55:    def box(self, i, score):
+61:    def evaluate(self, score, idx):
+68:def stats(H, P, TA):
+71:def boot(dates, Hb, Ha, Pb, Pa, Tb, Ta, seed=SEED):
+72:    """meeting-day block bootstrap of differences alt-base + alt ROI CI"""
+79:                p_one_sided=float((dh 
+[output trimmed, 3291 bytes — first 1024 bytes kept; re-run TS if needed]
+</cursor_untrusted_data_redacted>

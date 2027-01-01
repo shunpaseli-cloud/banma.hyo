@@ -1,0 +1,15 @@
+---
+pid: 185573
+cwd: "/workspace"
+command: "python3 - <<'PY'\nfrom pathlib import Path\np=Path('/workspace/banma_relative_weight_2024_2025/make_report.py');s=p.read_text();s=s.replace('c[\\'missing_measured_moisture_starts\\']=',\"c['completed_meeting_days']=int(raw[raw.year==c['year']].date.nunique())\\n c['missing_measured_moisture_starts']=\");s=s.replace('後者と95%Wilson CIもJSON/CSVに収録。','レース包含率および延べ出走率の95%Wilson CIもJSON/CSVに収録。');s=s.replace('|公式開催日|公表R|','|公表開催日（取止め含む）|公表R|');s=s.replace(\"d['final_hash_validation']=checks;\", \"d['raw_monthly_hashes_verified_count']=24;d['final_hash_validation']=checks;\")\ns=s.replace(\"pd.json_normalize(d['coverage']['coverage']).to_csv(O/'annual_coverage.csv',index=False)\",\"pd.json_normalize(d['coverage']['coverage']).to_csv(O/'annual_coverage.csv',index=False)\\npd.read_csv(O/'summary.csv').query(\\\"scope in ['2024','2025']\\\").to_csv(O/'annual_summary.csv',index=False)\")\np.write_text(s)\nPY\npython3 /workspace/banma_relative_weight_2024_2025/make_report.py > /workspace/banma_relative_weight_2024_2025/report_progress.txt 2>&1"
+title: "Finish precise retrieval-coverage labels and the separate annual summary CSV"
+status: succeeded
+started_at: 2026-11-07T21:36:10.196Z
+running_for_ms: 10088    
+---
+
+---
+exit_code: 0
+elapsed_ms: 10088
+ended_at: 2026-11-07T21:36:20.284Z
+---

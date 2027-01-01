@@ -1,0 +1,9 @@
+import { read, writeFile, shell } from "bot/box";
+const f=await read({path:"/workspace/banma-hyo/t211_transcript.txt", limit:20});
+const L=f.content.split("\n");
+const j=JSON.parse(L[14]); const res=j.message.content.find((x:any)=>x.type==="tool_result").result as string;
+const k=res.indexOf("capture_walkforward_models.py\n"); 
+const s=res.indexOf("=====\n"); const cap=res.slice(s+6).replace(/\n\[kept\][\s\S]*$/,"").replace(/<\/cursor_untrusted_data_redacted>[\s\S]*$/,"");
+console.log(cap.length, cap.slice(0,600)); console.log("...TAIL", cap.slice(-300));
+const bc=res.slice(res.indexOf("#!/usr/bin/env python3"), s); console.log("BC len", bc.length, bc.slice(-400));
+globalThis.CAP=cap; globalThis.BC=bc;

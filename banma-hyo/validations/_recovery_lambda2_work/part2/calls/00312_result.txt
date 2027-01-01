@@ -1,0 +1,32 @@
+2027-01-01T16:49:52+09:00
+<cursor_untrusted_data_redacted source="TS">
+変更行 27699 最初 2023-01-02 2023年より前の変更 0
+saved /home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/C_horse_scores_v5e.pkl
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""【v4e: ≥4歳平場・重賞の O層スコアを s7_cache/O_a22（2023年以降は履歴2022年1月2日起点）に、2023年以降の class_up を a22 に
+3:"""【v4e: ≥4歳平場・重賞の O層スコアを s7_cache/O_a22（2023年以降は履歴2022年1月2日起点）に、2023年以降の class_up
+14:出力: v3/D3_race_level.csv, horse_scores_2019_2026_v4.csv, v3/D3_summary.csv, v3/D3_agreement.csv, v3/D3_agreement_by_config.csv"""
+19:if os.path.exists(f'{OUT}/horse_scores_2019_2026_v4e.csv'): raise SystemExit('horse_scores_2019_2026_v4e.csv は既にある（上書きしない�
+22:S=pd.read_pickle(f'{OUT}/C_horse_scores_v5e.pkl'); F=pd.read_pickle(f'{OUT}/B_feat_v5mb.pkl'); RR=pd.read_pickle(f'{OUT}/B_race_v3mb.pkl').set_inde
+23:_fa=pd.read_pickle(f'{OUT}/B_feat_v5mb_a22.pkl').set_index(['rid','umaban']).class_up; _m=(F.rid.map(RR.date).astype(str)>='2023-01-01').values  # 
+167:p=f'{OUT}/horse_scores_2019_2026_v4e.csv'
+168:if os.path.exists(p): raise SystemExit('horse_scores_2019_2026_v4e.csv は既にある（上書きしない）')
+2024-2026(〜12/21)      水分帯 unk      0   NaN       NaN    NaN   NaN        NaN    NaN    NaN   NaN          NaN
+year layer  races  box_same_rate  mean_rank_corr
+2023   ≤3歳   1018           95.4           0.992
+2023 ≥4歳平場    743           92.2           0.982
+2023    重賞     27           63.0           0.874
+2024   ≤3歳   1028           92.3           0.989
+2024 ≥4歳平場    733           95.6           0.985
+2024    重賞     27           74.1           0.894
+2025   ≤3歳    918           92.9           0.989
+2025 ≥4歳平場    711           96.5           0.991
+2025    重賞     27           81.5           0.936
+2026   ≤3歳    982           81.9           0.902
+2026 ≥4歳平場    740           91.8           0.960
+2026    重賞     25           64.0           0.904
+-rw-r--r-- 1 box box 19700163 Jan  1 16:52 horse_scores_2019_2026_v4e.csv
+[kept] O, py, r
+[cells[14]]
+</cursor_untrusted_data_redacted>

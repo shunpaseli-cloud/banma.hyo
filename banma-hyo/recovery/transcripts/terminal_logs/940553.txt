@@ -1,0 +1,61 @@
+---
+pid: 170344
+cwd: "/workspace/banma-confidence-dates/frontend"
+command: "cat > tests/render-resolved.mjs <<'JS'\nimport {renderToPipeableStream,renderToStaticMarkup} from 'react-dom/server'\n// Resolve lazy route modules with React's server renderer, then compare stable\n// static markup (not streaming chunk markers/byte-boundary padding).\nexport function renderResolved(element) {\n  return new Promise((resolve,reject)=>{\n    const stream=renderToPipeableStream(element,{\n      onAllReady(){try{resolve(renderToStaticMarkup(element))}catch(error){reject(error)}finally{stream.abort()}},\n      onError:reject,\n    })\n  })\n}\nJS\npython3 - <<'PY'\nfrom pathlib import Path\np=Path('tests/confidence-date.mjs');s=p.read_text().replace(\"import {writeFile} from 'node:fs/promises'\\n\",'');s=s.replace(\"    if(!app.includes(html)){await writeFile('/workspace/banma-ui-app-debug.html',app);await writeFile('/workspace/banma-ui-direct-debug.html',html)}\\n\",'');p.write_text(s)\nPY\nnpm test && npm run build -- --base=/banma.hyo/ --manifest && node tests/measure-ui.mjs dist /workspace/banma-ui-after.json"
+title: "Run full SSR/data/moisture regression suite, final production build and reproducible size/DOM measurements"
+status: succeeded
+started_at: 2026-11-07T21:08:01.706Z
+running_for_ms: 9503     
+---
+
+> banma-hyo-frontend@0.1.0 test
+> node tests/confidence-date.mjs && node tests/race-results.mjs && node tests/confidence-results.mjs && node tests/official-finishes.mjs && node tests/readable-ui.mjs && python3 -m unittest discover -s tests -p test_moisture_log.py
+
+PASS: 8 available dates plus empty date; 20 recommendations, date isolation, confidence order, shared date picker and URL date.
+PASS: 24R official results/payout consistency; unknown states remain unavailable; saved BOX settlement; missing/refunds/cancelled/partial; no training writes.
+REFERENCE snapshot settlement (not actual purchases or proven pre-race): {"recommended":8,"hit":0,"miss":8,"unavailable":0,"stake":4800,"return":0,"learningHorses":230}
+PASS confidence-results: frozen 15 recommendations, exact score/comment/meta, six tickets each, date sorting, separate pending/reference, original confidence tab retained, no prediction/storage writes.
+Nov 6–7 counts: {"recommended":8,"settled":8,"pending":0,"hit":0,"prestart":7,"reference":1,"returnYen":0,"stakeYen":4800,"prestartReturnYen":0,"prestartStakeYen":4200,"referenceHit":0}
+PASS official finishes: both target component markups, unchanged data, shared classes, scoped wrapping CSS and responsive clamp calculations (not browser-computed styles).
+[{"width":320,"baselinePx":13.6,"rankPx":24,"numberPx":20,"namePx":18.4},{"width":375,"baselinePx":13.6,"rankPx":25.1,"numberPx":20,"namePx":18.95},{"width":880,"baselinePx":13.6,"rankPx":32,"numberPx":24,"namePx":22}]
+PASS readable UI: 15 frozen comments, no numeric rationale, confidence/6 tickets/payouts retained, lazy disclosure open/close, top3/all finishes, post-start/pending separation, single result section, route/date preservation, unchanged model.
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.057s
+
+OK
+
+> banma-hyo-frontend@0.1.0 build
+> vite build --base=/banma.hyo/ --manifest
+
+vite v5.4.21 building for production...
+transforming...
+✓ 82 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 0.38 kB │ gzip:   0.29 kB
+dist/.vite/manifest.json                        2.09 kB │ gzip:   0.45 kB
+dist/assets/index-07BaJkyE.css                  7.09 kB │ gzip:   2.12 kB
+dist/assets/RecommendationCard-FDOhYCtz.js      1.51 kB │ gzip:   0.78 kB
+dist/assets/ConfidenceRank-xT7RDVg7.js          2.05 kB │ gzip:   1.21 kB
+dist/assets/moisture-BowexZgg.js               10.07 kB │ gzip:   2.67 kB
+dist/assets/RaceList-d_4kOTWO.js               11.74 kB │ gzip:   5.96 kB
+dist/assets/ConfidenceResults-Bsuh2ym1.js      55.15 kB │ gzip:  10.86 kB
+dist/assets/RaceResult-DA3nk_gg.js            133.63 kB │ gzip:  24.08 kB
+dist/assets/index-BS59i3M5.js                 353.07 kB │ gzip:  74.83 kB
+dist/assets/trioPayout-Bb1MpBG2.js          1,436.90 kB │ gzip: 275.64 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.77s
+{"dom":{"confidenceResults":{"elements":356,"htmlBytes":15097},"confidence":{"elements":359,"htmlBytes":15743},"races":{"elements":139,"htmlBytes":6201},"detail":{"elements":6,"htmlBytes":416}},"assets":[{"file":"ConfidenceRank-xT7RDVg7.js","bytes":2358,"gzipBytes":1211},{"file":"ConfidenceResults-Bsuh2ym1.js","bytes":69828,"gzipBytes":10857},{"file":"RaceList-d_4kOTWO.js","bytes":13001,"gzipBytes":5961},{"file":"RaceResult-DA3nk_gg.js","bytes":170446,"gzipBytes":24077},{"file":"RecommendationCard-FDOhYCtz.js","bytes":1578,"gzipBytes":778},{"file":"index-07BaJkyE.css","bytes":7087,"gzipBytes":2118},{"file":"index-BS59i3M5.js","bytes":383663,"gzipBytes":74834},{"file":"moisture-BowexZgg.js","bytes":10071,"gzipBytes":2672},{"file":"trioPayout-Bb1MpBG2.js","bytes":1596691,"gzipBytes":275642}],"totalJsBytes":2247636,"totalJsGzipBytes":396032}
+✘ [ERROR] The build was canceled
+
+
+---
+exit_code: 0
+elapsed_ms: 9503
+ended_at: 2026-11-07T21:08:11.209Z
+---

@@ -1,0 +1,5 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+console.log(JSON.stringify(await checkSubscriptionUsage({} as any)).slice(0,400));
+const r=await shell({command:`cd ${O}; for i in $(seq 1 60); do grep -q '^V9' log_s5.txt && break; sleep 10; done; cat log_s5.txt; PYTHONDONTWRITEBYTECODE=1 python3 s5_eval.py 2>&1 | tail -40`,block_until_ms:860000});
+console.log(r.stdout.slice(-8000));

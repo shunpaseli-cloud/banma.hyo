@@ -1,0 +1,3 @@
+import { read } from "bot/box";
+const a=await read({path:O+"/stageD_evaluate_v4e.py",offset:97,limit:120}); console.log(a.content);
+const b=await read({path:O+"/stageD_evaluate_v4e.py",offset:1,limit:31}); console.log(b.content);

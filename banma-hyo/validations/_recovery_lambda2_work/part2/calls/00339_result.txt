@@ -1,0 +1,67 @@
+2027-01-01T17:00:40+09:00
+<cursor_untrusted_data_redacted source="TS">
+A['date']=A.rid.map(AR.date); A['n']=A.rid.map(A[A.starter].groupby('rid').size())
+A['gr']=[is_graded(r) for r in A.rid]
+hist_rows={}
+for k,g in A[A.starter].sort_values(['date','rid']).groupby('key'):
+    fin=g.finish.values.astype(float); ok=(g.status.values=='finished')&np.isfinite(fin)
+    hist_rows[k]=(g.date.values,fin,ok,np.where(ok,(fin-1)/np.maximum(g.n.values-1,1),np.nan),g.gr.values)
+IMP=GM['imputation']['no_finished_prior']; FEAT=GM['features']
+def gfeat(key,D):
+    h=hist_rows.get(key)
+    if h is None: return [IMP[f] for f in FEAT[:5]]+[0,0]
+    d,fin,ok,nf,gr=h; j=np.searchsorted(d,D); lo=max(0,j-40)
+    d,fin,ok,nf,gr=d[lo:j],fin[lo:j],ok[lo:j],nf[lo:j],gr[lo:j]
+    nP=len(d); pg=int(gr.sum())
+    fi=np.where(ok)[0]
+    if len(fi)==0: return [IMP['last5_mean_norm_finish'],IMP['last5_win_rate'],IMP['career_win_rate_before'],IMP['last_start_finish'],IMP['days_since_last'],pg,nP]
+    l5=fi[-5:]; last=fi[-1]
+    return [float(np.mean(nf[l5])),float(np.mean(fin[l5]==1)),float(np.sum(fin[ok]==1))/nP if nP else IMP['career_win_rate_before'],float(fin[last]),
+            max(0,(pd.Timestamp(D)-pd.Timestamp(d[last])).days),pg,nP]
+S=S.merge(F[['rid','umaban','key','age','class_up']],on=['rid','umaban'],how='left')
+grp={rid:g for rid,g in S.groupby('rid',sort=True)}
+GR=[rid for rid,g in grp.items() if is_graded(rid) and (g.age>=4).all() and RR.layer.get(rid)=='重賞']
+GX={}; GY={}
+for rid in GR:
+    g=grp[rid]; D=RR.date[rid]
+    GX[rid]=np.array([gfeat(k,D) for k in g.key],float); GY[rid]=(g.finish.values<=3).astype(float)
+def fit_logit(X,y):
+    mu=X.mean(0); sd=X.std(0); sd[sd==0]=1; Z=(X-mu)/sd; Z1=np.hstack([np.ones((len(Z),1)),Z])
+    def f(b):
+        t=Z1@b; return np.sum(np.logaddexp(0,t)-y*t)+0.5*np.sum(b[1:]**2)
+    def gr(b):
+        p=1/(1+np.exp(-(Z1@b))); g=Z1.T@(p-y); g[1:]+=b[1:]; return g
+    b=minimize(f,np.zeros(Z1.shape[1]),jac=gr,method='L-BFGS-B').x
+    return mu,sd,b
+WF={}; byday={}
+for rid in GR: byday.setdefault(RR.date[rid],[]).append(rid)
+for D in sorted(byday):
+    prior=[r for r in GR if RR.date[r]<D]
+    if len(prior)<15: continue
+    mu,sd,b=fit_logit(np.vstack([GX[r] for r in prior]),np.concatenate([GY[r] for r in prior]))
+    for rid in byday[D]: WF[rid]=b[0]+((GX[rid]-mu)/sd)@b[1:]
+pm=np.array([GM['normalization']['mu'][f] for f in FEAT]); ps=np.array([GM['normalization']['sd'][f] for f in FEAT])
+pb=np.array([GM['coefficients']['beta'][f] for f in FEAT]); pi=GM['coefficients']['intercept']
+PRODL={rid:pi+((GX[rid]-pm)/ps)@pb for rid in GR}
+def z(v):
+    v=np.asarray(v,float); ok=np.isfinite(v)
+13:src=open(f'{OUT}/stageD_evaluate_v4e.py',encoding='utf-8').read().split('# ---- BOX ----')[0]
+16:src2=open(f'{OUT}/stageD_evaluate_v4e.py',encoding='utf-8').read().split('# ---- BOX ----')[1].split('CFG=')[0]
+18:RR=G['RR']; grp=G['grp']; WF=G['WF']; GX=G['GX']; GY=G['GY']; z=G['z']; plbox=G['plbox']; topbox=G['topbox']; A=G['A']; gfeatsrc=G['gfeat']; fit_logit=G['fit_logit']; is_graded=G['is_graded']
+21:# ---- card M1（F1 17特徴、全頭4歳以上レースで月次 PL、重みなし）: a22 特徴（履歴2022年1月2日起点）で自作 ----
+26:def pl_negll(beta,X,M,O,lam):
+55:# ---- graded ロジット a22 版: 履歴は2022年1月2日から、学習は2023年1月1日以降の重賞（全頭4歳以上）の出走、40走以上で学習 ----
+63:GX2={rid:np.array([gfeatsrc(k,RR.date[rid]) for k in grp[rid].key],float) for rid in GR}
+64:def wf_logit(GXd,train_from,min_starts):
+74:WF2=wf_logit(GX2,'2023-01-01',40); WF3=wf_logit(GX2,'2022-01-02',40)
+75:# ---- 変種 ----
+76:def cls_delta(rid,g):
+78:def box_str(g,bi): return '-'.join(map(str,sorted(int(g.umaban.values[k]) for k in bi)))
+79:def race_box(rid,var):
+86:    logit={'v4e':WF,'a22':WF2,'a22_2022':WF3}[var.get('logit','v4e')].get(rid)
+109:    def kind(rid):
+130:print('ロジットあり v4e/a22/a22_2022:',sum(r in WF for r in T),sum(r in WF2 for r in T),sum(r in WF3 for r in T))
+130 s8_graded.py
+[kept] a, b
+[cells[20]]
+</cursor_untrusted_data_redacted>

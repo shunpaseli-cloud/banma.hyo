@@ -1,0 +1,17 @@
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd ${O}; PYTHONDONTWRITEBYTECODE=1 python3 stageB_patch_a22.py 2>&1 | tail -3; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import numpy as np, pandas as pd
+exec(open('s6_feat_compare.py',encoding='utf-8').read().split("A=np.load")[0])
+A=np.load(f'{AM}/horse_arrays.npz'); IDX=pd.read_csv(f'{AM}/horse_index.csv'); XE=np.hstack([A['X29'],A['Xex']])
+F=pd.read_pickle('B_feat_v5mb_a22.pkl'); pos={(r,int(u)):i for i,(r,u) in enumerate(zip(F.rid,F.umaban))}
+j=np.array([pos.get((r,int(u)),-1) for r,u in zip(IDX.rid,IDX.u)]); ok=j>=0; print('対応',ok.sum(),len(IDX))
+XM=F[COLS].values.astype(float)[j[ok]]; XE=XE[ok]; I=IDX[ok]; isy=I.subtype.isin(['pure_2','pure_3','mixed_3_4plus']).values
+out=[]
+for k,c in enumerate(COLS):
+  a=XE[isy,k]; b=XM[isy,k]; fa=np.isfinite(a); fb=np.isfinite(b)
+  eq=(fa&fb&(np.abs(a-b)<=1e-6*np.maximum(1,np.abs(a))))|(~fa&~fb)
+  out.append((c,round(eq.mean()*100,2)))
+print([o for o in out if o[1]<99.9])
+E`,block_until_ms:300000});
+console.log(r.stdout.slice(-3000),r.stderr.slice(-1000));

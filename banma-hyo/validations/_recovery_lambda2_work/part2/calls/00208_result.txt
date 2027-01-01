@@ -1,0 +1,70 @@
+2027-01-01T15:26:36+09:00
+<cursor_untrusted_data_redacted source="TS">
+adjusted_time_salvage_20270101_lambda2/report.md:1:# 補正持ち時計 部分採用試算（続き）
+adjusted_time_salvage_20270101_lambda2/report.md:5:方法: 12月28日の `engine.py` と `_time_features.pkl` を再利用した（読むだけ）。基準スコアに補正持ち時計のパーツを加点・減点として足し、本番と同じ方法でBOXを作り直した。試算だけで、本番には入れていない。
+adjusted_time_salvage_20270101_lambda2/report.md:26:| 案A | モデル4〜7位で、補正持ち時計のレース内zが閾値τを超える馬に w×(z−τ) を加点 |
+age4plus_flat_fix_20270101/report.md:17:  - 補正持ち時計の4〜7位加点（AT）: 2023年の選択で「全水分帯」が選ばれ、前向きの≥4歳平場は59.71%と大きく悪化。材料どおり乾帯に限った版（AT_dry）も72.42%で基準未満。事後に拾った81.7%は再現しなかった。
+age4plus_flat_fix_20270101/report.md:84:| AT 補正持ち時計4〜7位加点 | hist版 z_time_w3、w=0.8、tau=−0.5、全水分帯 | 85.94%（47.70%） |
+adjusted_time_salvage_20270101_lambda2:
+_eval_cache_all.pkl
+_eval_cache_all_hist2019.pkl
+_eval_cache_grid.pkl
+_eval_cache_grid_hist2019.pkl
+_time_features_hist2019.pkl
+adjustment_coefs_monthly_hist2019.json
+build_time_features_hist2019.py
+coverage_hist_vs_orig.csv
+forward_selection_log.csv
+forward_selection_log_hist2019.csv
+grid_all_fullperiod_posthoc.csv
+grid_all_fullperiod_posthoc_hist2019.csv
+make_report_tables.py
+pit_check_coefs.csv
+pit_check_summary.json
+posthoc_selection.json
+posthoc_selection_hist2019.json
+protected_after.sha256
+protected_before.sha256
+race_level_forward.csv
+race_level_forward_hist2019.csv
+race_level_posthoc.csv
+race_level_posthoc_hist2019.csv
+report.md
+report_tables.md
+results_all_slices.csv
+results_all_slices_hist2019.csv
+run_partial_adoption.log
+run_partial_adoption.py
+run_partial_adoption_hist2019.log
+run_partial_adoption_hist2019.py
+time_features_hist2019.csv
+verify_pit.py
+
+age4plus_flat_fix_20270101:
+analysis_age4flat_cause.py
+analysis_age4flat_cause_part2.py
+analysis_age4flat_class_grouped.csv
+analysis_age4flat_slices.csv
+analysis_finish_position_in_box.csv
+analysis_layer_by_year.csv
+analysis_layer_hit_vs_payout.csv
+analysis_miss_cause_by_layer_forward.csv
+analysis_race_table.csv
+analysis_roi_decomposition_forward.csv
+bootstrap_H2M_by_meeting_day.csv
+bootstrap_h2m.py
+build_h2_minus_deltas.py
+check_score_scale.py
+check_score_scale_v2.py
+check_score_scale_v3.py
+eval_filter_run_1
+eval_run_1
+eval_run_2
+evaluate_filter_once.log
+evaluate_filter_once.py
+evaluate_frozen_once.log
+evaluate_frozen_once.py
+evaluate_frozen_once_v2.log
+[kept] V, r
+[cells[26]]
+</cursor_untrusted_data_redacted>

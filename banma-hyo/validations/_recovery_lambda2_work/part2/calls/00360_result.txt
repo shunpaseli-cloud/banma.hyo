@@ -1,0 +1,61 @@
+2027-01-01T17:12:22+09:00
+<cursor_untrusted_data_redacted source="TS">
+1772 0101-16:11 s5_build_c5c.py
+1768 0101-16:42 s5_build_c5d.py
+3994 0101-15:56 s5_eval.py
+7579 0101-16:07 s5_y_variants.py
+5290 0101-16:19 s6_151.py
+1921 0101-16:20 s6_151_diag2.py
+3748 0101-16:16 s6_feat_compare.py
+2239 0101-16:16 s6_swap.py
+1398 0101-16:20 s6_swap_eval.py
+5615 0101-16:34 s6_v4d.py
+1154 0101-16:49 s7_build_c5e.py
+1995 0101-16:46 s7_hit_gap.py
+2011 0101-16:52 s7_hit_gap_v4e.py
+2179 0101-16:47 s7_o_feat_compare.py
+4985 0101-16:49 s7_o_stage.py
+3736 0101-16:48 s7_o_walk.py
+11754 0101-16:32 stageB_features_a22.py
+4227 0101-16:32 stageB_patch_a22.py
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""【a22版: 入力を2022年1月2日以降の開催だけに絞る（既存の学習記録と同じ履歴の始まり。2023年以降のレースの特徴量に使う）。それ以外は stageB_features_v3mb.py と同じ】
+【水分差し替え版・est_moist を直前レースの公式水分に】baseline_backfill_2019_2022_lambda2 の同名スクリプトの写し。入力Aは元フォルダを読むだけ。
+段階B v3（v1のそり重量の読み違い＝2023年以降で最大15%欠損を b の pre_sled_kg で補い、帯平均をNaN無視にした版。v1・v2出力は残す）: 発走前の特徴量（その開催日より前の結果だけで作る。同じ日の結果は日が終わってから履歴に入れる）。
+- Y層用: 本番29特徴（validations/feature29_importance_20261227/build_features29.py と同じ定義）＋追加7信号（/workspace/banma_age_models/scripts/01_build_dataset.py と同じ定義）
+- O層用: card F1 17特徴（/workspace/banma_card_horse_score_experiment/pipeline.py）＋R5_elo 2特徴（/workspace/banma_fieldlevel/scripts/fl_features.py、K=24, R0=1500）
+代わりにしたもの: est_moist は「直前の開催日の最終レースの公式水分」（発走前に確定。本番の気象推定式は2019〜2022年の発走前予報が無い）。
+出力: B_feat_v3mb.pkl（出走馬ごと）, B_race_v3mb.pkl（レースごと: 層・水分など）。既にあれば作り直さない。"""
+import os, math, re, json, datetime as dt
+from collections import defaultdict
+import numpy as np, pandas as pd
+OUT=os.path.dirname(os.path.abspath(__file__)); SRC='/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2'
+if os.path.exists(f'{OUT}/B_feat_v3mb_a22.pkl'): raise SystemExit('a22は済み')
+R=pd.read_pickle(f'{SRC}/A_races.pkl'); H=pd.read_pickle(f'{SRC}/A_horses.pkl')
+ST=pd.read_csv('/home/workdir/banma-hyo/data_dig_lambda2/outputs/d_status_history_v4.csv',usecols=['rid','umaban','post_status'])
+H=H.merge(ST,on=['rid','umaban'],how='left')
+BS=pd.read_csv('/home/workdir/banma-hyo/data_dig_lambda2/outputs/b_runner_prerace_attrs_2019_2026_v2.csv',usecols=['rid','umaban','pre_sled_kg'])
+H=H.merge(BS,on=['rid','umaban'],how='left'); H['sled']=H.pre_sled_kg.fillna(H.sled)
+H['status2']=H.post_status.fillna(H.status)
+H['starter']=H.status2.isin(['finished','dnf','disqualified'])
+H['dnf']=H.status2.isin(['dnf','disqualified'])
+R=R[R.date.astype(str)>='2022-01-02'].copy(); H=H[H.rid.isin(set(R.rid))].copy()
+R=R.set_index('rid')
+# 直前の開催日の最終レース公式水分（LAG）
+days=sorted(R.date.unique()); lastm={}
+for d,g in R.reset_index().groupby('date'):
+    g=g.sort_values('race_no'); v=g.moist.dropna(); lastm[d]=float(v.iloc[-1]) if len(v) else np.nan
+LAG={}; prev=np.nan
+for d in days: LAG[d]=prev; prev=lastm[d] if np.isfinite(lastm[d]) else prev
+stageB_features_a22.py:23:R=R[R.date.astype(str)>='2022-01-02'].copy(); H=H[H.rid.isin(set(R.rid))].copy()
+stageB_patch_a22.py:17:cum=jockey_count_prior(A0,'2022-01-02')
+stageB_patch_a22.py:28:_cnt=A0[(A0.date>='2022-01-02')&A0.starter&(A0.jockey.fillna('').str.len()>0)].groupby(['jockey','date']).size()
+stageB_patch_a22.py:51:A=A0[A0.starter&(A0.date>='2022-01-02')].copy(); last={}; res={}
+s6_swap.py:27:    raw,used=G['run_y']({'hgate':'S2','start':'2022-01-02'}); np.savez(p,raw=raw,used=used); print(name,'done',round(time.time()-t,1),flush=True)
+s6_v4d.py:30:print('2022年1月2日以降の行で a22 が無い行',int(((dates>='2022-01-02')&(ja<0)).sum()))
+s6_v4d.py:67:def seg2(XtB,XpB,XtA,XpA): return [('2019-01-01','0000','2022-12-31',XtB,XpB),('2022-01-02','2023-01-01','9999',XtA,XpA)]
+O_a22.npz
+[kept] r
+[cells[40]]
+</cursor_untrusted_data_redacted>

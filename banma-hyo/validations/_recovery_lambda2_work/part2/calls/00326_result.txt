@@ -1,0 +1,40 @@
+2027-01-01T16:55:42+09:00
+<cursor_untrusted_data_redacted source="TS">
+20:def wfit(Xa, ya, w, lam=1.0):
+38:def apply_model(m, Xa):
+44:def rank_umaban(u, raw, mem, hs, use_memuro=True):
+54:def main():
+61:    with open(OUT / "horse_index.csv") as f:
+127:    races = list(csv.DictReader(open(OUT / "race_index.csv")))
+132:    def order_for(rid, pool_key):
+148:        cur_order = [int(x) for x in rec["current_order"].split("-")]
+152:        def pick(preferred, fallback_seq):
+158:            return preferred, "current", "keep_current"
+161:            y_only = y_split = y_sig = cur_order
+164:            card_od = cur_order
+167:            y_only, yo_m, yo_fb = pick(cur_order, [("y_all", "y_only_29")])
+168:            if yo_fb == "keep_current":
+171:            y_split, ys_m, ys_fb = pick(y_only if yo_fb != "keep_current" else cur_order, [(split_key, "y_split_29"), ("y_all", "y_only_29")])
+174:            y_sig, ysi_m, ysi_fb = pick(y_only if yo_fb != "keep_current" else cur_order, [("y_sig", "y_only_29_signals"), ("y_all", "y_only_29")])
+177:            card_od = card_order or cur_order
+178:            card_fb = "y_card_m1" if card_order else "keep_current"
+180:            # reproduction: all-race 29 vs current on Y
+184:                if all_od == cur_order:
+188:                        repro_mismatch.append(dict(rid=rid, all=all_od, current=cur_order, model=all_m, cur_method=rec["method"]))
+198:            keep_current="-".join(map(str, cur_order)),
+212:    with open(OUT / "candidate_orders.csv", "w", newline="") as f:
+217:    # how often Y boxes differ from current
+218:    def ndiff(col):
+219:        return sum(1 for r in out_rows if r["layer"] == "Y" and r[col] != r["keep_current"])
+224:        repro_all29_vs_current_Y=dict(match=repro_match, total=repro_total, mismatches=repro_mismatch),
+234:    json.dump(summary, open(OUT / "walkforward_meta.json", "w"), ensure_ascii=False, indent=1)
+297:    # rebuild current orders from TH_HORSE more efficiently
+298:    cur_orders = defaultdict(list)
+302:            cur_orders[row["rid"]].append((int(row["pred_rank"]), int(row["umaban"])))
+304:    for rid in cur_orders:
+305:        cur_orders[rid].sort()
+308:        order = [u for _, u in cur_orders[rid]]
+334:            current_order="-".join(map(str, order)),
+[kept] r
+[cells[7]]
+</cursor_untrusted_data_redacted>

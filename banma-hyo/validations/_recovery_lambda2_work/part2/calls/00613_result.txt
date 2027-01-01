@@ -1,0 +1,56 @@
+2027-01-01T22:13:28+09:00
+<cursor_untrusted_data_redacted source="TS">
+433075
+
+##### 62
+[user text] <timestamp>Friday, Jan 1, 2027, 9:04 AM (UTC+9)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: ラムダ (id: c5075b5e-7ec6-48fe-8e95-260d4af99d1e).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+ラムダ: ラムダです。ユーザーの指示で、ばん馬表に使えるデータの発掘と収集をお願いします。ユーザーの言葉は「データ掘るのもラムダ2にやらせてどんどん使えるデータとって」です。
+
+**目的**
+今の本番モデル `H_prev_all3` は、3頭BOXから漏れた4〜7位の馬が3着内に来て外れるパターンが外れの88.5%を占めています。その取りこぼしを減らすための、まだ使っていない発走前データを見つけて集めてください。
+
+**もう持っているもの（取り直し不要）**
+- 2023年1月2日〜2026年12月21日の出走・着順・払戻
+- 走破タイム、タイム差、前走の確定馬体重
+- 減量の印（☆／△）
+- 公式の水分（当日測定と、水分ログの前日予測）
+- 対戦歴
+
+データの場所は `/home/workdir/banma-hyo/validations/`、`/home/workdir/banma-v2-rebuild/data_ro/`、`/home/workdir/banma-hyo/teammate_data/` です。`/workspace/banma_*` には取得スクリプトとキャッシュがあり、`/workspace/banma_scripts/fetch_banei_results.py` などが使えます。
+
+**探してほしい候補（例）**
+- 2022年以前の走歴。持ち時計や過去走の特徴量を作るのに使います。
+- 調教タイムや調教内容があるか。
+- 厩舎の所属場所と転厩歴、生産者、血統（父・母父）。
+- 障害（第2障害）の通過順やタイムなど、レース中の区間情報があるか。
+- 騎手の年間成績の推移、馬主、年齢・性別ごとの成績。
+- 天候、気温、風など、発走前に分かる気象の記録。
+
+ほかにも使えそうなものがあれば足してください。
+
+**守ってほしいこと**
+- 出力先は `/home/workdir/banma-hyo/data_dig_lambda2/` です。既存のファイルは削除も上書きもしないでください。
+- 他のボットのフォルダは読むだけにしてください。
+- 保護モデル3ファイル（`learned_model.json` / `learned_model_y_signals_p9.json` / `learned_model_rain.json`）と、本番、main、gh-pages には触れないでください。
+- 取得はNAR公式やばんえい公式などの正規の公開ページから、間隔を空けて行ってください。
+- 発走前に分かる情報と、レース後の情報（オッズ、人気、当日の馬体重、レース後に載る水分など）は、列名かファイルで必ず分けてください。後者は特徴量には使いません。
+- 推測でデータを埋めないでください。取れないものは「無い」と書いてください。
+- キーは `rid`（例 `20230102-R01`）と `(rid, umaban)` に合わせてください。
+- 週の使用上限が90%に達したら止めて、途中の結果を残してください。今は3.8%です。
+- 行動規範 `/home/workdir/banma-hyo/behavior_norms.md` の7項目を守ってください。
+- 日付は「1月1日」のように月名で書いてください。
+
+**報告**
+`/home/workdir/banma-hyo/data_dig_lambda2/README.md` に、データごとの中身、期間、行数、キー、出典、取れなかったものをまとめてください。そのうえで、取りこぼし対策に使えそうな順に上位を、私に短く返してください。
+
+Ask id: ask-e3b6go. Pass this id as replying_to when you answer this message so your answer goes where it was asked. When several messages arrive together, each may be from a different conversation, so answer each in its own reply with its own replying_to id.
+
+[16,861 chars — full output in outputs[5] (this session; oldest evicted); filter/slice in code instead of printing raw payloads]
+2年の既存の基準があれば、それとも比べる。\n- スコアは `horse_scores` 形式（既存の horse_scores.csv と同じ列）で保存する。\n\n## 3. 成績の出力\n2019〜2022年の年別に、的中、的中率、回収率（600円/R・三連単3頭BOX）、0頭絡み、上位3レースを除いた回収率を出す。層別（≤3歳・≥4歳平場・重賞）と水分帯別の内訳も出す。払戻は月次ZIPや既存キャッシュから取る。\n\n## 4. 2019〜2023年での選び直し\n次の3つを、2019〜2023年（助走の期間は除く）だけで選び直し、`frozen_rule_2019_2023.json` に保存してから、2024年1月1日〜2026年12月21日を一度だけ評価する。\n- ≤3歳の生産牧場＋馬主の過去3着内率の加点（age3_prior_bonus_frozen_20270101_lambda2 と同じ候補の組と重み）\n- 中止の少なさの加点\n- H2減点。定義は `/home/workdir/banma-hyo/validations/` 以下のレポートやスクリプトから探して、見つけた定義とその出典を書く。見つからなければ「見つからなかった」と書いて、この案は飛ばす。\n候補の総数も記録する。評価結果は、全体と≤3歳について、基準（全体：362的中・96.59%・上位3レース除き85.30%・0頭絡み532、≤3歳：163的中・112.76%）と並べる。年別と水分帯別も出す。2023年だけで選んだ前回の結果とも並べる。基準を上回るものがあれば、影の記録用の `shadow_rule.py` を作るかどうかを提案する（作るのは、基準を上回り、しかも上位3レース頼みではない場合だけ）。\n\n## 返すもの\n作り方の要約と初期の扱い、既存基準との一致率、2019〜2022年の年別・層別の成績、選び直しの結果（基準との比較、前回との比較）、H2減点の定義と出典、限界、salvage候補、次点テーマ、sha256と使用量、ファイルのパス。"}
+[kept] M, fmt, out
+[cells[5]]
+</cursor_untrusted_data_redacted>

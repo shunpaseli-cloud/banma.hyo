@@ -1,0 +1,27 @@
+{
+ "enabled": false,
+ "variant": "B",
+ "variants": {
+  "B": "静的H土台。乾（朝の水分<1.8）=F1（H土台・本番アプリと一致する馬を優先）、雨帯（1.8以上3.0未満）=合議R1（H順位＋再建NP_blend順位のBorda）、重（3.0以上）=H。重賞=再建P4＋メムロボブサップ固定（graded_p4_boxes.csv のまま）",
+  "C": "静的H土台。乾<1.8=F1、それ以外（雨帯・重）=H。重賞=再建P4＋メムロボブサップ固定"
+ },
+ "dry_max_exclusive": 1.8,
+ "rain_band": {
+  "min_inclusive": 1.8,
+  "max_exclusive": 3
+ },
+ "moisture_field": "moisture_model_pct",
+ "h_layers": {
+  "≤3歳": "ops/h_daily/out/<YYYYMMDD>/h_horse_scores.csv（11月7日凍結の静的H）",
+  "≥4歳平場": "本番コード（本番アプリ）の順位で代用。ラムダ2の静的H（O_H50＋age4_pl）が届いたら差し替え"
+ },
+ "note": "enabled=false の間は記録だけ（最終BOXは consensus_rain_boxes.csv のまま）。切り替えは enabled=true と variant の指定で行う（ユーザー確認後）。",
+ "rollback": "enabled=false に戻せば、翌朝の保存から今の本番（本番アプリ＋雨帯合議＋重賞P4）に戻る。ops/backup_h_static_20270102/ に編集前の run_prod_prediction_save.sh・PUBLISH_PREDICTIONS.md がある。",
+ "history": [
+  {
+   "at": "2027-01-01T21:10:00+09:00",
+   "event": "created",
+   "enabled": false
+  }
+ ]
+}

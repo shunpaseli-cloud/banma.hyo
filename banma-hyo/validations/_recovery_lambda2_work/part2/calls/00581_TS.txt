@@ -1,0 +1,3 @@
+for (const i of [12,14]) { const j=JSON.parse(lines[i]); const c=j.message.content; for (const x of c) if (x.type==="tool_result"){ const s=typeof x.content==="string"?x.content:JSON.stringify(x.content); console.log(i, s.length, s.slice(0,1500).replace(/\\n/g,"\n")); } }
+// mentions of _horse_level_h_prev_all3 origin
+lines.forEach((l,i)=>{ const k=l.indexOf("_horse_level_h_prev_all3"); if(k>=0 && i<115) console.log("HL",i,l.slice(Math.max(0,k-300),k+200)); });

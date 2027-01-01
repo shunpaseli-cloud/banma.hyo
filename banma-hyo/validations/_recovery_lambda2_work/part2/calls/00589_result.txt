@@ -1,0 +1,77 @@
+2027-01-01T22:06:34+09:00
+<cursor_untrusted_data_redacted source="TS">
+# C1 の体重入力の追跡と再検証 (2026-12-02)
+- 研究の body_weight = canonical_races.json の各エントリの当日実測体重（keiba.go.jp 当該レース）。horse_rows.json の x29 との一致 78,809/78,909行。
+  → 発走前12:30の本番カードには体重が無く、本番JSは前走体重にフォールバックする（learnScore.js: `e.body_weight ?? prevFinish(...).body_weight`）。
+- 研究の est_moist(C1_all_live) = moisture_sources.npz の V1（欠損は LAG）。JSの est_moist は実行時の気象推定で、同じ日でも 0.1〜0.2 ずれうる。
+- 前走体重(JS)=研究側で再構成した前走体重: 11/06,07 の68頭すべて一致。
+- ≥4歳平場 非重賞 1,377R(2025-01〜2026-11-07) 的中: A0=100 / C1_all_live(当日体重)=121 / C1_all(LAG水分)=122 / **C1(前走体重+V1)=119** / Elo R5=122。2023-24: A0 87, C1 live 100, C1 前走体重 101。
+- 当日体重＋研究水分に差し替えたドライラン(11/06,07 の7R): 箱 7/7 一致、スコア最大差 0.017。
+run.py / score.py / score.json / C1_prevweight_live.json
+import sys, json, importlib.util, csv, time
+import numpy as np
+sys.path.insert(0, "/workspace/banma_interactions/scripts")
+import ix_engine as X
+spec = importlib.util.spec_from_file_location("run_O", "/workspace/banma_interactions/scripts/02_run_O.py"); R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
+OE = X.OE; P = OE.P
+canon = json.load(open('/workspace/banma_confidence_backtest_2023_2026/canonical_races.json')); canon.sort(key=lambda r: r['race_id'])
+nk = lambda e: ''.join(str(e['name']).split()) + '|' + str(e['birth_date'])
+last = {}; PW = {}; SAME = {}
+byd = {}
+for r in canon: byd.setdefault(r['date'], []).append(r)
+for d in sorted(byd):
+    for r in byd[d]:
+        for e in r['entries']:
+            PW[(r['race_id'], int(e['umaban']))] = last.get(nk(e)); SAME[(r['race_id'], int(e['umaban']))] = e.get('body_weight')
+    for r in byd[d]:
+        for e in r['entries']:
+            if e.get('body_weight'): last[nk(e)] = float(e['body_weight'])
+class PD(X.Data):
+    def __init__(self):
+        super().__init__(); i = self.ci["body_weight"]; n = 0; m = 0
+        for k, (rid, u) in enumerate(zip(self.rid.tolist(), self.u.tolist())):
+            w = PW.get((rid, int(u))); same = SAME.get((rid, int(u)))
+            if same is not None and abs(float(self.X29[k, i]) - float(same)) < 1e-6: m += 1
+            self.X29[k, i] = np.nan if w is None else w; n += w is None
+        print("rows", len(self.rid), "same-day weight == research X29 body_weight:", m, "prev-weight missing:", n, flush=True)
+X.Data = PD
+fr, miss, ALL = R.prepare(msrc="V1")
+spec_ = "+".join(X.O_INDIV)
+t = time.time(); p = OE.walk_O(fr, feats=P.F1 + R.feat_names(spec_, ALL)); print("walk", time.time() - t, flush=True)
+json.dump(p, open("C1_prevweight_live.json", "w"))
+# ≤3歳 重馬場 class_up（A）と S2→前日帯ゲート（B）の検証と採用 — 2026-12-13 JST
+制約: 発走前に確定する情報のみ（前日帯 L・P0）。S2・オッズ・人気・v5d_TIOP・発走後情報は不使用。保護3ファイル不変。
+選定 2023–24 → 確認 2025-01-01〜2026-11-07（3,175R, 600円/R）。確認は選定上位3＋事前指定の案のみ。全グリッドの確認値は outputs/AC_all_REFERENCE_con_included.csv（参考・選定には不使用）。
+
+## 結果（確認期間。≥4歳平場130・重賞4は固定、≤3歳だけ変化）
+outputs/confirmed_chosen.csv 参照。採用: A_PREV_t2.7_s+1_w0.5 = ≤3歳 122（本番121）→ 3層合計 256（基準255）、ROI 93.6%。
+- ブートストラップ(1000回,開催日ブロック) vs 255: +1本, 95%CI 0.0〜+3.1, 片側p=0.394。
+- 前日帯別: heavy(≥3.0) 58R 3→4本、rain 659R 50→50、normal 1049R 68→68。公式帯: B3 10→11、他は不変。
+- 年別: 2025 65→66, 2026 56→56。補正で変わった確認期間のBOXは42R（yhat≥2.7の約100R中）。
+- 注意: 利得は重馬場寄りの1レースのみ。符号−でも同じ122（事後）で、w・符号の隣接値は119〜122でばらつく。採用はオーナー規則（+1即採用）による機械的な判断。
+## S2除去（B）
+- 自然な置換（雨・重とも前日帯 1.8/3.0）: 114（−7, 合計248）。L のみ: 114（248）。
+- 重ゲートだけ前日帯（雨ゲートは本番どおりLAG、S2のみ除去）H_PREV_h3.0: 120（−1, 合計254）。L のみ: 117（251）。
+- 選定上位（雨ゲート2.1）は選定95〜96に伸びたが確認110〜111（過学習）。→ S2除去だけでは255を維持できない（最良254）。
+## リーク検査
+outputs/leak_check.json, leak_sameday.json: 2025年以降の y/着順/公式水分を乱数化しても2025年より前の予測は19,322/19,322行一致。1日だけ乱数化しても同日の予測は全行不変（翌日は変化）。L は独立再計算と563日すべて一致（前開催日のみ）。z_class_up は JS定義（yExtraVec/withinRaceZ）と最大差4e-16。
+## 本番実装
+frontend/src/age3ClassUpHeavy.js（COEF=0.5×0.103037/0.902819=0.0570643）, feedback.js predict() で連勝ペナルティ後スコアに加算, learnScore.js で class_up を受け渡し, boxSelection.js でメタ記録。テスト tests/age3-heavy-classup.mjs（330Rのハーネス再現、BOX・的中一致）。
+- main 4edf77f → 16b24f3, gh-pages 90bedbd → 9e064c1（いずれも fast-forward）。ライブ index-CWzL_PoK.js に age3-heavy-classup-v1-prevday を確認。
+- 12/13: yhat=2.233 <2.7 → ≤3歳の行は変更なし。12/14: 帯未保存 → 変更なし。dry-run（regen_1213_14.mjs）で24行すべて差分0。
+- 22:00 ジョブ: band_prevday.py で12/14の yhat が保存され ≥2.7 になった場合のみ、≤3歳（y_signals）の行も変わる。regen_1213_14.mjs は全行を再計算して差分のある行だけ差し替えるので、main 16b24f3 以降のコードで実行すれば自動で含まれる。16b24f3 より古いクローンでは含まれない。
+01_runs.py
+01b_runs.py
+02_evalB.py
+03_overlay_lib.py
+04_AC.py
+05_confirm.py
+06_bands.py
+07_leak.py
+07b_sameday.py
+08_fixture.py
+__pycache__
+h.py
+[kept] r
+[cells[1]]
+</cursor_untrusted_data_redacted>

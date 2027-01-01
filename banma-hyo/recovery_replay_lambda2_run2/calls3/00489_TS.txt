@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`f=/home/workdir/banma-hyo/validations/v3_weight_sweep_20261213/scripts/sweeplib.py; wc -l $f; grep -n "A1\\|YH_K\\|class_up\\|BASE0\\|ONm\\|^K\\|Kit\\|import\\|ri *=" $f | head -50`});
+console.log(r.stdout.slice(0,6000));

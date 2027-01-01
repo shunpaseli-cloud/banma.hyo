@@ -1,0 +1,16 @@
+---
+pid: 306990
+cwd: "/workspace"
+command: "python3 - <<'EOF'\nimport urllib.request, re\n\nurl = \"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=2026%2f12%2f28&k_babaCode=3\"\nhtml = urllib.request.urlopen(url, timeout=15).read().decode('utf-8', 'ignore')\nfor m in re.finditer(r'(取消|除外|騎手変更|変更情報|馬場状態|水分)[^<]{0,80}', html):\n    print(\"MATCH:\", m.group(0).strip())\n\n# Check all 12 DebaTable pages for scratches/jockey changes\nfor r in range(1, 13):\n    u = f\"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=2026%2f12%2f28&k_raceNo={r}&k_babaCode=3\"\n    h = urllib.request.urlopen(u, timeout=15).read().decode('utf-8', 'ignore')\n    hits = re.findall(r'(出走取消|競走除外|騎手変更|斤量変更|負担重量変更)', h)\n    # Also check race title / horse count / moisture if shown\n    moist = re.findall(r'馬場水分[^0-9]{0,15}([0-9]+\\.[0-9]+%)', h)\n    if hits or moist:\n        print(f\"R{r}: hits={set(hits)} moist={moist}\")\nprint(\"Done checking 12 races.\")\nEOF"
+title: "Check NAR Dec 28 1R-12R for scratches, jockey changes, or moisture"
+status: succeeded
+started_at: 2026-12-27T23:35:38.513Z
+running_for_ms: 30309    
+---
+Done checking 12 races.
+
+---
+exit_code: 0
+elapsed_ms: 30309
+ended_at: 2026-12-27T23:36:08.822Z
+---

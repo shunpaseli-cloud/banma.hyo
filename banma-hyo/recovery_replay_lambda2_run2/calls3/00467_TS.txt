@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /home/workdir/banma-hyo/validations; grep -n -e 'C10' -e 'C14' loop_redo_protocol_20270101/real_run_v4e_1/report.md | head -30; echo ====; head -c 2500 loop_redo_protocol_20270101/real_run_v4e_1/candidate_results.csv; echo; ls loop_redo_protocol_20270101/real_run_v4e_1/; echo ====; ls consensus_box_20270101 payout_weighted_20270101 payout_weighted_20270101/v4e_component_weighted; ls /home/workdir/banma-hyo/data_dig_lambda2 | head -30`});
+console.log(r.stdout.slice(0,9000));

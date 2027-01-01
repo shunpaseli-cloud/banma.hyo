@@ -1,0 +1,2 @@
+const it=items.find(x=>x.i===117)!; const code=JSON.parse(it.s).code as string; console.log(code.slice(0,7100));
+for (const n of [138,144]) console.log("=====",n, JSON.parse(items.find(x=>x.i===n)!.s).code.slice(0,1300));

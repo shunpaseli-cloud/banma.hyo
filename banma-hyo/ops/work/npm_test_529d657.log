@@ -1,0 +1,33 @@
+
+> banma-hyo-frontend@0.1.0 pretest
+> node scripts/sync_comment_style.mjs
+
+Comment metadata synced; predictive payload unchanged: 47e29f8011c9bdacff680905667ba567f0ee240d12eabf2935e049f6498514d8
+
+> banma-hyo-frontend@0.1.0 test
+> node tests/confidence-date.mjs && node tests/race-results.mjs && node tests/confidence-results.mjs && node tests/official-finishes.mjs && node tests/readable-ui.mjs && node tests/shared-snapshot.mjs && python3 -m unittest discover -s tests -p test_moisture_log.py && node tests/short-comments.mjs && node tests/original-confidence-table.mjs && node tests/prediction-persistence.mjs && node tests/results-no-scroll.mjs && node tests/card-score-age4.mjs && node tests/graded5-age4.mjs && node tests/racecard-view.mjs && node tests/recent-form.mjs && node tests/posthoc-results.mjs && node tests/moisture-v2.mjs && node tests/y-signals-model.mjs && node tests/plus9-age4-elo.mjs && node tests/age4-classup-wet.mjs && node tests/age4-classup-prevday.mjs && node tests/age4-classup-tiered.mjs && node tests/age4-elo-h50.mjs && node tests/age3-heavy-classup.mjs && python3 -m unittest discover -s tests -p test_moisture_v2.py && node tests/default-results-view.mjs
+
+PASS: 27 available dates plus empty date; 76 recommendations, date isolation, confidence order, shared date picker and URL date.
+PASS: 24R official results/payout consistency; unknown states remain unavailable; saved BOX settlement; missing/refunds/cancelled/partial; no training writes.
+REFERENCE snapshot settlement (not actual purchases or proven pre-race): {"recommended":8,"hit":0,"miss":8,"unavailable":0,"stake":4800,"return":0,"learningHorses":230}
+PASS: common current recommendation version, exact metadata/tickets, postrace-only reference, unknown future returns, bytewise legacy archive and independent old prestart 7R/0 hits.
+PASS official finishes: both target component markups, unchanged data, shared classes, scoped wrapping CSS and responsive clamp calculations (not browser-computed styles).
+[{"width":320,"baselinePx":13.6,"rankPx":24,"numberPx":20,"namePx":18.4},{"width":375,"baselinePx":13.6,"rankPx":25.1,"numberPx":20,"namePx":18.95},{"width":880,"baselinePx":13.6,"rankPx":32,"numberPx":24,"namePx":22}]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(!/<table|着順スコア|past_form|寄与|λ|feature|牽引力/.test(detail+card))
+
+    at file:///workspace/banma-hyo/app/frontend/tests/readable-ui.mjs:87:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

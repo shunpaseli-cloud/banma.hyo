@@ -1,0 +1,32 @@
+---
+pid: 268529
+cwd: "/workspace/banma-confidence-date-pages"
+command: "git fetch origin gh-pages && git merge --ff-only FETCH_HEAD && python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,shutil,subprocess\nroot=Path('/workspace/banma-confidence-date-pages');artifact=Path('/workspace/banma-short-comments-final-build');protected=json.loads(Path('/workspace/banma-comments-deploy-protected.json').read_text())\nassert not subprocess.check_output(['git','status','--porcelain'],text=True)\nfor name,sha in protected.items():assert hashlib.sha256((root/name).read_bytes()).hexdigest()==sha,name\nassert (root/'comment-style.json').read_bytes()==(artifact/'comment-style.json').read_bytes()\nfor name in ['index.html','404.html']:shutil.copyfile(artifact/'index.html',root/name)\nfor p in (artifact/'assets').iterdir():\n if p.suffix in ['.js','.css']:shutil.copyfile(p,root/'assets'/p.name)\nfiles=['index.html','404.html']+[str(Path('assets')/p.name) for p in (artifact/'assets').iterdir() if p.suffix in ['.js','.css']]\nsubprocess.run(['git','add',*files],check=True)\nfor name,sha in protected.items():assert hashlib.sha256((root/name).read_bytes()).hexdigest()==sha,name\nPY\ngit diff --cached --check && git -c user.name='Grok Bot' -c user.email='bot@users.noreply.github.com' commit -m 'Deploy final newspaper column width from source6d88790; preserve all model/prediction metadata and data' && git push origin HEAD:gh-pages"
+title: "Publish the final short-column layout atop the successful comment release, copying only HTML/assets and preserving every original JSON/log/history and the same model comment metadata"
+status: succeeded
+started_at: 2026-11-08T02:49:42.009Z
+running_for_ms: 1847     
+---
+From https://github.com/shunpaseli-cloud/banma.hyo
+ * branch            gh-pages   -> FETCH_HEAD
+Already up to date.
+[deploy/confidence-by-date 0025663] Deploy final newspaper column width from source6d88790; preserve all model/prediction metadata and data
+ 12 files changed, 55 insertions(+), 4 deletions(-)
+ create mode 100644 assets/ConfidenceRank-CPWmVjAA.js
+ create mode 100644 assets/ConfidenceResults-NKKY1WqM.js
+ create mode 100644 assets/RaceLearning-CAY6qxeP.js
+ create mode 100644 assets/RaceList-puCbCA58.js
+ create mode 100644 assets/RaceListTools-CPmiv-ZR.js
+ create mode 100644 assets/RecommendationCard-EUzvmEgs.js
+ create mode 100644 assets/calculateSnapshot-aZE8t_vO.js
+ create mode 100644 assets/feedback-JmI5Nmxd.js
+ create mode 100644 assets/index-CjhxZ546.css
+ create mode 100644 assets/index-DA1szRvI.js
+To https://github.com/shunpaseli-cloud/banma.hyo.git
+   ae6b211..0025663  HEAD -> gh-pages
+
+---
+exit_code: 0
+elapsed_ms: 1846
+ended_at: 2026-11-08T02:49:43.855Z
+---

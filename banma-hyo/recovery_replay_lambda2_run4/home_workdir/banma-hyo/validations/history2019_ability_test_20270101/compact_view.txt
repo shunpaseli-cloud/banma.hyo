@@ -1,0 +1,11 @@
+import pandas as pd
+pd.set_option('display.width',250); pd.set_option('display.max_rows',500)
+S=pd.read_csv('summary_forward.csv')
+RP=pd.read_csv('summary_reproduction_by_half.csv')
+F=S.merge(RP[['name','scheme','halves_hits_gt_base','halves_roi_gt_base','halves_roi_ex3_gt_base','d_hits_by_half']],on=['name','scheme'])
+F=F[F.name.str.contains('\\|lam') & (F.hits>=359)]
+print(F[['name','scheme','hits','roi','zero','d_hits','d_roi','d_zero','roi_ex3','d_roi_ex3','halves_hits_gt_base','halves_roi_gt_base','halves_roi_ex3_gt_base','d_hits_by_half']].sort_values(['name','scheme']).to_string())
+L=pd.read_csv('roi_only_improved_forward.csv')
+print(L[['name','scheme','hits','roi','zero','d_hits','d_roi','roi_ex3','d_roi_ex3','halves_roi_gt_base','halves_roi_ex3_gt_base']].to_string())
+K=S[~S.name.str.contains('\\|lam')]
+print(K[['name','scheme','hits','roi','zero','d_hits','d_roi','roi_ex3','base_roi_ex3','d_roi_ex3']].sort_values(['name','scheme']).head(26).to_string())

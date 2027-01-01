@@ -1,0 +1,17 @@
+---
+pid: 172740
+cwd: "/workspace/banma-confidence-dates"
+command: "python3 /workspace/verify-banma-readable-ui.py && gh run view 42414595801 --json status,conclusion,url,updatedAt && git -C /workspace/banma-confidence-date-pages status --short"
+title: "Verify the deployed HTML, all split chunks and unchanged public/model data against exact build bytes"
+status: succeeded
+started_at: 2026-11-07T21:11:23.785Z
+running_for_ms: 2439     
+---
+{"checked_at_jst": "2026-11-08T06:11:23.835267+09:00", "source_commit": "5596ad4cc4bc3c83c1aadcf3f2e05b3ab3e6697d", "deploy_commit": "a7962f3c6786078274ca0674e255fdaef41fe5e0", "routes": ["https://shunpaseli-cloud.github.io/banma.hyo/", "https://shunpaseli-cloud.github.io/banma.hyo/?view=confidence-results&date=2026-11-06", "https://shunpaseli-cloud.github.io/banma.hyo/?view=confidence-results&date=2026-11-07", "https://shunpaseli-cloud.github.io/banma.hyo/?view=confidence-results&date=2026-11-08", "https://shunpaseli-cloud.github.io/banma.hyo/?view=confidence&date=2026-11-07", "https://shunpaseli-cloud.github.io/banma.hyo/?date=2026-11-07", "https://shunpaseli-cloud.github.io/banma.hyo/404.html"], "assets": {"RecommendationCard-D5UWmV7f.js": {"bytes": 1578, "sha256": "08b524863ff0bc66d505468de06b11b62e09498737c06a66f917dc676c86b0d5"}, "trioPayout-D1wAloeq.js": {"bytes": 1596691, "sha256": "fecbd70a5e382cc39ad36d5d1cac355d2f4d35e87553b13379f07f6177aab8a3"}, "ConfidenceResults-CTkGpUXT.js": {"bytes": 69828, "sha256": "b19e2c969ca17fc23a7f2b6d57bdbabcc100395ef4eedeacb28dc19f844567bd"}, "index-07BaJkyE.css": {"bytes": 7087, "sha256": "cbc97e9ee0141438b229f40eb92d05f70a1691084ae64b21316133677119d2e9"}, "RaceResult-gJWMHbkC.js": {"bytes": 170534, "sha256": "8cd224947cc0d9d790253e57e48746e2941f0acdc9fd4483f2b60a6ac2b06d51"}, "RaceList-D_4CpNTv.js": {"bytes": 12995, "sha256": "bc60931aa76e25928162c1ce56495fff0e06fcd9be98c7dc1ffe4ce97429faa1"}, "ConfidenceRank-BZ7MjFDP.js": {"bytes": 2358, "sha256": "4ce48d55a2f303096efc225c96e37a9d3f647b944ae071a6e6581400731a7197"}, "moisture-BowexZgg.js": {"bytes": 10071, "sha256": "b84a69ef05e8d08e26ef1f692d5dd9260c346979c414e07fca0b9109a40bb1e7"}, "index-C5lScj_5.js": {"bytes": 383663, "sha256": "dbc3fd55466c10a65884b5a63ad9618891923d9cc33c7b42cfcb28d42be093b3"}}, "public_json": {"recommendations.json": "49a6ee850e6e7624938c0df4e2df36b5a740abd8393aabf84b531cf690043f52", "verified-results.json": "3ba05c4f40b0de1bcb0f1944743c47de9bf181e607bda221ceaddf52ddd35f85", "moisture_prediction_log.json": "f94eb65950dc171166c635bdf457bc55b958261fe212bb5feeabc3248f10e1bd", "results.json": "3b816ce511823fa9ffeaf2405fbec9603e3c984f7706676c53c674e15842d339", "confidence-results.json": "dfb83c2e093dda1160beb84dcdc28062c77c13cc08c43c0e3c01dc1e16735dce", "feedback-inputs.json": "fd0673fff3090c02a42f92a382d379161456380d7a508110788b8ef1ab1417cc"}, "protected_source_files_unchanged": 27, "learned_model_sha256": "877b650d3f340d403ad61667c415c8ee2f1967e76a928466ee31d4436edb55a5"}
+{"conclusion":"success","status":"completed","updatedAt":"2026-11-07T21:11:04Z","url":"https://github.com/shunpaseli-cloud/banma.hyo/actions/runs/42414595801"}
+
+---
+exit_code: 0
+elapsed_ms: 2439
+ended_at: 2026-11-07T21:11:26.224Z
+---

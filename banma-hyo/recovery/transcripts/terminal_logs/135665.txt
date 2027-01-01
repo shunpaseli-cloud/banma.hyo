@@ -1,0 +1,22 @@
+---
+pid: 213622
+cwd: "/workspace/banma_pred_20261206/raw/sportsnavi"
+command: "cd /workspace/banma_pred_20261206/raw/sportsnavi; rm -f *.html *.hdr; UA=\"Mozilla/5.0 banma-hyo\"; for i in $(seq 1 12); do n=$(printf %02d $i); curl -sS -A \"$UA\" -D 2026120603 03$n.hdr -o /dev/null 2>/dev/null; curl -sS -A \"$UA\" -D 2026120603${n}.hdr -o /dev/null https://sports.yahoo.co.jp/keiba_local/race/denma/20261206030$((3))$n; rm -f 2026120603${n}.hdr; curl -sS -A \"$UA\" -D 202612060303$n.hdr -o 202612060303$n.html https://sports.yahoo.co.jp/keiba_local/race/denma/202612060303$n; sleep 0.4; done; ls -la | awk '{print $5,$9}' | tr '\\n' ' '; head -1 202612060303*.hdr | head -8"
+status: succeeded
+started_at: 2026-12-05T19:10:40.497Z
+running_for_ms: 39683    
+---
+  4096 . 4096 .. 164 2026120603 579 20261206030301.hdr 115720 20261206030301.html 555 20261206030302.hdr 111761 20261206030302.html 555 20261206030303.hdr 113690 20261206030303.html 555 20261206030304.hdr 115864 20261206030304.html 579 20261206030305.hdr 115627 20261206030305.html 555 20261206030306.hdr 115477 20261206030306.html 555 20261206030307.hdr 115423 20261206030307.html 555 20261206030308.hdr 113643 20261206030308.html 555 20261206030309.hdr 115583 20261206030309.html 555 20261206030310.hdr 115628 20261206030310.html 555 20261206030311.hdr 115525 20261206030311.html 579 20261206030312.hdr 113538 20261206030312.html ==> 20261206030301.hdr <==
+HTTP/2 200 
+
+==> 20261206030302.hdr <==
+HTTP/2 200 
+
+==> 20261206030303.hdr <==
+HTTP/2 200 
+
+---
+exit_code: 0
+elapsed_ms: 39683
+ended_at: 2026-12-05T19:11:20.181Z
+---

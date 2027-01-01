@@ -1,0 +1,134 @@
+2027-01-01T16:17:20+09:00
+<cursor_untrusted_data_redacted source="TS">
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""本番再現スコアの馬単位テーブルを作る（読み取り専用入力）。
+- 2023-01-02〜2026-11-07: kit frozen frame（≤3歳・重賞は kit base、≥4歳平場は SEL_PICK O_H50 base + class_up 補正）
+- 2026-11-08〜2026-12-21: 保存予測（production_snapshot / posthoc）の BOX 決定スコア
+"""
+import json, sys, pickle, itertools
+import numpy as np, pandas as pd
+sys.path.insert(0, '/workspace/banma_band_winner_profiles/prevday_v2/kit')
+import lib_frame as LF
+
+OUT = '/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227'
+KIT = '/workspace/banma_band_winner_profiles/prevday_v2/kit/'
+LAY = {'Y': '≤3歳', 'O_normal': '≥4歳平場', 'O_graded': '重賞'}
+
+K = LF.Frame()
+R = pd.DataFrame(K.races)
+F = pd.read_csv(KIT + 'features.csv.gz', usecols=['rid', 'umaban', 'name', 'layer', 'prod_score', 'mem'])
+ob = np.load('/workspace/banma_seasonal_v3_20261214/outputs/o_base.npz')
+bx = pickle.load(open('/workspace/banma_seasonal_why_20261214/outputs/o_boxes.pkl', 'rb'))
+score = K.base.copy()
+ONm_rows = np.isin(K.ri, np.where((R.layer == 'O_normal').values)[0])
+delta = bx['PROD']['score'] - bx['PROD']['base']
+score[ONm_rows] = ob['O_H50'][ONm_rows] + delta[ONm_rows]
+assert np.allclose(score[ONm_rows], bx['O_H50']['score'][ONm_rows])
+
+rides = pd.read_csv('/home/workdir/banma-hyo/validations/jockey_weekly_2023_2026/horse_rides_dataset.csv', encoding='utf-8-sig')
+rk = rides.set_index(['race_id', 'umaban'])
+
+rows = []
+for i, r in R.iterrows():
+    s, e = K.start[i], K.end[i]
+    pays = []
+    for part in str(r['pays']).split(';'):
+        if part:
+            combo, yen = part.split(':')
+            pays.append((frozenset(int(x) for x in combo.split('-')), int(yen)))
+    L = r['layer']
+    method = 'age4_pl' if L == 'O_normal' else ('graded_top3' if L == 'O_graded' else 'top3')
+    for k in range(s, e):
+        u = int(K.u[k])
+        info = rk.loc[(r['rid'], u)]
+        rows.append(dict(race_id=r['rid'], date=r['date'], layer=LAY[L], method=method, umaban=u, horse=F.name[k],
+                         jockey=info['jockey'], finish=info['finish'], score=float(score[k]), mem=int(K.mem[k]),
+                         source='kit_replay_current_prod', pays=json.dumps([[sorted(c), y] for c, y in pays])))
+kit_ids = set(R.rid)
+
+saved = json.load(open(f'{OUT}/saved_box_scores_20261108_1221.json'))
+ver = json.load(open('/home/workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data/verified_results.json'))['races']
+race_layer = rides.groupby('race_id').layer.first().to_dict()
+later = 0
+for rec in saved:
+    rid = rec['race_id']
+    if rid in kit_ids or rec['date'] < '2026-11-08':
+        continue
+    later += 1
+    bm = rec['box_method']
+    method = {'age4_elo': 'age4_pl', 'card_score_age4': 'age4_pl', 'graded5_card_combined': 'graded_top3'}.get(bm, 'top3')
+    sc = {int(k): v for k, v in rec['box_score'].items()}
+    v = ver[rid]
+    pays = [(sorted(p['combo']), int(p['yen'])) for p in v['payouts'].get('trifecta', [])]
+    for e in rec['entries']:
+        u = int(e['umaban'])
+        if u not in sc:
+            continue  # 取消・除外
+        info = rk.loc[(rid, u)] if (rid, u) in rk.index else None
+        rows.append(dict(race_id=rid, date=rec['date'], layer=race_layer[rid], method=method, umaban=u, horse=e['name'],
+                         jockey=(info['jockey'] if info is not None else e['jockey']), finish=(info['finish'] if info is not None else np.nan),
+                         score=float(sc[u]), mem=int(str(e['name']).replace(' ', '').replace('\u3000', '') == 'メムロボブサップ'),
+                         source='saved_' + rec['kind'], pays=json.dumps(pays), saved_box=json.dumps(sorted(rec['saved_box']))))
+df = pd.DataFrame(rows)
+df.to_csv(f'{OUT}/replay_horse_scores.csv', index=False, encoding='utf-8-sig')
+print('rows', len(df), 'races', df.race_id.nunique(), 'later races', later)
+print(df.groupby(['source']).race_id.nunique())
+print(df.groupby('layer').race_id.nunique())
+print('date range', df.date.min(), df.date.max())
+
+// Read-only dump of production box scores for saved races (Nov-Dec 2026) and card-score recomputation.
+import fs from 'node:fs/promises'
+import { createServer } from 'vite'
+const FE = '/home/workdir/banma-hyo/validations/pred_20261228_draft/work/frontend'
+const SNAP = '/home/workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend'
+const OUT = '/home/workdir/banma-hyo/validations/jockey_penalty_prod_20261227/saved_box_scores_20261108_1221.json'
+const server = await createServer({ root: FE, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, fs: { allow: ['/home/workdir'] } } })
+const memory = new Map(); globalThis.localStorage = { getItem: k => memory.get(k) ?? null, setItem: (k, v) => memory.set(k, String(v)), removeItem: k => memory.delete(k) }
+try {
+  const card = await server.ssrLoadModule('/src/cardScoreAge4.js')
+  const prod = {}
+  for (const x of JSON.parse(await fs.readFile(SNAP + '/src/data/prediction_snapshot.json', 'utf8')).races) prod[x.race_id] = { x, kind: 'production_snapshot' }
+  for (const f of ['posthoc_2026-11-14.json', 'posthoc_2026-12-12.json', 'posthoc_2026-12-19.json']) {
+    for (const x of JSON.parse(await fs.readFile(SNAP + '/src/data/posthoc/' + f, 'utf8')).races) if (!prod[x.race_id]) prod[x.race_id] = { x, kind: 'posthoc' }
+  }
+  const cards = {}
+  for (const f of await fs.readdir(SNAP + '/src/data/racecards')) {
+    if (!f.startsWith('racecard_')) continue
+    const rc = JSON.parse(await fs.readFile(SNAP + '/src/data/racecards/' + f, 'utf8'))
+    for (const r of rc.races) cards[r.race_id] = r
+  }
+  for (const f of await fs.readdir(SNAP + '/src/data/past')) {
+    if (!f.startsWith('races_')) continue
+    for (const r of JSON.parse(await fs.readFile(SNAP + '/src/data/past/' + f, 'utf8'))) if (!cards[r.race_id]) cards[r.race_id] = { ...r, race_name: r.name }
+  }
+  const out = []
+  for (const rid of Object.keys(prod).sort()) {
+    const { x, kind } = prod[rid]
+    const m = x.selection_meta || {}
+    const rc = cards[rid]
+    const rec = { race_id: rid, date: x.race_date, race_no: x.race_no, kind, box_method: m.box_method ?? null, saved_box: (m.top3 || []).map(h => h.umaban), recommended: x.recommended, confidence: x.confidence,
+      entries: rc ? rc.entries.map(e => ({ umaban: e.umaban, name: e.name, jockey: e.jockey, age: e.age, status: e.status })) : null, race_name: rc?.race_name ?? x.race_name }
+    const predScore = {}
+    for (const p of x.predictions || []) predScore[Number(String(p.horse_id).split('-').pop())] = p.score
+    rec.pred_score = predScore
+    if (m.age4_elo_box) rec.box_score = Object.fromEntries(m.age4_elo_box.scores.map(s => [s.umaban, s.u]))
+    else if (m.graded_box) rec.box_score = Object.fromEntries(m.graded_box.scores.map(s => [s.umaban, s.combined]))
+    else if (m.box_method === 'card_score_age4' && rc) {
+      const race = { ...rc, name: x.race_name || rc.race_name }
+      const c = card.cardBoxAge4(race, { laterCards: [] })
+      rec.card_eligible = c.eligible; rec.card_reason = c.reason ?? null
+      if (c.eligible) { rec.box_score = Object.fromEntries(c.scores.map(s => [s.umaban, s.u])); rec.card_box = c.box.map(h => h.umaban) }
+    }
+    if (!rec.box_score) rec.box_score = predScore
+    out.push(rec)
+  }
+  await fs.writeFile(OUT, JSON.stringify(out, null, 1))
+  console.log('saved', out.length)
+} finally { await server.close() }
+
+18:- **制約**: 2026年11月8日〜12月21日の保存予測期間の≤3歳 151R は、ウォークフォワード設計行（追加7信号を含む36列）が保存されていないため、指示どおり深追いせずスコアをベースラインのまま固定した。したがって2026年testのΔは、キット期間の≤3歳 831R から生じた変化だけを反映する（test ≤3歳 982R のうち151Rは不変）。train は≤3歳 2,964R すべてが対象。
+19:- ≤3歳以外で `method=top3` のレースは、キット期間の重賞37Rと保存予測期間の29R。いずれもY層ウォークフォワード設計行を持たないため固定した（前者は29特徴量の寄与を切り出せない）。
+[kept] P, a, b, c, s
+[cells[15]]
+</cursor_untrusted_data_redacted>

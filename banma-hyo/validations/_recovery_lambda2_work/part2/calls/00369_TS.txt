@@ -1,0 +1,15 @@
+import { writeFile, shell } from "bot/box";
+const py9b=py9.replace("tr=is_y&np.isfinite(y)&keep&np.isfinite(Xt).all(1)","tr=is_y&np.isfinite(y)&keep").replace("C9=f'{OUT}/s9_cache'","C9=f'{OUT}/s9_cache2'").replace('出力: s9_cache/*.npz','出力: s9_cache2/*.npz（s9_cache は学習行の欠け除外を入れた初版で、W4 と合わなかったため使わない。残してある）');
+await writeFile({path:O+"/s9_longhist.py.tmp_check",contents:""}).catch(()=>{});
+await writeFile({path:O+"/s9_longhist2.py",contents:py9b});
+const r=await shell({command:`cd ${O}; rm -f s9_longhist.py.tmp_check; (for k in L_exp L_roll 2021 2022 2023; do OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 s9_longhist2.py $k > s9b_run_$k.log 2>&1 & done; wait); tail -q -n 3 s9b_run_*.log | grep done; python3 -c "
+import numpy as np,pandas as pd
+C=pd.read_pickle('C_horse_scores_v5e.pkl'); d=C.date.astype(str).values; L=C.layer.values
+w=np.load('s6_cache/W4.npz',allow_pickle=True)['raw']; o=np.load('s7_cache/O_a22.npz')['score']; ob=np.load('C_o_score_v5mb.npz')['score']
+a=np.load('s9_cache2/S_exp_2023.npz'); b=np.load('s9_cache2/L_exp.npz')
+m=(d>='2023-01-01')&(d<='2023-12-31')&(L=='≤3歳'); print('S_exp_2023 Y vs W4 最大差',np.nanmax(np.abs(a['raw'][m]-w[m])))
+m=(d>='2020-01-01')&(d<='2022-12-31')&(L=='≤3歳'); print('L_exp 2020-22 Y vs W4 最大差',np.nanmax(np.abs(b['raw'][m]-w[m])),'有限',int(np.isfinite(b['raw'][m]).sum()),int(np.isfinite(w[m]).sum()))
+m=(d>='2020-01-01')&(d<='2022-12-31')&(L!='≤3歳'); print('L_exp 2020-22 O vs v5mb 最大差',np.nanmax(np.abs(b['so'][m]-ob[m])))
+m=(d>='2023-01-01')&(L!='≤3歳'); print('L_exp 2023- O vs O_a22 最大差(違って当然)',np.nanmax(np.abs(b['so'][m]-o[m])))
+"`,block_until_ms:780000});
+console.log(r.stdout.slice(-3000),r.stderr.slice(-800));

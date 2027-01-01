@@ -1,0 +1,70 @@
+2027-01-01T16:55:46+09:00
+<cursor_untrusted_data_redacted source="TS">
+    )
+    with open(OUT / "horse_index.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["i", "rid", "date", "u", "layer", "subtype"])
+        for i in range(n):
+            w.writerow([i, meta["rid"][i], meta["date"][i], int(meta["u"][i]), meta["layer"][i], meta["subtype"][i]])
+
+    # race table for eval + card/current boxes
+    race_rows = []
+    missing_card = 0
+    missing_cur = 0
+    for rid, info in sorted(race_meta.items(), key=lambda kv: (kv[1]["date"], kv[0])):
+        # current order
+        cur_hs = [(current_rank[(rid, u)]["pred_rank"], u) for u in set(k[1] for k in current_rank if k[0] == rid)]
+        # faster: collect from this rid only via horse index later; for now use TH already loaded
+        # rebuild properly
+        pass
+    # rebuild current orders from TH_HORSE more efficiently
+    cur_orders = defaultdict(list)
+    cur_in = defaultdict(dict)
+    with open(TH_HORSE) as f:
+        for row in csv.DictReader(f):
+            cur_orders[row["rid"]].append((int(row["pred_rank"]), int(row["umaban"])))
+            cur_in[row["rid"]][int(row["umaban"])] = int(row["in_official_top3"])
+    for rid in cur_orders:
+        cur_orders[rid].sort()
+
+    for rid, info in sorted(race_meta.items(), key=lambda kv: (kv[1]["date"], kv[0])):
+        order = [u for _, u in cur_orders[rid]]
+        # card order
+        idxs = by_rid[rid]
+        card_pairs = []
+        for i in idxs:
+            u = rows[i]["u"]
+            if (rid, u) not in card_score:
+                continue
+            card_pairs.append((card_score[(rid, u)], u))
+        if len(card_pairs) != len(idxs):
+            missing_card += 1
+            card_order = []
+        else:
+            card_pairs.sort(key=lambda t: (-t[0], t[1]))
+            card_order = [u for _, u in card_pairs]
+        top3 = official_top3[rid]
+        rec = dict(
+            rid=rid,
+            date=info["date"],
+            year=info["year"],
+            layer=info["layer"],
+            subtype=race_sub[rid],
+            method=info["method"],
+            recommended=info["recommended"],
+            leak1049=info["leak1049"],
+            field_size=info["field_size"],
+            current_order="-".join(map(str, order)),
+            current_box="-".join(map(str, order[:3])),
+            card_order="-".join(map(str, card_order)) if card_order else "",
+            official_top3="-".join(map(str, top3)),
+            trifecta=pay[rid].get("trifecta") or [],
+            in_top3_umaban=[u for u, v in cur_in[rid].items() if v == 1],
+        )
+18:TH_HORSE = Path("/workspace/banma_third_horse/outputs/horse_rows.csv")
+18:TH_HORSE = Path("/workspace/banma_third_horse/outputs/horse_rows.csv")
+116:    with open(TH_HORSE) as f:
+297:    # rebuild current orders from TH_HORSE more efficiently
+[kept] r
+[cells[8]]
+</cursor_untrusted_data_redacted>

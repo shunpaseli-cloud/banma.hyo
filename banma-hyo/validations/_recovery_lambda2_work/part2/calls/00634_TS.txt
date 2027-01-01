@@ -1,0 +1,5 @@
+const M=(globalThis as any).M;
+const P:any[]=[]; for(const m of M){ for(const c of m.content||[]){ if(c.type==="tool_use"&&c.name==="Subagent") P.push([m.position,c.input.description,c.input.prompt]); } }
+(globalThis as any).P=P;
+console.log(P.map((x:any)=>x[0]+" "+x[1]+" "+x[2].length).join("\n"));
+const p=P.find((x:any)=>x[0]===482); console.log(p[2]);

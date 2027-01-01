@@ -1,0 +1,5 @@
+const pats=["_wf_prev_jkhist","capture_walkforward_models.py","replay_horse_scores.csv","horse_rides_dataset.csv"];
+for(const p of pats){ const idx=lines.map((l,i)=>l.includes(p)?i:-1).filter(i=>i>=0); console.log(p, idx.join(","));}
+// does any tool_result contain the source of a script in retrain_prevweight_jockey?
+lines.forEach((l,i)=>{ if(/retrain_prevweight_jockey_20261228[^"\\]*\.py/.test(l)) { const m=l.match(/retrain_prevweight_jockey_20261228\/[A-Za-z0-9_]+\.py/g); console.log("PY",i,[...new Set(m)].join(" ")); }});
+const j14=JSON.stringify(JSON.parse(lines[14])); console.log(j14.includes("def capture")||j14.indexOf("capture_walkforward_models.py")>0, j14.slice(-1500));

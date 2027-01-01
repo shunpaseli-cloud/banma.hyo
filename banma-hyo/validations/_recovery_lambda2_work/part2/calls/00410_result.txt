@@ -1,0 +1,159 @@
+2027-01-01T18:45:12+09:00
+<cursor_untrusted_data_redacted source="TS">
+total 7936
+drwxr-xr-x  3 box box    4096 Jan  1 18:43 .
+drwxr-xr-x 81 box box    4096 Jan  1 18:40 ..
+drwxr-xr-x  2 box box    4096 Jan  1 18:42 cache
+-rw-r--r--  1 box box    5151 Jan  1 18:42 evaluate.py
+-rw-r--r--  1 box box    5321 Jan  1 18:44 evaluate_v2.py
+-rw-r--r--  1 box box      23 Jan  1 18:41 log_O_base.txt
+-rw-r--r--  1 box box      25 Jan  1 18:41 log_O_half05.txt
+-rw-r--r--  1 box box      24 Jan  1 18:41 log_O_half1.txt
+-rw-r--r--  1 box box      24 Jan  1 18:41 log_O_half2.txt
+-rw-r--r--  1 box box      26 Jan  1 18:41 log_O_roll365.txt
+-rw-r--r--  1 box box      26 Jan  1 18:42 log_O_roll730.txt
+-rw-r--r--  1 box box      73 Jan  1 18:42 log_Y_base.txt
+-rw-r--r--  1 box box      74 Jan  1 18:42 log_Y_cal05.txt
+-rw-r--r--  1 box box      76 Jan  1 18:41 log_Y_roll365.txt
+-rw-r--r--  1 box box      76 Jan  1 18:41 log_Y_roll730.txt
+-rw-r--r--  1 box box    4069 Jan  1 18:40 preregistered.json
+-rw-r--r--  1 box box   23307 Jan  1 18:40 protected_before.sha256
+-rw-r--r--  1 box box 7976730 Jan  1 18:45 race_level.csv
+-rw-r--r--  1 box box   30463 Jan  1 18:45 results.csv
+-rw-r--r--  1 box box    4581 Jan  1 18:41 run_models.py
+-rw-r--r--  1 box box    4250 Jan  1 18:45 selection.json
+﻿version,period,slice,missing,races,hits,hit_rate,roi,roi_ex_top3,zero
+v4e相当,2021-2023（選択）,全体,0.0,5282,333,6.3,84.88,77.43,462
+v4e相当,2021-2023（選択）,≤3歳,,3111,174,5.59,91.14,78.49,311
+v4e相当,2021-2023（選択）,≥4歳平場,,2090,152,7.27,76.63,68.25,148
+v4e相当,2021-2023（選択）,重賞,,81,7,8.64,57.39,13.33,3
+v4e相当,2021-2023（選択）,水分帯 乾<1.8,,2327,140,6.02,90.11,73.57,212
+v4e相当,2021-2023（選択）,水分帯 雨1.8-2.9,,2131,138,6.48,81.72,72.92,179
+v4e相当,2021-2023（選択）,水分帯 重≥3.0,,824,55,6.67,78.3,60.34,71
+v4e相当,2024-2026（確認）,全体,0.0,5191,357,6.88,97.29,86.0,521
+v4e相当,2024-2026（確認）,≤3歳,,2928,156,5.33,111.39,91.38,341
+v4e相当,2024-2026（確認）,≥4歳平場,,2184,196,8.97,79.48,72.16,177
+v4e相当,2024-2026（確認）,重賞,,79,5,6.33,67.19,3.71,3
+v4e相当,2024-2026（確認）,水分帯 乾<1.8,,3056,199,6.51,89.49,78.75,298
+v4e相当,2024-2026（確認）,水分帯 雨1.8-2.9,,1992,149,7.48,108.61,82.98,204
+v4e相当,2024-2026（確認）,水分帯 重≥3.0,,143,9,6.29,106.32,31.11,19
+v4e相当,2021,全体,0.0,1759,133,7.56,85.25,70.92,141
+v4e相当,2021,≤3歳,,1075,73,6.79,86.65,65.13,106
+v4e相当,2021,≥4歳平場,,657,58,8.83,85.33,64.01,34
+v4e相当,2021,重賞,,27,2,7.41,27.9,0.0,1
+v4e相当,2021,水分帯 乾<1.8,,655,49,7.48,86.93,56.46,58
+v4e相当,2021,水分帯 雨1.8-2.9,,667,46,6.9,74.62,53.65,52
+v4e相当,2021,水分帯 重≥3.0,
+﻿rid,miss,date,layer,band,hit,pay,zero,tag,version,missing,year
+20210102-R01,0.0,2021-01-02,≤3歳,乾<1.8,0,0.0,0,v4e相当,v4e相当,0,2021
+20210102-R02,0.0,2021-01-02,≤3歳,乾<1.8,0,0.0,0,v4e相当,v4e相当,0,2021
+{
+ "chosen": null,
+ "candidates": [],
+ "baseline_selection": {
+  "hits": 333,
+  "roi": 84.88
+ },
+ "methods": {
+  "M1 O半減期0.5年": {
+   "sel_hits": 333,
+   "sel_roi": 84.12,
+   "sel_ok": false,
+   "roi_only_in_selection": false,
+   "confirm": {
+    "2024": {
+     "hits": 92,
+     "roi": 84.92,
+     "v4e": [
+      93,
+      86.57
+     ],
+     "H": [
+      91,
+      79.03
+     ],
+     "ok": false
+    },
+    "2025": {
+     "hits": 129,
+     "roi": 83.88,
+     "v4e": [
+      129,
+      82.89
+     ],
+     "H": [
+      133,
+      87.1
+     ],
+     "ok": false
+    },
+    "2026": {
+     "hits": 129,
+     "roi": 118.44,
+     "v4e": [
+      135,
+      121.92
+     ],
+     "H": [
+      138,
+      123.57
+     ],
+     "ok": false
+    }
+   },
+   "confirm_years_ok": 0,
+   "verdict": "不採用"
+  },
+  "M2 O半減期1年": {
+   "sel_hits": 326,
+   "sel_roi": 82.66,
+   "sel_ok": false,
+   "roi_only_in_selection": false,
+   "confirm": {
+    "2024": {
+     "hits": 93,
+     "roi": 90.31,
+     "v4e": [
+      93,
+      86.57
+     ],
+     "H": [
+      91,
+      79.03
+     ],
+     "ok": true
+    },
+    "2025": {
+     "hits": 128,
+     "roi": 81.95,
+     "v4e": [
+      129,
+      82.89
+     ],
+     "H": [
+      133,
+      87.1
+     ],
+     "ok": false
+    },
+    "2026": {
+     "hits": 132,
+     "roi": 121.42,
+     "v4e": [
+      135,
+      121.92
+     ],
+     "H": [
+      138,
+      123.57
+     ],
+     "ok": false
+    }
+   },
+   "confirm_years_ok": 1,
+   "verdict": "不採用"
+  },
+  "M3 O半減�
+[kept] r
+[cells[6]]
+</cursor_untrusted_data_redacted>

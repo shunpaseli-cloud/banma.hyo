@@ -1,0 +1,40 @@
+---
+pid: 519505
+cwd: "/workspace/banma_alt_methods_20261214/ltr"
+command: "cd /workspace/banma_alt_methods_20261214/ltr/scripts && ../venv/bin/python -W ignore 03_extra.py > ../outputs/03_extra.log 2>&1; tail -c 5000 ../outputs/03_extra.log"
+status: succeeded
+started_at: 2026-12-14T14:30:15.554Z
+running_for_ms: 865367   
+---
+POSTHOC n 128 max 275 median 248.0 min 190 >257: 27 =257: 3
+Traceback (most recent call last):
+  File "/workspace/banma_alt_methods_20261214/ltr/scripts/03_extra.py", line 18, in <module>
+    sel=pd.read_csv(L.OUT+"/selection_all_configs.csv")[["id","val_hits"]]; mm=ph.merge(sel,on="id"); print("corr(val_hits, confirm total)",round(mm.val_hits.corr(mm.total),3))
+                                                                               ~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/frame.py", line 12902, in merge
+    return merge(
+        self,
+    ...<10 lines>...
+        validate=validate,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/reshape/merge.py", line 385, in merge
+    op = _MergeOperation(
+        left_df,
+    ...<10 lines>...
+        validate=validate,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/reshape/merge.py", line 1018, in __init__
+    ) = self._get_merge_keys()
+        ~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/reshape/merge.py", line 1633, in _get_merge_keys
+    left_keys.append(left._get_label_or_level_values(lk))
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/generic.py", line 1764, in _get_label_or_level_values
+    raise KeyError(key)
+KeyError: 'id'
+
+---
+exit_code: 0
+elapsed_ms: 865367
+ended_at: 2026-12-14T14:44:40.921Z
+---

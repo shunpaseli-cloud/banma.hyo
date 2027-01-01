@@ -1,0 +1,8 @@
+import { writeFile, shell } from "bot/box";
+let e3=e2.replace("def vecy(yy): return np.where(yl,yy,ob)","gl=(C.layer.values=='重賞')\ndef vecy(yy): return np.where(yl&~gl,yy,np.where(yl,yb,ob))  # 重賞は v4e のまま（v2 で修正）")
+ .replace(/season_near_(results|race_level|selection)\./g,"season_near_v2_$1.")
+ .replace("出力: season_near_results.csv, season_near_race_level.csv, season_near_selection.json（新規名）","出力: season_near_v2_results.csv, season_near_v2_race_level.csv, season_near_v2_selection.json（新規名）。v1 は Y方式で重賞内の≤3歳馬のスコアも替わっていたため、重賞を v4e に固定して作り直した版");
+e3=e3.replace("print(vn,pn,' '.join(","print(vn,pn,' '.join(").replace("['全体','≤3歳','≥4歳平場','冬 ≤3歳','冬以外 ≤3歳','冬 ≥4歳平場','冬以外 ≥4歳平場']","['全体','≤3歳','≥4歳平場','重賞','冬 全体','冬以外 全体','冬 ≤3歳','冬以外 ≤3歳','冬 ≥4歳平場','冬以外 ≥4歳平場']");
+await writeFile({path:N+"/season_near_evaluate_v2.py",contents:e3});
+const r=await shell({command:`cd ${N}; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 season_near_evaluate_v2.py 2>&1 | grep -v Warn | tail -40`,block_until_ms:780000});
+console.log(r.stdout.slice(-9000));

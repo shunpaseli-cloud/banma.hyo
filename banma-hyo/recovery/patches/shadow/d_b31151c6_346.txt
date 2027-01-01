@@ -1,0 +1,30 @@
+<cursor_untrusted_data_redacted source="TS">
+2027-01-02,20270102-R08,8,16:55,帯広8R 重賞 帯広記念４歳以上オープン別定,重賞,1,4-5-6,4-5-6,prod,0,,,,,P4_basebag+P3rank,再建ファイル使用不可（target_model_rows_missing_
+2027-01-02,20270102-R08,8,16:55,帯広8R 重賞 帯広記念４歳以上オープン別定,重賞,1,3-4-5,4-5-6,rebuild_p4_graded,1,3-4-5,重賞,1,P4_basebag+P3rank,P4_basebag+P3rank,重賞：再建 P
+date,race_id,race_no,post_time,race_name,layer,prod_graded,box,prod_orig_box,box_source,replaced,p4_box,p4_layer,layer_agree,p4_model,target_model,reason
+    for r in races:
+        rid = r['race_id']; hs = HS.get(rid, [])
+        g = G.get(rid); c = C.get(rid)
+        cur = CR.boxl(c['box']) if c and c.get('box') else (CR.boxl(g['box']) if g and g.get('box') else CR.boxl(r['box']))
+        cur_src = (c.get('box_source') if c else '') or ((g.get('box_source') if g else '') or 'prod')
+        g_src = (g.get('box_source') if g else '') or 'prod'
+        share_layer = S[rid][0].get('layer', '') if rid in S else ''
+        if r['layer'] == '重賞' and (g_src.startswith('rebuild_p4_graded') or not share_layer or share_layer == '重賞'): lay = '重賞'
+        elif r['layer'] == '重賞': lay = share_layer
+        else: lay = r['layer']
+        m = CR.num(r.get(cfg['moisture_field']))
+        band = '' if m is None else ('乾<1.8' if m < cfg['dry_max_exclusive'] else ('雨1.8-2.9' if m < cfg['rain_band']['max_exclusive'] else '重≥3.0'))
+        rec = dict(date=D, race_id=rid, race_no=r['race_no'], post_time=r['post_time'], race_name=r['race_name'], layer=lay, moisture_pct='' if m is None else m, band=band,
+                   cur_box=CR.bstr(cur), cur_box_source=cur_src, h_source='', h_box='', h_order='', prod_box=CR.bstr(CR.boxl(r['box'])),
+                   box_B='', order_B='', src_B='', box_C='', order_C='', src_C='', reason='')
+        p_rank = CR.base_rank(r, hs) if hs else {}
+        p_box = set(CR.boxl(r['box']))
+        if lay == '重賞':
+            gb = CR.boxl(g['box']) if g and g.get('box') else CR.boxl(r['box'])
+            for v in 'BC': rec[f'box_{v}'] = CR.bstr(gb); rec[f'order_{v}'] = '-'.join(map(str, gb)); rec[f'src_{v}'] = 'graded:' + g_src
+            rec['reason'] = '重賞: 再建P4＋固定馬ガード（graded_p4_boxes.csv）のまま'
+        else:
+            if lay == '≤3歳':
+[kept] r
+[cells[16]]
+</cursor_untrusted_data_redacted>

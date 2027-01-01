@@ -1,0 +1,15 @@
+2027-01-01T15:51:14+09:00
+<cursor_untrusted_data_redacted source="TS">
+20% used ls: cannot access '/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/horse_scores_2019_2026_v4b.csv': No such file or directory
+ls: cannot access '/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/d4b': No such file or directory
+SHA_SAME
+13:出力: v3/D3_race_level.csv, horse_scores_2019_2026_v4.csv, v3/D3_summary.csv, v3/D3_agreement.csv, v3/D3_agreement_by_config.csv"""
+17:OUT=os.path.dirname(os.path.abspath(__file__)); SRC='/home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2'; W=f'{OUT}/d4'; os.makedirs(W,exist_ok=True); V='/home/workdir/banma-hyo/validations'
+122:     'D ＋graded5（係数は開催日前の重賞で学習）＝v3採用':dict(classup=True,graded='wf'),
+140:        if c.startswith('D '): keep[rid]=(s,bi)
+149:RL=pd.DataFrame(res['D ＋graded5（係数は開催日前の重賞で学習）＝v3採用']); RL.to_csv(f'{W}/D3_race_level.csv',index=False,encoding='utf-8-sig')
+160:p=f'{OUT}/horse_scores_2019_2026_v4.csv'
+161:if os.path.exists(p): raise SystemExit('horse_scores_2019_2026_v4.csv は既にある（上書きしない）')
+[kept] O, u, r
+[cells[0]]
+</cursor_untrusted_data_redacted>

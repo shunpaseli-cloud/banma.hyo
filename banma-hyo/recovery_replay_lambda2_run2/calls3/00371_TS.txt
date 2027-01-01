@@ -1,0 +1,23 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${O}; python3 - <<'EOF'
+import pandas as pd,numpy as np
+R=pd.read_csv('s9_results.csv'); X=pd.read_csv('s9_race_level.csv')
+ab={'S（前年1月2日起点＝v4e型）':'S','≤3歳だけ2019年から':'L3','≥4歳平場だけ2019年から':'L4','両方2019年から':'LB'}
+R['v']=R.variant.map(ab).fillna(R.variant)
+for sch in ['拡大型','移動窓']:
+  print('==',sch)
+  for yr in ['2021','2022','2023']:
+    d=R[(R.period==yr)&(R.scheme==sch)&(R.slice!='全体')]
+    p=d.pivot_table(index='slice',columns='v',values=['hits','roi','roi_ex_top3','zero'],aggfunc='first')
+    print(yr); print(p.round(1).to_string())
+def agg(x):
+    n=len(x); pp=np.sort(x.pay.values)[::-1]
+    return f"{n}R {int(x.hit.sum())}的中 {x.hit.mean()*100:.2f}% 回収{x.pay.sum()/n/6:.2f} 除3 {(x.pay.sum()-pp[:3].sum())/(n-3)/6:.2f} 0頭{int(x.zero.sum())}"
+X['yr']=X.tag.str.split('|').str[0]; X['sch']=X.tag.str.split('|').str[1]; X['var']=X.tag.str.split('|').str[2]
+for sch in ['exp','roll']:
+  for vn in ab:
+    x=X[(X.yr.isin(['2021','2022','2023']))&(X.sch==sch)&(X['var']==vn)]
+    print('通算2021-2023',sch,ab[vn],agg(x),'| 層:',' / '.join(f"{L} {int(x[x.layer==L].hit.sum())}的中 回収{x[x.layer==L].pay.sum()/len(x[x.layer==L])/6:.2f}" for L in ['≤3歳','≥4歳平場','重賞']),'| 帯:',' / '.join(f"{b} {int(x[x.band==b].hit.sum())} 回収{x[x.band==b].pay.sum()/max(len(x[x.band==b]),1)/6:.2f}" for b in ['乾<1.8','雨1.8-2.9','重≥3.0']))
+d=R[R.period=='2024-2026(参考)']; print(d.pivot_table(index='slice',columns='v',values=['hits','roi'],aggfunc='first').round(1).to_string())
+EOF`});
+console.log(r.stdout.slice(-9000),r.stderr.slice(-600));

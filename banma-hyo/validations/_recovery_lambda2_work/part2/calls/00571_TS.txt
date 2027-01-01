@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`sed -n 40,56p /workspace/banma_exp_anchor_gap/scripts/engine_base.py; sed -n 28,56p /workspace/banma_exp_anchor_gap/scripts/engine_rr.py; ls /workspace/anauma/ | head -40; find /workspace -name "dump_features*.mjs" 2>/dev/null | head; find /workspace -name learnCore.js 2>/dev/null | head -3; grep -rn "body_weight\\|体重" /workspace/banma-hyo-recover-main/frontend/src/ySignalsScore.js 2>/dev/null | head -5`, block_until_ms:120000});
+console.log(r.stdout.slice(0,6000));

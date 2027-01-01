@@ -1,0 +1,19 @@
+---
+pid: 216708
+cwd: "/workspace/banma_src_dec6_pred/frontend"
+command: "cd /workspace/banma_src_dec6_pred/frontend; (npm test > /workspace/banma_pred_20261206/npm_test.log 2>&1; echo EXIT $? >> /workspace/banma_pred_20261206/npm_test.log) & sleep 100; tail -5 /workspace/banma_pred_20261206/npm_test.log"
+status: succeeded
+started_at: 2026-12-05T19:14:46.881Z
+running_for_ms: 100028   
+---
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+EXIT 1
+
+---
+exit_code: 0
+elapsed_ms: 100028
+ended_at: 2026-12-05T19:16:26.909Z
+---

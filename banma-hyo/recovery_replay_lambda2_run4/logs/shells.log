@@ -1,0 +1,1054 @@
+## 00001_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && cat behavior_norms.md | head -60; echo ----; ls -la validations/adjusted_time_salvage_20261228/; echo ----; find /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo -maxdepth 3 -name 'learned_model*.json' | xargs sha256sum; ls validations/adjusted_time_salvage_20270101_lambda2 2>&1; echo; wc -l vali
+## 00002_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && find / -name 'learned_model*.json' -not -path '*/proc/*' 2>/dev/null | head -30; echo ----; D=validations/adjusted_time_salvage_20261228; cat $D/build_time_features.py; echo =====; cat $D/engine.py; echo =====; cat $D/run_salvage.py; echo ====; head -c 1500 $D/adjustment_coefs_monthly.json; echo; head -3 $D/time_feature
+## 00005_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && find . -name 'learned_model.json' -o -name 'learned_model_y_signals_p9.json' -o -name 'learned_model_rain.json' | grep -v node_modules | head -40 | tee /tmp/l2_prot_list.txt | wc -l; python3 -c "
+import json;d=json.load(open('validations/adjusted_time_salvage_20261228/protected_before.json'));print(len(d));[print(k,v['s
+## 00006_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && O=validations/adjusted_time_salvage_20270101_lambda2 && mkdir -p $O && find . \( -name 'learned_model.json' -o -name 'learned_model_y_signals_p9.json' -o -name 'learned_model_rain.json' \) -not -path '*/node_modules/*' -print0 | xargs -0 sha256sum | sort -k2 > $O/protected_before.sha256; wc -l $O/protected_before.sha256
+## 00007_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations && head -2 missed_horse_profile_20270101/race_dataset.csv | cut -c1-600; cd adjusted_time_salvage_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 timeout 600 python3 -c "
+import sys,time;sys.path.insert(0,'../adjusted_time_salvage_20261228')
+t=time.time()
+from engine import Data,agg
+import pandas as pd
+D=Data();p
+## 00008_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 verify_pit.py 2>&1 | tail -20
+## 00009_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 nohup python3 run_partial_adoption.py > run_partial_adoption.log 2>&1 &
+echo started
+## 00012_TS.txt
+sleep 420; cat /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/run_partial_adoption.log; ps aux | grep run_partial | grep -v grep | wc -l
+## 00013_TS.txt
+sleep 780; cat /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/run_partial_adoption.log | tail -5; ps aux | grep run_partial | grep -v grep | wc -l
+## 00014_TS.txt
+sleep 780; cat /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/run_partial_adoption.log | tail -5; ps aux | grep run_partial | grep -v grep | wc -l
+## 00015_TS.txt
+cat /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/run_partial_adoption.log | tail -5; ps aux | grep run_partial | grep -v grep | wc -l; head -3 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/data_dig_lambda2/outputs/a_history_2019_2022_v2.csv; wc -l /workspace/banma-hyo/recovery_replay_lambda2_r
+## 00016_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && python3 -c "
+import pandas as pd
+H=pd.read_pickle('validations/zero_hit_structure_deep_dive_20261228/_horses_enriched2.pkl');print(H[['horse','horse_key','hkey','hkey2','race_name','race_cond']].head(3).to_string())
+print(H.groupby('layer').race_cond.agg(lambda s:s.value_counts().head(4).to_dict()))
+print(H[H.layer=='重賞
+## 00017_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 build_time_features_hist2019.py 2>&1 | tail -20; tail -3 run_partial_adoption.log
+## 00018_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 nohup python3 run_partial_adoption_hist2019.py > run_partial_adoption_hist2019.log 2>&1 & echo ok
+## 00019_TS.txt
+pkill -f run_partial_adoption_hist2019.py; sleep 1; ps aux|grep hist2019|grep -v grep|wc -l
+## 00019_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2 && grep -c 'race_level_{mode}{SFX}' run_partial_adoption_hist2019.py && PYTHONDONTWRITEBYTECODE=1 nohup python3 run_partial_adoption_hist2019.py > run_partial_adoption_hist2019.log 2>&1 & sleep 2; echo ok; tail -2 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_work
+## 00020_TS.txt
+sleep 5; ps aux|grep run_partial|grep -v grep|awk '{print $12,$13}'; tail -2 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/run_partial_adoption.log; cat /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/run_partial_adoption_hist2019.log; grep -c 'r
+## 00022_TS.txt
+for i in $(seq 1 70); do grep -q '^done' /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/run_partial_adoption.log && break; sleep 10; done; tail -30 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/run_partial_adoption.log; tail -2 /workspace/banma-
+## 00023_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2 && python3 -c "
+import pandas as pd
+R=pd.read_csv('results_all_slices.csv')
+pd.set_option('display.width',250)
+for kind in ['通算(2023前半除く)','層','水分帯_公式','水分帯_発走前','半期','層×発走前水分帯']:
+    x=R[(R.kind==kind)&(R['mode']=='前向き')&R.candidate.isin(['基準','A','B','C','A_cell','B_cell
+## 00024_TS.txt
+for i in $(seq 1 75); do grep -q '^done' /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/run_partial_adoption_hist2019.log && break; sleep 10; done; tail -3 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2/run_partial_adoption_hist2019.log
+## 00025_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2 && python3 make_report_tables.py && python3 -c "
+import pandas as pd
+R=pd.read_csv('results_all_slices_hist2019.csv')
+x=R[R.kind.isin(['通算','通算(2023前半除く)'])][['mode','kind','candidate','hits','hit_rate','roi','zero','d_hits','d_roi','d_zero']]
+print(x[x.kind=='通算'].to_stri
+## 00026_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2 && python3 -c "
+import pandas as pd
+R=pd.read_csv('results_all_slices_hist2019.csv')
+for kind in ['層','半期','層×発走前水分帯','水分帯_公式']:
+    y=R[(R['mode']=='前向き')&(R.kind==kind)&R.candidate.isin(['基準','A','A_cell'])]
+    print(y.pivot_table(index='slice',columns='candidate',value
+## 00027_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && O=validations/adjusted_time_salvage_20270101_lambda2 && find . \( -name 'learned_model.json' -o -name 'learned_model_y_signals_p9.json' -o -name 'learned_model_rain.json' \) -not -path '*/node_modules/*' -print0 | xargs -0 sha256sum | sort -k2 > $O/protected_after.sha256; diff $O/protected_before.sha256 $O/protected_aft
+## 00031_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && mkdir -p /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/risk_flag_0hit_20270101_lambda2 && find . \( -name 'learned_model.json' -o -name 'learned_model_y_signals_p9.json' -o -name 'learned_model_rain.json' \) -not -path '*/node_modules/*' -print0 | xargs -0 sha256sum | sort -k2 > /w
+## 00032_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/risk_flag_0hit_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 nohup python3 run_risk_flag.py > run_risk_flag.log 2>&1 & sleep 60; cat /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/risk_flag_0hit_20270101_lambda2/run_risk_flag.log
+## 00033_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/risk_flag_0hit_20270101_lambda2 && python3 -c "
+import pandas as pd
+pd.set_option('display.width',260)
+R=pd.read_csv('results_all_slices.csv')
+x=R[(R.kind=='通算')][['mode','scheme','part','action','ver','flagged','flagged_zero_rate','base_zero_rate','flagged_base_hits','bought','hits','hit_rate','roi','roi_ex_to
+## 00034_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/risk_flag_0hit_20270101_lambda2 && python3 -c "
+import pandas as pd
+pd.set_option('display.width',260)
+R=pd.read_csv('results_all_slices.csv')
+F=R[R['mode']=='前向き']
+# overall summary per action x part x ver x scheme: roi diff
+p=F[F.kind=='通算'].pivot_table(index=['part','action'],columns=['ver','scheme'],values=
+## 00035_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/risk_flag_0hit_20270101_lambda2 && python3 -c "
+import pandas as pd
+pd.set_option('display.width',260)
+R=pd.read_csv('results_all_slices.csv')
+F=R[R['mode']=='前向き']
+y=F[(F.part=='slow(上位3頭の遅さ)')&(F.action=='box4')&(F.ver=='orig')&(F.kind!='通算')]
+print(y[['scheme','kind','slice','flagged','hits','roi','roi_ex_to
+## 00036_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/risk_flag_0hit_20270101_lambda2 && python3 make_report_tables.py
+## 00037_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && find . \( -name 'learned_model.json' -o -name 'learned_model_y_signals_p9.json' -o -name 'learned_model_rain.json' \) -not -path '*/node_modules/*' -print0 | xargs -0 sha256sum | sort -k2 > /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/risk_flag_0hit_20270101_lambda2/protected_afte
+## 00040_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && mkdir -p /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/rain_slow_4box_fixed_20270101_lambda2 && find . \( -name 'learned_model.json' -o -name 'learned_model_y_signals_p9.json' -o -name 'learned_model_rain.json' \) -not -path '*/node_modules/*' -print0 | xargs -0 sha256sum | sort -k
+## 00041_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/results_20261228_21/repo/frontend/src/data && ls racecards | tail -5; f=$(ls racecards/* | tail -1); echo $f; head -c 1500 $f; echo; echo ---; head -c 800 band_prevday.json; echo; echo ---; head -c 800 prediction_snapshot.json; echo; ls /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/shadow_records
+## 00042_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/results_20261228_21/repo/frontend/src/data && python3 -c "
+import json
+d=json.load(open('racecards/racecard_2026-12-21.json'))
+r=d['races'][0]; print([k for k in r.keys()])
+e=r.get('entries') or r.get('horses'); print(json.dumps(e[0],ensure_ascii=False)[:1200])
+b=json.load(open('band_prevday.json')); k=list(b['days'])[-1];
+## 00043_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && python3 -c "
+import json
+p=json.load(open('results_20261228_21/repo/frontend/src/data/prediction_snapshot.json'))
+r=p['races'][-1]; print(list(r.keys())); print(json.dumps(r.get('selection_meta'),ensure_ascii=False)[:600]); 
+for k in r:
+  if k not in ('selection_comment','selection_meta'): print(k, json.dumps(r[k],ensur
+## 00044_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/rain_slow_4box_fixed_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 select_rule_2023.py 2>&1 | tail -60; sha256sum frozen_rule.json > frozen_rule.sha256
+## 00045_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/rain_slow_4box_fixed_20270101_lambda2 && sha256sum -c frozen_rule.sha256 && PYTHONDONTWRITEBYTECODE=1 python3 evaluate_frozen.py 2>&1 | tail -40
+## 00047_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && python3 -c "
+import json,pandas as pd
+b=json.load(open('results_20261228_21/repo/frontend/src/data/band_prevday.json'));d=b['days']['2026-12-21'];print({k:(v if not isinstance(v,(dict,list)) else '...') for k,v in d.items()})
+RD=pd.read_csv('validations/missed_horse_profile_20270101/race_dataset.csv',encoding='utf-8-sig
+## 00048_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/shadow_records/prod_backfill_20261228_30 && head -3 horse_scores.csv; head -3 race_top3.csv; ls days | head; sed -n 1,30p README.md
+## 00049_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/rain_slow_4box_fixed_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 verify_shadow.py 2>&1 | tail -60
+## 00050_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/rain_slow_4box_fixed_20270101_lambda2/verify && python3 -c "
+import pandas as pd; R=pd.read_csv('verify_summary.csv'); print(R.columns.tolist()); print(R[['ver','date','card','expected','got','match']].to_string()); print(R.error.dropna().head(3).tolist() if 'error' in R else '')"
+## 00051_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations && python3 -c "
+import pandas as pd; RD=pd.read_csv('missed_horse_profile_20270101/race_dataset.csv',encoding='utf-8-sig')
+x=RD[RD.date>='2026-11-01'].groupby('date')[['prerace_moist','pred_prevday_moisture','prev_meeting_last_moisture','prerace_src','band_prerace']].first(); print(x.to_string())
+print(RD.prera
+## 00052_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/rain_slow_4box_fixed_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 verify_shadow_v2.py > verify/verify_v2.log 2>&1; python3 -c "
+import pandas as pd; R=pd.read_csv('verify/verify_summary_v2.csv'); print(R[['ver','date','moisture','card','races','expected','got','match','missing','extra']].to_string()); 
+## 00053_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/rain_slow_4box_fixed_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 shadow_rule.py --date 2026-12-21 --scores verify/baseline_scores_as_horse_scores.csv --card /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/results_20261228_21/repo/frontend/src/data/racecards/racecard_2026-12-21
+## 00054_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && find . \( -name 'learned_model.json' -o -name 'learned_model_y_signals_p9.json' -o -name 'learned_model_rain.json' \) -not -path '*/node_modules/*' -print0 | xargs -0 sha256sum | sort -k2 > /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/rain_slow_4box_fixed_20270101_lambda2/protecte
+## 00057_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && mkdir -p /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pedigree_20270101_lambda2 && find . \( -name 'learned_model.json' -o -name 'learned_model_y_signals_p9.json' -o -name 'learned_model_rain.json' \) -not -path '*/node_modules/*' -print0 | xargs -0 sha256sum | sort -k2 > /workspa
+## 00058_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pedigree_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 build_pedigree_features.py 2>&1 | tail -70
+## 00059_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pedigree_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 build_pedigree_features_v2.py 2>&1 | tail -45
+## 00060_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pedigree_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 coverage_pedcsv.py 2>&1 | tail -50
+## 00061_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pedigree_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 coverage_pedcsv.py 2>&1 | tail -50
+## 00062_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pedigree_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 nohup python3 run_pedigree_eval.py > run_pedigree_eval.log 2>&1 & cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pedigree_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 predictive_power.py 2>&1 | tail -30
+## 00064_TS.txt
+for i in $(seq 1 75); do grep -q '^done' /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pedigree_20270101_lambda2/run_pedigree_eval.log && break; grep -q Traceback /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pedigree_20270101_lambda2/run_pedigree_eval.log && break; sleep 10; done; tail -50 /workspace/banma-hyo/recovery_
+## 00065_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pedigree_20270101_lambda2 && python3 -c "
+import pandas as pd
+pd.set_option('display.width',250)
+R=pd.read_csv('results_all_slices.csv'); F=R[R['mode']=='前向き']
+print(F[(F.kind!='通算')&(F.candidate.isin(['基準','z_sire_t3','z_sire_win','z_combo','z_damsire_t3']))].pivot_table(index=['kind','slice'],columns=['scheme
+## 00066_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pedigree_20270101_lambda2 && python3 make_report_tables.py; cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && find . \( -name 'learned_model.json' -o -name 'learned_model_y_signals_p9.json' -o -name 'learned_model_rain.json' \) -not -path '*/node_modules/*' -print0 | xargs -0 sha256
+## 00069_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && mkdir -p /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/young_sire_4th_20270101_lambda2 && find . \( -name 'learned_model.json' -o -name 'learned_model_y_signals_p9.json' -o -name 'learned_model_rain.json' \) -not -path '*/node_modules/*' -print0 | xargs -0 sha256sum | sort -k2 > /w
+## 00070_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/young_sire_4th_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 select_rule_2023.py 2>&1 | tail -45 && sha256sum frozen_rule.json > frozen_rule.sha256
+## 00071_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/young_sire_4th_20270101_lambda2 && sha256sum -c frozen_rule.sha256 && PYTHONDONTWRITEBYTECODE=1 python3 evaluate_frozen.py 2>&1 | tail -50
+## 00072_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/young_sire_4th_20270101_lambda2 && python3 -c "
+import pandas as pd; c=pd.read_csv('eval_run_1/conflicts.csv'); print(c.groupby('ver').size().to_dict())
+A=pd.read_csv('eval_run_1/added_races.csv'); print('added',len(A),'box4 hits',A.box4_hit.sum(),'base hits',A.base_hit.sum(),'median box4 pay of new hits', A[(A
+## 00073_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/young_sire_4th_20270101_lambda2 && sha256sum -c frozen_rule.sha256
+## 00075_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && mkdir -p /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/age3_prior_bonus_frozen_20270101_lambda2 && find . \( -name 'learned_model.json' -o -name 'learned_model_y_signals_p9.json' -o -name 'learned_model_rain.json' \) -not -path '*/node_modules/*' -print0 | xargs -0 sha256sum | sort
+## 00076_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/data_dig_lambda2 && ls; f=$(find . -name 'README_v4*' | head -1); echo $f; grep -n -i -B2 -A14 "d_status\|f_breeder\|g_jockey_runner_all\|point\|同日\|174" $f | head -150
+## 00077_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/data_dig_lambda2 && sed -n 40,58p README_v4.md; grep -rn "174的中\|113.20" README*.md | head -5; cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations && python3 -c "
+import pandas as pd
+B=pd.read_csv('adjusted_time_salvage_20261228/baseline_race_outcomes.csv',encoding='utf-8-sig')
+for a,b i
+## 00078_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/age3_prior_bonus_frozen_20270101_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 build_features.py 2>&1 | tail -5 && PYTHONDONTWRITEBYTECODE=1 nohup python3 select_freeze_2023.py > select_freeze_2023.log 2>&1 & sleep 5; grep -rln "113.20" /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/val
+## 00079_TS.txt
+for i in $(seq 1 70); do grep -q 'forward_protocol\|Traceback\|既に' /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/age3_prior_bonus_frozen_20270101_lambda2/select_freeze_2023.log && break; sleep 10; done; sleep 2; tail -40 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/age3_prior_bonus_frozen_20270101_lambda2/select_freeze_
+## 00080_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/age3_prior_bonus_frozen_20270101_lambda2 && grep saved_at frozen_rule.json && sha256sum frozen_rule.json > frozen_rule.sha256 && PYTHONDONTWRITEBYTECODE=1 python3 evaluate_once.py 2>&1 | tail -80
+## 00081_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/age3_prior_bonus_frozen_20270101_lambda2 && python3 -c "
+import pandas as pd
+G=pd.read_csv('eval_run_1/grid_posthoc_2024_2026.csv'); S=pd.read_csv('selection_grid_2023_le3.csv')
+M=G.merge(S[['feature_set','w','composite_2023','roi_2023','hits_2023']],on=['feature_set','w'])
+print((M.le3_roi>112.76).sum(),'of 70
+## 00081_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && find . -name learned_model.json -o -name learned_model_y_signals_p9.json -o -name learned_model_rain.json | sort | xargs sha256sum > /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/age3_prior_bonus_frozen_20270101_lambda2/protected_after.sha256; wc -l < /workspace/banma-hyo/recovery_
+## 00084_TS.txt
+mkdir -p /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && find . -name learned_model.json -o -name learned_model_y_signals_p9.json -o -name learned_model_rain.json | sort | xargs sha256sum > /workspace/banma-hyo/recovery_replay_lambda2_run4/home_
+## 00085_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo; wc -l ops/prod/prod_predict.py shadow_records/prod_backfill_20261228_30/README.md validations/history2019_ability_test_20270101/run_models.py; grep -n "H_prev_all3" -A3 data_dig_lambda2/README_v4.md | head -20; sed -n 1,80p shadow_records/prod_backfill_20261228_30/README.md
+## 00086_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo; grep -rln "_wf_models\|baseline_race_outcomes.csv\|_baseline_horse_scores" --include=*.py --include=*.md . 2>/dev/null | grep -v lambda2 | head -40; echo ---; ls validations | head -100; echo; ls -d */ | head -50
+## 00087_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations; wc -l one_hit_vs_zero_hit_20261228/dump_baseline.py; cat one_hit_vs_zero_hit_20261228/dump_baseline.py | head -150
+## 00088_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/continuous_moisture_feature_20261228; wc -l engine.py; ls; cat engine.py
+## 00089_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/feature29_importance_20261227; ls; wc -l baseline_check.py; sed -n 1,200p baseline_check.py; echo ----; ls /workspace/banma_age_models /workspace/banma_age_models/outputs 2>&1 | head -60
+## 00090_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations; ls jockey_penalty_prod_20261227 retrain_prevweight_jockey_20261228; python3 -c "
+import pandas as pd
+d=pd.read_csv('jockey_penalty_prod_20261227/replay_horse_scores.csv',encoding='utf-8-sig')
+print(d.columns.tolist()); print(d.groupby(['method','source']).race_id.nunique())
+print(d.date.min(), d.date.max())
+";
+## 00091_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations; wc -l jockey_penalty_prod_20261227/build_replay.py feature29_importance_20261227/capture_walkforward_models.py; sed -n 1,140p jockey_penalty_prod_20261227/build_replay.py; ls /workspace/banma_age_models/scripts
+## 00092_TS.txt
+cd /workspace/banma_band_winner_profiles/prevday_v2/kit; ls -la; wc -l *.py *.md 2>/dev/null; sed -n 1,60p README* 2>/dev/null | head -80
+## 00093_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/feature29_importance_20261227; cat capture_walkforward_models.py; echo ======; sed -n 1,80p build_features29.py; wc -l build_features29.py
+## 00094_TS.txt
+cd /workspace/banma_rain_review_20261206/scripts; ls; wc -l *.py; grep -n "WARM\|def fit_ridge\|def apply\|is_y\|row_layer\|class Data\|def feats\|def ms\|horse_arrays\|import" engine_rr.py | head -60; cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/data_dig_lambda2/outputs; ls -la | head -40; head -c 1500 a_history_2019_2022_v2.csv; echo; head -c 1500 b_runner_prerace_
+## 00095_TS.txt
+cd /workspace/banma_rain_review_20261206/scripts; cat engine_base.py; echo =====; sed -n 1,95p engine_rr.py; cat ../outputs/run_configs.json 2>/dev/null | head -c 1500
+## 00096_TS.txt
+cd /workspace; grep -n '"y"\|y = \|y=\|hs\b\|"hs"\|Xex\|EX7\|WARM\|2022' banma_age_models/scripts/01_build_dataset.py | head -40; wc -l banma_age_models/scripts/*.py; echo; grep -rln "card_score_age4" --include=*.py --include=*.js --include=*.md /workspace /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations 2>/dev/null | grep -v node_modules | head -20; echo; grep 
+## 00097_TS.txt
+cd /workspace/banma_seasonal_v3_20261214; ls; ls outputs | head; wc -l scripts/02_o_walk.py; sed -n 1,200p scripts/02_o_walk.py
+## 00098_TS.txt
+cd /workspace/banma_exp_age4_retrain/scripts; ls; wc -l common.py; sed -n 1,140p common.py; echo ====; ls /workspace/banma_seasonal_why_20261214/scripts; grep -n "class_up\|delta\|PROD" /workspace/banma_seasonal_why_20261214/scripts/*.py | head -30
+## 00099_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/data_dig_lambda2; ls; head -c 1500 outputs/monthly_sources_v2.json; echo; ls -d /workspace/* | head -80; find / -iname "*RaceData*" -o -iname "*monthly*zip*" 2>/dev/null | grep -v proc | head -20
+## 00100_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/data_dig_lambda2/raw; ls; ls monthly | head -3; ls monthly | wc -l; unzip -l monthly/races_2019_01.zip; python3 - <<'EOF'
+import zipfile
+z=zipfile.ZipFile('/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/data_dig_lambda2/raw/monthly/races_2019_01.zip')
+for n in z.namelist():
+    b=z.read(n)
+    for
+## 00101_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/data_dig_lambda2/raw; ls monthly | sed -n '1p;$p'; ls banei_db | head; ls v4 | head; sed -n 1,60p ../README_v2.md
+## 00102_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/feature29_importance_20261227; sed -n 80,239p build_features29.py
+## 00103_TS.txt
+cd /workspace; grep -n "class_up\|class_down\|form_slope\|form_last1\|top3_streak\|sled_rel_band\|wet_x\|def class" banma_age_models/scripts/01_build_dataset.py anauma/chaos_lambda/*.py anauma/chaos_lambda/*.mjs 2>/dev/null | head -30; echo ===; grep -n "^F1\|F1 *=\|LAMBDA\|def fit\b\|def fit(" banma_band_winner_profiles/shared/pipeline.py | head; echo ===; grep -n "R5_elo\|def colnames\|CANDS" ba
+## 00104_TS.txt
+cd /workspace; sed -n 55,100p banma_age_models/scripts/01_build_dataset.py; sed -n 218,245p banma_age_models/scripts/01_build_dataset.py; echo ====; sed -n 60,110p banma_fieldlevel/scripts/fl_features.py; echo ===; grep -n "F1\|LAMBDA" banma_band_winner_profiles/shared/pipeline.py | head -20
+## 00105_TS.txt
+cd /workspace; for d in banma_band_winner_profiles/shared banma_heavy_track/explore_loop_20261201/scripts banma_fieldlevel/scripts banma_card_horse_score_experiment; do ls $d/pipeline.py $d/o_engine.py 2>/dev/null; done; P=$(ls banma_band_winner_profiles/shared/pipeline.py banma_heavy_track/explore_loop_20261201/scripts/pipeline.py banma_card_horse_score_experiment/pipeline.py 2>/dev/null | head -
+## 00106_TS.txt
+cd /workspace/banma_card_horse_score_experiment; sed -n 1,130p pipeline.py; echo ====; grep -n "def pack_w\|def pl_negll_w\|def load" -A12 /workspace/banma_heavy_track/explore_loop_20261201/scripts/o_engine.py | head -70
+## 00107_TS.txt
+cd /workspace/banma_seasonal_why_20261214/scripts; sed -n 1,40p 02_boxes.py; grep -rn "BASE0\|class_up" $(python3 -c "print('')") /workspace/banma_seasonal_why_20261214/scripts/*.py | head -5; grep -rln "def.*BASE0\|BASE0 *=" /workspace --include=*.py 2>/dev/null | head -3
+## 00108_TS.txt
+grep -n "A1\|YH_K\|BASE0" /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/v3_weight_sweep_20261213/scripts/sweeplib.py | head -20
+## 00109_TS.txt
+ls /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/v3_weight_sweep_20261213 2>&1 | head; grep -rn "A1 *=\|YH_K *=" --include=sweeplib.py / 2>/dev/null | head -5
+## 00110_TS.txt
+cd /tmp && python3 -c "
+import pickle,numpy as np
+b=pickle.load(open('/workspace/banma_seasonal_why_20261214/outputs/o_boxes.pkl','rb'))
+d=b['PROD']['score']-b['PROD']['base']; d=d[np.isfinite(d)]
+u,c=np.unique(np.round(d,4),return_counts=True); print(list(zip(u,c))[:20], len(d))
+"
+## 00111_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/h2_penalty_frozen_20270101_grokbot; ls; sed -n 1,60p README_shadow.md; grep -n "H2" report.md 2>/dev/null | head -20; python3 - <<'EOF'
+import zipfile,io,pandas as pd,collections
+c=collections.Counter(); names=collections.Counter()
+for ym in ['2019_01','2021_03','2022_03']:
+    import glob
+    fs=glob.glob(f'/w
+## 00112_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/h2_penalty_frozen_20270101_grokbot; head -c 2500 frozen_rule.json; echo; sed -n 1,40p preregistration.md; grep -n "H2" ../history2019_ability_test_20270101/report.md | head -15; grep -n "def h2\|H2\|h2_" common.py | head -30
+## 00113_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 stageA_build_data.py 2>&1 | tail -15
+## 00114_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/data_dig_lambda2/outputs; head -1 d_status_history_v4.csv; python3 -c "
+import pandas as pd
+d=pd.read_csv('d_status_history_v4.csv',usecols=lambda c: c.startswith('post') or c in ('rid','umaban'))
+print(d.columns.tolist()); 
+for c in d.columns[2:]:
+  if d[c].dtype==object: print(c, d[c].value_counts().head(8).to_dict())
+"
+## 00115_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/data_dig_lambda2/outputs; python3 -c "
+import pandas as pd
+d=pd.read_csv('d_status_history_v4.csv',usecols=['rid','umaban','post_status','post_status_raw','post_finish'])
+print(d.post_status.value_counts(dropna=False).to_dict()); print(d[d.post_finish.isna()].post_status_raw.value_counts().head(10).to_dict())
+"
+## 00116_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && PYTHONDONTWRITEBYTECODE=1 timeout 1500 python3 stageB_features.py 2>&1 | tail -20
+## 00117_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && PYTHONDONTWRITEBYTECODE=1 nohup python3 stageC_scores.py > stageC.log 2>&1 & sleep 600; tail -5 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/stageC.log
+## 00118_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && python3 -c "
+import numpy as np,pandas as pd,json
+s=np.load('C_o_score.npz')['score']; print(np.isfinite(s).sum())
+print(json.load(open('C_o_info.json'))[:5])
+S=pd.read_pickle('C_horse_scores.pkl'); print(S.groupby('layer').score.apply(lambda v: np.isfinite(v).mean()))
+"
+## 00119_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && python3 -c "
+import pandas as pd,numpy as np
+F=pd.read_pickle('B_feat.pkl')
+FO=['w_rel','w_delta_prev','w_minus_best_top3','best_top3_missing','female','age_months','c_form_last1','form_avg3','win_rate5','top3_rate5','log_starts','log_days_since','no_history','last_dnf','c
+## 00120_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && python3 -c "
+import pandas as pd,numpy as np
+H=pd.read_pickle('A_horses.pkl'); F=pd.read_pickle('B_feat.pkl')
+print(H.groupby(H.rid.str[:4]).sled.apply(lambda v: v.isna().mean()).round(3).to_dict())
+print(F.groupby(F.rid.str[:4]).w_rel.apply(lambda v: v.isna().mean()).roun
+## 00121_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && python3 -c "
+import pandas as pd,numpy as np
+b=pd.read_csv('/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/data_dig_lambda2/outputs/b_runner_prerace_attrs_2019_2026_v2.csv',usecols=['rid','umaban','pre_burden_raw','pre_sled_kg'])
+print(b.groupby(b
+## 00122_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && sed -e "s/B_feat.pkl/B_feat_v2.pkl/g; s/B_race.pkl/B_race_v2.pkl/g; s/bm={b:st.sled.values\[band==b\].mean() for b in set(band)}/bm={b:np.nanmean(st.sled.values[band==b]) for b in set(band)}/; s/x\['w_rel'\]=sl-same.mean()/x['w_rel']=sl-np.nanmean(same)/" stageB_features.p
+## 00124_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && grep -c "pre_sled_kg" stageB_features_v3.py && PYTHONDONTWRITEBYTECODE=1 python3 stageB_features_v3.py 2>&1 | tail -2 && PYTHONDONTWRITEBYTECODE=1 python3 stageC_scores_v4.py 2>&1 | tail -3 && python3 -c "
+import pandas as pd
+F=pd.read_pickle('B_feat_v3.pkl'); print(F[['sl
+## 00125_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && head -3 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/one_hit_vs_zero_hit_20261228/_baseline_race.csv | cut -c1-300; PYTHONDONTWRITEBYTECODE=1 python3 stageD_evaluate.py 2>&1 | tail -90
+## 00126_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && python3 -c "
+import pandas as pd
+B=pd.read_csv('/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/one_hit_vs_zero_hit_20261228/_baseline_race.csv')[['rid','layer']]
+R=pd.read_pickle('B_race_v3.pkl')[['rid','layer','kind','sub']]
+M=B.merge
+## 00127_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 stageD_evaluate_v2.py 2>&1 | grep -v "水分帯" | tail -60
+## 00128_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/h2_penalty_frozen_20270101_grokbot; sed -n 1,120p common.py; grep -n "h19_\|def " ../history2019_ability_test_20270101/run_models.py | head -40
+## 00129_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/history2019_ability_test_20270101; ls; grep -n "h19_" *.py | head -20
+## 00130_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/history2019_ability_test_20270101; sed -n 1,100p build_features.py
+## 00131_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && PYTHONDONTWRITEBYTECODE=1 nohup python3 E_select_freeze.py > E_select_freeze.log 2>&1 & sleep 700; tail -60 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/E_select_freeze.log
+## 00133_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2; ls -la E_* frozen* 2>/dev/null; ps aux | grep E_select | grep -v grep | wc -l; for i in $(seq 1 70); do grep -q "JST\|Error\|Traceback\|既に" E_select_freeze.log && break; sleep 10; done; tail -60 E_select_freeze.log
+## 00134_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2; sha256sum frozen_rule_2019_2023.json > frozen_rule_2019_2023.sha256; python3 -c "
+import json; r=json.load(open('frozen_rule_2019_2023.json'))
+print(r['saved_at_jst']); print(json.dumps(r['baseline_selection'],ensure_ascii=False))
+for k,v in r['chosen'].items():
+    print(k,
+## 00135_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 evaluate_once_ef.py > evaluate_once_ef.log 2>&1; grep -E "通算|^ *rule" evaluate_once_ef.log; tail -3 evaluate_once_ef.log | cut -c1-200
+## 00136_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 F_reaggregate.py 2>&1 | tail -80
+## 00137_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations; python3 -c "
+import pandas as pd
+w=pd.read_csv('feature29_importance_20261227/_wf_rows.csv'); w['y']=w.date.astype(str).str[:4]
+print(w.groupby('y').raw.apply(lambda v: v.notna().sum()).to_dict())
+"; cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_
+## 00138_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2; python3 -c "
+import pandas as pd
+R=pd.read_pickle('A_races.pkl'); print(R.groupby(R.date.str[:4]).moist.agg(['max','mean']).round(2).to_dict())
+G=pd.read_csv('E_selection_grid.csv'); print(G[G.rule=='R3_H2減点'][['selection','cand','composite','hits','roi','zero']].to_string(i
+## 00141_TS.txt
+mkdir -p /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/h2_lam1_shadow /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/v3 && cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && find . -name learned_model.json -o -name learned_
+## 00143_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/h2_lam1_shadow && PYTHONDONTWRITEBYTECODE=1 python3 compare_and_selftest.py 2>&1 | tail -70
+## 00144_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/h2_lam1_shadow; cat selftest_lam1.json; python3 -c "
+import pandas as pd; pd.set_option('display.width',250)
+print(pd.read_csv('diff_vs_grokbot_races.csv').to_string(index=False))"; for d in 20261228 20261229 20261230 20270102; do python3 -c "
+import json;m=json.load(open('sh
+## 00148_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo; ls ops/prod | head; grep -n "graded5\|class_up\|wet_class\|YH_K\|A1" ops/prod/prod_predict.py | head -20; grep -rln "graded5" --include=*.js --include=*.mjs --include=*.py validations/*/repo/frontend/src 2>/dev/null | head -5; python3 -c "
+import pickle,numpy as np
+b=pickle.load(open('/workspace/banma_seasonal_why_2026121
+## 00149_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/jockey_penalty_prod_20261227/repo/frontend/src; wc -l gradedScoreAge4.js; sed -n 1,200p gradedScoreAge4.js | cut -c1-220; grep -n "class_up\|wet\|classUp" boxSelection.js age4*.js 2>/dev/null | head -20; ls | head -60
+## 00150_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations; python3 -c "
+import numpy as np
+for p in ['retrain_prevweight_jockey_20261228/_wf_prev_jkhist.npz','feature29_importance_20261227/_wf_models.npz']:
+    z=np.load(p,allow_pickle=True); print(p,{k:z[k].shape for k in z.files})
+"; grep -n "np.savez\|design\[" retrain_prevweight_jockey_20261228/retrain_and_rank.py
+## 00151_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && PYTHONDONTWRITEBYTECODE=1 timeout 770 python3 v3_ablation_part1.py 2>&1 | tail -20
+## 00152_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && PYTHONDONTWRITEBYTECODE=1 nohup python3 v3_ablation_part1_v2.py > v3/ablation_part1_v2.log 2>&1 & sleep 420; tail -20 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/v3/ablation_part1_v2.log
+## 00153_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 v3_feature_compare.py 2>&1 | tail -45
+## 00154_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/jockey_penalty_prod_20261227/repo/frontend/src/data; python3 -c "
+import json;g=json.load(open('grade_races.json'));print(g.keys()); print(g.get('name_keywords')); d=g.get('dates') or []; print(len(d), d[:3], d[-3:])"; python3 -c "
+import pandas as pd;H=pd.read_pickle('/workspace/banma-hyo/recovery_replay_lambd
+## 00155_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2; ls; ls v3; python3 -c "
+import pandas as pd
+for f in ['B_feat_v3.pkl','A_horses.pkl','A_races.pkl','B_race_v3.pkl','C_horse_scores_v4.pkl']:
+  d=pd.read_pickle(f);print(f,d.shape,list(d.columns)[:60])"; sed -n 1,400p v3_ablation_part1_v2.py | head -c 9000
+## 00156_TS.txt
+wc -l /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/stageC_scores_v4.py /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/stageD_evaluate_v2.py; grep -n "_v[0-9]\|pkl\|csv\|def " /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/va
+## 00160_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 stageB_patch_v4.py 2>&1 | tail -5 && PYTHONDONTWRITEBYTECODE=1 python3 v3_ablation_part2.py > v3/ablation_part2.log 2>&1; tail -12 v3/ablation_part2.log
+## 00161_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && python3 v3/_tmp_classup_diag.py; grep -rln "class_up" /workspace/banma_age_models/*.py /workspace/banma_age_models/scripts 2>/dev/null | head; grep -n "def klass" -A25 stageB_features_v3.py | head -40
+## 00162_TS.txt
+grep -n "class_up\|class_down\|def klass\|cval\|class_last" -A3 /workspace/banma_age_models/scripts/01_build_dataset.py | head -80; grep -n "class_up\|class_down\|class_last" /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/stageB_features_v3.py | head
+## 00163_TS.txt
+grep -rn "ctype" /workspace/banma_age_models/scripts/*.py | head -8; f=$(grep -rln "def.*klass\|ctype\s*=" /workspace/banma_age_models/scripts /workspace/banma_age_models/*.py 2>/dev/null | head -3); echo $f; for x in $f; do grep -n "def .*class\|def klass\|re.search\|ctype" -A6 $x | head -40; done
+## 00164_TS.txt
+sed -n 1,56p /workspace/banma_age_models/scripts/01_build_dataset.py | grep -n "import\|load\|open\|races" | head; grep -rln "\"ctype\"\|'ctype'" /workspace --include=*.py --include=*.js 2>/dev/null | grep -v node_modules | head -8
+## 00165_TS.txt
+grep -n "ctype\|cval\|def parse_class\|def klass\|re\.\(search\|match\)" -B1 -A8 /workspace/banma_card_horse_score_experiment/pipeline.py | head -70; python3 -c "
+import json;u=json.load(open('/workspace/banma_card_horse_score_experiment/races_unified.json'));L=u if isinstance(u,list) else u.get('races',u);
+L=list(L.values()) if isinstance(L,dict) else L
+x=[r for r in L if '2022-12' in str(r.get('
+## 00166_TS.txt
+grep -rn "cval" /workspace/banma_card_horse_score_experiment --include=*.py | grep -v "r\['cval'\]\|last\['cval'\]" | head -10
+## 00167_TS.txt
+sed -n 1,24p /workspace/banma_card_horse_score_experiment/build_dataset.py; grep -n "def parse_class\|def klass\|def cls" -A30 /workspace/banma_card_horse_score_experiment/*.py | head -60
+## 00168_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && export PYTHONDONTWRITEBYTECODE=1 && python3 stageB_patch_v5.py 2>&1|tail -3 && (python3 stageC_scores_v5.py > stageC_v5.log 2>&1 &) && python3 v3_ablation_part3.py > v3/ablation_part3.log 2>&1; tail -7 v3/ablation_part3.log; sleep 5; tail -3 stageC_v5.log
+## 00169_TS.txt
+sleep 60; tail -3 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/stageC_v5.log; grep -rln "graded5" /workspace /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations --include=*.py --include=*.js --include=*.md 2>/dev/null | grep -v node_modules | head -8
+## 00170_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/jockey_penalty_prod_20261227/repo/frontend/src 2>/dev/null && grep -rln "graded5\|gradedLogit\|graded_logit" . | head; grep -rn "graded5" . | head -5 | cut -c1-300
+## 00171_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/jockey_penalty_prod_20261227/repo/frontend/src && sed -n 1,170p gradedScoreAge4.js | cut -c1-220; python3 -c "
+import json;m=json.load(open('data/learned_model_age4_elo_h50.json'));g=m.get('graded5_age4');print(json.dumps(g,ensure_ascii=False)[:1500])"
+## 00172_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/jockey_penalty_prod_20261227/repo/frontend/src/data && python3 -c "
+import json;m=json.load(open('learned_model.json'));g=m['graded5_age4'];print(json.dumps(g,ensure_ascii=False)[:2500])
+h=json.load(open('graded_form_history_age4_r20261116.json'));print(json.dumps(h['fields'],ensure_ascii=False)[:600]);k=list(h
+## 00173_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/one_hit_vs_zero_hit_20261228 && python3 -c "
+import pandas as pd;B=pd.read_csv('_baseline_race.csv');print(list(B.columns));g=B[B.layer=='重賞'];print(len(g));
+for c in B.columns:
+  if B[c].dtype==object and B[c].nunique()<30: print(c, g[c].value_counts().to_dict())
+"; ls; grep -rn "graded" /workspace/banma-hyo/r
+## 00174_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations && grep -n "重賞\|graded\|pure_O\|def box_idx\|def load_races" -A3 feature29_importance_20261227/baseline_check.py | head -60; grep -n "重賞\|graded" one_hit_vs_zero_hit_20261228/dump_baseline.py | head
+## 00175_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations && sed -n 1,46p feature29_importance_20261227/baseline_check.py | cut -c1-250; python3 -c "
+import sys;sys.path.insert(0,'feature29_importance_20261227');import baseline_check as BC,collections
+R=BC.load_races();c=collections.Counter((r['layer'],r['method'],r.get('source')) for r in R);print(c)"
+## 00176_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && tail -2 stageC_v5.log && PYTHONDONTWRITEBYTECODE=1 python3 stageD_evaluate_v3.py > v3/D3.log 2>&1; tail -90 v3/D3.log
+## 00177_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && python3 v3/_tmp_diag2.py
+## 00178_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2 && cat protected_before.sha256 | head -5 && sha256sum -c protected_before.sha256 2>&1 | tail -4; ls report_v3.md 2>&1; cat v3/ablation_part1.csv | head -3
+## 00179_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && sha256sum -c /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/protected_before.sha256 2>&1 | grep -v ": OK" | head -5; echo "---"; sha256sum -c /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_20
+## 00181_TS.txt
+mkdir -p /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2 && cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && awk '{print $2}' /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/protected_before.sha256 | xargs sha256sum > /works
+## 00183_TS.txt
+cat /workspace/banma-moisture-v2-runtime/frontend/src/data/moisture_model_v2.json | head -c 3000
+## 00186_TS.txt
+cd /workspace/banma-moisture-v2-runtime/frontend; ls analysis/moisture_v2/ | head -30; python3 -c "
+import json;W=json.load(open('analysis/moisture_v2/training_weather_daily.json'));print(type(W), list(W)[:5] if isinstance(W,dict) else len(W))
+d=W.get('days',W) if isinstance(W,dict) else W
+k=sorted(d) if isinstance(d,dict) else None; print(k[:2],k[-2:],len(k)); print(d[k[0]])
+print({kk:(str(v)[:20
+## 00187_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/data_dig_lambda2/outputs; for f in w0_jma_10min_obihiro_parsed_v3.csv w1_race_weather_prerace_jma10min_v3.csv w2_jma_daily_obs_summary_v3.csv /workspace/anauma/weather/jma_obihiro_daily.csv; do echo "== $f"; head -3 $f | cut -c1-400; wc -l < $f; tail -1 $f | cut -c1-120; done; ls /workspace/banma-hyo/recovery_replay_lambda
+## 00188_TS.txt
+ls /workspace/anauma/weather | head; ls /workspace/anauma/weather | wc -l; grep -n "http\|url\|php" /workspace/anauma/weather/fetch_jma.py | head; find / -path /proc -prune -o -name "daily_s1*" -print 2>/dev/null | head -5; ls /workspace/banma_moisture_review/inputs | head
+## 00189_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2 && nohup python3 s1_fetch_etrn.py > s1_fetch.out 2>&1 &
+sleep 2; grep -n "moist\|mb(\|est_moist\|own_moist" /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/stageB_features_v3.py | head -40; grep -n "own_
+## 00191_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; cat s1_fetch.out; tail -2 fetch_log.csv; ls raw_etrn | wc -l; python3 - <<'EOF'
+import pandas as pd,glob
+f=sorted(glob.glob('raw_etrn/*.html'))[0]; print(f)
+t=pd.read_html(f)
+for x in t: print(x.shape); 
+x=[x for x in t if x.shape[0]>=28][0]; print(x.columns.tolist()); print
+## 00192_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2 && python3 _chk_est.py
+## 00193_TS.txt
+f=/workspace/banma_age_models/scripts/01_build_dataset.py; sed -n 1,56p $f | grep -n "LAM\|= *Path\|moist\|\[\"m\"\]\|'m'" ; grep -n '"m"\|est_moist\|moist' $f | head -20
+## 00194_TS.txt
+ls /workspace/anauma/chaos_lambda/ | head -30; grep -rln "est_moist\|\"m\"" /workspace/anauma/chaos_lambda/*.py /workspace/anauma/chaos_lambda/*.mjs /workspace/anauma/chaos_lambda/*.js 2>/dev/null | head; cat /workspace/anauma/chaos_lambda/README* 2>/dev/null | head -60
+## 00195_TS.txt
+cd /workspace/anauma/chaos_lambda; grep -n "moist\|\bm:\|m =\|estimate" dump_features.mjs | head -30
+## 00196_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2 && python3 _chk_est2.py; ls raw_etrn | wc -l
+## 00197_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2; sed -n 1,60p common_ef.py | cut -c1-260; wc -l common_ef.py E_select_freeze.py evaluate_once_ef.py; ls /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/raw_etrn | wc -l
+## 00198_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; date; tail -4 fetch_log.csv | cut -c1-60; cat s1_fetch.out | tail -3; ps aux | grep s1_fetch | grep -v grep | head -2
+## 00200_TS.txt
+sleep 240; cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; ls raw_etrn | wc -l; tail -1 fetch_log.csv | cut -c1-50; awk -F, '$3!=200' fetch_log.csv | head
+## 00201_TS.txt
+sleep 150; cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; ls raw_etrn | wc -l; ps aux|grep s1_fetch|grep -v grep|wc -l; python3 s2_moisture.py 2>&1 | tail -60
+## 00202_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 s2_moisture.py 2>&1 | tail -70
+## 00203_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2; sed -n 1,30p stageB_features_v3.py | cut -c1-300; grep -n "OUT\|to_pickle\|read_pickle\|read_csv" stageB_features_v3.py stageB_patch_v4.py stageB_patch_v5.py stageC_scores_v5.py stageD_evaluate_v3.py | cut -c1-250
+## 00204_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; grep -n "OUT}/A_\|_v3.pkl\|_v5.pkl\|C_horse_scores_v4\|B_race_v3\b" *.py | grep -v "^s2_\|^_chk" | head; cat > run_s3.sh <<'EOF'
+set -e
+export PYTHONDONTWRITEBYTECODE=1
+python3 stageB_features_v3mb.py > log_B.txt 2>&1
+python3 stageB_patch_v4mb.py >> log_B.txt 2>&1
+python3 st
+## 00207_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/data_dig_lambda2/outputs; ls | head -80; for f in *_v4.csv; do echo "$f: $(head -1 $f | cut -c1-300)"; done 2>/dev/null | head -30; grep -rl "補正持ち時計\|補正タイム\|corrected_time\|adj_time" /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/*/report*.md 2>/dev/null | head
+## 00208_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations; grep -n "補正持ち時計" -m5 adjusted_time_salvage_20270101_lambda2/report.md age4plus_flat_fix_20270101/report.md | cut -c1-400; ls adjusted_time_salvage_20270101_lambda2 age4plus_flat_fix_20270101 | head -60; tail -3 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfi
+## 00209_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2; sed -n 1,60p report.md | cut -c1-300; head -2 time_features_hist2019.csv | cut -c1-600; python3 -c "
+import pandas as pd;d=pd.read_csv('time_features_hist2019.csv');print(d.shape, d.columns.tolist()[:40]); print(d.rid.str[:4].value_counts().sort_index().to_dict())"
+## 00210_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/adjusted_time_salvage_20270101_lambda2; wc -l build_time_features_hist2019.py; cat build_time_features_hist2019.py | cut -c1-220 | head -120; tail -3 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/log_B.txt
+## 00211_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; date; cat run_s3.out; tail -3 log_B.txt; ls -la *.pkl *.npz 2>/dev/null; tail -3 log_C.txt 2>/dev/null
+## 00214_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 s4a_time_features.py > log_s4a.txt 2>&1; tail -3 log_s4a.txt; date; cat log_B.txt | tail -3; ls *.pkl
+## 00215_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; for i in $(seq 1 60); do grep -q ALLDONE log_D.txt 2>/dev/null && break; grep -qi "error\|Traceback" log_*.txt run_s3.out && break; sleep 10; done; date; cat run_s3.out; tail -4 log_C.txt; head -30 log_D.txt
+## 00216_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; sed -n 30,200p log_D.txt | grep -v "^ *20[12][0-9] *水分帯 unk"; echo; tail -12 log_ablation.txt
+## 00217_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; nohup env PYTHONDONTWRITEBYTECODE=1 python3 s4_select_freeze.py > log_s4_select.txt 2>&1 &
+PYTHONDONTWRITEBYTECODE=1 python3 s2b_submodel.py
+## 00218_TS.txt
+sleep 200; cat /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/log_s4_select.txt | tail -5
+## 00220_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations; ls -la moisture_backfill_2019_2022_lambda2/ | grep -i horse; ls -la baseline_backfill_2019_2022_lambda2/ | grep horse_scores; grep -n "horse_scores_2019" moisture_backfill_2019_2022_lambda2/stageD_evaluate_v4mb.py
+## 00221_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; mv horse_scores_2019_2026_v3.csv horse_scores_2019_2026_v4.csv && sed -i "160s/horse_scores_2019_2026_v3.csv/horse_scores_2019_2026_v4.csv/" stageD_evaluate_v4mb.py && sed -n 160p stageD_evaluate_v4mb.py; nohup env PYTHONDONTWRITEBYTECODE=1 python3 s4_select_freeze.py > log_
+## 00222_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; for i in $(seq 1 75); do grep -q "ok_all_three の候補数\|Error\|Traceback" log_s4_select.txt && break; sleep 10; done; date; tail -30 log_s4_select.txt
+## 00223_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 s4_evaluate_once.py 2>&1 | tail -40
+## 00224_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 _s4_tables.py
+## 00225_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && awk '{print $2}' /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/protected_before.sha256 | xargs sha256sum > /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/protected_after.sh
+## 00228_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && ls /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/horse_scores_2019_2026_v4b.csv /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/d4b 2>&1; awk '{print $2}' /workspace/banma-h
+## 00229_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 stageD_evaluate_v4b.py > log_D_v4b.txt 2>&1; echo exit=$?; head -25 log_D_v4b.txt; grep -A14 "^year layer" log_D_v4b.txt
+## 00230_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 -c "
+import pandas as pd;pd.set_option('display.width',250)
+S=pd.read_csv('d4b/D3_summary.csv');S=S[S.races>0]
+print(S[S.period.isin(['2019','2020','2021','2022','2019-2022','2024-2026(〜12/21)'])][['period','slice','races','hits','hit_rate','roi','zero','roi_ex_top3'
+## 00231_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && awk '{print $2}' /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/protected_before_v4b.sha256 | xargs sha256sum > /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/protected_afte
+## 00233_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && awk '{print $2}' /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/protected_before.sha256 | xargs sha256sum > /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/protected_before_v
+## 00235_TS.txt
+cd /workspace/banma_rain_review_20261206; python3 -c "
+import json;print(json.load(open('outputs/run_configs.json'))['B_cur'])"; grep -n "^import\|^from\|^B *=\|B = \|def _subs_has\|def ms\|def feats\|is_y\|row_layer\|self.y\|self.days\|self.DN\|S2\|OWNTR\|LAG" scripts/engine_rr.py | head -60
+## 00236_TS.txt
+cd /workspace/banma_rain_review_20261206/scripts; sed -n 1,70p engine_rr.py; echo =====; grep -n "WARM\|def fit_ridge\|def apply\|def standardize\|class Data\|is_y\|row_layer\|days\b\|DN" engine_base.py | head -40
+## 00237_TS.txt
+cd /workspace/banma_rain_review_20261206/scripts; sed -n 9,40p engine_base.py; sed -n 57,125p engine_base.py; echo ====MINE; sed -n 20,35p /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/stageC_scores_v5mb.py | cut -c1-400; python3 -c "
+import numpy as np;s=np.load('../inputs/moisture_sources.npz');print({k:(s[k].shape, float
+## 00238_TS.txt
+python3 -c "
+import pandas as pd,numpy as np
+I=pd.read_csv('/workspace/banma_age_models/outputs/horse_index.csv');print(I.columns.tolist());print(I.date.min(),I.date.max(),len(I)); print(I.subtype.value_counts().to_dict())
+s=np.load('/workspace/banma_rain_review_20261206/inputs/moisture_sources.npz');I['S2']=s['S2'];I['OWN']=s['OWN'];I['LAG']=s['LAG']
+print(I.groupby(I.date.str[:4]).agg(s2=('S2',l
+## 00239_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; nohup env PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 python3 s5_y_variants.py > log_s5.txt 2>&1 & echo ok
+## 00240_TS.txt
+sleep 120; cat /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/log_s5.txt
+## 00241_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2 && PYTHONDONTWRITEBYTECODE=1 python3 -c "
+import pandas as pd;F=pd.read_pickle('B_feat_v5mb.pkl');C=pd.read_pickle('C_horse_scores_v5mb.pkl');print([c for c in F.columns if 'streak' in c]);print(list(C.columns))"; cat log_s5.txt
+## 00242_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; for i in $(seq 1 60); do grep -q '^V9' log_s5.txt && break; sleep 10; done; cat log_s5.txt; PYTHONDONTWRITEBYTECODE=1 python3 s5_eval.py 2>&1 | tail -40
+## 00243_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; grep -n "VARIANTS" -A16 s5_y_variants.py | head -40; grep -n "sys.argv\|anchor2022" s5_y_variants.py; head -1 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/feature29_importance_20261227/_wf_rows.csv | cut -c1-600
+## 00244_TS.txt
+cat /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/s5_y_variants.py
+## 00244_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 python3 s5_y_variants.py V10 V11 V12 2>&1|tail -5; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import numpy as np,pandas as pd
+F=pd.read_pickle('B_feat_v5mb.pkl'); d=F.date.astype(str).values
+a=np.load('s5_cache/V0.npz')['raw'];b=np.
+## 00245_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; wc -l stageD_evaluate_v4b.py; grep -n "pkl\|npz\|csv\|v4b\|d4b\|exists\|raw_y\|score" stageD_evaluate_v4b.py | head -60; ls horse_scores_2019_2026_v4c.csv d4c 2>&1
+## 00246_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 s5_build_c5c.py
+## 00247_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; test -e stageD_evaluate_v4c.py && echo EXISTS || { sed -e 's/C_horse_scores_v5mb/C_horse_scores_v5c/g' -e 's/v4b/v4c/g' -e 's/d4b/d4c/g' stageD_evaluate_v4b.py > stageD_evaluate_v4c.py; sed -i '3s/^"""/"""【v4c: v4b の写し。≤3歳だけ C_horse_scores_v5c（s5 V3=重馬場切替を既存の前日予測ログ S2 に）を使う】
+## 00248_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; ls -la horse_scores_2019_2026_v4c.csv; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import pandas as pd
+pd.set_option('display.width',250)
+for v in ['d4b','d4c']:
+  S=pd.read_csv(f'{v}/D3_summary.csv'); print(v,list(S.columns))
+  print(S[S.iloc[:,0].astype(str).str.contains('20
+## 00249_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import pandas as pd
+for v in ['d4b','d4c']:
+  A=pd.read_csv(f'{v}/D3_agreement_by_config.csv'); print(v,A[A.config.str.startswith('D')][['layer','box_same','box_same_rate','mean_rank_corr']].to_string(index=False))
+  S=pd.read_csv(f'
+## 00250_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo; P=/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; sha256sum -c $P/protected_before_v4c.sha256 --quiet; echo rc=$?; sha256sum $(awk '{print $2}' $P/protected_before_v4c.sha256) > $P/protected_after_v4c.sha256; cmp $P/protected_before_v4c.sha256 $P/pr
+## 00251_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 -c "
+import pandas as pd;S=pd.read_csv('d4c/D3_summary.csv');print(S[S.period.isin(['2019','2020','2021','2022'])&(S.slice=='全体')][['period','races','hits','roi','zero']].to_string(index=False))"
+## 00252_TS.txt
+cat /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/report_v4c.md
+## 00254_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo; P=/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; ls $P/protected_before_v4d.sha256 2>&1; sha256sum -c $P/protected_before_v4c.sha256 --quiet && echo START_SAME; test -e $P/protected_before_v4d.sha256 || sha256sum $(awk '{print $2}' $P/protected_bef
+## 00255_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/feature29_importance_20261227; python3 -c "
+import pandas as pd
+for f in ['_features29_full.pkl','_features29_prod.pkl']:
+  d=pd.read_pickle(f); print(f,type(d), getattr(d,'shape',None)); 
+  if hasattr(d,'columns'): print(list(d.columns))
+  elif isinstance(d,dict): print(list(d.keys())[:20])
+"; cat _check_match
+## 00256_TS.txt
+cd /workspace/banma_rain_review_20261206/scripts; ls; grep -n "def feats\|def ms\|EX\|names\|horse_arrays\|def y\|self.y\|is_y\|row_layer" engine_base.py | head -60
+## 00257_TS.txt
+cd /workspace/banma_age_models; ls; ls outputs | head -40; grep -rn "Xex\|X29" --include=*.py . | head -20
+## 00258_TS.txt
+cd /workspace/banma_rain_review_20261206/scripts; wc -l engine_rr.py; grep -n "def \|class \|open(\|save\|to_csv\|write" engine_rr.py | head -60; python3 -c "
+import json;m=json.load(open('/workspace/banma_age_models/outputs/build_meta.json'));print(m.keys());print(m['features29']);print({k:v for k,v in m.items() if k!='features29'})" | head -30
+## 00259_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 -c "
+import pandas as pd;F=pd.read_pickle('B_feat_v5mb.pkl');print(F.shape);print(list(F.columns))"; grep -n "F29\|EX7\|X0=" s5_y_variants.py | head
+## 00261_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; test -e s6_feat_compare.csv && echo EXISTS; PYTHONDONTWRITEBYTECODE=1 python3 s6_feat_compare.py 2>&1 | tail -90
+## 00262_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; grep -n "X0" s5_y_variants.py | head; nohup env PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 python3 s6_swap.py > log_s6.txt 2>&1 &
+sleep 5; cat log_s6.txt; python3 - <<'E'
+import pandas as pd
+V='/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validat
+## 00263_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/one_hit_vs_zero_hit_20261228; ls; head -2 _baseline_horse_scores.csv; grep -ln "_baseline_race" *.py; python3 - <<'E'
+import pandas as pd
+B=pd.read_csv('_baseline_race.csv'); H=pd.read_csv('_baseline_horse_scores.csv')
+print(B.groupby(['layer','modeled']).size())
+WR=pd.read_csv('/workspace/banma-hyo/recovery_re
+## 00264_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/one_hit_vs_zero_hit_20261228; python3 -c "
+import pandas as pd;B=pd.read_csv('_baseline_race.csv');X=B[(B.layer=='≤3歳')&~B.modeled];print(X.date.min(),X.date.max(),X.date.nunique());print(B[B.modeled].date.max())"
+## 00265_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/continuous_moisture_feature_20261228; wc -l engine.py; grep -n "source\|saved_box\|snapshot\|posthoc\|method\|modeled\|'s0'\|s0 *=" engine.py | head -60
+## 00267_TS.txt
+ls /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/retrain_prevweight_jockey_20261228/ | head -40
+## 00268_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations; python3 - <<'E'
+import pandas as pd, numpy as np
+d=pd.read_csv('jockey_penalty_prod_20261227/replay_horse_scores.csv',encoding='utf-8-sig')
+print(list(d.columns))
+B=pd.read_csv('one_hit_vs_zero_hit_20261228/_baseline_race.csv')
+X=set(B[(B.layer=='≤3歳')&~B.modeled].rid); M=set(B[(B.layer=='≤3歳')&B.modeled].rid)
+## 00270_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations; python3 - <<'E'
+import json, pandas as pd, collections
+S=json.load(open('jockey_penalty_prod_20261227/saved_box_scores_20261108_1221.json'))
+B=pd.read_csv('one_hit_vs_zero_hit_20261228/_baseline_race.csv'); X=set(B[(B.layer=='≤3歳')&~B.modeled].rid)
+s=[r for r in S if r['race_id'] in X]; print(len(s), collectio
+## 00271_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data; for f in learned_model_y_signals_p9.json learned_model.json learned_model_rain.json; do echo == $f; sha256sum $f | cut -c1-16; python3 -c "
+import json;d=json.load(open('$f'))
+def sh(d,dep=0):
+  for k,v in list(d.items())[:25]:
+    if isinstance(v,dict): prin
+## 00272_TS.txt
+cat /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/log_s6.txt; cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations; python3 - <<'E'
+import json, pandas as pd, collections
+S={r['race_id']:r for r in json.load(open('jockey_penalty_prod_20261227/saved_box_scores_20261108_1221.json'))}
+B=pd.re
+## 00273_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations; python3 - <<'E'
+import json, pandas as pd, numpy as np
+snap={r['race_id']:r for r in json.load(open('pred_20261228_draft/prod_snapshot/frontend/src/data/prediction_snapshot.json'))['races']}
+D=pd.read_csv('/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_20
+## 00274_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data; python3 -c "
+import json
+for f in ['learned_model.json','learned_model_rain.json','learned_model_y_signals_p9.json']:
+  d=json.load(open(f)); print('==',f); 
+  for k in ['method','train_days','train_rows','last_result_date','trained_at','asOf','moisture_thres
+## 00275_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; cat log_s6.txt | tail -3; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s6_151.py 2>&1 | tail -20
+## 00276_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; cat log_s6.txt|tail -2; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import json, numpy as np, pandas as pd, glob
+SNAP='/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data'
+S=pd.read_csv('s6_15
+## 00277_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src/data; ls past | head -3; ls past | tail -3; ls past | wc -l; ls racecards | head -2; ls racecards | wc -l; grep -n "jockey_count" ../*.js | head -8; grep -rn "jockey_count" ../lib 2>/dev/null | head -5
+## 00278_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/pred_20261228_draft/prod_snapshot/frontend/src; grep -n "jockey_count\|horse_starts\|jockeyCount\|est_moist" learnCore.js | head -20; python3 -c "
+import json,glob
+ds=[]
+for f in sorted(glob.glob('data/past/races_*.json')):
+  d=json.load(open(f)); ds+= [r.get('date') or r.get('race_date') for r in d]
+ds=[x for 
+## 00279_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s6_151_diag2.py 2>&1 | grep -v Warning | grep -v stddev | tail -8; tail -2 log_s6.txt
+## 00280_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; sed -i "s/^COLS=G\['F29'\]+G\['EX7'\]/COLS=G['G']['F29']+G['G']['EX7']/" s6_151_diag2.py; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s6_151_diag2.py 2>&1 | grep -v Warning | grep -v stddev | tail -4; tail -2 log_s6.txt
+## 00282_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; for i in $(seq 1 70); do grep -q '^g_all36' log_s6.txt && break; sleep 10; done; tail -3 log_s6.txt; PYTHONDONTWRITEBYTECODE=1 python3 s6_swap_eval.py 2>&1 | tail -30
+## 00283_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; wc -l stageB_features_v3mb.py stageB_patch_v4mb.py stageB_patch_v5mb.py; grep -n "to_pickle\|read_pickle\|read_csv\|body_weight\|prev_bw\|2019\|2022" stageB_features_v3mb.py | head -40; grep -n "to_pickle\|read_pickle\|jockey_count\|body" stageB_patch_v4mb.py stageB_patch_v5
+## 00285_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; sed -n 55,153p stageB_features_v3mb.py | grep -n "date\|for \|hist\[" | head -30
+## 00286_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import numpy as np, pandas as pd
+Z=np.load('s6_aligned.npz'); XE=Z['XE']; j=Z['j']; F=pd.read_pickle('B_feat_v5mb.pkl').iloc[j[j>=0]].reset_index(drop=True)
+I=pd.read_csv('/workspace/banma_age_models/outputs/horse_index.csv')
+F['e']=
+## 00287_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import numpy as np, pandas as pd
+SRC='/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2'
+Z=np.load('s6_aligned.npz'); XE=Z['XE']; j=Z['j']; F=pd.read_pickle('B_fe
+## 00288_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; test -e stageB_features_a22.py && echo EXISTS && exit 1; python3 - <<'E'
+s=open('stageB_features_v3mb.py',encoding='utf-8').read()
+s=s.replace('"""【水分差し替え版','"""【a22版: 入力を2022年1月2日以降の開催だけに絞る（既存の学習記録と同じ履歴の始まり。2023年以降のレースの特徴量に使う）。それ以外は stageB_features_v3mb.py と同じ】\n【水分差し替え版',1
+## 00289_TS.txt
+sleep 60; cat /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/log_a22.txt; ls -la /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/B_feat_v3mb_a22.pkl 2>&1
+## 00290_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 stageB_patch_a22.py 2>&1 | tail -3; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import numpy as np, pandas as pd
+exec(open('s6_feat_compare.py',encoding='utf-8').read().split("A=np.load")[0])
+A=np.load(f'{AM}/horse_arrays.npz'); IDX=pd.read_cs
+## 00291_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s6_v4d.py 2>&1 | tail -10
+## 00292_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import sys,numpy as np,pandas as pd; sys.path.insert(0,'.'); import s5_eval as SE
+T=set(pd.read_csv('s6_151_sources.csv').rid); out=[]
+v3=np.load('s5_cache/V3.npz')
+for nm in ['W0','W1','W2','W3','W4','W5']:
+  z=np.load(f's6_cache/{n
+## 00293_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; ls horse_scores_2019_2026_v4d.csv C_horse_scores_v5d.pkl stageD_evaluate_v4d.py d4d s5_build_c5d.py 2>&1 | grep -v "No such"; 
+sed -e 's/C_horse_scores_v5c/C_horse_scores_v5d/g' -e "s#s5_cache/V3.npz#s6_cache/W4.npz#" -e 's/v4c 用/v4d 用/' -e 's/s5 V3（重馬場の切替=既存の前日予測ログ S2、2024年
+## 00294_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 - <<'E'
+import pandas as pd
+pd.set_option('display.width',250)
+for v in ['d4c','d4d']:
+  A=pd.read_csv(f'{v}/D3_agreement_by_config.csv'); print(v,A[A.config.str.startswith('D')][['layer','box_same','box_same_rate','mean_rank_corr']].to_string(index=False))
+  Y=pd.re
+## 00295_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo; P=/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; test -e $P/protected_after_v4d.sha256 && echo EXISTS || sha256sum $(awk '{print $2}' $P/protected_before_v4d.sha256) > $P/protected_after_v4d.sha256; cmp $P/protected_before_v4d.sha256 $P/protected_a
+## 00298_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo; P=/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; sha256sum -c $P/protected_before_v4d.sha256 --quiet && echo START_SAME; test -e $P/protected_before_v4e.sha256 || cp $P/protected_after_v4d.sha256 $P/protected_before_v4e.sha256; sha256sum -c $P/prot
+## 00299_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 s7_hit_gap.py
+## 00300_TS.txt
+ls /workspace/banma_seasonal_v3_20261214/ /workspace/banma_seasonal_v3_20261214/outputs /workspace/banma_seasonal_v3_20261214/scripts 2>/dev/null | head -60; grep -rln "o_base" /workspace/banma_seasonal_v3_20261214 --include=*.py 2>/dev/null | head; grep -rn "O_H50" /workspace/banma_seasonal_v3_20261214 --include=*.py 2>/dev/null | head -10
+## 00301_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; wc -l stageC_scores_v5mb.py; grep -n "O\b\|elo\|card\|F1\|half\|0.5\|fit_pl\|def \|O層\|pure_O\|wf" stageC_scores_v5mb.py | head -60
+## 00302_TS.txt
+ls /workspace/banma_exp_age4_retrain/scripts/; wc -l /workspace/banma_exp_age4_retrain/scripts/common.py; cat /workspace/banma_exp_age4_retrain/scripts/common.py | head -120
+## 00303_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 timeout 600 python3 - <<'E'
+import sys,time; t=time.time()
+sys.path.insert(0,'/workspace/banma_exp_age4_retrain/scripts')
+from common import *
+fr=load_frame(); print('frame',len(fr),round(time.time()-t,1))
+r=fr[0]; print(list(r.keys())); print(list(
+## 00304_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 s7_o_feat_compare.py 2>&1 | tail -30
+## 00305_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; sed -n 20,128p stageD_evaluate_v4d.py
+## 00306_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; nohup env OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s7_o_walk.py > log_s7o.txt 2>&1 & sleep 2; echo ok
+## 00307_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import sys, pickle, numpy as np
+sys.path.insert(0,'/workspace/banma_exp_age4_retrain/scripts')
+from common import Kit
+K=Kit(); print([a for a in dir(K) if not a.startswith('_')])
+bx=pickle.load(open('/workspace/banma_seasonal_why_202
+## 00308_TS.txt
+grep -rn "BASE0\|def \|class_up\|adjust\|0.605\|moist" /workspace/banma_band_winner_profiles/prevday_v2/kit/lib_sel*.py /workspace/banma_band_winner_profiles/prevday_v2/kit/*.py 2>/dev/null | head -40; tail -3 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/log_s7o.txt
+## 00309_TS.txt
+f=/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/v3_weight_sweep_20261213/scripts/sweeplib.py; wc -l $f; grep -n "A1\|YH_K\|BASE0\|class_up\|ONm\|def \|scale" $f | head -40
+## 00310_TS.txt
+ls /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/v3_weight_sweep_20261213/ 2>&1 | head; ls /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/v3_weight_sweep_20261213/scripts 2>&1 | head; find / -name sweeplib.py -not -path "*/proc/*" 2>/dev/null | head
+## 00311_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 python3 s7_o_stage.py 2>&1 | tail -30
+## 00312_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; ls stageD_evaluate_v4e.py d4e horse_scores_2019_2026_v4e.csv 2>&1 | grep -v "No such"; PYTHONDONTWRITEBYTECODE=1 python3 s7_build_c5e.py && python3 - <<'E'
+s=open('stageD_evaluate_v4d.py',encoding='utf-8').read()
+s=s.replace('C_horse_scores_v5d','C_horse_scores_v5e').replace
+## 00313_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 - <<'E'
+import pandas as pd
+pd.set_option('display.width',250)
+for v in ['d4d','d4e']:
+  A=pd.read_csv(f'{v}/D3_agreement_by_config.csv'); print(v,A[A.config.str.startswith('D')][['layer','box_same','box_same_rate','mean_rank_corr']].to_string(index=False))
+S=pd.read
+## 00314_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; sed -e 's#d4d/D3_race_level#d4e/D3_race_level#' -e 's/s7_hit_gap.csv/s7_hit_gap_v4e.csv/' -e 's/s7_hit_gap_races.csv/s7_hit_gap_races_v4e.csv/' -e 's/v4d と既存/v4e と既存/' s7_hit_gap.py > s7_hit_gap_v4e.py; PYTHONDONTWRITEBYTECODE=1 python3 s7_hit_gap_v4e.py | head -8; cd /works
+## 00315_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 -c "
+import pandas as pd
+X=pd.read_csv('s7_hit_gap_races_v4e.csv',encoding='utf-8-sig')
+for g,s in X.groupby('grp'): print(g,len(s),'うち2026年11月8日以降',(s.rid>='20261108').sum())
+B=pd.read_csv('/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/val
+## 00317_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; sed -i 's/使用量は22.7% → 22.9%（途中22.9%）でした。/使用量は22.7% → 23.3%（途中22.9%）でした。/' report_v4e_diag.md; grep -c "23.3%" report_v4e_diag.md
+## 00319_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo; P=/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; sha256sum -c $P/protected_after_v4e.sha256 --quiet && echo START_SAME; test -e $P/protected_before_v4f.sha256 || cp $P/protected_after_v4e.sha256 $P/protected_before_v4f.sha256; ls $P/horse_scores_20
+## 00320_TS.txt
+cd /workspace/banma_band_winner_profiles/prevday_v2/kit; grep -n -i "graded\|base\|prod_score" README_v2.md | head -30; ls frozen; python3 -c "
+import csv,collections;R=list(csv.DictReader(open('frozen/races.csv')));print(list(R[0].keys()));g=[r for r in R if r['layer']=='O_graded'];print(len(g),g[0]['rid'],g[-1]['rid'])"
+## 00321_TS.txt
+grep -rln "frame.npz" /workspace/banma_band_winner_profiles --include=*.py 2>/dev/null | head; cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations; python3 - <<'E'
+import pandas as pd, collections
+d=pd.read_csv('jockey_penalty_prod_20261227/replay_horse_scores.csv',encoding='utf-8-sig'); g=d.groupby('race_id').first()
+B=pd.read_csv('one_hit_vs_zero_hit_20261228/
+## 00322_TS.txt
+cd /workspace/banma_band_winner_profiles/shared; grep -n "frame.npz\|base\|O_graded\|graded\|prod_score" lib_frame.py | head -30; ls; grep -rn "O_graded" *.py | head -20
+## 00323_TS.txt
+cd /workspace/banma_band_winner_profiles/shared; grep -n -i "graded\|base\|prod" README.md | head -30; grep -rln "prod_score" /workspace/banma_band_winner_profiles --include=*.py | head; grep -rln "graded" /workspace/banma_band_winner_profiles --include=*.py | head
+## 00324_TS.txt
+ls /workspace/banma_exp_band_feature_sweep /workspace/banma_exp_band_feature_sweep/scripts 2>&1 | head -40; grep -rn "O_graded\|graded" /workspace/banma_exp_band_feature_sweep --include=*.py 2>/dev/null | head -20; grep -rn -i "graded\|base" /workspace/banma_exp_band_feature_sweep/*.md 2>/dev/null | head -20
+## 00325_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import pandas as pd, numpy as np, csv, collections
+V='/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations'
+B=pd.read_csv(V+'/one_hit_vs_zero_hit_20261228/_baseline_race.csv').set_index('rid'); G=B[B.l
+## 00326_TS.txt
+cd /workspace/banma_age_models/scripts; grep -n "cur_order\|current\|graded5\|def \|open(\|json.load" 02_walkforward.py | head -40; grep -n "graded\|current_order\|orders" 01_build_dataset.py | head -30
+## 00327_TS.txt
+cd /workspace/banma_age_models/scripts; sed -n 280,340p 01_build_dataset.py; grep -n "TH_HORSE\s*=" 01_build_dataset.py; grep -n "TH_HORSE" 01_build_dataset.py | head -3
+## 00328_TS.txt
+cd /workspace/banma_third_horse; ls; ls outputs | head; head -2 outputs/horse_rows.csv | cut -c1-600; python3 - <<'E'
+import csv,collections
+R=[r for r in csv.DictReader(open('/workspace/banma_age_models/outputs/race_index.csv')) if r['layer']=='O_graded']
+print(len(R), list(R[0].keys())); print(collections.Counter(r['method'] for r in R)); print(R[0]['rid'],R[0]['method'])
+E
+grep -rn "graded5\|me
+## 00329_TS.txt
+cd /workspace/banma_third_horse/scripts; sed -n 60,140p 01_build_horse_rows.py
+## 00330_TS.txt
+cd /workspace/banma_third_horse/scripts; grep -n "^[A-Z_]* *= *\|Path(" 01_build_horse_rows.py | head -20
+## 00331_TS.txt
+ls /workspace/banma_age4_graded_analysis/ | head -30; head -3 /workspace/banma_age4_graded_analysis/graded_walkforward_predictions.csv | cut -c1-500; ls /workspace/banma_card_horse_score_experiment | head -30; python3 -c "
+import json;d=json.load(open('/workspace/banma_card_horse_score_experiment/walkforward_preds.json'));print(list(d.keys()));m=d['M1'];print([k for k in m.keys()][:10]); print({k:
+## 00332_TS.txt
+cd /workspace/banma_age4_graded_analysis; wc -l analyze_graded.py; grep -n "def \|min_train\|n_train\|fit\|truncat\|2022\|40\|C=\|LogisticRegression\|StandardScaler\|date <\|<  *d\|prior" analyze_graded.py | head -50; python3 -c "
+import pandas as pd;G=pd.read_csv('graded_walkforward_predictions.csv');print(len(G),G.date.min(),G.date.max());print(G.groupby('model_fitted').date.agg(['min','max','co
+## 00333_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; sed -n 128,145p stageD_evaluate_v4e.py; grep -n "def box_of" -A6 stageD_evaluate_v4e.py | head; PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'
+import pandas as pd, numpy as np
+X=pd.read_csv('s8_graded_paths.csv',encoding='utf-8-sig',index_col=0)
+AR=pd.read_pickle('/workspace/banm
+## 00334_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s8_graded.py 2>&1 | grep -v Warning | tail -20
+## 00335_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s8_graded_diag.py 2>&1 | grep -v Warning | tail -15
+## 00336_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 -c "
+import pandas as pd,numpy as np
+X=pd.read_csv('s8_graded_logit_compare.csv')
+for f in ['n_prior_starts','prior_graded_count','career_win_rate_before','last5_mean_norm_finish']:
+    d=X[[f+'_exist',f+'_v4e',f+'_a22']].dropna()
+    print(f); print(d.head(6).to_str
+## 00339_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; grep -n "WF2\|WF3\|def fit_logit\|gfeat\|GX2\|def \|# ----" s8_graded.py | head -60; wc -l s8_graded.py
+## 00341_TS.txt
+f=$(ls /workspace/banma_third_horse*/01_build_horse_rows.py 2>/dev/null | head -1); [ -z "$f" ] && f=$(find /workspace -name 01_build_horse_rows.py 2>/dev/null | head -1); echo $f; grep -n "graded\|logit\|p_top3\|fillna\|nan" $f | head -40; grep -n "^def z\|def z(" -A4 /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/stageD_ev
+## 00343_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; ls s8b_* 2>/dev/null; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s8b_graded.py 2>&1 | grep -v Warning | tail -25
+## 00344_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s8b_graded.py 2>&1 | grep -v Warning | tail -25
+## 00345_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 -c "
+import pandas as pd,numpy as np
+C=pd.read_csv('s8b_logit_feat_check.csv')
+m=~np.isclose(C.n_prior_starts_e,C.n_prior_starts_m)&C.n_prior_starts_e.notna()
+print('不一致',m.sum(),'レース',C[m].rid.nunique()); print((C.n_prior_starts_m-C.n_prior_starts_e)[m].value_counts
+## 00346_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; grep -n "def is_graded" -A6 stageD_evaluate_v4e.py; grep -n "^GRADES\|GRADES =\|STARTER =" /workspace/banma_age4_graded_analysis/analyze_graded.py; python3 - <<'EOF'
+import pandas as pd, pickle, glob
+E=pd.read_csv('/workspace/banma_age4_graded_analysis/graded_walkforward_pre
+## 00347_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s8b_graded.py 2>&1 | grep -v Warning | tail -25
+## 00348_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 s8b_probe.py 2>&1 | grep -v Warning | tail -50
+## 00349_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; grep -n "SystemExit\|exit(" stageD_evaluate_v4e.py | head; sed -n 10,20p s8_graded.py
+## 00350_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 s8b_probe.py 2>&1 | grep -v Warning | tail -50
+## 00351_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; GRFLAG=gk OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s8b_graded.py 2>&1 | grep -v Warning | grep -v "^status\|^BG名" | tail -20
+## 00351_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; GRFLAG=gk2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s8b_graded.py 2>&1 | grep -v Warning | grep -v "^status\|^BG名" | tail -20
+## 00355_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; ls horse_scores_2019_2026_v4f.csv d4f 2>&1 | head -3; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 stageD_evaluate_v4f.py 2>&1 | grep -v Warning | tail -80
+## 00356_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 - <<'EOF'
+import pandas as pd,numpy as np
+F=pd.read_csv('d4f/D3_race_level.csv'); D=pd.read_csv('d4f/D3_race_level_v4e_recalc.csv')
+def agg(x):
+    n=len(x); pp=np.sort(x.pay.values)[::-1]
+    return f"{n}R 的中{int(x.hit.sum())} {x.hit.mean()*100:.2f}% 回収{x.pay.sum()/
+## 00357_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; ls horse_scores_2019_2026_v4f.csv 2>/dev/null && echo EXISTS || (OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 stageD_evaluate_v4f.py save 2>&1 | grep -v Warning | grep "保存\|BOXが\|重賞    106\|全体   6979"; python3 - <<'EOF'
+import pandas as pd
+H=pd.read_csv('horse_scores_
+## 00360_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; ls -la --time-style=+%m%d-%H:%M stageB_features_a22.py stageB_patch_a22.py s6_*.py s7_*.py s5_*.py 2>/dev/null | awk '{print $5,$6,$7}'; head -30 stageB_features_a22.py; grep -n "2022-01-02\|ANCHOR" stageB_features_a22.py stageB_patch_a22.py s6_*.py s7_*.py | head -40; ls s7
+## 00362_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; grep -n "a22\|to_pickle\|2022" stageB_features_a22.py | head -30; python3 -c "
+import pandas as pd; R=pd.read_pickle('/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/A_races.pkl'); print(R.date.min(), R
+## 00363_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; grep -c "a22\|2022-01-02" stageB_features_a20.py stageB_patch_a21.py; ls B_feat_v3mb_a2[01].pkl 2>/dev/null; (for t in a20 a21; do (PYTHONDONTWRITEBYTECODE=1 python3 stageB_features_$t.py > s9_build_$t.log 2>&1 && PYTHONDONTWRITEBYTECODE=1 python3 stageB_patch_$t.py >> s9_bu
+## 00364_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; for f in s9_build_a20.log s9_build_a21.log; do echo == $f; tail -n 4 $f; done; ls -la B_feat_v*mb_a2[01].pkl B_race_v3mb_a2[01].pkl
+## 00366_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 -c "
+import pandas as pd
+F=pd.read_pickle('B_feat_v5mb.pkl'); print([c for c in ['elo_0','elo_1','w_rel','horse_win_streak','class_up','finish'] if c in F.columns], len(F))
+R=pd.read_pickle('B_race_v3mb.pkl'); print(R.columns.tolist()[:30]); print(R['sub'].value_coun
+## 00367_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; (OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 nohup python3 s9_longhist.py S_exp_2023 > s9_run_test.log 2>&1); tail -n 5 s9_run_test.log
+## 00368_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 -c "
+import numpy as np,pandas as pd
+C=pd.read_pickle('C_horse_scores_v5e.pkl'); d=C.date.astype(str).values
+a=np.load('s9_cache/S_exp_2023.npz',allow_pickle=True); w=np.load('s6_cache/W4.npz',allow_pickle=True); o=np.load('s7_cache/O_a22.npz')['score']
+m=(d>='2023-0
+## 00369_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; rm -f s9_longhist.py.tmp_check; (for k in L_exp L_roll 2021 2022 2023; do OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 s9_longhist2.py $k > s9b_run_$k.log 2>&1 & done; wait); tail -q -n 3 s9b_run_*.log | grep done; python3 -c "
+import numpy as np,pandas as pd
+C=pd.rea
+## 00370_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s9_eval.py 2>&1 | grep -v Warning | tail -50
+## 00371_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 - <<'EOF'
+import pandas as pd,numpy as np
+R=pd.read_csv('s9_results.csv'); X=pd.read_csv('s9_race_level.csv')
+ab={'S（前年1月2日起点＝v4e型）':'S','≤3歳だけ2019年から':'L3','≥4歳平場だけ2019年から':'L4','両方2019年から':'LB'}
+R['v']=R.variant.map(ab).fillna(R.variant)
+for sch in ['拡大型','移動窓']:
+ 
+## 00372_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; head -2 protected_before_v4f.sha256; wc -l protected_before_v4f.sha256; awk '{print $2}' protected_before_v4f.sha256 | xargs sha256sum > protected_after_v4f.sha256; wc -l protected_after_v4f.sha256; diff <(sort -k2 protected_before_v4f.sha256) <(sort -k2 protected_after_v4f.
+## 00373_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo; B=/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/protected_before_v4f.sha256; awk '{print $2}' $B | xargs sha256sum > /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/protected_
+## 00374_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; ls report_v4f_diag.md 2>/dev/null; python3 s9_report_tables.py && wc -l s9_report_tables.md && sed -n '/## T3/,/## T4/p' s9_report_tables.md | head -12
+## 00375_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; ls report_v4f_diag.md 2>/dev/null && echo EXISTS || echo NONE
+## 00378_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo; ls /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/report_longhist_age4_diag.md /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/protected_before_lh4.sha256 /workspace/banma-hyo/
+## 00379_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; (for t in a23 a24 a25; do (PYTHONDONTWRITEBYTECODE=1 python3 stageB_features_$t.py > s10_build_$t.log 2>&1 && PYTHONDONTWRITEBYTECODE=1 python3 stageB_patch_$t.py >> s10_build_$t.log 2>&1; echo "exit $?" >> s10_build_$t.log) & done; wait); for t in a23 a24 a25; do tail -n 2 
+## 00380_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; (OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 s10_orun.py L19 > s10_run_0.log 2>&1 & OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 s10_orun.py A20 A21 A22 > s10_run_1.log 2>&1 & OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 s10_orun.py L19_half* > s10_run_
+## 00381_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s10_eval.py 2>&1 | grep -v Warning | tail -120
+## 00382_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; PYTHONDONTWRITEBYTECODE=1 python3 s10_more.py 2>&1 | grep -v Warn | tail -60; python3 -c "
+import pandas as pd; R=pd.read_csv('s10_results.csv')
+print(R[R.period.isin(['2021-2023','2024-2026'])].to_string(index=False))" | head -120
+## 00383_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 -c "
+import pandas as pd; R=pd.read_csv('s10_results.csv',dtype={'period':str})
+R=R[R.period.isin(['2021-2023','2024-2026'])]
+for _,x in R.iterrows(): print(x.version[:22],x.period,x.slice,int(x.races),int(x.hits),x.hit_rate,x.roi,x.roi_ex_top3,int(x.zero),sep='|')
+"
+## 00384_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 s10_report_tables.py && grep -c "" s10_report_tables.md && sed -n '/## T7/,$p' s10_report_tables.md
+## 00387_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo; ls /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/report_elo_mix_histlen.md /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/protected_before_emh.sha256 /workspace/banma-hyo/rec
+## 00388_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; (OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 s11_orun.py P_20* PR_20* > s11_run_0.log 2>&1 & OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 s11_orun.py PE_20* PER_20* > s11_run_1.log 2>&1 & OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 s11_orun.py PH_20* P
+## 00389_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s11_eval.py 2>&1 | grep -v Warning | tail -130
+## 00390_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 s11_report_tables.py && grep -A12 "拡大型: 年別（全層）" s11_report_tables.md; grep -A12 "拡大型: 年別（≥4歳平場）" s11_report_tables.md; grep -A12 "移動窓: 年別（全層）" s11_report_tables.md; grep -A5 "ほぼ全レース" s11_report_tables.md
+## 00393_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo; ls /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/report_elo_tune.md /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2/frozen_rule_elo.json /workspace/banma-hyo/recovery_replay_l
+## 00395_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; time PYTHONDONTWRITEBYTECODE=1 python3 s12_elo.py 24 1500 0 && python3 -c "
+import numpy as np,pandas as pd
+F=pd.read_pickle('B_feat_v5mb.pkl'); e=np.load('s12_elo/elo_K24_R1500_H0.npz')
+for c in ['elo_0','elo_1']: print(c,'最大差',np.nanmax(np.abs(e[c]-F[c].values)),'NaN',int(
+## 00396_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; printf '%s\n' "12 1500 0" "12 1500 365" "12 1500 730" "12 1450 0" "12 1450 365" "12 1450 730" "12 1400 0" "12 1400 365" "12 1400 730" "24 1500 0" "24 1500 365" "24 1500 730" "24 1450 0" "24 1450 365" "24 1450 730" "24 1400 0" "24 1400 365" "24 1400 730" "36 1500 0" "36 1500 
+## 00397_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; (for i in 0 1 2 3 4 5 6 7; do OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 s12_orun.py "$(cat s12_jobs_grid_$i.json)" > s12_run_grid_$i.log 2>&1 & done; wait); cat s12_run_grid_*.log | grep -c done; grep -h -i "trace\|error" s12_run_grid_*.log | head -5
+## 00398_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 s12_grid_select.py 2>&1 | grep -v Warn | tail -45
+## 00399_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; cat frozen_rule_elo.json | head -8; OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 s12_orun.py "$(cat s12_jobs_a22el.json)" 2>&1 | grep done; python3 -c "
+import numpy as np; a=np.load('s12_cache/A22EL.npz')['so']; b=np.load('s12_cache/PEL_2023.npz')['so']; m=np.isfinit
+## 00400_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; python3 s12_report_tables.py; grep -A9 "年別・拡大型・全体" s12_report_tables.md; grep -A9 "年別・移動窓・≥4歳平場" s12_report_tables.md; grep -A9 "2023（判定）・拡大型: 層別" s12_report_tables.md
+## 00403_TS.txt
+ls -d /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101 2>&1; mkdir /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101 && cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && B=/workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/val
+## 00405_TS.txt
+sha256sum /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101/preregistered.json; date '+%H:%M'
+## 00406_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101; printf '%s\n' Y_base Y_roll365 Y_roll730 Y_cal05 O_base O_half05 O_half1 O_half2 O_roll365 O_roll730 | xargs -P 8 -I{} sh -c 'OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 run_models.py {} > log_{}.txt 2>&1'; grep -h done log_*.txt; grep -l -i "trace" log_*.txt
+## 00407_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 evaluate.py 2>&1 | grep -v Warn | tail -40
+## 00408_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101; ls evaluate_v2.py 2>/dev/null
+## 00408_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 evaluate_v2.py 2>&1 | grep -v Warn | tail -14
+## 00409_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101; grep -n "hs=np.minimum" evaluate_v2.py; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 evaluate_v2.py 2>&1 | grep -v Warn | tail -14
+## 00410_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101; ls -la; head -c 1500 results.csv; echo; head -3 race_level.csv; cat selection.json | head -c 1500; grep -n "maxdiff\|max_diff\|diff" evaluate_v2.py | head
+## 00412_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 evaluate_v2.py 2>&1 | grep 最大差
+## 00417_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && sha256sum -c /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101/protected_before.sha256 --quiet && echo CHECK_OK; ls /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101 /workspace/banma-hyo/recovery_rep
+## 00418_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations; sed -n '/def evaluate/,/^def [a-z]/p' moisture_backfill_2019_2022_lambda2/s9_eval.py | head -60; head -3 one_hit_vs_zero_hit_20261228/_baseline_race.csv; grep -rln "74.6" --include=*.md . | head; 
+## 00419_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations; cat recency_weighted_20270101/log_Y_*.txt; grep -rn "71.8" --include=*.md . | grep -i "0.90\|一致" | head -5; nproc; uptime
+## 00420_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2; grep -n -B12 "V6 | 重み 0.90" report_v4c.md | head -40
+## 00421_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101; sha256sum preregistered_ydecay.json; for d in 0.88 0.90 0.92; do OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 ydecay_run_models.py $d > ydecay_log_$d.txt 2>&1 & done; wait; tail -2 ydecay_log_*.txt; date
+## 00422_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101; for f in ydecay_log_*.txt; do echo $f; tail -n 2 $f; done; ls -la --time-style=+%H:%M:%S preregistered_ydecay.json cache/ydecay*
+## 00423_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101; ls ydecay_results.csv 2>/dev/null && echo EXISTS; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 ydecay_evaluate.py 2>&1 | grep -v Warn | tail -30
+## 00424_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 ydecay_evaluate.py 2>&1 | grep -v Warn | tail -30
+## 00425_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101; OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 ydecay_evaluate.py 2>&1 | grep -v Warn | tail -30
+## 00429_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo && sha256sum -c /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101/protected_before.sha256 --quiet && echo CHECK_OK; ls /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101 | grep ydecay2; date
+## 00430_TS.txt
+cd /workspace/banma-hyo/recovery_replay_lambda2_run4/home_workdir/banma-hyo/validations/recency_weighted_20270101; ls -la --time-style=+%H:%M:%S preregistered_ydecay2.json; sha256sum preregistered_ydecay2.json; (OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 ydecay2_run_models.py 0.93 0.93 > ydecay2_log_A.txt 2>&1 &); (OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 python3 ydecay2_run_models.py 

@@ -1,0 +1,21 @@
+---
+pid: 973006
+cwd: "/home/workdir/banma-hyo/validations/k_top3mass_forward_20261220"
+command: "cd /home/workdir/banma-hyo/validations/k_top3mass_forward_20261220 && sed -e 's#v3_replay_20261108_1214/outputs/canonical_races_20261214.json#k_top3mass_forward_20261220/work/canonical_races_ext.json#' -e 's#v3_replay_20261108_1214/outputs/horse_rows_20261214.json#k_top3mass_forward_20261220/work/horse_rows_ext.json#' ../v3_replay_20261108_1214/scripts/02_dump_features.mjs > scripts/02_dump_features.mjs && grep -n \"k_top3mass\" scripts/02_dump_features.mjs && node scripts/02_dump_features.mjs && python3 - <<'PY'\nimport json\na=json.load(open('../v3_replay_20261108_1214/outputs/horse_rows_20261214.json'))\nb=json.load(open('work/horse_rows_ext.json'))\nprint(len(a['rows']), len(b['rows']), a['features']==b['features'])\nold={(r['rid'],r['u']):r for r in a['rows']}\ndiff=0; worst=0\nfor r in b['rows']:\n    o=old.get((r['rid'],r['u']))\n    if o is None: continue\n    for k in ('mem','y','fin','hs','pf','m'):\n        if o[k]!=r[k]: diff+=1\n    for x,y in zip(o['x'],r['x']):\n        if x is None or y is None:\n            if x!=y: diff+=1\n        else: worst=max(worst,abs(x-y))\nprint('overlap diffs',diff,'max x diff',worst, 'missing', sum(1 for k in old if k not in {(r['rid'],r['u']) for r in b['rows']}))\nnew=[r for r in b['rows'] if r['d']>='2026-12-19']\nprint(len(new)); print(new[0])\nPY"
+status: succeeded
+started_at: 2026-12-20T01:15:04.198Z
+running_for_ms: 1143183  
+---
+8:const races=JSON.parse(fs.readFileSync('/home/workdir/banma-hyo/validations/k_top3mass_forward_20261220/work/canonical_races_ext.json'));
+29:fs.writeFileSync('/home/workdir/banma-hyo/validations/k_top3mass_forward_20261220/work/horse_rows_ext.json',JSON.stringify({features:FEATURE_NAMES,lambda:LAMBDA,rows:out}));
+rows 81089 races 8714 lambda 0.92 max_date 2026-12-21
+80743 81089 True
+overlap diffs 0 max x diff 0 missing 0
+346
+{'rid': '20261219-R01', 'd': '2026-12-19', 'u': 1, 'mem': 0, 'x': [2.6, 650, 960, 3, 1, 0, 10, 1, 1, 1, 5157, 40, 0.5439980158730159, 2496, 1690, 624000, 0.1507184440694504, 0.711111111111111, 27, 0.5551881246325693, 24, 0.6161541005291006, 10, 13.333333333333371, 0, 0, 0, 0.08, 0], 'y': 0.8888888888888888, 'fin': 2, 'hs': 0, 'pf': 0.5439980158730159, 'm': 2.6}
+
+---
+exit_code: 0
+elapsed_ms: 1143183
+ended_at: 2026-12-20T01:34:07.381Z
+---

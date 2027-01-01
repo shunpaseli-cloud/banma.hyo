@@ -1,0 +1,15 @@
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd ${O}; PYTHONDONTWRITEBYTECODE=1 timeout 600 python3 - <<'E'
+import sys,time; t=time.time()
+sys.path.insert(0,'/workspace/banma_exp_age4_retrain/scripts')
+from common import *
+fr=load_frame(); print('frame',len(fr),round(time.time()-t,1))
+r=fr[0]; print(list(r.keys())); print(list(r['rows'][0].keys())); print(r['rows'][0]['f'])
+print('FEATS_ELO',FEATS_ELO)
+print('dates',min(x['date'] for x in fr),max(x['date'] for x in fr))
+import collections; print(collections.Counter(x['rtype'] for x in fr))
+print('P.LAMBDA',P.LAMBDA, [m for m in dir(P) if not m.startswith('_')][:60])
+import inspect; print(inspect.getsource(P.standardize_stats)); print(inspect.getsource(OE.pack_w)[:1500])
+E`,block_until_ms:620000});
+console.log(r.stdout.slice(0,7000),r.stderr.slice(-1500));

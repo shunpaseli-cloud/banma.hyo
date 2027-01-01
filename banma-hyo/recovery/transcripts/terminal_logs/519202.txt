@@ -1,0 +1,143 @@
+---
+pid: 329463
+cwd: "/workspace/banma_moisture_usage"
+command: "python3 - <<'PY'\nimport json,csv\nfrom collections import defaultdict\nimport numpy as np\n\n# lag mismatch\nofficial={}\nwith open('/workspace/banma_moisture_review/work/races_moisture.csv') as f:\n    for row in csv.DictReader(f):\n        if not row['moisture']:\n            continue\n        rid=f\"{row['date'].replace('-','')}-R{int(row['race_no']):02d}\"\n        official[rid]=float(row['moisture'])\n\narr_m=None\nimport numpy as np\narr=np.load('/workspace/banma_age_models/outputs/horse_arrays.npz')\nidx=list(csv.DictReader(open('/workspace/banma_age_models/outputs/horse_index.csv')))\nlag={}\nfor i,row in enumerate(idx):\n    if row['rid'] not in lag:\n        lag[row['rid']]=float(arr['m'][i])\nraces=list(csv.DictReader(open('/workspace/banma_age_models/outputs/race_index.csv')))\nfrom collections import defaultdict\nby_day=defaultdict(list)\nfor r in races:\n    by_day[r['date']].append(r)\nlast=None\nfor date in sorted(by_day):\n    day=sorted(by_day[date], key=lambda r: int(r['rid'].split('-R')[1]))\n    for j,rec in enumerate(day):\n        rid=rec['rid']\n        if j==0:\n            exp=last if last is not None else 1.6\n        else:\n            exp=official.get(day[j-1]['rid'])\n        lv=lag[rid]\n        if exp is None or abs(lv-exp)>1e-9:\n            print('MISMATCH', rid, 'lag', lv, 'expected', exp, 'same_official', official.get(rid),\n                  'prev_rid', (day[j-1]['rid'] if j else None),\n                  'prev_off', (official.get(day[j-1]['rid']) if j else last),\n                  'layer', rec['layer'])\n        if rid in official:\n            last=official[rid]\n\n# year / recommended / leak tables from new evaluation\nev=json.load(open('/workspace/banma_moisture_usage/outputs/evaluation.json'))\nprint('\\nYEARS overall th_1.8 / th_2.5 / never')\nfor sp in ['y2023','y2024','y2025','y2026']:\n    print(sp)\n    for cid in ['th_1.8','th_2.5','th_3.0','never_rain']:\n        s=ev['candidates'][cid][sp]['overall']\n        print(f\"  {cid:16} {s['hits']}/{s['races']} {s['hit_rate']*100:.2f}% roi={s['roi']*100:.1f}%\")\n\nprint('\\nRECOMMENDED all/train/confirm')\nfor sp in ['all','train_2023_2024','confirm_2025_2026']:\n    print(sp)\n    for cid in ['th_1.8','th_2.5','never_rain']:\n        s=ev['candidates'][cid][sp]['recommended']\n        d=s.get('added_hits')\n        print(f\"  {cid:16} {s['hits']}/{s['races']} {s['hit_rate']*100:.2f}% roi={s['roi']*100:.1f}% add={d}\")\n\nprint('\\nEXCL LEAK all')\nfor cid in ['th_1.8','th_2.5','never_rain']:\n    s=ev['candidates'][cid]['all']['excl_leak1049']\n    print(cid, s['hits'], s['races'], f\"{s['hit_rate']*100:.2f}%\", 'add', s.get('added_hits'))\n\nprint('\\nY train/confirm')\nfor sp in ['train_2023_2024','confirm_2025_2026','all']:\n    print(sp)\n    for cid in ['th_1.8','th_2.5','th_3.0','never_rain']:\n        s=ev['candidates'][cid][sp]['Y']\n        print(f\"  {cid:16} {s['hits']}/{s['races']} {s['hit_rate']*100:.3f}% add={s.get('added_hits')} rain={s.get('n_rain_applied')} chg={s.get('n_changed_vs_current')}\")\n\n# robustness\nrob=json.load(open('/workspace/banma_moisture_usage/outputs/robustness_v2_v1.json'))\nprint('\\nROBUSTNESS (set-equality hits; window 2024-01-20..2026-11-07)')\nfor series, block in rob.items():\n    print('====', series)\n    for part in ('window_overall','train_overlap','confirm'):\n        print(' ', part)\n        for cid,c in block['candidates'].items():\n            s=c[part]\n            d=s.get('delta_hit_rate_vs_th18')\n            extra=f\" d={d*100:+.3f} add_approx\" if d is not None else ''\n            print(f\"    {cid:16} {s['hits']:4}/{s['races']} {s['hit_rate']*100:.3f}% roi={s['roi']*100:.1f}%{extra}\")\n\n# unique dead heats\nprint('\\ndead heats unique', ev['hit_definition'][:80], ev.get('dead_heat_races') and len(ev['dead_heat_races']))\nseen=set()\nfor x in ev.get('dead_heat_races') or []:\n    if x['rid'] not in seen:\n        seen.add(x['rid'])\n        print(x['rid'], x['layer'], x['yen'], x['box'], x['official_top3_field'])\nPY\n"
+title: "Identify lag mismatch and compile year/layer/robustness tables"
+status: succeeded
+started_at: 2026-11-30T23:54:26.943Z
+running_for_ms: 36618    
+---
+MISMATCH 20230102-R01 lag 2.2 expected 1.6 same_official 1.9 prev_rid None prev_off None layer O_normal
+
+YEARS overall th_1.8 / th_2.5 / never
+y2023
+  th_1.8           82/1788 4.59% roi=50.7%
+  th_2.5           83/1788 4.64% roi=51.6%
+  th_3.0           83/1788 4.64% roi=51.9%
+  never_rain       82/1788 4.59% roi=49.9%
+y2024
+  th_1.8           88/1788 4.92% roi=62.6%
+  th_2.5           90/1788 5.03% roi=62.9%
+  th_3.0           90/1788 5.03% roi=62.6%
+  never_rain       89/1788 4.98% roi=61.8%
+y2025
+  th_1.8           94/1656 5.68% roi=63.2%
+  th_2.5           97/1656 5.86% roi=69.2%
+  th_3.0           98/1656 5.92% roi=68.9%
+  never_rain       97/1656 5.86% roi=66.5%
+y2026
+  th_1.8           100/1519 6.58% roi=110.4%
+  th_2.5           98/1519 6.45% roi=105.5%
+  th_3.0           98/1519 6.45% roi=105.6%
+  never_rain       100/1519 6.58% roi=130.7%
+
+RECOMMENDED all/train/confirm
+all
+  th_1.8           80/1523 5.25% roi=69.8% add=None
+  th_2.5           87/1523 5.71% roi=76.9% add=7
+  never_rain       84/1523 5.52% roi=70.3% add=4
+train_2023_2024
+  th_1.8           36/769 4.68% roi=49.2% add=None
+  th_2.5           40/769 5.20% roi=53.7% add=4
+  never_rain       39/769 5.07% roi=51.3% add=3
+confirm_2025_2026
+  th_1.8           44/754 5.84% roi=90.8% add=None
+  th_2.5           47/754 6.23% roi=100.5% add=3
+  never_rain       45/754 5.97% roi=89.7% add=1
+
+EXCL LEAK all
+th_1.8 300 5702 5.26% add None
+th_2.5 304 5702 5.33% add 4
+never_rain 302 5702 5.30% add 2
+
+Y train/confirm
+train_2023_2024
+  th_1.8           78/2066 3.775% add=None rain=1000 chg=0
+  th_2.5           81/2066 3.921% add=3 rain=221 chg=615
+  th_3.0           81/2066 3.921% add=3 rain=74 chg=587
+  never_rain       79/2066 3.824% add=1 rain=0 chg=558
+confirm_2025_2026
+  th_1.8           90/1766 5.096% add=None rain=795 chg=0
+  th_2.5           91/1766 5.153% add=1 rain=327 chg=523
+  th_3.0           92/1766 5.210% add=2 rain=120 chg=519
+  never_rain       93/1766 5.266% add=3 rain=0 chg=489
+all
+  th_1.8           168/3832 4.384% add=None rain=1795 chg=0
+  th_2.5           172/3832 4.489% add=4 rain=548 chg=1138
+  th_3.0           173/3832 4.515% add=5 rain=194 chg=1106
+  never_rain       172/3832 4.489% add=4 rain=0 chg=1047
+
+ROBUSTNESS (set-equality hits; window 2024-01-20..2026-11-07)
+==== v2_effective
+  window_overall
+    th_1.2            268/4855 5.520% roi=72.3% d=-0.103 add_approx
+    th_1.5            268/4855 5.520% roi=72.7% d=-0.103 add_approx
+    th_1.8            273/4855 5.623% roi=81.3%
+    th_2.0            272/4855 5.602% roi=78.7% d=-0.021 add_approx
+    th_2.5            274/4855 5.644% roi=76.1% d=+0.021 add_approx
+    th_3.0            281/4855 5.788% roi=85.1% d=+0.165 add_approx
+    th_3.5            279/4855 5.747% roi=84.9% d=+0.124 add_approx
+    never_rain        279/4855 5.747% roi=84.9% d=+0.124 add_approx
+    always_rain       259/4855 5.335% roi=79.0% d=-0.288 add_approx
+  train_overlap
+    th_1.2             78/1680 4.643% roi=55.0% d=-0.060 add_approx
+    th_1.5             80/1680 4.762% roi=63.9% d=+0.060 add_approx
+    th_1.8             79/1680 4.702% roi=59.4%
+    th_2.0             82/1680 4.881% roi=65.1% d=+0.179 add_approx
+    th_2.5             81/1680 4.821% roi=60.8% d=+0.119 add_approx
+    th_3.0             83/1680 4.940% roi=62.5% d=+0.238 add_approx
+    th_3.5             82/1680 4.881% roi=61.7% d=+0.179 add_approx
+    never_rain         82/1680 4.881% roi=61.7% d=+0.179 add_approx
+    always_rain        74/1680 4.405% roi=59.6% d=-0.298 add_approx
+  confirm
+    th_1.2            190/3175 5.984% roi=81.5% d=-0.126 add_approx
+    th_1.5            188/3175 5.921% roi=77.3% d=-0.189 add_approx
+    th_1.8            194/3175 6.110% roi=92.9%
+    th_2.0            190/3175 5.984% roi=85.9% d=-0.126 add_approx
+    th_2.5            193/3175 6.079% roi=84.1% d=-0.031 add_approx
+    th_3.0            198/3175 6.236% roi=97.1% d=+0.126 add_approx
+    th_3.5            197/3175 6.205% roi=97.2% d=+0.094 add_approx
+    never_rain        197/3175 6.205% roi=97.2% d=+0.094 add_approx
+    always_rain       185/3175 5.827% roi=89.3% d=-0.283 add_approx
+==== v1_weather
+  window_overall
+    th_1.2            274/4855 5.644% roi=77.0% d=+0.103 add_approx
+    th_1.5            272/4855 5.602% roi=79.8% d=+0.062 add_approx
+    th_1.8            269/4855 5.541% roi=77.0%
+    th_2.0            277/4855 5.705% roi=79.6% d=+0.165 add_approx
+    th_2.5            280/4855 5.767% roi=87.9% d=+0.227 add_approx
+    th_3.0            277/4855 5.705% roi=84.4% d=+0.165 add_approx
+    th_3.5            280/4855 5.767% roi=86.1% d=+0.227 add_approx
+    never_rain        279/4855 5.747% roi=84.9% d=+0.206 add_approx
+    always_rain       251/4855 5.170% roi=69.7% d=-0.371 add_approx
+  train_overlap
+    th_1.2             81/1680 4.821% roi=62.1% d=+0.060 add_approx
+    th_1.5             84/1680 5.000% roi=65.6% d=+0.238 add_approx
+    th_1.8             80/1680 4.762% roi=61.1%
+    th_2.0             78/1680 4.643% roi=60.0% d=-0.119 add_approx
+    th_2.5             79/1680 4.702% roi=60.2% d=-0.060 add_approx
+    th_3.0             82/1680 4.881% roi=61.7% d=+0.119 add_approx
+    th_3.5             82/1680 4.881% roi=61.7% d=+0.119 add_approx
+    never_rain         82/1680 4.881% roi=61.7% d=+0.119 add_approx
+    always_rain        72/1680 4.286% roi=54.9% d=-0.476 add_approx
+  confirm
+    th_1.2            193/3175 6.079% roi=84.9% d=+0.126 add_approx
+    th_1.5            188/3175 5.921% roi=87.3% d=-0.031 add_approx
+    th_1.8            189/3175 5.953% roi=85.4%
+    th_2.0            199/3175 6.268% roi=90.0% d=+0.315 add_approx
+    th_2.5            201/3175 6.331% roi=102.6% d=+0.378 add_approx
+    th_3.0            195/3175 6.142% roi=96.4% d=+0.189 add_approx
+    th_3.5            198/3175 6.236% roi=99.0% d=+0.283 add_approx
+    never_rain        197/3175 6.205% roi=97.2% d=+0.252 add_approx
+    always_rain       179/3175 5.638% roi=77.6% d=-0.315 add_approx
+
+dead heats unique yen>0 on official trifecta (same as prior 6751R studies). Set-equality of the 3- 16
+20230917-R11 O_graded 480 [5, 6, 4] [3, 4, 5, 6]
+20240720-R12 Y 8600 [7, 4, 3] [3, 4, 7, 10]
+20250420-R04 Y 3440 [3, 1, 2] [1, 2, 3, 5]
+
+---
+exit_code: 0
+elapsed_ms: 36617
+ended_at: 2026-11-30T23:55:03.560Z
+---

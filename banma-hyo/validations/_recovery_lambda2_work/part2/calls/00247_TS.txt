@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd ${O}; test -e stageD_evaluate_v4c.py && echo EXISTS || { sed -e 's/C_horse_scores_v5mb/C_horse_scores_v5c/g' -e 's/v4b/v4c/g' -e 's/d4b/d4c/g' stageD_evaluate_v4b.py > stageD_evaluate_v4c.py; sed -i '3s/^"""/"""【v4c: v4b の写し。≤3歳だけ C_horse_scores_v5c（s5 V3=重馬場切替を既存の前日予測ログ S2 に）を使う】/' stageD_evaluate_v4c.py; }; grep -n "mkdir\\|makedirs" stageD_evaluate_v4c.py | head; PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 python3 stageD_evaluate_v4c.py 2>&1 | tail -60`,block_until_ms:780000});
+console.log(r.stdout.slice(-9000));

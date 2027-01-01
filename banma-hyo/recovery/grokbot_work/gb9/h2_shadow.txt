@@ -1,0 +1,107 @@
+===== RES helper_h2_penalty_shadow_66203750.txt 57
+"<cursor_untrusted_data_redacted source=\"TS\">\n{\"date\": \"2026-12-28\", \"strength\": 0.0, \"status\": \"ok\", \"out\": \"/tmp/h2shadow_check/20261228/s0\", \"races\": 12, \"changed\": 5, \"not_reproduced\": 5, \"prod_dir\": \"/home/workdir/banma-hyo/shadow_records/prod_backfill_20261228_30/days/20261228/prod\", \"prod_mode\": \"dryrun\"}\nrace_id,layer,method,prod_box,shadow_box,changed,penalized_horses,h2_matched,field,note\n20261228-R01,≤3歳,top,1-5-9,1-5-9,0,0,0,9,\n20261228-R02,≤3歳,top,4-6-8,4-6-8,0,0,0,10,\n20261228-R03,≤3歳,top,2-8-9,2-8-9,0,0,0,10,\n20261228-R04,≤3歳,top,5-6-7,5-6-7,0,0,0,9,\n20261228-R05,≤3歳,top,2-3-7,2-3-7,0,0,0,10,\n20261228-R06,≤3歳,top,5-6-7,5-6-7,0,0,0,10,\n20261228-R07,≥4歳平場,pl,1-7-10,1-9-10,1,0,5,10,本番BOXを再現できない（既定の決め方で出力）\n20261228-R08,≤3歳,top,3-6-9,3-6-9,0,0,0,10,\n20261228-R09,≥4歳平場,pl,2-5-8,2-8-10,1,0,3,10,本番BOXを再現できない（既定の決め方で出力）\n20261228-R10,≥4歳平場,pl,4-8-9,3-8-10,1,0,3,10,本番BOXを再現できない（既定の決め方で出力）\n20261228-R11,≥4歳平場,pl,2-3-4,3-8-10,1,0,7,10,本番BOXを再現できない（既定の決め方で出力）\n20261228-R12,≥4歳平場,pl,2-6-9,2-4-9,1,0,4,9,本番BOXを再現できない（既定の決め方で出力）\n[kept] O, r\n[cells[6]]\n</cursor_untrusted_data_redacted>"
+===== helper_h2_penalty_shadow_66203750.txt 68 TS
+import { shell, read, writeFile } from "bot/box";
+const f = O+"shadow_rule.py";
+let src = (await read({path:f, limit:1000})).content;
+// read returns raw content? ensure no line numbers
+console.log(src.slice(0,120));
+===== RES helper_h2_penalty_shadow_66203750.txt 69
+"<cursor_untrusted_data_redacted source=\"TS\">\n#!/usr/bin/env python3\n\"\"\"H2 減点のみ 固定ルール（frozen_rule.json: lam=100、2023年で学習した係数）の影の記録用判定スクリプト。\n\n本番の仕組みには組み込まない。入力はすべて読み取り\n[kept] f, src\n[cells[12]]\n</cursor_untrusted_data_redacted>"
+===== helper_h2_penalty_shadow_66203750.txt 70 TS
+import { shell, writeFile } from "bot/box";
+let s2 = src;
+const loaderOld = `    H=pd.read_csv(os.path.join(prod,'horses.csv')); R=pd.read_csv(os.path.join(prod,'races.csv'))
+    man=json.load(open(os.path.join(prod,'manifest.json'))) if os.path.exists(os.path.join(prod,'manifest.json')) else {}
+    H=H.merge(R[['race_id','layer','is_grade','memrobo_axis','box']].rename(columns={'box':'prod_box'}),on='race_id',how='left')`;
+const loaderNew = `    H,man=load_prod(prod)`;
+if(!s2.includes(loaderOld)) throw "no loader";
+s2 = s2.replace(loaderOld, loaderNew);
+const loopStart = s2.indexOf("    out=[]\n    for rid,g in H.groupby");
+const loopEnd = s2.indexOf("    O=pd.DataFrame(out)");
+s2 = s2.slice(0,loopStart) + `    out=[]
+    for rid,g in H.groupby('race_id',sort=True):
+        u=g.umaban.to_numpy(int); s0=g.zb.to_numpy(); s1=g.adj.to_numpy()
+        mi=np.where(g.must.to_numpy())[0]; must=int(mi[0]) if len(mi) else None
+        pb=str(g.prod_box.iloc[0]); method=g.box_rule.iloc[0]
+        rep=fmt(u,box_of(method,s0,u,must))==pb
+        nb=fmt(u,box_of(method,s1,u,must))
+        out.append(dict(race_id=rid,date=d10,layer=g.layer.iloc[0],prod_box_method=g.prod_box_method.iloc[0],box_rule=method,score_source=g.score_source.iloc[0],
+            prod_box=pb,reproduced_at_s0=int(rep),shadow_box=nb,changed=int(nb!=pb),
+            penalized_horses=int((g.penalty<0).sum()),h2_matched=int(g.horse_key.notna().sum()),field=len(g),
+            note='' if rep else '補正0でも本番BOXを再現できない（参考値）',strength=a.strength,lam=rule['lam']))
+` + s2.slice(loopEnd);
+s2 = s2.replace("not_reproduced=int((O.note=='本番BOXを再現できない（既定の決め方で出力）').sum())","not_reproduced=int((O.reproduced_at_s0==0).sum())");
+s2 = s2.replace("H[['race_id','umaban','name','age','layer','score',", "H[['race_id','umaban','name','age','layer','box_score','score_source',");
+s2 = s2.replace("    sc=H.score.to_numpy(float); zb=np.zeros(len(H))","    sc=H.box_score.to_numpy(float); zb=np.zeros(len(H))");
+// add load_prod before find_prod
+s2 = s2.replace("def find_prod(date8,explicit):", `def load_prod(prod):
+    """本番の保存一式から、BOXを決めているスコアを馬ごとに取り出す（読み取りだけ）。
+    age4_elo: selection_meta.age4_elo_box.scores[].u を PL で3頭（本番と同じ）
+    graded5_card_combined: selection_meta.graded_box.scores[].combined の上位3頭（メムロボ強制あり）
+    それ以外（y_signals など）: predictions[].score の上位3頭"""
+    R=pd.read_csv(os.path.join(prod,'races.csv')); Hc=pd.read_csv(os.path.join(prod,'horses.csv'))
+    rows=json.load(open(os.path.join(prod,'rows.json')))['rows']
+    man=json.load(open(os.path.join(prod,'manifest.json'))) if os.path.exists(os.path.join(prod,'manifest.json')) else {}
+    lay=R.set_index('race_id').layer.to_dict(); pbox=R.set_index('race_id').box.astype(str).to_dict()
+    recs=[]
+    for e in rows:
+        m=e['selection_meta']; rid=e['race_id']; bm=m.get('box_method')
+        sc={int(p['horse_id'].split('-')[-1]):p['score'] for p in e['predictions']}; src='predictions.score'; rule_='top'
+        forced=bool(m.get('memrobo_axis'))
+        if bm=='age4_elo' and m.get('age4_elo_box'):
+            sc={int(x['umaban']):x['u'] for x in m['age4_elo_box']['scores']}; src='age4_elo_box.u'; rule_='pl'
+        elif bm=='graded5_card_combined' and m.get('graded_box'):
+            sc={int(x['umaban']):x['combined'] for x in m['graded_box']['scores']}; src='graded_box.combined'
+            forced=forced or bool(m['graded_box'].get('memrobo_forced'))
+        for uma,v in sc.items():
+            recs.append(dict(race_id=rid,umaban=uma,box_score=float(v),score_source=src,box_rule=rule_,prod_box_method=bm,mem_forced=forced,layer=lay[rid],prod_box=pbox[rid]))
+    H=pd.DataFrame(recs).merge(Hc[['race_id','umaban','name','age']],on=['race_id','umaban'],how='left')
+    H['must']=H.mem_forced & (H.name==MEMROBO)
+    return H.sort_values(['race_id','umaban']).reset_index(drop=True),man
+
+def find_prod(date8,explicit):`);
+s2 = s2.replace("        if os.path.exists(os.path.join(q,'horses.csv')) and os.path.exists(os.path.join(q,'races.csv')): return q",
+ "        if all(os.path.exists(os.path.join(q,x)) for x in ('horses.csv','races.csv','rows.json')): return q");
+s2 = s2.replace("prod_files_sha256={f:sha(os.path.join(prod,f)) for f in ['horses.csv','races.csv']}","prod_files_sha256={f:sha(os.path.join(prod,f)) for f in ['horses.csv','races.csv','rows.json']}");
+await writeFile({path:f, contents:s2});
+const r = await shell({command:`rm -rf /tmp/h2shadow_check; cd ${O} && for d in 2026-12-28 2026-12-29 2026-12-30 2027-01-02; do python3 shadow_rule.py $d --strength 0 --out /tmp/h2shadow_check 2>&1 | tail -3; done; cat /tmp/h2shadow_check/*/s0/boxes.csv | grep -v race_id | awk -F, '$9==0' | cut -d, -f1-9`, block_until_ms:300000});
+console.log(r.stdout, r.stderr);
+===== RES helper_h2_penalty_shadow_66203750.txt 71
+"<cursor_untrusted_data_redacted source=\"TS\">\n{\"date\": \"2026-12-28\", \"strength\": 0.0, \"status\": \"ok\", \"out\": \"/tmp/h2shadow_check/20261228/s0\", \"races\": 12, \"changed\": 0, \"not_reproduced\": 0, \"prod_dir\": \"/home/workdir/banma-hyo/shadow_records/prod_backfill_20261228_30/days/20261228/prod\", \"prod_mode\": \"dryrun\"}\n{\"date\": \"2026-12-29\", \"strength\": 0.0, \"status\": \"ok\", \"out\": \"/tmp/h2shadow_check/20261229/s0\", \"races\": 12, \"changed\": 0, \"not_reproduced\": 0, \"prod_dir\": \"/home/workdir/banma-hyo/shadow_records/prod_backfill_20261228_30/days/20261229/prod\", \"prod_mode\": \"dryrun\"}\n{\"date\": \"2026-12-30\", \"strength\": 0.0, \"status\": \"ok\", \"out\": \"/tmp/h2shadow_check/20261230/s0\", \"races\": 12, \"changed\": 0, \"not_reproduced\": 0, \"prod_dir\": \"/home/workdir/banma-hyo/shadow_records/prod_backfill_20261228_30/days/20261230/prod\", \"prod_mode\": \"dryrun\"}\n{\"date\": \"2027-01-02\", \"strength\": 0.0, \"status\": \"ok\", \"out\": \"/tmp/h2shadow_check/20270102/s0\", \"races\": 12, \"changed\": 0, \"not_reproduced\": 0, \"prod_dir\": \"/home/workdir/banma-hyo/shadow_records/_dryrun/live_test_20270101/prod/20270102\", \"prod_mode\": \"live\"}\n[kept] s2, loaderOld, loaderNew, loopStart, loopEnd, r\n[cells[13]]\n</cursor_untrusted_data_redacted>"
+===== helper_h2_penalty_shadow_66203750.txt 72 TS
+import { shell, writeFile } from "bot/box";
+await writeFile({path:O+"selftest_shadow.py", contents:`#!/usr/bin/env python3
+"""shadow_rule.py の部品確認（読み取りだけ、出力はこのフォルダの selftest_shadow.csv）。
+1) 馬名で引いた2019〜2021年走歴の特徴が、元検証の特徴量（features_history_ability.pkl）と一致するか（2026年の全出走）
+2) penalties() が eval_once.py の前向き補正（forward_horse_scores.csv.gz）と一致するか（2026年）"""
+import json, numpy as np, pandas as pd
+import shadow_rule as SRl
+from common import *
+rule=json.load(open(OUT+'frozen_rule.json'))
+races,R,F,FR,base,ZB=load()
+m=FR.date>='2026-01-01'
+T=FR[m].copy()
+T['name']=[races[k]['horse'][j] for k,j in zip(T.k,T.j)]
+T['age']=T['age'] if 'age' in T.columns else np.nan
+feat,names=SRl.load_history()
+res=[]
+for y,g in T.groupby(T.date.str[:4]):
+    A=SRl.attach_h2(g[['rid','umaban','name','age']].rename(columns={'rid':'race_id'}),int(y),feat,names)
+    for c in ['h19_starts','h19_top3_rate','h19_best_time']:
+        a=A[c].to_numpy(float); b=g[c].to_numpy(float)
+        same=np.isclose(a,b,equal_nan=True)
+        res.append(dict(test='H2特徴の一致',col=c,rows=len(a),match=int(same.sum())))
+# penalties
+hs=pd.read_csv(OUT+'forward_horse_scores.csv.gz'); hs=hs[hs.date>='2026-01-01']
+T2=T[['rid','umaban','layer_race']+['h19_starts','h19_top3_rate','h19_best_time']].rename(columns={'rid':'race_id','layer_race':'layer'}).reset_index(drop=True)
+T2['box_score']=[base[k][j] for k,j in zip(T.k,T.j)]
+zb,d,pen=SRl.penalties(T2,rule,rule['strength'])
+mg=T2.assign(pen=pen).merge(hs[['rid','umaban','penalty']].rename(columns={'rid':'race_id'}),on=['race_id','umaban'])
+res.append(dict(test='補正値の一致（強さ0.5）',col='penalty',rows=len(mg),match=int(np.isclose(mg.pen,mg.penalty,atol=1e-9).sum())))
+pd.DataFrame(res).to_csv(OUT+'selftest_shadow.csv',index=False); print(pd.DataFrame(res).to_string())
+`});
+const r = await shell({command:`rm -rf /tmp/h2shadow_check; cd ${O} && python3 -c "import pandas as pd;F=pd.read_pickle('/home/workdir/banma-hyo/validations/history2019_ability_test_20270101/features_history_ability.pkl');print([c for c in F.columns if c in ('age','horse','horse_key')])" && python3 selftest_shadow.py 2>&1 | tail -12`, block_until_ms:300000});
+console.log(r.stdout, r.stderr);
+===== RES helper_h2_penalty_shadow_66203750.txt 73
+"<cursor_untrusted_data_redacted source=\"TS\">\n['horse', 'horse_key', 'age']\n            test            col   rows  match\n0        H2特徴の一致     h19_starts  16443  16443\n1        H2特徴の一致  h19_top3_rate  16443  16443\n2        H2特徴の一致  h19_best_time  16443  16443\n3  補正値の一致（強さ0.5）        penalty  16443  16443\n[kept] r\n[cells[14]]\n</cursor_untrusted_data_redacted>"

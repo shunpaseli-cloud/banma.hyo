@@ -1,0 +1,64 @@
+---
+pid: 940574
+cwd: "/home/workdir/banma-v2-rebuild/data_scraped/raw/pdf"
+command: "mkdir -p /home/workdir/banma-v2-rebuild/experiments/phase6 && cd /home/workdir/banma-v2-rebuild && source .venv/bin/activate && cat > experiments/phase6/parse_hist_pdf.py <<'EOF'\n\"\"\"2019〜2021年 成績表PDF（data_scraped/raw/pdf）から、騎手・レース名・条件を座標で読み取る。\n既存の data_scraped/scripts/parse_results.py の列境界検出を再利用する（読み取りのみ）。\n出力: experiments/phase6/hist_pdf_extra_2019_2021.csv（新規）\n\"\"\"\nimport re, sys, glob, os\nimport pandas as pd\nimport pdfplumber\nsys.path.insert(0, '/home/workdir/banma-v2-rebuild/data_scraped/scripts')\nimport parse_results as PR\n\nROOTP = '/home/workdir/banma-v2-rebuild/data_scraped/raw/pdf'\n\ndef parse_day(path, date):\n    horses, races = [], []\n    pdf = pdfplumber.open(path)\n    for pi, page in enumerate(pdf.pages):\n        if page.rotation:\n            continue\n        chars = [c for c in page.chars if c['text'].strip()]\n        cols = PR.page_columns(chars)\n        # header positions of 騎手 / 馬主 within each column\n        for col in cols:\n            band = [c for c in chars if col['left'] <= c['x0'] < col['right']]\n            kj = [c['x0'] for c in band if c['text'] == '騎' and col['x_tai'] + 20 < c['x0'] < col['x_ta']]\n            ow = [c['x0'] for c in band if c['text'] == '馬' and col['x_tai'] + 60 < c['x0'] < col['x_ta']]\n            col['x_jockey'] = min(kj) if kj else None\n            col['x_owner'] = min(ow) if ow else None\n        for col in cols:\n            cc = [c for c in chars if col['left'] <= c['x0'] < col['right'] and c['top'] > col['header_bottom'] + 1]\n            lines = PR.group_lines(cc)\n            heads = []\n            for li, (t, cs) in enumerate(lines):\n                s = PR.text_of(cs)\n                m = re.search(r'第([0-9０-９]{1,2})競走', s)\n                if m and min(c['x0'] for c in cs if c['text'] == '第') < col['x_uma'] + 5:\n                    heads.append((li, int(PR.z2h(m.group(1)))))\n            for hi, (li, rno) in enumerate(heads):\n                end = heads[hi + 1][0] if hi + 1 < len(heads) else len(lines)\n                block(lines[li:end], col, date, rno, horses, races)\n    pdf.close()\n    return horses, races\n\ndef block(blk, col, date, rno, horses, races):\n    rid = f\"{date.replace('-', '')}-R{rno:02d}\"\n    stop = len(blk)\n    for bi, (t, cs) in enumerate(blk):\n        s = PR.text_of(cs)\n        if '払戻金' in s[:6] or '取り止め' in s or '的中票数' in s or '総売得票数' in s:\n            stop = bi\n            break\n    body = blk[:stop]\n    # race name: chars on the line just below 第N競走, left of 200m\n    name = ''\n    cond = ''\n    for bi, (t, cs) in enumerate(body[:4]):\n        s = PR.text_of(cs)\n        if '第' in s and '競走' in s:\n            if bi + 1 < len(body):\n                nx = body[bi + 1][1]\n                nm = [c for c in nx if c['x0'] < col['x_ta'] - 60 and not (c['text'] in 'm()') ]\n                # drop distance '200m' and weather part: cut at first '(' or at '200m'\n                txt = ''.join(c['text'] for c in sorted(nm, key=lambda c: c['x0']))\n                name = txt\n            break\n    for bi, (t, cs) in enumerate(body[:6]):\n        s = PR.text_of(cs)\n        if '帯.' in s:\n            cond = s\n            break\n    races.append(dict(rid=rid, date=date, race_no=rno, race_name_raw=name, cond_raw=cond))\n    xt = col['x_tai']\n    rows, cand = [], []\n    for bi, (t, cs) in enumerate(body):\n        bw = [c for c in cs if xt - 4 <= c['x0'] < xt + 24 and PR.z2h(c['text']).isdigit()]\n        xu = col['x_uma']\n        b_gu = (col['x_waku'] + xu) / 2 + 2.0\n        b_un = xu + (col['x_sei'] - xu) * 0.06\n        ub = [c for c in cs if b_gu <= c['x0'] < b_un and PR.z2h(c['text']).isdigit()]\n        near = []\n        for bj in range(max(0, bi - 1), min(len(body), bi + 2)):\n            near.extend(body[bj][1])\n        nm = [c for c in near if b_un <= c['x0'] < col['x_sei'] - 6 and not PR.z2h(c['text']).isdigit() and c['text'] not in '円,，']\n        if bi >= 2 and '賞金' not in PR.text_of(cs) and '帯.' not in PR.text_of(cs):\n            if len(bw) >= 3:\n                rows.append(bi)\n            elif ub and nm:\n                cand.append(bi)\n    for bi in cand:\n        t = body[bi][0]\n        if all(abs(t - body[b][0]) > 6 for b in rows):\n            rows.append(bi)\n    rows.sort()\n    pitch = (body[rows[-1]][0] - body[rows[0]][0]) / (len(rows) - 1) if len(rows) >= 2 else None\n    xj = col.get('x_jockey'); xo = col.get('x_owner')\n    for k, bi in enumerate(rows):\n        top_k = body[bi][0]\n        half = (pitch / 2) if pitch else 5.5\n        lo = (body[rows[k - 1]][0] + top_k) / 2 if k > 0 else top_k - half\n        hi = (body[rows[k + 1]][0] + top_k) / 2 if k + 1 < len(rows) else top_k + half\n        sel = []\n        for bj, (t, cs) in enumerate(body):\n            if lo <= t < hi and bj >= 2:\n                sel.extend(cs)\n        h = PR.extract_horse(sel, col)\n        if not h['horse'] or '円' in h['horse'] or not (h['umaban'] or h['gate']):\n            continue\n        if xj is not None and xo is not None:\n            jz = [c for c in sel if xj - 14 <= c['x0'] < xo - 8]\n            jk = PR.text_of(jz)\n        else:\n            jk = ''\n        horses.append(dict(rid=rid, date=date, umaban=h['umaban'], horse=h['horse'], jockey_raw=jk,\n                           x_jockey=xj, x_owner=xo))\n\nif __name__ == '__main__':\n    H, R = [], []\n    days = sorted(d for d in os.listdir(ROOTP) if d[:4] in ('2019', '2020', '2021'))\n    for d in days:\n        p = os.path.join(ROOTP, d, 'res2.pdf')\n        if not os.path.exists(p):\n            print('missing', d); continue\n        h, r = parse_day(p, d)\n        H += h; R += r\n    H = pd.DataFrame(H); R = pd.DataFrame(R)\n    out = '/home/workdir/banma-v2-rebuild/experiments/phase6/'\n    H.to_csv(out + 'hist_pdf_extra_horses_2019_2021.csv', index=False, encoding='utf-8-sig')\n    R.to_csv(out + 'hist_pdf_extra_races_2019_2021.csv', index=False, encoding='utf-8-sig')\n    print(len(days), len(H), len(R))\nEOF\npython3 experiments/phase6/parse_hist_pdf.py && python3 - <<'EOF'\nimport pandas as pd\nH=pd.read_csv('experiments/phase6/hist_pdf_extra_horses_2019_2021.csv', dtype=str)\nR=pd.read_csv('experiments/phase6/hist_pdf_extra_races_2019_2021.csv', dtype=str)\nO=pd.read_csv('data_scraped/history_2019_2021.csv', dtype=str, low_memory=False)\nprint(len(H), len(O), H.duplicated(['rid','umaban']).sum())\nm=O[['rid','umaban','horse']].merge(H, on=['rid','umaban'], how='left')\nprint('matched', m.horse_y.notna().sum(), 'name eq', (m.horse_x==m.horse_y).sum())\nprint(m[m.horse_x!=m.horse_y].head(10).to_string())\nprint(H.jockey_raw.value_counts().head(40).to_string())\nprint('empty jockey', (H.jockey_raw.fillna('')=='').sum())\nprint(R.race_name_raw.head(20).tolist())\nprint(R.cond_raw.head(5).tolist())\nEOF"
+status: succeeded
+started_at: 2027-01-01T01:09:04.046Z
+running_for_ms: 258454   
+---
+453 47413 5149
+47413 47413 0
+matched 47413 name eq 47413
+Empty DataFrame
+Columns: [rid, umaban, horse_x, date, horse_y, jockey_raw, x_jockey, x_owner]
+Index: []
+jockey_raw
+阿部     2886
+西謙     2838
+西将     2747
+菊池     2726
+長澤     2704
+鈴木     2623
+船山     2517
+藤野     2501
+松田     2466
+島津     2466
+渡来     2427
+赤塚     2414
+藤本     2404
+村上     2329
+舘澤     1117
+中山     1110
+金田      711
+松本      652
+竹ケ原     408
+工藤      267
+林康      158
+西        93
+0        21
+藤        17
+650      15
+渡        13
+船        13
+鈴        13
+松        12
+赤        11
+菊        11
+長        10
+島        10
+阿        10
+村         9
+640       9
+630       8
+阿部武       7
+長澤幸       7
+藤野俊       7
+empty jockey 5781
+[nan, '宏城＆麻由美新春帯広旅行記念', 'ノリたんユキたんカズたんとポン', 'あけおめ！貴生と愉快な仲間達杯', nan, nan, '新年もばん馬を応援久保菊池杯４', '岡崎憲男リペアラーと家族に捧ぐ', '木下智史今年も帯広で迎える元日', 'スマイル美来とかち青空杯１／１', nan, nan, nan, nan, nan, nan, '今年も頑張れ！第５回広島県人杯', '理香ちゃん生誕祭おめでとう記念', nan, '木下智史お年玉大作戦ファイナル']
+['30.帯.1238混合４歳以上Ｃ１－２規定', '30.帯.1239混合３歳３歳Ｄ－４規定', '30.帯.1240混合３歳３歳Ｃ－５規定', '30.帯.1241混合４歳以上Ｂ４－４規定', '30.帯.1242混合３歳３歳Ｃ－４規定']
+
+---
+exit_code: 0
+elapsed_ms: 258454
+ended_at: 2027-01-01T01:13:22.500Z
+---

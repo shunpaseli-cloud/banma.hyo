@@ -1,0 +1,87 @@
+---
+pid: 1006918
+cwd: "/workspace/banma-confidence-dates"
+command: "OUT=/workspace/banma_pred_20261115_16_v2\nmkdir -p \"$OUT/raw/official\" \"$OUT/raw/weather\"\n# Save current Open-Meteo with headers\ncurl -sS -D \"$OUT/raw/weather/openmeteo_headers.txt\" -o \"$OUT/raw/weather/openmeteo_forecast.json\" \\\n  \"https://api.open-meteo.com/v1/forecast?latitude=42.92&longitude=143.20&daily=precipitation_sum,relative_humidity_2m_mean,et0_fao_evapotranspiration&past_days=2&forecast_days=3&timezone=Asia%2FTokyo\"\ndate -Iseconds > \"$OUT/raw/weather/fetched_at.txt\"\necho '--- weather ---'\ncat \"$OUT/raw/weather/openmeteo_forecast.json\"\necho\ncat \"$OUT/raw/weather/fetched_at.txt\"\n\nUA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36'\n\n# PDFs\nfor id in 1780 1781; do\n  for run in run1 run2; do\n    url=\"https://banei-keiba.or.jp/data/shpdf/000000/17/000000${id}/${run}.pdf\"\n    echo \"GET $url\"\n    curl -sS -L -A \"$UA\" -o \"$OUT/raw/official/${id}_${run}.pdf\" -w \"%{http_code} %{size_download}\\n\" \"$url\"\n  done\ndone\n\n# NAR race lists already known; fetch DebaTable 1-12 for both dates\nfor date in 2026/11/15 2026/11/16; do\n  d=${date//\\//}; d=${d:0:8}\n  # 20261115\n  ys=${date:0:4}; ms=${date:5:2}; ds=${date:8:2}\n  ymd=\"${ys}${ms}${ds}\"\n  for r in $(seq 1 12); do\n    url=\"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/DebaTable?k_raceDate=${ys}%2f${ms}%2f${ds}&k_raceNo=${r}&k_babaCode=3\"\n    out=\"$OUT/raw/official/nar_${ymd}_$(printf '%02d' $r).html\"\n    code=$(curl -sS -L -A \"$UA\" -o \"$out\" -w \"%{http_code}\" \"$url\")\n    echo \"NAR $ymd R$r $code $(wc -c < \"$out\")\"\n  done\ndone\n\n# umanity\nfor d in 20261115:05 20261116:06; do\n  ymd=${d%:*}; nichime=${d#*:}\n  for r in $(seq 1 12); do\n    rid=\"${ymd}0316${nichime}$(printf '%02d' $r)\"\n    url=\"https://nar.umanity.jp/racecard.php?race_id=${rid}\"\n    out=\"$OUT/raw/official/um_${ymd}_$(printf '%02d' $r).html\"\n    code=$(curl -sS -L -A \"$UA\" -o \"$out\" -w \"%{http_code}\" \"$url\")\n    echo \"UM $rid $code $(wc -c < \"$out\")\"\n  done\ndone\n\n# NAR RaceList\nfor date in 2026/11/15 2026/11/16; do\n  ys=${date:0:4}; ms=${date:5:2}; ds=${date:8:2}\n  ymd=\"${ys}${ms}${ds}\"\n  url=\"https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate=${ys}%2f${ms}%2f${ds}&k_babaCode=3\"\n  curl -sS -L -A \"$UA\" -o \"$OUT/raw/official/nar_racelist_${ymd}.html\" -w \"LIST $ymd %{http_code} %{size_download}\\n\" \"$url\"\ndone\n\nls -la \"$OUT/raw/official\" | head\nfile \"$OUT/raw/official\"/*.pdf\n"
+title: "Download official PDFs, NAR and umanity racecards, weather"
+status: failed   
+started_at: 2026-11-15T00:50:10.240Z
+running_for_ms: 51049    
+---
+--- weather ---
+{"latitude":42.917397,"longitude":143.1454,"generationtime_ms":0.08535385131835938,"utc_offset_seconds":32400,"timezone":"Asia/Tokyo","timezone_abbreviation":"GMT+9","elevation":43.0,"daily_units":{"time":"iso8601","precipitation_sum":"mm","relative_humidity_2m_mean":"%","et0_fao_evapotranspiration":"mm"},"daily":{"time":["2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17"],"precipitation_sum":[0.00,0.00,4.80,9.40,0.00],"relative_humidity_2m_mean":[82,75,93,85,69],"et0_fao_evapotranspiration":[1.32,1.50,0.24,1.04,1.07]}}
+2026-11-15T09:50:10+09:00
+GET https://banei-keiba.or.jp/data/shpdf/000000/17/0000001780/run1.pdf
+200 732220
+GET https://banei-keiba.or.jp/data/shpdf/000000/17/0000001780/run2.pdf
+200 731482
+GET https://banei-keiba.or.jp/data/shpdf/000000/17/0000001781/run1.pdf
+200 738714
+GET https://banei-keiba.or.jp/data/shpdf/000000/17/0000001781/run2.pdf
+200 740771
+NAR 20261115 R1 200 208909
+NAR 20261115 R2 200 190679
+NAR 20261115 R3 200 208108
+NAR 20261115 R4 200 208947
+NAR 20261115 R5 200 209080
+NAR 20261115 R6 200 208006
+NAR 20261115 R7 200 208892
+NAR 20261115 R8 200 209068
+NAR 20261115 R9 200 208649
+NAR 20261115 R10 200 208822
+NAR 20261115 R11 200 190409
+NAR 20261115 R12 200 190554
+NAR 20261116 R1 200 148160
+NAR 20261116 R2 200 181311
+NAR 20261116 R3 200 182333
+NAR 20261116 R4 200 184190
+NAR 20261116 R5 200 202038
+NAR 20261116 R6 200 184117
+NAR 20261116 R7 200 202086
+NAR 20261116 R8 200 201874
+NAR 20261116 R9 200 201930
+NAR 20261116 R10 200 201874
+NAR 20261116 R11 200 201735
+NAR 20261116 R12 200 184086
+UM 2026111503160501 200 65862
+UM 2026111503160502 200 64995
+UM 2026111503160503 200 65850
+UM 2026111503160504 200 65844
+UM 2026111503160505 200 65900
+UM 2026111503160506 200 65961
+UM 2026111503160507 200 65836
+UM 2026111503160508 200 65841
+UM 2026111503160509 200 65963
+UM 2026111503160510 200 66000
+UM 2026111503160511 200 65036
+UM 2026111503160512 200 65030
+UM 2026111603160601 200 62780
+UM 2026111603160602 200 64559
+UM 2026111603160603 200 64586
+UM 2026111603160604 200 64565
+UM 2026111603160605 200 65471
+UM 2026111603160606 200 64583
+UM 2026111603160607 200 65483
+UM 2026111603160608 200 65525
+UM 2026111603160609 200 65543
+UM 2026111603160610 200 65606
+UM 2026111603160611 200 65505
+UM 2026111603160612 200 64430
+LIST 20261115 200 63681
+LIST 20261116 200 62202
+total 9260
+drwxr-xr-x 2 box box   4096 Nov 15 09:51 .
+drwxr-xr-x 4 box box   4096 Nov 15 09:50 ..
+-rw-r--r-- 1 box box 732220 Nov 15 09:50 1780_run1.pdf
+-rw-r--r-- 1 box box 731482 Nov 15 09:50 1780_run2.pdf
+-rw-r--r-- 1 box box 738714 Nov 15 09:50 1781_run1.pdf
+-rw-r--r-- 1 box box 740771 Nov 15 09:50 1781_run2.pdf
+-rw-r--r-- 1 box box 208909 Nov 15 09:50 nar_20261115_01.html
+-rw-r--r-- 1 box box 190679 Nov 15 09:50 nar_20261115_02.html
+-rw-r--r-- 1 box box 208108 Nov 15 09:50 nar_20261115_03.html
+--: line 58: file: command not found
+
+---
+exit_code: 127
+elapsed_ms: 51048
+ended_at: 2026-11-15T00:51:01.288Z
+---

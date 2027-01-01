@@ -1,0 +1,19 @@
+---
+pid: 887828
+cwd: "/home/workdir/banma-v2-rebuild/experiments"
+command: "cd /home/workdir/banma-v2-rebuild/experiments/ && nohup ../.venv/bin/python train_phase5_age2.py > outputs/train_phase5y_age2.log 2>&1 & sleep 40; grep \"\\[\" /home/workdir/banma-v2-rebuild/experiments/outputs/train_phase5y_age2.log"
+status: succeeded
+started_at: 2027-01-01T00:12:14.493Z
+running_for_ms: 45082    
+---
+[    3.4s] Split1_sel2025 train races 757 pred races 370
+[    3.5s] n features 191
+[   24.5s] Split1_sel2025 done
+[   24.5s] Split1_test2026 train races 1127 pred races 361
+[   24.6s] n features 191
+
+---
+exit_code: 0
+elapsed_ms: 45082
+ended_at: 2027-01-01T00:12:59.575Z
+---

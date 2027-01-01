@@ -1,0 +1,7 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma_age_models/scripts; wc -l 01_build_dataset.py; cat 01_build_dataset.py | cut -c1-240 | head -120; python3 -c "
+import json
+c=json.load(open('/workspace/banma_confidence_backtest_2023_2026/canonical_races.json')); print(len(c), max(r['date'] for r in c)); r=c[-1]; print({k:v for k,v in r.items() if k!='entries'}); print(r['entries'][0])
+o=json.load(open('/workspace/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2/official/obihiro_2026_12.json')); print(sorted(set(e['騎手名'] for e in o['tables']['horselist']))[:15])
+"; cut -d, -f12 /workspace/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2/racecard/20270102/entries_20270102.csv | sort -u | head -30 | tr '\\n' ' '`});
+console.log(r.stdout.slice(0,12000));

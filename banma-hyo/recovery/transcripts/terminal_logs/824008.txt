@@ -1,0 +1,25 @@
+---
+pid: 515355
+cwd: "/workspace/banma_y_wet_gap1s1_analysis_20261214/scripts"
+command: "cd /workspace/banma_y_wet_gap1s1_analysis_20261214/scripts; sed -i 's/_load/load_mod/g' common.py; python3 - <<'PY'\nfrom common import *\nK1=load_mod(\"kit_eval_v1\",V1+\"eval.py\").Kit()\na=K1.adjustment(TERM,\"Y\",-1,1.0)\nfor pp in (\"sel\",\"con\"):\n    s=K1.summarize(a,\"Y\",\"wet\",pp,boot=False); print(\"sweep repro\",pp,s[\"races\"],s[\"hits\"],s[\"prod_hits\"],round(s[\"roi\"]*100,1),round(s[\"prod_roi\"]*100,1))\nprint(sd1, R.s1_raw.describe().round(3).to_dict())\nz=(R.s1_raw-sd1[\"mean\"])/sd1[\"sd\"] if \"mean\" in sd1 else None\nprint(None if z is None else np.abs(z-F.groupby('ri').R_s1_9am_moisture.first().reindex(range(N)).values).max())\n# is S1 race-constant\nprint(F.groupby('ri').R_s1_9am_moisture.nunique().max())\nimport numpy as np\nprint(R.groupby('band_prev').official_moisture_pct.describe().round(2))\nPY"
+status: succeeded
+started_at: 2026-12-14T14:24:58.961Z
+running_for_ms: 39729    
+---
+sweep repro sel 963 52 32 71.9 49.5
+sweep repro con 730 50 56 144.0 143.5
+{'mean': 1.7952134813210612, 'sd': 0.5500167267011116} {'count': 6751.0, 'mean': 1.757, 'std': 0.551, 'min': -0.269, '25%': 1.4, '50%': 1.7, '75%': 2.073, 'max': 3.964}
+4.440892098500626e-16
+1
+            count  mean   std  min   25%  50%   75%  max
+band_prev                                               
+heavy       191.0  2.79  0.67  1.0  2.45  2.9  3.30  3.9
+normal     4004.0  1.48  0.54  0.4  1.10  1.5  1.80  3.7
+rain       2544.0  2.13  0.54  0.8  1.80  2.1  2.40  4.0
+unk          12.0  1.78  0.08  1.7  1.70  1.8  1.82  1.9
+
+---
+exit_code: 0
+elapsed_ms: 39723
+ended_at: 2026-12-14T14:25:38.684Z
+---

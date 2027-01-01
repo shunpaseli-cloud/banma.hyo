@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`for i in $(seq 1 75); do n=$(ls /workspace/banma-hyo/data_dig_lambda2/raw_jma10min | grep -c html); grep -q DONE /workspace/banma-hyo/data_dig_lambda2/jma_fetch.log && [ $n -ge 585 ] && break; sleep 10; done; ls /workspace/banma-hyo/data_dig_lambda2/raw_jma10min | grep -c html; tail -2 /workspace/banma-hyo/data_dig_lambda2/jma_fetch.log`, block_until_ms:780000});
+console.log(r.stdout);

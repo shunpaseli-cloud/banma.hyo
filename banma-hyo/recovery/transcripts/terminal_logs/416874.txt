@@ -1,0 +1,44 @@
+---
+pid: 276528
+cwd: "/workspace/banma_prevday_1214"
+command: "cd /workspace/banma_prevday_1214/ghp; git add -A && git -c user.name=\"banma-bot\" -c user.email=\"banma-bot@users.noreply.github.com\" commit -q -m \"Deploy e671225: 12/14 prevday band (L=2.8, P0=0.0mm, yhat=2.136, rain) + re-predict 12/14 R9/R11/R12 (pred-20261213T220113JST-6568a226db24; R12 BOX changed); morning version kept in prediction-history; moisture log and learned_model*.json unchanged\" && git push origin gh-pages 2>&1 | tail -2; git log --oneline | head -1; sleep 60; for u in prediction-version.json band_prevday.json learned_model.json; do curl -s https://shunpaseli-cloud.github.io/banma.hyo/$u | head -c 300; echo; done"
+status: succeeded
+started_at: 2026-12-13T13:02:01.231Z
+running_for_ms: 66547    
+---
+To https://github.com/shunpaseli-cloud/banma.hyo
+   c1ca0e3..0accc41  gh-pages -> gh-pages
+0accc41 Deploy e671225: 12/14 prevday band (L=2.8, P0=0.0mm, yhat=2.136, rain) + re-predict 12/14 R9/R11/R12 (pred-20261213T220113JST-6568a226db24; R12 BOX changed); morning version kept in prediction-history; moisture log and learned_model*.json unchanged
+{
+ "version": "pred-20261213T220113JST-6568a226db24",
+ "generated_at_asia_tokyo": "2026-12-13T22:01:13+09:00",
+ "models": {
+  "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
+  "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401ef
+{
+ "schema": "band_prevday/v1",
+ "model": {
+  "version": "band-prev-v2-20261206",
+  "coef": [
+   0.7770628077596384,
+   0.48529863341640816,
+   0.3223385080660951
+  ],
+  "names": [
+   "const",
+   "L_prev_meeting_last",
+   "log1p_P0_prevday"
+  ],
+  "threshold_wet": 1.8,
+  "threshold_heavy": 3.0,
+  "s
+<!doctype html>
+<html lang="ja">
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>ばん馬表</title>  <script type="module" crossorigin src="./assets/index-CJgSPqm7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index
+
+---
+exit_code: 0
+elapsed_ms: 66547
+ended_at: 2026-12-13T13:03:07.778Z
+---

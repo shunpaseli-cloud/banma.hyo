@@ -1,0 +1,4 @@
+import { read } from "bot/box";
+const f=await read({path:"/workspace/banma-hyo/t211_transcript.txt", limit:1000});
+const L=f.content.split("\n").filter(Boolean);
+for (const [i,l] of L.entries()) { for (const pat of ["CHECK {", "CHECK \\{", "mismatch races", "frozen models", "feature_rows_equal"]) { let k=l.indexOf(pat.replace("\\\\","")); if(k>=0 && pat!=="CHECK \\{"){ console.log(i, pat, l.slice(k, k+900).replace(/\\n/g,"\n")); break; } } }

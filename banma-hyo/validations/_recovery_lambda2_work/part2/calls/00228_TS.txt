@@ -1,0 +1,6 @@
+import { shell, read, writeFile } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const u=await checkSubscriptionUsage({} as any);
+const r=await shell({command:`cd /home/workdir/banma-hyo && ls ${O}/horse_scores_2019_2026_v4b.csv ${O}/d4b 2>&1; awk '{print $2}' ${O}/protected_before.sha256 | xargs sha256sum > ${O}/protected_before_v4b.sha256 && diff <(sort ${O}/protected_before.sha256) <(sort ${O}/protected_before_v4b.sha256) && echo SHA_SAME; grep -n "D ＋graded5\\|W=f'{OUT}/d4'\\|horse_scores_2019_2026_v4\\|startswith('D ')" ${O}/stageD_evaluate_v4mb.py`});
+console.log(JSON.stringify(u).match(/\d+(\.\d+)?% used/)?.[0], r.stdout);

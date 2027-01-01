@@ -1,0 +1,25 @@
+<cursor_untrusted_data_redacted source="TS">
+# ばん馬表 外れ構造と回避条件の深掘り（現行本番 `H_prev_all3`）
+
+作成: 2026年12月28日（日本時間）  
+対象: 2023年1月2日〜2026年12月21日・全6,979R（`≤3歳` 3,946R / `≥4歳平場` 2,927R / `重賞` 106R）  
+基準: 現行本番 `H_prev_all3`、三連単3頭BOX・600円/R。基準成績は 的中456R（6.53%）・参考回収率89.21%。
+
+## 結論
+
+1. **外れの全体像**: 0頭絡み 696R（9.97%）、1頭絡み 2,993R（42.89%）、2頭絡み 2,831R（40.56%）、3頭絡み 459R（6.58%、うち的中456R）。0頭・1頭絡みだけで全レースの52.9%を占める。絡みが少ないレースほど三連単配当が高く（0頭絡み平均 79,545円、3頭絡み 8,253円）、取りこぼしている配当は大きい。
+2. **BOX上位が揃って飛ぶレースの事前要因**: Train（2023〜2025年）と2026年テストの両方で再現したのは「レース内スコアSDが小さい（スコアが団子）」「平均年齢が若い」「過去出走数が少ない（履歴が浅い）」「BOX馬の相手が前走より強くなる」「レース番号が早い」。斤量増、休み明け・連戦、前走1着後の反動、水分とその急変、月、3位−4位差は再現しなかった。効果量はいずれも小さく（|AUC−0.5| ≦ 0.13）、単独で外れを当てられる要因ではない。
+3. **BOX外から3着内に来た馬 10,926頭の類型**: A 前走大敗巻き返し 5,252頭（48.1%）、**B 前走1〜5着なのにBOX外 4,841頭（44.3%）**、C 初出走・データ薄・長期休み明け 833頭（7.6%）。BはAとほぼ同じ規模。
+4. **B類型を押し下げた要因（≤3歳 modeled、線形寄与分解）**: 同一レースのBOX3頭平均と比べ、Train・2026年の両方で一貫してスコアを押し下げていたのは、**連勝数（horse_win_streak）、クラス昇級（class_up）、近5走着順のばらつき（last5_fin_std）、前走公式馬体重（body_weight）、近5走平均着順（last5_fin_mean）、クラス降級（class_down）、同一騎手時の平均着順、騎手勝率、近10走勝率** など。一方で前走着順そのものはBOX平均より**良い**（≤3歳で −1.05着 / −1.35着）。つまりBは「前走は良かったが、近5走の安定感・連勝実績・昇級などで割り引かれた馬」で、前走の好走が過小評価の裏返しになっている。ただし同じ押し下げは、B類型で馬券外だった馬にもほぼ同じ大きさで起きており、「押し下げられた馬のうちどれが来るか」を分ける手がかりにはなっていない（両期間で再現した差は近5走平均着順・class_up・同一騎手平均着順・斤量変化（近3走平均比）のみで、いずれも小さい）。
+5. **見送りゲート**: 2023〜2024年で候補生成 → 2025年内部検証で選抜した **2条件ゲート「上位3頭占有率 > 0.6583 かつ 1位−2位スコア差 < 1.0448SD のレースだけ購入」** は、2026年テストで 的中率 7.90%→9.09%、参考回収率 123.57%→156.02%、0頭絡み率 10.07%→9.54%、維持率 51.0% と点推定では両方改善した。ただし回収率差の95%CIはレース単位 −8.07〜+86.25pt、日別ブロック −11.67〜+96.43pt と0をまたぎ、見送った側にも的中57R（回収率89.79%）が残る。全期間では的中率 6.53%→8.30%、回収率 89.21%→111.03% で両CIとも0を上回る。**判定: 有望だが2026年テスト単独では回収率改善が統計的に確定しないため、本番反映は保留し、前向き（今後の開催）で確認する候補とする。** 単一ゲート（上位3頭占有率 > 0.6867）は2026年テストで的中率・回収率とも点推定は改善したが、CIはどちらも0をまたぎ、`≥4歳平場` では悪化した。
+
+## 定義と注意
+
+[14,876 chars — full output in outputs[5] (this session; oldest evicted); filter/slice in code instead of printing raw payloads]
+miss_deep_dive_20261228/_unified_pf.pkl (78909, 16)
+['rid', 'd', 'u', 'mem', 'x', 'y', 'fin', 'hs', 'pf', 'm', 'key', 'name', 'ufin', 'status', 'ufield', 'pf_calc']
+comeback_horse_factors_20261228/_starts_comeback_features.pkl (65063, 96)
+['rid', 'date', 'race_no', 'horse_key', 'horse', 'umaban', 'age', 'finish', 'status', 'field', 'moisture', 'band', 'top3', 'win', 'sled', 'jockey', 'layer_ja', 'h_n', 'h_top3', 'h_top3_sh', 'h_fin', 'j_n', 'j_top3_sh', 'same_prev_jockey', 'prev_bw', 'bw_today_ref', 'horse_oh', 'bw_today', 'score', 'mem', 'model_rank', 'in_box', 'placed', 'cat', 'prev_bad_ref', 'archetype_code', 'archetype', 'trifecta_pay', 'fin_eff', 'is_top3', 'is_win', 'opp_strength', 'race_mean_sled', 'rel_sled', 'has_prev', 'prev_date', 'prev_rid', 'prev_finish', 'prev_fin_eff', 'prev_field', 'prev_dnf', 'prev_moisture', 'prev_band', 'prev_sled', 'prev_rel_sled', 'prev_jockey', 'prev_j_top3_sh', 'prev_opp_strength', 'prev_layer', 'prev_bw_calc', 'bw_before_prev', 'days_since', 'career_starts', 'career_top3', 'career_win', 'career_mean_fin', 'p25_n', 'p25_top3', 'p25_win', 'p25_mean_fin', 'p25_best_fin', 'before_prev_n', 'before_prev_top3', 'band_n_cur', 'band_top3_cur', 'band_n_prev', 'band_top3_prev', 'prev_margin_sec', 'prev_bad', 'period', 'year', 'moist_diff', 'moist_absdiff', 'prev_extreme_dry', 'prev_extreme_heavy', 'prev_extreme', 'band_changed', 'band_fit_diff', 'sled_diff', 'rel_sled_diff', 'opp_diff', 'jockey_change', 'jockey_upgrade', 'prev_bw_change', 'prev_finish_ratio', 'layer_change']
+[kept] r
+[cells[5]]
+</cursor_untrusted_data_redacted>

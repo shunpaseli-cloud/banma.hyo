@@ -1,0 +1,28 @@
+2027-01-01T16:55:52+09:00
+<cursor_untrusted_data_redacted source="TS">
+NOTES.md
+outputs
+scripts
+build_meta.json
+candidate_hits.csv
+candidates.json
+candidates_summary.csv
+diagnosis.json
+diagnosis_slices.csv
+horse_rows.csv
+leakage_audit.json
+preregistration.json
+race_level.csv
+rid,date,year,layer,method,recommended,leak1049,umaban,name,pred_rank,pred_score,score_frac,finish,status,in_official_top3,in_box,role,near_type,popularity,age,sled_weight,body_weight,est_moist,sex_male,horse_prev_fin_mean,last5_fin_mean,last5_fin_std,horse_win_rate_10,jockey_win_rate_100,same_jockey_fin_mean,same_moist_bucket_fin_mean,sled_change_prev,class_rel,class_step,q_now,prev_q,prev_fin_group
+20230102-R01,2023-01-02,2023,O_normal,card_score_age4_M1,0,0,4,ホクショウケンシ,1,0.09951284351848359,1.0,9,finished,0,1,box_miss,zero_of_three,3,6,660,1053,2.2,1,0.33819444444444446,0.45809523809523806,0.3217638463051989,0,0.08,0.1428571428571429,0.33399470899470896,0,lower,kumi,0.23668639053254428,0.2307692307692307,2-3
+60 ['rid', 'date', 'year', 'layer', 'subtype', 'method', 'recommended', 'leak1049', 'field_size', 'current_order', 'current_box', 'card_order', 'official_top3']
+Counter({'graded5_recon': 46, 'card_fallback_no_graded_model': 14})
+20230430-R11 card_fallback_no_graded_model
+scripts/01_build_horse_rows.py:109:        method = g["method"]
+scripts/01_build_horse_rows.py:120:            if layer == "O_graded" and g["src"] == "graded5_recon":
+scripts/01_build_horse_rows.py:179:            "method": method,
+scripts/01_build_horse_rows.py:225:                "method": method,
+scripts/03_candidates.py:388:            "pred_rank_score": "walk-forward production method, prior data only",
+[kept] r
+[cells[9]]
+</cursor_untrusted_data_redacted>

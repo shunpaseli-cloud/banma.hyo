@@ -1,0 +1,52 @@
+2027-01-01T22:07:47+09:00
+<cursor_untrusted_data_redacted source="TS">
+34 dump_features.mjs
+// Walk-forward feature dump using UNMODIFIED production Lambda code (read-only import).
+import fs from 'node:fs';
+const E='/workspace/banma_confidence_backtest_2023_2026/engine/';
+const {featureVec,finScore,moistBucket,winStreak,isGradeRace,FEATURE_NAMES,LAMBDA}=await import(E+'learnCore.js');
+const {isMemrobo}=await import(E+'memrobo.js');
+const {setMeasuredMoisture}=await import(E+'moisture.js');
+const GRADE=JSON.parse(fs.readFileSync(E+'data/grade_races.json'));
+const races=JSON.parse(fs.readFileSync('/workspace/banma_confidence_backtest_2023_2026/canonical_races.json'));
+races.sort((a,b)=>a.race_id<b.race_id?-1:1);
+const START=process.env.START||'0000',NOJK=process.env.NOJK==='1',MMODE=process.env.MMODE||'lag',OUTF=process.env.OUTF||'horse_rows.json';
+for(let i=races.length-1;i>=0;i--)if(races[i].date<START)races.splice(i,1);
+const dayMed={};{const t={};for(const r of races)(t[r.date]||=[]).push(r.moisture);for(const[k,v]of Object.entries(t)){v.sort((a,b)=>a-b);dayMed[k]=v[Math.floor(v.length/2)]}}
+const key=e=>String(e.name).normalize('NFKC').replace(/[\s\u3000]/g,'')+'|'+e.birth_date;
+const hist=new Map(),jW=new Map(),jC=new Map();let lastM=null;const out=[];
+const byDay={};for(const r of races)(byDay[r.date]||=[]).push(r);
+for(const d of Object.keys(byDay).sort()){
+ const pend=[];
+ for(const r of byDay[d]){
+  const mpre=MMODE==='daymed'?dayMed[d]:MMODE==='first'?byDay[d][0].moisture:(lastM??1.6);  // prestart: previous race's published measured moisture (first race ever: production default 1.6)
+  setMeasuredMoisture(mpre);const n=r.entries.length,g=isGradeRace(r.race_id,r.name,GRADE);
+  for(const e of r.entries){const h=hist.get(key(e))||[],jk=NOJK?null:e.jockey,jw=jW.get(jk)||[];
+   const {finish,status,...known}=e;
+   const x=featureVec(known,r.race_id,n,{jockeyCount:jC.get(jk)||0,jockey:jk,hist:h,jockeyWins:jw,isGrade:g});
+   out.push({rid:r.race_id,d,u:e.umaban,mem:isMemrobo(e)?1:0,x:x.map(v=>Number.isNaN(v)?null:v),y:Number.isInteger(finish)?finScore(finish,n):null,fin:Number.isInteger(finish)?finish:null,hs:winStreak(h.map(v=>v.y===1)),pf:h.length?x[12]:null,m:mpre});
+   if(Number.isInteger(finish))pend.push({k:key(e),jk,y:finScore(finish,n),mb:moistBucket(mpre),sl:e.sled_weight,w:finish===1?1:0});
+  }
+  lastM=r.moisture;
+ }
+ // production trainChronological semantics: history updated only after the whole racing date
+ for(const p of pend){if(p.jk){jC.set(p.jk,(jC.get(p.jk)||0)+1);const a=jW.get(p.jk)||[];a.push(p.w);jW.set(p.jk,a)}
+  const h=hist.get(p.k)||[];h.push({y:p.y,jk:p.jk,mb:p.mb,sl:p.sl==null?null:+p.sl});hist.set(p.k,h)}
+}
+fs.writeFileSync(OUTF,JSON.stringify({features:FEATURE_NAMES,lambda:LAMBDA,rows:out}));
+console.log('rows',out.length,'races',races.length,'lambda',LAMBDA);
+before-nearest-pred-20261108T064209JST-5e5a68d2cf47
+card4-20261109T195011JST-f488b7eea55e
+legacy-20261106T190648
+nearest-20261108T120237JST-e4a85bb69aad
+nearest-20261108T120807JST-bcf443b07628
+35
+races_1770.json
+races_1771.json
+races_1772.json
+races_1773.json
+races_1774.json
+25
+[kept] r
+[cells[6]]
+</cursor_untrusted_data_redacted>

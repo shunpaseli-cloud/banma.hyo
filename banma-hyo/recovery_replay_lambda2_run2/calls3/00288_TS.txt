@@ -1,0 +1,16 @@
+import { shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const r=await shell({command:`cd ${O}; test -e stageB_features_a22.py && echo EXISTS && exit 1; python3 - <<'E'
+s=open('stageB_features_v3mb.py',encoding='utf-8').read()
+s=s.replace('"""【水分差し替え版','"""【a22版: 入力を2022年1月2日以降の開催だけに絞る（既存の学習記録と同じ履歴の始まり。2023年以降のレースの特徴量に使う）。それ以外は stageB_features_v3mb.py と同じ】\\n【水分差し替え版',1)
+s=s.replace("if os.path.exists(f'{OUT}/B_feat_v3mb.pkl'): raise SystemExit('段階Bは済み')","if os.path.exists(f'{OUT}/B_feat_v3mb_a22.pkl'): raise SystemExit('a22は済み')")
+assert "R=R.set_index('rid')" in s
+s=s.replace("R=R.set_index('rid')","R=R[R.date.astype(str)>='2022-01-02'].copy(); H=H[H.rid.isin(set(R.rid))].copy()\\nR=R.set_index('rid')",1)
+assert s.count("F.to_pickle(f'{OUT}/B_feat_v3mb.pkl'); RR.to_pickle(f'{OUT}/B_race_v3mb.pkl')")==1
+s=s.replace("F.to_pickle(f'{OUT}/B_feat_v3mb.pkl'); RR.to_pickle(f'{OUT}/B_race_v3mb.pkl')","F.to_pickle(f'{OUT}/B_feat_v3mb_a22.pkl'); RR.to_pickle(f'{OUT}/B_race_v3mb_a22.pkl')")
+assert 'B_feat_v3mb.pkl' not in s.split('"""',2)[2].replace("B_feat_v3mb_a22",""), 'leftover'
+open('stageB_features_a22.py','w',encoding='utf-8').write(s)
+E
+grep -n "a22\\|2022-01-02" stageB_features_a22.py | head; nohup env PYTHONDONTWRITEBYTECODE=1 python3 stageB_features_a22.py > log_a22.txt 2>&1 &
+echo started`,block_until_ms:60000});
+console.log(r.stdout,r.stderr.slice(-600));

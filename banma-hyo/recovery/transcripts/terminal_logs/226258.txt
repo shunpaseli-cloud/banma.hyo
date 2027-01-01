@@ -1,0 +1,50 @@
+---
+pid: 1348851
+cwd: "/home/workdir/banma-hyo/validations/confidence_ev_redesign_20270101"
+command: "cd /home/workdir/banma-hyo/validations/confidence_ev_redesign_20270101 && cat > preregistered_addendum.json <<'EOF'\n{\n \"written_at\": \"before evaluation\",\n \"note\": \"preregistered.json は書き換えない。選択期間の Brier では校正なし（none）が最小だったが、依頼は「層ごとに校正」なので、表示用の当たる確率は層別方式のうち選択期間 Brier が小さい platt_layer も併記する。期待値は事前登録どおり none の確率を主とし、platt_layer を使った版も併記する。評価期間はまだ見ていない。\",\n \"layer_calibration_for_display\": \"platt_layer\",\n \"selection_brier\": {\"none\": 0.053083, \"platt_layer\": 0.053195, \"platt_global\": 0.053197, \"iso_layer\": 0.055600, \"iso_global\": 0.055881},\n \"note_graded\": \"重賞は選択期間の的中が30未満のため、層別校正では全体の校正で代替\"\n}\nEOF\ncat run_confidence_ev.py evaluate_part.py > run_evaluate.py && python3 run_evaluate.py evaluate"
+title: "Write addendum and run forward evaluation"
+status: failed   
+started_at: 2027-01-01T11:03:57.742Z
+running_for_ms: 798223   
+---
+start evaluate 2027-01-01 20:03:59
+smear 0.7247483038509227 smear_tri 2.165464170271723 smear_alt 3.5745552823901865 sep beta [3.6242016200068243, 0.43011086878250415, 0.5771339670107692, -2.9913297868323134]
+baseline {'races': 5191, 'hits': 362, 'roi': np.float64(96.59), 'zero': 532}
+prev table reproduced 16 True
+                  model  auc_hit  spearman_score_hit  auc_≤3歳  auc_≥4歳平場  auc_重賞  auc_2024  auc_2025  auc_2026    brier  logloss  mean_pred  actual  mean_pred_≤3歳  actual_≤3歳  mean_pred_≥4歳平場  actual_≥4歳平場  mean_pred_重賞  actual_重賞
+0          frozen_logit   0.6119              0.0988   0.5719     0.5932  0.7718    0.6148    0.6132    0.6056      NaN      NaN        NaN     NaN            NaN         NaN              NaN           NaN           NaN        NaN
+1                 p_raw   0.6131              0.0998   0.5804     0.5921  0.7758    0.6121    0.6173    0.6064  0.06410  0.24903     0.0582  0.0697         0.0450      0.0557           0.0738        0.0879        0.1150     0.0886
+2         p_prereg_none   0.6131              0.0998   0.5804     0.5921  0.7758    0.6121    0.6173    0.6064  0.06410  0.24903     0.0582  0.0697         0.0450      0.0557           0.0738        0.0879        0.1150     0.0886
+3   p_layer_platt_layer   0.6145              0.1010   0.5804     0.5921  0.7758    0.6136    0.6167    0.6099  0.06449  0.25061     0.0528  0.0697         0.0431      0.0557           0.0647        0.0879        0.0811     0.0886
+4        p_platt_global   0.6131              0.0998   0.5804     0.5921  0.7758    0.6121    0.6173    0.6064  0.06439  0.24982     0.0534  0.0697         0.0458      0.0557           0.0626        0.0879        0.0811     0.0886
+5  p_resid_layer_nfield   0.5612              0.0540   0.5608     0.5523  0.6567    0.5477    0.5612    0.5675  0.23466  0.67027    -0.0627  0.0697        -0.0846      0.0557          -0.0401        0.0879        0.1231     0.0886
+6             ev_prereg   0.5720              0.0635   0.5543     0.5384  0.4583    0.5565    0.5600    0.5867      NaN      NaN        NaN     NaN            NaN         NaN              NaN           NaN           NaN        NaN
+7          ev_layer_cal   0.5101              0.0089   0.5393     0.4458  0.3810    0.4796    0.4837    0.5505      NaN      NaN        NaN     NaN            NaN         NaN              NaN           NaN           NaN        NaN
+8         ev_alt_payout   0.5453              0.0400   0.5468     0.5407  0.5873    0.5402    0.5599    0.5305      NaN      NaN        NaN     NaN            NaN         NaN              NaN           NaN           NaN        NaN
+9              pred_pay   0.4137             -0.0762   0.4447     0.4246  0.2540    0.4030    0.4015    0.4298      NaN      NaN        NaN     NaN            NaN         NaN              NaN           NaN           NaN        NaN
+brier constant 0.06487
+                    score  spearman_n_field  auc_hit    mean_≤3歳  mean_≥4歳平場    mean_重賞
+0   prev_frozen_hit_logit            -0.469   0.6119      0.0452      0.0743     0.1430
+1                   p_raw            -0.530   0.6131      0.0450      0.0738     0.1150
+2             p_layer_cal            -0.490   0.6145      0.0431      0.0647     0.0811
+3               ev_prereg             0.042   0.5720      0.8781      1.1160     1.2127
+4                pred_pay             0.792   0.4137  13013.6766  10173.4945  9281.4170
+5    p_resid_layer_nfield            -0.035   0.5612     -0.0846     -0.0401     0.1231
+6  rel_p_within_layer_pct            -0.557   0.5954      0.4177      0.4609     0.5544
+     target    model  chosen  spearman_hit_races  n_hit  spearman_all_vs_tri  spearman_hit_2024  n_hit_2024  spearman_hit_2025  n_hit_2025  spearman_hit_2026  n_hit_2026  spearman_hit_≤3歳  n_hit_≤3歳  spearman_hit_≥4歳平場  n_hit_≥4歳平場  spearman_hit_重賞  n_hit_重賞
+0  hit_only    ridge     0.0              0.3829  362.0               0.1623             0.3474        91.0             0.4746       133.0             0.3344       138.0            0.2075      163.0              0.2484        192.0          -0.0357       7.0
+1  hit_only     gbdt     0.0              0.3107  362.0               0.1777             0.3301        91.0             0.3656       133.0             0.2329       138.0            0.1875      163.0              0.1929        192.0           0.5000       7.0
+2       all    ridge     1.0              0.3415  362.0               0.2362             0.2448        91.0             0.4344       133.0             0.2910       138.0            0.2502      163.0              0.2437        192.0           0.0714       7.0
+3       all     gbdt     0.0              0.3365  362.0               0.2461             0.3069        91.0             0.3749       133.0             0.2778       138.0            0.2944      163.0              0.2229        192.0           0.0000       7.0
+4       ref  n_field     NaN              0.2319    NaN                  NaN                NaN         NaN                NaN         NaN                NaN         NaN               NaN        NaN                 NaN          NaN              NaN       NaN
+Traceback (most recent call last):
+  File "/home/workdir/banma-hyo/validations/confidence_ev_redesign_20270101/run_evaluate.py", line 425, in <module>
+    mh=m&hitR
+       ~^~~~~
+ValueError: operands could not be broadcast together with shapes (12195,) (5191,) 
+
+---
+exit_code: 1
+elapsed_ms: 798223
+ended_at: 2027-01-01T11:17:15.965Z
+---

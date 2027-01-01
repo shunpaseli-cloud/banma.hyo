@@ -1,0 +1,114 @@
+<cursor_untrusted_data_redacted source="TS">
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""雨帯×slow×4頭BOX 固定ルールの影の記録用スクリプト（読み取り専用入力、出力は --out のCSVと標準出力だけ）。
+
+入力:
+  --date YYYY-MM-DD          対象日
+  --scores CSV               本番 H_prev_all3 のスコア。列: race_id(またはrid), umaban, score, [in_box], [pred_rank], [name]
+                             （shadow_records/.../horse_scores.csv と同じ形式）。in_box が無ければスコア上位3頭をBOXとみなす。
+  --card JSON                その日の出走表（banma-racecard-v1、racecards/racecard_YYYY-MM-DD.json）。馬名と取消の確認に使う。省略時は --scores の name 列。
+  --moisture 値              発走前の水分予測（%）。省略時は --band-prevday の days[date].yhat を使う。
+  --band-prevday JSON        band_prevday.json（既定: results_20261228_21/repo/frontend/src/data/band_prevday.json）
+  --version hist|orig        hist=2019〜2022年走歴で補う版、orig=補わない版
+  --extra-results CSV ...    12月21日より後の確定成績を足す（列: rid,date,layer,umaban,name,[horse_key],time_sec,moisture,sled,status）
+  --out CSV                  出力先（既存ファイルがあれば書かずに終了）
+処理:
+  1) 対象日より前の走歴だけを使い、走破タイム ~ 水分 + 水分^2 + 橇重量 + 層ダミー を月ごとに拡大窓で推定（各月初日より前のデータのみ、
+     最初の月は日ごと）し、補正タイム = 実タイム − 予測 を作る（12月28日 build_time_features.py と同じ定義）。
+  2) 各出走馬の近3走（対象日より前、タイムあり）から z_time_w3（加重0.5/0.3/0.2）と z_time_best3（最小）を作り、
+     欠測はレース内中央値、レース内で符号反転z化。
+  3) slow = −（BOX 3頭のz平均）。発走前水分が frozen_rule.json の帯に入り、slow ≥ 閾値なら、BOX外でスコア最上位の馬を4頭目に足す。
+"""
+import argparse, json, os, sys, numpy as np, pandas as pd
+V='/home/workdir/banma-hyo/validations'
+HERE=os.path.dirname(os.path.abspath(__file__))
+ENR=f'{V}/zero_hit_structure_deep_dive_20261228/_horses_enriched2.pkl'
+HIST='/home/workdir/banma-hyo/data_dig_lambda2/outputs/a_history_2019_2022_v2.csv'
+BANDPREV='/home/workdir/banma-hyo/results_20261228_21/repo/frontend/src/data/band_prevday.json'
+LAYERS=['≤3歳','≥4歳平場','重賞']
+
+def load_history(version, extra):
+    H=pd.read_pickle(ENR)
+    z=H[['rid','date','layer','umaban','horse','horse_key','status','time_sec','moisture','sled']].copy()
+    z['ok']=z.time_sec.notna()&z.status.isin(['finished'])
+    parts=[]
+    if version=='hist':
+        A=pd.read_csv(HIST); A=A[A.date<'2023-01-01'].copy()
+        g=A.groupby('rid'); grade=g.pre_race_name.first().fillna('').str.match(r'^第[０-９0-9]+回'); maxage=g.pre_age.max()
+        lay=dict(zip(grade.index,np.where(grade,'重賞',np.where(maxage<=3,'≤3歳','≥4歳平場'))))
+        parts.append(pd.DataFrame(dict(rid=A.rid,date=A.date,layer=A.rid.map(lay),umaban=A.umaban,horse=A.horse,
+            horse_key=A.horse_key.str.replace('_','|',n=1,regex=False),status=np.where(A.post_time_sec.notna(),'finished','other'),
+            time_sec=A.post_time_sec,moisture=A.post_moisture_pct,sled=A.pre_sled_kg,ok=A.post_time_sec.notna())))
+    parts.append(z)
+    for p in extra or []:
+        E=pd.read_csv(p)
+        if 'horse' not in E and 'name' in E: E['horse']=E['name']
+        if 'horse_key' not in E: E['horse_key']=None
+        E['ok']=E.time_sec.notna()&(E.status.fillna('finished')=='finished')
+        parts.append(E[['rid','date','layer','umaban','horse','horse_key','status','time_sec','moisture','sled','ok']])
+    z=pd.concat(parts,ignore_index=True)
+    # horse_key が無い行（追加成績）は、同名で最も新しい既知キーを使う
+[14,996 chars — full output in outputs[1] (this session; oldest evicted); filter/slice in code instead of printing raw payloads]
+shadow_records/prod_backfill_20261228_30/days/20261229/b1/horses.csv 10070
+shadow_records/prod_backfill_20261228_30/days/20261229/b1/manifest.json 1353
+shadow_records/prod_backfill_20261228_30/days/20261229/b1/races.csv 681
+shadow_records/prod_backfill_20261228_30/days/20261229/prod/horses.csv 12146
+shadow_records/prod_backfill_20261228_30/days/20261229/prod/manifest.json 2887
+shadow_records/prod_backfill_20261228_30/days/20261229/prod/races.csv 2508
+shadow_records/prod_backfill_20261228_30/days/20261229/prod/rows.json 278085
+shadow_records/prod_backfill_20261228_30/days/20261230/add4_heavy_graded/manifest.json 437
+shadow_records/prod_backfill_20261228_30/days/20261230/add4_heavy_graded/races.csv 230
+shadow_records/prod_backfill_20261228_30/days/20261230/b1/horses.csv 11128
+shadow_records/prod_backfill_20261228_30/days/20261230/b1/manifest.json 1581
+shadow_records/prod_backfill_20261228_30/days/20261230/b1/races.csv 678
+shadow_records/prod_backfill_20261228_30/days/20261230/prod/horses.csv 12358
+shadow_records/prod_backfill_20261228_30/days/20261230/prod/manifest.json 3102
+shadow_records/prod_backfill_20261228_30/days/20261230/prod/races.csv 2256
+shadow_records/prod_backfill_20261228_30/days/20261230/prod/rows.json 270209
+shadow_records/_dryrun/settle/ledger.csv
+
+shadow_records/_dryrun/add4_heavy_graded/:
+20261228
+20261229
+20261230
+
+shadow_records/_dryrun/b1/:
+20261228
+20261229
+20261230
+
+shadow_records/_dryrun/live_test_20270101/:
+add4_heavy_graded
+b1
+prod
+settle
+
+shadow_records/_dryrun/prod/:
+20261228
+20261229
+20261230
+
+shadow_records/_dryrun/settle/:
+20261228
+20261229
+20261230
+ledger.csv
+
+shadow_records/_dryrun/settle/20261228:
+official_results_093341.json
+settle_093341.json
+summary_093341.md
+
+shadow_records/_dryrun/settle/20261229:
+official_results_093410.json
+settle_093410.json
+summary_093410.md
+
+shadow_records/_dryrun/settle/20261230:
+official_results_093439.json
+settle_093439.json
+summary_093439.md
+[kept] a, b
+[cells[1]]
+</cursor_untrusted_data_redacted>

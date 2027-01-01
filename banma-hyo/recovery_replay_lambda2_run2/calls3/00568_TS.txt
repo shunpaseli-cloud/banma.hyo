@@ -1,0 +1,5 @@
+import { shell } from "bot/box";
+import { checkSubscriptionUsage } from "bot/support";
+const W="/workspace/banma-hyo/validations/h_pipeline_extend_20270101/age4flat_lambda2";
+const [u,r]=await Promise.all([checkSubscriptionUsage({} as any).then(String).catch(String), shell({command:`cd /workspace && sha256sum -c ${W}/protected_3files_start.sha256 | grep -c ': OK$'; K=/workspace/banma_band_winner_profiles/prevday_v2/kit; ls $K/frozen | head; head -60 $K/README_v2.md; ls /workspace/banma_rain_review_20261206 /workspace/banma_exp_anchor_gap/scripts 2>&1 | head -40; ls /workspace/anauma/chaos_lambda 2>&1 | head`})]);
+console.log(u.slice(0,90)); console.log(r.stdout.slice(0,9000));

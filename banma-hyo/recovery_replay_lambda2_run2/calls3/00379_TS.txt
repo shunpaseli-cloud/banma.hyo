@@ -1,0 +1,12 @@
+import { read, writeFile, shell } from "bot/box";
+const O="/home/workdir/banma-hyo/validations/moisture_backfill_2019_2022_lambda2";
+const fsrc=(await read({path:O+"/stageB_features_a22.py",limit:1000})).content;
+const psrc=(await read({path:O+"/stageB_patch_a22.py",limit:1000})).content;
+for (const [tag,anc,ja] of [["a23","2023-01-02","2023年1月2日"],["a24","2024-01-02","2024年1月2日"],["a25","2025-01-02","2025年1月2日"]]) {
+  const hdr=`# 長い履歴の診断用の写し: stageB_*_a22.py の「a22」を「${tag}」、起点 2022-01-02 を ${anc} に置き換えただけ（既存ファイルは上書きしない）\n`;
+  const conv=(s:string)=>s.split("a22").join(tag).split("2022-01-02").join(anc).split("2022年1月2日").join(ja).replace("# -*- coding: utf-8 -*-\n","# -*- coding: utf-8 -*-\n"+hdr);
+  await writeFile({path:`${O}/stageB_features_${tag}.py`,contents:conv(fsrc)});
+  await writeFile({path:`${O}/stageB_patch_${tag}.py`,contents:conv(psrc)});
+}
+const r=await shell({command:`cd ${O}; (for t in a23 a24 a25; do (PYTHONDONTWRITEBYTECODE=1 python3 stageB_features_$t.py > s10_build_$t.log 2>&1 && PYTHONDONTWRITEBYTECODE=1 python3 stageB_patch_$t.py >> s10_build_$t.log 2>&1; echo "exit $?" >> s10_build_$t.log) & done; wait); for t in a23 a24 a25; do tail -n 2 s10_build_$t.log; done`,block_until_ms:780000});
+console.log(r.stdout.slice(-1500));

@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+const r=await shell({command:`cd /workspace/banma_age4_graded_analysis; wc -l analyze_graded.py; grep -n "def \\|min_train\\|n_train\\|fit\\|truncat\\|2022\\|40\\|C=\\|LogisticRegression\\|StandardScaler\\|date <\\|<  *d\\|prior" analyze_graded.py | head -50; python3 -c "
+import pandas as pd;G=pd.read_csv('graded_walkforward_predictions.csv');print(len(G),G.date.min(),G.date.max());print(G.groupby('model_fitted').date.agg(['min','max','count']));print(G.history_truncated.value_counts());print(G.groupby(G.date.str[:4]).n_train.max())"`,block_until_ms:60000});
+console.log(r.stdout.slice(0,6000));

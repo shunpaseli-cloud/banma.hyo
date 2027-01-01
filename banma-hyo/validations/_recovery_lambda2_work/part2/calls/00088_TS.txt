@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+const B="/home/workdir/banma-hyo";
+const r=await shell({command:`cd ${B}/validations/continuous_moisture_feature_20261228; wc -l engine.py; ls; cat engine.py`});
+console.log(r.stdout.slice(0,26000));

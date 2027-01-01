@@ -1,0 +1,4 @@
+import { shell } from "bot/box";
+await new Promise(r=>setTimeout(r,150000));
+const r=await shell({command:`tail -2 /workspace/banma-hyo/data_dig_lambda2/official/fetch.log; ls /workspace/banma-hyo/data_dig_lambda2/raw_jma10min | wc -l`});
+console.log(r.stdout);

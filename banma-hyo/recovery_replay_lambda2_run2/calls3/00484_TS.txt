@@ -1,0 +1,3 @@
+import { shell } from "bot/box";
+const r=await shell({command:`for d in /workspace/banma_band_winner_profiles/shared /workspace/banma_heavy_track/explore_loop_20261201/scripts /workspace/banma_fieldlevel/scripts /workspace/banma_card_horse_score_experiment; do echo "## $d"; ls $d | head -40; done; echo; rg -n "^def load|json.load|open\\(" /workspace/banma_heavy_track/explore_loop_20261201/scripts/o_engine.py 2>/dev/null | head; ls /workspace/banma_*/**/o_engine.py 2>/dev/null; rg -ln "def load" --glob 'o_engine.py' /workspace 2>/dev/null | head`});
+console.log(r.stdout.slice(0,6000));

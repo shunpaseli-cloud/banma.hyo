@@ -1,0 +1,47 @@
+---
+pid: 870819
+cwd: "/home/workdir/banma-hyo/validations/miss_deep_dive_20261228"
+command: "cd /home/workdir/banma-v2-rebuild/experiments && (nohup sh -c '../.venv/bin/python run_forward_eval.py > outputs/run_forward_eval.log 2>&1; ../.venv/bin/python rebuild_impact.py > outputs/rebuild_impact.log 2>&1' &) ; sleep 60; cat outputs/run_forward_eval.log | tail -c 9000; python3 -c \"\nimport json; m=json.load(open('outputs/forward_features_meta.json')); print(m['prev_bw_missing_rows'])\""
+status: succeeded
+started_at: 2026-12-31T23:58:02.866Z
+running_for_ms: 60066    
+---
+Traceback (most recent call last):
+  File "/home/workdir/banma-v2-rebuild/experiments/run_forward_eval.py", line 79, in <module>
+    main()
+    ~~~~^^
+  File "/home/workdir/banma-v2-rebuild/experiments/run_forward_eval.py", line 36, in main
+    df["score"] = FS.blend_score(df)
+                  ~~~~~~~~~~~~~~^^^^
+  File "/home/workdir/banma-v2-rebuild/experiments/frozen_scoring.py", line 61, in blend_score
+    a = pd.Series(score_model("NP_P2_base_bag", df)).groupby(df.rid.values).rank(pct=True).values
+                  ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/workdir/banma-v2-rebuild/experiments/frozen_scoring.py", line 50, in score_model
+    X = obj["pp"].transform(df).fillna(-999.0)
+        ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/workdir/banma-v2-rebuild/experiments/frozen_scoring.py", line 27, in transform
+    X = super().transform(d)
+  File "/home/workdir/banma-v2-rebuild/experiments/features.py", line 133, in transform
+    return self._base(d)[self.columns_]
+           ~~~~~~~~~~^^^
+  File "/home/workdir/banma-v2-rebuild/experiments/train_phase2.py", line 51, in _base
+    X = super()._base(d)
+  File "/home/workdir/banma-v2-rebuild/experiments/features.py", line 119, in _base
+    X = d[BASE_FEATURES + REL_FEATURES].astype(float).copy()
+        ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/frame.py", line 4384, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/indexes/base.py", line 6302, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/pandas/core/indexes/base.py", line 6355, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['p_top3_sh__z', 'p_top3_sh__rp', 'p_top3_sh__dm', 'p_top3_sh__gap', 'p_win_sh__z', 'p_win_sh__rp', 'p_win_sh__dm', 'p_win_sh__gap', 'pair_n__z', 'pair_n__rp', 'pair_n__dm', 'pair_n__gap'] not in index"
+[{'rid': '20261229-R02', 'umaban': 3, 'horse': 'アアモンドタイガー'}, {'rid': '20261230-R01', 'umaban': 3, 'horse': 'ジェイレディ'}, {'rid': '20261230-R02', 'umaban': 2, 'horse': 'マルモロングラン'}, {'rid': '20261230-R03', 'umaban': 9, 'horse': 'トカチキャップ'}, {'rid': '20261230-R04', 'umaban': 4, 'horse': 'ホクショウジェイク'}, {'rid': '20261230-R06', 'umaban': 10, 'horse': 'キンノロナ'}, {'rid': '20261230-R07', 'umaban': 2, 'horse': 'ジェイノヒメ'}, {'rid': '20270102-R02', 'umaban': 4, 'horse': 'ファンタジスタ'}, {'rid': '20270102-R03', 'umaban': 1, 'horse': 'ロイヤルノチカラ'}, {'rid': '20270102-R03', 'umaban': 4, 'horse': 'キタサカエアイ'}, {'rid': '20270102-R05', 'umaban': 4, 'horse': 'ガッツワン'}, {'rid': '20270102-R06', 'umaban': 1, 'horse': 'モンスター'}, {'rid': '20270102-R06', 'umaban': 4, 'horse': 'トマランサーレンカ'}, {'rid': '20270102-R06', 'umaban': 5, 'horse': 'ジェイノダイジン'}, {'rid': '20270102-R07', 'umaban': 1, 'horse': 'アオタイショウ'}, {'rid': '20270102-R07', 'umaban': 2, 'horse': 'サカノキヨマル'}, {'rid': '20270102-R07', 'umaban': 3, 'horse': 'シンザンパワー'}, {'rid': '20270102-R07', 'umaban': 5, 'horse': 'シブカツエース'}, {'rid': '20270102-R07', 'umaban': 7, 'horse': 'ホクショウゴールド'}, {'rid': '20270102-R07', 'umaban': 8, 'horse': 'オシャレワアシモト'}, {'rid': '20270102-R07', 'umaban': 9, 'horse': 'メトーフウマ'}, {'rid': '20270102-R07', 'umaban': 10, 'horse': 'コトブキ'}, {'rid': '20270102-R09', 'umaban': 2, 'horse': 'クリスタルティアラ'}, {'rid': '20270102-R10', 'umaban': 1, 'horse': 'キタノトップエース'}, {'rid': '20270102-R11', 'umaban': 2, 'horse': 'ジェイマキシマム'}, {'rid': '20270102-R11', 'umaban': 3, 'horse': 'アシュラダイマオー'}, {'rid': '20270102-R11', 'umaban': 8, 'horse': 'ミヤビハヤブサ'}, {'rid': '20270102-R11', 'umaban': 9, 'horse': 'ツカサタロウ'}, {'rid': '20270102-R11', 'umaban': 10, 'horse': 'ホクショウサクラ'}]
+
+---
+exit_code: 0
+elapsed_ms: 60066
+ended_at: 2026-12-31T23:59:02.932Z
+---

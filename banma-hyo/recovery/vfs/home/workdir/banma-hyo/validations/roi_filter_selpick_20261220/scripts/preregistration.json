@@ -1,0 +1,20 @@
+{
+  "registered_before_evaluating_confirm_and_recent": true,
+  "selection_period": ["2023-01-02", "2024-12-31"],
+  "bases": {"A": "SEL_PICK (Y=PROD S2>=3.0 on, O_normal=O_H50, O_graded=PROD)", "B": "SEL_PICK S2 off (fully point-in-time)"},
+  "candidate_families": {
+    "C_transplant": ["C_layer80", "C_cell80", "C_cell100", "C_cellm80 (same as 12/1 experiment, expanding walk-forward over strictly earlier meeting days, minn 150/100)"],
+    "C_grid": "cell in {layer, layer x fieldbucket, layer x fieldbucket x wet(LAG>=1.8), layer x moisture-band(LAG)} x thr in {0.7,0.8,0.9,1.0,1.1} x minn in {50,100,150} (wet grid uses fieldbucket x wet)",
+    "layer": ["only_Y", "only_O", "only_G", "skip_G", "skip_O", "skip_Y"],
+    "layer_x_field": "only/skip layer AND field in {<=8, 9, 10, <=9}",
+    "moisture_LAG": "LAG band dry(<1.3)/normal[1.3,1.8)/slightly_wet[1.8,2.5)/wet>=2.5 and combos; optionally x layer",
+    "moisture_yhat_prevday": "yhat bands / yhat>=1.8 / yhat>=2.5 / yhat<2.5; optionally x layer (first meeting day 2023-01-02 yhat missing -> bet)",
+    "confidence": "within-layer selection-period quantiles q in {0.2,0.3,0.4,0.5,0.6,0.7,0.8} of pbox (PL prob of chosen box), gap14, gap34, top3mass (keep >= thr) and entropy (keep <= thr); scope all (graded always bet) or within one layer (others always bet)",
+    "confidence_x_layer_filter": "only_Y / skip_O combined with confidence on remaining races"
+  },
+  "selection_rule": "For each base and each band of purchase rate on the SELECTION period (>=50%, 25-50%, 10-25%), the pre-registered winner is the candidate with the highest SELECTION-period ROI per bet (tie: more bets, then name). Candidates with <30 selection bets excluded. Also record selection composite (hits + 0.5*ROI%) winner per band as secondary.",
+  "evaluation": "confirm 2025-01-01..2026-11-07 (3,175R), recent 2026-11-08..2026-12-14 (192R), slump 2026-11-21..2026-12-14 (144R); 600 yen/R trifecta 3-horse box; ROI per bet; composite = hits + 0.5*ROI%",
+  "post_hoc": "best confirm-period ROI per band is reported separately and explicitly labelled post-hoc",
+  "statistics": "meeting-day block bootstrap 1000 reps seed 20261206; ROI diff (per bet) and hit-rate diff (hits per race, and hits per bet) 95% CI; top1/top3 hit-excluded ROI",
+  "leak_check": "scramble finishes/payouts of all races dated >= 2025-01-01; recompute walk-forward C bets, thresholds and winners; decisions/selection on dates < 2025-01-01 must be identical"
+}

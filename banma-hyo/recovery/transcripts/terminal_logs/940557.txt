@@ -1,0 +1,29 @@
+---
+pid: 171797
+cwd: "/workspace/banma-confidence-dates"
+command: "gh pr view 5 --json baseRefName,headRefName,state,url && python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,shutil,urllib.request\npages=Path('/workspace/banma-confidence-date-pages');artifact=Path('/workspace/banma-readable-light-ui-build')\nbefore={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in pages.glob('*.json')}\nlive={}\nfor name in before:\n    request=urllib.request.Request('https://shunpaseli-cloud.github.io/banma.hyo/'+name,headers={'Cache-Control':'no-cache'})\n    with urllib.request.urlopen(request,timeout=30) as response:live[name]=hashlib.sha256(response.read()).hexdigest()\nassert live==before,(live,before)\nPath('/workspace/banma-ui-live-data-before.json').write_text(json.dumps(before,indent=2)+'\\n')\nshutil.copy2(artifact/'index.html',pages/'index.html');shutil.copy2(artifact/'index.html',pages/'404.html')\nfor p in (artifact/'assets').iterdir():\n    if p.suffix in ('.js','.css'):shutil.copy2(p,pages/'assets'/p.name)\nassert before=={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in pages.glob('*.json')}\nprint('Preserved all live JSONs:',len(before));print('New JS/CSS copied:',len(list((artifact/'assets').iterdir())))\nPY\ngit -C /workspace/banma-confidence-date-pages status --short"
+title: "Confirm stacked PR base and prepare HTML/assets-only deploy while preserving every live JSON hash"
+status: succeeded
+started_at: 2026-11-07T21:09:57.545Z
+running_for_ms: 1439     
+---
+{"baseRefName":"feat/confidence-results-view","headRefName":"fix/official-finish-readability","state":"OPEN","url":"https://github.com/shunpaseli-cloud/banma.hyo/pull/5"}
+Preserved all live JSONs: 6
+New JS/CSS copied: 9
+ M 404.html
+ M index.html
+?? assets/ConfidenceRank-BZ7MjFDP.js
+?? assets/ConfidenceResults-CTkGpUXT.js
+?? assets/RaceList-D_4CpNTv.js
+?? assets/RaceResult-gJWMHbkC.js
+?? assets/RecommendationCard-D5UWmV7f.js
+?? assets/index-07BaJkyE.css
+?? assets/index-C5lScj_5.js
+?? assets/moisture-BowexZgg.js
+?? assets/trioPayout-D1wAloeq.js
+
+---
+exit_code: 0
+elapsed_ms: 1439
+ended_at: 2026-11-07T21:09:58.984Z
+---

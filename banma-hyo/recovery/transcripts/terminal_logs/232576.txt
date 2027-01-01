@@ -1,0 +1,54 @@
+---
+pid: 488448
+cwd: "/home/workdir/banma-hyo/validations/moisture_planC_deep_dive_20261228"
+command: "cat /tmp/chk.txt; ls -la /tmp/chk.txt; cd /home/workdir/banma-hyo/validations/moisture_planC_deep_dive_20261228 && python3 -c \"\nimport sys; sys.path.insert(0,'.')\nfrom common import *\nprint(pd.Series(RUSED).value_counts().to_dict())\nfor b in range(NB):\n    xs=[x for x in R if x['bin']==b]\n    if not xs: continue\n    dn=sum(np.max(np.abs(x['raw']-x['sn']))<1e-9 for x in xs)\n    dr=sum(np.max(np.abs(x['raw']-x['sr']))<1e-9 for x in xs)\n    print(BINV[b], len(xs), 'base=n', dn, 'base=r', dr, pd.Series([x['used'] for x in xs]).value_counts().to_dict())\n\""
+title: "Check base model usage per moisture bin"
+status: succeeded
+started_at: 2026-12-28T10:41:21.435Z
+running_for_ms: 335817   
+---
+-rw-r--r-- 1 box box 0 Dec 28 19:39 /tmp/chk.txt
+{'n': 2018, 'r': 1606, 'hi': 171}
+0.4 12 base=n 12 base=r 0 {'n': 12}
+0.5 43 base=n 43 base=r 0 {'n': 43}
+0.6 74 base=n 74 base=r 0 {'n': 74}
+0.7 80 base=n 80 base=r 0 {'n': 80}
+0.8 96 base=n 96 base=r 0 {'n': 96}
+0.9 117 base=n 117 base=r 0 {'n': 117}
+1.0 136 base=n 134 base=r 2 {'n': 134, 'r': 2}
+1.1 127 base=n 125 base=r 2 {'n': 125, 'r': 2}
+1.2 175 base=n 173 base=r 2 {'n': 173, 'r': 2}
+1.3 195 base=n 194 base=r 1 {'n': 194, 'r': 1}
+1.4 190 base=n 183 base=r 7 {'n': 183, 'r': 7}
+1.5 247 base=n 244 base=r 3 {'n': 244, 'r': 3}
+1.6 292 base=n 284 base=r 8 {'n': 284, 'r': 8}
+1.7 220 base=n 184 base=r 36 {'n': 184, 'r': 36}
+1.8 211 base=n 14 base=r 197 {'r': 197, 'n': 14}
+1.9 203 base=n 5 base=r 198 {'r': 198, 'n': 5}
+2.0 210 base=n 9 base=r 201 {'r': 201, 'n': 9}
+2.1 174 base=n 6 base=r 168 {'r': 168, 'n': 6}
+2.2 166 base=n 7 base=r 159 {'r': 159, 'n': 7}
+2.3 152 base=n 6 base=r 146 {'r': 146, 'n': 6}
+2.4 130 base=n 4 base=r 125 {'r': 125, 'n': 4, 'hi': 1}
+2.5 102 base=n 6 base=r 96 {'r': 96, 'n': 6}
+2.6 83 base=n 4 base=r 78 {'r': 78, 'n': 4, 'hi': 1}
+2.7 64 base=n 3 base=r 61 {'r': 61, 'n': 3}
+2.8 56 base=n 3 base=r 52 {'r': 52, 'n': 3, 'hi': 1}
+2.9 46 base=n 0 base=r 37 {'r': 37, 'hi': 9}
+3.0 36 base=n 3 base=r 9 {'hi': 24, 'r': 9, 'n': 3}
+3.1 43 base=n 3 base=r 2 {'hi': 38, 'n': 3, 'r': 2}
+3.2 35 base=n 0 base=r 4 {'hi': 31, 'r': 4}
+3.3 36 base=n 2 base=r 6 {'hi': 28, 'r': 6, 'n': 2}
+3.4 13 base=n 0 base=r 3 {'hi': 10, 'r': 3}
+3.5 5 base=n 0 base=r 0 {'hi': 5}
+3.6 8 base=n 0 base=r 3 {'hi': 5, 'r': 3}
+3.7 11 base=n 0 base=r 0 {'hi': 11}
+3.8 2 base=n 0 base=r 0 {'hi': 2}
+3.9 1 base=n 0 base=r 0 {'hi': 1}
+4.0 4 base=n 0 base=r 0 {'hi': 4}
+
+---
+exit_code: 0
+elapsed_ms: 335817
+ended_at: 2026-12-28T10:46:57.252Z
+---

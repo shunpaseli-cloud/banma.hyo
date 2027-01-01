@@ -1,0 +1,40 @@
+2027-01-01T15:04:37+09:00
+<cursor_untrusted_data_redacted source="TS">
+12: 出力: C_y_raw_v4.npz, C_o_score_v4.npz（再開用に段階ごとに保存）, C_horse_scores_v4.pkl"""
+13: import os, sys, json, time
+18: F=pd.read_pickle(f'{OUT}/B_feat_v3.pkl'); RR=pd.read_pickle(f'{OUT}/B_race_v3.pkl').set_index('rid')
+20: F29=["est_moist","sled_weight","body_weight","age","sex_male","sex_gelding","field","race_no","gate","umaban","jockey_count","horse_starts","horse_prev_fin_mean","moist_x_body","moist_x_sled","body_x_
+22: def standardize(Xa):
+25: def fit_ridge(Xa,ya,w,lam=1.0):
+32: def apply(m,X):
+35: if not os.path.exists(f'{OUT}/C_y_raw_v4.npz'):
+41:     tr=is_y&np.isfinite(y); own=F.own_moist.values; sw=F.est_moist.values
+42:     def subs_has(mask):
+64:     np.savez(f'{OUT}/C_y_raw_v4.npz',raw=raw,used=used.astype(str))
+68: def pl_negll_w(beta,X,M,O,lam,rw):
+74: if not os.path.exists(f'{OUT}/C_o_score_v4.npz'):
+102:     np.savez(f'{OUT}/C_o_score_v4.npz',score=score); json.dump(info,open(f'{OUT}/C_o_info_v4.json','w'))
+105: yr=np.load(f'{OUT}/C_y_raw_v4.npz',allow_pickle=True); os_=np.load(f'{OUT}/C_o_score_v4.npz')
+114: S.to_pickle(f'{OUT}/C_horse_scores_v4.pkl'); print('scored rows',int(np.isfinite(S.score).sum()),'/',len(S))
+  114 /home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/stageC_scores_v4.py
+   83 /home/workdir/banma-hyo/validations/baseline_backfill_2019_2022_lambda2/stageD_evaluate_v2.py
+  197 total
+6:出力: D2_race_level.csv, horse_scores_2019_2026_v2.csv（horse_scores 形式）, D2_summary.csv, D2_agreement.csv"""
+10:S=pd.read_pickle(f'{OUT}/C_horse_scores_v4.pkl'); F=pd.read_pickle(f'{OUT}/B_feat_v3.pkl'); RR=pd.read_pickle(f'{OUT}/B_race_v3.pkl').set_index('rid')
+13:P=pd.read_pickle(f'{OUT}/A_payouts.pkl'); pays={r:[(frozenset(c),y) for c,y in zip(g.combo,g.yen)] for r,g in P.groupby('rid')}
+15:def plbox(u,must=None):
+24:def box_of(layer,u,s,mem):
+30:def band(m): return 'unk' if m!=m else ('乾<1.8' if m<1.8 else ('雨1.8-2.9' if m<3.0 else '重≥3.0'))
+45:RL.to_csv(f'{OUT}/D2_race_level.csv',index=False,encoding='utf-8-sig')
+52:HS[cols].to_csv(f'{OUT}/horse_scores_2019_2026_v2.csv',index=False,encoding='utf-8-sig')
+53:def agg(m):
+68:SU=pd.DataFrame(out); SU.to_csv(f'{OUT}/D2_summary.csv',index=False,encoding='utf-8-sig')
+70:B=pd.read_csv(f'{V}/one_hit_vs_zero_hit_20261228/_baseline_race.csv')
+73:def ov(a,b):
+81:AG=pd.DataFrame(ag); AG.to_csv(f'{OUT}/D2_agreement.csv',index=False,encoding='utf-8-sig'); M.to_csv(f'{OUT}/D2_agreement_by_race.csv',index=False,encoding='utf-8-sig')
+Y done 82.1 s {'': 54072, 'n': 40468, 'r': 27870, 'hi': 5892}
+O done 30.7 s
+scored rows 74230 / 128302
+[kept] O, g, r
+[cells[3]]
+</cursor_untrusted_data_redacted>
