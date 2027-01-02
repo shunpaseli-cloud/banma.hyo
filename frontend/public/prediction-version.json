@@ -1,6 +1,6 @@
 {
- "version": "pred-20270102T093313JST-35f869e54b59",
- "generated_at_asia_tokyo": "2027-01-02T09:33:13+09:00",
+ "version": "pred-20270102T095026JST-4f9ed3ca4185",
+ "generated_at_asia_tokyo": "2027-01-02T09:50:26+09:00",
  "models": {
   "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
   "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b",
@@ -49,8 +49,8 @@
   "scope": "4歳以上だけのレースの3頭BOX候補のみ。3歳以下・混合・発効日前は29特徴BOXのまま。点数・見送り・自信度は不変。",
   "saved_rows": "既存保存行は再生成せず不変（snapshot_versionのみ更新）。"
  },
- "previous_snapshot_version": "pred-20270101T194536JST-65f585763a18",
- "snapshot_sha256": "70243cc2798289663c366b367c8e9f142425c64aeec929218b363eee7f2111cc",
+ "previous_snapshot_version": "pred-20270102T093313JST-35f869e54b59",
+ "snapshot_sha256": "c02071ac6430921f0b2b609df4f70ac392b8c69ddafbe9ffb72cb39911652eed",
  "graded5_age4": {
   "version": "graded5-age4-v1",
   "scope": "重賞(BG1-3)×4歳以上だけのレース: 出走表スコアと重賞5走モデルの等重み合成で3頭BOX、1位を軸。history_gapで29特徴へ戻さない。自信度・推奨/見送りは29特徴の軸で従来どおり。",
@@ -1241,6 +1241,20 @@
      8
     ]
    }
+  ]
+ },
+ "fix_3r_20270102": {
+  "supersedes_version": "pred-20270102T093313JST-35f869e54b59",
+  "race_id": "20270102-R03",
+  "old": [
+   8,
+   9,
+   7
+  ],
+  "new": [
+   9,
+   8,
+   4
   ]
  }
 }
