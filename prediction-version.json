@@ -1,6 +1,6 @@
 {
- "version": "pred-20270101T194536JST-65f585763a18",
- "generated_at_asia_tokyo": "2027-01-01T19:45:36+09:00",
+ "version": "pred-20270102T093313JST-35f869e54b59",
+ "generated_at_asia_tokyo": "2027-01-02T09:33:13+09:00",
  "models": {
   "learned_model.json": "e657cd397eccf5ca5b256d5ece69422b7fe0cffd8cb595663e4bf475ee403893",
   "learned_model_rain.json": "470165d1cbf0e1b46c691ca1c75221e31ec5918b523de7555401effc8844255b",
@@ -49,8 +49,8 @@
   "scope": "4歳以上だけのレースの3頭BOX候補のみ。3歳以下・混合・発効日前は29特徴BOXのまま。点数・見送り・自信度は不変。",
   "saved_rows": "既存保存行は再生成せず不変（snapshot_versionのみ更新）。"
  },
- "previous_snapshot_version": "pred-20270101T185529JST-7c23736c6416",
- "snapshot_sha256": "d29262e41a17d12dcbb1cf96622fac9b5405ec6e2235da5d18811810ef89c1d7",
+ "previous_snapshot_version": "pred-20270101T194536JST-65f585763a18",
+ "snapshot_sha256": "70243cc2798289663c366b367c8e9f142425c64aeec929218b363eee7f2111cc",
  "graded5_age4": {
   "version": "graded5-age4-v1",
   "scope": "重賞(BG1-3)×4歳以上だけのレース: 出走表スコアと重賞5走モデルの等重み合成で3頭BOX、1位を軸。history_gapで29特徴へ戻さない。自信度・推奨/見送りは29特徴の軸で従来どおり。",
@@ -1020,44 +1020,114 @@
   "supersedes_version": "pred-20261228T125738JST-4ea8b8324121",
   "saved_at_asia_tokyo": "2027-01-01T18:55:29+09:00"
  },
- "consensus_rain_20270102": {
-  "boxes_file": "/home/workdir/banma-hyo/shadow_records/_dryrun/consensus_rain_20270101/jan02_preview/consensus_rain_prod/20270102/consensus_rain_boxes.csv",
-  "boxes_file_sha256": "8a595f5c34d58abade93336bfaf8e23873347f92a0aa2af81dfee6e9ddab092c",
-  "changed": [
+ "replace_20270102_age3_hnp": {
+  "decision": "2027年1月2日 8:37 ユーザー決定「いい方に差し替えだね」",
+  "supersedes_version": "pred-20270101T194536JST-65f585763a18",
+  "reverted_to": "pred-20270101T185529JST-7c23736c6416",
+  "races": [
+   {
+    "race_id": "20270102-R01",
+    "consensus_box": [
+     9,
+     6,
+     7
+    ],
+    "saved_box": [
+     9,
+     6,
+     7
+    ],
+    "new_box": [
+     9,
+     6,
+     7
+    ]
+   },
+   {
+    "race_id": "20270102-R02",
+    "consensus_box": [
+     4,
+     9,
+     2
+    ],
+    "saved_box": [
+     4,
+     9,
+     2
+    ],
+    "new_box": [
+     4,
+     2,
+     3
+    ]
+   },
    {
     "race_id": "20270102-R03",
-    "old": [
+    "consensus_box": [
+     9,
+     4,
+     8
+    ],
+    "saved_box": [
      9,
      6,
      4
     ],
-    "new": [
+    "new_box": [
+     8,
      9,
-     4,
-     8
+     7
     ]
    },
    {
     "race_id": "20270102-R04",
-    "old": [
+    "consensus_box": [
+     1,
+     3,
+     10
+    ],
+    "saved_box": [
      7,
      10,
      1
     ],
-    "new": [
+    "new_box": [
      1,
-     3,
-     10
+     10,
+     3
+    ]
+   },
+   {
+    "race_id": "20270102-R05",
+    "consensus_box": [
+     9,
+     2,
+     5
+    ],
+    "saved_box": [
+     9,
+     2,
+     5
+    ],
+    "new_box": [
+     9,
+     2,
+     5
     ]
    },
    {
     "race_id": "20270102-R06",
-    "old": [
+    "consensus_box": [
+     3,
+     9,
+     2
+    ],
+    "saved_box": [
      3,
      10,
      9
     ],
-    "new": [
+    "new_box": [
      3,
      9,
      2
@@ -1065,46 +1135,112 @@
    },
    {
     "race_id": "20270102-R07",
-    "old": [
+    "consensus_box": [
+     6,
+     1,
+     8
+    ],
+    "saved_box": [
      6,
      5,
      4
     ],
-    "new": [
+    "new_box": [
      6,
-     1,
-     8
+     5,
+     4
+    ]
+   },
+   {
+    "race_id": "20270102-R08",
+    "consensus_box": [
+     5,
+     3,
+     4
+    ],
+    "saved_box": [
+     5,
+     3,
+     4
+    ],
+    "new_box": [
+     5,
+     3,
+     4
     ]
    },
    {
     "race_id": "20270102-R09",
-    "old": [
+    "consensus_box": [
+     4,
+     8,
+     6
+    ],
+    "saved_box": [
      4,
      8,
      1
     ],
-    "new": [
+    "new_box": [
      4,
      8,
-     6
+     1
+    ]
+   },
+   {
+    "race_id": "20270102-R10",
+    "consensus_box": [
+     1,
+     5,
+     8
+    ],
+    "saved_box": [
+     1,
+     5,
+     8
+    ],
+    "new_box": [
+     1,
+     5,
+     8
     ]
    },
    {
     "race_id": "20270102-R11",
-    "old": [
+    "consensus_box": [
+     2,
+     4,
+     10
+    ],
+    "saved_box": [
      2,
      5,
      4
     ],
-    "new": [
+    "new_box": [
      2,
-     4,
-     10
+     5,
+     4
+    ]
+   },
+   {
+    "race_id": "20270102-R12",
+    "consensus_box": [
+     1,
+     3,
+     8
+    ],
+    "saved_box": [
+     1,
+     3,
+     8
+    ],
+    "new_box": [
+     1,
+     3,
+     8
     ]
    }
-  ],
-  "supersedes_version": "pred-20270101T185529JST-7c23736c6416",
-  "config": "ops/prod/consensus_rain_prod.json",
-  "report": "validations/consensus_rain_prod_20270101/report.md"
+  ]
  }
 }
