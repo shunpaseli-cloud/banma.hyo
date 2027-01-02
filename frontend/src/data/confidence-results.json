@@ -249580,25 +249580,129 @@
    "result": {
     "race_date": "2027-01-02",
     "race_no": 7,
-    "status": "provisional",
+    "status": "final",
     "race_name": "オッズパーク杯Ｂ４－６",
     "start_time_jst": "16:20",
     "source_urls": [
-     "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=7"
+     "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=7",
+     "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_raceDate=2027%2f01%2f02&k_babaCode=3"
     ],
-    "finishes": [],
+    "finishes": [
+     {
+      "finish": 1,
+      "umaban": 1,
+      "name": "アオタイショウ",
+      "status": "finished"
+     },
+     {
+      "finish": 2,
+      "umaban": 7,
+      "name": "ホクショウゴールド",
+      "status": "finished"
+     },
+     {
+      "finish": 3,
+      "umaban": 9,
+      "name": "メトーフウマ",
+      "status": "finished"
+     },
+     {
+      "finish": 4,
+      "umaban": 5,
+      "name": "シブカツエース",
+      "status": "finished"
+     },
+     {
+      "finish": 5,
+      "umaban": 8,
+      "name": "オシャレワアシモト",
+      "status": "finished"
+     },
+     {
+      "finish": 6,
+      "umaban": 2,
+      "name": "サカノキヨマル",
+      "status": "finished"
+     },
+     {
+      "finish": 7,
+      "umaban": 4,
+      "name": "ビエイニトドケ",
+      "status": "finished"
+     },
+     {
+      "finish": 8,
+      "umaban": 10,
+      "name": "コトブキ",
+      "status": "finished"
+     },
+     {
+      "finish": 9,
+      "umaban": 6,
+      "name": "マゴ",
+      "status": "finished"
+     },
+     {
+      "finish": null,
+      "umaban": 3,
+      "name": "シンザンパワー",
+      "status": "dnf",
+      "note": "競走中止（NAR公式は「中止」）"
+     }
+    ],
+    "source_html_sha256": "da5623e2094714b7480e37922aa6898bcf54db1877637a769761954f2bf14da9",
     "payouts": {
-     "trio": null,
-     "trifecta": null
+     "trio": [
+      {
+       "combo": [
+        1,
+        7,
+        9
+       ],
+       "yen": 1510
+      }
+     ],
+     "trifecta": [
+      {
+       "combo": [
+        1,
+        7,
+        9
+       ],
+       "yen": 4920
+      }
+     ]
     },
     "refunds": [],
-    "result_retrieved_at": "2027-01-02T16:08:06+09:00",
+    "result_retrieved_at": "2027-01-02T18:50:18+09:00",
     "official_finalized_at": null,
     "retrieval_time_scope": "race",
-    "note": "公式結果未確定・未公表（発走 16:20 JST）。"
+    "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。3番シンザンパワーは競走中止（NAR公式は「中止」。返還の記載なし）。",
+    "result_source": "NAR公式 RaceMarkTable / NAR RefundMoneyList",
+    "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=7",
+    "result_source_retrieved_at": "2027-01-02T18:50:18+09:00",
+    "official_track_moisture_pct": 2.6,
+    "official_crosscheck": {
+     "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=7",
+     "retrieved_at_jst": "2027-01-02T18:50:18+09:00",
+     "match": true,
+     "status": "top3_and_trio_trifecta_match",
+     "sources": [
+      {
+       "name": "NAR 払戻金一覧 RefundMoneyList",
+       "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_raceDate=2027%2f01%2f02&k_babaCode=3",
+       "retrieved_at_jst": "2027-01-02T18:50:18+09:00",
+       "match": true,
+       "status": "trio_trifecta_match"
+      }
+     ],
+     "unavailable_sources": [
+      "スポーツナビ・ばんえい公式成績表PDF（今回未照合）"
+     ]
+    }
    },
    "hit": null,
-   "reference_box_hit": null,
+   "reference_box_hit": false,
    "evaluation_status": "nonrecommended_reference"
   },
   {
@@ -250436,26 +250540,111 @@
    "result": {
     "race_date": "2027-01-02",
     "race_no": 8,
-    "status": "provisional",
-    "race_name": "帯広記念４歳以上オープン別定",
+    "status": "final",
+    "race_name": "農林水産大臣賞典 第４９回 帯広記念４歳以上オープン別定",
     "start_time_jst": "16:55",
     "source_urls": [
-     "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=8"
+     "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=8",
+     "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_raceDate=2027%2f01%2f02&k_babaCode=3"
     ],
-    "finishes": [],
+    "finishes": [
+     {
+      "finish": 1,
+      "umaban": 4,
+      "name": "クリスタルコルド",
+      "status": "finished"
+     },
+     {
+      "finish": 2,
+      "umaban": 5,
+      "name": "メムロボブサップ",
+      "status": "finished"
+     },
+     {
+      "finish": 3,
+      "umaban": 2,
+      "name": "キングフェスタ",
+      "status": "finished"
+     },
+     {
+      "finish": 4,
+      "umaban": 6,
+      "name": "コウテイ",
+      "status": "finished"
+     },
+     {
+      "finish": 5,
+      "umaban": 7,
+      "name": "マルホンリョウユウ",
+      "status": "finished"
+     },
+     {
+      "finish": 6,
+      "umaban": 1,
+      "name": "ローランド",
+      "status": "finished"
+     },
+     {
+      "finish": 7,
+      "umaban": 3,
+      "name": "タカラキングダム",
+      "status": "finished"
+     }
+    ],
+    "source_html_sha256": "038de9dc3269534f96cd91e001c48be1534bf3466963a9112e27547db058d1b3",
     "payouts": {
-     "trio": null,
-     "trifecta": null
+     "trio": [
+      {
+       "combo": [
+        2,
+        4,
+        5
+       ],
+       "yen": 720
+      }
+     ],
+     "trifecta": [
+      {
+       "combo": [
+        4,
+        5,
+        2
+       ],
+       "yen": 6400
+      }
+     ]
     },
     "refunds": [],
-    "result_retrieved_at": "2027-01-02T16:08:06+09:00",
+    "result_retrieved_at": "2027-01-02T18:50:18+09:00",
     "official_finalized_at": null,
     "retrieval_time_scope": "race",
-    "note": "公式結果未確定・未公表（発走 16:55 JST）。"
+    "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。",
+    "result_source": "NAR公式 RaceMarkTable / NAR RefundMoneyList",
+    "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=8",
+    "result_source_retrieved_at": "2027-01-02T18:50:18+09:00",
+    "official_track_moisture_pct": 2.6,
+    "official_crosscheck": {
+     "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=8",
+     "retrieved_at_jst": "2027-01-02T18:50:18+09:00",
+     "match": true,
+     "status": "top3_and_trio_trifecta_match",
+     "sources": [
+      {
+       "name": "NAR 払戻金一覧 RefundMoneyList",
+       "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_raceDate=2027%2f01%2f02&k_babaCode=3",
+       "retrieved_at_jst": "2027-01-02T18:50:18+09:00",
+       "match": true,
+       "status": "trio_trifecta_match"
+      }
+     ],
+     "unavailable_sources": [
+      "スポーツナビ・ばんえい公式成績表PDF（今回未照合）"
+     ]
+    }
    },
-   "hit": null,
+   "hit": false,
    "reference_box_hit": null,
-   "evaluation_status": "pending"
+   "evaluation_status": "evaluated"
   },
   {
    "race_id": "20270102-R09",
@@ -251550,26 +251739,129 @@
    "result": {
     "race_date": "2027-01-02",
     "race_no": 9,
-    "status": "provisional",
+    "status": "final",
     "race_name": "Ｂ４－１",
     "start_time_jst": "17:35",
     "source_urls": [
-     "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=9"
+     "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=9",
+     "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_raceDate=2027%2f01%2f02&k_babaCode=3"
     ],
-    "finishes": [],
+    "finishes": [
+     {
+      "finish": 1,
+      "umaban": 8,
+      "name": "キタサカエシンバ",
+      "status": "finished"
+     },
+     {
+      "finish": 2,
+      "umaban": 6,
+      "name": "ホクセイキレイズキ",
+      "status": "finished"
+     },
+     {
+      "finish": 3,
+      "umaban": 1,
+      "name": "ミスキャップ",
+      "status": "finished"
+     },
+     {
+      "finish": 4,
+      "umaban": 9,
+      "name": "フジダイマルス",
+      "status": "finished"
+     },
+     {
+      "finish": 5,
+      "umaban": 3,
+      "name": "アアモンドクリン",
+      "status": "finished"
+     },
+     {
+      "finish": 6,
+      "umaban": 5,
+      "name": "クリスタルデビル",
+      "status": "finished"
+     },
+     {
+      "finish": 7,
+      "umaban": 7,
+      "name": "ホクセイボーイ",
+      "status": "finished"
+     },
+     {
+      "finish": 8,
+      "umaban": 2,
+      "name": "クリスタルティアラ",
+      "status": "finished"
+     },
+     {
+      "finish": 9,
+      "umaban": 4,
+      "name": "カワノラクシュミー",
+      "status": "finished"
+     },
+     {
+      "finish": 10,
+      "umaban": 10,
+      "name": "センショウロック",
+      "status": "finished"
+     }
+    ],
+    "source_html_sha256": "1b3bc5e845ff9a7753a62760f8ccca0eea4f6c1dd3dd02686ed8e3e3a5ca2b5c",
     "payouts": {
-     "trio": null,
-     "trifecta": null
+     "trio": [
+      {
+       "combo": [
+        1,
+        6,
+        8
+       ],
+       "yen": 7630
+      }
+     ],
+     "trifecta": [
+      {
+       "combo": [
+        8,
+        6,
+        1
+       ],
+       "yen": 23380
+      }
+     ]
     },
     "refunds": [],
-    "result_retrieved_at": "2027-01-02T16:08:06+09:00",
+    "result_retrieved_at": "2027-01-02T18:50:18+09:00",
     "official_finalized_at": null,
     "retrieval_time_scope": "race",
-    "note": "公式結果未確定・未公表（発走 17:35 JST）。"
+    "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。",
+    "result_source": "NAR公式 RaceMarkTable / NAR RefundMoneyList",
+    "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=9",
+    "result_source_retrieved_at": "2027-01-02T18:50:18+09:00",
+    "official_track_moisture_pct": 2.6,
+    "official_crosscheck": {
+     "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=9",
+     "retrieved_at_jst": "2027-01-02T18:50:18+09:00",
+     "match": true,
+     "status": "top3_and_trio_trifecta_match",
+     "sources": [
+      {
+       "name": "NAR 払戻金一覧 RefundMoneyList",
+       "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_raceDate=2027%2f01%2f02&k_babaCode=3",
+       "retrieved_at_jst": "2027-01-02T18:50:18+09:00",
+       "match": true,
+       "status": "trio_trifecta_match"
+      }
+     ],
+     "unavailable_sources": [
+      "スポーツナビ・ばんえい公式成績表PDF（今回未照合）"
+     ]
+    }
    },
-   "hit": null,
+   "hit": false,
    "reference_box_hit": null,
-   "evaluation_status": "pending"
+   "evaluation_status": "evaluated"
   },
   {
    "race_id": "20270102-R10",
@@ -252603,26 +252895,123 @@
    "result": {
     "race_date": "2027-01-02",
     "race_no": 10,
-    "status": "provisional",
+    "status": "final",
     "race_name": "ばんえい競馬振興・中野賞Ｂ３－５",
     "start_time_jst": "18:05",
     "source_urls": [
-     "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=10"
+     "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=10",
+     "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_raceDate=2027%2f01%2f02&k_babaCode=3"
     ],
-    "finishes": [],
+    "finishes": [
+     {
+      "finish": 1,
+      "umaban": 1,
+      "name": "キタノトップエース",
+      "status": "finished"
+     },
+     {
+      "finish": 2,
+      "umaban": 4,
+      "name": "イワキオーカン",
+      "status": "finished"
+     },
+     {
+      "finish": 3,
+      "umaban": 8,
+      "name": "クレインテイオウ",
+      "status": "finished"
+     },
+     {
+      "finish": 4,
+      "umaban": 2,
+      "name": "タアボモリウチ",
+      "status": "finished"
+     },
+     {
+      "finish": 5,
+      "umaban": 9,
+      "name": "トマランサカミカゼ",
+      "status": "finished"
+     },
+     {
+      "finish": 6,
+      "umaban": 7,
+      "name": "ジェイドラゴン",
+      "status": "finished"
+     },
+     {
+      "finish": 7,
+      "umaban": 5,
+      "name": "サダノショウリキ",
+      "status": "finished"
+     },
+     {
+      "finish": 8,
+      "umaban": 6,
+      "name": "トップギヤ",
+      "status": "finished"
+     },
+     {
+      "finish": 9,
+      "umaban": 3,
+      "name": "ジェイメジャー",
+      "status": "finished"
+     }
+    ],
+    "source_html_sha256": "70dfe561a2394c374f3cf2f84282d306699f11f7b09674a05f1c6ec5f9ff9ab9",
     "payouts": {
-     "trio": null,
-     "trifecta": null
+     "trio": [
+      {
+       "combo": [
+        1,
+        4,
+        8
+       ],
+       "yen": 1370
+      }
+     ],
+     "trifecta": [
+      {
+       "combo": [
+        1,
+        4,
+        8
+       ],
+       "yen": 3640
+      }
+     ]
     },
     "refunds": [],
-    "result_retrieved_at": "2027-01-02T16:08:06+09:00",
+    "result_retrieved_at": "2027-01-02T18:50:18+09:00",
     "official_finalized_at": null,
     "retrieval_time_scope": "race",
-    "note": "公式結果未確定・未公表（発走 18:05 JST）。"
+    "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。",
+    "result_source": "NAR公式 RaceMarkTable / NAR RefundMoneyList",
+    "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=10",
+    "result_source_retrieved_at": "2027-01-02T18:50:18+09:00",
+    "official_track_moisture_pct": 2.5,
+    "official_crosscheck": {
+     "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=10",
+     "retrieved_at_jst": "2027-01-02T18:50:18+09:00",
+     "match": true,
+     "status": "top3_and_trio_trifecta_match",
+     "sources": [
+      {
+       "name": "NAR 払戻金一覧 RefundMoneyList",
+       "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_raceDate=2027%2f01%2f02&k_babaCode=3",
+       "retrieved_at_jst": "2027-01-02T18:50:18+09:00",
+       "match": true,
+       "status": "trio_trifecta_match"
+      }
+     ],
+     "unavailable_sources": [
+      "スポーツナビ・ばんえい公式成績表PDF（今回未照合）"
+     ]
+    }
    },
-   "hit": null,
+   "hit": false,
    "reference_box_hit": null,
-   "evaluation_status": "pending"
+   "evaluation_status": "evaluated"
   },
   {
    "race_id": "20270102-R11",
@@ -253717,26 +254106,130 @@
    "result": {
     "race_date": "2027-01-02",
     "race_no": 11,
-    "status": "provisional",
-    "race_name": "特別 初夢特別Ｂ１－１",
+    "status": "final",
+    "race_name": "とかちむら杯 初夢特別Ｂ１－１",
     "start_time_jst": "18:35",
     "source_urls": [
-     "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=11"
+     "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=11",
+     "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_raceDate=2027%2f01%2f02&k_babaCode=3"
     ],
-    "finishes": [],
+    "finishes": [
+     {
+      "finish": 1,
+      "umaban": 10,
+      "name": "ホクショウサクラ",
+      "status": "finished"
+     },
+     {
+      "finish": 2,
+      "umaban": 7,
+      "name": "ジェイホースサン",
+      "status": "finished"
+     },
+     {
+      "finish": 3,
+      "umaban": 1,
+      "name": "オオゾラタカラ",
+      "status": "finished"
+     },
+     {
+      "finish": 4,
+      "umaban": 2,
+      "name": "ジェイマキシマム",
+      "status": "finished"
+     },
+     {
+      "finish": 5,
+      "umaban": 3,
+      "name": "アシュラダイマオー",
+      "status": "finished"
+     },
+     {
+      "finish": 6,
+      "umaban": 9,
+      "name": "ツカサタロウ",
+      "status": "finished"
+     },
+     {
+      "finish": 7,
+      "umaban": 6,
+      "name": "トム",
+      "status": "finished"
+     },
+     {
+      "finish": 8,
+      "umaban": 8,
+      "name": "ミヤビハヤブサ",
+      "status": "finished"
+     },
+     {
+      "finish": 9,
+      "umaban": 4,
+      "name": "プロサングエ",
+      "status": "finished"
+     },
+     {
+      "finish": null,
+      "umaban": 5,
+      "name": "ヤマノブラウン",
+      "status": "dnf",
+      "note": "競走中止（NAR公式は「中止」）"
+     }
+    ],
+    "source_html_sha256": "be4bdaac82137dca839190e47c511601a1eebad746ec78e5712cc092a65e650a",
     "payouts": {
-     "trio": null,
-     "trifecta": null
+     "trio": [
+      {
+       "combo": [
+        1,
+        7,
+        10
+       ],
+       "yen": 8210
+      }
+     ],
+     "trifecta": [
+      {
+       "combo": [
+        10,
+        7,
+        1
+       ],
+       "yen": 43280
+      }
+     ]
     },
     "refunds": [],
-    "result_retrieved_at": "2027-01-02T16:08:06+09:00",
+    "result_retrieved_at": "2027-01-02T18:50:18+09:00",
     "official_finalized_at": null,
     "retrieval_time_scope": "race",
-    "note": "公式結果未確定・未公表（発走 18:35 JST）。"
+    "note": "公式確定結果。数値着順なしは中止・取消等と区別。公式の確定発表時刻は不明、取得時刻と区別。5番ヤマノブラウンは競走中止（NAR公式は「中止」。返還の記載なし）。",
+    "result_source": "NAR公式 RaceMarkTable / NAR RefundMoneyList",
+    "result_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=11",
+    "result_source_retrieved_at": "2027-01-02T18:50:18+09:00",
+    "official_track_moisture_pct": 2.5,
+    "official_crosscheck": {
+     "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2027%2f01%2f02&k_babaCode=3&k_raceNo=11",
+     "retrieved_at_jst": "2027-01-02T18:50:18+09:00",
+     "match": true,
+     "status": "top3_and_trio_trifecta_match",
+     "sources": [
+      {
+       "name": "NAR 払戻金一覧 RefundMoneyList",
+       "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_raceDate=2027%2f01%2f02&k_babaCode=3",
+       "retrieved_at_jst": "2027-01-02T18:50:18+09:00",
+       "match": true,
+       "status": "trio_trifecta_match"
+      }
+     ],
+     "unavailable_sources": [
+      "スポーツナビ・ばんえい公式成績表PDF（今回未照合）"
+     ]
+    }
    },
-   "hit": null,
+   "hit": false,
    "reference_box_hit": null,
-   "evaluation_status": "pending"
+   "evaluation_status": "evaluated"
   },
   {
    "race_id": "20270102-R12",
